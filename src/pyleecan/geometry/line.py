@@ -12,9 +12,8 @@ class Line(PyleecanModel):
 
     Attributes
     ----------
-    prop_dict : dict or None
+    prop_dict : dict or None, default None
         Property dictionary
-        Default: None
     """
 
     LINE_NPOINT_D: ClassVar = 1

@@ -23,69 +23,48 @@ class Magnetics(PyleecanModel):
 
     Attributes
     ----------
-    is_remove_slotS : bool
+    is_remove_slotS : bool, default False
         True to artificially remove stator slotting effects in permeance mmf calculations
-        Default: False
-    is_remove_slotR : bool
+    is_remove_slotR : bool, default False
         True to artificially remove rotor slotting effects in permeance mmf calculations
-        Default: False
-    is_remove_ventS : bool
+    is_remove_ventS : bool, default False
         True to artificially remove the ventilations duct of the stator
-        Default: False
-    is_remove_ventR : bool
+    is_remove_ventR : bool, default False
         True to artificially remove the ventilations duct of the rotor
-        Default: False
-    is_mmfs : bool
+    is_mmfs : bool, default True
         True to compute the stator magnetomotive force / stator armature magnetic field
-        Default: True
-    is_mmfr : bool
+    is_mmfr : bool, default True
         True to compute the rotor magnetomotive force / rotor magnetic field
-        Default: True
-    type_BH_stator : int
+    type_BH_stator : int, default 0, minimum 0, maximum 2
         0 to use the B(H) curve, 1 to use linear B(H) curve according to mur_lin, 2 to enforce infinite permeability (mur_lin =100000)
-        Default: 0; Minimum: 0; Maximum: 2
-    type_BH_rotor : int
+    type_BH_rotor : int, default 0, minimum 0, maximum 2
         0 to use the B(H) curve, 1 to use linear B(H) curve according to mur_lin, 2 to enforce infinite permeability (mur_lin =100000)
-        Default: 0; Minimum: 0; Maximum: 2
-    is_periodicity_t : bool
+    is_periodicity_t : bool, default False
         True to compute only on one time periodicity (use periodicities defined in axes_dict[time])
-        Default: False
-    is_periodicity_a : bool
+    is_periodicity_a : bool, default False
         True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle])
-        Default: False
-    angle_stator_shift : float
+    angle_stator_shift : float, unit rad, default 0
         Shift angle to appy to the stator in magnetic model
-        Unit: rad; Default: 0
-    angle_rotor_shift : float
+    angle_rotor_shift : float, unit rad, default 0
         Shift angle to appy to the rotor in magnetic model
-        Unit: rad; Default: 0
-    logger_name : str
+    logger_name : str, default "Pyleecan.Magnetics"
         Name of the logger to use
-        Default: "Pyleecan.Magnetics"
-    Slice_enforced : SliceModel or None
+    Slice_enforced : SliceModel or None, default None
         Enforce slice model to account for skew
-        Default: None
-    Nslices_enforced : int or None
+    Nslices_enforced : int or None, default None
         To enforce number of slices in slice model
-        Default: None
-    type_distribution_enforced : str or None
+    type_distribution_enforced : str or None, default None
         To enforce type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")
-        Default: None
-    is_current_harm : bool
+    is_current_harm : bool, default True
         False To compute only the airgap flux from fundamental current harmonics
-        Default: True
-    T_mag : float
+    T_mag : float, unit deg Celsius, default 20
         Permanent magnet temperature to adapt magnet remanent flux density
-        Unit: deg Celsius; Default: 20
-    is_periodicity_rotor : bool
+    is_periodicity_rotor : bool, default False
         True to consider rotor periodicity over time instead of stator
-        Default: False
-    is_get_meshsolution : bool
+    is_get_meshsolution : bool, default False
         To save FEA and mesh for latter post-procesing
-        Default: False
-    type_meshsolution : int
+    type_meshsolution : int, default 0, minimum 0, maximum 1
         0 to save all magnetic quantities in meshsolution, 1 to save only B and Az_elem for loss calculation to optimize memory
-        Default: 0; Minimum: 0; Maximum: 1
     """
 
     is_remove_slotS: bool = False

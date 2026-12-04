@@ -54,60 +54,42 @@ class MagFEMM(Magnetics):
 
     Attributes
     ----------
-    Kmesh_fineness : float
+    Kmesh_fineness : float, default 1
         global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
-        Default: 1
-    Kgeo_fineness : float
+    Kgeo_fineness : float, default 1
         global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
-        Default: 1
-    type_calc_leakage : int
+    type_calc_leakage : int, default 0, minimum 0, maximum 1
         0 no leakage calculation / 1 calculation using single slot
-        Default: 0; Minimum: 0; Maximum: 1
-    file_name : str or None
+    file_name : str or None, default ""
         Name of the file to save the FEMM model
-        Default: ""
-    FEMM_dict_enforced : dict
+    FEMM_dict_enforced : dict, default {}
         To enforce user-defined values for FEMM main parameters
-        Default: {}
-    is_save_meshsolution_as_file : bool
+    is_save_meshsolution_as_file : bool, default False
         To save FEA and mesh as h5 files to save memory
-        Default: False
-    is_sliding_band : bool
+    is_sliding_band : bool, default True
         False to desactivate the sliding band
-        Default: True
-    transform_list : list
+    transform_list : list, default []
         List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)
-        Default: []
-    rotor_dxf : DXFImport or None
+    rotor_dxf : DXFImport or None, default None
         To use a dxf version of the rotor instead of build_geometry
-        Default: None
-    stator_dxf : DXFImport or None
+    stator_dxf : DXFImport or None, default None
         To use a dxf version of the rotor instead of build_geometry
-        Default: None
-    import_file : str or None
+    import_file : str or None, default None
         To import an existing femm file
-        Default: None
-    is_close_femm : bool
+    is_close_femm : bool, default True
         To close femm automatically after the simulation
-        Default: True
-    is_show_window : bool
+    is_show_window : bool, default False
         True to start FEMM with its window (to follow the drawing and the solving), else without
-        Default: False
-    nb_worker : int
+    nb_worker : int, default 1
         To run FEMM in parallel (the parallelization is on the time loop)
-        Default: 1
-    Rag_enforced : float or None
+    Rag_enforced : float or None, unit m, default None
         To enforce a different radius value for air-gap outputs
-        Unit: m; Default: None
-    is_set_previous : bool
+    is_set_previous : bool, default True
         True set previous .ans result file in current .fem to use it as initialization and speed up calculation time
-        Default: True
-    is_fast_draw : bool
+    is_fast_draw : bool, default True
         True to use the symetry of the lamination to draw the machine faster
-        Default: True
-    is_calc_torque_energy : bool
+    is_calc_torque_energy : bool, default True
         True to calculate torque from integration of energy derivate over rotor elements
-        Default: True
     """
 
     Kmesh_fineness: float = 1

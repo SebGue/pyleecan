@@ -14,18 +14,14 @@ class OutStruct(PyleecanModel):
 
     Attributes
     ----------
-    axes_dict : {Data} or None
+    axes_dict : {Data} or None, default None
         Dict containing axes data used for Structural
-        Default: None
-    logger_name : str
+    logger_name : str, default "Pyleecan.Structural"
         Name of the logger to use
-        Default: "Pyleecan.Structural"
-    meshsolution : MeshSolution or None
+    meshsolution : MeshSolution or None, default MeshSolution()
         FEA software mesh and solution
-        Default: MeshSolution()
-    FEA_dict : dict or None
+    FEA_dict : dict or None, default None
         dictionary containing the main FEA parameter
-        Default: None
     """
 
     axes_dict: dict[str, Data] | None = None

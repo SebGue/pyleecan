@@ -16,15 +16,12 @@ class Mode(SolutionMat):
 
     Attributes
     ----------
-    nat_freq : float or None
+    nat_freq : float or None, unit Hz, default None
         Natural frequency of the mode
-        Unit: Hz; Default: None
-    order_circ : int or None
+    order_circ : int or None, default None, minimum 0
         Circumferential order
-        Default: None; Minimum: 0
-    order_long : int or None
+    order_long : int or None, default None, minimum 0
         Longitudinal order
-        Default: None; Minimum: 0
     """
 
     nat_freq: float | None = Field(default=None, json_schema_extra={"unit": "Hz"})

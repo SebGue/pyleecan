@@ -22,30 +22,22 @@ class OutLoss(PyleecanModel):
 
     Attributes
     ----------
-    axes_dict : {Data} or None
+    axes_dict : {Data} or None, default None
         Dict containing axes data used for Magnetics
-        Default: None
-    loss_dict : {OutLossModel}
+    loss_dict : {OutLossModel}, default {}
         Dict containing OutLossModel objects for each type of loss
-        Default: {}
-    logger_name : str
+    logger_name : str, default "Pyleecan.Loss"
         Name of the logger to use
-        Default: "Pyleecan.Loss"
-    meshsolution : MeshSolution or None
+    meshsolution : MeshSolution or None, default None
         FEA software mesh and solution
-        Default: None
-    P_in : float or None
+    P_in : float or None, unit W, default None
         Input electric power used to calculate efficiency
-        Unit: W; Default: None
-    P_out : float or None
+    P_out : float or None, unit W, default None
         Output mechanical power used to calculate efficiency
-        Unit: W; Default: None
-    efficiency : float or None
+    efficiency : float or None, default None
         Efficiency (p.u)
-        Default: None
-    Tmech_av : float or None
+    Tmech_av : float or None, unit Nm, default None
         Average mechanical torque
-        Unit: Nm; Default: None
     """
 
     axes_dict: dict[str, Data] | None = None

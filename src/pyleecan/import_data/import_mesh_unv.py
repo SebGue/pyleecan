@@ -11,9 +11,8 @@ class ImportMeshUnv(Import):
 
     Attributes
     ----------
-    file_path : str
+    file_path : str, default ""
         Path of the file to load
-        Default: ""
     """
 
     file_path: str = ""

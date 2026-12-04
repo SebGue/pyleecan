@@ -12,18 +12,14 @@ class Solution(PyleecanModel):
 
     Attributes
     ----------
-    type_element : str
+    type_element : str, default "triangle"
         Type of element (Point, Segment2, Triangle3, etc.)
-        Default: "triangle"
-    label : str or None
+    label : str or None, default None
         Label to identify the solution
-        Default: None
-    dimension : int
+    dimension : int, default 2, minimum 1, maximum 3
         Dimension of the physical problem
-        Default: 2; Minimum: 1; Maximum: 3
-    unit : str
+    unit : str, default ""
         Unit of the solution
-        Default: ""
     """
 
     type_element: str = "triangle"

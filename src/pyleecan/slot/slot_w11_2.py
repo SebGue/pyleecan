@@ -54,36 +54,26 @@ class SlotW11_2(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, minimum 0
         Slot isthmus width.
-        Unit: m; Minimum: 0
-    H0 : float
+    H0 : float, unit m, minimum 0
         Slot isthmus height.
-        Unit: m; Minimum: 0
-    H1 : float
+    H1 : float, unit m/rad, minimum 0
         height or angle (See Schematics)
-        Unit: m/rad; Minimum: 0
-    H1_is_rad : bool
+    H1_is_rad : bool, default False
         H1 unit, False for m, True for rad
-        Default: False
-    W1 : float or None
+    W1 : float or None, unit m, default None, minimum 0
         Slot top width.
-        Unit: m; Default: None; Minimum: 0
-    H2 : float
+    H2 : float, unit m, minimum 0
         Slot height below wedge
-        Unit: m; Minimum: 0
-    W2 : float or None
+    W2 : float or None, unit m, default None, minimum 0
         Slot bottom width.
-        Unit: m; Default: None; Minimum: 0
-    is_cstt_tooth : bool
+    is_cstt_tooth : bool, default False
         True: use W3 to define the slot, False: use W2 and W1
-        Default: False
-    W3 : float or None
+    W3 : float or None, unit m, default None, minimum 0
         Tooth width
-        Unit: m; Default: None; Minimum: 0
-    R1 : float
+    R1 : float, unit m, minimum 0
         Slot bottom radius
-        Unit: m; Minimum: 0
     """
 
     W0: float = Field(ge=0, json_schema_extra={"unit": "m"})

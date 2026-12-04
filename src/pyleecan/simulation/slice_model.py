@@ -26,30 +26,22 @@ class SliceModel(PyleecanModel):
 
     Attributes
     ----------
-    type_distribution : str or None
+    type_distribution : str or None, default None
         Type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")
-        Default: None
-    Nslices : int
+    Nslices : int, default 5
         Number of slices
-        Default: 5
-    z_list : list or None
+    z_list : list or None, unit m, default None
         List of slice positions
-        Unit: m; Default: None
-    angle_rotor : ndarray or None
+    angle_rotor : ndarray or None, unit rad, default None
         Array of rotor skew angles in case of skew
-        Unit: rad; Default: None
-    angle_stator : ndarray or None
+    angle_stator : ndarray or None, unit rad, default None
         Array of stator skew angles in case of skew
-        Unit: rad; Default: None
-    L : float or None
+    L : float or None, unit m, default None
         Machine length (mean of rotor/stator lengths)
-        Unit: m; Default: None
-    is_step : bool or None
+    is_step : bool or None, default None
         True to define slices as steps
-        Default: None
-    is_skew : bool or None
+    is_skew : bool or None, default None
         True if slices account for skew
-        Default: None
     """
 
     type_distribution: str | None = None

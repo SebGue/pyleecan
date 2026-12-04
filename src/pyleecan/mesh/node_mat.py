@@ -13,18 +13,14 @@ class NodeMat(PyleecanModel):
 
     Attributes
     ----------
-    coordinate : ndarray or None
+    coordinate : ndarray or None, default None
         Nodes coordinates
-        Default: None
-    nb_node : int
+    nb_node : int, default 0
         Total number of nodes
-        Default: 0
-    delta : float
+    delta : float, default 1e-10
         Sensibility for node searching
-        Default: 1e-10
-    indice : ndarray or None
+    indice : ndarray or None, default None
         Nodes unique indices
-        Default: None
     """
 
     coordinate: NDArray | None = None

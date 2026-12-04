@@ -21,24 +21,18 @@ class PostPlot(PostMethod):
 
     Attributes
     ----------
-    method : str or None
+    method : str or None, default None
         Name of the plot method to call (e.g. plot_2D_Data, plot_contour, plot_multi)
-        Default: None
-    name : str
+    name : str, default "[]"
         Name of the plot to use when saving the figure after plotting
-        Default: "[]"
-    param_list : list
+    param_list : list, default []
         dictionary of parameters to pass to the plot method when executing it
-        Default: []
-    param_dict : dict
+    param_dict : dict, default {}
         dictionary of parameters to pass to the plot method when executing it
-        Default: {}
-    save_format : str
+    save_format : str, default "png"
         File format extension ("png", "svg", "eps") in which to save the figure. The PostPlot automatically saves the figure in the results folder. The user can specify a different folder by specifying "save_path"=path_str or not save the figure by specifying "save_path"=None in param_dict, if the plot_method enables it.
-        Default: "png"
-    quantity : str or None
+    quantity : str or None, default None
         Full path to the quantity to which apply the plot_method except Output (e.g. mag.B, elec.get_Is, mag.get_meshsolution)
-        Default: None
     """
 
     method: str | None = None

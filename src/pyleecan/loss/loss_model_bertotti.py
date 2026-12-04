@@ -23,21 +23,16 @@ class LossModelBertotti(LossModel):
 
     Attributes
     ----------
-    k_hy : float or None
+    k_hy : float or None, unit W/kg, default None
         Hysteresis loss coefficient
-        Unit: W/kg; Default: None
-    k_ed : float or None
+    k_ed : float or None, unit W/kg, default None
         Eddy current loss coefficient
-        Unit: W/kg; Default: None
-    k_ex : float or None
+    k_ex : float or None, unit W/kg, default None
         Excess loss coefficient
-        Unit: W/kg; Default: None
-    is_stacking_factor : bool
+    is_stacking_factor : bool, default False
         True to consider lamination stacking factor when calculating core losses
-        Default: False
-    alpha_B : float or None
+    alpha_B : float or None, default None
         Hysteresis loss exponent
-        Default: None
     """
 
     k_hy: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})

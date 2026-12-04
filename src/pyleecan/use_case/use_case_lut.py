@@ -25,15 +25,12 @@ class UseCaseLUT(UseCase):
 
     Attributes
     ----------
-    N0 : float
+    N0 : float, unit rpm, default 1000
         Speed of the simulations
-        Unit: rpm; Default: 1000
-    Id : ndarray or None
+    Id : ndarray or None, unit Arms, default None
         d-axis RMS currents of the grid
-        Unit: Arms; Default: None
-    Iq : ndarray or None
+    Iq : ndarray or None, unit Arms, default None
         q-axis RMS currents of the grid
-        Unit: Arms; Default: None
     """
 
     N0: float = Field(default=1000, gt=0, json_schema_extra={"unit": "rpm"})

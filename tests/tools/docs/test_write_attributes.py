@@ -15,8 +15,14 @@ def test_updated_doc():
     """Section written from the fields, replaced or added; the other sections kept"""
     old = "SlotW11\n\nAttributes\n----------\nW0 : float\n    Old text\n\nNotes\n-----\nKept"
     new = updated_doc(SlotW11, old).splitlines()
-    assert new[:5] == ["SlotW11", "", "Attributes", "----------", "W0 : float"]
-    assert new[5:7] == ["    Slot isthmus width.", "    Unit: m; Minimum: 0"]
+    assert new[:6] == [
+        "SlotW11",
+        "",
+        "Attributes",
+        "----------",
+        "W0 : float, unit m, minimum 0",
+        "    Slot isthmus width.",
+    ]
     assert new[-3:] == ["Notes", "-----", "Kept"]
     assert (
         updated_doc(SlotW11, "SlotW11")

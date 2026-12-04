@@ -12,12 +12,10 @@ class OutMagFEMM(OutInternal):
 
     Attributes
     ----------
-    FEMM_dict : dict or None
+    FEMM_dict : dict or None, default None
         dictionary containing the main FEMM parameters
-        Default: None
-    handler_list : list
+    handler_list : list, default []
         List of FEMM Handler (more than 1 if nb_worker >1)
-        Default: []
     """
 
     FEMM_dict: dict[str, Any] | None = None

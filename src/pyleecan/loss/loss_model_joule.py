@@ -20,9 +20,8 @@ class LossModelJoule(LossModel):
 
     Attributes
     ----------
-    type_skin_effect : int
+    type_skin_effect : int, default 1
         0 to ignore skin effect, 1 to consider it
-        Default: 1
     """
 
     type_skin_effect: int = 1

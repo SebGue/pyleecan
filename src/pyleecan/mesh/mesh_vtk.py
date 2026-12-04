@@ -54,36 +54,26 @@ class MeshVTK(Mesh):
 
     Attributes
     ----------
-    mesh : Any
+    mesh : Any, default None
         Pyvista object of the mesh (optional)
-        Default: None
-    is_pyvista_mesh : bool
+    is_pyvista_mesh : bool, default False
         Store the pyvista object
-        Default: False
-    format : str
+    format : str, default "vtk"
         Format in which the mesh is stored
-        Default: "vtk"
-    path : str or None
+    path : str or None, default None
         Path where the mesh is stored
-        Default: None
-    name : str
+    name : str, default "mesh"
         Name of the mesh file
-        Default: "mesh"
-    surf : Any
+    surf : Any, default None
         Pyvista object of the outer surface
-        Default: None
-    is_vtk_surf : bool
+    is_vtk_surf : bool, default False
         Save the surface mesh in a vtk file
-        Default: False
-    surf_path : str
+    surf_path : str, default ""
         Path where the outer surface is stored
-        Default: ""
-    surf_name : str
+    surf_name : str, default ""
         Name of the outer surface file
-        Default: ""
-    node_normals : ndarray or None
+    node_normals : ndarray or None, default None
         Array of normals to nodes (element vertices)
-        Default: None
     """
 
     mesh: vtkPointSet | None = Field(default=None, json_schema_extra={"as_dict": "1"})

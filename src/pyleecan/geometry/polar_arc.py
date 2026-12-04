@@ -15,12 +15,10 @@ class PolarArc(Surface):
 
     Attributes
     ----------
-    angle : float
+    angle : float, default 1, minimum 0
         Polar angle
-        Default: 1; Minimum: 0
-    height : float
+    height : float, unit m, default 1, minimum 0
         The Heigth of the PolarAngle
-        Unit: m; Default: 1; Minimum: 0
     """
 
     angle: float = Field(default=1, ge=0)

@@ -39,30 +39,22 @@ class HoleMLSRPM(HoleMag):
 
     Attributes
     ----------
-    H1 : float
+    H1 : float, unit m, default 0.002373479, minimum 0
         Magnet depth
-        Unit: m; Default: 0.002373479; Minimum: 0
-    W0 : float
+    W0 : float, unit m, default 0.00388, minimum 0
         Magnet top width
-        Unit: m; Default: 0.00388; Minimum: 0
-    W1 : float
+    W1 : float, unit rad, default 0.219911482, minimum 0
         Magnet width angular 1
-        Unit: rad; Default: 0.219911482; Minimum: 0
-    W2 : float
+    W2 : float, unit m, default 0.0007, minimum 0
         Small distance
-        Unit: m; Default: 0.0007; Minimum: 0
-    R1 : float
+    R1 : float, unit m, default 0.0003, minimum 0
         Rounding radius
-        Unit: m; Default: 0.0003; Minimum: 0
-    R2 : float
+    R2 : float, unit m, default 0.019327
         Radius 2
-        Unit: m; Default: 0.019327
-    R3 : float
+    R3 : float, unit m, default 0.0165
         Radius 3
-        Unit: m; Default: 0.0165
-    magnet_0 : Magnet or None
+    magnet_0 : Magnet or None, default Magnet()
         Magnet of the hole
-        Default: Magnet()
     """
 
     H1: float = Field(default=0.002373479, ge=0, json_schema_extra={"unit": "m"})

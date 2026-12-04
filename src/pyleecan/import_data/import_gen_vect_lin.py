@@ -11,18 +11,14 @@ class ImportGenVectLin(ImportMatrix):
 
     Attributes
     ----------
-    start : float
+    start : float, default 0
         Begin point of the linspace
-        Default: 0
-    stop : float
+    stop : float, default 1
         End point of the linspace
-        Default: 1
-    num : float
+    num : float, default 100
         Number of value in the linspace
-        Default: 100
-    endpoint : bool
+    endpoint : bool, default True
         If True, stop is the last sample. Otherwise, it is not included
-        Default: True
     """
 
     start: float = 0

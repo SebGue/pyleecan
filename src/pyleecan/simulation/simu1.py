@@ -19,21 +19,16 @@ class Simu1(Simulation):
 
     Attributes
     ----------
-    elec : Electrical or None
+    elec : Electrical or None, default None
         Electrical module
-        Default: None
-    mag : Magnetics or None
+    mag : Magnetics or None, default None
         Magnetic module
-        Default: None
-    struct : Structural or None
+    struct : Structural or None, default None
         Structural module
-        Default: None
-    force : Force or None
+    force : Force or None, default None
         Force moduale
-        Default: None
-    loss : Loss or None
+    loss : Loss or None, default None
         Loss moduale
-        Default: None
     """
 
     elec: Electrical | None = None

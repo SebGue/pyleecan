@@ -13,60 +13,42 @@ class ImportGenPWM(ImportMatrix):
 
     Attributes
     ----------
-    fs : float
+    fs : float, unit Hz, default 96000, minimum 0
         sample frequency
-        Unit: Hz; Default: 96000; Minimum: 0
-    duration : float
+    duration : float, unit s, default 10, minimum 0
         duration
-        Unit: s; Default: 10; Minimum: 0
-    f : float
+    f : float, unit Hz, default 50, minimum 0
         fundamental frequency
-        Unit: Hz; Default: 50; Minimum: 0
-    fmax : float
+    fmax : float, unit Hz, default 0, minimum 0
         maximal fundamental frequency
-        Unit: Hz; Default: 0; Minimum: 0
-    fmode : int
+    fmode : int, default 0, minimum 0
         speed mode: 0: Fixed speed, 1: Variable speed
-        Default: 0; Minimum: 0
-    fswimode : int
+    fswimode : int, default 0
         switch mode: 0:Fixed fswi, 1:Variable fswi
-        Default: 0
-    fswi : float
+    fswi : float, unit Hz, default 1000
         switching frequency
-        Unit: Hz; Default: 1000
-    fswi_max : float
+    fswi_max : float, unit Hz, default 3000
         maximal switching frequency
-        Unit: Hz; Default: 3000
-    typePWM : int
+    typePWM : int, default 8
         0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM
-        Default: 8
-    Vdc1 : float or None
+    Vdc1 : float or None, unit V, default 2
         DC BUS voltage
-        Unit: V; Default: 2
-    U0 : float or None
+    U0 : float or None, unit V, default None
         reference voltage amplitude (rms)
-        Unit: V; Default: None
-    type_carrier : int
+    type_carrier : int, default 0
         1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier
-        Default: 0
-    var_amp : int
+    var_amp : int, unit %, default 20
         percentage of variation of carrier amplitude
-        Unit: %; Default: 20
-    qs : int
+    qs : int, default 3
         number of phase
-        Default: 3
-    is_star : bool
+    is_star : bool, default True
         True if star coupling, False if triangle coupling
-        Default: True
-    phase_dir : int
+    phase_dir : int, default -1, minimum -1, maximum 1
         Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
-        Default: -1; Minimum: -1; Maximum: 1
-    current_dir : int
+    current_dir : int, default -1, minimum -1, maximum 1
         Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
-        Default: -1; Minimum: -1; Maximum: 1
-    Phi0 : float or None
+    Phi0 : float or None, default 0
         reference voltage phase (rad)
-        Default: 0
     """
 
     fs: float = Field(default=96000, ge=0, json_schema_extra={"unit": "Hz"})

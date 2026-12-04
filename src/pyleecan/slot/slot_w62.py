@@ -50,30 +50,22 @@ class SlotW62(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, default 0.314, minimum 0
         Pole bottom width
-        Unit: m; Default: 0.314; Minimum: 0
-    W1 : float
+    W1 : float, unit m, default 0.02, minimum 0
         Pole top width
-        Unit: m; Default: 0.02; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0.003, minimum 0
         Pole bottom height
-        Unit: m; Default: 0.003; Minimum: 0
-    H1 : float
+    H1 : float, unit m, default 0.05, minimum 0
         Pole top height
-        Unit: m; Default: 0.05; Minimum: 0
-    W2 : float
+    W2 : float, unit m, default 0.0, minimum 0
         Width Ploe
-        Unit: m; Default: 0.0; Minimum: 0
-    H2 : float
+    H2 : float, unit m, default 0.0, minimum 0
         Heigh Ploe
-        Unit: m; Default: 0.0; Minimum: 0
-    W3 : float
+    W3 : float, unit m, default 0.0, minimum 0
         Distance Ploe-coil
-        Unit: m; Default: 0.0; Minimum: 0
-    H3 : float
+    H3 : float, unit m, default 0.0, minimum 0
         Top Distance Ploe-coil
-        Unit: m; Default: 0.0; Minimum: 0
     """
 
     W0: float = Field(default=0.314, ge=0, json_schema_extra={"unit": "m"})

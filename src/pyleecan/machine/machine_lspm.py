@@ -13,12 +13,10 @@ class MachineLSPM(MachineSync):
 
     Attributes
     ----------
-    rotor : LamSquirrelCageMag
+    rotor : LamSquirrelCageMag, default LamSquirrelCageMag()
         Machine's Rotor
-        Default: LamSquirrelCageMag()
-    stator : LamSlotWind
+    stator : LamSlotWind, default LamSlotWind()
         Machine's Stator
-        Default: LamSlotWind()
     """
 
     rotor: LamSquirrelCageMag = Field(default_factory=lambda: LamSquirrelCageMag())

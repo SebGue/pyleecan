@@ -16,21 +16,16 @@ class UseCaseResult(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name of the use case
-        Default: ""
-    fidelity : {'full', 'fast'}
+    fidelity : {'full', 'fast'}, default "full"
         Fidelity of the run ("full", "fast")
-        Default: "full"
-    output : Output or None
+    output : Output or None, default None
         Output of the simulation (an XOutput for several operating points, a LUTdq for a look-up table)
-        Default: None
-    values : dict
+    values : dict, default {}
         Values asked, by name (numbers, arrays, objects)
-        Default: {}
-    references : [Reference]
+    references : [Reference], default []
         Expected values of the fidelity of the run
-        Default: []
     """
 
     name: str = ""

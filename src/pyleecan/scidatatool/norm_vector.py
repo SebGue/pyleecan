@@ -18,9 +18,8 @@ class NormVector(Normalization):
 
     Attributes
     ----------
-    vector : ndarray or None
+    vector : ndarray or None, default None
         vector to replace axis values
-        Default: None
     """
 
     vector: NDArray | None = None

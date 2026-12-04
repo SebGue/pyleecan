@@ -27,30 +27,22 @@ class InputVoltage(Input):
 
     Attributes
     ----------
-    rot_dir : int or None
+    rot_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    angle_rotor_initial : float or None
+    angle_rotor_initial : float or None, default 0
         Initial angular position of the rotor at t=0
-        Default: 0
-    PWM : ImportGenPWM or None
+    PWM : ImportGenPWM or None, default None
         Object to generate PWM signal
-        Default: None
-    phase_dir : int or None
+    phase_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the stator phase (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    current_dir : int or None
+    current_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    is_periodicity_t : bool
+    is_periodicity_t : bool, default False
         True to compute voltage/currents only on one time periodicity (use periodicities defined in axes_dict[time])
-        Default: False
-    is_periodicity_a : bool
+    is_periodicity_a : bool, default False
         True to compute voltage/currents only on one angle periodicity (use periodicities defined in axes_dict[angle])
-        Default: False
-    is_generator : bool
+    is_generator : bool, default False
         True if machine is used as a generator
-        Default: False
     """
 
     rot_dir: int | None = Field(default=None, ge=-1, le=1)

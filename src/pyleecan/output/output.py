@@ -40,36 +40,26 @@ class Output(PyleecanModel):
 
     Attributes
     ----------
-    simu : Simulation
+    simu : Simulation, default Simulation()
         Simulation object that generated the Output
-        Default: Simulation()
-    path_result : str
+    path_result : str, default ""
         Path to the folder to same the results
-        Default: ""
-    geo : OutGeo
+    geo : OutGeo, default OutGeo()
         Geometry output
-        Default: OutGeo()
-    elec : OutElec
+    elec : OutElec, default OutElec()
         Electrical module output
-        Default: OutElec()
-    mag : OutMag
+    mag : OutMag, default OutMag()
         Magnetic module output
-        Default: OutMag()
-    struct : OutStruct
+    struct : OutStruct, default OutStruct()
         Structural module output
-        Default: OutStruct()
-    post : OutPost
+    post : OutPost, default OutPost()
         Post-Processing settings
-        Default: OutPost()
-    logger_name : str
+    logger_name : str, default "Pyleecan.Output"
         Name of the logger to use
-        Default: "Pyleecan.Output"
-    force : OutForce
+    force : OutForce, default OutForce()
         Force module output
-        Default: OutForce()
-    loss : OutLoss
+    loss : OutLoss, default OutLoss()
         Loss module output
-        Default: OutLoss()
     """
 
     COLOR_MAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")

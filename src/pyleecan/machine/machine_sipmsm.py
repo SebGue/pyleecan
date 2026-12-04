@@ -19,12 +19,10 @@ class MachineSIPMSM(MachineSync):
 
     Attributes
     ----------
-    rotor : LamSlotM
+    rotor : LamSlotM, default LamSlotM()
         Machine's Rotor
-        Default: LamSlotM()
-    stator : Lamination
+    stator : Lamination, default Lamination()
         Machine's Stator
-        Default: Lamination()
     """
 
     rotor: LamSlotM = Field(default_factory=lambda: LamSlotM())

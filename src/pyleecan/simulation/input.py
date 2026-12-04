@@ -36,27 +36,20 @@ class Input(PyleecanModel):
 
     Attributes
     ----------
-    time : ImportMatrix or None
+    time : ImportMatrix or None, unit s, default None
         Electrical time vector (no symmetry) to import
-        Unit: s; Default: None
-    angle : ImportMatrix or None
+    angle : ImportMatrix or None, unit rad, default None
         Electrical position vector (no symmetry) to import
-        Unit: rad; Default: None
-    Nt_tot : int
+    Nt_tot : int, default 2048, minimum 1
         Time discretization
-        Default: 2048; Minimum: 1
-    Nrev : float or None
+    Nrev : float or None, default None, minimum 0
         Number of rotor revolution (to compute the final time)
-        Default: None; Minimum: 0
-    Na_tot : int
+    Na_tot : int, default 2048, minimum 1
         Angular discretization
-        Default: 2048; Minimum: 1
-    OP : OP or None
+    OP : OP or None, default None
         Operating Point
-        Default: None
-    t_final : float or None
+    t_final : float or None, default None
         To enforce final time
-        Default: None
     """
 
     time: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "s"})

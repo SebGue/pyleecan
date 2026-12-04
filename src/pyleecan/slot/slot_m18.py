@@ -44,9 +44,8 @@ class SlotM18(Slot):
 
     Attributes
     ----------
-    H0 : float
+    H0 : float, unit m, default 0.001, minimum 0
         Magnet Height
-        Unit: m; Default: 0.001; Minimum: 0
     """
 
     H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})

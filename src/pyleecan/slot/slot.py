@@ -43,15 +43,12 @@ class Slot(PyleecanModel):
 
     Attributes
     ----------
-    Zs : int
+    Zs : int, default 36, minimum 0
         slot number
-        Default: 36; Minimum: 0
-    wedge_mat : Material or None
+    wedge_mat : Material or None, default None
         Material for the wedge, if None no wedge
-        Default: None
-    is_bore : bool
+    is_bore : bool, default True
         True if the Slot is on the bore radius, False for yoke
-        Default: True
     """
 
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR")

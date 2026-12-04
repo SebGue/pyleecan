@@ -13,9 +13,8 @@ class VarParam(VarSimu):
 
     Attributes
     ----------
-    paramexplorer_list : [ParamExplorer]
+    paramexplorer_list : [ParamExplorer], default []
         List containing ParamSetter to define every simulation
-        Default: []
     """
 
     NAME: ClassVar = "Parameter Sweep"

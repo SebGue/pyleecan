@@ -32,9 +32,8 @@ class LamSlotMag(LamSlotM):
 
     Attributes
     ----------
-    magnet : Magnet or None
+    magnet : Magnet or None, default Magnet()
         Magnet of the lamination
-        Default: Magnet()
     """
 
     magnet: Magnet | None = Field(default_factory=lambda: import_class("Magnet")())

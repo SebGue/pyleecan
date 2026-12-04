@@ -28,15 +28,12 @@ class ElmerResultsVTU(Elmer):
 
     Attributes
     ----------
-    label : str
+    label : str, default "ElmerResults"
         Label of the resulting meshsolution
-        Default: "ElmerResults"
-    file_path : str
+    file_path : str, default ""
         Filename of the results VTU data file
-        Default: ""
-    store_dict : dict
+    store_dict : dict, default {}
         Dict containing the data names to store
-        Default: {}
     """
 
     label: str = "ElmerResults"

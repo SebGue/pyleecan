@@ -11,24 +11,18 @@ class ImportGenToothSaw(ImportMatrix):
 
     Attributes
     ----------
-    type_signal : int
+    type_signal : int, default 0, minimum 0, maximum 2
         0: Forward toothsaw, 1: Backwards toothsaw, 2: symmetrical toothsaw
-        Default: 0; Minimum: 0; Maximum: 2
-    f : float
+    f : float, unit Hz, default 100, minimum 0
         Frequency of the signal to generate
-        Unit: Hz; Default: 100; Minimum: 0
-    A : float
+    A : float, default 1
         Amplitude of the signal to generate
-        Default: 1
-    N : int
+    N : int, default 1024, minimum 0
         Length of the signal to generate
-        Default: 1024; Minimum: 0
-    Tf : float
+    Tf : float, unit s, default 1, minimum 0
         End time of the signal generation
-        Unit: s; Default: 1; Minimum: 0
-    Dt : float
+    Dt : float, unit s, default 0
         Time offset
-        Unit: s; Default: 0
     """
 
     type_signal: int = Field(default=0, ge=0, le=2)

@@ -33,12 +33,10 @@ class BoreFlower(Bore):
 
     Attributes
     ----------
-    N : int
+    N : int, default 8, minimum 0
         Number of flower arc
-        Default: 8; Minimum: 0
-    Rarc : float
+    Rarc : float, unit m, default 0.01, minimum 0
         Radius of the flower arc
-        Unit: m; Default: 0.01; Minimum: 0
     """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")

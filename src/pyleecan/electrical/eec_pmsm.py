@@ -28,30 +28,22 @@ class EEC_PMSM(EEC):
 
     Attributes
     ----------
-    Ld : float or None
+    Ld : float or None, unit H, default None
         Stator winding secant inductance along d-axis
-        Unit: H; Default: None
-    Lq : float or None
+    Lq : float or None, unit H, default None
         Stator winding secant inductance along q-axis
-        Unit: H; Default: None
-    Phid : float or None
+    Phid : float or None, unit Wb, default None
         Stator winding flux along d-axis
-        Unit: Wb; Default: None
-    Phiq : float or None
+    Phiq : float or None, unit Wb, default None
         Stator winding flux along q-axis
-        Unit: Wb; Default: None
-    Phid_mag : float or None
+    Phid_mag : float or None, unit Wb, default None
         Stator winding flux along d-axis in open-circuit (rotor flux linkage)
-        Unit: Wb; Default: None
-    Phiq_mag : float or None
+    Phiq_mag : float or None, unit Wb, default None
         Stator winding flux along q-axis in open-circuit (rotor flux linkage)
-        Unit: Wb; Default: None
-    Ld_inc : float or None
+    Ld_inc : float or None, unit H, default None
         Stator winding incremental inductance along d-axis
-        Unit: H; Default: None
-    Lq_inc : float or None
+    Lq_inc : float or None, unit H, default None
         Stator winding incremental inductance along q-axis
-        Unit: H; Default: None
     """
 
     Ld: float | None = Field(default=None, json_schema_extra={"unit": "H"})

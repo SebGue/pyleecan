@@ -8,12 +8,10 @@ class OptiConstraint(DataKeeper):
 
     Attributes
     ----------
-    type_const : str
+    type_const : str, default "<="
         Type of comparison ( "==", "<=", ">=", "<",">")
-        Default: "<="
-    value : float
+    value : float, default 0
         Value to compare
-        Default: 0
     """
 
     type_const: str = "<="

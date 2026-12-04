@@ -16,15 +16,12 @@ class BoreUD(Bore):
 
     Attributes
     ----------
-    line_list : [Line]
+    line_list : [Line], default []
         List of line to draw the full bore
-        Default: []
-    sym : int
+    sym : int, default 1, minimum 1
         Symmetry factor (1= full machine, 2= half of the machine...)
-        Default: 1; Minimum: 1
-    name : str
+    name : str, default ""
         Name of the bore (for save)
-        Default: ""
     """
 
     line_list: list[Line] = Field(default_factory=list)

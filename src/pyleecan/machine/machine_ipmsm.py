@@ -15,12 +15,10 @@ class MachineIPMSM(MachineSync):
 
     Attributes
     ----------
-    rotor : LamH
+    rotor : LamH, default LamH()
         Machine's Rotor
-        Default: LamH()
-    stator : Lamination
+    stator : Lamination, default Lamination()
         Machine's Stator
-        Default: Lamination()
     """
 
     rotor: LamH = Field(default_factory=lambda: LamH())

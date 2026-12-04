@@ -10,9 +10,8 @@ class OutMagElmer(OutInternal):
 
     Attributes
     ----------
-    FEA_dict : dict or None
+    FEA_dict : dict or None, default None
         dictionary containing the main FEA parameters
-        Default: None
     """
 
     FEA_dict: dict[int | str, Any] | None = None

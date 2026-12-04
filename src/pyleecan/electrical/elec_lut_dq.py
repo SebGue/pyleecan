@@ -24,45 +24,32 @@ class ElecLUTdq(Electrical):
 
     Attributes
     ----------
-    n_interp : int
+    n_interp : int, default 10, minimum 1
         Number of id values used for interpolation
-        Default: 10; Minimum: 1
-    Id_min : float or None
+    Id_min : float or None, unit Arms, default None
         Minimum Id for LUT calculation
-        Unit: Arms; Default: None
-    Id_max : float or None
+    Id_max : float or None, unit Arms, default None
         Maximum Id for LUT calculation
-        Unit: Arms; Default: None
-    Iq_min : float or None
+    Iq_min : float or None, unit Arms, default None
         Minimum Iq for LUT calculation
-        Unit: Arms; Default: None
-    Iq_max : float or None
+    Iq_max : float or None, unit Arms, default None
         Maximum Iq for LUT calculation
-        Unit: Arms; Default: None
-    n_Id : int
+    n_Id : int, default 1
         Number of Id for LUT calculation
-        Default: 1
-    n_Iq : int
+    n_Iq : int, default 1
         Number of Iq for LUT calculation
-        Default: 1
-    LUT_simu : Simulation or None
+    LUT_simu : Simulation or None, default None
         Simulation object to run for LUT calculation
-        Default: None
-    is_grid_dq : bool
+    is_grid_dq : bool, default True
         True to build a n_Id*n_Iq grid, otherwise calculate n_Id+n_Iq simulations and extrapolate to the dq plane
-        Default: True
-    Urms_max : float or None
+    Urms_max : float or None, unit Vrms, default None, minimum 0
         Maximum rms phase voltage
-        Unit: Vrms; Default: None; Minimum: 0
-    Jrms_max : float or None
+    Jrms_max : float or None, unit A/m2, default None, minimum 0
         Maximum rms current density in slot
-        Unit: A/m2; Default: None; Minimum: 0
-    Irms_max : float or None
+    Irms_max : float or None, unit A, default None, minimum 0
         Maximum rms phase current
-        Unit: A; Default: None; Minimum: 0
-    load_rate : float
+    load_rate : float, default 1, minimum 0, maximum 1
         Load rate between 0 (no-load) and 1 (full-load) for MTPA calculation
-        Default: 1; Minimum: 0; Maximum: 1
     """
 
     n_interp: int = Field(default=10, ge=1)

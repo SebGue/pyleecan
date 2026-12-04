@@ -17,9 +17,8 @@ class CondType22(Conductor):
 
     Attributes
     ----------
-    Sbar : float
+    Sbar : float, unit m, default 0.01, minimum 0
         Surface of the Slot
-        Unit: m; Default: 0.01; Minimum: 0
     """
 
     Sbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})

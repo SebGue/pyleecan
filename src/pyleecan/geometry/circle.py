@@ -21,15 +21,12 @@ class Circle(Surface):
 
     Attributes
     ----------
-    radius : float
+    radius : float, default 1, minimum 0
         Radius of the circle
-        Default: 1; Minimum: 0
-    center : complex
+    center : complex, default 0j
         center of the Circle
-        Default: 0j
-    prop_dict : dict
+    prop_dict : dict, default {}
         Property dict to apply on the lines
-        Default: {}
     """
 
     radius: float = Field(default=1, ge=0)

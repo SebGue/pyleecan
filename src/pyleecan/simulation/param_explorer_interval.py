@@ -11,21 +11,16 @@ class ParamExplorerInterval(ParamExplorer):
 
     Attributes
     ----------
-    min_value : float
+    min_value : float, default 0
         Minumum value of the interval
-        Default: 0
-    max_value : float
+    max_value : float, default 1
         Maximum value of the interval
-        Default: 1
-    N : int
+    N : int, default 4, minimum 2
         Number of value to take in the interval
-        Default: 4; Minimum: 2
-    type_value_gen : int
+    type_value_gen : int, default 0, minimum 0, maximum 1
         How to generate the value list. 0: linspace, 1: random (Not available yet)
-        Default: 0; Minimum: 0; Maximum: 1
-    type_value : int
+    type_value : int, default 0, minimum 0, maximum 1
         Type of the value: 0:float, 1:int
-        Default: 0; Minimum: 0; Maximum: 1
     """
 
     min_value: float = 0

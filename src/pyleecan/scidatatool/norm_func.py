@@ -14,9 +14,8 @@ class NormFunc(Normalization):
 
     Attributes
     ----------
-    function : function or None
+    function : function or None, default None
         function to apply
-        Default: None
     """
 
     function: Callable[..., Any] | None = None

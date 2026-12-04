@@ -16,15 +16,12 @@ class RuleEquation(Rule):
 
     Attributes
     ----------
-    param : list or None
+    param : list or None, default None
         dict all parameters
-        Default: None
-    equation : str or None
+    equation : str or None, default None
         conversion paramter to pyleecan (Y are always on other side
-        Default: None
-    file_name : str or None
+    file_name : str or None, default None
         use just to debug, give name of file
-        Default: None
     """
 
     param: list[Any] | None = None

@@ -14,21 +14,16 @@ class ParamExplorer(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Parameter name
-        Default: ""
-    symbol : str
+    symbol : str, default ""
         Parameter symbol
-        Default: ""
-    unit : str
+    unit : str, default ""
         Parameter unit
-        Default: ""
-    setter : function or None
+    setter : function or None, default None
         Function that takes a Simulation and a value in argument and modifiers the simulation
-        Default: None
-    getter : function or None
+    getter : function or None, default None
         Function to return the reference value (simulation as argument)
-        Default: None
     """
 
     name: str = ""

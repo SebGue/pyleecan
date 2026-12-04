@@ -17,24 +17,18 @@ class ImportMatrixXls(ImportMatrix):
 
     Attributes
     ----------
-    file_path : str
+    file_path : str, default ""
         Path of the file to load
-        Default: ""
-    sheet : str
+    sheet : str, default ""
         Name of the sheet to load
-        Default: ""
-    skiprows : int
+    skiprows : int, default 0, minimum 0
         To skip some rows in the file (header)
-        Default: 0; Minimum: 0
-    usecols : str or None
+    usecols : str or None, default None
         list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")
-        Default: None
-    axes_colrows : dict or None
+    axes_colrows : dict or None, default None
         To read axes in first line/column
-        Default: None
-    is_allsheets : bool
+    is_allsheets : bool, default False
         To read all sheets in a 3D matrix
-        Default: False
     """
 
     file_path: str = ""

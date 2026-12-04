@@ -44,27 +44,20 @@ class SlotW21(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, default 0.003, minimum 0
         Slot isthmus width.
-        Unit: m; Default: 0.003; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0.003, minimum 0
         Slot isthmus height.
-        Unit: m; Default: 0.003; Minimum: 0
-    H1 : float
+    H1 : float, unit m/rad, default 0, minimum 0
         height or angle (See Schematics)
-        Unit: m/rad; Default: 0; Minimum: 0
-    H1_is_rad : bool
+    H1_is_rad : bool, default False
         H1 unit, False for m, True for rad
-        Default: False
-    W1 : float
+    W1 : float, unit m, default 0.013, minimum 0
         Slot top width.
-        Unit: m; Default: 0.013; Minimum: 0
-    H2 : float
+    H2 : float, unit m, default 0.02, minimum 0
         Slot height below wedge
-        Unit: m; Default: 0.02; Minimum: 0
-    W2 : float
+    W2 : float, unit m, default 0.01, minimum 0
         Slot bottom width.
-        Unit: m; Default: 0.01; Minimum: 0
     """
 
     W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})

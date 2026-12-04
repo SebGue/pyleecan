@@ -12,54 +12,38 @@ class OutGeo(PyleecanModel):
 
     Attributes
     ----------
-    stator : OutGeoLam or None
+    stator : OutGeoLam or None, default None
         Geometry output of the stator
-        Default: None
-    rotor : OutGeoLam or None
+    rotor : OutGeoLam or None, default None
         Geometry output of the rotor
-        Default: None
-    Wgap_mec : float or None
+    Wgap_mec : float or None, unit m, default None
         mechanical airgap width (minimal distance between the lamination including magnet)
-        Unit: m; Default: None
-    Wgap_mag : float or None
+    Wgap_mag : float or None, unit m, default None
         the magnetic airgap width (distance beetween the two Laminations bore radius)
-        Unit: m; Default: None
-    Rgap_mec : float or None
+    Rgap_mec : float or None, unit m, default None
         radius of the center of the mecanical airgap
-        Unit: m; Default: None
-    Lgap : float or None
+    Lgap : float or None, unit m, default None
         Airgap active length
-        Unit: m; Default: None
-    logger_name : str
+    logger_name : str, default "Pyleecan.OutGeo"
         Name of the logger to use
-        Default: "Pyleecan.OutGeo"
-    angle_rotor_initial : float or None
+    angle_rotor_initial : float or None, unit rad, default None
         Difference between the d axis angle of the stator and the rotor
-        Unit: rad; Default: None
-    rot_dir : int or None
+    rot_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    per_a : int or None
+    per_a : int or None, default None
         Number of spatial periodicities of the machine
-        Default: None
-    is_antiper_a : bool or None
+    is_antiper_a : bool or None, default None
         True if an spatial anti-periodicity is possible after the periodicities
-        Default: None
-    per_t_S : int or None
+    per_t_S : int or None, default None
         Number of time periodicities of the machine in static referential
-        Default: None
-    is_antiper_t_S : bool or None
+    is_antiper_t_S : bool or None, default None
         True if an time anti-periodicity is possible after the periodicities in static referential
-        Default: None
-    axes_dict : {Data} or None
+    axes_dict : {Data} or None, default None
         Dict containing axes data without periodicities used for plots and to have simulation full time/angle vectors
-        Default: None
-    per_t_R : int or None
+    per_t_R : int or None, default None
         Number of time periodicities of the machine in rotating referential
-        Default: None
-    is_antiper_t_R : bool or None
+    is_antiper_t_R : bool or None, default None
         True if an time anti-periodicity is possible after the periodicities in rotating referential
-        Default: None
     """
 
     stator: OutGeoLam | None = None

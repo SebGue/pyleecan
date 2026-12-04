@@ -17,15 +17,12 @@ class ImportVectorField(PyleecanModel):
 
     Attributes
     ----------
-    components : {ImportData}
+    components : {ImportData}, default {}
         Dict of components (e.g. {"radial": ImportData})
-        Default: {}
-    name : str
+    name : str, default ""
         Name of the vector field
-        Default: ""
-    symbol : str
+    symbol : str, default ""
         Symbol of the vector field
-        Default: ""
     """
 
     components: dict[str, ImportData] = Field(default_factory=dict)

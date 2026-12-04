@@ -45,12 +45,10 @@ class SlotM18_2(Slot):
 
     Attributes
     ----------
-    H0_bore : float
+    H0_bore : float, unit m, default 0.001, minimum 0
         Height of the magnet near the bore
-        Unit: m; Default: 0.001; Minimum: 0
-    H0_gap : float
+    H0_gap : float, unit m, default 0.001, minimum 0
         Height of the magnet near the airgap
-        Unit: m; Default: 0.001; Minimum: 0
     """
 
     H0_bore: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})

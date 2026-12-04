@@ -8,12 +8,10 @@ class OutPost(PyleecanModel):
 
     Attributes
     ----------
-    legend_name : str
+    legend_name : str, default ""
         Name to use in the legend in case of comparison
-        Default: ""
-    line_color : str
+    line_color : str, default ""
         Color to use in case of comparison
-        Default: ""
     """
 
     legend_name: str = ""

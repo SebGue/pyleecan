@@ -13,15 +13,12 @@ class DXFImport(PyleecanModel):
 
     Attributes
     ----------
-    file_path : str
+    file_path : str, default ""
         Path to the DXF file to import
-        Default: ""
-    surf_dict : dict
+    surf_dict : dict, default {}
         dictionary to assign the surfaces: key=complex reference point coordinate, value=label of the surface
-        Default: {}
-    BC_list : list
+    BC_list : list, default []
         List of tuple to apply boundary conditions (complex reference point coordinate, is_arc, label of the BC to apply)
-        Default: []
     """
 
     file_path: str = ""

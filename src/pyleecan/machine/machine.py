@@ -58,24 +58,18 @@ class Machine(PyleecanModel):
 
     Attributes
     ----------
-    frame : Frame or None
+    frame : Frame or None, default Frame()
         Machine's Frame
-        Default: Frame()
-    shaft : Shaft or None
+    shaft : Shaft or None, default Shaft()
         Machine's Shaft
-        Default: Shaft()
-    name : str
+    name : str, default "default_machine"
         Name of the machine
-        Default: "default_machine"
-    desc : str
+    desc : str, default ""
         Machine description
-        Default: ""
-    type_machine : int
+    type_machine : int, default 1
         Integer to store the machine type (for the GUI, should be replaced by a test of the object type)
-        Default: 1
-    logger_name : str
+    logger_name : str, default "Pyleecan.Machine"
         Name of the logger to use
-        Default: "Pyleecan.Machine"
     """
 
     PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")

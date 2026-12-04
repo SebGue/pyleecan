@@ -43,12 +43,10 @@ class SlotW24(Slot):
 
     Attributes
     ----------
-    W3 : float
+    W3 : float, unit m, default 0.003, minimum 0
         Teeth width
-        Unit: m; Default: 0.003; Minimum: 0
-    H2 : float
+    H2 : float, unit m, default 0.003, minimum 0
         Slot height
-        Unit: m; Default: 0.003; Minimum: 0
     """
 
     W3: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})

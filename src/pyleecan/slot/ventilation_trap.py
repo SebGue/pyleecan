@@ -40,18 +40,14 @@ class VentilationTrap(Hole):
 
     Attributes
     ----------
-    D0 : float
+    D0 : float, unit m, default 1, minimum 0
         Hole height
-        Unit: m; Default: 1; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 1, minimum 0
         Radius of the hole bottom
-        Unit: m; Default: 1; Minimum: 0
-    W1 : float
+    W1 : float, unit m, default 1, minimum 0
         Hole small basis
-        Unit: m; Default: 1; Minimum: 0
-    W2 : float
+    W2 : float, unit m, default 1, minimum 0
         Hole large basis
-        Unit: m; Default: 1; Minimum: 0
     """
 
     D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})

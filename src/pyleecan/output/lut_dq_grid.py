@@ -17,39 +17,28 @@ class LUTdqGrid(LUTdq):
 
     Attributes
     ----------
-    Id : ndarray or None
+    Id : ndarray or None, unit Arms, default None
         d-axis RMS currents of the grid, increasing (Nd,)
-        Unit: Arms; Default: None
-    Iq : ndarray or None
+    Iq : ndarray or None, unit Arms, default None
         q-axis RMS currents of the grid, increasing (Nq,)
-        Unit: Arms; Default: None
-    phid : ndarray or None
+    phid : ndarray or None, unit Wbrms, default None
         d-axis flux linkage, magnets included (Nd, Nq)
-        Unit: Wbrms; Default: None
-    phiq : ndarray or None
+    phiq : ndarray or None, unit Wbrms, default None
         q-axis flux linkage (Nd, Nq)
-        Unit: Wbrms; Default: None
-    phidm : float or None
+    phidm : float or None, unit Wbrms, default None
         d-axis flux linkage of the magnets (open circuit)
-        Unit: Wbrms; Default: None
-    Lds : ndarray or None
+    Lds : ndarray or None, unit H, default None
         d-axis secant inductance, (phid - phidm) / Id (Nd, Nq)
-        Unit: H; Default: None
-    Lqs : ndarray or None
+    Lqs : ndarray or None, unit H, default None
         q-axis secant inductance, phiq / Iq (Nd, Nq)
-        Unit: H; Default: None
-    Ldi : ndarray or None
+    Ldi : ndarray or None, unit H, default None
         d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq)
-        Unit: H; Default: None
-    Lqi : ndarray or None
+    Lqi : ndarray or None, unit H, default None
         q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq)
-        Unit: H; Default: None
-    Tem_av : ndarray or None
+    Tem_av : ndarray or None, unit N.m, default None
         Average electromagnetic torque (Nd, Nq)
-        Unit: N.m; Default: None
-    Tem_rip_pp : ndarray or None
+    Tem_rip_pp : ndarray or None, unit N.m, default None
         Peak to peak torque ripple (Nd, Nq)
-        Unit: N.m; Default: None
     """
 
     GRID_QUANTITIES: ClassVar[tuple[str, ...]] = (

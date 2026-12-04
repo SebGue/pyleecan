@@ -16,33 +16,24 @@ class Material(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default "Material"
         name of the material
-        Default: "Material"
-    is_isotropic : bool
+    is_isotropic : bool, default False
         If Isotropic, uniformity in all orientations
-        Default: False
-    elec : MatElectrical
+    elec : MatElectrical, default MatElectrical()
         Electrical properties of the material
-        Default: MatElectrical()
-    mag : MatMagnetics or None
+    mag : MatMagnetics or None, default MatMagnetics()
         Magnetic properties of the material
-        Default: MatMagnetics()
-    struct : MatStructural
+    struct : MatStructural, default MatStructural()
         Structural properties of the material
-        Default: MatStructural()
-    HT : MatHT
+    HT : MatHT, default MatHT()
         Heat Transfer properties of the material
-        Default: MatHT()
-    eco : MatEconomical
+    eco : MatEconomical, default MatEconomical()
         Economical properties of the material
-        Default: MatEconomical()
-    desc : str
+    desc : str, default "Material description"
         material description
-        Default: "Material description"
-    path : str
+    path : str, default ""
         Path to the material file
-        Default: ""
     """
 
     name: str = "Material"

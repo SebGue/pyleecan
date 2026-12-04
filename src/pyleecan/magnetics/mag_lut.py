@@ -27,9 +27,8 @@ class MagLUT(Magnetics):
 
     Attributes
     ----------
-    LUT_enforced : LUT or None
+    LUT_enforced : LUT or None, default None
         Look-up table with the outputs of its simulations (computed with ``is_keep_all_output=True``)
-        Default: None
     """
 
     MESH_QUANTITIES: ClassVar[tuple[str, ...]] = ("B", "A_z^{element}")

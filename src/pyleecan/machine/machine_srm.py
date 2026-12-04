@@ -13,12 +13,10 @@ class MachineSRM(MachineSync):
 
     Attributes
     ----------
-    rotor : LamSlot
+    rotor : LamSlot, default LamSlot()
         Machine's Rotor
-        Default: LamSlot()
-    stator : LamSlotWind
+    stator : LamSlotWind, default LamSlotWind()
         Machine's Stator
-        Default: LamSlotWind()
     """
 
     rotor: LamSlot = Field(default_factory=lambda: LamSlot())

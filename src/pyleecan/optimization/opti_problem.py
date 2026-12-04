@@ -17,27 +17,20 @@ class OptiProblem(PyleecanModel):
 
     Attributes
     ----------
-    simu : Simulation
+    simu : Simulation, default Simulation()
         Default simulation
-        Default: Simulation()
-    design_var : [OptiDesignVar]
+    design_var : [OptiDesignVar], default []
         List of design variables
-        Default: []
-    obj_func : [OptiObjective]
+    obj_func : [OptiObjective], default []
         List of objective functions
-        Default: []
-    eval_func : function or None
+    eval_func : function or None, default None
         Function to evaluate before computing obj function and constraints
-        Default: None
-    constraint : [OptiConstraint]
+    constraint : [OptiConstraint], default []
         List containing the constraints
-        Default: []
-    preprocessing : function or None
+    preprocessing : function or None, default None
         Function to execute a preprocessing on the simulation right before it is run.
-        Default: None
-    datakeeper_list : [DataKeeper]
+    datakeeper_list : [DataKeeper], default []
         List of DataKeepers to run on every output
-        Default: []
     """
 
     simu: Simulation = Field(default_factory=lambda: Simulation())

@@ -24,24 +24,18 @@ class Loss(PyleecanModel):
 
     Attributes
     ----------
-    logger_name : str
+    logger_name : str, default "Pyleecan.Loss"
         Name of the logger to use
-        Default: "Pyleecan.Loss"
-    model_dict : {LossModel} or None
+    model_dict : {LossModel} or None, default None
         Dict of loss model whose key is a lamination and value is the associated loss model (alternative to model_index/model_list)
-        Default: None
-    Tsta : float
+    Tsta : float, unit deg Celsius, default 20
         Average stator temperature for Loss calculation
-        Unit: deg Celsius; Default: 20
-    Trot : float
+    Trot : float, unit deg Celsius, default 20
         Average rotor temperature for Loss calculation
-        Unit: deg Celsius; Default: 20
-    is_get_meshsolution : bool
+    is_get_meshsolution : bool, default False
         True to save loss density map as meshsolution
-        Default: False
-    is_clean_magmesh : bool
+    is_clean_magmesh : bool, default False
         True to clean meshsolution from OutMag after loss calculation
-        Default: False
     """
 
     logger_name: str = "Pyleecan.Loss"

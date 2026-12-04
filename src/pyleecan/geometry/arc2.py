@@ -19,15 +19,12 @@ class Arc2(Arc):
 
     Attributes
     ----------
-    begin : complex
+    begin : complex, default 0j
         begin point of the arc
-        Default: 0j
-    center : complex
+    center : complex, default 0j
         center of the arc
-        Default: 0j
-    angle : float
+    angle : float, unit rad, default 1.57079633, minimum -6.283185308, maximum 6.283185308
         opening angle of the arc
-        Unit: rad; Default: 1.57079633; Minimum: -6.283185308; Maximum: 6.283185308
     """
 
     begin: Complex = 0j

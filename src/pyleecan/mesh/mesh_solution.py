@@ -33,24 +33,18 @@ class MeshSolution(PyleecanModel):
 
     Attributes
     ----------
-    label : str
+    label : str, default ""
         (Optional) Descriptive name of the mesh
-        Default: ""
-    mesh : Mesh
+    mesh : Mesh, default Mesh()
         A Mesh object.
-        Default: Mesh()
-    solution_dict : {Solution}
+    solution_dict : {Solution}, default {}
         A dictionary of Solution objects
-        Default: {}
-    group : dict or None
+    group : dict or None, default None
         Dict sorted by groups name with list of elements indices.
-        Default: None
-    dimension : int
+    dimension : int, default 2, minimum 1, maximum 3
         Dimension of the physical problem
-        Default: 2; Minimum: 1; Maximum: 3
-    path : str or None
+    path : str or None, default None
         Path where the MeshSolution is stored as a file
-        Default: None
     """
 
     COLOR_MAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")

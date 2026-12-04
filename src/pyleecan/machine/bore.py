@@ -26,12 +26,10 @@ class Bore(PyleecanModel):
 
     Attributes
     ----------
-    type_merge_slot : int
+    type_merge_slot : int, default 1, minimum 0, maximum 2
         how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)
-        Default: 1; Minimum: 0; Maximum: 2
-    alpha : float
+    alpha : float, unit rad, default 0
         Angular offset for the bore shape
-        Unit: rad; Default: 0
     """
 
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")

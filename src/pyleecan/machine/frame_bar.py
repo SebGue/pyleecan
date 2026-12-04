@@ -23,12 +23,10 @@ class FrameBar(Frame):
 
     Attributes
     ----------
-    Nbar : int
+    Nbar : int, unit m, default 8, minimum 1
         Number of bars
-        Unit: m; Default: 8; Minimum: 1
-    wbar : float
+    wbar : float, unit m, default 0.01, minimum 0
         Width of bars
-        Unit: m; Default: 0.01; Minimum: 0
     """
 
     Nbar: int = Field(default=8, ge=1, json_schema_extra={"unit": "m"})

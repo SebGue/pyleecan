@@ -20,12 +20,10 @@ class SlotMine(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, default 0.01, minimum 0
         Slot width
-        Unit: m; Default: 0.01; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0.02, minimum 0
         Slot height
-        Unit: m; Default: 0.02; Minimum: 0
     """
 
     W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
@@ -40,8 +38,8 @@ class SlotMine(Slot):
   module; before the class, only what its definition uses.
 - **Fields**: a type and a default (`Field` for the limits and the unit). A field is described in the `Attributes`
   section of the class docstring, not by a docstring below it: the editors, the documentation and the GUI (help
-  texts, also in an executable) read it there. Write the description by hand; the line of the type and the line
-  of the unit, default and limits are written by `uv run python tools/docs/write_attributes.py`, which also adds
+  texts, also in an executable) read it there. Write the description by hand; the line of the name, type, unit,
+  default and limits is written by `uv run python tools/docs/write_attributes.py`, which also adds
   a new field to the section, to be described (`tests/conventions/test_attributes_sections.py`).
 - **Docstrings** in numpy style: one line is enough; a section, when there is one, is complete and matches the
   signature.

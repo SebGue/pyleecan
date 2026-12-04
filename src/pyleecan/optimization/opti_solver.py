@@ -12,18 +12,14 @@ class OptiSolver(PyleecanModel):
 
     Attributes
     ----------
-    problem : OptiProblem
+    problem : OptiProblem, default OptiProblem()
         Problem to solve
-        Default: OptiProblem()
-    xoutput : XOutput
+    xoutput : XOutput, default XOutput()
         Optimization results containing every output
-        Default: XOutput()
-    logger_name : str
+    logger_name : str, default "Pyleecan.OptiSolver"
         Name of the logger to use
-        Default: "Pyleecan.OptiSolver"
-    is_keep_all_output : bool
+    is_keep_all_output : bool, default False
         Boolean to keep every output
-        Default: False
     """
 
     problem: OptiProblem = Field(default_factory=lambda: OptiProblem())

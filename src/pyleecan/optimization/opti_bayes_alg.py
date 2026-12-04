@@ -10,18 +10,14 @@ class OptiBayesAlg(OptiSolver):
 
     Attributes
     ----------
-    nb_iter : int
+    nb_iter : int, default 15, minimum 1
         Number of iterations
-        Default: 15; Minimum: 1
-    nb_start : int
+    nb_start : int, default 300, minimum 1
         Number of starting points
-        Default: 300; Minimum: 1
-    criterion : str
+    criterion : str, default "PI"
         Point selection criteria
-        Default: "PI"
-    kernel : int
+    kernel : int, default 0, minimum 0, maximum 0
         Type of kernel
-        Default: 0; Minimum: 0; Maximum: 0
     """
 
     nb_iter: int = Field(default=15, ge=1)

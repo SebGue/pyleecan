@@ -34,15 +34,12 @@ class Shaft(PyleecanModel):
 
     Attributes
     ----------
-    Lshaft : float or None
+    Lshaft : float or None, unit m, default 0.442, minimum 0
         length of the rotor shaft [m] (used for weight & cost estimation only)
-        Unit: m; Default: 0.442; Minimum: 0
-    mat_type : Material
+    mat_type : Material, default Material()
         Shaft's Material
-        Default: Material()
-    Drsh : float
+    Drsh : float, unit m, default 0.045, minimum 0
         diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses
-        Unit: m; Default: 0.045; Minimum: 0
     """
 
     SHAFT_COLOR: ClassVar = PlotValue("COLOR_DICT", "SHAFT_COLOR")

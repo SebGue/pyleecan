@@ -39,27 +39,20 @@ class SlotW15(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, default 0.0122, minimum 0
         Slot isthmus width.
-        Unit: m; Default: 0.0122; Minimum: 0
-    W3 : float
+    W3 : float, unit m, default 0.0122, minimum 0
         Tooth width
-        Unit: m; Default: 0.0122; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0.001, minimum 0
         Slot isthmus height.
-        Unit: m; Default: 0.001; Minimum: 0
-    H1 : float
+    H1 : float, unit m, default 0.0015, minimum 0
         Slot intermediate height.
-        Unit: m; Default: 0.0015; Minimum: 0
-    H2 : float
+    H2 : float, unit m, default 0.0122, minimum 0
         Slot height
-        Unit: m; Default: 0.0122; Minimum: 0
-    R1 : float
+    R1 : float, unit m, default 0.001, minimum 0
         Top radius
-        Unit: m; Default: 0.001; Minimum: 0
-    R2 : float
+    R2 : float, unit m, default 0.001, minimum 0
         Bottom radius
-        Unit: m; Default: 0.001; Minimum: 0
     """
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})

@@ -10,21 +10,16 @@ class MatHT(PyleecanModel):
 
     Attributes
     ----------
-    lambda_x : float or None
+    lambda_x : float or None, unit W/K, default 1, minimum 0
         thermal conductivity (XY is lamination plane, Z is rotation axis)
-        Unit: W/K; Default: 1; Minimum: 0
-    lambda_y : float or None
+    lambda_y : float or None, unit W/K, default 1, minimum 0
         thermal conductivity (XY is lamination plane, Z is rotation axis)
-        Unit: W/K; Default: 1; Minimum: 0
-    lambda_z : float or None
+    lambda_z : float or None, unit W/K, default 1, minimum 0
         thermal conductivity (XY is lamination plane, Z is rotation axis)
-        Unit: W/K; Default: 1; Minimum: 0
-    Cp : float or None
+    Cp : float or None, unit W/kg/K, default 1, minimum 0
         specific heat capacity
-        Unit: W/kg/K; Default: 1; Minimum: 0
-    alpha : float or None
+    alpha : float or None, default 0, minimum 0
         thermal expansion coefficient
-        Default: 0; Minimum: 0
     """
 
     lambda_x: float | None = Field(default=1, ge=0, json_schema_extra={"unit": "W/K"})

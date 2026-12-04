@@ -33,15 +33,12 @@ class LamSlotMagNS(LamSlotM):
 
     Attributes
     ----------
-    magnet_north : Magnet or None
+    magnet_north : Magnet or None, default Magnet()
         North Magnet of the lamination
-        Default: Magnet()
-    magnet_south : Magnet or None
+    magnet_south : Magnet or None, default Magnet()
         South Magnet of the lamination
-        Default: Magnet()
-    slot_south : Slot
+    slot_south : Slot, default Slot()
         South slot of the lamination
-        Default: Slot()
     """
 
     magnet_north: Magnet | None = Field(

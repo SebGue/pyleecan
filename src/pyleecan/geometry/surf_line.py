@@ -21,9 +21,8 @@ class SurfLine(Surface):
 
     Attributes
     ----------
-    line_list : [Line]
+    line_list : [Line], default []
         List of Lines
-        Default: []
     """
 
     line_list: list[Line] = Field(default_factory=list)

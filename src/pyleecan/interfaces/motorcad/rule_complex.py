@@ -16,15 +16,12 @@ class RuleComplex(Rule):
 
     Attributes
     ----------
-    fct_name : str or None
+    fct_name : str or None, default None
         fonction name to convert
-        Default: None
-    folder : str or None
+    folder : str or None, default None
         name source
-        Default: None
-    param_dict : dict
+    param_dict : dict, default {}
         dict to pass param
-        Default: {}
     """
 
     fct_name: str | None = None

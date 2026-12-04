@@ -32,21 +32,16 @@ class CondType12(Conductor):
 
     Attributes
     ----------
-    Wwire : float
+    Wwire : float, unit m, default 0.015, minimum 0
         cf schematics, single strand diameter without insulation
-        Unit: m; Default: 0.015; Minimum: 0
-    Wins_cond : float or None
+    Wins_cond : float or None, unit m, default 0.015, minimum 0
         (advanced) cf schematics, conductor diameter
-        Unit: m; Default: 0.015; Minimum: 0
-    Nwppc : int
+    Nwppc : int, default 1, minimum 1
         number of strands in parallel per conductor
-        Default: 1; Minimum: 1
-    Wins_wire : float or None
+    Wins_wire : float or None, unit m, default 0, minimum 0
         (advanced) cf schematics, winding strand insulation thickness
-        Unit: m; Default: 0; Minimum: 0
-    Kwoh : float or None
+    Kwoh : float or None, default 0.5, minimum 0
         winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
-        Default: 0.5; Minimum: 0
     """
 
     COND_INS_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 2)

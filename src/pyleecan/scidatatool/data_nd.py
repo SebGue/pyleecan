@@ -87,18 +87,14 @@ class DataND(Data):
 
     Attributes
     ----------
-    axes : [Data] or None
+    axes : [Data] or None, default None
         List of the Data1D objects corresponding to the axes
-        Default: None
-    FTparameters : dict
+    FTparameters : dict, default {}
         Tunable parameters for the Fourier Transforms
-        Default: {}
-    values : ndarray or None
+    values : ndarray or None, default None
         Values of the field
-        Default: None
-    is_real : bool
+    is_real : bool, default True
         To indicate if the signal is real (use only positive frequencies)
-        Default: True
     """
 
     axes: list[Data] | None = None

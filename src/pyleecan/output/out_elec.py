@@ -27,63 +27,44 @@ class OutElec(PyleecanModel):
 
     Attributes
     ----------
-    axes_dict : {Data} or None
+    axes_dict : {Data} or None, default None
         Dict containing axes data used for Electrical
-        Default: None
-    Is : DataND or None
+    Is : DataND or None, unit A, default None
         Stator currents DataTime object
-        Unit: A; Default: None
-    Ir : DataND or None
+    Ir : DataND or None, unit A, default None
         Rotor currents as a function of time (each column correspond to one phase)
-        Unit: A; Default: None
-    logger_name : str
+    logger_name : str, default "pyleecan.Electrical"
         Name of the logger to use
-        Default: "pyleecan.Electrical"
-    Pj_losses : float or None
+    Pj_losses : float or None, unit W, default None
         Electrical Joule losses
-        Unit: W; Default: None
-    Us : DataND or None
+    Us : DataND or None, unit V, default None
         Stator voltage as a function of time (each column correspond to one phase)
-        Unit: V; Default: None
-    internal : OutInternal or None
+    internal : OutInternal or None, default None
         OutInternal object containg outputs related to a specific model
-        Default: None
-    OP : OP or None
+    OP : OP or None, default None
         Operating Point
-        Default: None
-    Pem_av : float or None
+    Pem_av : float or None, unit W, default None
         Average Electromagnetic power
-        Unit: W; Default: None
-    Tem_av : float or None
+    Tem_av : float or None, unit N.m, default None
         Average Electromagnetic torque
-        Unit: N.m; Default: None
-    phase_dir : int or None
+    phase_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    current_dir : int or None
+    current_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    PWM : ImportGenPWM or None
+    PWM : ImportGenPWM or None, default None
         Object to generate PWM signal
-        Default: None
-    eec : EEC or None
+    eec : EEC or None, default None
         Electric Equivalent Circuit used for OP resolution
-        Default: None
-    P_out : float or None
+    P_out : float or None, unit W, default None
         Output power
-        Unit: W; Default: None
-    Jrms : float or None
+    Jrms : float or None, unit A/m2, default None, minimum 0
         RMS current density in slots
-        Unit: A/m2; Default: None; Minimum: 0
-    P_in : float or None
+    P_in : float or None, unit W, default None
         Input power
-        Unit: W; Default: None
-    Arms : float or None
+    Arms : float or None, unit A/m, default None
         RMS linear current density along airgap
-        Unit: A/m; Default: None
-    Erms : float or None
+    Erms : float or None, unit V, default None
         RMS back-emf
-        Unit: V; Default: None
     """
 
     axes_dict: dict[str, Data] | None = None

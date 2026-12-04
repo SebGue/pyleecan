@@ -22,9 +22,8 @@ class LossModelProximity(LossModel):
 
     Attributes
     ----------
-    k_p : float or None
+    k_p : float or None, unit W/kg, default None
         Proximity loss coefficient
-        Unit: W/kg; Default: None
     """
 
     k_p: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})

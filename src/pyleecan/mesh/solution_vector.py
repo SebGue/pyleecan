@@ -22,9 +22,8 @@ class SolutionVector(Solution):
 
     Attributes
     ----------
-    field : VectorField or None
+    field : VectorField or None, default None
         Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example.
-        Default: None
     """
 
     field: VectorField | None = None

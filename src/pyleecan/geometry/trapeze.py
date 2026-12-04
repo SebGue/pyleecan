@@ -14,15 +14,12 @@ class Trapeze(Surface):
 
     Attributes
     ----------
-    height : float
+    height : float, unit m, default 1, minimum 0
         the height of the Trapeze
-        Unit: m; Default: 1; Minimum: 0
-    W2 : float
+    W2 : float, unit m, default 1, minimum 0
         the big base of Trapeze
-        Unit: m; Default: 1; Minimum: 0
-    W1 : float
+    W1 : float, unit m, default 1, minimum 0
         the small base of the Trapeze
-        Unit: m; Default: 1; Minimum: 0
     """
 
     height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})

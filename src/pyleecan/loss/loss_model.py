@@ -10,15 +10,12 @@ class LossModel(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name of the loss simulation (has to be unique)
-        Default: ""
-    group : str
+    group : str, default ""
         Group in which the loss will be computed
-        Default: ""
-    coeff_dict : dict or None
+    coeff_dict : dict or None, default None
         dict of coefficients to compute losses with respect to frequency
-        Default: None
     """
 
     name: str = ""

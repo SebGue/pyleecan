@@ -10,12 +10,10 @@ class MatEconomical(PyleecanModel):
 
     Attributes
     ----------
-    cost_unit : float or None
+    cost_unit : float or None, unit unit/kg, default 0.127, minimum 0
         Cost of one kilo of material
-        Unit: unit/kg; Default: 0.127; Minimum: 0
-    unit_name : str or None
+    unit_name : str or None, default "$"
         Name of the unit
-        Default: "$"
     """
 
     cost_unit: float | None = Field(

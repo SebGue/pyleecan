@@ -13,18 +13,14 @@ class DataDual(DataND):
 
     Attributes
     ----------
-    axes_dt : [Data] or None
+    axes_dt : [Data] or None, default None
         List of the Data1D objects corresponding to the axes in time/space domain
-        Default: None
-    values_dt : ndarray or None
+    values_dt : ndarray or None, default None
         Values of the field in time/space domain
-        Default: None
-    axes_df : [Data] or None
+    axes_df : [Data] or None, default None
         List of the Data1D objects corresponding to the axes in fourier domain
-        Default: None
-    values_df : ndarray or None
+    values_df : ndarray or None, default None
         Values of the field in fourier domain
-        Default: None
     """
 
     axes_dt: list[Data] | None = None

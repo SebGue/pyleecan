@@ -31,48 +31,34 @@ class UseCase(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name of the use case
-        Default: ""
-    description : str
+    description : str, default ""
         What the use case studies
-        Default: ""
-    machine : Machine or None
+    machine : Machine or None, default None
         Machine; None: the machine named by machine_name, else the machine of simu
-        Default: None
-    machine_name : str
+    machine_name : str, default ""
         Name of a machine of the library ("Toyota_Prius"), used when machine is None
-        Default: ""
-    simu : Simu1 or None
+    simu : Simu1 or None, default None
         Simulation completed or changed by the other fields; None: a new Simu1
-        Default: None
-    input : Input or None
+    input : Input or None, default None
         Input of the simulation (InputCurrent...); None: the input of simu
-        Default: None
-    elec : Electrical or None
+    elec : Electrical or None, default None
         Electrical model; None: the one of simu
-        Default: None
-    mag : Magnetics or None
+    mag : Magnetics or None, default None
         Magnetic model (MagFEMM, MagLUT...); None: the one of simu
-        Default: None
-    force : Force or None
+    force : Force or None, default None
         Force model; None: the one of simu
-        Default: None
-    loss : Loss or None
+    loss : Loss or None, default None
         Loss model (LossFEA...); None: the one of simu
-        Default: None
-    var_simu : VarSimu or None
+    var_simu : VarSimu or None, default None
         Multi-simulation (VarLoadCurrent...); None: the one of simu
-        Default: None
-    fast : dict
+    fast : dict, default {}
         Values set at the fidelity "fast", by their path in the use case ("input.Nt_tot", "mag.Kmesh_fineness")
-        Default: {}
-    results : {str}
+    results : {str}, default {}
         Values asked, by name: their path in the output ("mag.Tem_av", "xoutput_dict.Tem_av.result")
-        Default: {}
-    references : [Reference]
+    references : [Reference], default []
         Expected values of the results, with their tolerance and source
-        Default: []
     """
 
     name: str = ""

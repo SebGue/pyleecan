@@ -23,21 +23,16 @@ class LossModelSteinmetz(LossModel):
 
     Attributes
     ----------
-    k_hy : float or None
+    k_hy : float or None, unit W/kg, default None
         Hysteresis loss coefficient
-        Unit: W/kg; Default: None
-    k_ed : float or None
+    k_ed : float or None, unit W/kg, default None
         Eddy current loss coefficient
-        Unit: W/kg; Default: None
-    alpha_f : float or None
+    alpha_f : float or None, default None
         Hysteresis loss power coefficient for the frequency
-        Default: None
-    alpha_B : float or None
+    alpha_B : float or None, default None
         Hysteresis loss power coefficient for the flux density magnitude
-        Default: None
-    is_stacking_factor : bool
+    is_stacking_factor : bool, default False
         True to consider lamination stacking factor when calculating core losses
-        Default: False
     """
 
     k_hy: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})

@@ -53,12 +53,10 @@ class LamSlotWind(LamSlot):
 
     Attributes
     ----------
-    Ksfill : float or None
+    Ksfill : float or None, default None, minimum 0, maximum 1
         Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)
-        Default: None; Minimum: 0; Maximum: 1
-    winding : Winding or None
+    winding : Winding or None, default Winding()
         Lamination's Winding
-        Default: Winding()
     """
 
     PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")

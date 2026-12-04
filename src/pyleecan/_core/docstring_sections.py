@@ -1,8 +1,9 @@
 """Sections of the NumPy docstrings of the classes, read at run time.
 
 The fields of a class are described in the Attributes section of its docstring: for each field,
-a line ``name : type``, the description (written by hand) on the next lines, then a line with
-the unit, the default and the limits (written by ``tools/docs/write_attributes.py``). The field
+a line with the name, the type, the unit, the default and the limits (written by
+``tools/docs/write_attributes.py``: ``W0 : float, unit m, minimum 0``), then the description
+(written by hand) on the next lines. The field
 descriptions are read from it (``PyleecanModel``), so they are known without the source of the
 modules (executables). A class of a user without this section: the docstrings below its fields,
 read from its source.
@@ -14,7 +15,7 @@ from inspect import cleandoc, getsource
 from textwrap import dedent
 
 DETAILS = re.compile(r"^(Unit|Default|Minimum|Maximum): ")
-"""Start of the line of the unit, default and limits of a field"""
+"""Start of a line of the unit, default and limits of a field, in the former format (not a description)"""
 
 FIELD = re.compile(r"^(\w+) : ")
 """Line of the name and type of a field"""

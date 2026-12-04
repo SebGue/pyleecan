@@ -29,19 +29,18 @@ def test_attributes_section():
     from pyleecan.slot.slot_w11 import SlotW11
 
     lines = attributes_section(SlotW11)
-    assert lines[:5] == [
+    assert lines[:4] == [
         "Attributes",
         "----------",
-        "W0 : float",
+        "W0 : float, unit m, minimum 0",
         "    Slot isthmus width.",
-        "    Unit: m; Minimum: 0",
     ]
-    assert "Zs : int" not in lines  # Field of Slot, documented there
-    assert "W1 : float or None" in lines
-    assert "    Default: False" in lines  # H1_is_rad
+    assert not any(line.startswith("Zs : ") for line in lines)  # Field of Slot
+    assert "W1 : float or None, unit m, default None, minimum 0" in lines
+    assert "H1_is_rad : bool, default False" in lines
     lines = attributes_section(LamSlotWind)
-    assert "    Default: None; Minimum: 0; Maximum: 1" in lines  # Ksfill
-    assert "    Default: Winding()" in lines  # Default factory
+    assert "Ksfill : float or None, default None, minimum 0, maximum 1" in lines
+    assert "winding : Winding or None, default Winding()" in lines  # Default factory
 
 
 def test_attributes_section_every_class():
@@ -52,5 +51,9 @@ def test_attributes_section_every_class():
         cls = info["class"]
         lines = attributes_section(cls)
         own = [field for field in cls.model_fields if field in _own_annotations(cls)]
-        headers = [line.split(" : ")[0] for line in lines[2:] if not line.startswith(" ")]
+        headers = [
+            line.split(" : ")[0]
+            for line in lines[2:]
+            if line and not line.startswith(" ")
+        ]
         assert headers == own, name

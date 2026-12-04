@@ -25,12 +25,10 @@ class ForceTensor(Force):
 
     Attributes
     ----------
-    group : str or None
+    group : str or None, default "stator core"
         Name of the group selected for magnetic force computation. If None, all the domain is selected.
-        Default: "stator core"
-    tensor : dict or None
+    tensor : dict or None, default None
         Force model(s) to be used
-        Default: None
     """
 
     group: str | None = "stator core"

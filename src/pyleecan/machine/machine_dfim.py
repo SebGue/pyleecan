@@ -12,12 +12,10 @@ class MachineDFIM(MachineAsync):
 
     Attributes
     ----------
-    rotor : LamSlotWind
+    rotor : LamSlotWind, default LamSlotWind()
         Machine's Rotor
-        Default: LamSlotWind()
-    stator : LamSlotWind
+    stator : LamSlotWind, default LamSlotWind()
         Machine's Stator
-        Default: LamSlotWind()
     """
 
     rotor: LamSlotWind = Field(default_factory=lambda: LamSlotWind())

@@ -25,9 +25,8 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
     Attributes
     ----------
-    hole : [Hole]
+    hole : [Hole], default []
         lamination Hole
-        Default: []
     """
 
     hole: list[Hole] = Field(default_factory=list)

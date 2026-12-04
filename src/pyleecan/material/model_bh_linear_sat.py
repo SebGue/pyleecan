@@ -12,18 +12,14 @@ class ModelBH_linear_sat(ModelBH):
 
     Attributes
     ----------
-    Bs : float or None
+    Bs : float or None, unit T, default None
         Saturation flux density
-        Unit: T; Default: None
-    mu_a : float or None
+    mu_a : float or None, default None
         Linear permeability
-        Default: None
-    param1 : float
+    param1 : float, default 1.89
         Init value for Bs for fitting algorithm
-        Default: 1.89
-    param2 : float
+    param2 : float, default 240
         Init value for mu_a for fitting algorithm
-        Default: 240
     """
 
     Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})

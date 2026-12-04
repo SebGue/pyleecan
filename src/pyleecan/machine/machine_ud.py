@@ -11,12 +11,10 @@ class MachineUD(Machine):
 
     Attributes
     ----------
-    lam_list : [Lamination]
+    lam_list : [Lamination], default []
         List of Lamination
-        Default: []
-    is_sync : bool
+    is_sync : bool, default True
         True if the machine should be handled as a Synchronous machine
-        Default: True
     """
 
     lam_list: list[Lamination] = Field(default_factory=list)

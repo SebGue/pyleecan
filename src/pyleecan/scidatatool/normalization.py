@@ -9,9 +9,8 @@ class Normalization(PyleecanModel):
 
     Attributes
     ----------
-    unit : str
+    unit : str, default "SI"
         Normalization must be applied on axis values in this unit
-        Default: "SI"
     """
 
     unit: str = "SI"

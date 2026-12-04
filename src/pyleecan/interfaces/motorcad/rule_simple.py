@@ -14,18 +14,14 @@ class RuleSimple(Rule):
 
     Attributes
     ----------
-    other_key_list : list or None
+    other_key_list : list or None, default None
         parameter
-        Default: None
-    P_obj_path : str or None
+    P_obj_path : str or None, default None
         path pyleecan parameter in object machine
-        Default: None
-    scaling_to_P : float
+    scaling_to_P : float, default 1
         conversion paramter to pyleecan
-        Default: 1
-    file_name : str or None
+    file_name : str or None, default None
         use just to debug, give name of file
-        Default: None
     """
 
     other_key_list: list[Any] | None = None

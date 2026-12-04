@@ -10,9 +10,8 @@ class FPGNSeg(GaussPoint):
 
     Attributes
     ----------
-    nb_gauss_point : int
+    nb_gauss_point : int, default 4
         Nb of gauss point to be used
-        Default: 4
     """
 
     nb_gauss_point: int = 4

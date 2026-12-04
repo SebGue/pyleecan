@@ -10,9 +10,8 @@ class Elmer(PyleecanModel):
 
     Attributes
     ----------
-    logger_name : str
+    logger_name : str, default "Pyleecan.Elmer"
         Name of the logger to use
-        Default: "Pyleecan.Elmer"
     """
 
     WHITESPACE: ClassVar[str] = " "

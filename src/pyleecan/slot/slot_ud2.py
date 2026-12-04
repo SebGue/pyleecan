@@ -20,18 +20,14 @@ class SlotUD2(Slot):
 
     Attributes
     ----------
-    line_list : [Line]
+    line_list : [Line], default []
         list of line to draw the edges of the slot
-        Default: []
-    active_surf : Surface
+    active_surf : Surface, default Surface()
         Active surface of the Slot
-        Default: Surface()
-    split_active_surf_dict : dict or None
+    split_active_surf_dict : dict or None, default None
         Dictionary to enforced the split active surface (key="Nrad=1, Ntan=2"). Labels set according to list order (loop on Nrad then Ntan)
-        Default: None
-    name : str
+    name : str, default ""
         Name of the slot (for save)
-        Default: ""
     """
 
     line_list: list[Line] = Field(default_factory=list)

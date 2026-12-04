@@ -33,6 +33,7 @@ def test_attribute_descriptions():
     ----------
     a : float
         Width of a
+
         Unit: m; Minimum: 0
     b : int
         Default: 2

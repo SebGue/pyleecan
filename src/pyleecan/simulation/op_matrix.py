@@ -21,39 +21,28 @@ class OPMatrix(PyleecanModel):
 
     Attributes
     ----------
-    N0 : ndarray or None
+    N0 : ndarray or None, unit rpm, default None
         Rotor speed
-        Unit: rpm; Default: None
-    Id_ref : ndarray or None
+    Id_ref : ndarray or None, unit Arms, default None
         d-axis current rms value
-        Unit: Arms; Default: None
-    Iq_ref : ndarray or None
+    Iq_ref : ndarray or None, unit Arms, default None
         q-axis current rms value
-        Unit: Arms; Default: None
-    Ud_ref : ndarray or None
+    Ud_ref : ndarray or None, unit Vrms, default None
         d-axis voltage rms value
-        Unit: Vrms; Default: None
-    Uq_ref : ndarray or None
+    Uq_ref : ndarray or None, unit Vrms, default None
         q-axis voltage rms value
-        Unit: Vrms; Default: None
-    Tem_av_ref : ndarray or None
+    Tem_av_ref : ndarray or None, unit N.m, default None
         Output average electromagnetic torque
-        Unit: N.m; Default: None
-    Pem_av_ref : ndarray or None
+    Pem_av_ref : ndarray or None, unit W, default None
         Output/Input average Electromagnetic Power
-        Unit: W; Default: None
-    slip_ref : ndarray or None
+    slip_ref : ndarray or None, default None
         Rotor mechanical slip
-        Default: None
-    is_output_power : bool or None
+    is_output_power : bool or None, default True
         True if power given in OP_matrix is the output power, False if it is the input power
-        Default: True
-    If_ref : ndarray or None
+    If_ref : ndarray or None, unit Arms, default None
         DC rotor current
-        Unit: Arms; Default: None
-    col_names : list or None
+    col_names : list or None, default None
         Name of the columns from set_OP_matrix
-        Default: None
     """
 
     N0: NDArray | None = Field(default=None, json_schema_extra={"unit": "rpm"})

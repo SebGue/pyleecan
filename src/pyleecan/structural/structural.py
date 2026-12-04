@@ -15,9 +15,8 @@ class Structural(PyleecanModel):
 
     Attributes
     ----------
-    logger_name : str
+    logger_name : str, default "Pyleecan.Structural"
         Name of the logger to use
-        Default: "Pyleecan.Structural"
     """
 
     logger_name: str = "Pyleecan.Structural"

@@ -75,39 +75,28 @@ class MagElmer(Magnetics):
 
     Attributes
     ----------
-    Kmesh_fineness : float
+    Kmesh_fineness : float, default 1
         global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)
-        Default: 1
-    Kgeo_fineness : float
+    Kgeo_fineness : float, default 1
         global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)
-        Default: 1
-    file_name : str
+    file_name : str, default ""
         Name of the file to save the Elmer model
-        Default: ""
-    FEA_dict : dict
+    FEA_dict : dict, default {}
         To enforce user-defined values for Elmer main parameters
-        Default: {}
-    is_get_mesh : bool
+    is_get_mesh : bool, default False
         To save FEA mesh for latter post-procesing
-        Default: False
-    is_save_FEA : bool
+    is_save_FEA : bool, default False
         To save FEA mesh and solution in a file
-        Default: False
-    transform_list : list
+    transform_list : list, default []
         List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)
-        Default: []
-    rotor_dxf : DXFImport or None
+    rotor_dxf : DXFImport or None, default None
         To use a dxf version of the rotor instead of build_geometry
-        Default: None
-    stator_dxf : DXFImport or None
+    stator_dxf : DXFImport or None, default None
         To use a dxf version of the rotor instead of build_geometry
-        Default: None
-    import_file : str
+    import_file : str, default ""
         To import an existing simulation file
-        Default: ""
-    nb_worker : int
+    nb_worker : int, default 1
         To run Elmer in parallel (the parallelization is on the time loop)
-        Default: 1
     """
 
     Kmesh_fineness: float = 1

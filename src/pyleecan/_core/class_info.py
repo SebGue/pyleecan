@@ -169,10 +169,11 @@ def _build_class_dict(package):
 def attributes_section(cls):
     """Lines of the NumPy Attributes section of a model, built from its own fields.
 
-    One entry per field defined in the class body: the type (``or None`` when it
-    can be None), the description (read from the section itself, where it is written
-    by hand) and a line with the unit, the default and the limits
-    (``Unit: m; Default: 0.01; Minimum: 0``), from the annotation and ``Field``.
+    One entry per field defined in the class body: a line with the name, the type (``or None``
+    when it can be None), the unit, the default and the limits, from the annotation and
+    ``Field`` (``W0 : float, unit m, default 0.01, minimum 0``), then the description (read
+    from the section itself, where it is written by hand). The description has its lines
+    of its own: the hovers of the editors join the lines of a paragraph.
 
     Parameters
     ----------
@@ -192,26 +193,24 @@ def attributes_section(cls):
         type_name = _doc_type_name(info.annotation)
         if _can_be_none(info.annotation) and type_name != "Any":
             type_name += " or None"
-        lines.append(f"{name} : {type_name}")
-        desc = " ".join((info.description or "").split())
-        if desc:
-            lines.append("    " + desc)
         extra = (
             info.json_schema_extra if isinstance(info.json_schema_extra, dict) else {}
         )
-        details = []
+        details = [type_name]
         if extra.get("unit"):
-            details.append(f"Unit: {extra['unit']}")
+            details.append(f"unit {extra['unit']}")
         default = _doc_default(info)
         if default is not None:
-            details.append(f"Default: {default}")
+            details.append(f"default {default}")
         for item in info.metadata:  # Field(ge=..., le=...)
             if isinstance(item, Ge):
-                details.append(f"Minimum: {item.ge!r}")
+                details.append(f"minimum {item.ge!r}")
             elif isinstance(item, Le):
-                details.append(f"Maximum: {item.le!r}")
-        if details:
-            lines.append("    " + "; ".join(details))
+                details.append(f"maximum {item.le!r}")
+        lines.append(f"{name} : {', '.join(details)}")
+        desc = " ".join((info.description or "").split())
+        if desc:
+            lines.append("    " + desc)
     if not lines:
         return []
     return ["Attributes", "----------", *lines]

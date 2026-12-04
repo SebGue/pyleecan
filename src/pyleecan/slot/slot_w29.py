@@ -44,27 +44,20 @@ class SlotW29(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, default 0.05, minimum 0
         Slot isthmus width.
-        Unit: m; Default: 0.05; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0.001, minimum 0
         Slot isthmus height.
-        Unit: m; Default: 0.001; Minimum: 0
-    H1 : float
+    H1 : float, unit m, default 0.0015, minimum 0
         Slot middle height
-        Unit: m; Default: 0.0015; Minimum: 0
-    W1 : float
+    W1 : float, unit m, default 0.015, minimum 0
         Slot middle width.
-        Unit: m; Default: 0.015; Minimum: 0
-    wedge_type : int
+    wedge_type : int, default 0, minimum 0
         selection type wedge
-        Default: 0; Minimum: 0
-    H2 : float
+    H2 : float, unit m, default 0.03, minimum 0
         Slot bottom height
-        Unit: m; Default: 0.03; Minimum: 0
-    W2 : float
+    W2 : float, unit m, default 0.2, minimum 0
         Slot bottom width.
-        Unit: m; Default: 0.2; Minimum: 0
     """
 
     W0: float = Field(default=0.05, ge=0, json_schema_extra={"unit": "m"})

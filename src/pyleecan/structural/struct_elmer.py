@@ -62,27 +62,20 @@ class StructElmer(Structural):
 
     Attributes
     ----------
-    Kmesh_fineness : float
+    Kmesh_fineness : float, default 1
         global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
-        Default: 1
-    path_name : str
+    path_name : str, default ""
         Name of the path to save the FEA model
-        Default: ""
-    FEA_dict_enforced : dict
+    FEA_dict_enforced : dict, default {}
         To enforce user-defined values for FEA main parameters
-        Default: {}
-    is_get_mesh : bool
+    is_get_mesh : bool, default False
         To save FEA mesh for latter post-procesing (only possible with is_save_FEA set to True)
-        Default: False
-    is_save_FEA : bool
+    is_save_FEA : bool, default True
         To save FEA mesh and solution in .vtu file
-        Default: True
-    transform_list : list
+    transform_list : list, default []
         List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)
-        Default: []
-    include_magnets : bool
+    include_magnets : bool, default True
         Switch to include magents in the structural simulation
-        Default: True
     """
 
     Kmesh_fineness: float = 1

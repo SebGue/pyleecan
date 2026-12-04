@@ -47,9 +47,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     Attributes
     ----------
-    toolbox : Any
+    toolbox : Any, default None
         DEAP toolbox
-        Default: None
     """
 
     toolbox: Any = None

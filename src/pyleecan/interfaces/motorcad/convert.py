@@ -52,21 +52,16 @@ class Convert(PyleecanModel):
 
     Attributes
     ----------
-    other_unit_dict : dict
+    other_unit_dict : dict, default {}
         convertion unit file .mot into unit_dict
-        Default: {}
-    other_dict : dict
+    other_dict : dict, default {}
         convertion file .mot in dict
-        Default: {}
-    machine : Machine or None
+    machine : Machine or None, default None
         machine pyleecan
-        Default: None
-    rules_list : list
+    rules_list : list, default []
         list differents rules
-        Default: []
-    is_P_to_other : bool
+    is_P_to_other : bool, default False
         booleen to select the direction of conversion
-        Default: False
     """
 
     other_unit_dict: dict[str, Any] = Field(default_factory=dict)

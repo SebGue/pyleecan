@@ -12,27 +12,20 @@ class OptiGenAlg(OptiSolver):
 
     Attributes
     ----------
-    selector : function or None
+    selector : function or None, default None
         Selector of the genetic algorithm
-        Default: None
-    crossover : function or None
+    crossover : function or None, default None
         Crossover of the genetic algorithm
-        Default: None
-    mutator : function or None
+    mutator : function or None, default None
         Mutator of the genetic algorithm
-        Default: None
-    p_cross : float
+    p_cross : float, default 0.9, minimum 0, maximum 1
         Probability of crossover
-        Default: 0.9; Minimum: 0; Maximum: 1
-    p_mutate : float
+    p_mutate : float, default 0.1, minimum 0, maximum 1
         Probability of mutation
-        Default: 0.1; Minimum: 0; Maximum: 1
-    size_pop : int
+    size_pop : int, default 40, minimum 1
         Size of the population
-        Default: 40; Minimum: 1
-    nb_gen : int
+    nb_gen : int, default 100, minimum 1
         Number of generations
-        Default: 100; Minimum: 1
     """
 
     selector: Callable[..., Any] | None = None

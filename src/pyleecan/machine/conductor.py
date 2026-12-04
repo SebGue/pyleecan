@@ -20,12 +20,10 @@ class Conductor(PyleecanModel):
 
     Attributes
     ----------
-    cond_mat : Material
+    cond_mat : Material, default Material()
         Material of the conductor
-        Default: Material()
-    ins_mat : Material or None
+    ins_mat : Material or None, default Material()
         Material of the insulation
-        Default: Material()
     """
 
     COND_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 0)

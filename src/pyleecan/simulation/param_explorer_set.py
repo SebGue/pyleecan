@@ -12,9 +12,8 @@ class ParamExplorerSet(ParamExplorer):
 
     Attributes
     ----------
-    value : list
+    value : list, default []
         List containing the different parameter values to explore
-        Default: []
     """
 
     value: list[Any] = Field(default_factory=list)

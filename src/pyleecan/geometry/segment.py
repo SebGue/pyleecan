@@ -32,12 +32,10 @@ class Segment(Line):
 
     Attributes
     ----------
-    begin : complex
+    begin : complex, default 0j
         begin point of the line
-        Default: 0j
-    end : complex
+    end : complex, default 0j
         end point of the line
-        Default: 0j
     """
 
     begin: Complex = 0j

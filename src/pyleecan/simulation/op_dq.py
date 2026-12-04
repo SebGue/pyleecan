@@ -12,18 +12,14 @@ class OPdq(OP):
 
     Attributes
     ----------
-    Id_ref : float or None
+    Id_ref : float or None, unit Arms, default None
         d-axis current rms value
-        Unit: Arms; Default: None
-    Iq_ref : float or None
+    Iq_ref : float or None, unit Arms, default None
         q-axis current rms value
-        Unit: Arms; Default: None
-    Ud_ref : float or None
+    Ud_ref : float or None, unit Vrms, default None
         d-axis voltage rms value
-        Unit: Vrms; Default: None
-    Uq_ref : float or None
+    Uq_ref : float or None, unit Vrms, default None
         q-axis voltage rms value
-        Unit: Vrms; Default: None
     """
 
     Id_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})

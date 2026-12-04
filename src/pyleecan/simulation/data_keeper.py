@@ -13,30 +13,22 @@ class DataKeeper(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Data name
-        Default: ""
-    symbol : str
+    symbol : str, default ""
         Data symbol
-        Default: ""
-    unit : str
+    unit : str, default ""
         Data unit
-        Default: ""
-    keeper : function or None
+    keeper : function or None, default None
         Function that takes an Output in argument and return a value
-        Default: None
-    error_keeper : function or None
+    error_keeper : function or None, default None
         Function that takes a Simulation in argument and returns a value, this attribute enables to handle errors and to put NaN values in the result matrices
-        Default: None
-    result : list
+    result : list, default []
         List containing datakeeper results for each simulation
-        Default: []
-    result_ref : Any
+    result_ref : Any, default None
         Result for the reference simulation
-        Default: None
-    physic : str or None
+    physic : str or None, default None
         Physic of the tracked quantity
-        Default: None
     """
 
     name: str = ""

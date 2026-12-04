@@ -40,15 +40,12 @@ class LamSquirrelCage(LamSlotWind):
 
     Attributes
     ----------
-    Hscr : float
+    Hscr : float, unit m, default 0.03, minimum 0
         short circuit ring section radial height [m]
-        Unit: m; Default: 0.03; Minimum: 0
-    Lscr : float
+    Lscr : float, unit m, default 0.015, minimum 0
         short circuit ring section axial length
-        Unit: m; Default: 0.015; Minimum: 0
-    ring_mat : Material
+    ring_mat : Material, default Material()
         Material of the Rotor short circuit ring
-        Default: Material()
     """
 
     SCR_COLOR: ClassVar = PlotValue("COLOR_DICT", "SCR_COLOR")

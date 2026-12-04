@@ -18,30 +18,22 @@ class DataPattern(Data):
 
     Attributes
     ----------
-    rebuild_indices : list or None
+    rebuild_indices : list or None, default None
         Indices to rebuild complete axis
-        Default: None
-    unique_indices : list or None
+    unique_indices : list or None, default None
         Indices which were taken from complete axis
-        Default: None
-    is_step : bool
+    is_step : bool, default True
         True if the axis is defined by step
-        Default: True
-    values : ndarray or None
+    values : ndarray or None, default None
         List or ndarray of the axis values
-        Default: None
-    is_components : bool
+    is_components : bool, default False
         True if the axis values are strings
-        Default: False
-    symmetries : dict
+    symmetries : dict, default {}
         Dictionary of the symmetries along each axis, used to reduce storage
-        Default: {}
-    values_whole : ndarray or None
+    values_whole : ndarray or None, default None
         Complete axis
-        Default: None
-    is_overlay : bool
+    is_overlay : bool, default False
         True if axis must be used to overlay curves in plots
-        Default: False
     """
 
     rebuild_indices: list[Any] | None = None

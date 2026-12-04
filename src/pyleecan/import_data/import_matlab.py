@@ -14,12 +14,10 @@ class ImportMatlab(ImportMatrix):
 
     Attributes
     ----------
-    file_path : str
+    file_path : str, default ""
         Path of the file to load
-        Default: ""
-    var_name : str
+    var_name : str, default ""
         Name of the variable to load
-        Default: ""
     """
 
     file_path: str = ""
