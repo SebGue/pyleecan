@@ -102,47 +102,27 @@ class Winding(PyleecanModel):
     """Color of a stator in the plots"""
 
     is_reverse_wind: bool = False
-    """True to reverse the default winding algorithm along the airgap (c, b, a instead of a, b, c along the trigonometric direction)"""
     Nslot_shift_wind: int = 0
-    """Number of slots to shift the coils obtained with pyleecan winding algorithm (a, b, c becomes b, c, a with Nslot_shift_wind=1)"""
     qs: int = Field(default=3, ge=0)
-    """number of phases """
     Ntcoil: int = Field(default=7, ge=1)
-    """number of turns per coil"""
     Npcp: int = Field(default=2, ge=1)
-    """number of parallel circuits per phase"""
     type_connection: int = Field(default=0, ge=-1, le=1)
-    """Winding connection : 0 star (Y), 1 triangle (delta), -1 no connection"""
     p: int = Field(default=3, ge=1)
-    """pole pairs number"""
     Lewout: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    """straight length of the conductors outside the lamination before the curved part of winding overhang [m] - can be negative to tune the average turn length (only used in voltage driven simulations)"""
     conductor: Conductor | None = Field(default_factory=lambda: Conductor())
-    """Winding's conductor"""
     coil_pitch: int | None = 1
-    """Distance (in slot) between a conductor of a certain phase and the corresponding return conductor"""
     wind_mat: NDArray | None = None
-    """Winding matrix calculated with Star of slots (from SWAT_EM package)"""
     Nlayer: int = Field(default=1, ge=1)
-    """Number of different coils in a slot"""
     per_a: int | None = Field(default=None, ge=1)
-    """Number of spatial periods of the winding"""
     is_aper_a: bool | None = None
-    """True if the winding is anti-periodic over space"""
     end_winding: EndWinding | None = Field(default_factory=lambda: EndWinding())
-    """End Winding's definition"""
     is_reverse_layer: bool = False
-    """True to reverse the layers (rad from False to Nrad-True => Nrad-True to False)"""
     is_change_layer: bool = False
-    """True to change the layer from radial to tangential or tangential to radial"""
     is_permute_B_C: bool = False
-    """True to permute phase B and phase C"""
     dual_tri_phase_shift: float | None = Field(
         default=None, json_schema_extra={"unit": "rad"}
     )
-    """Phase shift between both tri-phase systems in dual-tri-phase case"""
     is_wye: bool = True
-    """True if the alimentation is wye (else delta)"""
 
     @staticmethod
     def _find_wind_phase_color(

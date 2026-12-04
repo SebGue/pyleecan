@@ -21,11 +21,11 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   paths of before the switch; old and new paths: `tools/migration/name_map.csv`.
 - Documentation: Sphinx in `docs/` (`conf.py`, pages in Markdown, API generated from the docstrings by
   `autosummary`; `docs/v2` is not a page), `uv run --group docs sphinx-build -W -j auto docs docs/_build/html`
-  (no warning; CI `docs.yml`, GitHub Pages at a release). A field is described by its docstring; the `Attributes`
-  section of the class docstring is written from the fields by `tools/docs/write_attributes.py` (`attributes_section`,
-  `_core/class_info.py`; checked by `tests/conventions/test_attributes_sections.py`, built again by `docs/conf.py`).
-  At run time the field descriptions (GUI help texts, `ClassInfo`) are read from this section
-  (`_core/docstring_sections.py`), not from the source: after changing a field docstring, run the tool. Pages written by hand: `user_guide/`,
+  (no warning; CI `docs.yml`, GitHub Pages at a release). The fields of a class are described in the `Attributes`
+  section of its docstring (no docstring below the fields): the description by hand, the type, unit, default and
+  limits by `tools/docs/write_attributes.py` (`attributes_section`, `_core/class_info.py`; checked by
+  `tests/conventions/test_attributes_sections.py`). At run time the descriptions (GUI help texts, `ClassInfo`) are
+  read from this section (`_core/docstring_sections.py`), not from the source. Pages written by hand: `user_guide/`,
   `how_to/`, `developer/`; their code runs in `tests/docs/test_pages.py`.
 
 ## Package layout (`src/pyleecan/`)

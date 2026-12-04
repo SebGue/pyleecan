@@ -28,9 +28,7 @@ class NotchEvenDist(Notch):
     """
 
     alpha: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """angular positon of the first notch (0 is middle of first tooth)"""
     notch_shape: Slot = Field(default_factory=lambda: Slot())
-    """Shape of the Notch"""
 
     def build_geometry_key(
         self,

@@ -30,15 +30,10 @@ class OPslip(OP):
     """
 
     I0_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Current rms value"""
     IPhi0_ref: float | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Current phase"""
     slip_ref: float = 0
-    """Rotor mechanical slip"""
     U0_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """stator voltage (phase to neutral)"""
     UPhi0_ref: float | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Voltage phase"""
 
     def get_felec(self, p: int | None = None) -> float:
         """Returns the electrical frequency

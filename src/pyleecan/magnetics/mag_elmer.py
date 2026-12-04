@@ -111,27 +111,16 @@ class MagElmer(Magnetics):
     """
 
     Kmesh_fineness: float = 1
-    """global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)"""
     Kgeo_fineness: float = 1
-    """global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)"""
     file_name: str = ""
-    """Name of the file to save the Elmer model"""
     FEA_dict: dict[str, Any] = Field(default_factory=dict)
-    """To enforce user-defined values for Elmer main parameters """
     is_get_mesh: bool = False
-    """To save FEA mesh for latter post-procesing """
     is_save_FEA: bool = False
-    """To save FEA mesh and solution in a file"""
     transform_list: list[Any] = Field(default_factory=list)
-    """List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)"""
     rotor_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
     stator_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
     import_file: str = ""
-    """To import an existing simulation file"""
     nb_worker: int = 1
-    """To run Elmer in parallel (the parallelization is on the time loop)"""
 
     @staticmethod
     def _get_BP_dict():

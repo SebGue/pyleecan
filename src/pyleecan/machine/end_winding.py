@@ -23,7 +23,6 @@ class EndWinding(PyleecanModel):
     """
 
     Lew_enforced: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
-    """Enforced end-winding lekage inductance"""
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Return the enforced end winding inductance

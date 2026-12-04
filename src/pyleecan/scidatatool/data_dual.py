@@ -28,13 +28,9 @@ class DataDual(DataND):
     """
 
     axes_dt: list[Data] | None = None
-    """List of the Data1D objects corresponding to the axes in time/space domain"""
     values_dt: NDArray | None = None
-    """Values of the field in time/space domain"""
     axes_df: list[Data] | None = None
-    """List of the Data1D objects corresponding to the axes in fourier domain"""
     values_df: NDArray | None = None
-    """Values of the field in fourier domain"""
 
     def dqh2n(
         self, n: int, is_n_rms: bool = False, phase_dir: int | None = None

@@ -37,13 +37,9 @@ class Data(PyleecanModel):
     """
 
     symbol: str = ""
-    """Symbol of the variable (in latex syntax)"""
     name: str = ""
-    """Name of the physical quantity (to be used in plots)"""
     unit: str = ""
-    """Unit of the physical quantity (to be used in plots)"""
     normalizations: dict[str, Normalization] = Field(default_factory=dict)
-    """Normalizations available for the field and its axes"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("normalizations",)
     """Fields set by a custom setter (_set_<field>)"""

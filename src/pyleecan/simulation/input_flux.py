@@ -53,21 +53,13 @@ class InputFlux(InputCurrent):
     """
 
     per_a: int = 1
-    """Angle periodicity"""
     per_t: int = 1
-    """Time periodicity"""
     is_antiper_a: bool = False
-    """If angle is antiperiodic"""
     is_antiper_t: bool = False
-    """If time is antiperiodic"""
     B_dict: dict[str, Any] | None = None
-    """Dict of Import objects or lists for each component of the flux"""
     unit: str | None = None
-    """Unit of the flux if not T"""
     slice: NDArray | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """Slice axis values"""
     B_enforced: VectorField | None = None
-    """Airgap flux density as VectorField object"""
 
     def gen_input(
         self,

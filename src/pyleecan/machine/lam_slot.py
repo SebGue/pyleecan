@@ -29,7 +29,6 @@ class LamSlot(Lamination):
     """
 
     slot: Slot | None = Field(default_factory=lambda: Slot())
-    """lamination Slot"""
 
     def check(self) -> None:
         """Check that the Lamination object is correct

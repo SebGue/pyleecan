@@ -53,13 +53,9 @@ class SlotM16(Slot):
     """
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
     H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
     W1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot Width"""
     H1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot Height"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

@@ -39,11 +39,8 @@ class InputCurrent(InputVoltage):
     """
 
     Is: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Stator currents as a function of time (each column correspond to one phase) to import"""
     Ir: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Rotor currents as a function of time (each column correspond to one phase) to import"""
     Is_harm: ImportData | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Stator harmonic currents"""
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the magnetic module (electrical output)

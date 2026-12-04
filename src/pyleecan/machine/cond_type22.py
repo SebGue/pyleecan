@@ -23,7 +23,6 @@ class CondType22(Conductor):
     """
 
     Sbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Surface of the Slot"""
 
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None

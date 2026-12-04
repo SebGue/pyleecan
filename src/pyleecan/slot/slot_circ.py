@@ -52,11 +52,8 @@ class SlotCirc(Slot):
     """
 
     W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
     H0: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height"""
     is_H0_bore: bool = True
-    """True to define H0 from top of arc to bore radius, False top arc to middle of W0 segment"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

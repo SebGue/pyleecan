@@ -26,11 +26,8 @@ class Trapeze(Surface):
     """
 
     height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the height of the Trapeze"""
     W2: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the big base of Trapeze"""
     W1: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the small base of the Trapeze"""
 
     def check(self) -> None:
         """Check if the Trapeze object is correct

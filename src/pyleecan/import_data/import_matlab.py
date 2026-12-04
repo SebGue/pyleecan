@@ -23,9 +23,7 @@ class ImportMatlab(ImportMatrix):
     """
 
     file_path: str = ""
-    """Path of the file to load"""
     var_name: str = ""
-    """Name of the variable to load"""
 
     def get_data(self):
         """Return the value from the .mat file

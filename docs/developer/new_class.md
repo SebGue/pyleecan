@@ -16,12 +16,20 @@ if TYPE_CHECKING:
 
 
 class SlotMine(Slot):
-    """Rectangular slot"""
+    """Rectangular slot
+
+    Attributes
+    ----------
+    W0 : float
+        Slot width
+        Unit: m; Default: 0.01; Minimum: 0
+    H0 : float
+        Slot height
+        Unit: m; Default: 0.02; Minimum: 0
+    """
 
     W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Slot width"""
     H0: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height"""
 
     def comp_surface(self, *, lam: Lamination) -> float:
         """Surface of the slot [m²]"""
@@ -30,12 +38,11 @@ class SlotMine(Slot):
 
 - **Layout**: the class first (its fields, then its methods in alphabetical order), then the functions of the
   module; before the class, only what its definition uses.
-- **Fields**: a type, a default (`Field` for the limits and the unit), a docstring on the line below (shown by the
-  editors). The `Attributes` section of the class docstring (description, type, unit, default, limits; shown by
-  the editors on the class and by the documentation) is written from the fields:
-  `uv run python tools/docs/write_attributes.py`, never by hand (`tests/conventions/test_attributes_sections.py`).
-  The GUI help texts are read from this section (no source needed in an executable): run the tool after adding a
-  field or changing its docstring.
+- **Fields**: a type and a default (`Field` for the limits and the unit). A field is described in the `Attributes`
+  section of the class docstring, not by a docstring below it: the editors, the documentation and the GUI (help
+  texts, also in an executable) read it there. Write the description by hand; the line of the type and the line
+  of the unit, default and limits are written by `uv run python tools/docs/write_attributes.py`, which also adds
+  a new field to the section, to be described (`tests/conventions/test_attributes_sections.py`).
 - **Docstrings** in numpy style: one line is enough; a section, when there is one, is complete and matches the
   signature.
 - **Registration**: add the class to the `__init__.py` of its package (the name of its module), so that

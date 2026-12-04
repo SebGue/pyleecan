@@ -22,9 +22,7 @@ class MachineSRM(MachineSync):
     """
 
     rotor: LamSlot = Field(default_factory=lambda: LamSlot())
-    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Stator"""
 
     def check(self) -> None:
         """Check that the Machine object is correct

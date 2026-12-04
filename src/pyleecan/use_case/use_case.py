@@ -76,33 +76,19 @@ class UseCase(PyleecanModel):
     """
 
     name: str = ""
-    """Name of the use case"""
     description: str = ""
-    """What the use case studies"""
     machine: Machine | None = None
-    """Machine; None: the machine named by machine_name, else the machine of simu"""
     machine_name: str = ""
-    """Name of a machine of the library ("Toyota_Prius"), used when machine is None"""
     simu: Simu1 | None = None
-    """Simulation completed or changed by the other fields; None: a new Simu1"""
     input: Input | None = None
-    """Input of the simulation (InputCurrent...); None: the input of simu"""
     elec: Electrical | None = None
-    """Electrical model; None: the one of simu"""
     mag: Magnetics | None = None
-    """Magnetic model (MagFEMM, MagLUT...); None: the one of simu"""
     force: Force | None = None
-    """Force model; None: the one of simu"""
     loss: Loss | None = None
-    """Loss model (LossFEA...); None: the one of simu"""
     var_simu: VarSimu | None = None
-    """Multi-simulation (VarLoadCurrent...); None: the one of simu"""
     fast: dict[str, Any] = Field(default_factory=dict)
-    """Values set at the fidelity "fast", by their path in the use case ("input.Nt_tot", "mag.Kmesh_fineness")"""
     results: dict[str, str] = Field(default_factory=dict)
-    """Values asked, by name: their path in the output ("mag.Tem_av", "xoutput_dict.Tem_av.result")"""
     references: list[Reference] = Field(default_factory=list)
-    """Expected values of the results, with their tolerance and source"""
 
     def __call__(self, fidelity: Literal["full", "fast"] = "full") -> UseCaseResult:
         """Run the use case

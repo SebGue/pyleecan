@@ -41,15 +41,10 @@ class LossModelSteinmetz(LossModel):
     """
 
     k_hy: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Hysteresis loss coefficient"""
     k_ed: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Eddy current loss coefficient"""
     alpha_f: float | None = None
-    """Hysteresis loss power coefficient for the frequency"""
     alpha_B: float | None = None
-    """Hysteresis loss power coefficient for the flux density magnitude"""
     is_stacking_factor: bool = False
-    """True to consider lamination stacking factor when calculating core losses"""
 
     def comp_coeff(self, material: Material) -> None:
         """Enables to compute the coefficients of the loss model with a curve fitting

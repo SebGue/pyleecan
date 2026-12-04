@@ -70,15 +70,10 @@ class Convert(PyleecanModel):
     """
 
     other_unit_dict: dict[str, Any] = Field(default_factory=dict)
-    """convertion unit file .mot into unit_dict"""
     other_dict: dict[str, Any] = Field(default_factory=dict)
-    """convertion file .mot in dict"""
     machine: Machine | None = None
-    """machine pyleecan"""
     rules_list: list[Any] = Field(default_factory=list)
-    """list differents rules"""
     is_P_to_other: bool = False
-    """booleen to select the direction of conversion"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

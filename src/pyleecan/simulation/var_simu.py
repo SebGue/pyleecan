@@ -72,29 +72,17 @@ class VarSimu(PyleecanModel):
     """
 
     name: str = ""
-    """Name of the multi-simulation"""
     desc: str = ""
-    """Multi-simulation description"""
     datakeeper_list: list[DataKeeper] = Field(default_factory=list)
-    """List containing DataKeepers to extract VarSimu results """
     is_keep_all_output: bool = False
-    """True to store every output in a list"""
     stop_if_error: bool = False
-    """Stop the multi-simulation if a simulation fails """
     var_simu: VarSimu | None = None
-    """Multi-simulation of a Multi-simulation definition"""
     nb_simu: int = 0
-    """Number of simulations"""
     is_reuse_femm_file: bool = True
-    """True to reuse the femm file for each simulation (draw the machine only once, MagFEMM only)"""
     postproc_list: list[Post] = Field(default_factory=list)
-    """List of post-processing to run on XOutput after the multisimulation"""
     pre_keeper_postproc_list: list[Post] | None = None
-    """If not None, replace the reference simulation postproc_list in each generated simulation (run before datakeeper)"""
     post_keeper_postproc_list: list[Post] | None = None
-    """List of post-processing to run on output after each simulation (except reference one) after the datakeeper."""
     is_reuse_LUT: bool = True
-    """True to reuse the look up table"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

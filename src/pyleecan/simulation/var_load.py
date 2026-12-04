@@ -30,7 +30,6 @@ class VarLoad(VarSimu):
     """Name of the multi-simulation in the messages and outputs"""
 
     OP_matrix: OPMatrix | None = None
-    """Operating point matrix object"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("OP_matrix",)
     """Fields set by a custom setter (_set_<field>)"""

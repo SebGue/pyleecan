@@ -1,11 +1,11 @@
 """Sections of the NumPy docstrings of the classes, read at run time.
 
-The Attributes section of a class docstring is written from the fields by
-``tools/docs/write_attributes.py`` (``attributes_section`` of ``class_info``): for each field, a
-line ``name : type``, the description on the next line, then a line with the unit, the
-default and the limits. The field descriptions are read from it (``PyleecanModel``), so they
-are known without the source of the modules (executables). A class of a user without this
-section: the docstrings below its fields, read from its source.
+The fields of a class are described in the Attributes section of its docstring: for each field,
+a line ``name : type``, the description (written by hand) on the next lines, then a line with
+the unit, the default and the limits (written by ``tools/docs/write_attributes.py``). The field
+descriptions are read from it (``PyleecanModel``), so they are known without the source of the
+modules (executables). A class of a user without this section: the docstrings below its fields,
+read from its source.
 """
 
 import ast
@@ -75,18 +75,16 @@ def attribute_descriptions(doc):
     start, end = section_span(lines, "Attributes")
     if start is None:
         return {}
-    descriptions = {}
+    parts = {}
     name = None
     for line in lines[start + 2 : end]:
         field = FIELD.match(line)
         if field:
             name = field.group(1)
-            descriptions[name] = ""
-        elif name is not None and line.strip() and not descriptions[name]:
-            text = line.strip()
-            if not DETAILS.match(text):
-                descriptions[name] = text
-    return descriptions
+            parts[name] = []
+        elif name is not None and line.strip() and not DETAILS.match(line.strip()):
+            parts[name].append(line.strip())
+    return {name: " ".join(text) for name, text in parts.items()}
 
 
 def source_attribute_docstrings(cls):

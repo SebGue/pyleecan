@@ -59,13 +59,9 @@ class SlotW22(Slot):
     """
 
     W0: float = Field(default=0.043633, ge=0, json_schema_extra={"unit": "rad"})
-    """Slot isthmus orthoradial angular width."""
     H0: float = Field(default=0.006, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus radial height."""
     H2: float = Field(default=0.04, ge=0, json_schema_extra={"unit": "m"})
-    """Slot radial height below wedge """
     W2: float = Field(default=0.08725, ge=0, json_schema_extra={"unit": "rad"})
-    """Angle between slot edges"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

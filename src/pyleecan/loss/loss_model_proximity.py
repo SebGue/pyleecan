@@ -28,7 +28,6 @@ class LossModelProximity(LossModel):
     """
 
     k_p: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Proximity loss coefficient"""
 
     def comp_coeff(self, *, loss: Loss, simu: Simulation) -> None:
         """Compute the Proximity loss coefficient [W/kg]

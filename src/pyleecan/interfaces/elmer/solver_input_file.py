@@ -23,7 +23,6 @@ class SolverInputFile(Elmer):
     """Keyword of the folder of the mesh in the header of the input file"""
 
     sections: list[Any] = Field(default_factory=list)
-    """List of SIF sections"""
 
     @staticmethod
     def _write_header(f) -> None:

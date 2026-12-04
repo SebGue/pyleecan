@@ -15,9 +15,8 @@
 - Polymorphism: the dump has a ``"__class__"`` key, and a dict with
   ``"__class__"`` builds that class, which must be a subclass of the declared
   type. Unknown keys are rejected, except when loading (``loading``).
-- Metadata: the field descriptions are read from the Attributes section of the class
-  docstring (``docstring_sections``), written from the docstrings below the fields by
-  ``tools/docs/write_attributes.py``: no source needed at run time. Bounds are
+- Metadata: the fields are described in the Attributes section of the class docstring,
+  read at run time (``docstring_sections``): no source needed. Bounds are
   ``annotated_types.Ge``/``Le`` and the unit is in ``json_schema_extra``: everything is in
   ``model_fields``.
 """
@@ -344,10 +343,14 @@ def _equality(cls):
 
 
 def _set_descriptions(cls):
-    """Descriptions of the own fields of a class, from the Attributes section of its docstring
+    """Set the description of each field defined by the class (not the inherited ones).
 
-    The section is written from the docstrings below the fields (``tools/docs/write_attributes.py``):
-    known without the source (executables). A class of a user without section: its source.
+    The fields of a class are described in the Attributes section of its docstring (``__doc__``),
+    which Python keeps in the compiled code: the descriptions are known in an executable too,
+    which has no ``.py`` files.
+
+    A class written by a user may describe its fields by docstrings below them instead: Python
+    does not keep these, so they are read from the source of the class.
     """
     fields = cls.__pydantic_fields__
     descriptions = attribute_descriptions(vars(cls).get("__doc__"))

@@ -52,9 +52,7 @@ class Surface(PyleecanModel):
     """Edge color with transparency (RGBA) of the patches of a surface"""
 
     point_ref: Complex | None = 0j
-    """Center of symmetry"""
     label: str = ""
-    """Label of the surface"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

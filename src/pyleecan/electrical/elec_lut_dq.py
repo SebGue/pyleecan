@@ -66,35 +66,22 @@ class ElecLUTdq(Electrical):
     """
 
     n_interp: int = Field(default=10, ge=1)
-    """Number of id values used for interpolation"""
     Id_min: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Minimum Id for LUT calculation"""
     Id_max: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Maximum Id for LUT calculation"""
     Iq_min: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Minimum Iq for LUT calculation"""
     Iq_max: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Maximum Iq for LUT calculation"""
     n_Id: int = 1
-    """Number of Id for LUT calculation"""
     n_Iq: int = 1
-    """Number of Iq for LUT calculation"""
     LUT_simu: Simulation | None = None
-    """Simulation object to run for LUT calculation"""
     is_grid_dq: bool = True
-    """True to build a n_Id*n_Iq grid, otherwise calculate n_Id+n_Iq simulations and extrapolate to the dq plane"""
     Urms_max: float | None = Field(
         default=None, ge=0, json_schema_extra={"unit": "Vrms"}
     )
-    """Maximum rms phase voltage"""
     Jrms_max: float | None = Field(
         default=None, ge=0, json_schema_extra={"unit": "A/m2"}
     )
-    """Maximum rms current density in slot"""
     Irms_max: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "A"})
-    """Maximum rms phase current"""
     load_rate: float = Field(default=1, ge=0, le=1)
-    """Load rate between 0 (no-load) and 1 (full-load) for MTPA calculation"""
 
     def comp_LUTdq(self, *, simu: Simulation) -> LUTdq:
         """Compute Look up table function of Id / Iq

@@ -56,13 +56,9 @@ class Hole(PyleecanModel):
     """Color of the magnetization arrows in the plots"""
 
     Zh: int = Field(default=36, ge=0)
-    """Number of Hole around the circumference"""
     mat_void: Material | None = Field(default_factory=lambda: Material())
-    """Material of the void part of the hole (Air in general)"""
     magnetization_dict_offset: dict[str, Any] | None = None
-    """Dictionary add an offset to the magnetization direction of the magnets (key=magnet_X, value=angle[rad])"""
     Alpha0: float = Field(default=0, ge=0, le=6.29, json_schema_extra={"unit": "rad"})
-    """Shift angle of the holes around circumference"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

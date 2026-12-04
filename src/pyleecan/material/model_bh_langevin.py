@@ -29,13 +29,9 @@ class ModelBH_Langevin(ModelBH):
     """
 
     Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})
-    """To enforc Saturation flux density"""
     a: float | None = None
-    """To enforce Saturation parameter a"""
     param1: float = 1.89
-    """Init value for Bs for fitting algorithm"""
     param2: float = 240
-    """Init value for a for fitting algorithm"""
 
     def BH_func(self, H: float | np.ndarray, Bs: float, a: float) -> float | np.ndarray:
         """

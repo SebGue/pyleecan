@@ -49,21 +49,13 @@ class OutLoss(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Magnetics"""
     loss_dict: dict[str, OutLossModel] = Field(default_factory=dict)
-    """Dict containing OutLossModel objects for each type of loss"""
     logger_name: str = "Pyleecan.Loss"
-    """Name of the logger to use"""
     meshsolution: MeshSolution | None = None
-    """FEA software mesh and solution"""
     P_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Input electric power used to calculate efficiency"""
     P_out: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Output mechanical power used to calculate efficiency"""
     efficiency: float | None = None
-    """Efficiency (p.u)"""
     Tmech_av: float | None = Field(default=None, json_schema_extra={"unit": "Nm"})
-    """Average mechanical torque"""
 
     def __getitem__(self, idx):
         """Method to behave like a dict and iterate in the object"""

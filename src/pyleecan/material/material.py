@@ -46,23 +46,14 @@ class Material(PyleecanModel):
     """
 
     name: str = "Material"
-    """name of the material"""
     is_isotropic: bool = False
-    """If Isotropic, uniformity in all orientations"""
     elec: MatElectrical = Field(default_factory=lambda: MatElectrical())
-    """Electrical properties of the material"""
     mag: MatMagnetics | None = Field(default_factory=lambda: MatMagnetics())
-    """Magnetic properties of the material"""
     struct: MatStructural = Field(default_factory=lambda: MatStructural())
-    """Structural properties of the material"""
     HT: MatHT = Field(default_factory=lambda: MatHT())
-    """Heat Transfer properties of the material"""
     eco: MatEconomical = Field(default_factory=lambda: MatEconomical())
-    """Economical properties of the material"""
     desc: str = "Material description"
-    """material description"""
     path: str = ""
-    """Path to the material file"""
 
     def needed_mag(self) -> MatMagnetics:
         """Magnetic properties of the material, which must have some"""

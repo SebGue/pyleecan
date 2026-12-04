@@ -53,17 +53,12 @@ class CondType12(Conductor):
     """Color of the insulation of the conductors in the plots"""
 
     Wwire: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    """cf schematics, single strand diameter without insulation"""
     Wins_cond: float | None = Field(
         default=0.015, ge=0, json_schema_extra={"unit": "m"}
     )
-    """(advanced) cf schematics, conductor diameter"""
     Nwppc: int = Field(default=1, ge=1)
-    """number of strands in parallel per conductor"""
     Wins_wire: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding strand insulation thickness"""
     Kwoh: float | None = Field(default=0.5, ge=0)
-    """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 
     def _Wins_cond(self) -> float:
         """Conductor diameter"""

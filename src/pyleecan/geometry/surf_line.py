@@ -27,7 +27,6 @@ class SurfLine(Surface):
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """List of Lines """
 
     def check(self) -> None:
         """assert the Surface is correct

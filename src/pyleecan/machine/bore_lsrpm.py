@@ -30,11 +30,8 @@ class BoreLSRPM(Bore):
     """
 
     N: int = Field(default=8, ge=0)
-    """Number of flower arc"""
     Rarc: float = Field(default=0.0375, ge=0, json_schema_extra={"unit": "m"})
-    """Radius of the flower arc"""
     W1: float = Field(default=0.0035, json_schema_extra={"unit": "m"})
-    """Width of segement"""
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore

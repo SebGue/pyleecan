@@ -17,6 +17,4 @@ class OutPost(PyleecanModel):
     """
 
     legend_name: str = ""
-    """Name to use in the legend in case of comparison"""
     line_color: str = ""
-    """Color to use in case of comparison"""

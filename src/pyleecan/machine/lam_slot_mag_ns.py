@@ -47,13 +47,10 @@ class LamSlotMagNS(LamSlotM):
     magnet_north: Magnet | None = Field(
         default_factory=lambda: import_class("Magnet")()
     )
-    """North Magnet of the lamination"""
     magnet_south: Magnet | None = Field(
         default_factory=lambda: import_class("Magnet")()
     )
-    """South Magnet of the lamination"""
     slot_south: Slot = Field(default_factory=lambda: Slot())
-    """South slot of the lamination"""
 
     def build_geometry(
         self,

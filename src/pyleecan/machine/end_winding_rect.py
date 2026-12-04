@@ -31,11 +31,8 @@ class EndWindingRect(EndWinding):
     """
 
     coil_pitch: float | None = None
-    """effective coil pitch (override) for length calculation"""
     lambda_length: float = Field(default=0, ge=0)
-    """permeance factor related to end winding length"""
     lambda_width: float = Field(default=0, ge=0)
-    """permeance factor related to end winding width"""
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding inductance based on permeance coefficient stored in EndWindingRect object

@@ -38,7 +38,6 @@ class LamSlotMag(LamSlotM):
     """
 
     magnet: Magnet | None = Field(default_factory=lambda: import_class("Magnet")())
-    """Magnet of the lamination"""
 
     def build_geometry(
         self,

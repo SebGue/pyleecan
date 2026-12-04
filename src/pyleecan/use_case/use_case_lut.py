@@ -37,11 +37,8 @@ class UseCaseLUT(UseCase):
     """
 
     N0: float = Field(default=1000, gt=0, json_schema_extra={"unit": "rpm"})
-    """Speed of the simulations"""
     Id: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """d-axis RMS currents of the grid"""
     Iq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """q-axis RMS currents of the grid"""
 
     def get_values(self, *, output: Output) -> dict[str, Any]:
         """The grid reduced from the table ("grid": LUTdqGrid) and the values asked (``results``)

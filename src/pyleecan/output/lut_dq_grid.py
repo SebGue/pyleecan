@@ -65,27 +65,16 @@ class LUTdqGrid(LUTdq):
     """Quantities given on the grid (``interp``)"""
 
     Id: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """d-axis RMS currents of the grid, increasing (Nd,)"""
     Iq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """q-axis RMS currents of the grid, increasing (Nq,)"""
     phid: NDArray | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
-    """d-axis flux linkage, magnets included (Nd, Nq)"""
     phiq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
-    """q-axis flux linkage (Nd, Nq)"""
     phidm: float | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
-    """d-axis flux linkage of the magnets (open circuit)"""
     Lds: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """d-axis secant inductance, (phid - phidm) / Id (Nd, Nq)"""
     Lqs: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """q-axis secant inductance, phiq / Iq (Nd, Nq)"""
     Ldi: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq)"""
     Lqi: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq)"""
     Tem_av: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Average electromagnetic torque (Nd, Nq)"""
     Tem_rip_pp: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Peak to peak torque ripple (Nd, Nq)"""
 
     def interp(self, name: str, Id, Iq):
         """Value of a quantity of the grid at (Id, Iq), interpolated linearly (NaN out of the grid)

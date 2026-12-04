@@ -111,41 +111,23 @@ class MagFEMM(Magnetics):
     """
 
     Kmesh_fineness: float = 1
-    """global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     Kgeo_fineness: float = 1
-    """global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     type_calc_leakage: int = Field(default=0, ge=0, le=1)
-    """0 no leakage calculation /  1 calculation using single slot """
     file_name: str | None = ""
-    """Name of the file to save the FEMM model"""
     FEMM_dict_enforced: dict[str, Any] = Field(default_factory=dict)
-    """To enforce user-defined values for FEMM main parameters """
     is_save_meshsolution_as_file: bool = False
-    """To save FEA and mesh as h5 files to save memory"""
     is_sliding_band: bool = True
-    """False to desactivate the sliding band"""
     transform_list: list[Any] = Field(default_factory=list)
-    """List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)"""
     rotor_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
     stator_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
     import_file: str | None = None
-    """To import an existing femm file"""
     is_close_femm: bool = True
-    """To close femm automatically after the simulation"""
     is_show_window: bool = False
-    """True to start FEMM with its window (to follow the drawing and the solving), else without"""
     nb_worker: int = 1
-    """To run FEMM in parallel (the parallelization is on the time loop)"""
     Rag_enforced: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """To enforce a different radius value for air-gap outputs"""
     is_set_previous: bool = True
-    """True set previous .ans result file in current .fem to use it as initialization and speed up calculation time"""
     is_fast_draw: bool = True
-    """True to use the symetry of the lamination to draw the machine faster"""
     is_calc_torque_energy: bool = True
-    """True to calculate torque from integration of energy derivate over rotor elements"""
 
     def build_meshsolution(
         self,

@@ -44,7 +44,9 @@ def test_names_of_the_data_files():
     # Machines named without extension
     for path in data:
         stem, _, extension = path.rpartition("/")[2].rpartition(".")
-        if ("data/machine/" in path or "library/machine/" in path) and extension == "json":
+        if (
+            "data/machine/" in path or "library/machine/" in path
+        ) and extension == "json":
             names.setdefault(stem.lower(), stem)
     wrong = []
     for path in tracked_files():

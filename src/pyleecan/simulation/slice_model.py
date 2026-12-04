@@ -53,23 +53,15 @@ class SliceModel(PyleecanModel):
     """
 
     type_distribution: str | None = None
-    """Type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")"""
     Nslices: int = 5
-    """Number of slices"""
     z_list: list[Any] | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """List of slice positions"""
     angle_rotor: NDArray | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Array of rotor skew angles in case of skew"""
     angle_stator: NDArray | None = Field(
         default=None, json_schema_extra={"unit": "rad"}
     )
-    """Array of stator skew angles in case of skew"""
     L: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """Machine length (mean of rotor/stator lengths)"""
     is_step: bool | None = None
-    """True to define slices as steps"""
     is_skew: bool | None = None
-    """True if slices account for skew"""
 
     def get_data(self) -> DataPattern:
         """Return the slice data object

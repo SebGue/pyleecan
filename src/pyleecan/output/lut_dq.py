@@ -29,11 +29,9 @@ class LUTdq(LUT):
     Phi_dqh_mean: NDArray | None = Field(
         default=None, json_schema_extra={"unit": "Wbrms"}
     )
-    """RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh)"""
     Phi_dqh_mag: DataND | None = Field(
         default=None, json_schema_extra={"unit": "Wbrms"}
     )
-    """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)"""
 
     def get_index_open_circuit(self) -> int | None:
         """Get index of open circuit point in output list

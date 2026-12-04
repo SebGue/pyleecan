@@ -17,7 +17,6 @@ class ImportMeshUnv(Import):
     """
 
     file_path: str = ""
-    """Path of the file to load"""
 
     def get_data(self) -> tuple[np.ndarray, dict]:
         """Return mesh data (nodes and elements) from a .unv file

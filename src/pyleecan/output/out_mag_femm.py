@@ -21,9 +21,7 @@ class OutMagFEMM(OutInternal):
     """
 
     FEMM_dict: dict[str, Any] | None = None
-    """dictionary containing the main FEMM parameters"""
     handler_list: list[Any] = Field(default_factory=list)
-    """List of FEMM Handler (more than 1 if nb_worker >1)"""
 
     def clean(self, clean_level: int = 1) -> None:
         """Clean MagFEMM outputs depending on cleaning level

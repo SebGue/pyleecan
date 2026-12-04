@@ -38,9 +38,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
     """
 
     size_pop: int = Field(default=40, ge=1)
-    """Number of individuals for each generation"""
     nb_gen: int = Field(default=100, ge=1)
-    """Number of generations for the genetic part"""
 
     def check_optimization_input(self) -> None:
         """Check optimization parameters before solving the problem"""

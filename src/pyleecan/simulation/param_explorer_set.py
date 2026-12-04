@@ -18,7 +18,6 @@ class ParamExplorerSet(ParamExplorer):
     """
 
     value: list[Any] = Field(default_factory=list)
-    """List containing the different parameter values to explore"""
 
     def get_max(self) -> float | None:
         """Return the maximum value of the ParamExplorer

@@ -20,7 +20,6 @@ class NormFunc(Normalization):
     """
 
     function: Callable[..., Any] | None = None
-    """function to apply"""
 
     def normalize(
         self,

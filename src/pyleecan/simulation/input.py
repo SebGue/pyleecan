@@ -60,19 +60,12 @@ class Input(PyleecanModel):
     """
 
     time: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "s"})
-    """Electrical time vector (no symmetry) to import"""
     angle: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Electrical position vector (no symmetry) to import"""
     Nt_tot: int = Field(default=2048, ge=1)
-    """Time discretization"""
     Nrev: float | None = Field(default=None, ge=0)
-    """Number of rotor revolution (to compute the final time)"""
     Na_tot: int = Field(default=2048, ge=1)
-    """Angular discretization"""
     OP: _field_type_OP | None = None
-    """Operating Point"""
     t_final: float | None = None
-    """To enforce final time"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

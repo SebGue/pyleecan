@@ -48,13 +48,9 @@ class Frame(PyleecanModel):
     """Color of the frame in the plots"""
 
     Lfra: float | None = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
-    """frame length [m]"""
     Rint: float = Field(default=0.2, ge=0, json_schema_extra={"unit": "m"})
-    """frame internal radius"""
     Rext: float = Field(default=0.2, ge=0, json_schema_extra={"unit": "m"})
-    """Frame external radius"""
     mat_type: Material = Field(default_factory=lambda: Material())
-    """Frame material"""
 
     def build_geometry(
         self,

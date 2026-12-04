@@ -25,7 +25,6 @@ class InputForce(Input):
     P: ImportVectorField | None = Field(
         default=None, json_schema_extra={"unit": "N.m^2"}
     )
-    """Magnetic air-gap surface force"""
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the structural module (skip force computation)

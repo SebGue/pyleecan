@@ -26,7 +26,6 @@ class LossModelWinding(LossModel):
     """
 
     type_skin_effect: int = 1
-    """0 to ignore skin effect, 1 to consider it"""
 
     def comp_coeff(
         self, T_op: float = 20, T_ref: float = 20, *, simu: Simulation

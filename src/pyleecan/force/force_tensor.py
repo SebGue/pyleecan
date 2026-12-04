@@ -34,9 +34,7 @@ class ForceTensor(Force):
     """
 
     group: str | None = "stator core"
-    """Name of the group selected for magnetic force computation. If None, all the domain is selected."""
     tensor: dict[str, Any] | None = None
-    """Force model(s) to be used"""
 
     def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
         """Compute the air-gap surface force based on Maxwell Tensor (MT).

@@ -53,7 +53,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     """
 
     toolbox: Any = None
-    """DEAP toolbox"""
 
     def check_cstr(self, indiv: Any) -> bool:
         """Check the number of constraints violations of the individual

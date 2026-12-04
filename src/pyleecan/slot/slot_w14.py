@@ -69,19 +69,12 @@ class SlotW14(Slot):
     """
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
     H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
     H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m/rad"})
-    """height or angle (See Schematics)"""
     H3: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth height"""
     wedge_type: int = Field(default=0, ge=0)
-    """selection type wedge"""
     W3: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
     H1_is_rad: bool = False
-    """H1 unit, False for m, True for rad"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

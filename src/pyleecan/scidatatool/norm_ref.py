@@ -19,7 +19,6 @@ class NormRef(Normalization):
     """
 
     ref: float = 1
-    """reference value"""
 
     def normalize(
         self,

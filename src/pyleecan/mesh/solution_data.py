@@ -27,7 +27,6 @@ class SolutionData(Solution):
     """
 
     field: DataND | None = None
-    """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values [\'x\',\'y\'] for example."""
 
     @staticmethod
     def build_solution_data(

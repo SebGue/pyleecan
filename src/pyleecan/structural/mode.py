@@ -28,11 +28,8 @@ class Mode(SolutionMat):
     """
 
     nat_freq: float | None = Field(default=None, json_schema_extra={"unit": "Hz"})
-    """Natural frequency of the mode"""
     order_circ: int | None = Field(default=None, ge=0)
-    """Circumferential order"""
     order_long: int | None = Field(default=None, ge=0)
-    """Longitudinal order"""
 
     def get_shape_pol(self, meshsol: MeshSolution | None = None) -> np.ndarray:
         """Return the mode shape in cartesian coordinates.

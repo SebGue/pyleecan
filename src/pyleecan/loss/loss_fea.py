@@ -70,33 +70,22 @@ class LossFEA(Loss):
     k_ed_enforced: float | None = Field(
         default=None, json_schema_extra={"unit": "W/(m3*T2*Hz2)"}
     )
-    """User-defined eddy-current loss coefficient to enforce in Bertotti and Steinmetz iron loss model"""
     k_hy_enforced: float | None = Field(
         default=None, json_schema_extra={"unit": "W/(m3*T2*Hz)"}
     )
-    """User-defined hysteresis loss coefficient to enforce in Bertotti and Steinmetz iron loss model"""
     k_p_enforced: float | None = Field(
         default=None, json_schema_extra={"unit": "W/(m3*T2*Hz2)"}
     )
-    """User-defined proximity loss coefficient to enforce in proximity loss model"""
     type_skin_effect: int = 1
-    """Skin effect for resistance calculation (0 to ignore skin effect, 1 to consider it)"""
     type_loss_model_core: str = "Steinmetz"
-    """Loss model for iron cores : "Bertotti" or "Steinmetz\""""
     is_stacking_factor: bool = True
-    """True to consider lamination stacking factor when calculating core losses"""
     k_ex_enforced: float | None = Field(
         default=None, json_schema_extra={"unit": "W/(m3*T2*Hz2)"}
     )
-    """User-defined hysteresis loss coefficient to enforce in Bertotti iron loss model"""
     alpha_B_enforced: float | None = None
-    """User-defined hysteresis loss exponent for flux density to enforce for in Bertotti and Steinmetz model"""
     is_calc_windage_loss: bool = False
-    """True to calculate windage losses in the airgap"""
     alpha_f_enforced: float | None = None
-    """User-defined hysteresis loss exponent for frequency to enforce for in Steinmetz model"""
     is_dynamic: bool = False
-    """False to calculate average losses in frequency domain, True to calculate dynamic losses over time (not validated yet)"""
 
     def comp_axes(  # ty: ignore[invalid-method-override]
         self, output: Output

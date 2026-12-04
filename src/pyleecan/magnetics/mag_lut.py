@@ -36,7 +36,6 @@ class MagLUT(Magnetics):
     """Solutions of the mesh kept with ``type_meshsolution=1`` (loss calculation)"""
 
     LUT_enforced: LUT | None = None
-    """Look-up table with the outputs of its simulations (computed with ``is_keep_all_output=True``)"""
 
     def _meshsolution(
         self, meshsolution: MeshSolution, axes_dict: dict[str, Data]

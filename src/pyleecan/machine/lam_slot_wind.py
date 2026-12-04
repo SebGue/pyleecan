@@ -65,9 +65,7 @@ class LamSlotWind(LamSlot):
     """Colors of the phases in the plots"""
 
     Ksfill: float | None = Field(default=None, ge=0, le=1)
-    """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""
     winding: Winding | None = Field(default_factory=lambda: Winding())
-    """Lamination's Winding"""
 
     def build_geometry(
         self,

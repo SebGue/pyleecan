@@ -14,7 +14,6 @@ class FPGNTri(GaussPoint):
     """
 
     nb_gauss_point: int = 3
-    """Nb of gauss point to be used"""
 
     def get_gauss_points(self):
         """Return the gauss points and weights for Triangle3 element"""

@@ -170,9 +170,9 @@ def attributes_section(cls):
     """Lines of the NumPy Attributes section of a model, built from its own fields.
 
     One entry per field defined in the class body: the type (``or None`` when it
-    can be None), the field docstring and a line with the unit, the default and
-    the limits (``Unit: m; Default: 0.01; Minimum: 0``). The documentation site
-    shows this section (``docs/conf.py``), so the fields are described in one place.
+    can be None), the description (read from the section itself, where it is written
+    by hand) and a line with the unit, the default and the limits
+    (``Unit: m; Default: 0.01; Minimum: 0``), from the annotation and ``Field``.
 
     Parameters
     ----------

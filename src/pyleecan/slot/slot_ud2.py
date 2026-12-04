@@ -35,13 +35,9 @@ class SlotUD2(Slot):
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """list of line to draw the edges of the slot"""
     active_surf: Surface = Field(default_factory=lambda: import_class("Surface")())
-    """Active surface of the Slot"""
     split_active_surf_dict: dict[str, Any] | None = None
-    """Dictionary to enforced the split active surface (key="Nrad=1, Ntan=2"). Labels set according to list order (loop on Nrad then Ntan)"""
     name: str = ""
-    """Name of the slot (for save)"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("split_active_surf_dict",)
     """Fields set by a custom setter (_set_<field>)"""

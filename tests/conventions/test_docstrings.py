@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from pyleecan._core.docstring_sections import attribute_descriptions
 from pyleecan.definitions import MAIN_DIR
 from tests.conventions.modules import package_modules
 
@@ -163,8 +164,12 @@ NOT_CONSTANTS = {"TypeVar", "ContextVar"}
 """Calls whose result is not an attribute to document"""
 
 
-def undocumented_attributes(body, owner=""):
-    """(name, line) of the attributes of a module or class without a docstring below them."""
+def undocumented_attributes(body, owner="", in_section=frozenset()):
+    """(name, line) of the attributes of a module or class without a docstring below them.
+
+    The fields of a class are documented in the Attributes section of its docstring
+    (``in_section``), which the field descriptions are read from at run time.
+    """
     for i, node in enumerate(body):
         if isinstance(node, ast.Assign):
             names = [t.id for t in node.targets if isinstance(t, ast.Name)]
@@ -183,12 +188,18 @@ def undocumented_attributes(body, owner=""):
             and isinstance(following.value.value, str)
         )
         for name in names:
-            if name not in NOT_ATTRIBUTES and is_constant and not is_documented:
+            if (
+                name not in NOT_ATTRIBUTES
+                and name not in in_section
+                and is_constant
+                and not is_documented
+            ):
                 yield owner + name, node.lineno
         if isinstance(node, ast.ClassDef):
-            yield from undocumented_attributes(node.body, node.name + ".")
+            section = frozenset(attribute_descriptions(ast.get_docstring(node)))
+            yield from undocumented_attributes(node.body, node.name + ".", section)
         elif isinstance(node, (ast.If, ast.Try)):
-            yield from undocumented_attributes(node.body, owner)
+            yield from undocumented_attributes(node.body, owner, in_section)
 
 
 def test_undocumented_attributes():
@@ -203,12 +214,28 @@ if True:
     _HIDDEN = 4
 
 class A:
+    """A
+
+    Attributes
+    ----------
+    width : float
+        Width
+    """
+
     COLOR: ClassVar = "r"
     NAME: ClassVar = "a"
     """Name"""
+    width: float = 1.0
+    height: float = 1.0
 '''
     found = list(undocumented_attributes(ast.parse(code).body))
-    assert found == [("LIMIT", 4), ("value", 6), ("_HIDDEN", 8), ("A.COLOR", 11)]
+    assert found == [
+        ("LIMIT", 4),
+        ("value", 6),
+        ("_HIDDEN", 8),
+        ("A.COLOR", 19),
+        ("A.height", 23),
+    ]
 
 
 def test_problems():

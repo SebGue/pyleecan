@@ -27,13 +27,9 @@ class Solution(PyleecanModel):
     """
 
     type_element: str = "triangle"
-    """Type of element (Point, Segment2, Triangle3, etc.)"""
     label: str | None = None
-    """Label to identify the solution"""
     dimension: int = Field(default=2, ge=1, le=3)
-    """Dimension of the physical problem"""
     unit: str = ""
-    """Unit of the solution"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

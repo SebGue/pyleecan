@@ -1,12 +1,14 @@
-"""Write the Attributes section of the class docstrings from the fields of the classes.
+"""Complete the Attributes section of the class docstrings from the fields of the classes.
 
     uv run python tools/docs/write_attributes.py           # rewrite the outdated sections
     uv run python tools/docs/write_attributes.py --check   # list them, exit code 1 if any
 
-A field is described once, by the docstring below it; its type, unit, default and limits are in its
-annotation and ``Field``. The section of the class docstring (shown by the editors on a class, by
-``help`` and by the documentation) is written from them by ``attributes_section`` (``_core/class_info.py``).
-``tests/conventions/test_attributes_sections.py`` checks that every section is up to date.
+The description of a field is written by hand in the Attributes section of its class (the GUI
+reads it at run time). Its type, unit, default and limits are in its annotation and ``Field``: the
+tool writes them in the section (``attributes_section`` of ``_core/class_info.py``), adds the
+fields missing from it (without description) and removes the fields which no longer exist.
+``tests/conventions/test_attributes_sections.py`` checks that every section is up to date and that
+every field has a description.
 """
 
 import argparse

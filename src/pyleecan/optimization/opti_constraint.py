@@ -17,6 +17,4 @@ class OptiConstraint(DataKeeper):
     """
 
     type_const: str = "<="
-    """Type of comparison ( "==", "<=", ">=", "<",">")"""
     value: float = 0
-    """Value to compare"""

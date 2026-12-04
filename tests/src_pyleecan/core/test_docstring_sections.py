@@ -37,7 +37,8 @@ def test_attribute_descriptions():
     b : int
         Default: 2
     c : str or None
-        Name : of c
+        Name : of c,
+        on two lines
 
     Notes
     -----
@@ -47,7 +48,7 @@ def test_attribute_descriptions():
     assert attribute_descriptions(doc) == {
         "a": "Width of a",
         "b": "",
-        "c": "Name : of c",
+        "c": "Name : of c, on two lines",
     }
     assert attribute_descriptions("Title") == {}
     assert attribute_descriptions(None) == {}

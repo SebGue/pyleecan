@@ -54,25 +54,17 @@ class Skew(PyleecanModel):
     """
 
     type_skew: str | None = None
-    """Type of skew ("linear", "vshape", "function", "user-defined")"""
     rate: float = 1
-    """Skew rate expressed in terms of slot pitch (stator slot pitch for SCIM, rotor slot pitch for PMSM)"""
     is_step: bool = True
-    """True to define skew as steps"""
     function: Callable[..., Any] | None = None
-    """Function which describes skew pattern"""
     angle_list: list[Any] | None = Field(
         default=None, json_schema_extra={"unit": "rad"}
     )
-    """List of skew angles"""
     z_list: list[Any] | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """List of z axis positions for which skew angles are given"""
     Nstep: int | None = Field(default=None, ge=2)
-    """Number of steps if step skew"""
     angle_overall: float | None = Field(
         default=None, ge=0, json_schema_extra={"unit": "rad"}
     )
-    """Overall skewing angle"""
 
     def comp_angle(self, *, lam: Lamination, machine: Machine) -> None:
         """Compute skew angles and positions

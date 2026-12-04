@@ -16,7 +16,6 @@ class OutMagElmer(OutInternal):
     """
 
     FEA_dict: dict[int | str, Any] | None = None
-    """dictionary containing the main FEA parameters"""
 
     def clean(self, clean_level: int = 1) -> None:
         """Clean MagElmer outputs depending on cleaning level

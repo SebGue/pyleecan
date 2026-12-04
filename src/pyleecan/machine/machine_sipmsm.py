@@ -28,9 +28,7 @@ class MachineSIPMSM(MachineSync):
     """
 
     rotor: LamSlotM = Field(default_factory=lambda: LamSlotM())
-    """Machine's Rotor"""
     stator: Lamination = Field(default_factory=lambda: Lamination())
-    """Machine's Stator"""
 
     def check(self) -> None:
         """Check that the Machine object is correct

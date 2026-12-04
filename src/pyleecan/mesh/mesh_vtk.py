@@ -87,25 +87,15 @@ class MeshVTK(Mesh):
     """
 
     mesh: vtkPointSet | None = Field(default=None, json_schema_extra={"as_dict": "1"})
-    """Pyvista object of the mesh (optional)"""
     is_pyvista_mesh: bool = False
-    """Store the pyvista object"""
     format: str = "vtk"
-    """Format in which the mesh is stored"""
     path: str | None = None
-    """Path where the mesh is stored"""
     name: str = "mesh"
-    """Name of the mesh file"""
     surf: PolyData | None = Field(default=None, json_schema_extra={"as_dict": "1"})
-    """Pyvista object of the outer surface"""
     is_vtk_surf: bool = False
-    """Save the surface mesh in a vtk file"""
     surf_path: str = ""
-    """Path where the outer surface is stored"""
     surf_name: str = ""
-    """Name of the outer surface file"""
     node_normals: NDArray | None = None
-    """Array of normals to nodes (element vertices)"""
 
     def convert(
         self,

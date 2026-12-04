@@ -102,13 +102,9 @@ class DataND(Data):
     """
 
     axes: list[Data] | None = None
-    """List of the Data1D objects corresponding to the axes"""
     FTparameters: dict[str, Any] = Field(default_factory=dict)
-    """Tunable parameters for the Fourier Transforms"""
     values: NDArray | None = None
-    """Values of the field"""
     is_real: bool = True
-    """To indicate if the signal is real (use only positive frequencies)"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("values",)
     """Fields set by a custom setter (_set_<field>)"""

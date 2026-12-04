@@ -57,15 +57,10 @@ class SlotWLSRPM(Slot):
     """
 
     W1: float = Field(default=0.008, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom side width."""
     W3: float = Field(default=0.0116, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
     H2: float = Field(default=0.0148, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height """
     R1: float = Field(default=0.00075, ge=0, json_schema_extra={"unit": "m"})
-    """Top radius"""
     H3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """damper winding height"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

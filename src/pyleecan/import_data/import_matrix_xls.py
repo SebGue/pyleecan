@@ -38,17 +38,11 @@ class ImportMatrixXls(ImportMatrix):
     """
 
     file_path: str = ""
-    """Path of the file to load"""
     sheet: str = ""
-    """Name of the sheet to load"""
     skiprows: int = Field(default=0, ge=0)
-    """To skip some rows in the file (header)"""
     usecols: str | None = None
-    """list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")"""
     axes_colrows: dict[str, Any] | None = None
-    """To read axes in first line/column"""
     is_allsheets: bool = False
-    """To read all sheets in a 3D matrix"""
 
     def get_data(  # ty: ignore[invalid-method-override]
         self,

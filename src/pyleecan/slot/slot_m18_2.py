@@ -54,9 +54,7 @@ class SlotM18_2(Slot):
     """
 
     H0_bore: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Height of the magnet near the bore"""
     H0_gap: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Height of the magnet near the airgap"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

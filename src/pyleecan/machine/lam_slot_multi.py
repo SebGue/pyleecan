@@ -38,11 +38,8 @@ class LamSlotMulti(Lamination):
     """
 
     slot_list: list[Slot] = Field(default_factory=list)
-    """List of lamination Slot"""
     alpha: NDArray | None = Field(default=None, json_schema_extra={"unit": "[rad]"})
-    """Angular position of the Slots"""
     sym_dict_enforced: dict[str, Any] | None = None
-    """Dictionary to enforce the lamination symmetry"""
 
     def check(self) -> None:
         """Check that the Lamination object is correct

@@ -24,7 +24,6 @@ class NormVector(Normalization):
     """
 
     vector: NDArray | None = None
-    """vector to replace axis values"""
 
     def normalize(
         self,

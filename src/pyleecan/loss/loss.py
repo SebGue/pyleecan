@@ -45,17 +45,11 @@ class Loss(PyleecanModel):
     """
 
     logger_name: str = "Pyleecan.Loss"
-    """Name of the logger to use"""
     model_dict: dict[str, LossModel] | None = None
-    """Dict of loss model whose key is a lamination and value is the associated loss model (alternative to model_index/model_list)"""
     Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average stator temperature for Loss calculation"""
     Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average rotor temperature for Loss calculation"""
     is_get_meshsolution: bool = False
-    """True to save loss density map as meshsolution"""
     is_clean_magmesh: bool = False
-    """True to clean meshsolution from OutMag after loss calculation"""
 
     def comp_all_losses(
         self,

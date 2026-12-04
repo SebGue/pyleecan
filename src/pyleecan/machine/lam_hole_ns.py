@@ -31,9 +31,7 @@ class LamHoleNS(LamH):
     """
 
     hole_north: list[Hole] = Field(default_factory=list)
-    """lamination Holes for North pole"""
     hole_south: list[Hole] = Field(default_factory=list)
-    """lamination Holes for South pole"""
 
     def _plot_arrow_mag(
         self,

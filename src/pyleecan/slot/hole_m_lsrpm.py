@@ -66,21 +66,13 @@ class HoleMLSRPM(HoleMag):
     """
 
     H1: float = Field(default=0.002373479, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet depth"""
     W0: float = Field(default=0.00388, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet top width"""
     W1: float = Field(default=0.219911482, ge=0, json_schema_extra={"unit": "rad"})
-    """Magnet width angular 1 """
     W2: float = Field(default=0.0007, ge=0, json_schema_extra={"unit": "m"})
-    """Small distance"""
     R1: float = Field(default=0.0003, ge=0, json_schema_extra={"unit": "m"})
-    """Rounding radius"""
     R2: float = Field(default=0.019327, json_schema_extra={"unit": "m"})
-    """Radius 2"""
     R3: float = Field(default=0.0165, json_schema_extra={"unit": "m"})
-    """Radius 3"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Magnet of the hole"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

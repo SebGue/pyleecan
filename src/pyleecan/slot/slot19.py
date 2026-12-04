@@ -34,13 +34,9 @@ class Slot19(Slot):
     """
 
     W0: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Slot top width"""
     H0: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height"""
     W1: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom width."""
     Wx_is_rad: bool = False
-    """Wx unit, False for m, True for rad"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> list:
         """Compute the point coordinates needed to plot the Slot.
