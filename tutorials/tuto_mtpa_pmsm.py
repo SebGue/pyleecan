@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.26.1"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -43,9 +43,9 @@ def _():
 
     return (
         MachineIPMSM,
+        USER_DIR,
         UseCaseLUTdq,
         UseCaseMTPA,
-        USER_DIR,
         cpu_count,
         load_machine,
         np,
@@ -105,7 +105,16 @@ def _(mo):
 
 
 @app.cell
-def _(Irms_max, Jrms_max, USER_DIR, UseCaseLUTdq, UseCaseMTPA, Urms_max, cpu_count, np):
+def _(
+    Irms_max,
+    Jrms_max,
+    USER_DIR,
+    Urms_max,
+    UseCaseLUTdq,
+    UseCaseMTPA,
+    cpu_count,
+    np,
+):
     LUT_case = UseCaseLUTdq(
         name="LUT_Prius",
         description="Look-up table of the Toyota Prius on a 5 x 5 grid of dq currents (FEMM)",
@@ -168,9 +177,9 @@ def _(mo):
 @app.cell
 def _(plt, values):
     fig_torque, ax_torque = plt.subplots()
-    for i_load, load in enumerate(values["load_rate"][:, 0]):
+    for i_load, rate in enumerate(values["load_rate"][:, 0]):
         ax_torque.plot(
-            values["N0"][i_load], values["Tem_av"][i_load], label=f"load {load:.0%}"
+            values["N0"][i_load], values["Tem_av"][i_load], label=f"load {rate:.0%}"
         )
     ax_torque.set_xlabel("Speed [rpm]")
     ax_torque.set_ylabel("Average torque [N.m]")
