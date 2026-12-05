@@ -880,8 +880,8 @@ class HoleM50(HoleMag):
 
             # Adding point label
             if is_add_point_label:
-                for name, Z in point_dict.items():
-                    Z = Z * rot
+                for name, point in point_dict.items():
+                    Z = point * rot
                     ax.text(Z.real, Z.imag, name, fontsize=P_FONT_SIZE, bbox=TEXT_BOX)
 
             # Adding schematics

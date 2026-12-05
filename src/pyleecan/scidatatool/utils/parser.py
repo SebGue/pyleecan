@@ -20,7 +20,8 @@ def read_input_strings(args: list | tuple, axis_data: dict | None):
     list of axes data (axes_list)
     """
     axes_list = []
-    for axis_str in args:
+    for arg in args:
+        axis_str = arg  # Its parts are removed as they are read
         unit = "SI"
         values = None
         indices = None

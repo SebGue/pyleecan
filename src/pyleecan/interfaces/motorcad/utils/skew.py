@@ -44,7 +44,6 @@ def other_to_P(
     # "RotorSkewAngle_Array[3]": 2,
     # "RotorSkewAngle_Array[4]": 4,
 
-    idx_skew = 0
     skew_list = []
 
     # selection of all parameter for skew
@@ -55,7 +54,6 @@ def other_to_P(
             # convertion deg in rad
             skew_value = skew_value * np.pi / 180
 
-            idx_skew += 1
             skew_list.append(skew_value)
 
         except Exception:

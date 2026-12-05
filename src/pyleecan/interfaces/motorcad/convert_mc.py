@@ -3989,9 +3989,9 @@ class ConvertMC(Convert):
                 ####
 
                 other_dict = {}
-                for line in file:
+                for raw_line in file:
                     # deleted \n in line
-                    line = line.strip("\n")
+                    line = raw_line.strip("\n")
                     # separation different part like .mot
                     if line == "":
                         pass

@@ -574,8 +574,8 @@ class _Converter:
                 node, "constructor", f"{spec['class']}: keyword-only arguments in v2"
             )
             return
-        for argument, name in zip(node.args, parameters, strict=False):
-            name = spec["renamed"].get(name, name)
+        for argument, parameter in zip(node.args, parameters, strict=False):
+            name = spec["renamed"].get(parameter, parameter)
             position = self.argument_start(node, argument)
             self.edit(position, position, f"{name}=")
         for keyword in node.keywords:

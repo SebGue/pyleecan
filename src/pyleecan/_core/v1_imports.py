@@ -45,9 +45,10 @@ def v1_packages():
     """v1 packages holding the modules of ``v1_names``."""
     packages = {f"pyleecan.{root}" for root in ROOTS if root not in MODULES}
     for module in v1_names():
-        while module.count(".") > 2:
-            module = module.rpartition(".")[0]
-            packages.add(module)
+        package = module
+        while package.count(".") > 2:
+            package = package.rpartition(".")[0]
+            packages.add(package)
     return packages
 
 

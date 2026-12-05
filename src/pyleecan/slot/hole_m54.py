@@ -323,8 +323,8 @@ class HoleM54(Hole):
 
             # Adding point label
             if is_add_point_label:
-                for name, Z in point_dict.items():
-                    Z = Z * np.exp(1j * alpha)
+                for name, point in point_dict.items():
+                    Z = point * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,

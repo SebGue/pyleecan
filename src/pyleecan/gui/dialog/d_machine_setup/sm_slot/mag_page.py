@@ -90,8 +90,8 @@ class KeyPage(MagPage):
             self.w_key_mat.update_widget(self.notch_obj, "key_mat", self.material_dict)
         for name in ("W1", "H1"):
             self.float_fields[name].show_value(is_hidden=not is_key)
-            for widget in ("lf_", "in_", "unit_"):
-                widget = getattr(self, widget + name, None)
+            for prefix in ("lf_", "in_", "unit_"):
+                widget = getattr(self, prefix + name, None)
                 if widget is not None:
                     widget.setEnabled(is_key)
             if name in self.unit_combos:

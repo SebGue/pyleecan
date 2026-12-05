@@ -724,8 +724,8 @@ class ClassConverter:
         self.method_roots = [Path(path) for path in methods]
         self.legacy = {}
         self.reports = {}
-        for path in csv_paths:
-            path = Path(path)
+        for csv_path in csv_paths:
+            path = Path(csv_path)
             files = sorted(path.rglob("*.csv")) if path.is_dir() else [path]
             for file in files:
                 try:
@@ -1037,7 +1037,8 @@ class ClassConverter:
                     local.append(line)
                 else:
                     imports[bound] = line
-        for text, names in parts.statements:
+        for part_text, part_names in parts.statements:
+            text, names = part_text, part_names  # Renamed below if a name is taken
             if any(text == known for known, _ in statements):
                 continue
             for bound in names:
@@ -1054,8 +1055,9 @@ class ClassConverter:
     def assemble(self, name, base, fields, field_lines, imports, statements, functions):
         legacy, own = self.legacy[name], self.package.split(".")[0]
         constants = []
-        for key, value in legacy.constants.items():
+        for key, source in legacy.constants.items():
             if key != "VERSION":
+                value = source
                 try:
                     ast.parse(value, mode="eval")
                 except SyntaxError:

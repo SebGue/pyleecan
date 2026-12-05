@@ -118,9 +118,9 @@ def _changed_values(config, default):
     values = {}
     for key, value in config.items():
         if isinstance(value, dict) and isinstance(default.get(key), dict):
-            value = _changed_values(value, default[key])
-            if value:
-                values[key] = value
+            changed = _changed_values(value, default[key])
+            if changed:
+                values[key] = changed
         elif key not in default or value != default[key]:
             values[key] = value
     return values

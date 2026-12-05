@@ -155,13 +155,13 @@ class UseCase(PyleecanModel):
         if not self.machines:
             raise ValueError(f"{self.name}: no machine, give machines")
         machines = {}
-        for index, machine in enumerate(self.machines):
-            if isinstance(machine, str):
-                label, machine = machine, load_machine(machine)
+        for index, item in enumerate(self.machines):
+            if isinstance(item, str):  # A machine of the library, by its name
+                label, machine = item, load_machine(item)
             else:
                 label, machine = (
-                    machine.name or f"machine {index}",
-                    machine.model_copy(deep=True),
+                    item.name or f"machine {index}",
+                    item.model_copy(deep=True),
                 )
             if label in machines:
                 raise ValueError(f"{self.name}: two machines named {label}")

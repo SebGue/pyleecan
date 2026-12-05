@@ -274,6 +274,7 @@ select = [
     "B020",  # Loop variable overriding the iterable
     "B007",  # Loop variable not used (a bug when it should be: VentilationPolar.get_center)
     "B905",  # zip() with strict=: sequences of different lengths raise instead of being truncated silently
+    "PLW2901",  # Loop variable overwritten in its loop (the value of the next turn is not the one assigned)
     "B904",  # raise ... from error in an except block (the cause kept in the traceback)
     "E711",  # Comparison to None with == (is None)
     "E712",  # Comparison to True or False with ==
@@ -284,7 +285,7 @@ select = [
 ban-relative-imports = "all"
 
 [tool.ruff.lint.per-file-ignores]
-"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B"]  # Vendored code: self-contained, edited as little as possible
+"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B", "PLW2901"]  # Vendored code: self-contained, edited as little as possible
 "**/ui_*.py" = ["D", "F811", "F841", "E7"]  # Compiled from the .ui files
 "tutorials/**" = ["B018"]  # marimo: the expression ending a cell is shown
 "tests/validation/**" = ["F841"]  # Expected values never compared: to compare (backlog), not deleted

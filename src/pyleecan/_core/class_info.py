@@ -344,12 +344,13 @@ def _own_methods(cls):
     module_file = getattr(sys.modules[cls.__module__], "__file__", None)
     methods = []
     for name, value in vars(cls).items():
-        if isinstance(value, (staticmethod, classmethod)):
-            value = value.__func__
-        if not isinstance(value, FunctionType) or name in COMPILER_METHODS:
+        function = (
+            value.__func__ if isinstance(value, (staticmethod, classmethod)) else value
+        )
+        if not isinstance(function, FunctionType) or name in COMPILER_METHODS:
             continue
         # Dunders added by @dataclass come from outside the class module
-        if name in DATACLASS_METHODS and value.__code__.co_filename != module_file:
+        if name in DATACLASS_METHODS and function.__code__.co_filename != module_file:
             continue
         methods.append(name)
     return sorted(methods)
