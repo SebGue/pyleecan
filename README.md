@@ -125,6 +125,11 @@ Versions: semantic versioning from 2.0.0 on the public API (the classes and func
 `from pyleecan.slot import SlotW11`). A minor version adds and deprecates (the old names keep working and warn), a
 major version removes; the files saved by a version load in the later ones. Details: `docs/developer/api_policy.md`.
 
+Python: 3.11 to 3.14, each tested on Windows and Linux. A Python version is supported until its end of life
+(3.11: October 2027), longer than the scientific Python ecosystem does ([SPEC 0](https://scientific-python.org/specs/spec-0000/):
+three years after its release), for the industrial computers which upgrade late. It is dropped in a minor version,
+announced in the CHANGELOG one version before; a new Python version is added once the dependencies support it.
+
 uv creates the environment of the project in `my_study/.venv`. A first script, `my_study/main.py`:
 
 ```python

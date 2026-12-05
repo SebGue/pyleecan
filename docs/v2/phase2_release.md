@@ -699,7 +699,8 @@ package; numpydoc without `self`; class summaries on one line). Left, details an
 - [x] Public API recorded by a test (`tests/data/public_api.txt`, `tools/api/public_api.py`), semantic versioning
       on it, deprecation (`_core/deprecation.py`) for at least one minor version, removal at the next major version;
       the policy in `docs/developer/api_policy.md` (2026-12-05).
-- [ ] Support policy of the Python versions in the README (3.11 kept, against SPEC 0).
+- [x] Support policy of the Python versions (2026-12-05, README and API policy): until their end of life, against
+      SPEC 0, dropped in a minor version announced one version before.
 - [ ] Summaries of the functions on one line (456), then checked as those of the classes.
 
 ### Private material of the maintainer

@@ -404,7 +404,7 @@ v2 is faster.
 
 ### Maintainability
 
-- **Python 3.11 to 3.14**, Windows and Ubuntu, tested on each push (macOS: every week and on
+- **Python 3.11 to 3.14**, each supported until its end of life (README, API policy), Windows and Ubuntu, tested on each push (macOS: every week and on
   demand, to be confirmed by its first run). v1 had no CI in its repository.
 - **Dependencies**: pydantic and orjson (maintained, widely used) replace generated code and four
   file formats; `h5py`, `cloudpickle`, `setuptools` and SciDataTool are not needed any more. v1

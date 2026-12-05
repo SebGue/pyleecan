@@ -11,6 +11,14 @@ pre-releases: `2.1.0rc1`).
 - A **minor** version (`2.1.0`) adds names, and deprecates the ones to remove: they still work and warn.
 - A **major** version (`3.0.0`) removes the deprecated names and makes the other incompatible changes.
 
+## Python versions
+
+A Python version is supported until its end of life (3.11: October 2027), not only the three years of
+[SPEC 0](https://scientific-python.org/specs/spec-0000/): industrial computers upgrade late. It is dropped in a minor
+version (`requires-python`, the classifiers, the CI and tox), announced in the CHANGELOG one version before; the
+minimum versions of the dependencies follow (job `lowest` of the CI). A new Python version is added to the CI once
+the dependencies give it wheels.
+
 ## Public API
 
 Public:
