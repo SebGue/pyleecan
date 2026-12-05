@@ -136,6 +136,9 @@ classes shipped with the package, Step 15 before the release.
       `developer/setup.md` (clone URL "to be defined", setup per system, VS Code, ruff format exclusions now in
       `pyproject.toml`, ty only), `developer/new_class.md` (outdated), the docstring convention (Attributes section
       only, units last).
+- [ ] README: a short presentation and summary of the main use cases and features of pyleecan 2 (the section
+      "Origin and Current Status of the Project" of v1 was removed by the maintainer, 2026-12-05), once the use
+      cases (Step 14) and the documentation (Step 9) are done.
 
 ## Step 16: unused code
 
