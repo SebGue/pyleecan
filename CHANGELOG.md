@@ -212,6 +212,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - Setting `W3` of a slot with constant tooth clears `W1` and `W2`, computed again when needed.
 - Normalization classes `NormRef`... (v1: `Norm_ref`); the names of v1 are accepted in files.
 - Results in the folder of the user by default, no longer in the package.
+- Folder of the user: the log file is `pyleecan.log` (v1: `Pyleecan.log`), limited to 10 MiB (then renamed
+  `pyleecan.log.1`, the previous one deleted); the style sheet of the GUI in `gui/`, the colors of the plots in
+  `plot/` (the folders `GUI/` and `Plot/` of v1 still read).
 - GUI: a value out of the limits is refused with a message (it was replaced by the limit); a
   wrong page can't be left forward, from the list of steps either; a value which is not edited
   is not rounded to the digits shown.

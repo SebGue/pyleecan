@@ -1,6 +1,7 @@
 """Default loggers: console, and log file of the user."""
 
-from logging import CRITICAL, DEBUG, INFO, FileHandler
+from logging import CRITICAL, DEBUG, INFO
+from logging.handlers import RotatingFileHandler
 from logging.config import dictConfig
 from os import makedirs
 from os.path import dirname
@@ -28,10 +29,14 @@ FILE_FORMAT = "%(asctime)s-%(levelname)7s: %(message)s [%(name)s]"
 """Format of the messages written in the log file"""
 FILE_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 """Format of the date of the messages written in the log file"""
+LOG_FILE_NAME = "pyleecan.log"
+"""Log file in the folder of the user"""
+LOG_MAX_BYTES = 10 * 1024**2
+"""Size of the log file [B] beyond which it becomes pyleecan.log.1 (the previous one deleted) and a new one starts"""
 
 
-class UserFileHandler(FileHandler):
-    """Log file whose folder is created by the first message.
+class UserFileHandler(RotatingFileHandler):
+    """Log file whose folder is created by the first message, limited in size (``LOG_MAX_BYTES``).
 
     Without access to the folder, the messages only go to the console.
     """
@@ -75,8 +80,10 @@ def gen_logger_config_dict(logger_name):
                 "level": FILE_LEVEL,
                 "formatter": "file_formatter",
                 "class": "pyleecan._core.config.loggers.UserFileHandler",
-                "filename": USER_DIR + "/Pyleecan.log",  # log file
+                "filename": USER_DIR + "/" + LOG_FILE_NAME,
                 "mode": "a",
+                "maxBytes": LOG_MAX_BYTES,
+                "backupCount": 1,  # pyleecan.log.1: at most twice LOG_MAX_BYTES
                 "delay": True,  # Opened by the first message
             },
         },

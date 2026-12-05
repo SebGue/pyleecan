@@ -56,6 +56,10 @@ DEFAULT_CONFIG: dict[str, dict] = {
 COLOR_PATH = join(dirname(__file__), "pyleecan_color.json")
 """Colors of the library"""
 
+GUI_FOLDERS = ("gui", "GUI")
+"""Folders of the user with the style sheet of the GUI: the one of v2, then the one of v1"""
+PLOT_FOLDERS = ("plot", "Plot")
+"""Folders of the user with the colors of the plots: the one of v2, then the one of v1"""
 V1_CONF_NAME = "main_config_dict.json"
 """Configuration file of v1: read when there is none of v2, never written"""
 
@@ -66,7 +70,7 @@ def default_config() -> dict:
     config["MAIN"]["MACHINE_DIR"] = join(paths.USER_DIR, "machines").replace("\\", "/")
     config["MAIN"]["MATLIB_DIR"] = join(paths.USER_DIR, "materials").replace("\\", "/")
     config["GUI"]["CSS_PATH"] = _find_file(
-        ("GUI", "gui"), config["GUI"]["CSS_NAME"], join(paths.RES_PATH, "pyleecan.css")
+        GUI_FOLDERS, config["GUI"]["CSS_NAME"], join(paths.RES_PATH, "pyleecan.css")
     )
     return config
 
@@ -182,7 +186,7 @@ def get_config_dict() -> dict:
     # Colors of the library, then of the user
     with open(COLOR_PATH, "r", encoding="utf-8") as color_file:
         config_dict["PLOT"]["COLOR_DICT"] = load(color_file)
-    color_path = _find_file(("Plot", "plot"), config_dict["PLOT"]["COLOR_DICT_NAME"])
+    color_path = _find_file(PLOT_FOLDERS, config_dict["PLOT"]["COLOR_DICT_NAME"])
     if color_path:
         update_dict(
             source=config_dict["PLOT"]["COLOR_DICT"], update=_read_config(color_path)
@@ -208,7 +212,7 @@ def _register_colormap(color_dict):
         return
     except ValueError:
         pass
-    path = "" if "." in name else _find_file(("Plot", "plot"), name + ".npy")
+    path = "" if "." in name else _find_file(PLOT_FOLDERS, name + ".npy")
     if path:
         colormaps.register(cmap=ListedColormap(np_load(path)), name=name)
     else:

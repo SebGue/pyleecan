@@ -70,7 +70,7 @@ def test_import_writes_nothing(tmp_path):
     code = "import pyleecan.definitions, pyleecan.machine"
     subprocess.run([sys.executable, "-c", code], env=env, check=True)
     names = {path.name for path in tmp_path.rglob("*")}
-    assert not {"config.json", "Pyleecan.log", "machines", "Machine"} & names
+    assert not {"config.json", "pyleecan.log", "machines", "Machine"} & names
 
 
 def test_import_without_matplotlib():
@@ -205,9 +205,10 @@ def test_unreadable_config(user_dir):
     assert get_config_dict()["GUI"]["UNIT_M"] == 1
 
 
-def test_colors_of_the_user(user_dir):
-    (user_dir / "Plot").mkdir(parents=True)
-    path = user_dir / "Plot" / "pyleecan_color.json"
+@pytest.mark.parametrize("folder", ["plot", "Plot"])  # v2, v1
+def test_colors_of_the_user(user_dir, folder):
+    (user_dir / folder).mkdir(parents=True)
+    path = user_dir / folder / "pyleecan_color.json"
     path.write_text('{"MAGNET_COLOR": "pink"}')
     colors = get_config_dict()["PLOT"]["COLOR_DICT"]
     assert colors["MAGNET_COLOR"] == "pink" and "COLOR_MAP" in colors
