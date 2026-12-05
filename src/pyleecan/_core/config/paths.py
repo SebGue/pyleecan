@@ -5,11 +5,11 @@ import sys
 from os.path import dirname, join, realpath
 from pathlib import Path
 
-PACKAGE_NAME = "pyleecan"
+PACKAGE_NAME: str = "pyleecan"
 """Name of the package (folder of the user, resources)"""
 
 
-def _user_dir():
+def _user_dir() -> str:
     if os.environ.get("PYLEECAN_USER_DIR"):
         return Path(os.environ["PYLEECAN_USER_DIR"]).as_posix()
     home = Path.home()
@@ -23,16 +23,16 @@ def _user_dir():
     return (folder / PACKAGE_NAME).as_posix()
 
 
-USER_DIR = _user_dir()
+USER_DIR: str = _user_dir()
 """Folder of the user (machines, materials, configuration, log)"""
-CONF_PATH = join(USER_DIR, "config.json")
+CONF_PATH: str = join(USER_DIR, "config.json")
 """Configuration of the user"""
-RESULT_DIR = join(USER_DIR, "results").replace("\\", "/")
+RESULT_DIR: str = join(USER_DIR, "results").replace("\\", "/")
 """Default result folder"""
 
-MAIN_DIR = dirname(dirname(dirname(realpath(__file__)))).replace("\\", "/")
+MAIN_DIR: str = dirname(dirname(dirname(realpath(__file__)))).replace("\\", "/")
 """Folder of the package"""
-DATA_DIR = join(MAIN_DIR, "library").replace("\\", "/")
+DATA_DIR: str = join(MAIN_DIR, "library").replace("\\", "/")
 """Library of pyleecan (folders machine, material), read only; name of v1, used in files"""
-RES_PATH = join(MAIN_DIR, "gui", "resources").replace("\\", "/")
+RES_PATH: str = join(MAIN_DIR, "gui", "resources").replace("\\", "/")
 """Resources of the GUI"""

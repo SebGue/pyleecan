@@ -112,7 +112,7 @@ def _(Irms_max, Jrms_max, USER_DIR, UseCaseLUTdq, UseCaseMTPA, Urms_max, cpu_cou
         Na_tot=1600,
         nb_worker=max(1, cpu_count() // 2),
         fast={"n_Id": 3, "n_Iq": 3, "Nt_tot": 8},
-        save_path=str(USER_DIR / "tutorials" / "LUT_Prius.json"),
+        save_path=f"{USER_DIR}/tutorials/LUT_Prius.json",  # USER_DIR: a str
         is_reuse_output=True,
     )
     MTPA_case = UseCaseMTPA(
