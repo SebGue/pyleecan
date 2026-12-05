@@ -2,7 +2,9 @@
 
 A one-line docstring is enough when it says everything. A section, when there is one, is
 complete: every parameter, and no other one. Every module has a docstring (``__init__.py`` apart),
-and the summary of a class describes it, not only its name.
+and the summary of a class describes it, not only its name. A summary starts with a capital letter
+(PEP 257; an identifier kept as written) and ends with a period (ruff D400 and D403 check the
+functions and the periods, this test the capitals of the modules and classes).
 """
 
 import ast
@@ -80,7 +82,7 @@ def functions(tree):
 
 
 def is_stub(function):
-    """``def name(...): ...`` (type checker)"""
+    """``def name(...): ...`` (type checker)."""
     return all(
         isinstance(item, ast.Expr) and isinstance(item.value, ast.Constant)
         for item in function.body
@@ -131,6 +133,16 @@ def problems(qualified, function, owner):
             yield f"{name} is documented twice"
 
 
+IDENTIFIER = re.compile(r"[_\d`.()\[\]=]")
+"""Characters of a first word which is an identifier or code (``var_simu``, ``obj.save``): kept as written"""
+
+
+def starts_lowercase(text):
+    """True when a docstring starts with a lowercase word which is not an identifier (PEP 257: a capital)."""
+    words = (text or "").split()
+    return bool(words) and words[0][:1].islower() and not IDENTIFIER.search(words[0])
+
+
 def class_summary(node):
     """First paragraph of the docstring of a class, before any section."""
     head = "\n".join(sections(ast.get_docstring(node) or "")[""]).strip()
@@ -146,12 +158,16 @@ def test_docstrings(name, path):
     classes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)]
     if not ast.get_docstring(tree) and path.name != "__init__.py":
         found.append("module: no docstring")
+    if starts_lowercase(ast.get_docstring(tree)):
+        found.append("module: summary without a capital letter")
     for node in classes:
         summary = class_summary(node)
         if not summary:
             found.append(f"{node.name}: no summary")
         elif summary.rstrip(".").replace(" ", "") == node.name:
             found.append(f"{node.name}: the summary is the name of the class")
+        elif starts_lowercase(summary):
+            found.append(f"{node.name}: summary without a capital letter")
     for qualified, function, owner in functions(tree):
         for problem in problems(qualified, function, owner):
             found.append(f"{qualified} (line {function.lineno}): {problem}")
@@ -202,7 +218,7 @@ def undocumented_attributes(body, owner=""):
 
 
 def test_undocumented_attributes():
-    """Attributes of modules and classes; not TypeVar, ContextVar, __all__"""
+    """Attributes of modules and classes; not TypeVar, ContextVar, __all__."""
     code = '''
 SIZE = 1
 """Size"""
@@ -222,7 +238,7 @@ class A:
 
 
 def test_problems():
-    """The check finds what is wrong"""
+    """The check finds what is wrong."""
     code = '''
 class A:
     def method(self, a, b, *, c=1):
@@ -276,7 +292,7 @@ class A:
 
 
 def escaped_docstrings(source):
-    """Lines of the docstrings written with a line break escape (a real break in the text)"""
+    """Lines of the docstrings written with a line break escape (a real break in the text)."""
     lines = source.split("\n")
     for node in ast.walk(ast.parse(source)):
         if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
@@ -288,11 +304,11 @@ def escaped_docstrings(source):
 
 @pytest.mark.parametrize("name, path", list(modules()))
 def test_no_escape(name, path):
-    """A docstring is read as text (editors, documentation): no line break escape"""
+    """A docstring is read as text (editors, documentation): no line break escape."""
     assert list(escaped_docstrings(path.read_text(encoding="utf-8"))) == []
 
 
 def test_escaped_docstrings():
-    """A docstring with an escape is found, a raw one is not"""
+    """A docstring with an escape is found, a raw one is not."""
     code = 'def f():\n    """One\\nTwo"""\n\n\ndef g():\n    r"""A \\n"""\n'
     assert list(escaped_docstrings(code)) == [2]

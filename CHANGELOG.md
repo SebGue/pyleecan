@@ -236,6 +236,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **One module per class**, written by hand, with its fields and methods: 265 CSV files, the
   generator and the generated code are deleted; the methods (1924 files in v1) are in their
   class. One definition of a field: type, limits, unit and description.
+- **Docstrings after PEP 257**: summaries start with a capital letter and end with a period (ruff D400, D403,
+  D415, a test for the modules and classes); field descriptions are short phrases, capital letter, no final period,
+  the unit last.
 - **Units in the descriptions**: the unit of a field ends the docstring below it, `"""Slot isthmus width [m]"""`
   (`[m or rad]` when a boolean field chooses it, `SlotW11.H1_is_rad`), shown by the editors when hovering the
   field and in the `Attributes` section; read at run time from the description (`description_unit`), no longer in

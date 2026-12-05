@@ -10,7 +10,7 @@ from write_attributes import outdated_docstrings  # noqa: E402
 
 
 def test_attributes_sections_up_to_date():
-    """Every section matches the fields; else: uv run python tools/docs/write_attributes.py"""
+    """Every section matches the fields; else: uv run python tools/docs/write_attributes.py."""
     outdated = sorted(
         name for items in outdated_docstrings().values() for name, *_ in items
     )
@@ -21,7 +21,7 @@ def test_attributes_sections_up_to_date():
 
 
 def test_every_field_documented():
-    """Every field has a docstring below it (the hover of the editors, the source of the section)"""
+    """Every field has a docstring below it (the hover of the editors, the source of the section)."""
     from pyleecan._core.class_info import ClassInfo, _own_annotations
     from pyleecan._core.docstring_sections import source_attribute_docstrings
 
@@ -38,7 +38,7 @@ def test_every_field_documented():
 
 
 def test_units_in_the_docstrings():
-    """The unit of a field ends its docstring (``Slot isthmus width [m]``), not in json_schema_extra"""
+    """The unit of a field ends its docstring (``Slot isthmus width [m]``), not in json_schema_extra."""
     from pyleecan._core.class_info import ClassInfo
 
     found = [
@@ -50,3 +50,31 @@ def test_units_in_the_docstrings():
     assert not found, (
         f"Units to write at the end of the docstring of the field: {found}"
     )
+
+
+def test_field_descriptions_style():
+    """A field description starts with a capital letter and has no final period.
+
+    A short phrase shown when hovering the field and in the GUI, ending with its unit
+    (``Slot isthmus width [m]``).
+    """
+    from pyleecan._core.class_info import ClassInfo, _own_annotations
+    from pyleecan._core.docstring_sections import (
+        description_text,
+        source_attribute_docstrings,
+    )
+    from tests.conventions.test_docstrings import starts_lowercase
+
+    found = []
+    for name, info in ClassInfo().get_dict().items():
+        cls = info["class"]
+        documented = source_attribute_docstrings(cls)
+        for field in _own_annotations(cls):
+            text = description_text(documented.get(field))
+            if field not in cls.model_fields or not text:
+                continue
+            if starts_lowercase(text):
+                found.append(f"{name}.{field}: no capital letter")
+            if text.endswith(".") and not text.endswith(("..", "etc.", "e.g.", "i.e.")):
+                found.append(f"{name}.{field}: final period")
+    assert not found, found

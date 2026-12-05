@@ -105,8 +105,11 @@ the v1 imports, `_core/v1_imports.py`; `tests/src_pyleecan/core/test_v1_imports.
 - Absolute imports (`ruff` TID252, `tests/conventions/test_absolute_imports.py`),
   relative ones only in `_vendor`.
 - Packages and modules in lowercase snake_case, without `_` before a number.
-- Docstrings (numpy style): one line is enough; a section, if any, is complete and matches the signature
-  (`tests/conventions/test_docstrings.py`). Every module has one (a class module: the summary of its class); a
+- Docstrings (numpy style, PEP 257): one line is enough; a summary starts with a capital letter (an identifier
+  kept as written) and ends with a period (ruff D400, D403, D415; capitals of modules and classes:
+  `tests/conventions/test_docstrings.py`); a section, if any, follows a blank line, is complete and matches the
+  signature. A field description is a short phrase: capital letter, no final period, the unit last
+  (`"""Slot isthmus width [m]"""`, `tests/conventions/test_attributes_sections.py`). Every module has one (a class module: the summary of its class); a
   class summary describes the class, not only its name (`SlotW11`: its shape). An attribute (of a module or class, constants included) has a docstring on the line below (hover text of the editors).
 - A test for each fix or feature; CHANGELOG and `docs/v2` up to date.
 - White space or renames of whole files: commit apart, listed in
