@@ -136,7 +136,19 @@ migrate v1 code, the `pyleecan-migrate` tool of [tools/migration](tools/migratio
 
 ### 3. Set up VS Code
 
-1. **Open the folder** of your project or of the clone: `code .` in the terminal, or File > Open Folder.
+1. **Open the folder** of your project or of the clone: `code .` in the terminal, or File > Open Folder. Or, to see
+   the folder of the user of pyleecan as well (results, configuration, log; `pyleecan.USER_DIR`), its workspace:
+
+   ```
+   uv run pyleecan workspace                # Writes <folder name>.code-workspace: the folder and the user folder
+   code my_study.code-workspace             # (or File > Open Workspace from File)
+   ```
+
+   In your project, the folder is the one of your study (pyleecan is in its `.venv`); in the clone, the one of the
+   repository. The path of the user folder depends on the system and on the user (`%APPDATA%/pyleecan` on Windows,
+   `~/.local/share/pyleecan` on Linux, `~/Library/Application Support/pyleecan` on macOS), and VS Code expands no
+   variable in the folders of a workspace: the file is written on each computer and not committed (`*.code-workspace`
+   is ignored by Git in the repository). `--force` replaces it.
 2. **Install the extensions**: VS Code proposes the ones recommended by the repository (`.vscode/extensions.json`:
    Ruff, ty, Python, and marimo for the notebooks of the tutorials, opened as notebooks in the editor); otherwise type
    `@recommended` in the Extensions view. For your own project, install them by name.

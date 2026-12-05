@@ -31,9 +31,15 @@ def __getattr__(name):
 
 
 def main():
-    """Start the GUI (command ``pyleecan``)."""
+    """Start the GUI (command ``pyleecan``), or ``pyleecan workspace``: the VS Code workspace of a folder."""
     from sys import argv
 
+    if argv[1:2] == ["workspace"]:
+        # Imported here: the command does not load the GUI, nor the GUI this module
+        from pyleecan._core.config.vscode_workspace import main as workspace_main
+
+        raise SystemExit(workspace_main(argv[2:]))
+    # Imported here: PySide6 only loaded for the GUI, not by "import pyleecan"
     from pyleecan.gui.run_gui import run_GUI
 
     run_GUI(argv)

@@ -39,6 +39,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 
 ### Added
 
+- **VS Code workspace**: `pyleecan workspace` writes `<folder name>.code-workspace`, the folder (a project or the
+  clone) and the folder of the user of pyleecan, whose path depends on the system (VS Code expands no variable
+  in the folders of a workspace: written on each computer, not committed).
 - **Documentation site** (Sphinx, `docs/`): a user guide (concepts, a first simulation), how-to guides
   (change a machine, sweep operating points, FEMM settings), a developer guide (setup, package, writing a
   class, tests), the API generated from the docstrings (one page per module and class), the migration guide,
