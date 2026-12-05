@@ -61,8 +61,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         lam : Lamination
             Lamination holding the slot
 
@@ -93,8 +91,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -110,8 +106,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         lam : Lamination
             Lamination holding the slot
 
@@ -132,8 +126,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -162,8 +154,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -195,8 +185,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -228,8 +216,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -267,8 +253,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -331,8 +315,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         lam : Lamination
             Lamination holding the slot
 
@@ -362,8 +344,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -583,8 +563,6 @@ class SlotM12(Slot):
 
         Parameters
         ----------
-        self : SlotM12
-            A SlotM12 object
         lam : Lamination
             Lamination holding the slot
 

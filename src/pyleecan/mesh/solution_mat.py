@@ -34,8 +34,6 @@ class SolutionMat(Solution):
 
         Parameters
         ----------
-        self : SolutionMat
-            an SolutionMat object
         *args : list
             Axes requested by the user, their units and values (optional)
 
@@ -65,8 +63,6 @@ class SolutionMat(Solution):
 
         Parameters
         ----------
-        self : SolutionMat
-            a SolutionMat object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         is_squeeze : boolean
@@ -136,8 +132,6 @@ class SolutionMat(Solution):
 
         Parameters
         ----------
-        self : SolutionMat
-            a SolutionMat object
         indice : list
             list of indices, if list is empty or None all indices are included
 

@@ -46,8 +46,6 @@ class SBar(Ui_SBar, DraftPage):
 
         Parameters
         ----------
-        self : SBar
-            A SBar widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -169,13 +167,7 @@ class SBar(Ui_SBar, DraftPage):
         return problem or bar_problem
 
     def s_plot(self):
-        """Try to plot the machine.
-
-        Parameters
-        ----------
-        self : SBar
-            A SBar object
-        """
+        """Try to plot the machine."""
         self.machine.plot()
         set_plot_gui_icon()
 
@@ -184,8 +176,6 @@ class SBar(Ui_SBar, DraftPage):
 
         Parameters
         ----------
-        self : SBar
-            A SBar object
         index : int
             Index of the selected conductor type
         """

@@ -45,8 +45,6 @@ class SlotUD2(Slot):
 
         Parameters
         ----------
-        self : SlotUD2
-            A SlotUD2 object
         lam : Lamination
             Lamination holding the slot
 
@@ -76,8 +74,6 @@ class SlotUD2(Slot):
 
         Parameters
         ----------
-        self : SlotUD2
-            A SlotUD2 object
         Nrad : int
             Number of radial layer
         Ntan : int
@@ -164,8 +160,6 @@ class SlotUD2(Slot):
 
         Parameters
         ----------
-        self : SlotUD2
-            A SlotUD2 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex

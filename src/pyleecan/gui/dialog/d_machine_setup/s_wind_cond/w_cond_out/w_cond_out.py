@@ -67,13 +67,7 @@ class WCondOut(QGroupBox):
         self.out_RwindLL.setToolTip("Line-to-line winding resistance at 20°C")
 
     def comp_output(self):
-        """Update the Output with the computed values.
-
-        Parameters
-        ----------
-        self : WCondOut
-            A WCondOut object
-        """
+        """Update the Output with the computed values."""
 
         # Page of the conductor: the first parent with a lamination
         parent: Any = self.parent()

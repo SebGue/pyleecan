@@ -72,13 +72,7 @@ class EEC_SCIM(EEC):
     Im: Complex | None = None
 
     def clear_parameters(self) -> None:
-        """Clear all the parameters of an EEC_SCIM.
-
-        Parameters
-        ----------
-        self : EEC_SCIM
-            An EEC_SCIM object
-        """
+        """Clear all the parameters of an EEC_SCIM."""
 
         self.R1 = None
         self.R2 = None
@@ -96,8 +90,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         machine : Machine
@@ -130,8 +122,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            An EEC_SCIM objects
         machine : Machine
             Machine of the equivalent circuit
 
@@ -164,8 +154,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         L1_ref : float
             reference inductance
 
@@ -194,8 +182,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         L2_ref : float
             reference inductance
 
@@ -225,8 +211,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -278,8 +262,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         R2_ref : float
             reference resistance
         T_ref : float
@@ -322,8 +304,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            An EEC_SCIM objects
         machine : Machine
             Machine of the equivalent circuit
 
@@ -387,11 +367,6 @@ class EEC_SCIM(EEC):
                      --->
                       Us
 
-        Parameters
-        ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
-
         Returns
         ----------
         out_dict: dict
@@ -440,11 +415,6 @@ class EEC_SCIM(EEC):
     def solve_elementary(self) -> float:
         """Solve the EEC, set the resulting currents and voltages and update the
         magnetizing inductance.
-
-        Parameters
-        ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
 
         Returns
         ----------
@@ -555,8 +525,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         LUT_ref : LUTslip
             reference LUTslip object
         machine : Machine
@@ -623,8 +591,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         out: Output
             An Output object
 
@@ -716,8 +682,6 @@ class EEC_SCIM(EEC):
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         machine: Machine
             A Machine object
         K21Z: float

@@ -115,8 +115,6 @@ class SolutionVector(Solution):
 
         Parameters
         ----------
-        self : SolutionVector
-            an SolutionVector object
         *args : list
             Axes requested by the user, their units and values (optional)
 
@@ -158,8 +156,6 @@ class SolutionVector(Solution):
 
         Parameters
         ----------
-        self : SolutionVector
-            an SolutionVector object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         is_squeeze : bool
@@ -221,8 +217,6 @@ class SolutionVector(Solution):
 
         Parameters
         ----------
-        self : SolutionVector
-            a SolutionVector object
         indice : list
             list of indices, if list is empty or None all indices are included
 

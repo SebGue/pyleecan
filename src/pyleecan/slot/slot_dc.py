@@ -55,8 +55,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         lam : Lamination
             Lamination holding the slot
 
@@ -128,8 +126,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -151,8 +147,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         lam : Lamination
             Lamination holding the slot
 
@@ -173,8 +167,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -204,8 +196,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -231,8 +221,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -282,8 +270,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -348,8 +334,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -395,8 +379,6 @@ class SlotDC(Slot):
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         lam : Lamination
             Lamination holding the slot
 

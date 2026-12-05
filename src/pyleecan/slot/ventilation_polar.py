@@ -64,8 +64,6 @@ class VentilationPolar(Hole):
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         alpha : float
             Angle for rotation (Default value = 0) [rad]
         delta : complex
@@ -125,8 +123,6 @@ class VentilationPolar(Hole):
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         lam : Lamination
             Lamination holding the hole
 
@@ -158,8 +154,6 @@ class VentilationPolar(Hole):
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         lam : Lamination
             Lamination holding the hole
 
@@ -182,8 +176,6 @@ class VentilationPolar(Hole):
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         lam : Lamination
             Lamination holding the hole
 
@@ -200,11 +192,6 @@ class VentilationPolar(Hole):
 
     def get_center(self) -> list:
         """Return a list of the center of the ventilations.
-
-        Parameters
-        ----------
-        self : VentilationPolar
-            A VentilationPolar object
 
         Returns
         -------
@@ -241,8 +228,6 @@ class VentilationPolar(Hole):
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -493,8 +478,6 @@ class VentilationPolar(Hole):
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         lam : Lamination
             Lamination holding the hole
 

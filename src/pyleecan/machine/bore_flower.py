@@ -48,11 +48,6 @@ class BoreFlower(Bore):
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore.
 
-        Parameters
-        ----------
-        self : BoreFlower
-            A BoreFlower object
-
         Returns
         -------
         per_a : int
@@ -68,8 +63,6 @@ class BoreFlower(Bore):
 
         Parameters
         ----------
-        self : BoreFlower
-            A BoreFlower object
         prop_dict : dict
             Property dictionary to apply on the lines
         lam : Lamination
@@ -114,8 +107,6 @@ class BoreFlower(Bore):
 
         Parameters
         ----------
-        self : BoreFlower
-            A BoreFlower object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_add_schematics : bool

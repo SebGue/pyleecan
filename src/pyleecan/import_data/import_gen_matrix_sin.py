@@ -27,11 +27,6 @@ class ImportGenMatrixSin(ImportMatrix):
     def get_data(self) -> np.ndarray:
         """Generate the sinus matrix.
 
-        Parameters
-        ----------
-        self : ImportGenMatrixSin
-            An ImportGenMatrixSin object
-
         Returns
         -------
         matrix: ndarray
@@ -77,8 +72,6 @@ class ImportGenMatrixSin(ImportMatrix):
 
         Parameters
         ----------
-        self : ImportGenMatrixSin
-            An ImportGenMatrixSin object
         f: list
             list of frequency for the sinus
         A: list

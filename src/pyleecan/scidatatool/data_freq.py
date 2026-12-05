@@ -48,8 +48,6 @@ class DataFreq(DataND):
 
         Parameters
         ----------
-        self : DataFreq
-            A DataFreq object
         other : DataFreq
             Another DataFreq object
         f_min: float
@@ -142,8 +140,6 @@ class DataFreq(DataND):
 
         Parameters
         ----------
-        self : DataFreq
-            data object containing values over time in dqh frame
         n: int
             number of phases
         current_dir: int
@@ -216,10 +212,6 @@ class DataFreq(DataND):
     def freq_to_time(self):
         """Performs the inverse Fourier Transform and stores the resulting field in a DataTime object.
 
-        Parameters
-        ----------
-        self : DataFreq
-            a DataFreq object
         Returns
         -------
         a DataTime object
@@ -294,8 +286,6 @@ class DataFreq(DataND):
 
         Parameters
         ----------
-        self : DataFreq/DataTime
-            data object containing values over freqs and phase axes
         is_dqh_rms : boolean
             True to return dq currents in rms value (Pyleecan convention), False to return peak values
         phase_dir: int
@@ -380,8 +370,6 @@ class DataFreq(DataND):
 
         Parameters
         ----------
-        self : DataFreq
-            A DataFreq object
         other : DataFreq
             Another DataFreq object
         tol_freq: float
@@ -461,8 +449,6 @@ class DataFreq(DataND):
 
         Parameters
         ----------
-        self : DataFreq
-            a DataFreq object
         datatime : DataTime
             a DataTime object
         Returns

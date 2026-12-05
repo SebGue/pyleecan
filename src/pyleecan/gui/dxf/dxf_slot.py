@@ -52,8 +52,6 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
 
         Parameters
         ----------
-        self : DXF_Slot
-            a DXF_Slot object
         dxf_path : str
             Path to a dxf file to read
         Zs : int
@@ -137,11 +135,6 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
     def check_selection(self):
         """Check if every line in the selection are connected.
 
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-
         Returns
         -------
         is_line : bool
@@ -182,11 +175,6 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
 
     def get_slot(self):
         """Generate the SlotUD object corresponding to the selected lines.
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
 
         Returns
         -------
@@ -336,13 +324,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         return slot
 
     def init_graph(self):
-        """Initialize the viewer.
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-        """
+        """Initialize the viewer."""
         # Init fig
         fig, axes = plt.subplots(tight_layout=False)
         self.fig = fig
@@ -453,13 +435,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         axes.set_axis_off()
 
     def open_document(self):
-        """Open a new dxf in the viewer.
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-        """
+        """Open a new dxf in the viewer."""
 
         if self.dxf_path is None:
             return  # No file
@@ -496,13 +472,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         QDesktopServices.openUrl(QUrl(self.url))
 
     def plot(self):
-        """Plot the current state of the slot.
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-        """
+        """Plot the current state of the slot."""
         if self.check_selection():
             try:
                 slot = self.get_slot()
@@ -561,13 +531,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         self.update_graph()
 
     def save(self):
-        """Save the SlotUD object in a json file.
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-        """
+        """Save the SlotUD object in a json file."""
 
         if self.check_selection():
             try:
@@ -619,13 +583,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         self.update_graph()
 
     def update_graph(self):
-        """Clean and redraw all the lines in viewer.
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-        """
+        """Clean and redraw all the lines in viewer."""
         _fig, axes = self.fig, self.axes
         axes.clear()
         axes.set_axis_off()

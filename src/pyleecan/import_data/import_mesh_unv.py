@@ -20,11 +20,6 @@ class ImportMeshUnv(Import):
     def get_data(self) -> tuple[np.ndarray, dict]:
         """Return mesh data (nodes and elements) from a .unv file.
 
-        Parameters
-        ----------
-        self : ImportMeshUnv
-            an ImportMeshUnv object
-
         Returns
         -------
         nodes: ndarray

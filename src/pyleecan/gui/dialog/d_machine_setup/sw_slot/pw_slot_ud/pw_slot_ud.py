@@ -36,8 +36,6 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
 
         Parameters
         ----------
-        self : PWSlotUD
-            A PWSlotUD widget
         lamination : Lamination
             current lamination to edit
         material_dict: dict

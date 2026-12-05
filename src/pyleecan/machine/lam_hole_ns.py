@@ -43,8 +43,6 @@ class LamHoleNS(LamH):
 
         Parameters
         ----------
-        self : LamHoleNS
-            The LamHoleNS to build in surface
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -118,11 +116,6 @@ class LamHoleNS(LamH):
     def comp_masses(self) -> dict:
         """Compute the Lamination masses.
 
-        Parameters
-        ----------
-        self : LamHoleNS
-            A LamHoleNS object
-
         Returns
         -------
         M_dict: dict
@@ -141,11 +134,6 @@ class LamHoleNS(LamH):
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
         """Compute the geometric periodicity factor of the lamination.
 
-        Parameters
-        ----------
-        self : LamHoleNS
-            A LamHoleNS object
-
         Returns
         -------
         per_a : int
@@ -158,11 +146,6 @@ class LamHoleNS(LamH):
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination.
-
-        Parameters
-        ----------
-        self : LamHoleNS
-            A LamHoleNS object
 
         Returns
         -------
@@ -203,11 +186,6 @@ class LamHoleNS(LamH):
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces.
 
-        Parameters
-        ----------
-        self : LamHoleNS
-            A LamHoleNS object
-
         Returns
         -------
         S_dict: dict
@@ -228,11 +206,6 @@ class LamHoleNS(LamH):
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes.
 
-        Parameters
-        ----------
-        self : LamHoleNS
-            A LamHoleNS object
-
         Returns
         -------
         V_dict: dict
@@ -251,11 +224,6 @@ class LamHoleNS(LamH):
     def get_hole_list(self) -> list[Hole]:
         """Return the list of all the holes (North and South).
 
-        Parameters
-        ----------
-        self : LamHoleNS
-            A LamHoleNS object
-
         Returns
         -------
         hole_list : [Hole]
@@ -272,8 +240,6 @@ class LamHoleNS(LamH):
 
         Parameters
         ----------
-        self : LamHoleNS
-            A LamHoleNS object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
 
@@ -303,8 +269,6 @@ class LamHoleNS(LamH):
 
         Parameters
         ----------
-        self : LamHoleNS
-            A LamHoleNS object
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the arrow
         sym : int

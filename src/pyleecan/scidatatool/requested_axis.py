@@ -81,8 +81,6 @@ class RequestedAxis(PyleecanModel):
 
         Parameters
         ----------
-        self: RequestedAxis
-            a RequestedAxis object
         axis: Axis
             an Axis object
         is_real : bool

@@ -52,8 +52,6 @@ class LossModel(PyleecanModel):
 
         Parameters
         ----------
-        self : LossModel
-            a LossModel object
         name : str
             Name of the losses ("stator core"...)
         Tsta : float

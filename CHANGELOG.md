@@ -395,6 +395,8 @@ v2 is faster.
 - **Docstrings** for every class, function, method and attribute (labels, colors, delays, signals...), and every
   module without classes, checked with the signatures by a test. A class summary describes it (the slots, holes and poles described by their shape, not by their name: `SlotW11`: "Semi-closed
   trapezoidal slot with wedge and rounded bottom corners (radius R1)"), the errors say when they are raised.
+  A class summary is one line (PEP 257); the methods do not list `self` in their parameters (numpydoc; 1900
+  entries of v1 removed).
 - **FEMM commands of pyfemm** (official): the 610 copied wrappers of the handler are replaced by the
   functions of pyfemm, sending through the connection of each handler (`femm_handler.py`: 2800 -> 230 lines).
 - **One configuration file** (`pyproject.toml`): build (`uv`), dependencies locked (`uv.lock`),

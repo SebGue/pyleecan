@@ -79,8 +79,6 @@ class EEC(PyleecanModel):
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         machine: Machine
             a Machine object
         OP: OP
@@ -145,8 +143,6 @@ class EEC(PyleecanModel):
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         machine : Machine
@@ -167,8 +163,6 @@ class EEC(PyleecanModel):
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -189,8 +183,6 @@ class EEC(PyleecanModel):
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         R1_ref : float
             reference resistance
         T_ref : float
@@ -226,8 +218,6 @@ class EEC(PyleecanModel):
 
         Parameters
         ----------
-        self : EEC
-            An EEC objects
         machine : Machine
             Machine of the equivalent circuit
 
@@ -257,11 +247,6 @@ class EEC(PyleecanModel):
     def solve(self) -> dict:
         """Compute the parameters dict for the equivalent electrical circuit.
 
-        Parameters
-        ----------
-        self : EEC
-            an EEC object
-
         Returns
         ------
         out_dict : dict
@@ -285,8 +270,6 @@ class EEC(PyleecanModel):
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         output: Output
             An Output object
         Us : DataND
@@ -312,8 +295,6 @@ class EEC(PyleecanModel):
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         LUT_ref : LUTdq
             a LUTdq object
         machine : Machine

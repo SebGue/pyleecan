@@ -43,8 +43,6 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-        self : ForceTensor
-            a ForceTensor object
         output : Output
             an Output object (to update)
         axes_dict: {Data}
@@ -77,8 +75,6 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-        self : ForceTensor
-            A ForceTensor object
 
         output : Output
             an Output object (to update)
@@ -299,8 +295,6 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-        self : ForceTensor
-            A ForceTensor object
         mesh : MeshMat
             A Mesh object
         B : ndarray

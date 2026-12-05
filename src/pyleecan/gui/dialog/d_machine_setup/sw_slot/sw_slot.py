@@ -86,8 +86,6 @@ class SWSlot(Ui_SWSlot, QWidget):
 
         Parameters
         ----------
-        self : SWSlot
-            A SWSlot widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -205,8 +203,6 @@ class SWSlot(Ui_SWSlot, QWidget):
 
         Parameters
         ----------
-        self : SWSlot
-            A SWSlot object
         index : int
             Current index of the combobox
         """
@@ -215,13 +211,7 @@ class SWSlot(Ui_SWSlot, QWidget):
         self.s_update_slot()
 
     def s_plot(self):
-        """Try to plot the lamination.
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        """
+        """Try to plot the lamination."""
         # We have to make sure the slot is right before trying to plot it
         error = self.problem() or self.check(self.obj)
         if self.obj.is_stator:
@@ -259,13 +249,7 @@ class SWSlot(Ui_SWSlot, QWidget):
                 )
 
     def s_update_slot(self):
-        """Update the slot widget.
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        """
+        """Update the slot widget."""
 
         # Regenerate the pages with the new values
         self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
@@ -286,8 +270,6 @@ class SWSlot(Ui_SWSlot, QWidget):
 
         Parameters
         ----------
-        self : SWSlot
-            A SWSlot object
         Zs : int
             The current value of Zs
         """
@@ -312,8 +294,6 @@ class SWSlot(Ui_SWSlot, QWidget):
 
         Parameters
         ----------
-        self : SWSlot
-            A SWSlot object
         index : int
             Index of the selected slot type in the list
         """
@@ -343,13 +323,7 @@ class SWSlot(Ui_SWSlot, QWidget):
         self.saveNeeded.emit()
 
     def set_Zs(self):
-        """Signal to update the value of Zs according to the spinbox.
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        """
+        """Signal to update the value of Zs according to the spinbox."""
         value = self.si_Zs.value()
         self.obj.slot.Zs = value
         # Clear previous winding matrix (if needed)

@@ -38,8 +38,6 @@ class Reference(PyleecanModel):
 
         Parameters
         ----------
-        self : Reference
-            a Reference object
         value : float or ndarray
             Value of the result
 
@@ -55,8 +53,6 @@ class Reference(PyleecanModel):
 
         Parameters
         ----------
-        self : Reference
-            a Reference object
         value : float or ndarray
             Value of the result
 

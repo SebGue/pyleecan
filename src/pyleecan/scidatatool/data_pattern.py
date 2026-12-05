@@ -49,8 +49,6 @@ class DataPattern(Data):
 
         Parameters
         ----------
-        self: DataPattern
-            a DataPattern object
         is_pattern: bool
             return length of pattern
         is_smallestperiod : bool
@@ -86,8 +84,6 @@ class DataPattern(Data):
 
         Parameters
         ----------
-        self: DataPattern
-            a DataPattern object
         unit: str
             requested unit
         is_oneperiod: bool
@@ -160,10 +156,6 @@ class DataPattern(Data):
     def has_period(self):
         """Indicates if an axis has symmetries.
 
-        Parameters
-        ----------
-        self: DataPattern
-            a DataPatternobject
         Returns
         -------
         Boolean

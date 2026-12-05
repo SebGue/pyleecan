@@ -36,11 +36,6 @@ class Circle(Surface):
     def check(self) -> None:
         """Assert the Circle is correct (the radius > 0).
 
-        Parameters
-        ----------
-        self : Circle
-            A Circle object
-
         Returns
         -------
         None
@@ -56,11 +51,6 @@ class Circle(Surface):
 
     def comp_length(self) -> float:
         """Compute the length of the circle.
-
-        Parameters
-        ----------
-        self : Circle
-            A Circle object
 
         Returns
         -------
@@ -80,8 +70,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-        self : Circle
-            A Circle object
         is_set: bool
             True to update the point_ref property
 
@@ -99,11 +87,6 @@ class Circle(Surface):
     def comp_surface(self) -> float:
         """Compute the circle surface.
 
-        Parameters
-        ----------
-        self : Circle
-            A Circle object
-
         Returns
         -------
         surf: float
@@ -118,8 +101,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-        self : Circle
-            A Circle Object
 
         Npoint : int
             Number of point on each line (Default value = -1 => use the line default discretization)
@@ -145,11 +126,6 @@ class Circle(Surface):
 
     def get_lines(self) -> list:
         """Get the lines needed to draw the surface (2 Arc3).
-
-        Parameters
-        ----------
-        self : Circle
-            A circle Object
 
         Returns
         -------
@@ -182,8 +158,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-        self : Circle
-            a Circle object
         color : str or tuple
             the color of the Patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -229,8 +203,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-        self : Circle
-            An Circle Object
 
         angle : float
             the angle of rotation [rad]
@@ -262,8 +234,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-        self : Circle
-            An Circle object
 
         Zt : complex
             Complex value for translation

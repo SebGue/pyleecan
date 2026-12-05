@@ -30,11 +30,6 @@ class SurfLine(Surface):
     def check(self) -> None:
         """Assert the Surface is correct.
 
-        Parameters
-        ----------
-        self : SurfLine
-            A SurfLine object
-
         Returns
         -------
         None
@@ -45,11 +40,6 @@ class SurfLine(Surface):
 
     def comp_length(self) -> float:
         """Compute the length of the SurfLine object.
-
-        Parameters
-        ----------
-        self : SurfLine
-            A SurfLine object
 
         Returns
         -------
@@ -71,8 +61,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-        self : SurfLine
-            A SurfLine object
         is_set: bool
             True to update the point_ref property
 
@@ -104,8 +92,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-        self : SurfLine
-            A SurfLine object
         Ndisc : int
             Number of point to discretize the lines
 
@@ -126,8 +112,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-        self: SurfLine
-            A SurfLine object
         Npoint : int
             Number of point on each line (Default value = -1 => use the line default discretization)
 
@@ -161,12 +145,6 @@ class SurfLine(Surface):
     def get_lines(self) -> list:
         """The list returned contains all the Line of the SurfLine.
 
-        Parameters
-        ----------
-        self : SurfLine
-            A SurfLine object
-
-
         Returns
         -------
         line_list : list
@@ -189,8 +167,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-        self : SurfLine
-            a SurfLine object
         color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -260,8 +236,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-        self : SurfLine
-            A SurfLine object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -296,8 +270,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-        self : SurfLine
-            A SurfLine object
 
         angle : float
             the angle of rotation [rad]
@@ -321,8 +293,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-        self : SurfLine
-            A SurfLine Object
         scale_factor : float
             the Scale factor [-]
 
@@ -341,8 +311,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-        self : SurfLine
-            A SurfLine object
 
         Zt : complex
             Complex value for translation

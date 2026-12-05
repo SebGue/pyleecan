@@ -62,11 +62,6 @@ class OPMatrix(PyleecanModel):
     def get_N_OP(self) -> int:
         """Return the number of Operating point in the matrix.
 
-        Parameters
-        ----------
-        self : OPMatrix
-            An OPMatrix object
-
         Returns
         -------
         N_OP : int
@@ -89,8 +84,6 @@ class OPMatrix(PyleecanModel):
 
         Parameters
         ----------
-        self : OPMatrix
-            OPMatrix object to extrat the OP from
         index : int
             Index of the OP to extract
 
@@ -134,8 +127,6 @@ class OPMatrix(PyleecanModel):
 
         Parameters
         ----------
-        self : OPMatrix
-            OPMatrix object to update
         *arg_list : list of str
             arguments to select the OP_matrix columns name
 
@@ -240,11 +231,6 @@ class OPMatrix(PyleecanModel):
     def get_OP_list(self) -> list[OP]:
         """Return the list of Operating Point defined by the matrix.
 
-        Parameters
-        ----------
-        self : OPMatrix
-            An OPMatrix object
-
         Returns
         -------
         OP_list : [OP]
@@ -262,11 +248,6 @@ class OPMatrix(PyleecanModel):
     def has_Pem(self) -> bool:
         """Check if the Power column is set.
 
-        Parameters
-        ----------
-        self : OPMatrix
-            OPMatrix object
-
         Returns
         -------
         has_Pem : bool
@@ -278,11 +259,6 @@ class OPMatrix(PyleecanModel):
     def has_slip(self) -> bool:
         """Check if the slip column is set.
 
-        Parameters
-        ----------
-        self : OPMatrix
-            OPMatrix object
-
         Returns
         -------
         has_slip : bool
@@ -293,11 +269,6 @@ class OPMatrix(PyleecanModel):
 
     def has_Tem(self) -> bool:
         """Check if the Torque column is set.
-
-        Parameters
-        ----------
-        self : OPMatrix
-            OPMatrix object
 
         Returns
         -------
@@ -315,8 +286,6 @@ class OPMatrix(PyleecanModel):
 
         Parameters
         ----------
-        self : OPMatrix
-            OPMatrix object to update
         OP_matrix : ndarray
             OP_matrix to set in the object
         *arg_list : list of str

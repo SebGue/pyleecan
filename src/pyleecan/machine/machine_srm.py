@@ -25,11 +25,6 @@ class MachineSRM(MachineSync):
     def check(self) -> None:
         """Check that the Machine object is correct.
 
-        Parameters
-        ----------
-        self : MachineSRM
-            The machine object to check
-
         Returns
         -------
         None
@@ -53,11 +48,6 @@ class MachineSRM(MachineSync):
 
     def get_machine_type(self) -> str:
         """Return a string with the main information about the machine architecture.
-
-        Parameters
-        ----------
-        self : MachineSRM
-            A MachineSRM object
 
         Returns
         -------
@@ -96,11 +86,6 @@ class MachineSRM(MachineSync):
     def get_pole_pair_number(self) -> int:
         """Returns the number of pole pairs of the machine.
 
-        Parameters
-        ----------
-        self : MachineSRM
-            MachineSRM object
-
         Returns
         -------
         p: int
@@ -114,8 +99,6 @@ class MachineSRM(MachineSync):
 
         Parameters
         ----------
-        self : MachineSRM
-            MachineSRM object
         p: int
             Pole pair number of the machine
         """

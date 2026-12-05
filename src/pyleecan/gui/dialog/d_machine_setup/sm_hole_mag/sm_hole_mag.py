@@ -34,8 +34,6 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
 
         Parameters
         ----------
-        self : SMHoleMag
-            A SMHoleMag widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -155,24 +153,12 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         return problem
 
     def s_add(self):
-        """Signal to add a new hole.
-
-        Parameters
-        ----------
-        self : SMHoleMag
-            a SMHoleMag object
-        """
+        """Signal to add a new hole."""
         self.obj.hole.append(self.new_hole(self.obj.hole[0].Zh))
         self.add_tab(len(self.obj.hole) - 1)
 
     def s_plot(self):
-        """Try to plot the lamination.
-
-        Parameters
-        ----------
-        self : SMHoleMag
-            a SMHoleMag object
-        """
+        """Try to plot the lamination."""
         # Update p
         for hole in self.obj.hole:
             hole.Zh = self.machine.stator.winding.p * 2
@@ -200,8 +186,6 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
 
         Parameters
         ----------
-        self : SMHoleMag
-            a SMHoleMag object
         index : int
             Index of the tab to remove
         """
@@ -225,8 +209,6 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
 
         Parameters
         ----------
-        self : SMHoleMag
-            A SMHoleMag object
         Zh : int
             The current value of Zh
         """

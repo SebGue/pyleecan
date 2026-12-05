@@ -45,11 +45,6 @@ class Notch(PyleecanModel):
     def has_key(self) -> bool:
         """Check if a there is key in the notch.
 
-        Parameters
-        ----------
-        self : Notch
-            A Notch object
-
         Returns
         -------
         has_key : bool

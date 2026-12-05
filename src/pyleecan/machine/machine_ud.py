@@ -27,8 +27,6 @@ class MachineUD(Machine):
 
         Parameters
         ----------
-        self : MachineUD
-            MachineUD object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -65,11 +63,6 @@ class MachineUD(Machine):
 
     def is_synchronous(self) -> bool:
         """Return if a machine is synchronous or not.
-
-        Parameters
-        ----------
-        self : MachineUD
-            A MachineUD
 
         Returns
         -------

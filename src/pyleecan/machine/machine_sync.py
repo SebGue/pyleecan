@@ -9,10 +9,6 @@ class MachineSync(Machine):
     def comp_angle_rotor_initial(self) -> float:
         """Compute rotor initial angle between rotor and stator d-axes.
 
-        Parameters
-        ----------
-        self : MachineSync
-            A: MachineSync object
         Returns
         -------
         angle_rotor_initial: float
@@ -25,11 +21,6 @@ class MachineSync(Machine):
 
     def is_synchronous(self) -> bool:
         """Return if a machine is synchronous or not.
-
-        Parameters
-        ----------
-        self : MachineSync
-            A MachineSync
 
         Returns
         -------

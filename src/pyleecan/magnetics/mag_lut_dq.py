@@ -15,9 +15,11 @@ if TYPE_CHECKING:
 
 
 class MagLUTdq(MagLUT):
-    """Magnetic model of a PMSM from a look-up table on a grid of dq currents: the quantities of the table (air gap
-    flux density, winding flux linkage, solutions of the mesh) interpolated linearly on the grid at the dq currents
-    of each time step (PWM currents included), the torque computed from the flux density (Maxwell stress tensor).
+    """Magnetic model of a PMSM from a look-up table on a grid of dq currents.
+
+    The quantities of the table (air gap flux density, winding flux linkage, solutions of the mesh) are
+    interpolated linearly on the grid at the dq currents of each time step (PWM currents included), the torque
+    computed from the flux density (Maxwell stress tensor).
 
     Constant currents at an operating point of the table: its outputs (``MagLUT``).
 
@@ -36,8 +38,6 @@ class MagLUTdq(MagLUT):
 
         Parameters
         ----------
-        self : MagLUTdq
-            a MagLUTdq object
         output : Output
             Output of the simulation (its stator currents)
         Time : Data

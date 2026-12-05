@@ -133,8 +133,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self : DataND
-            a DataND object
         rotation_speed : float
             rotation speed [rpm]
         is_waveform: bool
@@ -384,8 +382,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         data_list: list
@@ -462,8 +458,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         data_list: list
@@ -540,8 +534,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         data_list: list
@@ -623,8 +615,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         is_2D : bool
@@ -873,8 +863,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self : DataND
-            a DataND object
         freqs_th : ndarray
             theoretical frequencies
         axes_list_filt : [Data]
@@ -1070,8 +1058,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1174,8 +1160,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         args : list
             list of axes names
         Returns
@@ -1207,8 +1191,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1334,8 +1316,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         N_harm: int
             Number of largest harmonics to be extracted
         args: list
@@ -1416,8 +1396,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1703,8 +1681,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1744,10 +1720,6 @@ class DataND(Data):
     def has_period(self):
         """Indicates if a field has symmetries.
 
-        Parameters
-        ----------
-        self: DataND
-            a DataND object
         Returns
         -------
         Boolean
@@ -1773,8 +1745,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self : DataND
-            Undersampled field
         Time : Data1D
             Time axis on which the signals are recovered
         n_coefs : int, optional
@@ -3723,8 +3693,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         values: ndarray
             array of the field
         Returns
@@ -3827,8 +3795,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         axes_list: list
             a list of RequestedAxis objects
         Returns
@@ -3906,8 +3872,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         values: ndarray
             array of the field
         unit: str
@@ -3992,8 +3956,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         values: ndarray
             array of the field
         axes_list: list
@@ -4027,8 +3989,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         values: ndarray
             array of the field
         axes_list: list
@@ -4059,8 +4019,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         axes_list: list
             a list of RequestedAxis objects
         Returns
@@ -4119,10 +4077,6 @@ class DataND(Data):
     def _get_freqs(self):
         """Returns the frequency vector or array, if available.
 
-        Parameters
-        ----------
-        self: DataND
-            a DataND object
         Returns
         -------
         freqs : frequency vector or array
@@ -4179,8 +4133,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         values: ndarray
             array of the field
         axes_list: list
@@ -4221,8 +4173,6 @@ class DataND(Data):
 
         Parameters
         ----------
-        self: DataND
-            a DataND object
         values: ndarray
             ndarray of a field
         axes_list: list

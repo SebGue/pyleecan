@@ -59,8 +59,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination
             Lamination holding the slot
 
@@ -83,8 +81,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -99,8 +95,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination
             Lamination holding the slot
 
@@ -120,8 +114,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -140,8 +132,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -170,8 +160,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -191,8 +179,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -232,8 +218,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -253,8 +237,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object with is_H0_bore==False
         lam : Lamination
             Lamination holding the slot
         """
@@ -277,8 +259,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -336,8 +316,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -376,8 +354,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         is_default : int
             0: current slot values, 1: default internal rotor schematics, 2: default external stator schematics
         is_return_default : bool
@@ -540,8 +516,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination
             Lamination holding the slot
 
@@ -596,8 +570,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination
             Lamination holding the slot
 
@@ -645,8 +617,6 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination
             Lamination holding the slot
 

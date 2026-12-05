@@ -30,8 +30,6 @@ class EndWinding(PyleecanModel):
 
         Parameters
         ----------
-        self: EndWinding
-            A EndWinding object
         winding : Winding
             Winding holding the object
         lam : Lamination
@@ -52,8 +50,6 @@ class EndWinding(PyleecanModel):
 
         Parameters
         ----------
-        self: EndWinding
-            A EndWinding object
         winding : Winding
             Winding holding the object
         lam : Lamination

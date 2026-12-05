@@ -73,8 +73,6 @@ class LossFEA(Loss):
 
         Parameters
         ----------
-        self : LossFEA
-            a LossFEA object
         output : Output
             an Output object (to update)
 
@@ -158,8 +156,6 @@ class LossFEA(Loss):
 
         Parameters
         ----------
-        self : LossFEA
-            A LossFEA object
         output : Output
             Output of the simulation
         """

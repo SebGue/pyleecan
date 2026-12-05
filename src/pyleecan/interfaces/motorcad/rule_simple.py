@@ -35,8 +35,6 @@ class RuleSimple(Rule):
 
         Parameters
         ----------
-        self : RuleSimple
-            A RuleSimple object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
@@ -72,8 +70,6 @@ class RuleSimple(Rule):
 
         Parameters
         ----------
-        self : RuleSimple
-            A RuleSimple object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine

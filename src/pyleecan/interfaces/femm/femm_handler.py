@@ -32,10 +32,7 @@ from pyleecan._core.errors import FEMMError
 
 
 class _FEMMHandler(object):
-    """
-    Object to handle FEMM
-    enable to start FEMM and run commands in it.
-    """
+    """Handler of FEMM 4.2: starts FEMM and runs commands in it."""
 
     __hash__ = None
 

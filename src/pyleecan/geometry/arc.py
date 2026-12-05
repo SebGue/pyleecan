@@ -39,8 +39,6 @@ class Arc(Line):
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         Z : complex
             Complex coordinate of the point
 
@@ -75,8 +73,6 @@ class Arc(Line):
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         elementsize : float
             max element size parameter
         maxseg_amp : float
@@ -223,8 +219,6 @@ class Arc(Line):
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         Z1 : complex
             First point of the line
         Z2 : complex
@@ -275,8 +269,6 @@ class Arc(Line):
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         other : Line
             The other line object to intersect
         is_on_line : bool
@@ -323,11 +315,6 @@ class Arc(Line):
     def is_arc(self) -> bool:
         """Check if the line is an Arc.
 
-        Parameters
-        ----------
-        self : Arc
-            An Arc object
-
         Returns
         -------
         is_arc : bool
@@ -341,8 +328,6 @@ class Arc(Line):
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         Z : complex
             Complex coordinate of the point
 
@@ -398,8 +383,6 @@ class Arc(Line):
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -465,8 +448,6 @@ class Arc(Line):
 
         Parameters
         ----------
-        self : Arc
-            an Arc object
         Z1 : complex
             First point of the cutting Line
         Z2 : complex

@@ -18,8 +18,6 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        self : RefLine3
-             a RefLine3 object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -41,8 +39,6 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        self : RefLine3
-            a RefLine3 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -71,8 +67,6 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        self : RefLine3
-            a RefLine3 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray

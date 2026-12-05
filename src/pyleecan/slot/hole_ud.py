@@ -47,8 +47,6 @@ class HoleUD(HoleMag):
 
         Parameters
         ----------
-        self : HoleUD
-            A HoleUD object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -130,8 +128,6 @@ class HoleUD(HoleMag):
 
         Parameters
         ----------
-        self : HoleUD
-            A HoleUD object
         index : int
             Index of the magnet to compute the surface
         lam : Lamination
@@ -166,11 +162,6 @@ class HoleUD(HoleMag):
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets.
 
-        Parameters
-        ----------
-        self : HoleUD
-            A HoleUD object
-
         Returns
         -------
         has_magnet : bool
@@ -187,13 +178,7 @@ class HoleUD(HoleMag):
         return has_mag
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole.
-
-        Parameters
-        ----------
-        self : HoleUD
-            a HoleUD object
-        """
+        """Remove the magnet (set to None) of the Hole."""
 
         if self.magnet_dict is None:
             self.magnet_dict = {}

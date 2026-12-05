@@ -105,8 +105,7 @@ def empty_all(obj):
 
 
 class DirectDraft(Draft):
-    """Draft which is the object itself: a simulation or a copy of a material, used when
-    it is valid only."""
+    """Draft which is the object itself (a simulation, a copy of a material), used when it is valid only."""
 
     def __init__(self, obj, needed=(), links=()):
         """Edit the object.

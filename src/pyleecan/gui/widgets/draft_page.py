@@ -187,8 +187,6 @@ class DraftPage(QWidget):
 
         Parameters
         ----------
-        self : DraftPage
-            A DraftPage object
         name : str
             Name of the field
         index : int
@@ -207,8 +205,6 @@ class DraftPage(QWidget):
 
         Parameters
         ----------
-        self : DraftPage
-            A DraftPage widget
         obj : PyleecanModel
             Object to edit
         """

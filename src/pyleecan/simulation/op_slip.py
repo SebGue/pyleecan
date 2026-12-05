@@ -34,8 +34,6 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPslip
-            An OPslip object
         p: int
             pole pair number
 
@@ -69,11 +67,6 @@ class OPslip(OP):
     def get_I0_Phi0(self) -> dict:
         """Return I0 and Phi0.
 
-        Parameters
-        ----------
-        self : OPslip
-            An OPslip object
-
         Returns
         -------
         I_dict : dict
@@ -84,11 +77,6 @@ class OPslip(OP):
 
     def get_Id_Iq(self) -> dict:
         """Return Id and Iq.
-
-        Parameters
-        ----------
-        self : OPslip
-            An OPslip object
 
         Returns
         -------
@@ -110,8 +98,6 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPslip
-            An OPslip object
         p: int
             pole pair number
 
@@ -150,11 +136,6 @@ class OPslip(OP):
     def get_slip(self) -> float:
         """Returns the Rotor mechanical slip.
 
-        Parameters
-        ----------
-        self : OPslip
-            An OPslip object
-
         Returns
         -------
         slip : float
@@ -166,11 +147,6 @@ class OPslip(OP):
     def get_U0_UPhi0(self) -> dict:
         """Return U0 and UPhi0.
 
-        Parameters
-        ----------
-        self : OPslip
-            an OPslip object
-
         Returns
         -------
         U_dict : dict
@@ -181,11 +157,6 @@ class OPslip(OP):
 
     def get_Ud_Uq(self) -> dict:
         """Return Ud and Uq.
-
-        Parameters
-        ----------
-        self : OPslip
-            An OPslip object
 
         Returns
         -------
@@ -207,8 +178,6 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPslip
-            An OPslip object
         I0 : float
             I0 value to set [Arms]
         Phi0 : float
@@ -223,8 +192,6 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPslip
-            an OPslip object
         Id : float
             Id value to set [Arms]
         Iq : float
@@ -244,8 +211,6 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPslip
-            An OPslip object
         U0 : float
             U0 value to set [Arms]
         UPhi0 : float
@@ -260,8 +225,6 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPslip
-            an OPslip object
         Ud : float
             Ud value to set [Arms]
         Uq : float

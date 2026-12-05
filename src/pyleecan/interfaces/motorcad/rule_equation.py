@@ -34,8 +34,6 @@ class RuleEquation(Rule):
 
         Parameters
         ----------
-        self : RuleEquation
-            A RuleEquation object
         other_dict : dict
             dict created from the machine to be converted
         machine : Machine
@@ -68,8 +66,6 @@ class RuleEquation(Rule):
 
         Parameters
         ----------
-        self : RuleEquation
-            a RuleEquation object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine

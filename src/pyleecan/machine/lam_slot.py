@@ -32,11 +32,6 @@ class LamSlot(Lamination):
     def check(self) -> None:
         """Check that the Lamination object is correct.
 
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
-
         Returns
         -------
         None
@@ -72,8 +67,6 @@ class LamSlot(Lamination):
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         machine : Machine
             Machine holding the lamination
 
@@ -88,11 +81,6 @@ class LamSlot(Lamination):
     def comp_height_yoke(self) -> float:
         """Compute the yoke height.
 
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
-
         Returns
         -------
         Hy: float
@@ -106,11 +94,6 @@ class LamSlot(Lamination):
 
     def comp_radius_mec(self) -> float:
         """Compute the mechanical radius of the Lamination [m].
-
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
 
         Returns
         -------
@@ -142,11 +125,6 @@ class LamSlot(Lamination):
 
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Lamination, Ventilation, Slot).
-
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
 
         Returns
         -------
@@ -180,11 +158,6 @@ class LamSlot(Lamination):
     def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination.
 
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
-
         Returns
         -------
         p: int
@@ -199,8 +172,6 @@ class LamSlot(Lamination):
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         sym: int
             Number of symmetry
         is_bore : bool
@@ -245,8 +216,6 @@ class LamSlot(Lamination):
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
@@ -285,11 +254,6 @@ class LamSlot(Lamination):
     def get_Zs(self) -> int:
         """Return the number of Slot of the Lamination.
 
-        Parameters
-        ----------
-        self : LamSlot
-            a LamSlot object
-
         Returns
         -------
         Zs : int
@@ -303,11 +267,6 @@ class LamSlot(Lamination):
 
     def has_magnet(self) -> bool:
         """Return if LamSlot has magnets.
-
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
 
         Returns
         -------
@@ -327,8 +286,6 @@ class LamSlot(Lamination):
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         is_bore : bool
             True check if there are slots on the bore, else yoke
 
@@ -364,8 +321,6 @@ class LamSlot(Lamination):
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -461,8 +416,6 @@ class LamSlot(Lamination):
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         p: int
             Number of pair of pole
 

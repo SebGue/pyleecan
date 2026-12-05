@@ -53,8 +53,6 @@ class CondPage(DraftPage):
 
         Parameters
         ----------
-        self : CondPage
-            A CondPage widget
         lamination : Lamination
             current lamination to edit
         material_dict: dict

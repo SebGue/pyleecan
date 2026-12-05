@@ -19,11 +19,6 @@ class LUT(XOutput):
     def get_eec(self) -> EEC | None:
         """Get the Electrical Equivalent Circuit.
 
-        Parameters
-        ----------
-        self : LUT
-            a LUT object
-
         Returns
         ----------
         eec : EEC
@@ -39,8 +34,6 @@ class LUT(XOutput):
 
         Parameters
         ----------
-        self : LUT
-            a LUT object
         OP : OP
             Operating point to find
         is_speed : bool
@@ -66,8 +59,6 @@ class LUT(XOutput):
 
         Parameters
         ----------
-        self : LUT
-            a LUT object
         *arg_list : list
             Names of the columns ("N0", "Id", "Iq"...)
 
@@ -87,11 +78,6 @@ class LUT(XOutput):
     def get_OP_matrix_obj(self) -> OPMatrix | None:
         """Get the Operating Point Matrix.
 
-        Parameters
-        ----------
-        self : LUT
-            a LUT object
-
         Returns
         ----------
         OP_matrix : OPMatrix
@@ -108,11 +94,6 @@ class LUT(XOutput):
     def get_phase_dir(self) -> int | None:
         """Return the Rotation direction of the stator phases.
 
-        Parameters
-        ----------
-        self : LUT
-            A LUT object
-
         Returns
         -------
         phase_dir : int
@@ -126,8 +107,6 @@ class LUT(XOutput):
 
         Parameters
         ----------
-        self : LUT
-            a LUT object
         OP : OP
             Operating point to find
         is_speed : bool
@@ -150,8 +129,6 @@ class LUT(XOutput):
 
         Parameters
         ----------
-        self : LUT
-            A LUT object
         machine : Machine
             The machine to use in the simulation
         OP_matrix : OP_matrix/ndarray

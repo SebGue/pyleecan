@@ -28,8 +28,6 @@ class Mechanics(PyleecanModel):
 
         Parameters
         ----------
-        self : Mechanics
-            a Mechanics object
         output : Output
             Output of the simulation
         """

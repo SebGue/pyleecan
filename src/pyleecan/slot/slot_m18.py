@@ -57,8 +57,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         lam : Lamination
             Lamination holding the slot
 
@@ -84,8 +82,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -100,8 +96,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         lam : Lamination
             Lamination holding the slot
 
@@ -120,8 +114,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -141,8 +133,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -163,8 +153,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -184,8 +172,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -222,8 +208,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -300,8 +284,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         lam : Lamination
             Lamination holding the slot
 
@@ -317,11 +299,6 @@ class SlotM18(Slot):
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
         (used to set Boundary conditions in FEMM airgap).
-
-        Parameters
-        ----------
-        self : SlotM18
-            A SlotM18 object
 
         Returns
         -------
@@ -349,8 +326,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -516,8 +491,6 @@ class SlotM18(Slot):
 
         Parameters
         ----------
-        self : SlotM18
-            A SlotM18 object
         lam : Lamination
             Lamination holding the slot
 

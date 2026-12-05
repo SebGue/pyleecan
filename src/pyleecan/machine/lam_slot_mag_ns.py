@@ -57,8 +57,6 @@ class LamSlotMagNS(LamSlotM):
 
         Parameters
         ----------
-        self : LamSlotMagNS
-            LamSlotMagNS object
         is_magnet : bool
             If True build the magnet surfaces
         sym : int
@@ -231,11 +229,6 @@ class LamSlotMagNS(LamSlotM):
     def check(self) -> None:
         """Check that the Lamination object is correct.
 
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
-
         Returns
         -------
         None
@@ -255,11 +248,6 @@ class LamSlotMagNS(LamSlotM):
 
     def comp_masses(self) -> dict:
         """Compute the Lamination masses (Mlam, Mmag).
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
 
         Returns
         -------
@@ -292,11 +280,6 @@ class LamSlotMagNS(LamSlotM):
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
         """Compute the geometric periodicity factor of the lamination.
 
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
-
         Returns
         -------
         per_a : int
@@ -309,11 +292,6 @@ class LamSlotMagNS(LamSlotM):
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination.
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
 
         Returns
         -------
@@ -354,11 +332,6 @@ class LamSlotMagNS(LamSlotM):
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag).
 
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
-
         Returns
         -------
         S_dict: dict
@@ -379,11 +352,6 @@ class LamSlotMagNS(LamSlotM):
 
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag).
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
 
         Returns
         -------
@@ -409,11 +377,6 @@ class LamSlotMagNS(LamSlotM):
 
     def get_all_mag_obj(self) -> list[Magnet]:
         """Return all the magnet object for all the layers.
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
 
         Returns
         -------
@@ -441,8 +404,6 @@ class LamSlotMagNS(LamSlotM):
 
         Parameters
         ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
         label : str
             A surface id (ex Rotor-0_Magnet_R0-T0-S0)
         label_dict : dict
@@ -470,8 +431,6 @@ class LamSlotMagNS(LamSlotM):
 
         Parameters
         ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
         sym: int
             Number of symmetry
         is_bore : bool
@@ -526,8 +485,6 @@ class LamSlotMagNS(LamSlotM):
 
         Parameters
         ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
         value : float
             Value to set [m]
         """

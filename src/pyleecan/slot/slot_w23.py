@@ -87,8 +87,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         lam : Lamination
             Lamination holding the slot
 
@@ -117,8 +115,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -146,8 +142,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         lam : Lamination
             Lamination holding the slot
 
@@ -168,8 +162,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -196,8 +188,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -226,8 +216,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -247,8 +235,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -286,8 +272,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -331,8 +315,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         lam : Lamination
             Lamination holding the slot
 
@@ -385,8 +367,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -459,8 +439,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -533,8 +511,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -845,8 +821,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -1181,8 +1155,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         lam : Lamination
             Lamination holding the slot
 
@@ -1235,8 +1207,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         lam : Lamination
             Lamination holding the slot
 
@@ -1290,8 +1260,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         Zs : int
             Number of Slot
         lam : Lamination
@@ -1334,8 +1302,6 @@ class SlotW23(Slot):
 
         Parameters
         ----------
-        self : SlotW23
-            A SlotW23 object
         lam : Lamination
             Lamination holding the slot
 

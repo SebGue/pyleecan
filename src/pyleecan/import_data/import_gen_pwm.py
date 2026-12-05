@@ -416,8 +416,6 @@ class ImportGenPWM(ImportMatrix):
 
         Parameters
         ----------
-        self : ImportGenPWM
-            An ImportGenPWM object
         is_norm : bool
             True to normalize signal
         is_plot : bool
@@ -490,11 +488,6 @@ class ImportGenPWM(ImportMatrix):
 
     def get_modulation_index(self) -> float:
         """Function to compute the carrier.
-
-        Parameters
-        ----------
-        self : ImportGenPWM
-            an ImportGenPWM object
 
         Returns
         -------

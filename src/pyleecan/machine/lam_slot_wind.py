@@ -83,8 +83,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -217,11 +215,6 @@ class LamSlotWind(LamSlot):
     def check(self) -> None:
         """Check that the Lamination object is correct.
 
-        Parameters
-        ----------
-        self :
-            A LamSlotWind object
-
         Returns
         -------
         None
@@ -259,8 +252,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         is_plot : bool
             True to plot d axis position regarding unit mmf
         machine : Machine
@@ -324,11 +315,6 @@ class LamSlotWind(LamSlot):
     def comp_fill_factor(self) -> float:
         """Compute the fill factor of the winding.
 
-        Parameters
-        ----------
-        self : LamSlotWind
-            a LamSlotWind object
-
         Returns
         -------
         Kfill : float
@@ -361,10 +347,6 @@ class LamSlotWind(LamSlot):
         - Lew : end-winding length on one side for a half-turn
         - Lwvent : length of lamination winding in the radial ventilation ducts [m].
 
-        Parameters
-        ----------
-        self: LamSlotWind
-            a LamSlotWind object
         Returns
         -------
         L_dict: dict
@@ -412,11 +394,6 @@ class LamSlotWind(LamSlot):
     def comp_masses(self) -> dict:
         """Compute the Lamination masses.
 
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
-
         Returns
         -------
         M_dict: dict
@@ -458,8 +435,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         current_dir: int
             Stator current rotation direction +/-1
         phase_dir: int
@@ -522,8 +497,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            an LamSlotWind object
         Na : int
             Space discretization for offline computation
         Nt : int
@@ -680,11 +653,6 @@ class LamSlotWind(LamSlot):
     def comp_number_phase_eq(self) -> float:
         """Compute the equivalent number of phase.
 
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
-
         Returns
         -------
         qb: float
@@ -695,11 +663,6 @@ class LamSlotWind(LamSlot):
 
     def comp_output_geo(self) -> OutGeoLam:
         """Compute the main geometry output.
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            a LamSlotWind object
 
         Returns
         -------
@@ -722,11 +685,6 @@ class LamSlotWind(LamSlot):
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination.
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
 
         Returns
         -------
@@ -757,8 +715,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            a LamSlotWind object
         T : float
             mean winding temperature [°C], default value is 20°C
 
@@ -795,11 +751,6 @@ class LamSlotWind(LamSlot):
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Slam, Svent, Sslot, Swind).
 
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
-
         Returns
         -------
         S_dict: dict
@@ -820,11 +771,6 @@ class LamSlotWind(LamSlot):
 
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vwind).
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
 
         Returns
         -------
@@ -859,8 +805,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         angle : ndarray
             Space discretization to compute the winding functions
         Na : int
@@ -932,11 +876,6 @@ class LamSlotWind(LamSlot):
     def get_polar_eq(self) -> LamSlotWind:
         """Returns a polar equivalent of the lamination.
 
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object to convert to polar
-
         Returns
         -------
         polar_eq: LamSlotWind
@@ -963,11 +902,6 @@ class LamSlotWind(LamSlot):
 
     def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination.
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
 
         Returns
         -------
@@ -1004,8 +938,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -1412,8 +1344,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            an LamSlotWind object
         save_path : str
             File path to save the figure
         is_show_fig : bool
@@ -1491,8 +1421,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            A: LamSlotWind object
         wind_mat : numpy.ndarray
             Winding Matrix, if None will call get_connection_mat (Default value = None)
         all_slot : bool
@@ -1653,8 +1581,6 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         p: int
             Number of pair of pole
 

@@ -66,8 +66,6 @@ class InputVoltage(Input):
 
         Parameters
         ----------
-        self : InputVoltage
-            An InputVoltage object
         simu : Simulation
             Simulation holding the input
         output : Output
@@ -209,8 +207,6 @@ class InputVoltage(Input):
 
         Parameters
         ----------
-        self : InputVoltage
-            An InputVoltage object
         U0 : float
             Voltage amplitude [Arms]
         Phi0 : float

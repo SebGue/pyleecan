@@ -96,8 +96,6 @@ class OutElec(PyleecanModel):
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         freq_max : float
             Maximum frequency [Hz]
 
@@ -153,8 +151,6 @@ class OutElec(PyleecanModel):
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         data_dict: dict
             Requested quantity (name, unit, symbol 'U_s' / 'I_s', lam_label, Ad, Aq)
         Time : Data
@@ -367,8 +363,6 @@ class OutElec(PyleecanModel):
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         Time : Data
             Time axis
         is_dqh : bool
@@ -422,8 +416,6 @@ class OutElec(PyleecanModel):
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         output : Output, optional
             Output of the simulation holding the object
 
@@ -461,8 +453,6 @@ class OutElec(PyleecanModel):
 
         Parameters
         ----------
-        self : OutElec
-            An OutElec object
         Time : Data
             a time axis (SciDataTool Data object)
 
@@ -501,8 +491,6 @@ class OutElec(PyleecanModel):
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         Time : Data
             Time axis
         is_dqh : bool
@@ -556,8 +544,6 @@ class OutElec(PyleecanModel):
 
         Parameters
         ----------
-        self : OutElec
-            the OutElec object to update
         out_dict : dict
             Dict containing all electrical quantities that have been calculated in EEC
         output : Output

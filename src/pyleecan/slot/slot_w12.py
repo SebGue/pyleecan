@@ -67,8 +67,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         lam : Lamination
             Lamination holding the slot
 
@@ -97,8 +95,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -127,8 +123,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         lam : Lamination
             Lamination holding the slot
 
@@ -149,8 +143,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -179,8 +171,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -201,8 +191,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -221,8 +209,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -246,8 +232,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -288,8 +272,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -349,8 +331,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -423,8 +403,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -678,8 +656,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         lam : Lamination
             Lamination holding the slot
 
@@ -748,8 +724,6 @@ class SlotW12(Slot):
 
         Parameters
         ----------
-        self : SlotW12
-            A SlotW12 object
         lam : Lamination
             Lamination holding the slot
 

@@ -75,8 +75,6 @@ class LamSquirrelCage(LamSlotWind):
 
         Parameters
         ----------
-        self :
-            LamSquirrelCage Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -113,11 +111,6 @@ class LamSquirrelCage(LamSlotWind):
     def check(self) -> None:
         """Check that the Lamination object is correct.
 
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
-
         Returns
         -------
         None
@@ -146,8 +139,6 @@ class LamSquirrelCage(LamSlotWind):
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         is_plot : bool
             Not used (same arguments for all the laminations)
         machine : Machine
@@ -164,11 +155,6 @@ class LamSquirrelCage(LamSlotWind):
     def comp_length_ring(self) -> float:
         """Computation of the squirrel cage end-ring average perimeter (circumferential length).
 
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
-
         Returns
         -------
         Lring: float
@@ -183,11 +169,6 @@ class LamSquirrelCage(LamSlotWind):
 
     def comp_masses(self) -> dict:
         """Compute the Lamination masses.
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
 
         Returns
         -------
@@ -222,11 +203,6 @@ class LamSquirrelCage(LamSlotWind):
     def comp_number_phase_eq(self) -> float:
         """Compute the equivalent number of phase.
 
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
-
         Returns
         -------
         qb: float
@@ -237,11 +213,6 @@ class LamSquirrelCage(LamSlotWind):
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination.
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
 
         Returns
         -------
@@ -263,8 +234,6 @@ class LamSquirrelCage(LamSlotWind):
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         T : float
             mean winding temperature [°C], default value is 20°C
 
@@ -301,11 +270,6 @@ class LamSquirrelCage(LamSlotWind):
     def comp_surface_ring(self) -> float:
         """Computation of the ring cross-section surface area.
 
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
-
         Returns
         -------
         Lring: float
@@ -319,11 +283,6 @@ class LamSquirrelCage(LamSlotWind):
 
     def get_name_phase(self) -> list:
         """Return the name of the winding phases.
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
 
         Returns
         -------
@@ -359,8 +318,6 @@ class LamSquirrelCage(LamSlotWind):
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -473,8 +430,6 @@ class LamSquirrelCage(LamSlotWind):
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         is_default : bool
             True: plot default schematics, else use current lamination values
         is_add_schematics : bool
@@ -650,8 +605,6 @@ class LamSquirrelCage(LamSlotWind):
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object

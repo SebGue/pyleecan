@@ -32,8 +32,6 @@ class DriveWave(Drive):
 
         Parameters
         ----------
-        self : DriveWave
-            A DriveWave object
         output : Output, optional
             Output of the simulation
 

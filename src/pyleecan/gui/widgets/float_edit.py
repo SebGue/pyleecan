@@ -39,8 +39,6 @@ class FloatEdit(QLineEdit):
 
         Parameters
         ----------
-        self :
-            A FloatEdit object
         value : float, optional
             A float value to set the Text
         """
@@ -60,11 +58,6 @@ class FloatEdit(QLineEdit):
 
     def value(self):
         """Return the content of the Widget as a float.
-
-        Parameters
-        ----------
-        self :
-            A FloatEdit object
 
         Returns
         -------
@@ -145,8 +138,6 @@ class FloatValidator(QDoubleValidator):
 
         Parameters
         ----------
-        self :
-            A FloatValidator object
         text : str
             The text to correct
         gui_unit : str

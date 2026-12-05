@@ -30,8 +30,6 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
 
         Parameters
         ----------
-        self : PHoleMUD
-            A PHoleMUD widget
         hole : HoleUD
             current hole to edit
         material_dict: dict
@@ -189,13 +187,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
         self.dxf_gui = None
 
     def comp_output(self):
-        """Compute and display the hole output.
-
-        Parameters
-        ----------
-        self : PHoleMUD
-            A PHoleMUD widget
-        """
+        """Compute and display the hole output."""
         is_set = False
         if self.check() is None:
             try:
@@ -238,11 +230,6 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
 
     def check(self):
         """Check that the current machine have all the needed field set.
-
-        Parameters
-        ----------
-        self : PHoleMUD
-            A PHoleMUD widget
 
         Returns
         -------

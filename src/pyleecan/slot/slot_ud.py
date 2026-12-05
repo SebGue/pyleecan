@@ -47,8 +47,6 @@ class SlotUD(Slot):
 
         Parameters
         ----------
-        self : SlotUD
-            A SlotUD object
         lam : Lamination
             Lamination holding the slot
 
@@ -117,8 +115,6 @@ class SlotUD(Slot):
 
         Parameters
         ----------
-        self : SlotUD
-            A SlotUD object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -184,8 +180,6 @@ class SlotUD(Slot):
 
         Parameters
         ----------
-        self : SlotUD
-            A SlotUD object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -245,8 +239,6 @@ class SlotUD(Slot):
 
         Parameters
         ----------
-        self : SlotUD
-            A SlotUD object
         point_list : [complex]
             List of complex coordinates
         is_sym : bool

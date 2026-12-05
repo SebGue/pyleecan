@@ -35,13 +35,7 @@ class WBarOut(QGroupBox):
         self.main_layout.addWidget(self.out_ratio)
 
     def comp_output(self):
-        """Update the Output text with the computed values.
-
-        Parameters
-        ----------
-        self : WBarOut
-            A WBarOut object
-        """
+        """Update the Output text with the computed values."""
 
         # For readibility
         parent: Any = self.parent()

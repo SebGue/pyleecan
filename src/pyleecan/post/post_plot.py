@@ -46,8 +46,6 @@ class PostPlot(PostMethod):
 
         Parameters
         ----------
-        self : PostPlot
-            A PostPlot object
         output : Output
             an Output object
 

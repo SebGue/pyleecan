@@ -55,8 +55,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            A LamSlotMultiWind object
         sym : int
             Symmetry factor (1: full machine, 2: half of the machine...)
         alpha : float
@@ -129,8 +127,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            a LamSlotMultiWind object
         is_plot : bool
             True to plot d axis position regarding unit mmf
         machine : Machine
@@ -163,8 +159,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            A LamSlotMultiWind object
         current_dir: int
             Stator current rotation direction +/-1
         phase_dir: int
@@ -203,8 +197,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            an LamSlotMultiWind object
         Na : int
             Space discretization for offline computation (otherwise use out.elec.angle)
         Nt : int
@@ -254,8 +246,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            A LamSlotMultiWind object
         angle : ndarray
             Space discretization to compute the winding functions
         Na : int
@@ -331,11 +321,6 @@ class LamSlotMultiWind(LamSlotMulti):
     def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination.
 
-        Parameters
-        ----------
-        self : LamSlotMultiWind
-            A LamSlotMultiWind object
-
         Returns
         -------
         p: int
@@ -368,8 +353,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            a LamSlotMultiWind object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -562,8 +545,6 @@ class LamSlotMultiWind(LamSlotMulti):
         Parameters
         ----------
 
-        self : LamSlotMultiWind
-            an LamSlotMultiWind object
         r_max : int
             Not used (same arguments for all the laminations)
         fig : Matplotlib.figure.Figure

@@ -18,8 +18,6 @@ class RefTriangle6(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle6
-             a RefTriangle6 object
         element_coordinate : ndarray
             coordinate of the element
         ref_pt : ndarray
@@ -43,8 +41,6 @@ class RefTriangle6(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle6
-            a RefTriangle6 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -73,8 +69,6 @@ class RefTriangle6(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle6
-            a RefTriangle6 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray

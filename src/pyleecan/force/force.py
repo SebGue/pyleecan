@@ -60,8 +60,6 @@ class Force(PyleecanModel):
 
         Parameters
         ----------
-        self: Force
-            a Force object
         output : Output
             an Output object
         rnoise : int, optional
@@ -158,8 +156,6 @@ class Force(PyleecanModel):
 
         Parameters
         ----------
-        self : Force
-            a Force object
         output : Output
             an Output object (to update)
 

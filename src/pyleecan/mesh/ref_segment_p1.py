@@ -15,8 +15,6 @@ class RefSegmentP1(RefElement):
 
         Parameters
         ----------
-        self : RefSegmentP1
-            a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
 
@@ -39,8 +37,6 @@ class RefSegmentP1(RefElement):
 
         Parameters
         ----------
-        self : RefSegmentP1
-             a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -78,8 +74,6 @@ class RefSegmentP1(RefElement):
 
         Parameters
         ----------
-        self : RefSegmentP1
-            a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -138,8 +132,6 @@ class RefSegmentP1(RefElement):
 
         Parameters
         ----------
-        self : RefSegmentP1
-            a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -216,8 +208,6 @@ class RefSegmentP1(RefElement):
 
         Parameters
         ----------
-        self : RefSegmentP1
-             an RefElement object
         points : ndarray
             ref points
 

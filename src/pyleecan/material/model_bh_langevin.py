@@ -33,8 +33,6 @@ class ModelBH_Langevin(ModelBH):
 
         Parameters
         ----------
-        self : ModelBH_Langevin
-            a ModelBH_Langevin object
         H : float or ndarray
             Magnetic field [A/m]
         Bs : float
@@ -64,11 +62,6 @@ class ModelBH_Langevin(ModelBH):
     def get_BH(self) -> np.ndarray | None:
         """
         Return the B(H) curve of the material according to Langevin model.
-
-        Parameters
-        ----------
-        self : ModelBH_Langevin
-            a ModelBH_Langevin object
 
         Returns
         -------

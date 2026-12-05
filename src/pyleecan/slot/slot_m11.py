@@ -64,8 +64,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         lam : Lamination
             Lamination holding the slot
 
@@ -104,8 +102,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -128,8 +124,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         lam : Lamination
             Lamination holding the slot
 
@@ -148,8 +142,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -169,8 +161,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -191,8 +181,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -222,8 +210,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -260,8 +246,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -354,8 +338,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         lam : Lamination
             Lamination holding the slot
 
@@ -371,11 +353,6 @@ class SlotM11(Slot):
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
         (used to set Boundary conditions in FEMM airgap).
-
-        Parameters
-        ----------
-        self : SlotM11
-            A SlotM11 object
 
         Returns
         -------
@@ -403,8 +380,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         is_default : int
             0: current slot values, 1: default internal rotor schematics, 2: default external stator schematics
         is_return_default : bool
@@ -677,8 +652,6 @@ class SlotM11(Slot):
 
         Parameters
         ----------
-        self : SlotM11
-            A SlotM11 object
         lam : Lamination
             Lamination holding the slot
 

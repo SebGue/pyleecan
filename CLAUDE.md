@@ -116,8 +116,8 @@ the v1 imports, `_core/v1_imports.py`; `tests/src_pyleecan/core/test_v1_imports.
 - Packages and modules in lowercase snake_case, without `_` before a number.
 - Docstrings (numpy style, PEP 257): one line is enough; a summary starts with a capital letter (an identifier
   kept as written) and ends with a period (ruff D400, D403, D415; capitals of modules and classes:
-  `tests/conventions/test_docstrings.py`); a section, if any, follows a blank line, is complete and matches the
-  signature. A field description (`Attributes` section) is a short phrase: capital letter, no final period, the
+  `tests/conventions/test_docstrings.py`); the summary of a class is one line (details in a paragraph after it); a
+  section, if any, follows a blank line, is complete and matches the signature, without `self` or `cls` (numpydoc). A field description (`Attributes` section) is a short phrase: capital letter, no final period, the
   unit last (`Slot isthmus width [m]`, `tests/conventions/test_attributes_sections.py`). A module without classes
   has a docstring; a class module has none (its class describes it, no duplicate); a class summary describes the
   class, not only its name (`SlotW11`: its shape). Another attribute (of a module or class, constants included) has

@@ -36,8 +36,6 @@ class ModelBH(PyleecanModel):
 
         Parameters
         ----------
-        self : ModelBH
-            a ModelBH object
         BH: numpy.ndarray
             B(H) input values
 
@@ -107,11 +105,6 @@ class ModelBH(PyleecanModel):
     def get_BH(self) -> np.ndarray | None:
         """
         Return the B(H) curve of the material (by default do nothing).
-
-        Parameters
-        ----------
-        self : ModelBH
-            a ModelBH object
 
         Returns
         -------

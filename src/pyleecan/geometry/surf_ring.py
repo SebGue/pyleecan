@@ -31,11 +31,6 @@ class SurfRing(Surface):
     def check(self) -> None:
         """Assert the Surface is correct.
 
-        Parameters
-        ----------
-        self : SurfRing
-            A SurfRing object
-
         Returns
         -------
         None
@@ -45,11 +40,6 @@ class SurfRing(Surface):
 
     def comp_length(self) -> float:
         """Compute the length of the SurfRing object (length of both surfaces).
-
-        Parameters
-        ----------
-        self : SurfRing
-            A SurfRing object
 
         Returns
         -------
@@ -65,8 +55,6 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-        self : SurfRing
-            A SurfRing object
         is_set: bool
             True to update the point_ref property
 
@@ -93,11 +81,6 @@ class SurfRing(Surface):
     def comp_surface(self) -> float:
         """Compute the SurfRing surface.
 
-        Parameters
-        ----------
-        self : SurfRing
-            A SurfRing object
-
         Returns
         -------
         surf: float
@@ -117,8 +100,6 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-        self: SurfRing
-            A SurfRing object
         Npoint : int
             Number of point on each line (Default value = -1 => use the line default discretization)
 
@@ -136,12 +117,6 @@ class SurfRing(Surface):
 
     def get_lines(self) -> list:
         """The list returned contains all the Line of the SurRing.
-
-        Parameters
-        ----------
-        self : SurfRing
-            A SurfRing object
-
 
         Returns
         -------
@@ -165,8 +140,6 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-        self : SurfRing
-            a SurfRing object
         color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -204,8 +177,6 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-        self : SurfRing
-            A SurfRing object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -254,8 +225,6 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-        self : SurfRing
-            A SurfRing object
 
         angle : float
             the angle of rotation [rad]
@@ -279,8 +248,6 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-        self : SurfRing
-            A SurfRing object
 
         Zt : complex
             Complex value for translation

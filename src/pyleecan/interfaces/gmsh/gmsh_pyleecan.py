@@ -86,8 +86,6 @@ class gmsh_pyleecan:
 
         Parameters
         ----------
-        self : gmsh_pyleecan
-            a gmsh_pyleecan object
         surface : Surface
             Surface to mesh
 

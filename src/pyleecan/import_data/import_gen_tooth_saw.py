@@ -35,11 +35,6 @@ class ImportGenToothSaw(ImportMatrix):
     def get_data(self) -> np.ndarray:
         """Generate the toothsaw vector.
 
-        Parameters
-        ----------
-        self : ImportGenToothSaw
-            An ImportGenToothSaw object
-
         Returns
         -------
         vect: ndarray

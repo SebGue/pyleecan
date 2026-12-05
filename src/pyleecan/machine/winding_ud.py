@@ -38,8 +38,6 @@ class WindingUD(Winding):
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         file_path : str
             Path to the file to load
         lam : Lamination, optional
@@ -123,8 +121,6 @@ class WindingUD(Winding):
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
@@ -210,8 +206,6 @@ class WindingUD(Winding):
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
@@ -311,8 +305,6 @@ class WindingUD(Winding):
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
@@ -409,8 +401,6 @@ class WindingUD(Winding):
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         Zs : int
             Number of Slot (Integer >0)
         nlay: int

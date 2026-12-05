@@ -42,8 +42,6 @@ class NotchEvenDist(Notch):
 
         Parameters
         ----------
-        self : NotchEvenDist
-            The NotchEvenDist to build the key surfaces from
         index : int
             Index of the Notch in the list
         sym : int
@@ -106,11 +104,6 @@ class NotchEvenDist(Notch):
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the notch.
 
-        Parameters
-        ----------
-        self : NotchEvenDist
-            A NotchEvenDist object
-
         Returns
         -------
         per_a : int
@@ -126,8 +119,6 @@ class NotchEvenDist(Notch):
 
         Parameters
         ----------
-        self : NotchEvenDist
-            A NotchEvenDist object
         lam : Lamination
             Lamination holding the notch
 
@@ -147,8 +138,6 @@ class NotchEvenDist(Notch):
 
         Parameters
         ----------
-        self : NotchEvenDist
-            A NotchEvenDist object
         lam : Lamination
             Lamination holding the notch
 
@@ -184,8 +173,6 @@ class NotchEvenDist(Notch):
 
         Parameters
         ----------
-        self : NotchEvenDist
-            A NotchEvenDist object
         sym: int
             Number of symmetry
         lam : Lamination

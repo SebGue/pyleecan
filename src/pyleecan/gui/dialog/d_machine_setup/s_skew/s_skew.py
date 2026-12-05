@@ -24,8 +24,6 @@ class SSkew(Ui_SSkew, QWidget):
 
         Parameters
         ----------
-        self : SSkew
-            A SSkew widget
         machine : Machine
             current machine to edit
         material_dict: dict

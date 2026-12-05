@@ -33,8 +33,6 @@ class Mode(SolutionMat):
 
         Parameters
         ----------
-        self : Mode
-            a Mode object
         meshsol : MeshSolution, optional
             Mesh solution holding the mode
 
@@ -52,8 +50,6 @@ class Mode(SolutionMat):
 
         Parameters
         ----------
-        self : Mode
-            a Mode object
         meshsol : MeshSolution, optional
             Mesh solution holding the mode
 
@@ -71,8 +67,6 @@ class Mode(SolutionMat):
 
         Parameters
         ----------
-        self : Mode
-            a Mode object
         i : int
             index of the mode to plot
         meshsol : MeshSolution
@@ -90,8 +84,6 @@ class Mode(SolutionMat):
 
         Parameters
         ----------
-        self : Mode
-            a Mode object
         i : int
             index of the mode to plot
         meshsol : MeshSolution

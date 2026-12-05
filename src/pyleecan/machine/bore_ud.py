@@ -31,11 +31,6 @@ class BoreUD(Bore):
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore.
 
-        Parameters
-        ----------
-        self : BoreUD
-            A BoreUD object
-
         Returns
         -------
         per_a : int
@@ -51,8 +46,6 @@ class BoreUD(Bore):
 
         Parameters
         ----------
-        self : BoreUD
-            A BoreUD object
         label : str, optional
             Label to set on the lines
         lam : Lamination

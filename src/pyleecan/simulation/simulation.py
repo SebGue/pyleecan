@@ -90,8 +90,6 @@ class Simulation(PyleecanModel):
 
         Parameters
         ----------
-        self : Simulation
-            A Simulation object
         *arg_list : list of str
             arguments to select the OP_matrix columns name (N0, Id, Id, Tem...)
 
@@ -114,11 +112,6 @@ class Simulation(PyleecanModel):
     def get_var_load(self):
         """Return the VarLoad object from var_simu or var_simu.var_simu.
 
-        Parameters
-        ----------
-        self : Simulation
-            A Simulation object
-
         Returns
         -------
         var_load : VarLoad or None
@@ -138,8 +131,6 @@ class Simulation(PyleecanModel):
 
         Parameters
         ----------
-        self : Simulation
-            A Simulation object
         output : XOuput
             XOutput or Output object
         """
@@ -189,8 +180,6 @@ class Simulation(PyleecanModel):
 
         Parameters
         ----------
-        self : Simulation
-            A Simulation object
         output : Output or XOutput, optional
             Output to fill (default: a new one)
 

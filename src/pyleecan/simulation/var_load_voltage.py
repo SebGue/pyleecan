@@ -17,8 +17,6 @@ class VarLoadVoltage(VarLoad):
 
         Parameters
         ----------
-        self : VarLoadVoltage
-            A VarLoadVoltage object
         ref_simu : Simulation
             Reference simulation to copy / update
 
@@ -71,8 +69,6 @@ class VarLoadVoltage(VarLoad):
 
         Parameters
         ----------
-        self: VarLoadVoltage
-            A VarLoadVoltage object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -114,8 +110,6 @@ class VarLoadVoltage(VarLoad):
 
         Parameters
         ----------
-        self : VarLoadVoltage
-            A VarLoadVoltage object
         simu : Simulation
             Simulation holding the object
 

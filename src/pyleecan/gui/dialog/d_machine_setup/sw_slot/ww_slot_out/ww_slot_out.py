@@ -47,13 +47,7 @@ class WWSlotOut(QGroupBox):
         # self.main_layout.addWidget(self)
 
     def comp_output(self):
-        """Update the Output with the computed values.
-
-        Parameters
-        ----------
-        self : WWSlotOut
-            A WWSlotOut object
-        """
+        """Update the Output with the computed values."""
 
         # Page of the slot: the first parent with a lamination
         parent: Any = self.parent()

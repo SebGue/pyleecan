@@ -202,7 +202,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
         Parameters
         ----------
-        self : OptiBayesAlgSmoot
         x_symbol : str
             symbol of the first objective function
         y_symbol: str
@@ -301,11 +300,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
     def solve(self):
         """Method to perform Bayesian optimization using Smoot tools.
-
-        Parameters
-        ----------
-        self : OptiBayesAlgSmoot
-            Solver to perform Bayesian model creation, then use a genetic algorithm
 
         Returns
         -------

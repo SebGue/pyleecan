@@ -50,8 +50,6 @@ class LamSlotMag(LamSlotM):
 
         Parameters
         ----------
-        self : LamSlotMag
-            LamSlotMag object
         is_magnet : bool
             If True build the magnet surfaces
         sym : int
@@ -183,11 +181,6 @@ class LamSlotMag(LamSlotM):
     def check(self) -> None:
         """Check that the Lamination object is correct.
 
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
-
         Returns
         -------
         None
@@ -206,11 +199,6 @@ class LamSlotMag(LamSlotM):
 
     def comp_masses(self) -> dict:
         """Compute the Lamination masses (Mlam, Mmag).
-
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
 
         Returns
         -------
@@ -241,11 +229,6 @@ class LamSlotMag(LamSlotM):
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag).
 
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
-
         Returns
         -------
         S_dict: dict
@@ -262,11 +245,6 @@ class LamSlotMag(LamSlotM):
 
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag).
-
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
 
         Returns
         -------
@@ -286,11 +264,6 @@ class LamSlotMag(LamSlotM):
 
     def get_all_mag_obj(self) -> list[Magnet]:
         """Return all the magnet object for all the layers.
-
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
 
         Returns
         -------
@@ -331,8 +304,6 @@ class LamSlotMag(LamSlotM):
 
         Parameters
         ----------
-        self : LamSlotMag
-            A LamSlotMag object
         label : str
             A surface id (ex Rotor-0_Magnet_R0-T0-S0)
         label_dict : dict
@@ -375,8 +346,6 @@ class LamSlotMag(LamSlotM):
 
         Parameters
         ----------
-        self : LamSlotMag
-            A LamSlotMag object
         value : float
             Value to set [m]
         """

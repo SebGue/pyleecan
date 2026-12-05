@@ -33,8 +33,6 @@ class SWinding(Ui_SWinding, QWidget):
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -242,13 +240,7 @@ class SWinding(Ui_SWinding, QWidget):
             return str(e)
 
     def comp_output(self):
-        """Update the shape and period Label to match the current winding setup.
-
-        Parameters
-        ----------
-        self : SWinding
-            a SWinding object
-        """
+        """Update the shape and period Label to match the current winding setup."""
 
         wind = self.obj.winding  # For readability
 
@@ -444,13 +436,7 @@ class SWinding(Ui_SWinding, QWidget):
                 return
 
     def s_plot_linear(self):
-        """Plot linear pattern of the winding defined.
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        """
+        """Plot linear pattern of the winding defined."""
         try:
             fig, _ = self.obj.winding.plot_linear(
                 is_show_fig=not self.is_test, lam=self.obj, machine=self.machine
@@ -483,13 +469,7 @@ class SWinding(Ui_SWinding, QWidget):
                 log_error(self, err_msg)
 
     def s_plot_radial(self):
-        """Plot radial pattern of the winding defined.
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        """
+        """Plot radial pattern of the winding defined."""
         try:
             fig, _ = self.obj.plot(
                 is_winding_connection=True,
@@ -516,8 +496,6 @@ class SWinding(Ui_SWinding, QWidget):
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding object
         value : int
             New value of is_permute_B_C
         """
@@ -535,8 +513,6 @@ class SWinding(Ui_SWinding, QWidget):
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding object
         value : int
             New value of is_reverse_layer
         """
@@ -553,8 +529,6 @@ class SWinding(Ui_SWinding, QWidget):
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding object
         value : int
             New value of is_reverse_wind
         """
@@ -567,13 +541,7 @@ class SWinding(Ui_SWinding, QWidget):
         self.saveNeeded.emit()
 
     def set_Npcp(self):
-        """Signal to update the value of Npcp according to the line edit.
-
-        Parameters
-        ----------
-        self : SWinding
-            a SWinding object
-        """
+        """Signal to update the value of Npcp according to the line edit."""
         self.obj.winding.Npcp = self.si_Npcp.value()
         self.comp_output()
         # Notify the machine GUI that the machine has changed
@@ -582,11 +550,6 @@ class SWinding(Ui_SWinding, QWidget):
     def set_Nslot(self):
         """Signal to update the value of Nslot_shift_wind according to the
         spinbox.
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
         """
         self.obj.winding.Nslot_shift_wind = self.si_Nslot.value()
         self.update_graph()
@@ -596,11 +559,6 @@ class SWinding(Ui_SWinding, QWidget):
     def set_Ntcoil(self):
         """Signal to update the value of Ntcoil according to the
         spinbox.
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
         """
         self.obj.winding.Ntcoil = self.si_Ntcoil.value()
         # Notify the machine GUI that the machine has changed
@@ -611,8 +569,6 @@ class SWinding(Ui_SWinding, QWidget):
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding object
         index : int
             Index of selected type
         """

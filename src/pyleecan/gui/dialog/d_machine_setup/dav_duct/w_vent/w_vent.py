@@ -43,8 +43,6 @@ class WVent(Ui_WVent, QWidget):
 
         Parameters
         ----------
-        self : WVent
-            A WVent widget
         lam : Lamination
             current lamination to edit
         index : int
@@ -98,11 +96,6 @@ class WVent(Ui_WVent, QWidget):
     def check(self):
         """Check that the current machine have all the needed field set.
 
-        Parameters
-        ----------
-        self : WVent
-            A WVent object
-
         Returns
         -------
         error : str
@@ -119,13 +112,7 @@ class WVent(Ui_WVent, QWidget):
         return next(ii for ii, item in enumerate(self.obj.axial_vent) if item is vent)
 
     def set_Alpha0(self):
-        """Signal to update the value of Alpha0 according to the line edit.
-
-        Parameters
-        ----------
-        self : WVent
-            A WVent object
-        """
+        """Signal to update the value of Alpha0 according to the line edit."""
         self.set_vent_Alpha0(self.obj.axial_vent[self.get_index()])
         if isinstance(self.w_vent, VentPage):
             self.w_vent.draft_changed()
@@ -154,8 +141,6 @@ class WVent(Ui_WVent, QWidget):
 
         Parameters
         ----------
-        self : WVent
-            A WVent object
         c_index : index
             Index of the selected vent type in the combobox
         """

@@ -43,11 +43,6 @@ class UseCaseSimu(UseCase):
     def get_simu(self) -> Simu1:
         """Simulation of the objects given (copies).
 
-        Parameters
-        ----------
-        self : UseCaseSimu
-            a UseCaseSimu object
-
         Returns
         -------
         simu : Simu1

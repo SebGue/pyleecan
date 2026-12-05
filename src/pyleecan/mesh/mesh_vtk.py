@@ -95,8 +95,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         meshtype : str
             a type of Mesh object: MeshVTK or MeshMat
         scale : float
@@ -184,8 +182,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
 
@@ -232,8 +228,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
 
@@ -252,8 +246,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
 
@@ -335,8 +327,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
         loc : str
@@ -376,8 +366,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            MeshVTK Object
         name : str
             Name of the file to use (None: use self.name)
         file_format : str
@@ -404,8 +392,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
 
@@ -447,8 +433,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         perm_coord_list : list
             list of the coordinates to be permuted
         path_meshVTK : str
@@ -506,8 +490,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            an MeshVTK object
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
 

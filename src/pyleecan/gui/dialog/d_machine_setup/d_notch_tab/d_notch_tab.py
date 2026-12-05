@@ -28,8 +28,6 @@ class DNotchTab(Ui_DNotchTab, QDialog):
 
         Parameters
         ----------
-        self : DNotchTab
-            A DNotchTab widget
         machine : Machine
             current machine to edit
         is_stator : bool
@@ -83,11 +81,6 @@ class DNotchTab(Ui_DNotchTab, QDialog):
     def check(self):
         """Check that the notches are correctly defined.
 
-        Parameters
-        ----------
-        self : DNotchTab
-            A DNotchTab object
-
         Returns
         -------
         error : str
@@ -122,8 +115,6 @@ class DNotchTab(Ui_DNotchTab, QDialog):
 
         Parameters
         ----------
-        self : DNotchTab
-            A DNotchTab widget
         notch : Notch
             Notch to initialize in the new page
             if None create a new Notch
@@ -143,13 +134,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         self.tab_notch.addTab(tab, "Notch Set " + str(notch_index + 1))
 
     def s_plot(self):
-        """Try to plot the lamination.
-
-        Parameters
-        ----------
-        self : DNotchTab
-            a DNotchTab object
-        """
+        """Try to plot the lamination."""
         self.err_msg = None
         # We have to make sure the notches are right before trying to plot it
         error = self.check()
@@ -173,8 +158,6 @@ class DNotchTab(Ui_DNotchTab, QDialog):
 
         Parameters
         ----------
-        self : DNotchTab
-            A DNotchTab widget
         index : int
             Index of the tab to remove
         """
@@ -192,14 +175,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         self.tab_notch.setCurrentIndex(0)
 
     def update_and_close(self):
-        """Method called when clicking on ok button to check the machine before sending acceted signal.
-
-        Parameters
-        ----------
-        self : DNotchTab
-            A DNotchTab object
-
-        """
+        """Method called when clicking on ok button to check the machine before sending acceted signal."""
         self.err_msg = None
         error = None
 

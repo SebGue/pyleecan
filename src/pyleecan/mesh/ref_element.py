@@ -35,7 +35,6 @@ class RefElement(PyleecanModel):
 
         Parameters
         ----------
-        self : RefElement
         element_coordinate : list or array
             the elements coordinates
 
@@ -56,8 +55,6 @@ class RefElement(PyleecanModel):
 
         Parameters
         ----------
-        self : RefElement
-             a RefElement object
         point : ndarray
             evaluation point
         node_coord : ndarray

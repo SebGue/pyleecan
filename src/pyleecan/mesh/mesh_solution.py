@@ -328,8 +328,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
 
@@ -373,8 +371,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         group_names : list of str
             list of the groups names or string of a single group
         indices : list
@@ -401,8 +397,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -484,8 +478,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         *args_list: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -697,8 +689,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -754,8 +744,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         group_names : [str]
             list of the name of the group(s) (e.g. ["stator"])
 
@@ -880,8 +868,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         label : str
             label of a MeshSolution solution field
         group_names : list of str
@@ -938,8 +924,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -1009,8 +993,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         label : str
             solution label
 
@@ -1061,8 +1043,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         perm_coord_list : list
             list of the coordinates to be permuted
 
@@ -1107,8 +1087,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -1290,8 +1268,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args : list
             Axes requested by the user (get_mesh_field_pv)
         label : str
@@ -1490,8 +1466,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -1651,8 +1625,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         pv_plotter : a pyvista(qt) object, optional
             a pyvista object which will be used for the plot
         indices : list

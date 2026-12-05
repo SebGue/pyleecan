@@ -32,11 +32,6 @@ class ParamExplorerInterval(ParamExplorer):
     def get_max(self) -> float:
         """Return the maximum value of the ParamExplorer.
 
-        Parameters
-        ----------
-        self : ParamExplorerInterval
-            A ParamExplorerInterval object
-
         Returns
         -------
         max_value: float
@@ -51,11 +46,6 @@ class ParamExplorerInterval(ParamExplorer):
     def get_min(self) -> float:
         """Return the minimum value of the ParamExplorer.
 
-        Parameters
-        ----------
-        self : ParamExplorerInterval
-            A ParamExplorerInterval object
-
         Returns
         -------
         min_value: float
@@ -69,11 +59,6 @@ class ParamExplorerInterval(ParamExplorer):
 
     def get_N(self) -> int:
         """Return the number of value of the ParamExplorer.
-
-        Parameters
-        ----------
-        self : ParamExplorerInterval
-            A ParamExplorerInterval object
 
         Returns
         -------

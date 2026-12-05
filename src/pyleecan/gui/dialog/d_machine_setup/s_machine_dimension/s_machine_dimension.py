@@ -32,8 +32,6 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
 
         Parameters
         ----------
-        self : SMachineDimension
-            A SMachineDimension widget
         machine : Machine
             current machine to edit
         material_dict: dict

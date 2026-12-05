@@ -45,8 +45,6 @@ class LossModelBertotti(LossModel):
 
         Parameters
         ----------
-        self : LossModelBertotti
-            A loss model to compute Bertotti losses
         material : Material
             A material object, corresponding to the material used in the electrical machine.
             This material object must contain loss data as an ImportMatrixVal object.
@@ -125,8 +123,6 @@ class LossModelBertotti(LossModel):
 
         Parameters
         ----------
-        self: LossModelBertotti
-            a LossModelBertotti object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
         Tsta : float
@@ -292,8 +288,6 @@ class LossModelBertotti(LossModel):
 
         Parameters
         ----------
-        self: LossModelBertotti
-            a LossModelBertotti object
         Tsta : float
             Temperature of the stator [deg Celsius]
         Trot : float
@@ -426,8 +420,6 @@ class LossModelBertotti(LossModel):
 
         Parameters
         ----------
-        self: LossModelBertotti
-            a LossModelBertotti object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
@@ -619,8 +611,6 @@ class LossModelBertotti(LossModel):
 
         Parameters
         ----------
-        self : LossModelBertotti
-            A loss model to compute Bertotti losses
         material : Material
             A material object, corresponding to the material used in the electrical machine.
             This material object must contain loss data as an ImportMatrixVal object.

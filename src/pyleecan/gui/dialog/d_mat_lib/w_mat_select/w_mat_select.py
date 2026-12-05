@@ -7,12 +7,10 @@ from pyleecan.gui.dialog.d_mat_lib.w_mat_select.ui_w_mat_select import Ui_WMatSe
 
 
 class WMatSelect(Ui_WMatSelect, QWidget):
-    """
-    Material related widget including a Label, a Combobox to select a material
-    and a Button to edit a material libary.
+    """Selection of a material: a label, a combobox of the materials and a button to edit the library.
+
     WMatSelect is instantiated to empty material data, so it has to be referenced
-    to actual material data with the update method prior to its first usage.
-    """
+    to actual material data with the update method prior to its first usage."""
 
     # Signal to W_MachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -26,8 +24,6 @@ class WMatSelect(Ui_WMatSelect, QWidget):
 
         Parameters
         ----------
-        self :
-            A WMatSelect object
         parent :
             A reference to the widgets parent
         """
@@ -57,11 +53,6 @@ class WMatSelect(Ui_WMatSelect, QWidget):
     def s_open_matlib(self):
         """
         Open the GUI (DMatLib widget) to Edit the Material library.
-
-        Parameters
-        ----------
-        self :
-            A WMatSelect object
         """
         if self.c_mat_type.currentIndex() >= len(self.material_dict[LIB_KEY]):
             index = self.c_mat_type.currentIndex() - len(self.material_dict[LIB_KEY])
@@ -89,8 +80,6 @@ class WMatSelect(Ui_WMatSelect, QWidget):
 
         Parameters
         ----------
-        self :
-            A WMatSelect object
         index : int
             Current index of the combobox
         """
@@ -112,21 +101,13 @@ class WMatSelect(Ui_WMatSelect, QWidget):
 
         Parameters
         ----------
-        self :
-            A WMatSelect object
         txt : str
             A text string
         """
         self.in_mat_type.setText(txt)
 
     def update_mat_list(self):
-        """Update the combobox with the new materials.
-
-        Parameters
-        ----------
-        self :
-            A WMatSelect object
-        """
+        """Update the combobox with the new materials."""
         # Empty and fill the list to keep the same object (to change it everywhere)
         # del self.matlib[:]
         # self.matlib.extend(self.current_dialog.matlib)
@@ -168,8 +149,6 @@ class WMatSelect(Ui_WMatSelect, QWidget):
 
         Parameters
         ----------
-        self : WMatSelect
-            A WMatSelect object
         obj : FrozenObject
             A pyleecan object that has a material attribute
         mat_attr_name : str

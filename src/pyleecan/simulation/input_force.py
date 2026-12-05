@@ -27,8 +27,6 @@ class InputForce(Input):
 
         Parameters
         ----------
-        self : InputForce
-            An InputForce object
         simu : Simulation
             Simulation holding the input
         output : Output

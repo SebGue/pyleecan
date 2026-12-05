@@ -63,8 +63,6 @@ class InputFlux(InputCurrent):
 
         Parameters
         ----------
-        self : InputFlux
-            An InputFlux object
         simu : Simulation
             Simulation holding the input
         output : Output

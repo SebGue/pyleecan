@@ -26,8 +26,6 @@ class OutMagElmer(OutInternal):
 
         Parameters
         ----------
-        self : OutMagElmer
-            the OutMagElmer object to update
         clean_level : int
             Value to indicate which fields to clean in OutMagElmer (default=1/min=0/max=4)
 

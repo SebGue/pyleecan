@@ -33,8 +33,6 @@ class LossModelMagnet(LossModel):
 
         Parameters
         ----------
-        self: LossModelMagnet
-            a LossModelMagnet object
         machine: Machine
             a machine object
 
@@ -116,8 +114,6 @@ class LossModelMagnet(LossModel):
 
         Parameters
         ----------
-        self: LossModelMagnet
-            a LossModelMagnet object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
         Tsta : float
@@ -384,8 +380,6 @@ class LossModelMagnet(LossModel):
 
         Parameters
         ----------
-        self: LossModelMagnet
-            a LossModelMagnet object
         Tsta : float
             Temperature of the stator [deg Celsius]
         Trot : float
@@ -521,8 +515,6 @@ class LossModelMagnet(LossModel):
 
         Parameters
         ----------
-        self: LossModelMagnet
-            a LossModelMagnet object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool

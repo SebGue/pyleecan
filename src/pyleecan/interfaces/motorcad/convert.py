@@ -204,8 +204,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         machine : Machine
             A pyleecan machine
 
@@ -249,8 +247,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            A Convert object
         file_path : str
             A path to "other" file to convert
 
@@ -309,8 +305,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -329,8 +323,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -377,8 +369,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -428,8 +418,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -509,14 +497,7 @@ class Convert(PyleecanModel):
             hole_id += 1
 
     def select_IPMSM_rules(self) -> None:
-        """Select step to have rules for motor IPMSM.
-
-        Parameters
-        ----------
-        self : Convert
-            a Convert object
-
-        """
+        """Select step to have rules for motor IPMSM."""
         # step for stator
         self.select_LamSlotWind_rules(is_stator=True)
 
@@ -531,8 +512,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -552,8 +531,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
 
         is_stator : bool
             True lam is stator, False lam is rotor
@@ -565,13 +542,7 @@ class Convert(PyleecanModel):
         self.select_conductor_rules(is_stator)
 
     def select_machine_rules(self) -> None:
-        """Select the correct machine to add rules.
-
-        Parameters
-        ----------
-        self : Convert
-            a Convert object
-        """
+        """Select the correct machine to add rules."""
         # selection machine type, with implementation in obj machine or in dict
         if self.is_P_to_other:
             self.convert_machine_to_other()
@@ -609,8 +580,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -662,8 +631,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
 
@@ -683,8 +650,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -723,8 +688,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -758,14 +721,7 @@ class Convert(PyleecanModel):
         self.select_material_rules("machine.rotor.slot.wedge_mat")
 
     def select_SCIM_rules(self) -> None:
-        """Select step to have rules for motor SCIM.
-
-        Parameters
-        ----------
-        self : Convert
-            a Convert object
-
-        """
+        """Select step to have rules for motor SCIM."""
         # step for stator
         self.select_LamSlotWind_rules(is_stator=True)
 
@@ -777,13 +733,7 @@ class Convert(PyleecanModel):
         self.select_skew_rules(is_stator)
 
     def select_SIPMSM_rules(self) -> None:
-        """Select step to have rules for motor SIPMSM.
-
-        Parameters
-        ----------
-        self : Convert
-            a Convert object
-        """
+        """Select step to have rules for motor SIPMSM."""
 
         # step for stator
         self.select_LamSlotWind_rules(is_stator=True)
@@ -799,8 +749,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -824,8 +772,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -866,8 +812,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -912,8 +856,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : Convert
-            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -934,14 +876,7 @@ class Convert(PyleecanModel):
             self.add_rule_winding(is_stator)
 
     def select_WRSM_rules(self) -> None:
-        """Select step to have rules for motor WRSM.
-
-        Parameters
-        ----------
-        self : Convert
-            a Convert object
-
-        """
+        """Select step to have rules for motor WRSM."""
         # step for stator
         self.select_LamSlotWind_rules(is_stator=True)
 

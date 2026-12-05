@@ -139,8 +139,6 @@ class MagFEMM(Magnetics):
 
         Parameters
         ----------
-        self : MagFEMM
-            a MagFEMM object
         out_dict: dict
             Dict containing the magnetic quantities resulting from FEMM calculations
         axes_dict: {Data}
@@ -314,8 +312,6 @@ class MagFEMM(Magnetics):
 
         Parameters
         ----------
-        self : MagFEMM
-            a MagFEMM object
         MS_sliced : MeshSolution
             Mesh solution of the previous slices
         MS : MeshSolution
@@ -476,8 +472,6 @@ class MagFEMM(Magnetics):
 
         Parameters
         ----------
-        self : MagFEMM
-            a MagFEMM object
         femm : FEMMHandler
             client to send command to a FEMM instance
         FEMM_dict : dict
@@ -582,8 +576,6 @@ class MagFEMM(Magnetics):
 
         Parameters
         ----------
-        self : MagFEMM
-            a MagFEMM object
         output : Output
             an Output object
 
@@ -606,8 +598,6 @@ class MagFEMM(Magnetics):
 
         Parameters
         ----------
-        self : MagFEMM
-            a MagFEMM object
         output : Output
             an Output object
 
@@ -640,8 +630,6 @@ class MagFEMM(Magnetics):
 
         Parameters
         ----------
-        self : MagFEMM
-            a MagFEMM object
         output : Output
             an Output object
         axes_dict: {Data}

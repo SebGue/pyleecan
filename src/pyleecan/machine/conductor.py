@@ -54,11 +54,6 @@ class Conductor(PyleecanModel):
     def check(self):
         """Check that the Conductor object is correct.
 
-        Parameters
-        ----------
-        self : Conductor
-            A Conductor object
-
         Returns
         -------
         None
@@ -131,8 +126,6 @@ class Conductor(PyleecanModel):
 
         Parameters
         ----------
-        self : Conductor
-            an Conductor object
         freq: float or ndarray
             electrical frequency [Hz]
         T_op: float
@@ -228,8 +221,6 @@ class Conductor(PyleecanModel):
 
         Parameters
         ----------
-        self : Conductor
-            an Conductor object
         b: float
             Slot width [m]
         zt: int
@@ -322,8 +313,6 @@ class Conductor(PyleecanModel):
 
         Parameters
         ----------
-        self : Conductor
-            an Conductor object
         T_op: float
             Conductor operational temperature [degC]
         T_ref: float

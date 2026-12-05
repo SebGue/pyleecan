@@ -39,8 +39,6 @@ class SWindCond(Ui_SWindCond, QWidget):
 
         Parameters
         ----------
-        self : SWindCond
-            A SWindCond widget
         machine : Machine
             current machine to edit
         material_dict : list
@@ -126,8 +124,6 @@ class SWindCond(Ui_SWindCond, QWidget):
 
         Parameters
         ----------
-        self : SWindCond
-            A SWindCond object
         index : int
             Index of the selected conductor type
         """
@@ -148,8 +144,6 @@ class SWindCond(Ui_SWindCond, QWidget):
 
         Parameters
         ----------
-        self : SWindCond
-            a SWindCond object
         index : int
             Index of the selected conductor type
         """

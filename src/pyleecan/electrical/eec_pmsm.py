@@ -55,13 +55,7 @@ class EEC_PMSM(EEC):
     Lq_inc: float | None = None
 
     def clear_parameters(self) -> None:
-        """Clear all the parameters of an EEC_PMSM.
-
-        Parameters
-        ----------
-        self : EEC_PMSM
-            An EEC_PMSM object
-        """
+        """Clear all the parameters of an EEC_PMSM."""
 
         self.R1 = None
         self.Phid = None
@@ -249,8 +243,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         machine : Machine
@@ -278,8 +270,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -320,8 +310,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -363,8 +351,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -402,8 +388,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -450,8 +434,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -484,8 +466,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
 
         machine : Machine
             Machine of the equivalent circuit
@@ -543,11 +523,6 @@ class EEC_PMSM(EEC):
 
                      --->                               --->
                       Ud                                 Uq
-
-        Parameters
-        ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
 
         Returns
         -------
@@ -636,8 +611,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         output: Output
             An Output object
         Us : DataND
@@ -825,8 +798,6 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         LUT_ref : LUTdq
             a LUTdq object
         machine : Machine

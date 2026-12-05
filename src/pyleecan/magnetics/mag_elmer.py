@@ -131,8 +131,6 @@ class MagElmer(Magnetics):
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output : Output
             an Output object (to update)
 
@@ -177,8 +175,6 @@ class MagElmer(Magnetics):
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output: Output
             An Output object
 
@@ -261,8 +257,6 @@ class MagElmer(Magnetics):
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output : Output
             an Output object
 
@@ -285,8 +279,6 @@ class MagElmer(Magnetics):
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output : Output
             an Output object
 
@@ -329,8 +321,6 @@ class MagElmer(Magnetics):
 
         Parameters
         ----------
-        self: MagElmer
-            A MagElmer object
         output: Output
             An Output object
         sym: int
@@ -1302,8 +1292,6 @@ class MagElmer(Magnetics):
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output : Output
             an Output object
         axes_dict: {Data}

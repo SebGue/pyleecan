@@ -18,10 +18,7 @@ ICON = pixmap_dict["soft_icon"]
 
 
 class ClassTreeWidget(QDialog):
-    """
-    TreeView widget to show pyleecan classes structured by their inheritance together
-    with the selected class description.
-    """
+    """Tree of the pyleecan classes by inheritance, with the description of the selected class."""
 
     def __init__(self, keys=None, expand=True):
         super().__init__()

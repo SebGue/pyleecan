@@ -29,8 +29,6 @@ class EndWindingCirc(EndWinding):
 
         Parameters
         ----------
-        self: EndWindingCirc
-            an EndWindingCirc object
         winding : Winding
             Winding holding the object
         lam : Lamination
@@ -89,8 +87,6 @@ class EndWindingCirc(EndWinding):
 
         Parameters
         ----------
-        self: EndWindingCirc
-            A EndWindingCirc object
         winding : Winding
             Winding holding the object
         lam : Lamination

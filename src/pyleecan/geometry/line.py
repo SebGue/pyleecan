@@ -65,11 +65,6 @@ class Line(PyleecanModel):
         """Compute the normal direction of the Line
         Normal point is "on top" (begin=O and end on Ox).
 
-        Parameters
-        ----------
-        self : Line
-            a Line object
-
         Returns
         -------
         normal: float

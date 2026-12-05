@@ -34,11 +34,6 @@ class Arc3(Arc):
     def check(self) -> None:
         """Assert that the arc is correct (begin != end).
 
-        Parameters
-        ----------
-        self : Arc3
-            An Arc3 object
-
         Returns
         -------
         None
@@ -59,11 +54,6 @@ class Arc3(Arc):
     def comp_length(self) -> float:
         """Compute the length of the arc.
 
-        Parameters
-        ----------
-        self : Arc3
-            An Arc3 object
-
         Returns
         -------
         length: float
@@ -79,11 +69,6 @@ class Arc3(Arc):
 
     def comp_radius(self) -> float:
         """Compute the radius of the arc.
-
-        Parameters
-        ----------
-        self : Arc3
-            An Arc3 object
 
         Returns
         -------
@@ -105,8 +90,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-        self : Arc3
-            An Arc3 object
         nb_point : int
             Number of points to add to discretize the arc (Default value = ARC_NPOINT_D)
 
@@ -150,8 +133,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-        self : Arc3
-            An Arc3 object
         is_deg: bool
             True to convert to degree
 
@@ -174,11 +155,6 @@ class Arc3(Arc):
     def get_begin(self) -> complex:
         """Return the begin point of the arc.
 
-        Parameters
-        ----------
-        self : Arc3
-            An Arc3 object
-
         Returns
         -------
         begin: complex
@@ -189,11 +165,6 @@ class Arc3(Arc):
 
     def get_center(self) -> complex:
         """Return the center of the arc.
-
-        Parameters
-        ----------
-        self : Arc3
-            An Arc3 object
 
         Returns
         -------
@@ -218,11 +189,6 @@ class Arc3(Arc):
     def get_end(self) -> complex:
         """Return the end point of the arc.
 
-        Parameters
-        ----------
-        self : Arc3
-            An Arc3 object
-
         Returns
         -------
         end: complex
@@ -233,11 +199,6 @@ class Arc3(Arc):
 
     def get_middle(self) -> complex:
         """Return the point at the middle of the arc.
-
-        Parameters
-        ----------
-        self : Arc3
-            An Arc3 object
 
         Returns
         -------
@@ -266,13 +227,7 @@ class Arc3(Arc):
         return Zmid
 
     def reverse(self) -> None:
-        """Reverse the begin and end point of the Line.
-
-        Parameters
-        ----------
-        self : Arc3
-            An Arc3 object
-        """
+        """Reverse the begin and end point of the Line."""
 
         end = self.end
         self.end = self.begin
@@ -284,8 +239,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-        self : Arc3
-            An Arc3 Object
 
         angle : float
             the angle of rotation [rad]
@@ -310,8 +263,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-        self : Arc3
-            An Arc3 Object
         scale_factor : float
             the Scale factor [-]
 
@@ -328,8 +279,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-        self : Arc3
-            An Arc3 object
         is_begin : bool
             True to keep the part begin=>middle, False for the part middle=>end
         """
@@ -358,8 +307,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-        self : Arc3
-            An Arc3 object
         Z1 : complex
             Cutting point on the line
         is_begin : bool
@@ -399,8 +346,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-        self : Arc3
-            An Arc3 object
 
         Zt : complex
             Complex value for translation

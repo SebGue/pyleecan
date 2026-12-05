@@ -41,8 +41,6 @@ class Slot19(Slot):
 
         Parameters
         ----------
-        self : Slot19
-            A Slot19 object
         lam : Lamination
             Lamination holding the slot
 
@@ -69,8 +67,6 @@ class Slot19(Slot):
 
         Parameters
         ----------
-        self : Slot19
-            A Slot19 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -94,8 +90,6 @@ class Slot19(Slot):
 
         Parameters
         ----------
-        self : Slot19
-            A Slot19 object
         lam : Lamination
             Lamination holding the slot
 
@@ -123,8 +117,6 @@ class Slot19(Slot):
 
         Parameters
         ----------
-        self : Slot19
-            A Slot19 object
         lam : Lamination
             Lamination holding the slot
 
@@ -148,8 +140,6 @@ class Slot19(Slot):
 
         Parameters
         ----------
-        self : Slot19
-            A Slot19 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -170,8 +160,6 @@ class Slot19(Slot):
 
         Parameters
         ----------
-        self : Slot19
-            A Slot19 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -209,8 +197,6 @@ class Slot19(Slot):
 
         Parameters
         ----------
-        self : Slot19
-            A Slot19 object
         lam : Lamination
             Lamination holding the slot
 

@@ -36,8 +36,6 @@ class PostLUT(PostMethod):
 
         Parameters
         ----------
-        self : PostLUT
-            A PostLUT object
         LUT: LUT
             LUT object coming from LUT calculation workflow to cleanup
         """

@@ -36,8 +36,6 @@ class DataDual(DataND):
 
         Parameters
         ----------
-        self : DataDual
-            A DataDual object
         n : int
             number of phases
         is_n_rms : bool
@@ -76,8 +74,6 @@ class DataDual(DataND):
 
         Parameters
         ----------
-        self: DataDual
-            a DataDual object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -124,8 +120,6 @@ class DataDual(DataND):
 
         Parameters
         ----------
-        self: DataDual
-            a DataDual object
         args : list
             list of axes names
         Returns
@@ -162,8 +156,6 @@ class DataDual(DataND):
 
         Parameters
         ----------
-        self : DataDual
-            A DataDual object
         is_dqh_rms : bool
             True to return dq currents in rms value (Pyleecan convention), False to return peak values
         phase_dir : int

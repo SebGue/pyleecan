@@ -21,9 +21,11 @@ MagneticModel = Literal["MagFEMM", "MagElmer"]
 
 
 class UseCaseLUTdq(UseCase):
-    """Look-up table of a machine on a grid of dq currents: one magnetic simulation per (Id, Iq) (InputCurrent,
-    VarLoadCurrent), the outputs kept (for MagLUTdq), and its grid (flux linkages, inductances, torque), given to
-    ``ElecLUTdq.LUT_enforced``; values: "grid" (the table reduced to its grid) and the ``results``.
+    """Look-up table of a machine on a grid of dq currents.
+
+    One magnetic simulation per (Id, Iq) (InputCurrent, VarLoadCurrent), the outputs kept (for MagLUTdq), and
+    its grid (flux linkages, inductances, torque), given to ``ElecLUTdq.LUT_enforced``; values: "grid" (the
+    table reduced to its grid) and the ``results``.
 
     The currents of each axis are given by their values (``Id``) or by their bounds and number (``Id_min``,
     ``Id_max``, ``n_Id``). Several magnetic models (``magnetic_models``) or machines: a table for each, compared.
@@ -89,8 +91,6 @@ class UseCaseLUTdq(UseCase):
 
         Parameters
         ----------
-        self : UseCaseLUTdq
-            a UseCaseLUTdq object
         output : Output
             Output of the simulations of the grid (XOutput)
 
@@ -105,11 +105,6 @@ class UseCaseLUTdq(UseCase):
 
     def get_axes(self) -> dict[str, dict[str, dict[str, Any]]]:
         """Comparison axes: the machines, the magnetic models (several), the axes of ``axes``.
-
-        Parameters
-        ----------
-        self : UseCaseLUTdq
-            a UseCaseLUTdq object
 
         Returns
         -------
@@ -130,11 +125,6 @@ class UseCaseLUTdq(UseCase):
     def get_currents(self) -> tuple[np.ndarray, np.ndarray]:
         """RMS currents of the grid, along d and q: the values given, or their bounds and number.
 
-        Parameters
-        ----------
-        self : UseCaseLUTdq
-            a UseCaseLUTdq object
-
         Returns
         -------
         Id : ndarray
@@ -152,8 +142,6 @@ class UseCaseLUTdq(UseCase):
 
         Parameters
         ----------
-        self : UseCaseLUTdq
-            a UseCaseLUTdq object
         name : str
             "MagFEMM" or "MagElmer"
 
@@ -174,11 +162,6 @@ class UseCaseLUTdq(UseCase):
     def get_simu(self) -> Simu1:
         """Simulation of the grid: the currents of the grid at N0 (VarLoadCurrent, all outputs kept), the first
         magnetic model.
-
-        Parameters
-        ----------
-        self : UseCaseLUTdq
-            a UseCaseLUTdq object
 
         Returns
         -------
@@ -206,8 +189,6 @@ class UseCaseLUTdq(UseCase):
 
         Parameters
         ----------
-        self : UseCaseLUTdq
-            a UseCaseLUTdq object
         output : Output
             Look-up table (LUTdq) with the outputs of its simulations; several variants: an XOutput of them
 

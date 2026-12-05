@@ -21,10 +21,12 @@ from pyleecan.use_case.use_case_lut_dq import UseCaseLUTdq
 
 
 class UseCaseMTPA(UseCase):
-    """Maximum Torque Per Ampere of a PMSM from its look-up table: at each speed and load rate, the dq currents of
-    the largest torque within the voltage and current limits (``LUTdq.comp_MTPA``), then the electrical model of the
-    table (``ElecLUTdq``) at these operating points (one ``VarLoadCurrent``, without magnetic model); values: the
-    currents, voltages, torque, power and Joule losses by load rate and speed, and the ``results``.
+    """Maximum Torque Per Ampere of a PMSM from its look-up table.
+
+    At each speed and load rate, the dq currents of the largest torque within the voltage and current limits
+    (``LUTdq.comp_MTPA``), then the electrical model of the table (``ElecLUTdq``) at these operating points (one
+    ``VarLoadCurrent``, without magnetic model); values: the currents, voltages, torque, power and Joule losses
+    by load rate and speed, and the ``results``.
 
     The table is given in one of three forms: the use case computing it (``lut_case``, run first at the same
     fidelity), the file of a table (``lut_path``), or the table itself (``lut_dq``).
@@ -65,11 +67,6 @@ class UseCaseMTPA(UseCase):
         """Look-up table of the study, from the one of lut_case, lut_path and lut_dq which is given (lut_case
         already run by the call of the use case).
 
-        Parameters
-        ----------
-        self : UseCaseMTPA
-            a UseCaseMTPA object
-
         Returns
         -------
         lut : LUTdq
@@ -108,11 +105,6 @@ class UseCaseMTPA(UseCase):
     def get_simu(self) -> Simu1:
         """Simulation of the MTPA: the operating points searched in the table, by load rate then speed, solved by the
         electrical model of the table (all outputs kept).
-
-        Parameters
-        ----------
-        self : UseCaseMTPA
-            a UseCaseMTPA object
 
         Returns
         -------
@@ -157,8 +149,6 @@ class UseCaseMTPA(UseCase):
 
         Parameters
         ----------
-        self : UseCaseMTPA
-            a UseCaseMTPA object
         output : Output
             Output of the simulation of the MTPA (XOutput, one output by operating point)
 

@@ -20,8 +20,6 @@ class ScalarProductL2(ScalarProduct):
 
         Parameters
         ----------
-        self : ScalarProductL2
-            a ScalarProductL2 object
         funca : ndarray
             coordinates of the element
         funcb : ndarray

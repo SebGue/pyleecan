@@ -35,8 +35,6 @@ class RuleComplex(Rule):
 
         Parameters
         ----------
-        self : RuleComplex
-            a RuleComplex object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
@@ -65,8 +63,6 @@ class RuleComplex(Rule):
 
         Parameters
         ----------
-        self : RuleComplex
-            a RuleComplex object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
@@ -95,8 +91,6 @@ class RuleComplex(Rule):
 
         Parameters
         ----------
-        self : RuleComplex
-            A RuleComplex object
         value : str
             name of file for complex rule
 

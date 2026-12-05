@@ -59,8 +59,6 @@ class Frame(PyleecanModel):
 
         Parameters
         ----------
-        self : Frame
-            Frame Object
         sym : int
             symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -126,11 +124,6 @@ class Frame(PyleecanModel):
     def comp_height_eq(self) -> float:
         """Computation of the Frame equivalent Height for the mechanical model.
 
-        Parameters
-        ----------
-        self : Frame
-            A Frame object
-
         Returns
         -------
         Hfra: float
@@ -145,8 +138,6 @@ class Frame(PyleecanModel):
 
         Parameters
         ----------
-        self : Frame
-            A Frame object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
@@ -170,8 +161,6 @@ class Frame(PyleecanModel):
 
         Parameters
         ----------
-        self : Frame
-            A Frame object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
@@ -194,8 +183,6 @@ class Frame(PyleecanModel):
 
         Parameters
         ----------
-        self : Frame
-            A Frame object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
@@ -214,11 +201,6 @@ class Frame(PyleecanModel):
 
     def get_length(self) -> float:
         """Return the length of the Frame.
-
-        Parameters
-        ----------
-        self : Frame
-            A Frame object
 
         Returns
         -------
@@ -250,8 +232,6 @@ class Frame(PyleecanModel):
 
         Parameters
         ----------
-        self : Frame
-            A Frame object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object

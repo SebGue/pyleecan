@@ -67,8 +67,6 @@ class HolePage(DraftPage):
 
         Parameters
         ----------
-        self : HolePage
-            A HolePage widget
         hole : Hole
             Hole to edit
         material_dict: dict

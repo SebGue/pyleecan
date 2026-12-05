@@ -21,8 +21,10 @@ if TYPE_CHECKING:
 
 
 class MagLUT(Magnetics):
-    """Magnetic model reading its results in a look-up table: the outputs of the simulation of the table at the
-    same operating point, on the time and angle axes of the simulation.
+    """Magnetic model reading its results in a look-up table.
+
+    The outputs of the simulation of the table at the same operating point, on the time and angle axes of the
+    simulation.
 
     The quantities of the table (air gap flux density, winding flux linkage, solutions of the mesh) are taken at the
     same electrical angles (``angle_elec`` normalization of the time axes: the speed can differ from the one of the
@@ -48,8 +50,6 @@ class MagLUT(Magnetics):
 
         Parameters
         ----------
-        self : MagLUT
-            a MagLUT object
         output : Output
             Output of the simulation
         """
@@ -65,8 +65,6 @@ class MagLUT(Magnetics):
 
         Parameters
         ----------
-        self : MagLUT
-            a MagLUT object
         output : Output
             Output of the simulation (its operating point, the magnetic axes)
         """
@@ -115,8 +113,6 @@ class MagLUT(Magnetics):
 
         Parameters
         ----------
-        self : MagLUT
-            a MagLUT object
         output : Output
             Output of the simulation
         """
@@ -128,8 +124,6 @@ class MagLUT(Magnetics):
 
         Parameters
         ----------
-        self : MagLUT
-            a MagLUT object
         output : Output
             Output of the simulation (its operating point: ``output.elec.OP``)
         Time : Data
@@ -157,11 +151,6 @@ class MagLUT(Magnetics):
     def get_LUT(self) -> LUT:
         """Look-up table of the model, with the outputs of its simulations.
 
-        Parameters
-        ----------
-        self : MagLUT
-            a MagLUT object
-
         Returns
         -------
         LUT : LUT
@@ -184,8 +173,6 @@ class MagLUT(Magnetics):
 
         Parameters
         ----------
-        self : MagLUT
-            a MagLUT object
         output : Output
             Output of the simulation
         axes_dict : dict
@@ -257,8 +244,6 @@ class MagLUT(Magnetics):
 
         Parameters
         ----------
-        self : MagLUT
-            a MagLUT object
         output : Output
             Output of the simulation
         """

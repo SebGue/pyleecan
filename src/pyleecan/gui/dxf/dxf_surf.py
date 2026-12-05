@@ -57,8 +57,6 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
 
         Parameters
         ----------
-        self : DXF_Surf
-            a DXF_Surf object
         dxf_path : str
             Path to a dxf file to read
         """
@@ -126,11 +124,6 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
     def check_selection(self):
         """Check if every line in the selection form a surface.
 
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-
         Returns
         -------
         is_surf : bool
@@ -166,11 +159,6 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
     def get_hole(self):
         """Generate the HoleUD object corresponding to the selected surfaces.
 
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-
         Returns
         -------
         hole : HoleUD
@@ -201,11 +189,6 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
 
     def get_surface(self):
         """Validate the selection and create a surface object.
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
 
         Returns
         -------
@@ -238,13 +221,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         return surf
 
     def init_graph(self):
-        """Initialize the viewer.
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Initialize the viewer."""
         # Init fig
         fig, axes = plt.subplots(tight_layout=False)
         self.fig = fig
@@ -356,13 +333,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         axes.set_axis_off()
 
     def open_document(self):
-        """Open a new dxf in the viewer.
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Open a new dxf in the viewer."""
 
         if self.dxf_path is None:
             return  # No file
@@ -401,13 +372,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         QDesktopServices.openUrl(QUrl(self.url))
 
     def plot(self):
-        """Plot the current state of the hole.
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Plot the current state of the hole."""
         hole = self.get_hole()
         if self.lam is None:
             hole.plot(is_add_arrow=True)
@@ -429,13 +394,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self.canvas.draw()
 
     def save(self):
-        """Save the HoleUD object in a json file.
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Save the HoleUD object in a json file."""
 
         hole = self.get_hole()
 
@@ -461,13 +420,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self.update_graph()
 
     def update_graph(self):
-        """Clean and redraw all the lines in viewer.
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Clean and redraw all the lines in viewer."""
         _fig, axes = self.fig, self.axes
         axes.clear()
         axes.set_axis_off()

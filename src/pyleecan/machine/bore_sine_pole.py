@@ -57,11 +57,6 @@ class BoreSinePole(Bore):
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore.
 
-        Parameters
-        ----------
-        self : BoreSinePole
-            A BoreSinePole object
-
         Returns
         -------
         per_a : int
@@ -82,8 +77,6 @@ class BoreSinePole(Bore):
 
         Parameters
         ----------
-        self : BoreSinePole
-            A BoreSinePole object
         prop_dict : dict
             Property dictionary to apply on the lines
         lam : Lamination
@@ -175,8 +168,6 @@ class BoreSinePole(Bore):
 
         Parameters
         ----------
-        self : BoreSinePole
-            A BoreSinePole object
         phi : float
             Angle where to compute the point [rad]
         lam : Lamination
@@ -218,8 +209,6 @@ class BoreSinePole(Bore):
 
         Parameters
         ----------
-        self : BoreSinePole
-            A BoreSinePole object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_add_schematics : bool

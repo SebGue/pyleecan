@@ -83,8 +83,6 @@ class Surface(PyleecanModel):
 
         Parameters
         ----------
-        self : Surface
-            a Surface object
 
         element_size : float
             The size of each element on the mesh [m]
@@ -230,8 +228,6 @@ class Surface(PyleecanModel):
 
         Parameters
         ----------
-        self : Surface
-            A Surface object
         Z1 : complex
             First point to define the intersecting line
         Z2 : complex
@@ -256,8 +252,6 @@ class Surface(PyleecanModel):
 
         Parameters
         ----------
-        self : Surface
-            A Surface object
         Z : complex
             Point that we want to check if it is in the surface
         if_online : bool
@@ -363,8 +357,6 @@ class Surface(PyleecanModel):
 
         Parameters
         ----------
-        self : Surface
-            A Surface object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the
             current one (Default value = None)
@@ -433,8 +425,6 @@ class Surface(PyleecanModel):
 
         Parameters
         ----------
-        self : Surface
-            An Surface object
         Z1 : complex
             First point of the cutting Line
         Z2 : complex

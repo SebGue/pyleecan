@@ -27,11 +27,6 @@ class MachineIPMSM(MachineSync):
     def check(self) -> None:
         """Check that the Machine object is correct.
 
-        Parameters
-        ----------
-        self : MachineIPMSM
-            A MachineIPMSM object
-
         Returns
         -------
         None
@@ -62,11 +57,6 @@ class MachineIPMSM(MachineSync):
 
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture.
-
-        Parameters
-        ----------
-        self : MachineIPMSM
-            A MachineIPMSM object
 
         Returns
         -------

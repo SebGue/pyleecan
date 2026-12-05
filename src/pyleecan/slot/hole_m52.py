@@ -81,8 +81,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -188,8 +186,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
         lam : Lamination
             Lamination holding the hole
 
@@ -237,8 +233,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
         lam : Lamination
             Lamination holding the hole
 
@@ -261,8 +255,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            a HoleM52 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -295,8 +287,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
         lam : Lamination
             Lamination holding the hole
 
@@ -323,8 +313,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
         lam : Lamination
             Lamination holding the hole
 
@@ -362,8 +350,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
         index : int
             Index of the magnet to compute the surface
         lam : Lamination
@@ -384,8 +370,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
         lam : Lamination
             Lamination holding the hole
 
@@ -415,11 +399,6 @@ class HoleM52(HoleMag):
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets.
 
-        Parameters
-        ----------
-        self : HoleM52
-            A HoleM52 object
-
         Returns
         -------
         has_magnet : bool
@@ -446,8 +425,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            a HoleM52 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -748,13 +725,7 @@ class HoleM52(HoleMag):
             return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole.
-
-        Parameters
-        ----------
-        self : HoleM52
-            a HoleM52 object
-        """
+        """Remove the magnet (set to None) of the Hole."""
 
         self.magnet_0 = None
 
@@ -763,8 +734,6 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
         lam : Lamination
             Lamination holding the hole
 

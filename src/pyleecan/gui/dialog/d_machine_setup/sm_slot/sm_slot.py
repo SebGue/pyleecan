@@ -63,8 +63,6 @@ class SMSlot(Ui_SMSlot, QWidget):
 
         Parameters
         ----------
-        self : SMSlot
-            A SMSlot widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -135,9 +133,6 @@ class SMSlot(Ui_SMSlot, QWidget):
 
         Parameters
         ----------
-        self: SMSlot
-            A SMSlot object
-
         lamination: Lamination
             Lamination to check
 
@@ -198,13 +193,7 @@ class SMSlot(Ui_SMSlot, QWidget):
         return problem
 
     def s_plot(self):
-        """Try to plot the lamination.
-
-        Parameters
-        ----------
-        self : SMSlot
-            A SMSlot object
-        """
+        """Try to plot the lamination."""
         # We have to make sure the slot is right before trying to plot it
         error = self.problem() or self.check(self.obj)
         if self.obj.is_stator:
@@ -295,8 +284,6 @@ class SMSlot(Ui_SMSlot, QWidget):
 
         Parameters
         ----------
-        self : SMSlot
-            A SMSlot object
         Zs : int
             The current value of Zs
         """
@@ -314,26 +301,14 @@ class SMSlot(Ui_SMSlot, QWidget):
         )
 
     def update_slot_type(self):
-        """Update the slot in the lamination when it changed in tab (for uneven case only).
-
-        Parameters
-        ----------
-        self : SMSlot
-            a SMSlot object
-        """
+        """Update the slot in the lamination when it changed in tab (for uneven case only)."""
         if not isinstance(self.obj, LamSlotMagNS) or self.tab_slot.count() < 2:
             return
         self.obj.slot = cast(WSlotMag, self.tab_slot.widget(0)).lam.slot  # north pole
         self.obj.slot_south = cast(WSlotMag, self.tab_slot.widget(1)).lam.slot
 
     def update_tab(self):
-        """Update the tab widget with one or two tabs.
-
-        Parameters
-        ----------
-        self : SMSlot
-            a SMSlot object
-        """
+        """Update the tab widget with one or two tabs."""
         self.tab_slot.clear()  # remove previous tabs
         if isinstance(self.obj, LamSlotMag):  # one pole
             tab = WSlotMag(

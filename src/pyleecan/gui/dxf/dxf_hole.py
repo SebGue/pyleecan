@@ -67,8 +67,6 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         Parameters
         ----------
-        self : DXF_Hole
-            a DXF_Hole object
         dxf_path : str
             Path to a dxf file to read
         """
@@ -168,13 +166,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.show()
 
     def add_surface(self):
-        """Validate the selection and create a surface object.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
+        """Validate the selection and create a surface object."""
 
         # Sort the selected lines (begin = end)
         curve_list, str_list = self.sort_lines()
@@ -252,11 +244,6 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
     def check_selection(self):
         """Check if every line in the selection form a surface.
 
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-
         Returns
         -------
         is_surf : bool
@@ -278,11 +265,6 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             - line2point: start point id and end point id for each line (ndarray[Nline, 2])
             - point2lines: lines id connected to each point (list[Npoints, n])
             - point_coord: matrix of points coordinates (ndarray[Npoint, 2]).
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
         """
 
         line2point = np.zeros((len(self.line_list), 2), dtype=int)
@@ -324,13 +306,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.point_coord[:, 1] = np.imag(point_coord)
 
     def delete_surface(self):
-        """Delete a selected surface.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
+        """Delete a selected surface."""
         nrow = self.w_surface_list.currentRow()
         self.surf_list.pop(nrow)
         self.w_surface_list.removeRow(nrow)
@@ -355,8 +331,6 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         Parameters
         ----------
-        self : DXF_Hole
-            a DXF_Hole object
         X: float
             x coordinate
         Y: float
@@ -402,8 +376,6 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         Parameters
         ----------
-        self : DXF_Hole
-            a DXF_Hole object
         connected_lines: list
             List of line index connected to current line and point
         lin_curr: int
@@ -442,11 +414,6 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
     def get_hole(self):
         """Generate the HoleUD object corresponding to the selected surfaces.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
 
         Returns
         -------
@@ -561,13 +528,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         return hole
 
     def highlight_surface(self):
-        """Highlight a surface to find it on the viewer.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
+        """Highlight a surface to find it on the viewer."""
         self.selected_line = np.zeros(len(self.line_list), dtype=int)
         surf = self.surf_list[self.w_surface_list.currentRow()]
         # Find the index of the surface line in self.line_list
@@ -595,13 +556,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 )
 
     def init_graph(self):
-        """Initialize the viewer.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
+        """Initialize the viewer."""
         # Init fig
         fig, axes = plt.subplots(tight_layout=False)
         self.fig = fig
@@ -754,13 +709,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         axes.set_axis_off()
 
     def open_document(self):
-        """Open a new dxf in the viewer.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
+        """Open a new dxf in the viewer."""
 
         if self.dxf_path is None:
             return  # No file
@@ -803,13 +752,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         QDesktopServices.openUrl(QUrl(self.url))
 
     def plot(self):
-        """Plot the current state of the hole.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
+        """Plot the current state of the hole."""
         hole = self.get_hole()
         if self.lam is None:
             hole.plot(is_add_arrow=True)
@@ -833,13 +776,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.canvas.draw()
 
     def save(self):
-        """Save the HoleUD object in a json file.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
+        """Save the HoleUD object in a json file."""
 
         hole = self.get_hole()
 
@@ -867,11 +804,6 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
     def sort_lines(self):
         """Sort selected lines so that current line's starting point is the same as previous line's ending point
         and that current line's ending point is the same as next line's start point.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
 
         Returns
         -------
@@ -914,13 +846,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         return curve_list, str_list
 
     def update_graph(self):
-        """Clean and redraw all the lines in viewer.
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
+        """Clean and redraw all the lines in viewer."""
 
         _, axes = self.fig, self.axes
         axes.clear()

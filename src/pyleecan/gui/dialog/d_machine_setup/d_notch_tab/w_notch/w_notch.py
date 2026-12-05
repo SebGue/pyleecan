@@ -37,8 +37,6 @@ class WNotch(Ui_WNotch, QWidget):
 
         Parameters
         ----------
-        self : WNotch
-            A WNotch object
         parent :
             A parent widget containing the lamination to edit
         index : int
@@ -138,11 +136,6 @@ class WNotch(Ui_WNotch, QWidget):
     def check(self):
         """Check that the current machine have all the needed field set.
 
-        Parameters
-        ----------
-        self : WNotch
-            A WnotchMag widget
-
         Returns
         -------
         error : str
@@ -202,8 +195,6 @@ class WNotch(Ui_WNotch, QWidget):
 
         Parameters
         ----------
-        self : WNotch
-            A WNotch object
         c_index : int
             Index of the selected notch type in the combobox
         """

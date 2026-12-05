@@ -33,13 +33,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
     """Table to display the main paramaters of the machine."""
 
     def __init__(self, parent=None):
-        """Initialize the GUI.
-
-        Parameters
-        ----------
-        self : WMachineTable
-            A SWindCond widget
-        """
+        """Initialize the GUI."""
 
         # Build the interface according to the .ui file
         QWidget.__init__(self, parent)
@@ -252,8 +246,6 @@ class WMachineTable(Ui_WMachineTable, QWidget):
 
         Parameters
         ----------
-        self : WMachineTable
-            A WMachineTable object
         machine : Machine
             Machine to show
         """

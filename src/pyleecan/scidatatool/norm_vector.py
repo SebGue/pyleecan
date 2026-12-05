@@ -31,8 +31,6 @@ class NormVector(Normalization):
 
         Parameters
         ----------
-        self: NormVector
-            a NormVector object
         values: ndarray
             axis values
         Returns

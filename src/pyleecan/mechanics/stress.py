@@ -37,8 +37,6 @@ class Stress(PyleecanModel):
 
         Parameters
         ----------
-        self : Stress
-            a Stress object
         output : Output
             an Output object to update
         """

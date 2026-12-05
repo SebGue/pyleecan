@@ -30,8 +30,6 @@ class PVentUD(Ui_PVentUD, QWidget):
 
         Parameters
         ----------
-        self : PVentUD
-            A PVentUD widget
         lam : Lamination
             current lamination to edit
         vent : VentUD
@@ -70,11 +68,6 @@ class PVentUD(Ui_PVentUD, QWidget):
 
     def check(self):
         """Check that the current machine have all the needed field set.
-
-        Parameters
-        ----------
-        self : PVentUD
-            A PVentUD object
 
         Returns
         -------
@@ -152,13 +145,7 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.dxf_gui = None
 
     def set_Zh(self):
-        """Signal to update the value of Zh according to the line edit.
-
-        Parameters
-        ----------
-        self : PVentUD
-            A PVentUD object
-        """
+        """Signal to update the value of Zh according to the line edit."""
         self.vent.Zh = self.si_Zh.value()
         self.update_graph()
         self.w_out.comp_output()

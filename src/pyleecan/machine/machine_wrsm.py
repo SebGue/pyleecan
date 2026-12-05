@@ -24,11 +24,6 @@ class MachineWRSM(MachineSync):
     def check(self) -> None:
         """Check that the Machine object is correct.
 
-        Parameters
-        ----------
-        self : MachineWRSM
-            A MachineWRSM object
-
         Returns
         -------
         None
@@ -56,11 +51,6 @@ class MachineWRSM(MachineSync):
 
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture.
-
-        Parameters
-        ----------
-        self : MachineWRSM
-            A MachineWRSM object
 
         Returns
         -------

@@ -18,8 +18,6 @@ class RefQuad9(RefElement):
 
         Parameters
         ----------
-        self : RefQuad9
-             a RefQuad9 object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -43,8 +41,6 @@ class RefQuad9(RefElement):
 
         Parameters
         ----------
-        self : RefQuad9
-            a RefQuad9 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -73,8 +69,6 @@ class RefQuad9(RefElement):
 
         Parameters
         ----------
-        self : RefQuad9
-            a RefQuad9 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray

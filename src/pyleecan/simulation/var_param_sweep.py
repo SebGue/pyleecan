@@ -23,8 +23,6 @@ class VarParamSweep(VarParam):
 
         Parameters
         ----------
-        self : VarParamSweep
-            A VarParamSweep object
         simu : Simulation
             Simulation holding the object
 
@@ -71,8 +69,6 @@ class VarParamSweep(VarParam):
 
         Parameters
         ----------
-        self : VarParamSweep
-            a VarParamSweep object
         ref_simu : Simulation
             Reference simulation to copy / update
 
@@ -142,11 +138,6 @@ class VarParamSweep(VarParam):
 
     def get_simu_number(self) -> int:
         """Return the number of simulation defined by the Param Explorer.
-
-        Parameters
-        ----------
-        self : VarParamSweep
-            A VarParamSweep object
 
         Returns
         -------

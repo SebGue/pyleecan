@@ -28,8 +28,6 @@ class MatElectrical(PyleecanModel):
 
         Parameters
         ----------
-        self : MatElectrical
-            a MatElectrical object
         T_op: float
             Material operational temperature [degC]
         T_ref: float
@@ -61,8 +59,6 @@ class MatElectrical(PyleecanModel):
 
         Parameters
         ----------
-        self : MatElectrical
-            a MatElectrical object
         T_op: float
             Material operational temperature [degC]
         T_ref: float

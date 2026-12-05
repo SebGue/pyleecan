@@ -18,11 +18,6 @@ class MachineSCIM(MachineDFIM):
     def check(self) -> None:
         """Check that the Machine object is correct.
 
-        Parameters
-        ----------
-        self : MachineSCIM
-            A MachineSCIM object
-
         Returns
         -------
         None
@@ -58,11 +53,6 @@ class MachineSCIM(MachineDFIM):
 
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture.
-
-        Parameters
-        ----------
-        self : MachineSCIM
-            A MachineSCIM object
 
         Returns
         -------

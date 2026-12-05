@@ -62,11 +62,6 @@ class CondType11(Conductor):
     def comp_height(self) -> float:
         """Compute the height of the conductor.
 
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
-
         Returns
         -------
         H: float
@@ -83,8 +78,6 @@ class CondType11(Conductor):
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -102,11 +95,6 @@ class CondType11(Conductor):
     def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction.
 
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
-
         Returns
         -------
         Nwppc_tan: int
@@ -119,11 +107,6 @@ class CondType11(Conductor):
     def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction.
 
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
-
         Returns
         -------
         Nwppc_tan: int
@@ -135,11 +118,6 @@ class CondType11(Conductor):
 
     def comp_surface(self) -> float:
         """Compute the surface of the conductor.
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
 
         Returns
         -------
@@ -155,11 +133,6 @@ class CondType11(Conductor):
     def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor.
 
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
-
         Returns
         -------
         Sact: float
@@ -173,11 +146,6 @@ class CondType11(Conductor):
 
     def comp_width(self) -> float:
         """Compute the width of the conductor.
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
 
         Returns
         -------
@@ -195,8 +163,6 @@ class CondType11(Conductor):
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -213,11 +179,6 @@ class CondType11(Conductor):
 
     def is_round_wire(self) -> bool:
         """Return if wire is round.
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
 
         Returns
         -------
@@ -238,8 +199,6 @@ class CondType11(Conductor):
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
         is_show_fig : bool
             To call show at the end of the method
         fig : Matplotlib.figure.Figure
@@ -318,8 +277,6 @@ class CondType11(Conductor):
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_add_schematics : bool

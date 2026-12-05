@@ -112,8 +112,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -172,11 +170,6 @@ class Machine(PyleecanModel):
 
     def check(self) -> None:
         """Check that the Machine object is correct.
-
-        Parameters
-        ----------
-        self :
-            A Machine object
 
         Returns
         -------
@@ -247,11 +240,6 @@ class Machine(PyleecanModel):
     def comp_angle_rotor_initial(self) -> float:
         """Set rotor initial angle as 0.
 
-        Parameters
-        ----------
-        self : Machine
-            A: Machine object
-
         Returns
         -------
         angle_rotor_initial: float
@@ -262,11 +250,6 @@ class Machine(PyleecanModel):
 
     def comp_desc_dict(self) -> list:
         """Compute a dictionary with the main parameters/output of the machine.
-
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
 
         Returns
         -------
@@ -508,11 +491,6 @@ class Machine(PyleecanModel):
     def comp_length_airgap_active(self) -> float:
         """Compute the airgap active length.
 
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
-
         Returns
         -------
         Lgap: float
@@ -529,11 +507,6 @@ class Machine(PyleecanModel):
         - Msha : Mass of the Shaft [kg]
         - Mrot : Mass dictionary of the rotor masses
         - Msta : Mass dictionary of the stator masses.
-
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
 
         Returns
         -------
@@ -567,11 +540,6 @@ class Machine(PyleecanModel):
     def comp_output_geo(self) -> OutGeo:
         """Compute the main geometry output.
 
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
-
         Returns
         -------
         output: OutGeo
@@ -592,11 +560,6 @@ class Machine(PyleecanModel):
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the (anti)-periodicities of the machine in space domain.
-
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
 
         Returns
         -------
@@ -632,8 +595,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            A Machine object
         slip: float
             Rotor asynchronous slip
 
@@ -676,11 +637,6 @@ class Machine(PyleecanModel):
     def comp_Rgap_mec(self) -> float:
         """Returns the radius of the center of the mecanical airgap.
 
-        Parameters
-        ----------
-        self : Machine
-            Machine object
-
         Returns
         -------
         Rgap_mec: float
@@ -694,10 +650,6 @@ class Machine(PyleecanModel):
     def comp_width_airgap_mag(self) -> float:
         """Compute the magnetic airgap (distance beetween the two Lamination).
 
-        Parameters
-        ----------
-        self: Machine
-            A Machine object
         Returns
         -------
         mag_gap: float
@@ -713,10 +665,6 @@ class Machine(PyleecanModel):
     def comp_width_airgap_mec(self) -> float:
         """Compute the mechanical airgap (mag_airgap - magnet or ring).
 
-        Parameters
-        ----------
-        self: Machine
-            Machine object
         Returns
         -------
         mec_gap: float
@@ -803,8 +751,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         label : string
             label of the lamination to return
 
@@ -852,8 +798,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            Machine object
 
         label : str
             Label of the lamination
@@ -883,8 +827,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         is_int_to_ext : bool
             true to order the list from the inner lamination to the extrenal one
         key : string
@@ -927,11 +869,6 @@ class Machine(PyleecanModel):
     def get_lam_list_label(self) -> list:
         """Returns the ordered (from internal to external) list of lamination labels
         corresponding to machine.get_lam_list(is_int_to_ext=True, key=None).
-
-        Parameters
-        ----------
-        self : Machine
-            Machine object
 
         Returns
         -------
@@ -994,8 +931,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            A Machine object
         path : str
             prefix to use for material object path
         is_unique : bool
@@ -1022,11 +957,6 @@ class Machine(PyleecanModel):
     def get_polar_eq(self) -> Machine:
         """Returns a polar equivalent of the machine.
 
-        Parameters
-        ----------
-        self : Machine
-            Machine object
-
         Returns
         -------
         polar_eq: Machine
@@ -1043,11 +973,6 @@ class Machine(PyleecanModel):
 
     def get_pole_pair_number(self) -> int:
         """Returns the number of pole pairs of the machine.
-
-        Parameters
-        ----------
-        self : Machine
-            Machine object
 
         Returns
         -------
@@ -1102,8 +1027,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            A Machine object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -1300,8 +1223,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         Nframe: int
             Number of frame for the animation
         Tanim : float
@@ -1376,8 +1297,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         p: int
             Pole pair number of the machine
         """

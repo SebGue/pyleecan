@@ -49,8 +49,6 @@ class VarOpti(VarParam):
 
         Parameters
         ----------
-        self : VarOpti
-            A VarOpti object
         simu : Simulation
             Simulation holding the object
         """
@@ -169,8 +167,6 @@ class VarOpti(VarParam):
 
         Parameters
         ----------
-        self : VarOpti
-            A VarOpti object
         simu : Simulation
             Simulation holding the object
 
@@ -208,8 +204,6 @@ class VarOpti(VarParam):
 
         Parameters
         ----------
-        self : VarOpti
-            A VarOpti object
         simu : Simulation
             Simulation holding the object
         xoutput : XOutput

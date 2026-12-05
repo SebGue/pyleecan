@@ -33,11 +33,6 @@ class BoreLSRPM(Bore):
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore.
 
-        Parameters
-        ----------
-        self : BoreLSRPM
-            A BoreLSRPM object
-
         Returns
         -------
         per_a : int
@@ -53,8 +48,6 @@ class BoreLSRPM(Bore):
 
         Parameters
         ----------
-        self : BoreLSRPM
-            A BoreLSRPM object
         prop_dict : dict
             Property dictionary to apply on the lines
         lam : Lamination

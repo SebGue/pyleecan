@@ -116,8 +116,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         BH : ndarray
             BH curve of the material
         mat_name : string
@@ -134,8 +132,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         surf : Surface
             the surface to assign
         prop : str
@@ -498,8 +494,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         qs : int
             number of phases
         Npcp : int
@@ -548,8 +542,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         rotor_groups : list
             Groups of the rotor surfaces in FEMM
         sym : int
@@ -580,8 +572,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         line_label : str
             Label of the line
         BC_dict : dict
@@ -711,8 +701,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         circuits: list
             list the name of all circuits
         label_dict : dict
@@ -797,8 +785,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         is_mmf : bool
             1 to compute the lamination magnetomotive force / magnetic field
         is_eddies : bool
@@ -865,8 +851,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         machine : Machine
             the machine to simulate
         surf_list : list
@@ -1140,8 +1124,6 @@ class femm_pyleecan:
             Lamination object to draw
         sym : int
             the symmetry applied on the stator and the rotor (take into account antiperiodicity)
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
         transform_list : list
@@ -1314,8 +1296,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         output : Output
             Output object
         is_mmfr : bool
@@ -1555,8 +1535,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         machine : Machine
             Machine object to draw
         surf_list : list
@@ -1703,8 +1681,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         line_label : str
             BOUNDARY_PROP_LAB of the line
         BC_dict : dict
@@ -2092,8 +2068,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         circuits: list
             list the name of all circuits
         Clabel: str
@@ -2136,8 +2110,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         materials: list
             list the name of all materials
         cname: str
@@ -2192,8 +2164,6 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         FEMM_dict : dict
             Dictionary containing main FEMM definition / properties
         is_internal_rotor: bool

@@ -29,13 +29,7 @@ class WBoreOut(QGroupBox):
         self.main_layout.addWidget(self.out_surface)
 
     def comp_output(self):
-        """Update the Output with the computed values.
-
-        Parameters
-        ----------
-        self : WBoreOut
-            A WBoreOut object
-        """
+        """Update the Output with the computed values."""
 
         # Page of the bore: the first parent with a lamination
         parent: Any = self.parent()

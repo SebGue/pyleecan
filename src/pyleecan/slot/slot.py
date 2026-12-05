@@ -97,8 +97,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         Nrad : int
             Number of radial layer
         Ntan : int
@@ -220,8 +218,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            a Slot object
         is_top : bool
             To select the part of the tooth (X>0 or X <0)
         alpha : float
@@ -313,8 +309,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -330,8 +324,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -355,8 +347,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -379,8 +369,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         Ndisc : int
             Number of point to discretize the lines
         lam : Lamination
@@ -409,8 +397,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         Ndisc : int
             Number of point to discretize the lines
         lam : Lamination
@@ -437,8 +423,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         Ndisc : int
             Number of point to discretize the lines
         lam : Lamination
@@ -460,8 +444,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -493,8 +475,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -519,8 +499,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         Ndisc : int
             Number of point to discretize the lines
         lam : Lamination
@@ -541,8 +519,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         Ndisc : int
             Number of point to discretize the lines
         lam : Lamination
@@ -567,8 +543,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         Ndisc : int
             Number of point to discretize the lines
         lam : Lamination
@@ -596,8 +570,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         Ndisc : int
             Number of point to discretize the lines
         lam : Lamination
@@ -624,8 +596,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -646,8 +616,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         is_curved : bool
             width opening curved or straight
         lam : Lamination
@@ -677,8 +645,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            a Slot object
         lam : Lamination
             Lamination holding the slot
         lam_label : str, optional
@@ -733,8 +699,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -752,8 +716,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination of the slot
         lam_label : str, optional
@@ -779,8 +741,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -801,8 +761,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -839,8 +797,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination of the slot
         lam_label : str, optional
@@ -911,8 +867,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -966,8 +920,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -984,11 +936,6 @@ class Slot(PyleecanModel):
         matches the slot pitch (like SlotM17 or SlotM18)
         (used to set Boundary conditions in FEMM airgap).
 
-        Parameters
-        ----------
-        self : Slot
-            A Slot object
-
         Returns
         -------
         is_full_pitch_active : bool
@@ -1003,8 +950,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         lam : Lamination
             Lamination holding the slot
 
@@ -1030,8 +975,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
@@ -1090,8 +1033,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         wind_mat : numpy.ndarray
             A matrix [Nrad,Ntan,Zs,qs] representing the active (Default value = None)
         fig : Figure, optional
@@ -1243,8 +1184,6 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
         surf_list : [Surface]
             List of split active surface of the winding (for one slot)
         Nrad : int

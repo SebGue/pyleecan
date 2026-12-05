@@ -27,11 +27,6 @@ class PolarArc(Surface):
     def check(self) -> None:
         """Check if the PolarArc object is correct.
 
-        Parameters
-        ----------
-        self : PolarArc
-            a PolarArc Object
-
         Returns
         -------
         None
@@ -47,12 +42,6 @@ class PolarArc(Surface):
 
     def comp_length(self) -> float:
         """Returns the length of the PolarArc.
-
-        Parameters
-        ----------
-        self : PolarArc
-            a PolarArc object
-
 
         Returns
         -------
@@ -73,8 +62,6 @@ class PolarArc(Surface):
 
         Parameters
         ----------
-        self : PolarArc
-            A PolarArc object
         is_set: bool
             True to update the point_ref property
 
@@ -88,11 +75,6 @@ class PolarArc(Surface):
 
     def comp_surface(self) -> float:
         """Compute the PolarArc surface.
-
-        Parameters
-        ----------
-        self : PolarArc
-            A PolarArc object
 
         Returns
         -------
@@ -141,11 +123,6 @@ class PolarArc(Surface):
     def get_lines(self) -> list:
         """Return the list of lines that delimits the PolarArc.
 
-        Parameters
-        ----------
-        self : PolarArc
-            a PolarArc object
-
         Returns
         -------
         line_list: list
@@ -183,8 +160,6 @@ class PolarArc(Surface):
 
         Parameters
         ----------
-        self : PolarArc
-            a PolarArc object
         color : str or tuple
             The color of the patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -238,8 +213,6 @@ class PolarArc(Surface):
 
         Parameters
         ----------
-        self : PolarArc
-            a PolarArc
         angle : float
             the angle for rotation [rad]
 
@@ -258,8 +231,6 @@ class PolarArc(Surface):
 
         Parameters
         ----------
-        self : PolarArc
-            a PolarArc object
 
         Zt : complex
             Complex value for translation

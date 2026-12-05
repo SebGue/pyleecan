@@ -29,12 +29,6 @@ class Trapeze(Surface):
     def check(self) -> None:
         """Check if the Trapeze object is correct.
 
-        Parameters
-        ----------
-        self : Trapeze
-            a Trapeze Object
-
-
         Returns
         -------
         None
@@ -56,12 +50,6 @@ class Trapeze(Surface):
     def comp_length(self) -> float:
         """Returns the length of the Trapeze.
 
-        Parameters
-        ----------
-        self : Trapeze
-            a Trapeze object
-
-
         Returns
         -------
         length: float
@@ -81,8 +69,6 @@ class Trapeze(Surface):
 
         Parameters
         ----------
-        self : Trapeze
-            A Trapeze object
         is_set: bool
             True to update the point_ref property
 
@@ -96,11 +82,6 @@ class Trapeze(Surface):
 
     def comp_surface(self) -> float:
         """Compute the Trapeze surface.
-
-        Parameters
-        ----------
-        self : Trapeze
-            A Trapeze object
 
         Returns
         -------
@@ -116,8 +97,6 @@ class Trapeze(Surface):
 
         Parameters
         ----------
-        self : Trapeze
-            a Trapeze object
         Npoint : int
             Number of point on each line (Default value = -1 => use the line default discretization)
 
@@ -140,12 +119,6 @@ class Trapeze(Surface):
 
     def get_lines(self) -> list:
         """Returns the Lines that delimit the Trapeze.
-
-        Parameters
-        ----------
-        self : Trapeze
-            a Trapeze object
-
 
         Returns
         -------
@@ -185,8 +158,6 @@ class Trapeze(Surface):
 
         Parameters
         ----------
-        self : Trapeze
-            a Trapeze object
 
         color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
@@ -246,8 +217,6 @@ class Trapeze(Surface):
 
         Parameters
         ----------
-        self : Trapeze
-            a Trapeze Object
 
         angle : float
             angle for rotation [rad]
@@ -268,8 +237,6 @@ class Trapeze(Surface):
 
         Parameters
         ----------
-        self : Trapeze
-            a Trapeze object
 
         Zt : complex
             Complex value for translation

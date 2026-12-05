@@ -43,8 +43,6 @@ class FrameBar(Frame):
 
         Parameters
         ----------
-        self : FrameBar
-            FrameBar Object
         sym : int
             symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -85,8 +83,6 @@ class FrameBar(Frame):
 
         Parameters
         ----------
-        self : FrameBar
-            FrameBar Object
         sym : int
             symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -159,8 +155,6 @@ class FrameBar(Frame):
 
         Parameters
         ----------
-        self : FrameBar
-            A FrameBar object
         machine : Machine
             Machine holding the frame
 
@@ -179,8 +173,6 @@ class FrameBar(Frame):
 
         Parameters
         ----------
-        self : FrameBar
-            A FrameBar object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
@@ -206,8 +198,6 @@ class FrameBar(Frame):
 
         Parameters
         ----------
-        self : FrameBar
-            A FrameBar object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
@@ -237,8 +227,6 @@ class FrameBar(Frame):
 
         Parameters
         ----------
-        self : FrameBar
-            A FrameBar object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 

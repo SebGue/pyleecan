@@ -46,8 +46,7 @@ class MagPage(SlotPage):
 
 
 class KeyPage(MagPage):
-    """Page to set a slot with a magnet, or a notch which can have a key of the size of the
-    magnet (W1, H1)."""
+    """Page of a slot with a magnet, or of a notch with a key of the size of the magnet (W1, H1)."""
 
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers

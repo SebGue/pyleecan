@@ -417,7 +417,6 @@ class StressElmer(Stress):
 
         Parameters
         ----------
-        self : StressElmer object
 
         output : Output
             Output object that contains the StressElmer simulation
@@ -488,8 +487,6 @@ class StressElmer(Stress):
 
         Parameters
         ----------
-        self : StressElmer
-            a StressElmer object
         output : Output
             Output of the simulation
 
@@ -540,8 +537,6 @@ class StressElmer(Stress):
 
         Parameters
         ----------
-        self : StressElmer
-            a StressElmer object
         output : Output
             an Output object
 

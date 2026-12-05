@@ -30,8 +30,6 @@ class LossModelProximity(LossModel):
 
         Parameters
         ----------
-        self : LossModelProximity
-            a LossModelProximity object
         Tsta : float
             Temperature of the stator [deg Celsius]
         simu : Simulation
@@ -68,8 +66,6 @@ class LossModelProximity(LossModel):
 
         Parameters
         ----------
-        self: LossModelProximity
-            a LossModelProximity object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
         Tsta : float
@@ -195,8 +191,6 @@ class LossModelProximity(LossModel):
 
         Parameters
         ----------
-        self: LossModelProximity
-            a LossModelProximity object
         Tsta : float
             Temperature of the stator [deg Celsius]
         Trot : float
@@ -296,8 +290,6 @@ class LossModelProximity(LossModel):
 
         Parameters
         ----------
-        self: LossModelProximity
-            a LossModelProximity object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool

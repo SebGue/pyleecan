@@ -34,8 +34,6 @@ class LossModelJoule(LossModel):
 
         Parameters
         ----------
-        self : LossModelJoule
-            a LossModelJoule object
         T_op: float
             Conductor operational temperature [degC]
         T_ref: float
@@ -115,8 +113,6 @@ class LossModelJoule(LossModel):
 
         Parameters
         ----------
-        self: LossModelJoule
-            a LossModelJoule object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
         Tsta : float
@@ -206,8 +202,6 @@ class LossModelJoule(LossModel):
 
         Parameters
         ----------
-        self: LossModelJoule
-            a LossModelJoule object
         Tsta : float
             Temperature of the stator [deg Celsius]
         Trot : float
@@ -305,8 +299,6 @@ class LossModelJoule(LossModel):
 
         Parameters
         ----------
-        self: LossModelJoule
-            a LossModelJoule object
         axes_dict: {Data}
                 Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool

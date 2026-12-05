@@ -141,11 +141,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
     def change_type_material(self):
         """Hide or show units that need to be defined depending on the type of the material.
 
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
         Returns
         -------
         None
@@ -175,13 +170,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             self.nav_mag.setCurrentIndex(1)
 
     def plot_BrmHc(self):
-        """Plot the magnet material property as fct of temperature.
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-        """
+        """Plot the magnet material property as fct of temperature."""
         try:
             self.mat.mag.plot_BrmHc()
         except Exception as e:
@@ -201,11 +190,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
 
     def s_plot_losses(self):
         """Signal to plot the value of the Loss table.
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
 
         Returns
         -------
@@ -290,8 +274,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
 
         Parameters
         ----------
-        self : DMatSetup
-            A DMatSetup widget
         attr : str
             name of the property to set
         """
@@ -311,11 +293,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
 
     def set_is_isotropic(self):
         """Signal to update the value of is_isotropic according to the checkbox.
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
 
         Returns
         -------
@@ -337,8 +314,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
 
         Parameters
         ----------
-        self : DMatSetup
-            A DMatSetup object
         material : Material
             The material to edit/show
         is_save_needed : bool
@@ -508,13 +483,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.mat.mag.LossData.value = transpose(self.tab_values_losses.data)
 
     def set_name(self):
-        """Signal to update the value of name according to the line edit.
-
-        Parameters
-        ----------
-        self : DMatSetup
-            A DMatSetup object
-        """
+        """Signal to update the value of name according to the line edit."""
 
         file_name = str(self.le_name.text())
         if file_name == self.init_name:
@@ -578,8 +547,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
 
         Parameters
         ----------
-        self : DMatSetup
-            A DMatSetup object
         is_save_needed : bool
             New value for is_save_needed
         """
@@ -597,11 +564,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
     def set_table_values(self):
         """Signal to update the value of the table according to the table.
 
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
         Returns
         -------
         None
@@ -616,11 +578,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
 
     def set_table_values_losses(self):
         """Signal to update the value of the table according to the table.
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
 
         Returns
         -------

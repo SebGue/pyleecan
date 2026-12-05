@@ -114,23 +114,23 @@ def problems(qualified, function, owner):
     names = [x.arg for x in (*arguments.posonlyargs, *arguments.args)]
     names += [x.arg for x in arguments.kwonlyargs]
     names += [x.arg for x in (arguments.vararg, arguments.kwarg) if x is not None]
+    # The instance or class of a method is not listed (numpydoc)
+    bound = names[0] if owner and names and names[0] in ("self", "cls") else None
     documented = []
     for items, line, has_text in entries(parts["Parameters"]):
         documented += items
-        if items == ["self"]:
-            kind = re.match(r"\s*self\s*:\s*(?:an?\s+)?([A-Za-z_]\w*)", line)
-            if kind and kind[1] not in (owner, "Self"):
-                yield f"self is a {owner}, not a {kind[1]}"
+        if bound in items:
+            yield f"{bound} is documented"
             continue
         if not line.partition(":")[2].strip():
             yield f"{items[0]}: no type"
         if not has_text:
             yield f"{items[0]}: no description"
     for name in names:
-        if name not in (*documented, "self", "cls"):
+        if name not in (*documented, bound):
             yield f"{name} is not documented"
     for name in documented:
-        if name not in (*names, "self", "cls"):
+        if name not in names:
             yield f"{name} is not a parameter"
         elif documented.count(name) > 1:
             yield f"{name} is documented twice"
@@ -171,6 +171,8 @@ def test_docstrings(name, path):
             found.append(f"{node.name}: the summary is the name of the class")
         elif starts_lowercase(summary):
             found.append(f"{node.name}: summary without a capital letter")
+        if "\n" in summary:  # PEP 257: the details in a paragraph after it
+            found.append(f"{node.name}: summary over several lines")
     for qualified, function, owner in functions(tree):
         for problem in problems(qualified, function, owner):
             found.append(f"{qualified} (line {function.lineno}): {problem}")
@@ -317,7 +319,7 @@ class A:
     assert found["A.unknown"] == ["unknown section 'Paramaters'"]
     assert found["A.method"] == [
         "empty section Returns",
-        "self is a A, not a B",
+        "self is documented",
         "b: no type",
         "b: no description",
         "b: no description",

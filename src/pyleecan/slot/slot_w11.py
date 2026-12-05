@@ -94,8 +94,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         lam : Lamination
             Lamination holding the slot
 
@@ -126,8 +124,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -177,8 +173,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         lam : Lamination
             Lamination holding the slot
 
@@ -199,8 +193,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -242,8 +234,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -264,8 +254,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -284,8 +272,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -310,8 +296,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -347,8 +331,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         lam : Lamination
             Lamination holding the slot
 
@@ -401,8 +383,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -480,8 +460,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -555,8 +533,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -887,8 +863,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -1262,8 +1236,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         lam : Lamination
             Lamination holding the slot
 
@@ -1354,8 +1326,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         lam : Lamination
             Lamination holding the slot
 
@@ -1413,8 +1383,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         Zs : int
             Number of Slot
         lam : Lamination
@@ -1487,8 +1455,6 @@ class SlotW11(Slot):
 
         Parameters
         ----------
-        self : SlotW11
-            A SlotW11 object
         lam : Lamination
             Lamination holding the slot
 

@@ -83,8 +83,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object
         Time : Data
             a time axis (SciDataTool Data object)
 
@@ -156,8 +154,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            An Output object
         file_path : str
             Path to save the generated mat file
         """
@@ -219,8 +215,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object
         Time: Data
             a time axis (SciDataTool Data object)
 
@@ -255,11 +249,6 @@ class Output(PyleecanModel):
     def get_angle_rotor_initial(self) -> float:
         """Return the difference between the d axis angle of the stator and the rotor.
 
-        Parameters
-        ----------
-        self : Output
-            an Output object
-
         Returns
         -------
         angle_rotor_initial: float
@@ -276,11 +265,6 @@ class Output(PyleecanModel):
 
     def get_BH_rotor(self) -> np.ndarray | None:
         """Return the B(H) curve of the rotor material.
-
-        Parameters
-        ----------
-        self : Output
-            an Output object
 
         Returns
         -------
@@ -321,11 +305,6 @@ class Output(PyleecanModel):
 
     def get_BH_stator(self) -> np.ndarray | None:
         """Return the B(H) curve of the stator material.
-
-        Parameters
-        ----------
-        self : Output
-            an Output object
 
         Returns
         -------
@@ -369,8 +348,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object
         data_str : string
             a string corresponding to a data object
 
@@ -420,8 +397,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object containing a magnetic meshsolution
         group : str
             name of the mesh group (e.g. "stator core", "rotor magnets")
         loss_name : str
@@ -457,8 +432,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object
         data : DataND
             a DataND object (field with axes)
 
@@ -535,8 +508,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            An Output object
         is_rotor_ref : bool
             True for the periodicities in the rotor referential
 
@@ -598,11 +569,6 @@ class Output(PyleecanModel):
         """Return the path to the result folder. If there is a name for the simulation, the path leads to a sub-folder of
         'Results' folder which has the same name. If this sub-folder does not exist, it creates it.
 
-        Parameters
-        ----------
-        self : Output
-            an Output object
-
         Returns
         -------
         res_path: str
@@ -644,8 +610,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         indices : list
@@ -859,8 +823,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            An Output object
         tab_level : int
             Number of tab ("    ") to add before each line
         detail_level : int

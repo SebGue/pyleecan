@@ -20,8 +20,6 @@ class SPreview(Ui_SPreview, QWidget):
 
         Parameters
         ----------
-        self : SPreview
-            A SPreview widget
         machine : Machine
             current machine to edit
         material_dict: dict

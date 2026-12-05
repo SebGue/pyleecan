@@ -31,8 +31,6 @@ class OPdq(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
         p: int
             pole pair number
 
@@ -59,11 +57,6 @@ class OPdq(OP):
     def get_I0_Phi0(self) -> dict:
         """Return I0 and Phi0.
 
-        Parameters
-        ----------
-        self : OPdq
-            An OPdq object
-
         Returns
         -------
         I_dict : dict
@@ -78,11 +71,6 @@ class OPdq(OP):
     def get_Id_Iq(self) -> dict:
         """Return Id and Iq.
 
-        Parameters
-        ----------
-        self : OPdq
-            An OPdq object
-
         Returns
         -------
         I_dict : dict
@@ -96,8 +84,6 @@ class OPdq(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
         p: int
             pole pair number
 
@@ -124,11 +110,6 @@ class OPdq(OP):
     def get_slip(self) -> float:
         """Returns the Rotor mechanical slip.
 
-        Parameters
-        ----------
-        self : OPdq
-            An OPdq object
-
         Returns
         -------
         slip : float
@@ -140,10 +121,6 @@ class OPdq(OP):
     def get_U0_UPhi0(self) -> dict:
         """Return U0 and UPhi0.
 
-        Parameters
-        ----------
-        self : OPdq
-            An OPdq object
         Returns
         -------
         U_dict : dict
@@ -160,11 +137,6 @@ class OPdq(OP):
     def get_Ud_Uq(self) -> dict:
         """Return Ud and Uq.
 
-        Parameters
-        ----------
-        self : OPdq
-            An OPdq object
-
         Returns
         -------
         U_dict : dict
@@ -178,8 +150,6 @@ class OPdq(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
         I0 : float
             I0 value to set [Arms]
         Phi0 : float
@@ -199,8 +169,6 @@ class OPdq(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
         Id : float
             Id value to set [Arms]
         Iq : float
@@ -215,8 +183,6 @@ class OPdq(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
         U0 : float
             U0 value to set [Arms]
         UPhi0 : float
@@ -236,8 +202,6 @@ class OPdq(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
         Ud : float
             Ud value to set [Vrms]
         Uq : float

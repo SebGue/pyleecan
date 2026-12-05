@@ -59,8 +59,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
-            Global optimization problem solver
         indiv : individual
             Individual of the population
 
@@ -305,17 +303,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         return ind
 
     def create_toolbox(self) -> None:
-        """OptiGenAlgNsga2Deap method to create DEAP toolbox.
-
-        Parameters
-        ----------
-        self : OptiGenAlgNsga2Deap
-
-        Returns
-        -------
-        self : OptiGenAlgNsga2Deap
-            OptiGenAlgNsga2Deap with toolbox created
-        """
+        """Create the DEAP toolbox (``self.toolbox``)."""
 
         # Create toolbox
         self.toolbox = base.Toolbox()
@@ -354,8 +342,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
-            Optimization solver
 
         indiv1 : individual
             first individual to modify
@@ -379,12 +365,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             return False
 
     def delete_toolbox(self) -> None:
-        """OptiGenAlgNsga2Deap method to delete DEAP toolbox.
-
-        Parameters
-        ----------
-        self : OptiGenAlgNsga2Deap
-        """
+        """OptiGenAlgNsga2Deap method to delete DEAP toolbox."""
 
         # Delete toolbox
         self.toolbox = None
@@ -399,8 +380,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
-            optimization solver
         indiv : individual
             individual to evaluate
 
@@ -614,7 +593,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
         x_symbol : str
             symbol of the first objective function
         y_symbol: str
@@ -838,8 +816,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
-            Solver to perform NSGA-II
         xoutput : XOutput, optional
             Object to fill with the results (None: new one)
 

@@ -55,8 +55,6 @@ class ParamExplorer(PyleecanModel):
 
         Parameters
         ----------
-        self : ParamExplorer
-            A ParamExplorer object
         simu : Simulation
             Optional simulation object to add reference value
         is_print : bool
@@ -101,8 +99,6 @@ class ParamExplorer(PyleecanModel):
 
         Parameters
         ----------
-        self : ParamExplorer
-            A ParamExplorer object
         value : callable or str or None
             Getter of the parameter
         """
@@ -118,8 +114,6 @@ class ParamExplorer(PyleecanModel):
 
         Parameters
         ----------
-        self : ParamExplorer
-            A ParamExplorer object
         value : callable or str or None
             Setter of the parameter
         """

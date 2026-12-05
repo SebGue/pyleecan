@@ -20,8 +20,6 @@ class ForceMT(Force):
 
         Parameters
         ----------
-        self : ForceMT
-            A ForceMT object
         output : Output
             an Output object (to update)
         axes_dict: {Data}
@@ -113,8 +111,6 @@ class ForceMT(Force):
 
         Parameters
         ----------
-        self : ForceMT
-            A ForceMT object
 
         output : Output
             an Output object (to update)

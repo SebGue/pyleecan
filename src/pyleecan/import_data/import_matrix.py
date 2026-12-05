@@ -29,8 +29,6 @@ class ImportMatrix(Import):
 
         Parameters
         ----------
-        self : ImportMatrix
-            An ImportMatrix object
         matrix: ndarray
             The matrix to edit
 

@@ -30,8 +30,6 @@ class CondType22(Conductor):
 
         Parameters
         ----------
-        self : CondType22
-            A CondType22 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -55,11 +53,6 @@ class CondType22(Conductor):
     def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction.
 
-        Parameters
-        ----------
-        self : CondType22
-            A CondType22 object
-
         Returns
         -------
         Nwppc_tan: int
@@ -71,11 +64,6 @@ class CondType22(Conductor):
 
     def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction.
-
-        Parameters
-        ----------
-        self : CondType22
-            A CondType22 object
 
         Returns
         -------
@@ -89,11 +77,6 @@ class CondType22(Conductor):
     def comp_surface(self) -> float:
         """Compute the surface of the conductor.
 
-        Parameters
-        ----------
-        self : CondType22
-            A CondType22 object
-
         Returns
         -------
         S: float
@@ -105,11 +88,6 @@ class CondType22(Conductor):
 
     def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor.
-
-        Parameters
-        ----------
-        self : CondType22
-            A CondType22 object
 
         Returns
         -------
@@ -127,8 +105,6 @@ class CondType22(Conductor):
 
         Parameters
         ----------
-        self : CondType22
-            A CondType22 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -151,11 +127,6 @@ class CondType22(Conductor):
 
     def is_round_wire(self) -> bool:
         """Return if wire is round.
-
-        Parameters
-        ----------
-        self : CondType22
-            A CondType22 object
 
         Returns
         -------

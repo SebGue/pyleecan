@@ -38,13 +38,7 @@ class UseCaseResult(PyleecanModel):
     references: list[Reference] = Field(default_factory=list)
 
     def check(self) -> None:
-        """Raise an AssertionError listing the values which are not the expected ones.
-
-        Parameters
-        ----------
-        self : UseCaseResult
-            a UseCaseResult object
-        """
+        """Raise an AssertionError listing the values which are not the expected ones."""
         failures = [
             f"{ref.name}: relative error {ref.error(get_path(self.values, ref.name)):.3g}"
             f" (rtol {ref.rtol:g}, atol {ref.atol:g}; {ref.source or 'no source'})"
@@ -61,8 +55,6 @@ class UseCaseResult(PyleecanModel):
 
         Parameters
         ----------
-        self : UseCaseResult
-            a UseCaseResult object
         other : UseCaseResult or None
             Result compared (the numerical values of both); None: the references
 

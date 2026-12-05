@@ -34,11 +34,6 @@ class Arc2(Arc):
     def check(self) -> None:
         """Assert that the arc is correct (begin != center).
 
-        Parameters
-        ----------
-        self : Arc2
-            An Arc2 object
-
         Returns
         -------
         None
@@ -65,11 +60,6 @@ class Arc2(Arc):
     def comp_length(self) -> float:
         """Compute the length of the arc.
 
-        Parameters
-        ----------
-        self : Arc2
-            An Arc2 object
-
         Returns
         -------
         length: float
@@ -85,11 +75,6 @@ class Arc2(Arc):
 
     def comp_radius(self) -> float:
         """Compute the radius of the arc.
-
-        Parameters
-        ----------
-        self : Arc2
-            An Arc2 object
 
         Returns
         -------
@@ -109,8 +94,6 @@ class Arc2(Arc):
 
         Parameters
         ----------
-        self : Arc2
-            An Arc2 object
         nb_point : int
             Number of points to add to discretize the arc (Default value = ARC_NPOINT_D)
 
@@ -152,8 +135,6 @@ class Arc2(Arc):
 
         Parameters
         ----------
-        self : Arc2
-            An Arc2 object
         is_deg: bool
             True to convert to degree
 
@@ -171,11 +152,6 @@ class Arc2(Arc):
     def get_begin(self) -> complex:
         """Return the begin point of the arc.
 
-        Parameters
-        ----------
-        self : Arc2
-            An Arc2 object
-
         Returns
         -------
         begin: complex
@@ -187,11 +163,6 @@ class Arc2(Arc):
     def get_center(self) -> complex:
         """Return the center point of the arc.
 
-        Parameters
-        ----------
-        self : Arc2
-            An Arc2 object
-
         Returns
         -------
         center: complex
@@ -202,11 +173,6 @@ class Arc2(Arc):
 
     def get_end(self) -> complex:
         """Return the end of the arc.
-
-        Parameters
-        ----------
-        self : Arc2
-            An Arc2 object
 
         Returns
         -------
@@ -233,11 +199,6 @@ class Arc2(Arc):
 
     def get_middle(self) -> complex:
         """Return the point at the middle of the arc.
-
-        Parameters
-        ----------
-        self : Arc2
-            An Arc2 object
 
         Returns
         -------
@@ -267,13 +228,7 @@ class Arc2(Arc):
         return Zmid
 
     def reverse(self) -> None:
-        """Reverse the begin and end point of the Line.
-
-        Parameters
-        ----------
-        self : Arc2
-            An Arc2 object
-        """
+        """Reverse the begin and end point of the Line."""
 
         self.begin = self.get_end()
         self.angle = -self.angle
@@ -283,8 +238,6 @@ class Arc2(Arc):
 
         Parameters
         ----------
-        self : Arc2
-            An Arc2 Object
 
         angle : float
             the angle of rotation [rad]
@@ -308,8 +261,6 @@ class Arc2(Arc):
 
         Parameters
         ----------
-        self : Arc2
-            An Arc2 Object
         scale_factor : float
             the Scale factor [-]
 
@@ -326,8 +277,6 @@ class Arc2(Arc):
 
         Parameters
         ----------
-        self : Arc2
-            An Arc2 object
         is_begin : bool
             True to keep the part begin=>middle, False for the part middle=>end
         """
@@ -341,8 +290,6 @@ class Arc2(Arc):
 
         Parameters
         ----------
-        self : Arc2
-            An Arc2 object
         Z1 : complex
             Cutting point on the line
         is_begin : bool
@@ -366,8 +313,6 @@ class Arc2(Arc):
 
         Parameters
         ----------
-        self : Arc2
-            An Arc2 object
 
         Zt : complex
             Complex coordinates value for translation

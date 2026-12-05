@@ -38,8 +38,6 @@ class LamSlotM(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotM
-            A LamSlotM object
         machine : Machine
             Machine holding the lamination
 
@@ -59,11 +57,6 @@ class LamSlotM(LamSlot):
 
     def get_dim_active(self):
         """Return the dimension of the active part of the lamination (Nrad, Ntan).
-
-        Parameters
-        ----------
-        self : LamSlotM
-            A LamSlotM object
 
         Returns
         -------
@@ -98,8 +91,6 @@ class LamSlotM(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotM
-            A LamSlotM object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
 
@@ -134,8 +125,6 @@ class LamSlotM(LamSlot):
 
         Parameters
         ----------
-        self : LamSlotM
-            A LamSlotM object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object

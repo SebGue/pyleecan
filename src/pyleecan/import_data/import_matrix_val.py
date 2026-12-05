@@ -25,11 +25,6 @@ class ImportMatrixVal(ImportMatrix):
     def get_data(self) -> np.ndarray:
         """Return the object's matrix.
 
-        Parameters
-        ----------
-        self : ImportMatrixVal
-            An ImportMatrixVal object
-
         Returns
         -------
         matrix: ndarray

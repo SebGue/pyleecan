@@ -107,8 +107,6 @@ class Magnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : Magnetics
-            a Magnetics object
         output : Output
             an Output object (to update)
 
@@ -246,8 +244,6 @@ class Magnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : Magnetics
-            an Magnetics object
         output: Output
             An Output object
         Time : Data
@@ -349,8 +345,6 @@ class Magnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : Magnetics
-            a Magnetics object
         output : Output
             Output of the simulation
         """
@@ -375,8 +369,6 @@ class Magnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : Magnetics
-            a Magnetics object
         simu : Simulation
             Simulation holding the model
 

@@ -25,11 +25,6 @@ class MachineSyRM(MachineSync):
     def check(self) -> None:
         """Check that the Machine object is correct.
 
-        Parameters
-        ----------
-        self : MachineSyRM
-            The machine object to check
-
         Returns
         -------
         None
@@ -58,11 +53,6 @@ class MachineSyRM(MachineSync):
 
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture.
-
-        Parameters
-        ----------
-        self : MachineSyRM
-            A MachineSyRM object
 
         Returns
         -------

@@ -49,10 +49,6 @@ class Data1D(Data):
     def check_filter(self) -> list:
         """Check if filter is correctly defined.
 
-        Parameters
-        ----------
-        self: Data1D
-            a Data1D object
         Returns
         -------
         keys: list
@@ -81,8 +77,6 @@ class Data1D(Data):
 
         Parameters
         ----------
-        self: Data1D
-            a Data1D object
         Nper: int
             number of periods
         is_aper: bool
@@ -143,8 +137,6 @@ class Data1D(Data):
 
         Parameters
         ----------
-        self: Data1D
-            a Data1D object
         filter_dict: dict
             a dict of the values to filter (keep values defined in filter_dict)
         Returns
@@ -203,8 +195,6 @@ class Data1D(Data):
 
         Parameters
         ----------
-        self: Data1D
-            a Data1D object
         is_oneperiod: bool
             return values on a single period
         is_antiperiod: bool
@@ -243,10 +233,6 @@ class Data1D(Data):
     def get_periodicity(self):
         """Gives periodicity of the axis.
 
-        Parameters
-        ----------
-        self: Data1D
-            a Data1D object
         Returns
         -------
         per, is_antiper
@@ -281,8 +267,6 @@ class Data1D(Data):
 
         Parameters
         ----------
-        self: Data1D
-            a Data1D object
         unit: str
             requested unit
         is_oneperiod: bool
@@ -395,10 +379,6 @@ class Data1D(Data):
     def has_period(self):
         """Indicates if an axis has symmetries.
 
-        Parameters
-        ----------
-        self: Data1D
-            a Data1D object
         Returns
         -------
         Boolean
@@ -417,10 +397,6 @@ class Data1D(Data):
     def to_linspace(self):
         """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible).
 
-        Parameters
-        ----------
-        self: Data1D
-            a Data1D object
         Returns
         -------
         DataLinspace or Data1D

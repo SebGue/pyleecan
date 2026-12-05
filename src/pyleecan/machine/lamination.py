@@ -160,8 +160,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            Lamination Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -330,8 +328,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         is_bore : bool
             True generate description of bore, else yoke
         sym : int
@@ -520,8 +516,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            a Lamination object
         is_bore : bool
             True generate lines of bore, else yoke
         is_reversed : bool
@@ -628,8 +622,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self: Lamination
-            a Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         vent_surf_list : list
@@ -697,11 +689,6 @@ class Lamination(PyleecanModel):
     def check(self) -> None:
         """Check that the Lamination object is correct.
 
-        Parameters
-        ----------
-        self :
-            A Lamination object
-
         Returns
         -------
         None
@@ -745,8 +732,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         machine : Machine
             Machine holding the lamination
 
@@ -763,11 +748,6 @@ class Lamination(PyleecanModel):
     def comp_height_yoke(self) -> float:
         """Compute the yoke height.
 
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
-
         Returns
         -------
         Hy: float
@@ -779,11 +759,6 @@ class Lamination(PyleecanModel):
     def comp_length(self) -> float:
         """Compute the total length of the Lamination (including radial
         ventilations duct).
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
 
         Returns
         -------
@@ -798,11 +773,6 @@ class Lamination(PyleecanModel):
 
     def comp_masses(self) -> dict:
         """Compute the masses of the Lamination.
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
 
         Returns
         -------
@@ -824,11 +794,6 @@ class Lamination(PyleecanModel):
     def comp_output_geo(self) -> OutGeoLam:
         """Compute the main geometry output.
 
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
-
         Returns
         -------
         output: OutGeoLam
@@ -849,8 +814,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         per_a : int
             Number of spatial periodicities of the lamination
         is_antiper_a : bool
@@ -906,11 +869,6 @@ class Lamination(PyleecanModel):
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
         """Compute the geometric periodicity factor of the lamination.
 
-        Parameters
-        ----------
-        self : Lamination
-            a Lamination object
-
         Returns
         -------
         per_a : int
@@ -958,11 +916,6 @@ class Lamination(PyleecanModel):
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination.
-
-        Parameters
-        ----------
-        self : Lamination
-            a Lamination object
 
         Returns
         -------
@@ -1014,8 +967,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            Lamination Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
 
@@ -1062,11 +1013,6 @@ class Lamination(PyleecanModel):
     def comp_radius_mec(self) -> float:
         """Compute the mechanical radius of the Lamination [m].
 
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
-
         Returns
         -------
         Rmec: float
@@ -1081,11 +1027,6 @@ class Lamination(PyleecanModel):
 
     def comp_radius_mid_yoke(self) -> float:
         """Compute the Lamination middle of the yoke radius.
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
 
         Returns
         -------
@@ -1103,11 +1044,6 @@ class Lamination(PyleecanModel):
     def comp_surface_axial_vent(self) -> float:
         """Compute the Lamination axial vent.
 
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
-
         Returns
         -------
         Svent: float
@@ -1124,11 +1060,6 @@ class Lamination(PyleecanModel):
 
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surface (Total, Vent).
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
 
         Returns
         -------
@@ -1178,11 +1109,6 @@ class Lamination(PyleecanModel):
     def comp_volumes(self) -> dict:
         """Compute the volumes of the Lamination.
 
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
-
         Returns
         -------
         V_dict: dict
@@ -1205,8 +1131,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            a Lamination object
         is_add_id : bool
             True to add the "-X" part
         machine : Machine, optional
@@ -1239,11 +1163,6 @@ class Lamination(PyleecanModel):
     def get_name_phase(self) -> list:
         """Return the name of the winding phases.
 
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
-
         Returns
         -------
         name_phase: list
@@ -1262,8 +1181,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
@@ -1322,11 +1239,6 @@ class Lamination(PyleecanModel):
     def get_polar_eq(self) -> Lamination:
         """Returns a polar equivalent of the lamination.
 
-        Parameters
-        ----------
-        self : Lamination
-            Lamination object
-
         Returns
         -------
         polar_eq: Lamination
@@ -1339,11 +1251,6 @@ class Lamination(PyleecanModel):
 
     def get_Rbo(self) -> float:
         """Return the bore lamination radius.
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
 
         Returns
         -------
@@ -1359,11 +1266,6 @@ class Lamination(PyleecanModel):
 
     def get_Ryoke(self) -> float:
         """Return the yoke lamination radius.
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
 
         Returns
         -------
@@ -1384,8 +1286,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
@@ -1406,11 +1306,6 @@ class Lamination(PyleecanModel):
     def has_key(self) -> bool:
         """Check if a there is key in the Lamination.
 
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
-
         Returns
         -------
         has_key : bool
@@ -1426,8 +1321,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         is_bore : bool
             True check notch on bore radius, else on yoke
 
@@ -1454,8 +1347,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         is_bore : bool
             True check if there are slots on the bore, else yoke
 
@@ -1470,11 +1361,6 @@ class Lamination(PyleecanModel):
     def is_outwards(self) -> bool:
         """Return if the slot is outwards (on an external lamination) or inwards
         (on an internal lamination).
-
-        Parameters
-        ----------
-        self : Lamination
-            a Lamination object
 
         Returns
         -------
@@ -1589,8 +1475,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -1687,8 +1571,6 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Lamination
-            Lamination object
         index : int
             Index of the notch to preview
         fig : Matplotlib.figure.Figure

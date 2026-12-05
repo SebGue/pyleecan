@@ -79,8 +79,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         lam : Lamination
             Lamination holding the slot
 
@@ -121,8 +119,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         Nrad : int
             Number of radial layer
         Ntan : int
@@ -222,8 +218,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -254,8 +248,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         lam : Lamination
             Lamination holding the slot
 
@@ -276,8 +268,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -307,8 +297,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -329,8 +317,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -349,8 +335,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -371,8 +355,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -406,8 +388,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         lam : Lamination
             Lamination holding the slot
 
@@ -435,8 +415,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -498,8 +476,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -575,8 +551,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -837,8 +811,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         lam : Lamination
             Lamination holding the slot
 
@@ -916,8 +888,6 @@ class SlotW13(Slot):
 
         Parameters
         ----------
-        self : SlotW13
-            A SlotW13 object
         lam : Lamination
             Lamination holding the slot
 

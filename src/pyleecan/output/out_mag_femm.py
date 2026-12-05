@@ -29,8 +29,6 @@ class OutMagFEMM(OutInternal):
 
         Parameters
         ----------
-        self : OutMagFEMM
-            the OutMagFEMM object to update
         clean_level : int
             Value to indicate which fields to clean in OutMagFEMM (default=1/min=0/max=4)
 

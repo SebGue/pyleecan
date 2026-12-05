@@ -33,8 +33,6 @@ class ModelBH_linear_sat(ModelBH):
 
         Parameters
         ----------
-        self : ModelBH_linear_sat
-            a ModelBH_linear_sat object
         H : float or ndarray
             Magnetic field [A/m]
         Bs : float
@@ -60,11 +58,6 @@ class ModelBH_linear_sat(ModelBH):
     def get_BH(self) -> np.ndarray | None:
         """
         Return the B(H) curve of the material according to Langevin model.
-
-        Parameters
-        ----------
-        self : ModelBH_linear_sat
-            a ModelBH_linear_sat object
 
         Returns
         -------

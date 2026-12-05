@@ -61,8 +61,6 @@ class VentilationCirc(Hole):
 
         Parameters
         ----------
-        self : VentilationCirc
-            A VentilationCirc object
         alpha : float
             Angle for rotation (Default value = 0) [rad]
         delta : complex
@@ -118,8 +116,6 @@ class VentilationCirc(Hole):
 
         Parameters
         ----------
-        self : VentilationCirc
-            A VentilationCirc object
         lam : Lamination
             Lamination holding the hole
 
@@ -151,8 +147,6 @@ class VentilationCirc(Hole):
 
         Parameters
         ----------
-        self : VentilationCirc
-            A VentilationCirc object
         lam : Lamination
             Lamination holding the hole
 
@@ -175,8 +169,6 @@ class VentilationCirc(Hole):
 
         Parameters
         ----------
-        self : VentilationCirc
-            A VentilationCirc object
         lam : Lamination
             Lamination holding the hole
 
@@ -193,11 +185,6 @@ class VentilationCirc(Hole):
 
     def get_center(self) -> list:
         """Return a list of the center of the ventilations.
-
-        Parameters
-        ----------
-        self : VentilationCirc
-            A VentilationCirc object
 
         Returns
         -------
@@ -236,8 +223,6 @@ class VentilationCirc(Hole):
 
         Parameters
         ----------
-        self : VentilationCirc
-            A VentilationCirc object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -431,8 +416,6 @@ class VentilationCirc(Hole):
 
         Parameters
         ----------
-        self : VentilationCirc
-            A VentilationCirc object
         lam : Lamination
             Lamination holding the hole
 

@@ -67,8 +67,6 @@ class VentilationTrap(Hole):
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         alpha : float
             Angle for rotation (Default value = 0) [rad]
         delta : complex
@@ -121,8 +119,6 @@ class VentilationTrap(Hole):
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         lam : Lamination
             Lamination holding the hole
         """
@@ -142,8 +138,6 @@ class VentilationTrap(Hole):
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         lam : Lamination
             Lamination holding the hole
 
@@ -166,8 +160,6 @@ class VentilationTrap(Hole):
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         lam : Lamination
             Lamination holding the hole
 
@@ -184,11 +176,6 @@ class VentilationTrap(Hole):
 
     def get_center(self) -> list:
         """Return a list of center of the ventilations.
-
-        Parameters
-        ----------
-        self : VentilationTrap
-            A VentilationTrap object
 
         Returns
         -------
@@ -227,8 +214,6 @@ class VentilationTrap(Hole):
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -433,8 +418,6 @@ class VentilationTrap(Hole):
 
         Parameters
         ----------
-        self : VentilationTrap
-            a VentilationTrap object
         lam : Lamination
             Lamination holding the hole
 

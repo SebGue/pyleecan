@@ -32,11 +32,6 @@ class Rule(PyleecanModel):
     def get_name(self):
         """Return the name of file or function.
 
-        Parameters
-        ----------
-        self : Rule
-            A Rule object
-
         Returns
         -------
         name : str
@@ -52,8 +47,6 @@ class Rule(PyleecanModel):
 
         Parameters
         ----------
-        self : Rule
-            A Rule object
         other_dict : dict
             dict with all other param
         other_path_list : list
@@ -86,8 +79,6 @@ class Rule(PyleecanModel):
 
         Parameters
         ----------
-        self : Rule
-            A Rule object
         machine : Machine
             A obj machine
         path_machine : str
@@ -123,8 +114,6 @@ class Rule(PyleecanModel):
 
         Parameters
         ----------
-        self : Rule
-            A Rule object
         other_dict : dict
             dict created from the file to be converted
         P_value : float
@@ -161,8 +150,6 @@ class Rule(PyleecanModel):
 
         Parameters
         ----------
-        self : Rule
-            A Rule object
         machine : Machine
             A pyleecan machine
         other_value : float

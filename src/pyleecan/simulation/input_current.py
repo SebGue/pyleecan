@@ -41,8 +41,6 @@ class InputCurrent(InputVoltage):
 
         Parameters
         ----------
-        self : InputCurrent
-            An InputCurrent object
         simu : Simulation
             Simulation holding the input
         output : Output
@@ -264,8 +262,6 @@ class InputCurrent(InputVoltage):
 
         Parameters
         ----------
-        self : InputCurrent
-            An InputCurrent object
         I0 : float
             Current amplitude [Arms]
         Phi0 : float

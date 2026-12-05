@@ -55,8 +55,6 @@ class Shaft(PyleecanModel):
 
         Parameters
         ----------
-        self : Shaft
-            Shaft Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -112,10 +110,6 @@ class Shaft(PyleecanModel):
     def comp_mass(self) -> float:
         """Computation of the Shaft mass.
 
-        Parameters
-        ----------
-        self: Shaft
-            A Shaft object
         Returns
         -------
         M_shaft: float
@@ -142,8 +136,6 @@ class Shaft(PyleecanModel):
 
         Parameters
         ----------
-        self : Shaft
-            A Shaft object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object

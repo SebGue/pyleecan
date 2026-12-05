@@ -302,7 +302,6 @@ class Test_plot_schematics(object):
 
         Parameters
         ----------
-        self : test_plot_schematics
         test_dict: dict
             Slot/Hole dictionary
 
@@ -410,7 +409,6 @@ class Test_plot_schematics(object):
 
         Parameters
         ----------
-        self : test_plot_schematics
         test_dict: dict
             Slot/Hole dictionary
 
@@ -510,7 +508,6 @@ class Test_plot_schematics(object):
 
         Parameters
         ----------
-        self : test_plot_schematics
         test_dict: dict
             Slot/Hole dictionary
 

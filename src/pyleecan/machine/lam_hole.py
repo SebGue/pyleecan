@@ -40,8 +40,6 @@ class LamHole(LamH):
 
         Parameters
         ----------
-        self : LamHole
-            The LamHole to build in surface
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -95,11 +93,6 @@ class LamHole(LamH):
     def get_hole_list(self) -> list[Hole]:
         """Return the list of all the holes.
 
-        Parameters
-        ----------
-        self : LamHole
-            A LamHole object
-
         Returns
         -------
         hole_list : [Hole]
@@ -114,8 +107,6 @@ class LamHole(LamH):
 
         Parameters
         ----------
-        self : LamHole
-            A LamHole object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
 
@@ -144,8 +135,6 @@ class LamHole(LamH):
 
         Parameters
         ----------
-        self : LamHole
-            A LamHole object
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the arrow
         sym : int

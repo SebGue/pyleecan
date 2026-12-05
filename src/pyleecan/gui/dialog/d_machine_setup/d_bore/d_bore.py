@@ -48,8 +48,6 @@ class DBore(Ui_DBore, QDialog):
 
         Parameters
         ----------
-        self : DBore
-            A DBore widget
         lam : Lamination
             current lamination to edit
         """
@@ -104,11 +102,6 @@ class DBore(Ui_DBore, QDialog):
     def check(self):
         """Check that the current lamination have all the needed field set.
 
-        Parameters
-        ----------
-        self: DBore
-            A DBore object
-
         Returns
         -------
         error: str
@@ -125,8 +118,6 @@ class DBore(Ui_DBore, QDialog):
 
         Parameters
         ----------
-        self : DBore
-            A DBore object
         index : int
             Current index of the combobox
         """
@@ -135,13 +126,7 @@ class DBore(Ui_DBore, QDialog):
         self.s_update_bore()
 
     def s_plot(self):
-        """Try to plot the lamination.
-
-        Parameters
-        ----------
-        self : DBore
-            A DBore object
-        """
+        """Try to plot the lamination."""
         # We have to make sure the bore is right before trying to plot it
         error = self.check()
         if self.lam.is_stator:
@@ -164,13 +149,7 @@ class DBore(Ui_DBore, QDialog):
                 log_error(self, err_msg)
 
     def s_update_bore(self):
-        """Update the bore widget.
-
-        Parameters
-        ----------
-        self : DBore
-            A DBore object
-        """
+        """Update the bore widget."""
 
         # Regenerate the pages with the new values
         self.w_bore.hide()  # Deleted by Qt (no garbage collection crash)
@@ -182,13 +161,7 @@ class DBore(Ui_DBore, QDialog):
         self.main_layout.insertWidget(1, self.w_bore)
 
     def set_alpha(self):
-        """Signal to update the value of alpha according to the line edit.
-
-        Parameters
-        ----------
-        self : DBore
-            A DBore object
-        """
+        """Signal to update the value of alpha according to the line edit."""
         alpha = self.lf_alpha.value() or 0
         if self.c_alpha_unit.currentIndex() == 1:  # deg
             alpha = alpha * pi / 180
@@ -202,8 +175,6 @@ class DBore(Ui_DBore, QDialog):
 
         Parameters
         ----------
-        self : DBore
-            A DBore object
         index : int
             Index of the selected bore type in the list
         """
@@ -226,13 +197,7 @@ class DBore(Ui_DBore, QDialog):
         self.saveNeeded.emit()
 
     def valid_bore(self):
-        """Validate the bore and update the lamination.
-
-        Parameters
-        ----------
-        self : DBore
-            a DBore object
-        """
+        """Validate the bore and update the lamination."""
         error = self.check()
 
         if error:  # Error => Display it

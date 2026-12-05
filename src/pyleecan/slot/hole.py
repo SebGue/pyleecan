@@ -71,8 +71,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination holding the hole
 
@@ -92,8 +90,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            a Hole object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -119,8 +115,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination holding the hole
 
@@ -149,8 +143,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination holding the hole
 
@@ -206,8 +198,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination of the hole
 
@@ -226,8 +216,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         index : int
             Index of the magnet to return
         Returns
@@ -250,11 +238,6 @@ class Hole(PyleecanModel):
     def get_magnet_dict(self) -> dict[str, Magnet | None]:
         """Return a dictionary with all the magnets of the Hole.
 
-        Parameters
-        ----------
-        self : Hole
-            A Hole object
-
         Returns
         -------
         magnet_dict : {Magnet}
@@ -276,8 +259,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination of the hole
 
@@ -303,8 +284,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination of the hole
 
@@ -322,8 +301,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination of the hole
 
@@ -338,11 +315,6 @@ class Hole(PyleecanModel):
 
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets.
-
-        Parameters
-        ----------
-        self : Hole
-            A Hole object
 
         Returns
         -------
@@ -371,8 +343,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
@@ -499,8 +469,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         index : int
             Index of the magnet to return
         magnet : Magnet

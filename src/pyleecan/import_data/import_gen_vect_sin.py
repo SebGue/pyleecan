@@ -32,11 +32,6 @@ class ImportGenVectSin(ImportMatrix):
     def get_data(self) -> np.ndarray:
         """Generate the sinus vector.
 
-        Parameters
-        ----------
-        self : ImportGenVectSin
-            An ImportGenVectSin object
-
         Returns
         -------
         vect: ndarray

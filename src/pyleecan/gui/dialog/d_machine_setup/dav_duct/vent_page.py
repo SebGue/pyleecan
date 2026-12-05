@@ -34,8 +34,6 @@ class VentPage(DraftPage):
 
         Parameters
         ----------
-        self : VentPage
-            A VentPage widget
         lam : Lamination
             current lamination to edit
         vent : Hole

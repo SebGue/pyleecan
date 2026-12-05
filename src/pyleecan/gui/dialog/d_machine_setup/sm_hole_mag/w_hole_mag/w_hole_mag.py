@@ -61,8 +61,6 @@ class WHoleMag(Ui_WHoleMag, QWidget):
 
         Parameters
         ----------
-        self : WHoleMag
-            A WHoleMag object
         parent :
             A parent object containing the lamination (LamHole) to edit
         is_mag : bool
@@ -146,8 +144,6 @@ class WHoleMag(Ui_WHoleMag, QWidget):
 
         Parameters
         ----------
-        self : WHoleMag
-            A WHoleMag object
         c_index : int
             Index of the selected hole type in the combobox
         """

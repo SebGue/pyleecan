@@ -17,8 +17,6 @@ class VarLoadCurrent(VarLoad):
 
         Parameters
         ----------
-        self : VarLoadCurrent
-            A VarLoadCurrent object
         ref_simu : Simulation
             Reference simulation to copy / update
 
@@ -72,8 +70,6 @@ class VarLoadCurrent(VarLoad):
 
         Parameters
         ----------
-        self: VarLoadCurrent
-            A VarLoadCurrent object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -112,8 +108,6 @@ class VarLoadCurrent(VarLoad):
 
         Parameters
         ----------
-        self : VarLoadCurrent
-            A VarLoadCurrent object
         simu : Simulation
             Simulation holding the object
 

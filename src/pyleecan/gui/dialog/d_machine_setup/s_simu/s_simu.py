@@ -41,8 +41,6 @@ class SSimu(Ui_SSimu, QWidget):
 
         Parameters
         ----------
-        self : SSimu
-            A SSimu widget
         machine : Machine
             current machine to edit
         material_dict: dict

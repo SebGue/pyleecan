@@ -33,8 +33,6 @@ class LamH(Lamination):
 
         Parameters
         ----------
-        self : LamH
-            A LamH object
         machine : Machine
             Machine holding the lamination
 
@@ -52,11 +50,6 @@ class LamH(Lamination):
 
     def comp_height_yoke(self) -> float:
         """Compute the yoke height.
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
 
         Returns
         -------
@@ -86,11 +79,6 @@ class LamH(Lamination):
     def comp_masses(self) -> dict:
         """Compute the Lamination masses.
 
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
-
         Returns
         -------
         M_dict: dict
@@ -113,11 +101,6 @@ class LamH(Lamination):
     def comp_radius_mid_yoke(self) -> float:
         """Compute the Lamination middle of the yoke radius.
 
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
-
         Returns
         -------
         Ry: float
@@ -139,11 +122,6 @@ class LamH(Lamination):
 
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces.
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
 
         Returns
         -------
@@ -183,11 +161,6 @@ class LamH(Lamination):
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes.
 
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
-
         Returns
         -------
         V_dict: dict
@@ -213,11 +186,6 @@ class LamH(Lamination):
     def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination.
 
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
-
         Returns
         -------
         p: int
@@ -235,11 +203,6 @@ class LamH(Lamination):
     def get_Zs(self) -> int:
         """Return the number of holes in the lamination.
 
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
-
         Returns
         -------
         p: int
@@ -251,11 +214,6 @@ class LamH(Lamination):
 
     def has_magnet(self) -> bool:
         """Return if any of the Holes have magnets.
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
 
         Returns
         -------
@@ -288,8 +246,6 @@ class LamH(Lamination):
 
         Parameters
         ----------
-        self : LamH
-            A LamH object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -410,8 +366,6 @@ class LamH(Lamination):
 
         Parameters
         ----------
-        self : LamH
-            A LamH object
         value : float
             Value to set [m]
         """
@@ -427,8 +381,6 @@ class LamH(Lamination):
 
         Parameters
         ----------
-        self : LamH
-            A LamH object
         p: int
             Number of pair of pole
 

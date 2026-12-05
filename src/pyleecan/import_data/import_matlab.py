@@ -26,11 +26,6 @@ class ImportMatlab(ImportMatrix):
     def get_data(self):
         """Return the value from the .mat file.
 
-        Parameters
-        ----------
-        self : ImportMatlab
-            An ImportMatlab object
-
         Returns
         -------
         value : ?

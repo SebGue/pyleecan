@@ -54,8 +54,6 @@ class OutLossModel(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLossModel
-            First loss model to add
         other : OutLossModel or dict or int
             Second loss model to add
             (0: the start value of sum(), self is returned)
@@ -106,8 +104,6 @@ class OutLossModel(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLossModel
-            First loss model to add
         other : OutLossModel or dict or int
             Second loss model to add
             (0: the start value of sum(), self is returned)
@@ -157,8 +153,6 @@ class OutLossModel(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLossModel
-            First loss model to sub
         other : OutLossModel or dict or int
             Second loss model to sub
             (0: the start value of sum(), self is returned)
@@ -209,8 +203,6 @@ class OutLossModel(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLossModel
-            First loss model to sub
         other : OutLossModel or dict or int
             Second loss model to sub
             (0: the start value of sum(), self is returned)
@@ -265,8 +257,6 @@ class OutLossModel(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLossModel
-            an OutLossModel object
         felec : float
             the electrical frequency [Hz]
         out_loss : OutLoss, optional
@@ -300,8 +290,6 @@ class OutLossModel(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLossModel
-            Result of a Loss model computation
         out_loss : OutLoss
             OutLoss holding the model
         output : Output
@@ -424,8 +412,6 @@ class OutLossModel(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLossModel
-            An OutLossModel object
         group_names : list
             a list of str corresponding to group name(s)
         save_path : str

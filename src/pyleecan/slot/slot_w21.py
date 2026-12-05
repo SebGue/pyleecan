@@ -75,8 +75,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         lam : Lamination
             Lamination holding the slot
 
@@ -115,8 +113,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         Nrad : int
             Number of radial layer
         Ntan : int
@@ -231,8 +227,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -258,8 +252,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         lam : Lamination
             Lamination holding the slot
 
@@ -280,8 +272,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -311,8 +301,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -333,8 +321,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -353,8 +339,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -377,8 +361,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -412,8 +394,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         lam : Lamination
             Lamination holding the slot
 
@@ -441,8 +421,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -504,8 +482,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -579,8 +555,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -817,8 +791,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         lam : Lamination
             Lamination holding the slot
 
@@ -864,8 +836,6 @@ class SlotW21(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
         lam : Lamination
             Lamination holding the slot
 

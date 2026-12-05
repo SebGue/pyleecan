@@ -58,8 +58,6 @@ class Skew(PyleecanModel):
 
         Parameters
         ----------
-        self : Skew
-            a Skew object
         lam : Lamination
             Lamination holding the skew
         machine : Machine
@@ -220,8 +218,6 @@ class Skew(PyleecanModel):
 
         Parameters
         ----------
-        self : Skew
-            a Skew object
         is_reverse_z : bool
             True to reverse slice position
         is_reverse_angle : bool
@@ -293,8 +289,6 @@ class Skew(PyleecanModel):
 
         Parameters
         ----------
-        self : Skew
-            a Skew object
         fig : Figure, optional
             Existing figure to use (None to create a new one)
         ax : Axes, optional

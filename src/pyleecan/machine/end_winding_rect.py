@@ -37,8 +37,6 @@ class EndWindingRect(EndWinding):
 
         Parameters
         ----------
-        self: EndWindingRect
-            A EndWindingRect object
         winding : Winding
             Winding holding the object
         lam : Lamination
@@ -80,8 +78,6 @@ class EndWindingRect(EndWinding):
 
         Parameters
         ----------
-        self: EndWindingRect
-            A EndWindingRect object
         winding : Winding
             Winding holding the object
         lam : Lamination

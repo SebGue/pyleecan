@@ -91,8 +91,6 @@ class Input(PyleecanModel):
 
         Parameters
         ----------
-        self : Input
-            an Input object
         machine : Machine
             a Machine object
         axes_list: list
@@ -272,8 +270,6 @@ class Input(PyleecanModel):
 
         Parameters
         ----------
-        self : Input
-            an Input object
         p : int
             Machine pole pair number
         Rag: float
@@ -354,8 +350,6 @@ class Input(PyleecanModel):
 
         Parameters
         ----------
-        self : Input
-            an Input object
         lamination: Lamination
             a Lamination object
         per_a : int
@@ -438,8 +432,6 @@ class Input(PyleecanModel):
 
         Parameters
         ----------
-        self : Input
-            an Input object
         p: int
             Number of pole pairs
         per_t : int

@@ -38,8 +38,6 @@ class VarLoad(VarSimu):
 
         Parameters
         ----------
-        self : VarLoad
-            a VarLoad object
         *arg_list : list
             Names of the columns ("N0", "Id", "Iq"...)
 
@@ -60,8 +58,6 @@ class VarLoad(VarSimu):
 
         Parameters
         ----------
-        self : VarLoad
-            a VarLoad object
         ref_simu : Simulation
             A Simulation object (reference simulation)
         simu_dict : dict
@@ -103,8 +99,6 @@ class VarLoad(VarSimu):
 
         Parameters
         ----------
-        self : VarLoad
-            A VarLoad object
         OP_matrix : ndarray
             OP_matrix to set
         *arg_list : several str

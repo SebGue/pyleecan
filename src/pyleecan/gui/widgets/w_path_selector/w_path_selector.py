@@ -15,8 +15,6 @@ class WPathSelector(Ui_WPathSelector, QWidget):
 
         Parameters
         ----------
-        self : WPathSelector
-            A WPathSelector object
         parent : QWidget
             A reference to the widgets parent
         """
@@ -85,13 +83,7 @@ class WPathSelector(Ui_WPathSelector, QWidget):
         self.le_path.setText(path)
 
     def update_widget(self):
-        """Update the widget to match the value of the properties.
-
-        Parameters
-        ----------
-        self : WPathSelector
-            A WPathSelector object
-        """
+        """Update the widget to match the value of the properties."""
         # Set the correct text for the label
         if self.verbose_name in ["", None]:
             self.verbose_name = self.param_name

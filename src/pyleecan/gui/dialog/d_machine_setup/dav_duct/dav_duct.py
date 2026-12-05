@@ -19,8 +19,6 @@ class DAVDuct(Ui_DAVDuct, QDialog):
 
         Parameters
         ----------
-        self : DAVDuct
-            A DAVDuct widget
         lam : Lamination
             current lamination to edit
         """
@@ -54,11 +52,6 @@ class DAVDuct(Ui_DAVDuct, QDialog):
     def check(self):
         """Check that all the ventilation are correctly set.
 
-        Parameters
-        ----------
-        self : DAVDuct
-            a DAVDuct object
-
         Returns
         -------
         error : str or None
@@ -85,13 +78,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         return empty_object(VentilationCirc, (*PVentCirc.fields, "Zh"))
 
     def plot(self):
-        """Plot the ventilation ducts according to the table.
-
-        Parameters
-        ----------
-        self : DAVDuct
-            a DAVDuct object
-        """
+        """Plot the ventilation ducts according to the table."""
         # We have to make sure the hole is right before trying to plot it
         error = self.check()
 
@@ -106,8 +93,6 @@ class DAVDuct(Ui_DAVDuct, QDialog):
 
         Parameters
         ----------
-        self : DAVDuct
-            A DAVDuct widget
         vent : Ventilation
             The ventilation to init the GUI with
         idx_vent : int
@@ -129,8 +114,6 @@ class DAVDuct(Ui_DAVDuct, QDialog):
 
         Parameters
         ----------
-        self : DAVDuct
-            a DAVDuct object
         index : int
             Index of the tab to remove
         """
@@ -147,13 +130,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.tab_vent.setCurrentIndex(0)
 
     def valid_vent(self):
-        """Validate the new ventilation and update the lamination.
-
-        Parameters
-        ----------
-        self : DAVDuct
-            a DAVDuct object
-        """
+        """Validate the new ventilation and update the lamination."""
         error = self.check()
 
         if error:  # Error => Display it

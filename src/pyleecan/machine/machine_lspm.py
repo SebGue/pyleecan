@@ -25,11 +25,6 @@ class MachineLSPM(MachineSync):
     def check(self) -> None:
         """Check that the Machine object is correct.
 
-        Parameters
-        ----------
-        self : MachineLSPM
-            The machine object to check
-
         Returns
         -------
         None
@@ -55,11 +50,6 @@ class MachineLSPM(MachineSync):
 
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture.
-
-        Parameters
-        ----------
-        self : MachineLSPM
-            A MachineLSPM object
 
         Returns
         -------

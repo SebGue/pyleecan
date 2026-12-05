@@ -36,8 +36,6 @@ class OutForce(PyleecanModel):
 
         Parameters
         ----------
-        self: OutForce
-            the OutForce object to update
         out_dict : dict
             Dict containing all force quantities
         axes_dict: {Data}

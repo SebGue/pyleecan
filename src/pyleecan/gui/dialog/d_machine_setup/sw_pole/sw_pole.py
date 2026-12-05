@@ -49,8 +49,6 @@ class SWPole(Ui_SWPole, QWidget):
 
         Parameters
         ----------
-        self : SWPole
-            A SWPole widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -148,8 +146,6 @@ class SWPole(Ui_SWPole, QWidget):
 
         Parameters
         ----------
-        self : SWPole
-            a SWPole object
         index : int
             Index of w_page_stack to show
         """
@@ -158,13 +154,7 @@ class SWPole(Ui_SWPole, QWidget):
         self.s_update_slot()
 
     def s_plot(self):
-        """Try to plot the lamination.
-
-        Parameters
-        ----------
-        self : SWPole
-            A SWPole object
-        """
+        """Try to plot the lamination."""
         # We have to make sure the slot is right before trying to plot it
         error = self.problem() or self.check(self.obj)
 
@@ -176,13 +166,7 @@ class SWPole(Ui_SWPole, QWidget):
             set_plot_gui_icon()
 
     def s_update_slot(self):
-        """Update the slot widget.
-
-        Parameters
-        ----------
-        self : SWPole
-            a SWPole object
-        """
+        """Update the slot widget."""
 
         # Regenerate the pages with the new values
         self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
@@ -200,8 +184,6 @@ class SWPole(Ui_SWPole, QWidget):
 
         Parameters
         ----------
-        self : SWPole
-            A SWPole object
         index : int
             Index of the selected slot type in the list
         """
@@ -226,8 +208,6 @@ class SWPole(Ui_SWPole, QWidget):
 
         Parameters
         ----------
-        self : SWPole
-            A SWPole object
         Zs : int
             The current value of Zs
         """

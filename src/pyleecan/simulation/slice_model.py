@@ -54,11 +54,6 @@ class SliceModel(PyleecanModel):
     def get_data(self) -> DataPattern:
         """Return the slice data object.
 
-        Parameters
-        ----------
-        self : SliceModel
-            a SliceModel object
-
         Returns
         -------
         Slice: DataPattern
@@ -104,11 +99,6 @@ class SliceModel(PyleecanModel):
 
     def get_distribution(self) -> list:
         """Returns the slice distribution.
-
-        Parameters
-        ----------
-        self : SliceModel
-            a SliceModel object
 
         Returns
         -------
@@ -184,8 +174,6 @@ class SliceModel(PyleecanModel):
 
         Parameters
         ----------
-        self : SliceModel
-            a SliceModel object
         skew_axis : Axes, optional
             Not used
         fig : Figure, optional

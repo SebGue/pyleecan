@@ -175,6 +175,9 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
 
 ## Bugs and small fixes
 
+- [ ] Summaries of functions and methods over several lines (456, mostly of v1; PEP 257: one line, the details in a
+      paragraph after it): the classes are checked (`test_docstrings.py`), the functions to rewrite by hand, then the
+      same check.
 - [ ] FEMM tests failing since the magnetic models of the tables (`c824eafba`, `MagFEMM.solution_list` by default
       `["B", "A_z^{element}"]`): `test_mag_femm_meshsolution_plots.py` (slotless, Prius: plot of `\mu`),
       `test_mag_femm_plot_contour.py` (two tests), `test_mag_lut.py::test_losses` (to check); the tests ask for the

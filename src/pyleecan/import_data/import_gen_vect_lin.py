@@ -49,11 +49,6 @@ class ImportGenVectLin(ImportMatrix):
     def get_data(self) -> np.ndarray:
         """Generate the linspace vector.
 
-        Parameters
-        ----------
-        self : ImportGenVectLin
-            An ImportGenVectLin object
-
         Returns
         -------
         vect: ndarray

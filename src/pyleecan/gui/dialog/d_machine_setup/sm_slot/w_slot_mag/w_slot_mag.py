@@ -58,8 +58,6 @@ class WSlotMag(Ui_WSlotMag, QWidget):
 
         Parameters
         ----------
-        self : WSlotMag
-            A WSlotMag object
         lam : LamSlotMag
             the lamination to edit
         material_dict: dict
@@ -132,8 +130,6 @@ class WSlotMag(Ui_WSlotMag, QWidget):
 
         Parameters
         ----------
-        self : WSlotMag
-            A WSlotMag object
         index : int
             Current index of the combobox
         """
@@ -142,13 +138,7 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         self.s_update_slot()
 
     def s_update_slot(self):
-        """Update the slot widget.
-
-        Parameters
-        ----------
-        self : WSlotMag
-            A WSlotMag object
-        """
+        """Update the slot widget."""
 
         # Regenerate the pages with the new values
         self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
@@ -168,8 +158,6 @@ class WSlotMag(Ui_WSlotMag, QWidget):
 
         Parameters
         ----------
-        self : WSlotMag
-            A WSlotMag object
         c_index : int
             Index of the selected slot in the combobox
         """

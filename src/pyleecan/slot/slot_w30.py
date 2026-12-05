@@ -77,8 +77,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW15 object
         lam : Lamination
             Lamination holding the slot
 
@@ -150,8 +148,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -222,8 +218,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         lam : Lamination
             Lamination holding the slot
 
@@ -244,8 +238,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -280,8 +272,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -301,8 +291,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -324,8 +312,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -364,8 +350,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            a SlotW30 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -468,8 +452,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            a SlotW30 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -540,8 +522,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -863,8 +843,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         lam : Lamination
             Lamination holding the slot
 
@@ -1016,8 +994,6 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         lam : Lamination
             Lamination holding the slot
 

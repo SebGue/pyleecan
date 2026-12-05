@@ -51,8 +51,6 @@ class ElementMat(PyleecanModel):
 
         Parameters
         ----------
-        self : ElementMat
-            a ElementMat object
         node_indices : ndarray or list of int
             a ndarray of nodes indices (length must match self.nb_node_per_element)
         new_index : int
@@ -94,8 +92,6 @@ class ElementMat(PyleecanModel):
 
         Parameters
         ----------
-        self : ElementMat
-            an ElementMat object
         element_index : Optional[int], optional
            the indice of a element, by default None. If None, return all elements.
 
@@ -127,8 +123,6 @@ class ElementMat(PyleecanModel):
 
         Parameters
         ----------
-        self : ElementMat
-            an ElementMat object
         node_indice : int
             a node indice
 
@@ -161,8 +155,6 @@ class ElementMat(PyleecanModel):
 
         Parameters
         ----------
-        self : ElementMat
-             an ElementMat object
         point : ndarray
             evaluation points
         node_coord : ndarray
@@ -190,8 +182,6 @@ class ElementMat(PyleecanModel):
 
         Parameters
         ----------
-        self : ElementMat
-            an ElementMat object
         connectivity : ndarray
             an array of node tags
 

@@ -43,11 +43,6 @@ class ElmerResultsVTU(Elmer):
     def build_meshsolution(self) -> MeshSolution:
         """Get the mesh and solution data from an Elmer VTU results file.
 
-        Parameters
-        ----------
-        self : ElmerResultsVTU
-            a ElmerResultsVTU object
-
         Returns
         -------
         meshsol: MeshSolution

@@ -21,8 +21,6 @@ class HelpButton(QLabel):
 
         Parameters
         ----------
-        self :
-            A HelpButton object
         event : QMouseEvent
              (Default value = None)
         """

@@ -65,8 +65,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         lam : Lamination
             Lamination holding the slot
 
@@ -97,8 +95,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -115,8 +111,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         lam : Lamination
             Lamination holding the slot
 
@@ -137,8 +131,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -167,8 +159,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -202,8 +192,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -235,8 +223,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -263,8 +249,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -327,8 +311,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         lam : Lamination
             Lamination holding the slot
 
@@ -358,8 +340,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         is_default : int
             0: current slot values, 1: default internal rotor schematics, 2: default external stator schematics
         is_return_default : bool
@@ -579,8 +559,6 @@ class SlotM10(Slot):
 
         Parameters
         ----------
-        self : SlotM10
-            A SlotM10 object
         lam : Lamination
             Lamination holding the slot
 

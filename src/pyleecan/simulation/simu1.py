@@ -42,8 +42,6 @@ class Simu1(Simulation):
 
         Parameters
         ----------
-        self : Simu1
-            A Simu1 object
         output : Output
             Output of the simulation
 

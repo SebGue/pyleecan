@@ -79,8 +79,9 @@ def v1_message(module, name=None):
 
 
 class _V1Package(Loader):
-    """Loader of a v1 package without content: importing one of its modules looks for
-    the package first, the error is raised for the module."""
+    """Loader of a v1 package without content.
+
+    Importing one of its modules looks for the package first, the error is raised for the module."""
 
     def create_module(self, spec):
         """Default module."""

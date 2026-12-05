@@ -46,8 +46,6 @@ class SlotPage(DraftPage):
 
         Parameters
         ----------
-        self : SlotPage
-            A SlotPage widget
         lamination : Lamination
             current lamination to edit
         material_dict: dict
@@ -255,8 +253,6 @@ class ToothPage(SlotPage):
 
         Parameters
         ----------
-        self : ToothPage
-            A ToothPage object
         is_checked : bool
             State of the checkbox
         """
@@ -330,8 +326,6 @@ class WedgeTypePage(SlotPage):
 
         Parameters
         ----------
-        self : WedgeTypePage
-            A WedgeTypePage object
         index : int
             Current index of the combobox
         """

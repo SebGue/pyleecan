@@ -21,11 +21,6 @@ class ParamExplorerSet(ParamExplorer):
     def get_max(self) -> float | None:
         """Return the maximum value of the ParamExplorer.
 
-        Parameters
-        ----------
-        self : ParamExplorerSet
-            a ParamExplorerSet object
-
         Returns
         -------
         max_value: float
@@ -40,11 +35,6 @@ class ParamExplorerSet(ParamExplorer):
     def get_min(self) -> float | None:
         """Return the minimum value of the ParamExplorer.
 
-        Parameters
-        ----------
-        self : ParamExplorerSet
-            a ParamExplorerSet object
-
         Returns
         -------
         min_value: float
@@ -58,11 +48,6 @@ class ParamExplorerSet(ParamExplorer):
 
     def get_N(self) -> int:
         """Return the number of value of the ParamExplorer.
-
-        Parameters
-        ----------
-        self : ParamExplorerSet
-            a ParamExplorerSet object
 
         Returns
         -------

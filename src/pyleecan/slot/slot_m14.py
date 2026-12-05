@@ -64,8 +64,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         lam : Lamination
             Lamination holding the slot
 
@@ -104,8 +102,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -121,8 +117,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         lam : Lamination
             Lamination holding the slot
 
@@ -141,8 +135,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -162,8 +154,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -184,8 +174,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -215,8 +203,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -261,8 +247,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -345,8 +329,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         lam : Lamination
             Lamination holding the slot
 
@@ -362,11 +344,6 @@ class SlotM14(Slot):
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
         (used to set Boundary conditions in FEMM airgap).
-
-        Parameters
-        ----------
-        self : SlotM14
-            A SlotM14 object
 
         Returns
         -------
@@ -394,8 +371,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -679,8 +654,6 @@ class SlotM14(Slot):
 
         Parameters
         ----------
-        self : SlotM14
-            A SlotM14 object
         lam : Lamination
             Lamination holding the slot
 

@@ -64,8 +64,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
@@ -139,8 +137,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
@@ -207,8 +203,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
@@ -269,8 +263,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
@@ -359,8 +351,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
@@ -456,8 +446,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
@@ -525,8 +513,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
@@ -593,8 +579,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
@@ -662,8 +646,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -699,11 +681,6 @@ class ConvertMC(Convert):
     def add_rule_machine_dimension(self) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -835,11 +812,6 @@ class ConvertMC(Convert):
     def add_rule_machine_dimension_surface_magnet(self) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -1008,11 +980,6 @@ class ConvertMC(Convert):
     def add_rule_machine_type(self) -> None:
         """Create and adapt all the rules related to machine type
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -1025,8 +992,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
         material : str
@@ -1225,8 +1190,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
         material : str
@@ -1291,8 +1254,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         nb_notch : int
@@ -1331,11 +1292,6 @@ class ConvertMC(Convert):
     def add_rule_parallel_slot_slotW29(self) -> None:
         """Create and adapt all the rules related to Pole
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -1401,11 +1357,6 @@ class ConvertMC(Convert):
     def add_rule_parallel_tooth_slotW63(self) -> None:
         """Create and adapt all the rules related to Pole
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -1500,8 +1451,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
@@ -1517,8 +1466,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -1625,8 +1572,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -1707,8 +1652,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -1761,8 +1704,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -1839,11 +1780,6 @@ class ConvertMC(Convert):
     def add_rule_salient_pole_slotW62(self) -> None:
         """Create and adapt all the rules related to Pole
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -1948,11 +1884,6 @@ class ConvertMC(Convert):
     def add_rule_skew(self) -> None:
         """Create and adapt all the rules related to skew
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -1965,11 +1896,6 @@ class ConvertMC(Convert):
     def add_rule_slotM11(self) -> None:
         """Create and adapt all the rules related to slotM11
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -2025,11 +1951,6 @@ class ConvertMC(Convert):
     def add_rule_slotM12(self) -> None:
         """Create and adapt all the rules related to slotM12
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -2059,11 +1980,6 @@ class ConvertMC(Convert):
     def add_rule_slotM13(self) -> None:
         """Create and adapt all the rules related to slotM13
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -2093,11 +2009,6 @@ class ConvertMC(Convert):
     def add_rule_slotM14(self) -> None:
         """Create and adapt all the rules related to slotM14
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
         self.rules_list.append(
             RuleSimple(
@@ -2145,11 +2056,6 @@ class ConvertMC(Convert):
     def add_rule_slotM15(self) -> None:
         """Create and adapt all the rules related to slotM15
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         machine = self.machine
@@ -2209,11 +2115,6 @@ class ConvertMC(Convert):
     def add_rule_slotM16(self) -> None:
         """Create and adapt all the rules related to slotM16
         Extend rules_list within Converter object.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
 
         self.rules_list.append(
@@ -2272,8 +2173,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
@@ -2416,8 +2315,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -2514,8 +2411,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -2625,8 +2520,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -2728,8 +2621,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -2830,8 +2721,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         duct_id : int
@@ -3010,8 +2899,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         duct_id : int
@@ -3095,8 +2982,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         duct_id : int
@@ -3272,8 +3157,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
@@ -3336,8 +3219,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True for the stator, False for the rotor
         """
@@ -3377,8 +3258,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True for the stator, False for the rotor
         """
@@ -3420,8 +3299,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -3487,8 +3364,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True lam is in stator, False lam is in rotor
 
@@ -3587,11 +3462,6 @@ class ConvertMC(Convert):
     def convert_hole_to_other(self) -> None:
         """Selects correct hole and implements it in dict.
 
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-
         Returns
         ---------
         len_hole : int
@@ -3655,11 +3525,6 @@ class ConvertMC(Convert):
 
     def convert_hole_to_P(self) -> None:
         """Selects correct hole and implements it in obj machine.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
 
         Returns
         ---------
@@ -3745,13 +3610,7 @@ class ConvertMC(Convert):
         )
 
     def convert_machine_to_other(self) -> None:  # conversion to MotorCAD
-        """Update other_dict with the correct machine type.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Update other_dict with the correct machine type."""
         # check the direction of conversion
         motor_type = type(self.machine).__name__
 
@@ -3783,13 +3642,7 @@ class ConvertMC(Convert):
             self.other_dict["[Calc_Options]"]["Motor_Type"] = name_machine
 
     def convert_machine_to_P(self) -> None:
-        """Update machine with the correct machine type.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Update machine with the correct machine type."""
         # conversion to Pyleecan
         motor_type = self.other_dict["[Calc_Options]"]["Motor_Type"]
         magnet_type = self.other_dict["[Design_Options]"]["BPM_Rotor"]
@@ -3834,13 +3687,7 @@ class ConvertMC(Convert):
         )
 
     def convert_magnet_to_other(self) -> None:
-        """Selects correct magnet and implements it in dict.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct magnet and implements it in dict."""
 
         # conversion to Motor-CAD
         machine = self.machine
@@ -3889,13 +3736,7 @@ class ConvertMC(Convert):
         get_logger(self).info(f"Conversion {magnet_type} into {name_slot}")
 
     def convert_magnet_to_P(self) -> None:
-        """Selects correct magnet and implements it in obj machine.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct magnet and implements it in obj machine."""
         # conversion to pyleecan
         machine = self.machine
         if machine is None:
@@ -3955,8 +3796,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
 
@@ -3974,8 +3813,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
 
@@ -4026,8 +3863,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -4068,8 +3903,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -4106,8 +3939,6 @@ class ConvertMC(Convert):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         file_path : str
             Path to the file to convert
 
@@ -4216,13 +4047,7 @@ class ConvertMC(Convert):
                 self.other_unit_dict = cast(dict, other_unit_dict)
 
     def convert_pole_to_other(self) -> None:
-        """Selects correct pole and implements it in dict.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct pole and implements it in dict."""
         # conversion to motor-cad
         machine = self.machine
         if machine is None:
@@ -4257,14 +4082,7 @@ class ConvertMC(Convert):
         )
 
     def convert_pole_to_P(self) -> None:
-        """Selects correct pole and implements it in obj machine.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-
-        """
+        """Selects correct pole and implements it in obj machine."""
 
         machine = self.machine
         if machine is None:
@@ -4307,13 +4125,7 @@ class ConvertMC(Convert):
             )
 
     def convert_skew_to_other(self) -> None:
-        """Selects correct skew and implements it in dict.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct skew and implements it in dict."""
 
         machine = self.machine
         if machine is None:
@@ -4324,13 +4136,7 @@ class ConvertMC(Convert):
             self.add_rule_skew()
 
     def convert_skew_to_P(self) -> None:
-        """Selects correct skew and implements it in obj machine.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct skew and implements it in obj machine."""
         # conversion to pyleecan
         machine = self.machine
         if machine is None:
@@ -4349,13 +4155,7 @@ class ConvertMC(Convert):
             get_logger(self).info("Conversion skew ")
 
     def convert_slot_rotor_to_other(self) -> None:
-        """Selects correct slot for rotor and implements it in dict.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct slot for rotor and implements it in dict."""
         # conversion to pyleecan
         machine = self.machine
         if machine is None:
@@ -4391,13 +4191,7 @@ class ConvertMC(Convert):
             self.other_dict["[Design_Options]"]["Top_Bar"] = name_slot
 
     def convert_slot_rotor_to_P(self) -> None:
-        """Selects correct slot for rotor and implements it in obj machine.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct slot for rotor and implements it in obj machine."""
         machine = self.machine
         if machine is None:
             raise ConvertionError(
@@ -4445,13 +4239,7 @@ class ConvertMC(Convert):
             )
 
     def convert_slot_to_other(self) -> None:
-        """Selects correct slot and implements it in dict.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct slot and implements it in dict."""
 
         # conversion to pyleecan
         machine = self.machine
@@ -4490,13 +4278,7 @@ class ConvertMC(Convert):
             self.other_dict["[Calc_Options]"]["Slot_Type"] = name_slot
 
     def convert_slot_to_P(self) -> None:
-        """Selects correct slot and implements it in obj machine.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct slot and implements it in obj machine."""
         machine = self.machine
         if machine is None:
             raise ConvertionError(
@@ -4593,13 +4375,7 @@ class ConvertMC(Convert):
             )
 
     def init_other_unit(self) -> None:
-        """Selects units and creates a dict with all conversion.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects units and creates a dict with all conversion."""
 
         machine = self.machine
         if machine is None:
@@ -4646,11 +4422,6 @@ class ConvertMC(Convert):
     def select_SIPMSM_machine_dimension(self) -> None:
         """Select the correct rule for machine dimension
         if the slot is in surface conversion to machine dimension is different.
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
         """
         machine = self.machine
         if machine is None:

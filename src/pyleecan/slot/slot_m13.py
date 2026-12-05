@@ -64,8 +64,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         lam : Lamination
             Lamination holding the slot
 
@@ -96,8 +94,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -115,8 +111,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         lam : Lamination
             Lamination holding the slot
 
@@ -137,8 +131,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -167,8 +159,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -198,8 +188,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -231,8 +219,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -266,8 +252,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -336,8 +320,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         lam : Lamination
             Lamination holding the slot
 
@@ -367,8 +349,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -599,8 +579,6 @@ class SlotM13(Slot):
 
         Parameters
         ----------
-        self : SlotM13
-            A SlotM13 object
         lam : Lamination
             Lamination holding the slot
 

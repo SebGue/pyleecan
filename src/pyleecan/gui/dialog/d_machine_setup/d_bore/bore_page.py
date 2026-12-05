@@ -36,8 +36,6 @@ class BorePage(DraftPage):
 
         Parameters
         ----------
-        self : BorePage
-            A BorePage widget
         lamination : Lamination
             current lamination to edit
         """

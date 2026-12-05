@@ -54,8 +54,6 @@ class DataKeeper(PyleecanModel):
 
         Parameters
         ----------
-        self : DataKeeper
-            A DataKeeper object
         value : callable or str or None
             Function extracting the kept data from an output
         """

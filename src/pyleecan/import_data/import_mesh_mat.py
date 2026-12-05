@@ -27,11 +27,6 @@ class ImportMeshMat(Import):
     def get_data(self) -> MeshMat:
         """Import mesh and generate MeshMat object.
 
-        Parameters
-        ----------
-        self : ImportMeshMat
-            an ImportMeshMat object
-
         Returns
         -------
         mesh: MeshMat

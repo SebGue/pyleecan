@@ -55,8 +55,6 @@ class Bore(PyleecanModel):
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -79,8 +77,6 @@ class Bore(PyleecanModel):
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -103,8 +99,6 @@ class Bore(PyleecanModel):
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -121,8 +115,6 @@ class Bore(PyleecanModel):
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -141,8 +133,6 @@ class Bore(PyleecanModel):
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -495,8 +485,6 @@ class Bore(PyleecanModel):
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)

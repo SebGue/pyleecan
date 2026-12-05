@@ -64,8 +64,6 @@ class SlotWLSRPM(Slot):
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         lam : Lamination
             Lamination holding the slot
 
@@ -117,8 +115,6 @@ class SlotWLSRPM(Slot):
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         Nrad : int
             Number of radial layer
         Ntan : int
@@ -293,8 +289,6 @@ class SlotWLSRPM(Slot):
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -315,8 +309,6 @@ class SlotWLSRPM(Slot):
 
         Parameters
         ----------
-        self : SlotWLSRPM：
-            A SlotWLSRPM： object
         lam : Lamination
             Lamination holding the slot
 
@@ -335,8 +327,6 @@ class SlotWLSRPM(Slot):
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -354,11 +344,6 @@ class SlotWLSRPM(Slot):
     def comp_height_damper(self) -> float:
         """Compute the height of the damper winding area.
 
-        Parameters
-        ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
-
         Returns
         -------
         Hwind: float
@@ -370,11 +355,6 @@ class SlotWLSRPM(Slot):
 
     def comp_height_wind(self) -> float:
         """Compute the height of the winding area.
-
-        Parameters
-        ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
 
         Returns
         -------
@@ -397,8 +377,6 @@ class SlotWLSRPM(Slot):
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -462,8 +440,6 @@ class SlotWLSRPM(Slot):
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -698,8 +674,6 @@ class SlotWLSRPM(Slot):
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         lam : Lamination
             Lamination holding the slot
 

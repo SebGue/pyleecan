@@ -70,8 +70,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         lam : Lamination
             Lamination holding the slot
 
@@ -99,8 +97,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -121,8 +117,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         lam : Lamination
             Lamination holding the slot
 
@@ -142,8 +136,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -174,8 +166,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -200,8 +190,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -220,8 +208,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -254,8 +240,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -293,8 +277,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -357,8 +339,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -429,8 +409,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            a SlotW26 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -710,8 +688,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         lam : Lamination
             Lamination holding the slot
 
@@ -803,8 +779,6 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW26
-            A SlotW26 object
         lam : Lamination
             Lamination holding the slot
 

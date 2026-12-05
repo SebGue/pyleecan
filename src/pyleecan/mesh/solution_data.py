@@ -82,8 +82,6 @@ class SolutionData(Solution):
 
         Parameters
         ----------
-        self : SolutionData
-            an SolutionData object
         args : list
             list of SciDataTool arguments
 
@@ -150,8 +148,6 @@ class SolutionData(Solution):
 
         Parameters
         ----------
-        self : SolutionData
-            an SolutionData object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         is_squeeze : bool
@@ -184,8 +180,6 @@ class SolutionData(Solution):
 
         Parameters
         ----------
-        self : SolutionData
-            a SolutionData object
         indice : list
             list of indice, if list is empty or None all indice are included
 

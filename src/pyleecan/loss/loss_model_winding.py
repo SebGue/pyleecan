@@ -34,8 +34,6 @@ class LossModelWinding(LossModel):
 
         Parameters
         ----------
-        self : LossModelWinding
-            a LossModelWinding object
         T_op: float
             Conductor operational temperature [degC]
         T_ref: float
@@ -114,8 +112,6 @@ class LossModelWinding(LossModel):
 
         Parameters
         ----------
-        self: LossModelWinding
-            a LossModelWinding object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
         Tsta : float

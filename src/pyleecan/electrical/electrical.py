@@ -23,8 +23,10 @@ if TYPE_CHECKING:
 
 
 class Electrical(PyleecanModel):
-    """Electric module object for electrical equivalent circuit simulation: the parameters of the equivalent
-    circuit given or computed (``comp_parameters``); ElecLUTdq and ElecLUTslip interpolate them in a look-up table.
+    """Electrical model: the equivalent circuit of the machine at the operating point.
+
+    The parameters of the equivalent circuit are given or computed (``comp_parameters``); ElecLUTdq and
+    ElecLUTslip interpolate them in a look-up table.
 
     Attributes
     ----------
@@ -57,8 +59,6 @@ class Electrical(PyleecanModel):
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         machine : Machine
@@ -86,8 +86,6 @@ class Electrical(PyleecanModel):
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         N0 : float
@@ -117,8 +115,6 @@ class Electrical(PyleecanModel):
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
         output : Output
             an Output object
 
@@ -313,8 +309,6 @@ class Electrical(PyleecanModel):
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
         eec : EEC
             Equivalent circuit of the output, at the operating point and temperatures of the model
         machine : Machine

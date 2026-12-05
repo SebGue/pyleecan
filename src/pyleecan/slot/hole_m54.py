@@ -73,8 +73,6 @@ class HoleM54(Hole):
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -134,8 +132,6 @@ class HoleM54(Hole):
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         lam : Lamination
             Lamination holding the hole
 
@@ -173,8 +169,6 @@ class HoleM54(Hole):
 
         Parameters
         ----------
-        self : HoleM54
-            a HoleM54 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -195,8 +189,6 @@ class HoleM54(Hole):
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         lam : Lamination
             Lamination holding the hole
 
@@ -225,8 +217,6 @@ class HoleM54(Hole):
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         lam : Lamination
             Lamination holding the hole
 
@@ -261,8 +251,6 @@ class HoleM54(Hole):
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -502,8 +490,6 @@ class HoleM54(Hole):
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         lam : Lamination
             Lamination holding the hole
 

@@ -53,8 +53,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         node_indices : ndarray or list of int
             a ndarray of nodes indices (length must match element.nb_node_per_element)
         element_type : str
@@ -79,25 +77,13 @@ class MeshMat(Mesh):
             return None
 
     def clear_element(self):
-        """Remove non-used elements based on node indices.
-
-        Parameters
-        ----------
-        self : MeshMat
-            an Mesh object
-        """
+        """Remove non-used elements based on node indices."""
 
         # TODO
         raise NotImplementedError("The clear_element method is not yet implemented")
 
     def clear_node(self) -> None:
-        """Remove non-used nodes based on elements connectivity.
-
-        Parameters
-        ----------
-        self : MeshMat
-            an Mesh object
-        """
+        """Remove non-used nodes based on elements connectivity."""
 
         coord_init = self.get_node_coordinate()
         node_indice_init = self.get_node_indice()
@@ -130,8 +116,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         meshtype : str
             a type of Mesh object: MeshVTK or MeshMat
         scale : float
@@ -208,8 +192,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            an MeshMat object
         points : ndarray
             2D array containing the coordinates of the target point(s)
         normal_t : ndarray, optional
@@ -325,8 +307,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            an MeshMat object
         element_indices: list
             list of element index. If None, return all.
         element_name : list
@@ -398,8 +378,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         element_indices : list
             list of the element indices to extract (optional)
         element_name : list | str
@@ -452,8 +430,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            an MeshMat object
         element_indices : list
             list of the element indices to extract (optional)
         element_name : list | str
@@ -489,11 +465,6 @@ class MeshMat(Mesh):
     def get_element_nb(self) -> int:
         """Return the total number of element of all kind.
 
-        Parameters
-        ----------
-        self : MeshMat
-            A MeshMat object
-
         Returns
         -------
         nb_element : int
@@ -511,8 +482,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         path : str
             Path of the temporary .vtk file
         indices : list
@@ -558,8 +527,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            an MeshMat object
         node_indice : int
             a node indice
 
@@ -606,8 +573,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         coordinates: ndarray
             nodes coordinates
 
@@ -628,8 +593,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            a Mesh object
         other_mesh : Mesh
             an other Mesh object
 
@@ -702,13 +665,7 @@ class MeshMat(Mesh):
         return new_mesh
 
     def renum(self) -> None:
-        """Restart point indices from 0, and update connectivity. Indices of elements stay the same.
-
-        Parameters
-        ----------
-        self : MeshMat
-            an Mesh object
-        """
+        """Restart point indices from 0, and update connectivity. Indices of elements stay the same."""
 
         if self._is_renum:
             coord_init = self.get_node_coordinate()
@@ -752,8 +709,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
 

@@ -36,11 +36,6 @@ class CondType21(Conductor):
     def comp_height(self) -> float:
         """Compute the height of the conductor.
 
-        Parameters
-        ----------
-        self : CondType21
-            A CondType21 object
-
         Returns
         -------
         H: float
@@ -57,8 +52,6 @@ class CondType21(Conductor):
 
         Parameters
         ----------
-        self : CondType21
-            A CondType21 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -76,11 +69,6 @@ class CondType21(Conductor):
     def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction.
 
-        Parameters
-        ----------
-        self : CondType21
-            A CondType21 object
-
         Returns
         -------
         Nwppc_tan: int
@@ -93,11 +81,6 @@ class CondType21(Conductor):
     def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction.
 
-        Parameters
-        ----------
-        self : CondType21
-            A CondType21 object
-
         Returns
         -------
         Nwppc_tan: int
@@ -109,11 +92,6 @@ class CondType21(Conductor):
 
     def comp_surface(self) -> float:
         """Compute the surface of the conductor.
-
-        Parameters
-        ----------
-        self : CondType21
-            A CondType21 object
 
         Returns
         -------
@@ -129,11 +107,6 @@ class CondType21(Conductor):
     def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor.
 
-        Parameters
-        ----------
-        self : CondType21
-            A CondType21 object
-
         Returns
         -------
         Sact: float
@@ -147,11 +120,6 @@ class CondType21(Conductor):
 
     def comp_width(self) -> float:
         """Compute the width of the conductor.
-
-        Parameters
-        ----------
-        self : CondType21
-            A CondType21 object
 
         Returns
         -------
@@ -169,8 +137,6 @@ class CondType21(Conductor):
 
         Parameters
         ----------
-        self : CondType21
-            A CondType21 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -188,11 +154,6 @@ class CondType21(Conductor):
     def is_round_wire(self) -> bool:
         """Return if wire is round.
 
-        Parameters
-        ----------
-        self : CondType21
-            A CondType21 object
-
         Returns
         -------
         is_round_wire: bool
@@ -209,8 +170,6 @@ class CondType21(Conductor):
 
         Parameters
         ----------
-        self : CondType21
-            A CondType21 object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object

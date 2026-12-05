@@ -50,8 +50,6 @@ class DataLinspace(Data):
 
         Parameters
         ----------
-        self: DataLinspace
-            a DataLinspace object
         Nper: int
             number of periods
         is_aper: bool
@@ -139,8 +137,6 @@ class DataLinspace(Data):
 
         Parameters
         ----------
-        self: DataLinspace
-            a DataLinspace object
         is_oneperiod: bool
             return values on a single period
         is_antiperiod: bool
@@ -185,10 +181,6 @@ class DataLinspace(Data):
     def get_periodicity(self):
         """Gives periodicity of the axis.
 
-        Parameters
-        ----------
-        self: DataLinspace
-            a DataLinspace object
         Returns
         -------
         per, is_antiper
@@ -223,8 +215,6 @@ class DataLinspace(Data):
 
         Parameters
         ----------
-        self: DataLinspace
-            a DataLinspace object
         unit: str
             requested unit
         is_oneperiod: bool
@@ -352,10 +342,6 @@ class DataLinspace(Data):
     def has_period(self):
         """Indicates if an axis has symmetries.
 
-        Parameters
-        ----------
-        self: DataLinspace
-            a DataLinspace object
         Returns
         -------
         Boolean

@@ -71,8 +71,6 @@ class OP(PyleecanModel):
 
         Parameters
         ----------
-        self : OP
-            Operating Point object to convert to a matrix
         *arg_list : list of str
             arguments to specify the OP_matrix columns name
 
@@ -165,8 +163,6 @@ class OP(PyleecanModel):
 
         Parameters
         ----------
-        self : OP
-            an OP object
         OP : OP
             Operating point to compare
         is_speed : bool

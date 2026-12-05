@@ -43,8 +43,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         Parameters
         ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -115,11 +113,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
     def check(self) -> None:
         """Check that the Lamination object is correct.
 
-        Parameters
-        ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag object
-
         Returns
         -------
         None
@@ -146,11 +139,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces.
-
-        Parameters
-        ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag object
 
         Returns
         -------
@@ -190,11 +178,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
     def get_hole_list(self) -> list[Hole]:
         """Return the list of all the holes.
 
-        Parameters
-        ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag object
-
         Returns
         -------
         hole_list : [Hole]
@@ -206,11 +189,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
     def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination.
-
-        Parameters
-        ----------
-        self : LamSquirrelCageMag
-            a LamSquirrelCageMag object
 
         Returns
         -------
@@ -245,8 +223,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         Parameters
         ----------
-        self : LamSquirrelCageMag
-            a LamSquirrelCageMag object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -320,8 +296,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         Parameters
         ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag object
         p: int
             Number of pair of pole
 

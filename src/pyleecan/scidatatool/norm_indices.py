@@ -16,8 +16,6 @@ class NormIndices(Normalization):
 
         Parameters
         ----------
-        self: NormIndices
-            a NormIndices object
         values: ndarray
             axis values
         Returns

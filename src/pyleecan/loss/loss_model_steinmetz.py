@@ -45,8 +45,6 @@ class LossModelSteinmetz(LossModel):
 
         Parameters
         ----------
-        self : LossModelSteinmetz
-            A LossModelSteinmetz object
         material : Material
             A material object, corresponding to the material used in the electrical machine.
             This material object must contain loss data as an ImportMatrixVal object.
@@ -126,8 +124,6 @@ class LossModelSteinmetz(LossModel):
 
         Parameters
         ----------
-        self: LossModelSteinmetz
-            a LossModelSteinmetz object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
         Tsta : float
@@ -267,8 +263,6 @@ class LossModelSteinmetz(LossModel):
 
         Parameters
         ----------
-        self: LossModelSteinmetz
-            a LossModelSteinmetz object
         Tsta : float
             Temperature of the stator [deg Celsius]
         Trot : float
@@ -394,8 +388,6 @@ class LossModelSteinmetz(LossModel):
 
         Parameters
         ----------
-        self: LossModelSteinmetz
-            a LossModelSteinmetz object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
@@ -571,8 +563,6 @@ class LossModelSteinmetz(LossModel):
 
         Parameters
         ----------
-        self : LossModelSteinmetz
-            A loss model to compute Steinmetz losses
         material : Material
             A material object, corresponding to the material used in the electrical machine.
             This material object must contain loss data as an ImportMatrixVal object.

@@ -16,8 +16,6 @@ class RefTriangle3(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-            a RefTriangle3 object
         element_coordinate : list or array
             the elements coordinates
 
@@ -76,8 +74,6 @@ class RefTriangle3(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-             an RefElement object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -113,8 +109,6 @@ class RefTriangle3(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-            a RefTriangle3 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -155,8 +149,6 @@ class RefTriangle3(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-            an RefTriangle3 object
         node : ndarray
             nodes of the element
         point : ndarray

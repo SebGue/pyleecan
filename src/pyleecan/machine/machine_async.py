@@ -9,11 +9,6 @@ class MachineAsync(Machine):
     def comp_desc_dict(self) -> list:
         """Compute a dictionary with the main parameters/output of the machine.
 
-        Parameters
-        ----------
-        self : MachineAsync
-            a MachineAsync object
-
         Returns
         -------
         desc_dict: list
@@ -38,11 +33,6 @@ class MachineAsync(Machine):
 
     def is_synchronous(self) -> bool:
         """Return if a machine is synchronous or not.
-
-        Parameters
-        ----------
-        self : MachineAsync
-            A MachineAsync
 
         Returns
         -------

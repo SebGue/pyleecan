@@ -28,8 +28,6 @@ class SMachineType(Ui_SMachineType, QWidget):
 
         Parameters
         ----------
-        self : SMachineType
-            A SMachineType widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -134,36 +132,18 @@ class SMachineType(Ui_SMachineType, QWidget):
             return str(e)
 
     def s_set_name(self):
-        """Set the name of the machine.
-
-        Parameters
-        ----------
-        self : SMachineType
-            A SMachineType object
-        """
+        """Set the name of the machine."""
         self.machine.name = str(self.le_name.text())
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
     def set_desc(self):
-        """Set the description of the machine.
-
-        Parameters
-        ----------
-        self : SMachineType
-            A SMachineType object
-        """
+        """Set the description of the machine."""
         self.machine.desc = self.in_machine_desc.toPlainText()
         self.saveNeeded.emit()
 
     def set_inner_rotor(self):
-        """Signal to update the value of is_internal according to the widget.
-
-        Parameters
-        ----------
-        self : SMachineType
-            A SMachineType object
-        """
+        """Signal to update the value of is_internal according to the widget."""
         self.machine.stator.is_internal = (
             not self.c_topology.currentText() == "Internal Rotor"
         )
@@ -178,8 +158,6 @@ class SMachineType(Ui_SMachineType, QWidget):
 
         Parameters
         ----------
-        self : SMachineType
-            A SMachineType object
         index : int
             Selected machine type index
         """
@@ -199,13 +177,7 @@ class SMachineType(Ui_SMachineType, QWidget):
             parent.main_layout.removeWidget(self)
 
     def set_p(self):
-        """Signal to update the value of p according to the spinbox.
-
-        Parameters
-        ----------
-        self : SMachineType
-            A SMachineType object
-        """
+        """Signal to update the value of p according to the spinbox."""
         value = self.si_p.value()
         if self.machine.stator.winding is None:
             self.machine.stator.winding = empty_all(Winding())

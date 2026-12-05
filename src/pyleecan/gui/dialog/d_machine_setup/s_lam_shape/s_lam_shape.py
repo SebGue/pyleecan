@@ -30,8 +30,6 @@ class SLamShape(Ui_SLamShape, DraftPage):
 
         Parameters
         ----------
-        self : SLamShape
-            A SLamShape widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -106,8 +104,6 @@ class SLamShape(Ui_SLamShape, DraftPage):
 
         Parameters
         ----------
-        self : SLamShape
-            A SLamShape object
         is_checked : bool
             State of the g_axial checkbox
         """
@@ -141,8 +137,6 @@ class SLamShape(Ui_SLamShape, DraftPage):
 
         Parameters
         ----------
-        self : SLamShape
-            A SLamShape object
         is_checked : bool
             State of the g_radial checkbox
         """
@@ -222,13 +216,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         return (*needed, "Wrvd") if self.g_radial.isChecked() else needed
 
     def set_avd(self):
-        """Open the GUI to allow the edition of the axial ventilation duct.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Open the GUI to allow the edition of the axial ventilation duct."""
         try:
             self.avd_win = DAVDuct(self.obj)
             self.avd_win.show()
@@ -237,25 +225,13 @@ class SLamShape(Ui_SLamShape, DraftPage):
             log_error(self, "Error while opening cooling duct widget:\n" + str(e))
 
     def set_bore(self):
-        """Opens widget to define bore to add to the lamination.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Opens widget to define bore to add to the lamination."""
         self.bore_win = DBore(self.obj)
         self.bore_win.show()
         self.bore_win.accepted.connect(self.validate_bore)
 
     def set_notches(self):
-        """Opens widget to define notches to add to the lamination.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Opens widget to define notches to add to the lamination."""
         self.notches_win = DNotchTab(
             self.machine, self.is_stator, material_dict=self.material_dict
         )
@@ -263,13 +239,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.notches_win.accepted.connect(self.validate_notches)
 
     def set_Nrvd(self):
-        """Signal to update the value of Nrvd according to the spinbox.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Signal to update the value of Nrvd according to the spinbox."""
         self.obj.Nrvd = self.si_Nrvd.value()
         self.draft_changed()
 
@@ -286,13 +256,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             self.obj.set_Lmag(obj.L1)
 
     def update_avd_text(self):
-        """Update the text with the current number of axial vent.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Update the text with the current number of axial vent."""
         Nset = 0
         Nduct = 0
         for vent in self.obj.axial_vent:
@@ -333,13 +297,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             log_error(self, err_msg)
 
     def update_lenght(self):
-        """Update the text of out_length.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Update the text of out_length."""
         if self.obj.is_stator:  # Adapt the text to the current lamination
             lam_txt = self.tr("Stator total length = ")
         else:
@@ -353,13 +311,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             self.out_length.setText(lam_txt + length + " [" + self.u.get_m_name() + "]")
 
     def update_notches_text(self):
-        """Update the text with the current number of notches.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Update the text with the current number of notches."""
         Nset = len(self.obj.notch)
         Nnotch = 0
         for notch in self.obj.notch:
@@ -367,13 +319,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.out_notch.setText(str(Nset) + " set (" + str(Nnotch) + " notches)")
 
     def validate_avd(self):
-        """Validate the ventilation.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Validate the ventilation."""
         self.obj.axial_vent = self.avd_win.obj.axial_vent
         self.update_avd_text()
         self.update_graph()
@@ -381,13 +327,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.saveNeeded.emit()
 
     def validate_bore(self):
-        """Validates the bore shape defined by the user.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Validates the bore shape defined by the user."""
         assert self.bore_win is not None  # called by the bore window
         self.obj.bore = self.bore_win.lam.bore
         self.bore_win = None
@@ -396,13 +336,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.saveNeeded.emit()
 
     def validate_notches(self):
-        """Validates the notches defined by the user.
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
+        """Validates the notches defined by the user."""
         assert self.notches_win is not None  # called by the notch window
         self.obj.notch = self.notches_win.obj.notch
         self.notches_win = None

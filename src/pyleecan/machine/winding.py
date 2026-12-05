@@ -136,13 +136,7 @@ class Winding(PyleecanModel):
             return wind_mat
 
     def clean(self) -> None:
-        """Clean the internal properties (wind_mat and periodicity).
-
-        Parameters
-        ----------
-        self : Winding
-            A Winding object
-        """
+        """Clean the internal properties (wind_mat and periodicity)."""
         self.wind_mat = None
         self.per_a = None
         self.is_aper_a = None
@@ -154,8 +148,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         Zs : int
             Number of Slot (Integer >0)
         p : int
@@ -308,8 +300,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self: Winding
-            A Winding object
         lam : Lamination
             Lamination holding the winding
 
@@ -329,8 +319,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         lam : Lamination, optional
             Lamination holding the winding
 
@@ -358,8 +346,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         Zs : int
             number of slot
         lam : Lamination, optional
@@ -394,8 +380,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         Zs : int
             Number of slot
         lam : Lamination, optional
@@ -444,8 +428,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         wind_mat : ndarray
             Winding connection matrix
         lam : Lamination, optional
@@ -525,8 +507,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
@@ -582,8 +562,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         Harmonics : list of floats
             list of harmonics to calculate the winding factor
         lam : Lamination
@@ -650,8 +628,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         file_path : str
             Path to the file to save
         is_add_header : bool
@@ -735,8 +711,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         label : str
             the label of the surface
         wind_mat : numpy.ndarray
@@ -763,8 +737,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         Zs : int
             Number of Slot (Integer >0)
         p : int
@@ -806,8 +778,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         lam : Lamination, optional
             Lamination holding the winding
 
@@ -827,8 +797,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         lam : Lamination, optional
             Lamination holding the winding
 
@@ -858,8 +826,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         wind_mat : numpy.ndarray
             A matrix [Nrad,Ntan,Zs,qs] representing the winding
             (default: self.get_connection_mat())
@@ -923,8 +889,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -1321,8 +1285,6 @@ class Winding(PyleecanModel):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         is_show_fig : bool
             True to call fig.show
         lam : Lamination

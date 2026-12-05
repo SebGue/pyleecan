@@ -32,11 +32,6 @@ class ImportVectorField(PyleecanModel):
     def get_data(self) -> VectorField:
         """Generate VectorField object.
 
-        Parameters
-        ----------
-        self : ImportVectorField
-            An ImportVectorField object
-
         Returns
         -------
         VectField: VectorField

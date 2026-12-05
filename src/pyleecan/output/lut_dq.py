@@ -15,8 +15,10 @@ from pyleecan.scidatatool.data_time import DataTime
 
 
 class LUTdq(LUT):
-    """Look-up table on a grid of dq currents: the simulations of its operating points, and the grid reduced from
-    them (flux linkages, inductances, torque), on which the values are interpolated.
+    """Look-up table on a grid of dq currents: the simulations of its operating points and their grid.
+
+    The grid is reduced from the simulations (flux linkages, inductances, torque); the values are interpolated
+    on it.
 
     The operating points are a rectangular grid of (Id, Iq) (``UseCaseLUTdq``). The grid is computed from the
     simulations when it is first needed (``comp_grid``); a table may hold the grid only, without the outputs of its
@@ -81,11 +83,6 @@ class LUTdq(LUT):
     def comp_grid(self) -> None:
         """Compute the grid from the simulations of the table: flux linkages, secant and incremental inductances,
         torque.
-
-        Parameters
-        ----------
-        self : LUTdq
-            a LUTdq object with the outputs of its simulations
         """
         if len(self.output_list) == 0 and self.Phi_dqh_mean is None:
             raise ValueError(
@@ -138,8 +135,6 @@ class LUTdq(LUT):
 
         Parameters
         ----------
-        self : LUTdq
-            a LUTdq object
         N0 : float
             Speed [rpm]
         Rs : float
@@ -355,8 +350,6 @@ class LUTdq(LUT):
 
         Parameters
         ----------
-        self : LUTdq
-            a LUTdq object
         N0 : float
             Speed [rpm]
         Rs : float
@@ -634,11 +627,6 @@ class LUTdq(LUT):
     def get_grid(self) -> LUTdq:
         """The table reduced to its grid, without the outputs of its simulations (computed first if needed).
 
-        Parameters
-        ----------
-        self : LUTdq
-            a LUTdq object
-
         Returns
         -------
         grid : LUTdq
@@ -658,8 +646,6 @@ class LUTdq(LUT):
 
         Parameters
         ----------
-        self : LUTdq
-            a LUTdq object
         values_OP : ndarray
             Values of the operating points, in the order of the simulations (N_OP, ...)
 
@@ -673,11 +659,6 @@ class LUTdq(LUT):
 
     def get_index_open_circuit(self) -> int | None:
         """Get index of open circuit point in output list.
-
-        Parameters
-        ----------
-        self : LUTdq
-            a LUTdq object
 
         Returns
         -------
@@ -704,8 +685,6 @@ class LUTdq(LUT):
 
         Parameters
         ----------
-        self : LUTdq
-            a LUTdq object
         Id : float or ndarray
             d-axis RMS current(s) [Arms] (N,)
         Iq : float or ndarray
@@ -739,11 +718,6 @@ class LUTdq(LUT):
 
     def get_Phi_dqh_mag(self) -> DataND | None:
         """Get magnet flux linkage over time in DQH frame.
-
-        Parameters
-        ----------
-        self : LUTdq
-            a LUTdq object
 
         Returns
         ----------
@@ -790,11 +764,6 @@ class LUTdq(LUT):
     def get_Phi_dqh_mag_mean(self) -> np.ndarray | None:
         """Get the mean magnets flux linkage in DQH frame.
 
-        Parameters
-        ----------
-        self : LUTdq
-            a LUTdq object
-
         Returns
         ----------
         Phi_dqh_mag_mean : ndarray
@@ -836,11 +805,6 @@ class LUTdq(LUT):
 
     def get_Phi_dqh_mean(self) -> np.ndarray:
         """Get the mean value of stator flux along dqh axes.
-
-        Parameters
-        ----------
-        self : LUTdq
-            a LUTdq object
 
         Returns
         ----------
@@ -912,8 +876,6 @@ class LUTdq(LUT):
 
         Parameters
         ----------
-        self : LUTdq
-            a LUTdq object
         name : str
             Quantity of the grid (``GRID_QUANTITIES``: "phid", "Lds", "Tem_av"...)
         Id : float or ndarray

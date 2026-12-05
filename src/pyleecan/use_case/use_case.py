@@ -22,8 +22,10 @@ from pyleecan.use_case.utils.paths import get_path
 
 
 class UseCase(PyleecanModel):
-    """A study defined once, the engine of the use cases: the simulation of a kind of study, its variants compared,
-    the values asked and their references; calling it, ``use_case(fidelity="fast")``, gives a UseCaseResult.
+    """A study defined once: the engine of the use cases.
+
+    The simulation of a kind of study, its variants compared, the values asked and their references; calling
+    it, ``use_case(fidelity="fast")``, gives a UseCaseResult.
 
     A kind of study is a child class (``UseCaseLUTdq``): its fields are the choices of the study, ``get_simu``
     builds its simulation, ``get_axes`` adds its comparisons, ``convert_output`` and ``get_values`` give its
@@ -74,8 +76,6 @@ class UseCase(PyleecanModel):
 
         Parameters
         ----------
-        self : UseCase
-            a UseCase object
         fidelity : str
             "full" (the validation: the settings of the use case) or "fast" (the non-regression: with ``fast``)
 
@@ -118,8 +118,6 @@ class UseCase(PyleecanModel):
 
         Parameters
         ----------
-        self : UseCase
-            a UseCase object
         output : Output
             Output of the simulation of a variant
 
@@ -132,11 +130,6 @@ class UseCase(PyleecanModel):
 
     def get_axes(self) -> dict[str, dict[str, dict[str, Any]]]:
         """Comparison axes: the machines (several), then the axes of ``axes``; children add theirs.
-
-        Parameters
-        ----------
-        self : UseCase
-            a UseCase object
 
         Returns
         -------
@@ -153,11 +146,6 @@ class UseCase(PyleecanModel):
 
     def get_machines(self) -> dict[str, Machine]:
         """Machines of the use case, by label (their name).
-
-        Parameters
-        ----------
-        self : UseCase
-            a UseCase object
 
         Returns
         -------
@@ -185,8 +173,6 @@ class UseCase(PyleecanModel):
 
         Parameters
         ----------
-        self : UseCase
-            a UseCase object
         fidelity : str
             "full" or "fast"
 
@@ -206,11 +192,6 @@ class UseCase(PyleecanModel):
         """Simulation of the study, with the first machine (the other variants are changes of it); children
         complete it.
 
-        Parameters
-        ----------
-        self : UseCase
-            a UseCase object
-
         Returns
         -------
         simu : Simu1
@@ -224,8 +205,6 @@ class UseCase(PyleecanModel):
 
         Parameters
         ----------
-        self : UseCase
-            a UseCase object
         output : Output
             Output of the use case (an XOutput of the variants when there are several)
 
@@ -238,11 +217,6 @@ class UseCase(PyleecanModel):
 
     def get_variants(self) -> list[str]:
         """Labels of the variants, in the order of their outputs (the labels of the axes joined by ", ").
-
-        Parameters
-        ----------
-        self : UseCase
-            a UseCase object
 
         Returns
         -------
@@ -261,8 +235,6 @@ class UseCase(PyleecanModel):
 
         Parameters
         ----------
-        self : UseCase
-            a UseCase object
         output : Output
             Output of the use case
         function : callable
@@ -284,11 +256,6 @@ class UseCase(PyleecanModel):
 
     def run_simu(self) -> Output:
         """Run the simulation of the study, of each variant when there are several.
-
-        Parameters
-        ----------
-        self : UseCase
-            a UseCase object
 
         Returns
         -------

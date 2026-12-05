@@ -47,8 +47,6 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
 
         Parameters
         ----------
-        self : DMachineSetup
-            a DMachineSetup object
         machine : Machine
             Machine to edit
         material_dict: dict
@@ -95,8 +93,6 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
 
         Parameters
         ----------
-        self : DMachineSetup
-            A DMachineSetup object
         event : QCloseEvent
             The closing event
         """
@@ -129,11 +125,6 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         """Folder to load a machine from: the last one, else the one of the user,
         else the library of pyleecan.
 
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-
         Returns
         -------
         path : str
@@ -163,13 +154,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         self.close()
 
     def s_load(self):
-        """Slot to load a machine from a .json file (triggered by b_load).
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-        """
+        """Slot to load a machine from a .json file (triggered by b_load)."""
         ### TODO: handle material data, i.e. "connect", set new material, etc.
 
         # Ask the user to select a .json or .mot file to load
@@ -225,13 +210,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             self.update_nav()
 
     def s_next(self):
-        """Signal to set the next step as accessible (and selected).
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-        """
+        """Signal to set the next step as accessible (and selected)."""
         next_index = self.nav_step.currentRow() + 1
         mach_dict = mach_list[self.get_machine_index()]
 
@@ -256,23 +235,12 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             self.nav_step.setCurrentRow(next_index)  # The row changed: set_nav is called
 
     def s_previous(self):
-        """Signal to set the previous page of w_page_stack as accessible (and selected).
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-        """
+        """Signal to set the previous page of w_page_stack as accessible (and selected)."""
         next_index = self.nav_step.currentRow() - 1
         self.nav_step.setCurrentRow(next_index)
 
     def s_save(self):
         """Slot for saving the current machine to a json file.
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
 
         Returns
         -------
@@ -328,13 +296,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         return False
 
     def s_save_close(self):
-        """Signal to save and close.
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-        """
+        """Signal to save and close."""
         to_close = self.s_save()
         if to_close:
             self.close()
@@ -349,8 +311,6 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
 
         Parameters
         ----------
-        self : DMachineSetup
-            A DMachineSetup object
         index : int
             Current index of nav_step
         """

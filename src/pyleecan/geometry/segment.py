@@ -44,11 +44,6 @@ class Segment(Line):
     def check(self) -> None:
         """Assert that the line is correct (begin != end).
 
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
-
         Returns
         -------
         None
@@ -71,8 +66,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         Z : complex
             Complex coordinate of the point
 
@@ -89,11 +82,6 @@ class Segment(Line):
 
     def comp_length(self) -> float:
         """Compute the length of the line.
-
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
 
         Returns
         -------
@@ -120,8 +108,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         nb_point : int
             Number of points to add to discretize the line (Default value = LINE_NPOINT_D)
 
@@ -251,11 +237,6 @@ class Segment(Line):
     def get_begin(self) -> complex:
         """Return the begin point of the segment.
 
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
-
         Returns
         -------
         begin: complex
@@ -267,11 +248,6 @@ class Segment(Line):
     def get_end(self) -> complex:
         """Return the end point of the segment.
 
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
-
         Returns
         -------
         end: complex
@@ -282,11 +258,6 @@ class Segment(Line):
 
     def get_middle(self) -> complex:
         """Return the point at the middle of the Segment.
-
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
 
         Returns
         -------
@@ -309,8 +280,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         Z1 : complex
             First point of the line
         Z2 : complex
@@ -351,8 +320,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         other : Line
             The other line object to intersect
         is_on_line : bool
@@ -389,11 +356,6 @@ class Segment(Line):
     def is_arc(self) -> bool:
         """Check if the line is an Arc.
 
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
-
         Returns
         -------
         is_arc : bool
@@ -407,8 +369,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         Z : complex
             Complex coordinate of the point
 
@@ -447,8 +407,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -512,13 +470,7 @@ class Segment(Line):
         return fig, ax
 
     def reverse(self) -> None:
-        """Reverse the begin and end point of the Line.
-
-        Parameters
-        ----------
-        self : Segment
-            An Segment object
-        """
+        """Reverse the begin and end point of the Line."""
 
         end = self.end
         self.end = self.begin
@@ -529,8 +481,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            An Segment Object
 
         angle : float
             the angle of rotation [rad]
@@ -555,8 +505,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            A Segment Object
         scale_factor : float
             the Scale factor [-]
 
@@ -573,8 +521,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
         is_begin : bool
             True to keep the part begin=>middle, False for the part middle=>end
         """
@@ -598,8 +544,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
         Z1 : complex
             First point of the cutting Line
         Z2 : complex
@@ -669,8 +613,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
         Z1 : complex
             Cutting point on the line
         is_begin : bool
@@ -690,8 +632,6 @@ class Segment(Line):
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
 
         Zt : complex
             Complex value for translation

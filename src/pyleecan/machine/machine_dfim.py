@@ -24,11 +24,6 @@ class MachineDFIM(MachineAsync):
     def check(self) -> None:
         """Check that the Machine object is correct.
 
-        Parameters
-        ----------
-        self : MachineDFIM
-            A MachineDFIM object
-
         Returns
         -------
         None
@@ -56,11 +51,6 @@ class MachineDFIM(MachineAsync):
 
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture.
-
-        Parameters
-        ----------
-        self : MachineDFIM
-            A MachineDFIM object
 
         Returns
         -------

@@ -47,11 +47,6 @@ class ImportData(PyleecanModel):
     def get_data(self) -> DataND:
         """Generate Data objects.
 
-        Parameters
-        ----------
-        self : ImportData
-            An ImportData object
-
         Returns
         -------
         Data: DataND

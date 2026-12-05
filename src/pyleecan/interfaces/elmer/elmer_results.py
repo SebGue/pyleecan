@@ -36,11 +36,6 @@ class ElmerResults(Elmer):
     def get_data(self) -> None:
         """Method to return the Elmer simulation results.
 
-        Parameters
-        ----------
-        self : ElmerResults
-            An ElmerResults object
-
         Returns
         -------
         data : list
@@ -52,23 +47,11 @@ class ElmerResults(Elmer):
             self.load_data()
 
     def load_columns(self):
-        """Method to load the names of the columns data of the Elmer simulation results.
-
-        Parameters
-        ----------
-        self : ElmerResults
-            An ElmerResults object
-
-        """
+        """Method to load the names of the columns data of the Elmer simulation results."""
         pass
 
     def load_data(self) -> bool:
         """Method to load the Elmer simulation results (as an alternative for direct input).
-
-        Parameters
-        ----------
-        self : ElmerResults
-            An ElmerResults object
 
         Returns
         -------

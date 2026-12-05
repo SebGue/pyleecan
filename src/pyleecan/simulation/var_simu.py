@@ -83,8 +83,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self : VarSimu
-            A VarSimu object
         simu : Simulation
             Simulation holding the object
         """
@@ -149,8 +147,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self : VarSimu
-            A VarSimu object
         ref_simu : Simulation
             Reference simulation to copy / update
 
@@ -170,8 +166,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self: VarSimu
-            a VarSimu object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -299,8 +293,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self: VarSimu
-            a VarSimu object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -320,8 +312,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self: VarSimu
-            a VarSimu object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -401,8 +391,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self: VarSimu
-            a VarSimu object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -507,8 +495,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self : VarSimu
-            A VarSimu object
         ref_simu : Simulation
             A Simulation object (reference simulation)
         simu_dict : dict
@@ -685,8 +671,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self : VarSimu
-            A VarSimu object
         simu : Simulation
             Simulation holding the object
         xoutput : XOutput
@@ -934,8 +918,6 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self : VarSimu
-            a VarSimu object
         simu : Simulation
             The simulation to update
         output : Output

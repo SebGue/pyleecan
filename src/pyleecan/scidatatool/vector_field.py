@@ -55,8 +55,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : VectorField
-            A VectorField object
         per_a_new : int
             New number of space periodicities of the machine over 2*pi
         per_t_new : int
@@ -208,8 +206,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : VectorField
-            A VectorField object
         rotation_speed : float
             rotation speed [rpm]
         is_waveform: bool
@@ -293,8 +289,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : VectorField
-            a VectorField object to be filtered
         freqs_th : ndarray
             theoretical frequencies
 
@@ -332,10 +326,6 @@ class VectorField(PyleecanModel):
     def freq_to_time(self):
         """Performs the Fourier Transform and stores the resulting field in a VectorField of DataTime objects.
 
-        Parameters
-        ----------
-        self : VectorField
-            a VectorField object
         Returns
         -------
         a VectorField object
@@ -352,8 +342,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self: VectorField
-            a VectorField object
         args : list
             list of axes names
         Returns
@@ -386,8 +374,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self: VectorField
-            a VectorField object
         N_harm : int
             Number of largest harmonics to extract
         *args: list of strings
@@ -565,8 +551,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self: VectorField
-            a VectorField object
         N_harm : int
             Number of largest harmonics to extract
         *args: list of strings
@@ -815,8 +799,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self: VectorField
-            a VectorField object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1014,8 +996,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self: VectorField
-            a VectorField object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1218,8 +1198,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self: VectorField
-            a VectorField object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1467,8 +1445,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : VectorField
-            a VectorField object
         *args : list
             Axes requested by the user, their units and values (optional)
         unit : str
@@ -1506,8 +1482,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self: VectorField
-            a VectorField object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1804,8 +1778,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : VectorField
-            a VectorField object
         *arg_list : list of str
             arguments to specify which axes to plot
         axis_data : dict, optional
@@ -2178,8 +2150,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : VectorField
-            an VectorField object
         animated_axis : str
             The field will be animated along this axis
         *arg_list : list of str
@@ -2498,8 +2468,6 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : VectorField
-            a VectorField object
         *arg_list : list of str
             arguments to specify which axes to plot
         axis_data : dict, optional
@@ -2613,10 +2581,6 @@ class VectorField(PyleecanModel):
     def time_to_freq(self):
         """Performs the Fourier Transform and stores the resulting field in a VectorField of DataFreq objects.
 
-        Parameters
-        ----------
-        self : VectorField
-            a VectorField object
         Returns
         -------
         a VectorField object
@@ -2631,10 +2595,6 @@ class VectorField(PyleecanModel):
     def to_rphiz(self):
         """Performs the corrdinate change and stores the resulting field in a VectorField object.
 
-        Parameters
-        ----------
-        self : VectorField
-            a VectorField object
         Returns
         -------
         a VectorField object
@@ -2686,10 +2646,6 @@ class VectorField(PyleecanModel):
     def to_xyz(self):
         """Performs the corrdinate change and stores the resulting field in a VectorField object.
 
-        Parameters
-        ----------
-        self : VectorField
-            a VectorField object
         Returns
         -------
         a VectorField object

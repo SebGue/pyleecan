@@ -99,8 +99,6 @@ class OutMag(PyleecanModel):
 
         Parameters
         ----------
-        self : OutMag
-            the OutMag object to update
         clean_level : int
             Value to indicate which fields to clean in OutMag (default=1/min=0/max=4/5=LUT)
 
@@ -152,8 +150,6 @@ class OutMag(PyleecanModel):
 
         Parameters
         ----------
-        self : OutMag
-            an OutMag object
         output : Output
             Output of the simulation holding the object
 
@@ -181,8 +177,6 @@ class OutMag(PyleecanModel):
 
         Parameters
         ----------
-        self : OutMag
-            An OutMag object
         output : Output, optional
             Output of the simulation holding the object
         """
@@ -203,8 +197,6 @@ class OutMag(PyleecanModel):
 
         Parameters
         ----------
-        self : OutMag
-            an OutMag object
         output : Output
             Output of the simulation holding the object
 
@@ -317,8 +309,6 @@ class OutMag(PyleecanModel):
 
         Parameters
         ----------
-        self : OutMag
-            a OutMag object
         Time : Data1D
             Time axis on which to merge stator and rotor solutions (default: full time axis without periodicity)
 
@@ -483,8 +473,6 @@ class OutMag(PyleecanModel):
 
         Parameters
         ----------
-        self : OutMag
-            the OutMag object to update
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in solve_slice
         axes_dict: {Data}

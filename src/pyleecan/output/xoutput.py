@@ -161,10 +161,6 @@ class XOutput(Output):
     def get_pareto_index(self) -> list:
         """Return index of individuals in the pareto.
 
-        Parameters
-        ----------
-        self: XOutput
-
         Returns
         -------
         idx_non_dom: list
@@ -245,10 +241,6 @@ class XOutput(Output):
     def get_xoutput_ref(self) -> Output | None:
         """Return the reference XOutput (or Output) either from xoutput_ref or output_list.
 
-        Parameters
-        ----------
-        self : XOutput
-            A XOutput object
         Returns
         -------
         xoutput_ref: XOutput
@@ -285,7 +277,6 @@ class XOutput(Output):
 
         Parameters
         ----------
-        self : XOutput
         x_symbol : str
             symbol of the ParamExplorer, the OptiObjective or the DataKeeper
         y_symbol : str
@@ -381,8 +372,6 @@ class XOutput(Output):
 
         Parameters
         ----------
-        self : XOutput
-            XOutput object
         x_symbol: str
             ParamExplorer or DataKeeper symbol
         y_symbol: str
@@ -488,7 +477,6 @@ class XOutput(Output):
 
         Parameters
         ----------
-        self : XOutput
         x_symbol : str
             symbol of the first objective function
         y_symbol: str
@@ -543,8 +531,6 @@ class XOutput(Output):
 
         Parameters
         ----------
-        self : XOutput
-            An XOutput object
         tab_level : int
             Number of tab ("    ") to add before each line
         detail_level : int

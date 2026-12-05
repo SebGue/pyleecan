@@ -43,8 +43,8 @@ class SlotMine(Slot):
   into the `Attributes` section of the class docstring, with the type, unit, default and limits: the documentation
   and the GUI (help texts, also in an executable) read the section (`tests/conventions/test_attributes_sections.py`
   checks that it is up to date).
-- **Docstrings** in numpy style: one line is enough; a section, when there is one, is complete and matches the
-  signature.
+- **Docstrings** in numpy style: one line is enough (the summary of a class is one line, its details in a
+  paragraph after it); a section, when there is one, is complete and matches the signature, without `self`.
 - **Registration**: add the class to the `__init__.py` of its package (the name of its module), so that
   `from pyleecan.slot import SlotMine` works and the files holding it load.
 - **Tests**: `tests/src_pyleecan/slot/test_slot_mine.py`; `tests/src_pyleecan/core/test_every_class.py` creates,

@@ -37,8 +37,6 @@ class NodeMat(PyleecanModel):
 
         Parameters
         ----------
-        self : NodeMat
-            an NodeMat object
         coordinate : ArrayLike
             The list of coordinates (length must match mesh dimension)
 
@@ -95,8 +93,6 @@ class NodeMat(PyleecanModel):
 
         Parameters
         ----------
-        self : NodeMat
-            an NodeMat object
         coordinate : Optional[np.ndarray]
             a node coordinate
 
@@ -125,8 +121,6 @@ class NodeMat(PyleecanModel):
 
         Parameters
         ----------
-        self : NodeMat
-            an NodeMat object
         coordinate : ndarray
             coordinate of the node
 

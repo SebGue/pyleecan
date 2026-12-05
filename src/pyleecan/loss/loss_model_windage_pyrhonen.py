@@ -29,8 +29,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         Parameters
         ----------
-        self: LossModelWindagePyrhonen
-            a LossModelWindagePyrhonen object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
         Tsta : float
@@ -103,8 +101,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         Parameters
         ----------
-        self: LossModelWindagePyrhonen
-            a LossModelWindagePyrhonen object
         Tsta : float
             Temperature of the stator [deg Celsius]
         Trot : float
@@ -177,8 +173,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         Parameters
         ----------
-        self: LossModelWindagePyrhonen
-            a LossModelWindagePyrhonen object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
@@ -252,8 +246,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         Parameters
         ----------
-        self: LossModelWindagePyrhonen
-            a LossModelWindagePyrhonen object
         output : Output
             Output of the simulation
 

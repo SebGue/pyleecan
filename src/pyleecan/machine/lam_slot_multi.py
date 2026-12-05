@@ -40,11 +40,6 @@ class LamSlotMulti(Lamination):
     def check(self) -> None:
         """Check that the Lamination object is correct.
 
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
-
         Returns
         -------
         None
@@ -80,11 +75,6 @@ class LamSlotMulti(Lamination):
     def comp_height_yoke(self) -> float:
         """Compute the yoke height.
 
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
-
         Returns
         -------
         Hy: float
@@ -98,11 +88,6 @@ class LamSlotMulti(Lamination):
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination.
-
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
 
         Returns
         -------
@@ -128,11 +113,6 @@ class LamSlotMulti(Lamination):
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Lamination, Ventilation, Slot).
 
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
-
         Returns
         -------
         S_dict: dict
@@ -152,11 +132,6 @@ class LamSlotMulti(Lamination):
     def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination.
 
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
-
         Returns
         -------
         p: int
@@ -171,8 +146,6 @@ class LamSlotMulti(Lamination):
 
         Parameters
         ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
         sym: int
             Number of symmetry
         is_bore : bool
@@ -211,11 +184,6 @@ class LamSlotMulti(Lamination):
     def get_Zs(self) -> int:
         """Return the number of Slot of the Lamination.
 
-        Parameters
-        ----------
-        self : LamSlotMulti
-            a LamSlotMulti object
-
         Returns
         -------
         Zs : int
@@ -231,8 +199,6 @@ class LamSlotMulti(Lamination):
 
         Parameters
         ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
         is_bore : bool
             True check if there are slots on the bore, else yoke
 
@@ -272,8 +238,6 @@ class LamSlotMulti(Lamination):
 
         Parameters
         ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object

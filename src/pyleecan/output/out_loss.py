@@ -63,8 +63,6 @@ class OutLoss(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLoss
-            an OutLoss object
         output : Output
             Output of the simulation holding the object
         """
@@ -114,8 +112,6 @@ class OutLoss(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLoss
-            an OutLoss object
         output : Output
             Output of the simulation holding the object
 
@@ -140,11 +136,6 @@ class OutLoss(PyleecanModel):
     def get_loss_overall(self) -> float:
         """Get overall loss by summing all losses in OutLoss.
 
-        Parameters
-        ----------
-        self : OutLoss
-            an OutLoss object
-
         Returns
         -------
         loss : float
@@ -165,8 +156,6 @@ class OutLoss(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLoss
-            an OutLoss object
         output : Output, optional
             Output of the simulation holding the object
 
@@ -242,8 +231,6 @@ class OutLoss(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLoss
-            An OutLoss object
         output : Output
             Output of the simulation holding the object
 
@@ -281,8 +268,6 @@ class OutLoss(PyleecanModel):
 
         Parameters
         ----------
-        self : OutLoss
-            An OutLoss object
         N0_array : ndarray
             speed array to use as X axis [rpm]
         save_path : str

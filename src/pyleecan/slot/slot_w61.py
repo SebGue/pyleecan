@@ -84,8 +84,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         lam : Lamination
             Lamination holding the slot
 
@@ -127,8 +125,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         Nrad : int
             Number of radial layer
         Ntan : int
@@ -210,8 +206,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -247,8 +241,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         lam : Lamination
             Lamination holding the slot
 
@@ -270,8 +262,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -295,8 +285,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -328,8 +316,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -366,8 +352,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -394,8 +378,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -426,8 +408,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            a SlotW61 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -518,8 +498,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -886,8 +864,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         lam : Lamination
             Lamination holding the slot
 
@@ -961,8 +937,6 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW61
-            A SlotW61 object
         lam : Lamination
             Lamination holding the slot
 

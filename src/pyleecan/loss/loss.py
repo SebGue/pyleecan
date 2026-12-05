@@ -58,8 +58,6 @@ class Loss(PyleecanModel):
 
         Parameters
         ----------
-        self : Loss
-            A Loss object
         axes_dict : dict
             Dict containing axes for loss calculation
         meshsol : MeshSolution
@@ -122,8 +120,6 @@ class Loss(PyleecanModel):
 
         Parameters
         ----------
-        self : Loss
-            a Loss object
         output : Output
             an Output object (to update)
         meshsol : MeshSolution
@@ -167,8 +163,6 @@ class Loss(PyleecanModel):
 
         Parameters
         ----------
-        self : Loss
-            A Loss model
         output : Output
             Output of the simulation
         """

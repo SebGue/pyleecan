@@ -49,13 +49,7 @@ class WVentOut(QGroupBox):
         # self.main_layout.addWidget(self)
 
     def comp_output(self):
-        """Update the Output group according to the current value.
-
-        Parameters
-        ----------
-        self : WVentOut
-            A WVentOut object
-        """
+        """Update the Output group according to the current value."""
 
         # Page of the ventilation: the first parent with a lamination
         parent: Any = self.parent()

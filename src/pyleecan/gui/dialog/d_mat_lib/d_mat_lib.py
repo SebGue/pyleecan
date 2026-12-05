@@ -30,8 +30,6 @@ class DMatLib(Ui_DMatLib, QDialog):
 
         Parameters
         ----------
-        self : DMatLib
-            a DMatLib object
         material_dict: dict
             Materials dictionary (library + machine)
         machine : Machine
@@ -99,13 +97,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.w_setup.saveNeededChanged.connect(self.update_material_edit_status)
 
     def delete_material(self):
-        """Delete the selected material from the Library.
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        """
+        """Delete the selected material from the Library."""
         current_mat, key, index = self.get_current_material()
 
         if self.is_lib_mat and is_library_file(current_mat.path):
@@ -227,8 +219,6 @@ class DMatLib(Ui_DMatLib, QDialog):
 
         Parameters
         ----------
-        self : DMatLib
-            A DMatLib object
         is_reference : bool
             False (default): return from edited matlib else from reference
 
@@ -267,8 +257,6 @@ class DMatLib(Ui_DMatLib, QDialog):
 
         Parameters
         ----------
-        self : DMatLib
-            A DMatLib object
         is_copy : bool
             True copy current material, else use empty material
         """
@@ -335,13 +323,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.materialListChanged.emit()
 
     def rename_material(self):
-        """Rename the selected material from the Library/Machine.
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        """
+        """Rename the selected material from the Library/Machine."""
 
         # Path have been updated in the widget
         old_path = self.w_setup.init_path
@@ -468,8 +450,6 @@ class DMatLib(Ui_DMatLib, QDialog):
 
         Parameters
         ----------
-        self : DMatLib
-            A DMatLib object
         index : int
             Row indew to select in the treeview (None use current)
         is_lib_mat : bool
@@ -515,13 +495,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.w_setup.set_material(material=material, is_save_needed=is_save_needed)
 
     def update_treeview_material(self):
-        """Update the list of Material with the current content of MatLib/Machine.
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        """
+        """Update the list of Material with the current content of MatLib/Machine."""
         material_dict = self.material_dict
 
         # Filter the material Library
@@ -569,8 +543,6 @@ class DMatLib(Ui_DMatLib, QDialog):
 
         Parameters
         ----------
-        self : DMatLib
-            A DMatLib object
         path : str
             Path of the material
 

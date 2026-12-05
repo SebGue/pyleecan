@@ -42,8 +42,6 @@ class WSlotCirc(Ui_WSlotCirc, SlotPage):
 
         Parameters
         ----------
-        self : WSlotCirc
-            A WSlotCirc object
         index : int
             Current index of the combobox
         """

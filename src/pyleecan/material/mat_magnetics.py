@@ -51,11 +51,6 @@ class MatMagnetics(PyleecanModel):
         """Return the B(H) curve of the material according to the Import object.
         If there is no B(H) curve linear data are computed from mur_lin.
 
-        Parameters
-        ----------
-        self : MatMagnetics
-            a MatMagnetics object
-
         Returns
         -------
         BH: numpy.ndarray
@@ -93,8 +88,6 @@ class MatMagnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : MatMagnetics
-            a MatMagnetics object
         T_op: float
             Material operational temperature [degC]
         T_ref: float
@@ -129,8 +122,6 @@ class MatMagnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : MatMagnetics
-            a MatMagnetics object
         T_op: float
             Material operational temperature [degC]
         T_ref: float
@@ -171,8 +162,6 @@ class MatMagnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : MatMagnetics
-            a MatMagnetics object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the gcf (Default value = None)
         grid : bool

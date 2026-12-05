@@ -13,9 +13,11 @@ if TYPE_CHECKING:
 
 
 class ElecLUTslip(Electrical):
-    """Electrical model of a SCIM from a look-up table: the outputs of Electrical, with the parameters of the
-    equivalent circuit taken from the table (magnetizing inductance function of the current, leakage inductances,
-    skin effect; the resistances at the temperatures of the model).
+    """Electrical model of a SCIM from a look-up table.
+
+    The outputs of Electrical, with the parameters of the equivalent circuit taken from the table (magnetizing
+    inductance function of the current, leakage inductances, skin effect; the resistances at the temperatures
+    of the model).
 
     Attributes
     ----------
@@ -30,8 +32,6 @@ class ElecLUTslip(Electrical):
 
         Parameters
         ----------
-        self : ElecLUTslip
-            an ElecLUTslip object
         eec : EEC
             Equivalent circuit of the output (EEC_SCIM), at the operating point and temperatures of the model
         machine : Machine

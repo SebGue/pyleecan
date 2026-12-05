@@ -24,8 +24,6 @@ class HoleMag(Hole):
 
         Parameters
         ----------
-        self : HoleMag
-            A HoleMag object
         index : int
             Index of the magnet to compute the surface
         lam : Lamination
@@ -49,8 +47,6 @@ class HoleMag(Hole):
 
         Parameters
         ----------
-        self : HoleMag
-            A HoleMag object
         lam : Lamination
             Lamination of the hole
 
@@ -74,8 +70,6 @@ class HoleMag(Hole):
 
         Parameters
         ----------
-        self : HoleMag
-            A HoleMag object
         lam : Lamination
             Lamination holding the hole
 
@@ -96,8 +90,6 @@ class HoleMag(Hole):
 
         Parameters
         ----------
-        self : HoleMag
-            A HoleMag object
         lam : Lamination
             Lamination of the hole
 
@@ -123,11 +115,6 @@ class HoleMag(Hole):
     def get_magnet_list(self) -> list:
         """Return the list of magnet (including None).
 
-        Parameters
-        ----------
-        self : HoleMag
-            A HoleMag object
-
         Returns
         -------
         magnet_list : list
@@ -148,11 +135,6 @@ class HoleMag(Hole):
     def has_magnet(self) -> bool:
         """Return if the Hole has magnet.
 
-        Parameters
-        ----------
-        self : HoleMag
-            A HoleMag object
-
         Returns
         -------
         has_magnet : bool
@@ -167,8 +149,6 @@ class HoleMag(Hole):
 
         Parameters
         ----------
-        self : HoleMag
-            A HoleMag object
         lam : Lamination
             Lamination of the hole
 

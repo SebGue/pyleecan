@@ -44,11 +44,6 @@ class ImportMatrixXls(ImportMatrix):
     ) -> np.ndarray | tuple[np.ndarray, dict]:
         """Return the object's matrix.
 
-        Parameters
-        ----------
-        self : ImportMatrixXls
-            an ImportMatrixXls object
-
         Returns
         -------
         matrix: ndarray
