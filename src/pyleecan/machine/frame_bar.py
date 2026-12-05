@@ -139,7 +139,7 @@ class FrameBar(Frame):
             # Rotate surface so bars are evenly distributed
             surf_list.append(deepcopy(surf_bar))
             bar_angle = 2 * np.pi / self.Nbar
-            for i in range(1, self.Nbar):
+            for _ in range(1, self.Nbar):
                 surf_bar.rotate(bar_angle)
                 surf_list.append(deepcopy(surf_bar))
 

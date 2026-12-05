@@ -101,7 +101,7 @@ def generate_executable(
         print("Removing " + join(PRJ_PATH, "Tutorials"))
         rmtree(join(PRJ_PATH, "Tutorials"))
         # Delete all .ui files
-        for root, dirs, files in os.walk(join(PRJ_PATH, "pyleecan", "GUI")):
+        for root, _, files in os.walk(join(PRJ_PATH, "pyleecan", "GUI")):
             for name in files:
                 if name[-3:] == ".ui":
                     print("Deleting " + join(root, name))
@@ -193,7 +193,7 @@ def generate_executable(
         )
         # Add direct import of the classes
         import_txt = "             hiddenimports=[\n"
-        for root, dirs, files in os.walk(class_path):
+        for root, _, files in os.walk(class_path):
             for name in files:
                 if name[-3:] == ".py" and "__init__" not in name:
                     path = join(root, name).replace("\\", "/")

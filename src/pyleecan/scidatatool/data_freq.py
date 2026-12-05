@@ -222,7 +222,7 @@ class DataFreq(DataND):
         from pyleecan.scidatatool.data_time import DataTime
 
         axes_str = []
-        for i, axis in enumerate(self.axes):
+        for axis in self.axes:
             if axis.is_components:
                 axis_str = axis.name + str(list(range(len(axis.values))))
             elif axis.name == "freqs":

@@ -704,7 +704,7 @@ class gmsh_pyleecan:
                         )
 
             else:
-                for s_key, s_data in gmsh_dict.items():
+                for s_data in gmsh_dict.values():
                     lloop = []
                     label_dict = decode_label(s_data["label"])
 
@@ -1200,7 +1200,7 @@ class gmsh_pyleecan:
             # Overwrite basic mesh dict with user one
             mesh_dict.update(user_mesh_dict)
             # Apply the number of element on each line of the surface
-            for ii, line in enumerate(tooth_surf.get_lines()):
+            for ii in range(len(tooth_surf.get_lines())):
                 factory.mesh.setTransfiniteCurve(
                     ii + 1, mesh_dict[str(ii)] + 1, "Progression"
                 )

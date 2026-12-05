@@ -989,7 +989,7 @@ class Machine(PyleecanModel):
         lab_0 = lam_0.get_label(is_add_id=is_add_id, machine=self)
 
         # Get pole pair number for all laminations
-        for i, lam in enumerate(lam_list):
+        for lam in lam_list:
             # Check that the pole pair number of lam is the same as the previous one
             if lam.get_pole_pair_number() != p:
                 raise Exception(

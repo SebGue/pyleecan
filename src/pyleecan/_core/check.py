@@ -177,7 +177,7 @@ def check_type(var_name, value, expect_type, type_value):
             )
         # Check type of value element (None or expected type)
         expect_type = expect_type[1:-1]
-        for key, element in value.items():
+        for element in value.values():
             if element is not None:
                 type_value = type(element).__name__
                 # Check if it's the expected type or None

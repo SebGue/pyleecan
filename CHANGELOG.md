@@ -315,6 +315,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   - `B011`, `B015`, `B017`, `B018`, `B020`: no `assert False`, no comparison or expression without effect (7 checks
     of the GUI tests had lost their `assert`), the exception expected by `pytest.raises` named, no loop variable
     overriding its iterable.
+  - `B007`: no loop variable left unused (one was a bug: the centers of `VentilationPolar`, see the bug fixes).
   - `B904`: an error raised while handling another one keeps it as its cause (`raise ... from error`: the traceback
     shows the original error, not "During handling of the above exception, another exception occurred").
   - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.
@@ -465,6 +466,8 @@ Files and configuration:
 
 Machine, slots and windings:
 
+- `VentilationPolar.get_center`: the same wrong point for every duct (the radius `H0` added to an offset, the index of
+  the duct missing); now the middle of each duct, where `build_geometry` places it.
 - Plots of the machines, laminations, slots, holes (and the GUI): the equal aspect keeps the limits of the
   plot (`set_aspect("equal", adjustable="box")`); matplotlib ignored the y limits with a warning ("Ignoring
   fixed y limits to fulfill fixed data aspect").

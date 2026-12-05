@@ -225,7 +225,7 @@ class RefSegmentP1(RefElement):
         values = np.zeros([points.shape[0], 1, nb_func], dtype=float)
         # the "1" dimension is important for scalar product calculations
 
-        for i, (x, y) in enumerate(points[:, :2]):
+        for i, x in enumerate(points[:, 0]):
             if (x >= -1) and (x <= 1):
                 values[i, 0, 0] = (1 - 1 * x) / 2
                 values[i, 0, 1] = (x + 1) / 2

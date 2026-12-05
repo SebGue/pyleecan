@@ -419,7 +419,7 @@ class DataND(Data):
             data_index = [0] * len(data_list)
             for axis in axes.keys():
                 common_axis_values[axis] = axes[axis]
-                for i, data in enumerate(data_list):
+                for i in range(len(data_list)):
                     common_axis_values[axis] = get_common_base(
                         common_axis_values[axis], data_axis_values[i][axis]
                     )
@@ -429,7 +429,7 @@ class DataND(Data):
                         values, axes[axis], common_axis_values[axis], index
                     )
                     index += 1
-                for i, data in enumerate(data_list):
+                for i in range(len(data_list)):
                     if len(data_axis_values[i][axis]) > 1:
                         data_values[i] = get_interpolation(
                             data_values[i],
@@ -495,7 +495,7 @@ class DataND(Data):
             data_index = [0] * len(data_list)
             for axis in axes.keys():
                 common_axis_values[axis] = axes[axis]
-                for i, data in enumerate(data_list):
+                for i in range(len(data_list)):
                     common_axis_values[axis] = get_common_base(
                         common_axis_values[axis], data_axis_values[i][axis]
                     )
@@ -505,7 +505,7 @@ class DataND(Data):
                         values, axes[axis], common_axis_values[axis], index
                     )
                     index += 1
-                for i, data in enumerate(data_list):
+                for i in range(len(data_list)):
                     if len(data_axis_values[i][axis]) > 1:
                         data_values[i] = get_interpolation(
                             data_values[i],
@@ -571,7 +571,7 @@ class DataND(Data):
             data_index = [0] * len(data_list)
             for axis in axes.keys():
                 common_axis_values[axis] = axes[axis]
-                for i, data in enumerate(data_list):
+                for i in range(len(data_list)):
                     common_axis_values[axis] = get_common_base(
                         common_axis_values[axis], data_axis_values[i][axis]
                     )
@@ -581,7 +581,7 @@ class DataND(Data):
                         values, axes[axis], common_axis_values[axis], index
                     )
                     index += 1
-                for i, data in enumerate(data_list):
+                for i in range(len(data_list)):
                     if len(data_axis_values[i][axis]) > 1:
                         data_values[i] = get_interpolation(
                             data_values[i],
@@ -1431,7 +1431,7 @@ class DataND(Data):
             index_speed = None
             index_order = None
             args_freqs = ["freqs", "frequency", "time"]
-            for i, axis in enumerate(self.axes):  # Find frequency axis
+            for axis in self.axes:  # Find frequency axis
                 if axis.name in args_freqs:
                     freq_name = axis.name
             if freq_name is not None:
@@ -1462,7 +1462,7 @@ class DataND(Data):
                     )  # Then sum on freqs axis
             else:  # Try speed/order
                 is_match = 0
-                for i, axis in enumerate(self.axes):  # Find frequency axis
+                for axis in self.axes:  # Find frequency axis
                     if axis.name == "speed":
                         is_match += 1
                         arg_speed = "speed"

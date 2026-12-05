@@ -195,7 +195,7 @@ def test_SlotMulti_sym(tmp_path):
 
     # Reference slot are duplicated to get 4 of each in alternance
     slot_list = list()
-    for ii in range(Zs // 2):
+    for _ in range(Zs // 2):
         slot_list.append(SlotW10.from_object(Slot1))
         slot_list.append(SlotW22.from_object(Slot2))
     rotor.slot_list = slot_list
@@ -298,7 +298,7 @@ def test_SlotMulti_rotor(tmp_path):
 
     # Reference slot are duplicated to get 5 of each in alternance
     slot_list = list()
-    for ii in range(5):
+    for _ in range(5):
         slot_list.append(SlotW10.from_object(Slot1))
         slot_list.append(SlotW22.from_object(Slot2))
 
@@ -336,7 +336,7 @@ def test_SlotMulti_stator(tmp_path):
 
     # Reference slot are duplicated to get 5 of each in alternance
     slot_list = list()
-    for ii in range(5):
+    for _ in range(5):
         slot_list.append(SlotW10.from_object(Slot1))
         slot_list.append(SlotW22.from_object(Slot2))
 

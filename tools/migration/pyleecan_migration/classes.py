@@ -824,7 +824,7 @@ class ClassConverter:
         """Add the user classes to the migration map."""
         self.map.imports = dict(self.map.imports)
         self.map.classes = dict(self.map.classes)
-        for name, legacy in self.legacy.items():
+        for name in self.legacy:
             new, module = self.names[name], self.module(name)
             self.map.mothers[new] = self.mothers(name)
             self.map.class_package[new] = module
@@ -843,7 +843,7 @@ class ClassConverter:
                 "renamed": {p: p.lstrip("_") for p in parameters if p[0] == "_"},
                 "removed": [],
             }
-        for name, legacy in self.legacy.items():
+        for name in self.legacy:
             for method, path in self.files[name].items():
                 parts = [*method_package(path), path.stem]
                 if path.stem == "__init__":

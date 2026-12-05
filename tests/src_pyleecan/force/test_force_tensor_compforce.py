@@ -137,7 +137,7 @@ def test_comp_normal_to_edge(tmp_path):
         ].nb_node_per_element  # Number of nodes per element
 
         # Loop on element (elt)
-        for elt_indice, elt_number in enumerate(indice):
+        for elt_number in indice:
             element_coordinate = mesh.get_element_coordinate(elt_number)[
                 key
             ]  # elt nodes coordonates

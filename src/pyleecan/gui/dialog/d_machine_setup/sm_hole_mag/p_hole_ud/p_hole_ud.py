@@ -84,7 +84,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
         self.w_mat_dict = dict()
         # Update Magnet materials
         magnet_dict = self.hole.magnet_dict
-        for key, mag in magnet_dict.items():
+        for key in magnet_dict:
             index = key.split("_")[-1]
             # Add widget
             self.w_mat_dict[key] = WMatSelect(self.g_mat)

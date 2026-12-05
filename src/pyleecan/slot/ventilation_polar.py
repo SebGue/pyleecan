@@ -200,15 +200,12 @@ class VentilationPolar(Hole):
 
         """
 
-        Zc_list = []
-
-        for ii in range(self.Zh):
-            Zc = self.H0 + (self.D0 / 2.0) * np.exp(1j * self.Alpha0) * np.exp(
-                1j * 2 * np.pi / self.Zh
-            )
-            Zc_list.append(Zc)
-
-        return Zc_list
+        # The middle of each duct, as build_geometry places them: radius H0 + D0 / 2, one every 2*pi/Zh
+        radius = self.H0 + self.D0 / 2.0
+        return [
+            radius * np.exp(1j * (self.Alpha0 + 2 * np.pi * ii / self.Zh))
+            for ii in range(self.Zh)
+        ]
 
     def plot_schematics(
         self,

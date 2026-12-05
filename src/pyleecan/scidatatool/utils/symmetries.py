@@ -54,7 +54,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
     """
     values_new = values
     if "period" in symmetries.keys():
-        for i in range(symmetries["period"] - 1):
+        for _ in range(symmetries["period"] - 1):
             if len(values) == 1:
                 if "delta" in symmetries.keys():
                     values_new = np.append(
@@ -70,7 +70,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
                     )
                 )
     elif "antiperiod" in symmetries.keys():
-        for i in range(symmetries["antiperiod"] - 1):
+        for _ in range(symmetries["antiperiod"] - 1):
             if len(values) == 1:
                 if "delta" in symmetries.keys():
                     values_new = np.append(

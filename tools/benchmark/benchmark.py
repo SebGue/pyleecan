@@ -413,7 +413,7 @@ CASES = {
 
 
 def show(value):
-    for unit, factor in (("s", 1), ("ms", 1e3), ("us", 1e6)):
+    for unit, factor in (("s", 1), ("ms", 1e3), ("us", 1e6)):  # noqa: B007 (unit used after the loop)
         if value * factor >= 1:
             break
     return f"{value * factor:.3g} {unit}"

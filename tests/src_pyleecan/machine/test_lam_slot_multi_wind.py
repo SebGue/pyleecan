@@ -38,7 +38,7 @@ def test_LamSlotMultiWind(tmp_path, is_show_fig=False):
 
     # Slots are duplicated to get 6 of each in alternance
     slot_list = list()
-    for ii in range(6):
+    for _ in range(6):
         slot_list.append(SlotW22.from_object(Slot1))
         slot_list.append(SlotW22.from_object(Slot2))
 

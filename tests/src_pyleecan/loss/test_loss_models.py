@@ -136,7 +136,7 @@ def test_comp_core_loss_freq_time():
 
     time = Time.get_values()
 
-    for f, B, phase in zip(freqs_0, B_amp, B_phase):
+    for f, B in zip(freqs_0, B_amp):
         if f == 0:
             coeff = 1
         else:

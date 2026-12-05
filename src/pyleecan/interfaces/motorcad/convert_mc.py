@@ -3452,7 +3452,7 @@ class ConvertMC(Convert):
                 ]
 
         # Duplication of the sets
-        for duct_id in range(number_duct):
+        for _ in range(number_duct):
             axial_vent.append(Ventilation_class())
 
         get_logger(self).info(
@@ -3572,12 +3572,12 @@ class ConvertMC(Convert):
         # possibility to have many set for the same Hole
         elif hole_type == "Interior_VSimple":
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
-            for hole_id in range(number_hole):
+            for _ in range(number_hole):
                 machine.rotor.hole.append(incomplete_object(HoleM60))
 
         elif hole_type == "Interior_VShape":
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
-            for hole_id in range(number_hole):
+            for _ in range(number_hole):
                 machine.rotor.hole.append(HoleM57())
                 get_logger(self).warning(
                     "HoleM57 : Approximation check the settings for HoleM57"
@@ -3585,7 +3585,7 @@ class ConvertMC(Convert):
 
         elif hole_type == "Interior_UShape":
             number_hole = self.other_dict["[Dimensions]"]["Magnet_Layers"]
-            for hole_id in range(number_hole):
+            for _ in range(number_hole):
                 machine.rotor.hole.append(incomplete_object(HoleM61))
 
         else:

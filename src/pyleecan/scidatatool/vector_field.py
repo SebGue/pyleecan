@@ -2048,7 +2048,7 @@ class VectorField(PyleecanModel):
             # Call the plot on each component
             if component_list is None:  # default: extract all components
                 component_list = list(self.components)
-            for i, comp in enumerate(component_list):
+            for comp in component_list:
                 # (fig, axes, patch_leg, label_leg) = init_fig(None, shape="rectangle")
 
                 if save_path is not None and len(component_list) > 1:
@@ -2379,7 +2379,7 @@ class VectorField(PyleecanModel):
             # Call the plot on each component
             if component_list is None:  # default: extract all components
                 component_list = list(self.components)
-            for i, comp in enumerate(component_list):
+            for comp in component_list:
                 # (fig, axes, patch_leg, label_leg) = init_fig(None, shape="rectangle")
 
                 if save_path is not None and len(component_list) > 1:
@@ -2537,7 +2537,7 @@ class VectorField(PyleecanModel):
         # Call the plot on each component
         if component_list is None:  # default: extract all components
             component_list = list(self.components)
-        for i, comp in enumerate(component_list):
+        for comp in component_list:
             if save_path is not None and len(component_list) > 1:
                 save_path_comp = (
                     save_path.split(".")[0] + "_" + comp + "." + save_path.split(".")[1]

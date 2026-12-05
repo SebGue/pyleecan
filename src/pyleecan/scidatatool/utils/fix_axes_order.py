@@ -8,7 +8,7 @@ from pyleecan.scidatatool.plot import fft_dict, ifft_dict
 def fix_axes_order(axes_list, args):
     """Put args in same order as axes_list."""
     indices = []
-    for j, arg in enumerate(args):
+    for arg in args:
         for i, axis in enumerate(axes_list):
             if (
                 axis in arg

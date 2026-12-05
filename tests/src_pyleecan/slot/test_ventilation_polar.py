@@ -36,3 +36,16 @@ class Test_VentilationPolar(object):
         b = Hole.comp_surface(vent, lam=lam)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < 1e-4, msg
+
+    def test_get_center(self, vent, lam):
+        """One center per duct, in the middle of its surface (v1 gave Zh times the same wrong point)."""
+        from numpy import abs as np_abs, angle
+
+        centers = vent.get_center()
+        assert len(centers) == 8
+        for ii, center in enumerate(centers):
+            assert np_abs(center) == pytest.approx(0.08 + 0.01 / 2)
+            assert angle(center) % (2 * pi) == pytest.approx((pi / 8 + ii * 2 * pi / 8) % (2 * pi))
+        # The first duct of build_geometry (the others are its rotations)
+        (surface,) = vent.build_geometry(lam=lam)
+        assert centers[0] == pytest.approx(surface.point_ref)

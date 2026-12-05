@@ -68,7 +68,7 @@ def test_FEMM_Loss_Prius():
 
     xout = simu.run()
 
-    for i, out in enumerate(xout):
+    for out in xout:
         # if not exists(
         #     "C:\Users\LAP10\Documents\Loss\plot_B_mesh\Id={OP_MATRIX[i,1]}, Iq={OP_MATRIX[i,2]}.gif"
         # ):

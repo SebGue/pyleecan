@@ -153,7 +153,7 @@ class TreeEditModel(QAbstractItemModel):
         if isinstance(ref_obj, (list, dict)):
             nb_not_tree = 0
             iter = enumerate(ref_obj) if isinstance(ref_obj, list) else ref_obj.items()
-            for ii, iter_item in iter:
+            for _, iter_item in iter:
                 if self.is_not_tree_type(iter_item, type(iter_item).__name__):
                     nb_not_tree += 1
             return True if len(ref_obj) - nb_not_tree == item.childCount() else False

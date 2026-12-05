@@ -105,7 +105,7 @@ class Data(PyleecanModel):
         open_writer: Any = imageio.get_writer
         with open_writer(os.path.join(save_path, file_name), mode="I") as writer:
             if isinstance(data_list, list):
-                for i, data in enumerate(data_list):
+                for data in data_list:
                     if isinstance(data, VectorField):
                         if component_list is None:  # default: extract all components
                             component_list = list(data.components)
