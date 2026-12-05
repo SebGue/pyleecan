@@ -9,6 +9,7 @@ from contextvars import ContextVar
 from logging import getLogger
 
 import numpy as np
+from packaging.version import Version
 
 from pyleecan._core.errors import RetroCompatibilityError
 from pyleecan._core.io.encoding import object_data
@@ -696,29 +697,14 @@ def is_before_version(ref_version: str, check_version: str) -> bool:
     ref_version : str
         Reference version to compare with ("1.2.3" for instance)
     check_version : str
-        Version to check if before reference ("1.3.4" for instance)
+        Version to check if before reference ("1.3.4", "2.0.0a1" for instance)
 
     Returns
     -------
     is_before : bool
-        True if check_version is before ref_version
+        True if check_version is before ref_version (PEP 440: a pre-release is before its release)
     """
-    if ref_version == check_version:
-        return False
-
-    ref_list = [int(val) for val in ref_version.split(".")]
-    check_list = [int(val) for val in check_version.split(".")]
-
-    for ii in range(len(check_list)):
-        if len(ref_list) < ii + 1:
-            return False
-        if ref_list[ii] > check_list[ii]:
-            return True
-        elif ref_list[ii] < check_list[ii]:
-            return False
-
-    # Case 2.1.14.2 vs 2.1.14
-    return len(ref_list) > len(check_list)
+    return Version(check_version) < Version(ref_version)
 
 
 # Match object type with compatibility change version

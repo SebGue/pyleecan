@@ -1,18 +1,10 @@
 # <img alt="Pyleecan" src="src/pyleecan/gui/resources/images/icon/pyleecan_64.png" height="24"> PYLEECAN
 
-[![PyPI version](https://badge.fury.io/py/pyleecan.svg)](https://badge.fury.io/py/pyleecan)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-## ⚠️ Maintenance Notice ⚠️
-
-**Pyleecan is undergoing some maintenance.**
-
-The ~~[pyleecan.org](https://pyleecan.org)~~ website is currently unavailable. We are in the process of migrating and reorganizing the project documentation, which will be made available at a new location in the near future.
-
-**This is not the end of the Pyleecan project.** Once the migration is complete, Pyleecan will continue to be actively maintained and further developed. We are using this transition as an opportunity to improve the project infrastructure, documentation, and long-term maintainability.
-
-We appreciate your patience and understanding during this transition. Further information about the new documentation location and the next steps for the project will be announced here soon.
+**Version 2.0.0 (pre-release, 2.0.0a1).** Pyleecan 2 is not released yet: its changes compared with v1.5.2 are in
+the [CHANGELOG](CHANGELOG.md), and v1 code can be migrated with the tool of [tools/migration](tools/migration).
 
 ## Presentation
 PYLEECAN project provides a **user-friendly, unified, flexible simulation framework for the multiphysic design and optimization of electrical machines and drives**.
@@ -104,11 +96,13 @@ The commands are the same on the three systems.
 
 #### Use pyleecan in a project
 
+Until its release, pyleecan 2 is installed from its repository; `<repository>` is its URL, to be defined.
+
 ```
 uv init my_study
 cd my_study
-uv add "git+https://github.com/Eomys/pyleecan"               # pyleecan 2, from the repository until its release
-uv add "git+https://github.com/Eomys/pyleecan" --extra all   # or: with the optional models
+uv add "git+<repository>"                # pyleecan 2
+uv add "git+<repository>" --extra all    # or: with the optional models
 ```
 
 Optional parts (`--extra`): `gmsh` (mesh), `optimization` (deap, pymoo, smt), `omp` (scikit-learn), `all`. uv
@@ -126,7 +120,7 @@ Run it with `uv run python main.py`; the graphical interface with `uv run pyleec
 #### Develop pyleecan
 
 ```
-git clone https://github.com/Eomys/pyleecan
+git clone <repository>                                                       # URL to be defined (see above)
 cd pyleecan
 uv sync --all-extras                                                         # Environment in .venv, with the test tools
 uv run pytest -m "not slow and not very_slow and not femm and not elmer"    # Fast tests, as the CI
@@ -186,16 +180,13 @@ migrate v1 code, the `pyleecan-migrate` tool of [tools/migration](tools/migratio
 - Star of Slot Winding (with [swat-em](https://swat-em.readthedocs.io/en/latest/)) and User Defined Winding
 - Generic Geometry modeler to draw complex machines in the software coupled with PYLEECAN
 - Notches (Yoke and Bore) / Uneven Bore or Yoke shape (compatible with slot/notches) / Machine with more than 2 laminations
-Examples can be found in the ~~[gallery](https://pyleecan.org/gallery.html)~~.
 
 If you are interested by a topology or a specific model, you can [open an issue](https://github.com/Eomys/pyleecan/issues) or a [discussion](https://github.com/Eomys/pyleecan/discussions) on this Github repository to talk about it. We will gladly explain how to develop it yourself or we will add it to the development list. We are always looking for experimental data and model validation based on the last scientific research work. 
 Even if you don't have time to work on pyleecan, sharing your expertise will be valued by the community. 
 
-## RoadMap
-The mid/long term roadmap of the project is detailed [here](https://github.com/Eomys/pyleecan/issues/214)
-
 ## Documentation / Website
-All the information on the project are available at ~~[www.pyleecan.org](http://www.pyleecan.org)~~. In particular, the ~~[media page](https://pyleecan.org/media.html)~~ gathers the publications, video and screenshots of the project.
+Website and documentation: to be defined. Meanwhile the documentation can be built from [docs](docs) (see
+[docs/developer/setup.md](docs/developer/setup.md)), and the [tutorials](tutorials) show the main features.
 
 ## Contact
 You can contact us:
@@ -203,6 +194,5 @@ You can contact us:
 * By sending an email at pyleecan(at)framalistes.org that redirect to all the maintainers.
 
 You can follow us:
-* On our ~~[newsletter](https://pyleecan.org/)~~
 * On [GFC youtube channel](https://www.youtube.com/channel/UCfp83IQbz9znqsU28keMjZw) (with webinars and tutorials video)
 * On [GFC Linkedin page](https://www.linkedin.com/company/greenforgecoop/)

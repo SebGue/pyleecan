@@ -1,6 +1,6 @@
 [project]
 name = "pyleecan"
-version = "1.5.2"
+version = "2.0.0a1"
 description = "Python Library for Electrical Engineering Computational Analysis"
 readme = "README.md"
 authors = [
@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
@@ -26,6 +27,7 @@ dependencies = [
     "numpy>=2",
     "openpyxl>=3.1.5",
     "orjson>=3.11",
+    "packaging>=24",
     "pandas>=1.0.3",
     "pydantic>=2.12",
     "pyfemm>=0.1.3",

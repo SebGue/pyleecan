@@ -3679,7 +3679,7 @@ wheels = [
 
 [[package]]
 name = "pyleecan"
-version = "1.5.2"
+version = "2.0.0a1"
 source = { editable = "." }
 dependencies = [
     { name = "ezdxf" },
@@ -3690,6 +3690,7 @@ dependencies = [
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "openpyxl" },
     { name = "orjson" },
+    { name = "packaging" },
     { name = "pandas" },
     { name = "pydantic" },
     { name = "pyfemm" },
@@ -3763,6 +3764,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=2" },
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "orjson", specifier = ">=3.11" },
+    { name = "packaging", specifier = ">=24" },
     { name = "pandas", specifier = ">=1.0.3" },
     { name = "pydantic", specifier = ">=2.12" },
     { name = "pyfemm", specifier = ">=0.1.3" },

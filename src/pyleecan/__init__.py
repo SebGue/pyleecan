@@ -3,7 +3,7 @@ from pyleecan._core.config.paths import PACKAGE_NAME as PACKAGE_NAME
 from pyleecan._core.config.paths import USER_DIR as USER_DIR
 from pyleecan._core.v1_imports import install
 
-__version__ = "1.5.2"
+__version__ = "2.0.0a1"
 
 init_default_log()
 install()  # Errors of the v1 imports

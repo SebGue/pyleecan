@@ -364,6 +364,21 @@ def test_before_version():
     assert not is_before_version("1.2.3", "1.2.3")
     assert not is_before_version("1.2.3", "1.2.3.2")
     assert is_before_version("1.2.3.2", "1.2.3")
+    # Pre-releases of v2 (PEP 440): after v1, before their release
+    assert not is_before_version("1.5.2", "2.0.0a1")
+    assert is_before_version("2.0.0", "2.0.0a1")
+    assert is_before_version("2.0.0rc1", "2.0.0b2")
+
+
+def test_load_file_of_this_version(tmp_path):
+    """A file saved by this version (a pre-release included) loads again."""
+    from pyleecan import __version__, load
+    from pyleecan.slot.slot_w11 import SlotW11
+
+    slot = SlotW11(Zs=12, W0=0.01, W1=0.02, W2=0.02, H0=0.001, H1=0.001, H2=0.02, R1=0.001)
+    slot.save(tmp_path / "slot.json")
+    assert __version__ in (tmp_path / "slot.json").read_text()
+    assert load(tmp_path / "slot.json") == slot
 
 
 if __name__ == "__main__":
