@@ -138,7 +138,8 @@ migrate v1 code, the `pyleecan-migrate` tool of [tools/migration](tools/migratio
 
 1. **Open the folder** of your project or of the clone: `code .` in the terminal, or File > Open Folder.
 2. **Install the extensions**: VS Code proposes the ones recommended by the repository (`.vscode/extensions.json`:
-   Ruff, ty, Python); otherwise type `@recommended` in the Extensions view. For your own project, install them by name.
+   Ruff, ty, Python, and marimo for the notebooks of the tutorials, opened as notebooks in the editor); otherwise type
+   `@recommended` in the Extensions view. For your own project, install them by name.
 3. **Select the Python of the project**: Ctrl+Shift+P (Cmd+Shift+P on macOS) > "Python: Select Interpreter" > the one
    of `.venv` (created by `uv sync` or `uv add`).
 4. **Settings** (yours, not committed: Ctrl+Shift+P > "Preferences: Open User Settings (JSON)", or

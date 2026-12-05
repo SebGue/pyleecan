@@ -3,6 +3,7 @@
     "recommendations": [
         "charliermarsh.ruff", // Lint and format (pyproject.toml)
         "astral-sh.ty", // Types (pyproject.toml)
-        "ms-python.python" // Python, with Pylance for the hovers, completion and navigation
+        "ms-python.python", // Python, with Pylance for the hovers, completion and navigation
+        "marimo-team.vscode-marimo" // marimo notebooks of the tutorials (tutorials/*.py) in the editor
     ]
 }
