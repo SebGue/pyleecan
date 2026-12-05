@@ -56,14 +56,16 @@ jobs:
         with:
           qt: false
       - run: uv sync --locked --all-extras --python ${{ matrix.python }}
-      - name: Tests
+      - name: Tests (with the coverage floor of pyproject.toml on Ubuntu, Python 3.14)
+        env:
+          COVERAGE: ${{ matrix.os == 'ubuntu-latest' && matrix.python == '3.14' && '--cov=pyleecan --cov-report=term:skip-covered' || '' }}
         run: |
           set -o pipefail
-          uv run --no-sync pytest -m "not slow and not very_slow and not femm and not elmer" --timeout=120 --tb=line -rfE -q 2>&1 | tee tests.log
+          uv run --no-sync pytest -m "not slow and not very_slow and not femm and not elmer" $COVERAGE --timeout=120 --tb=line -rfE -q 2>&1 | tee tests.log
       - name: Failures in the summary of the run
         if: failure()
         run: |
-          text=$(grep -aE "^(FAILED|ERROR) |passed|failed|[Ff]atal|Timeout|^  File .*(tests|pyleecan)" tests.log | cut -c1-200 | tail -n 60 || true)
+          text=$(grep -aE "^(FAILED|ERROR) |passed|failed|[Ff]atal|Timeout|^  File .*(tests|pyleecan)|^TOTAL|Required test coverage" tests.log | cut -c1-200 | tail -n 60 || true)
           echo "$text" >> "$GITHUB_STEP_SUMMARY"
           text="${text//'%'/'%25'}"; text="${text//$'\r'/}"; text="${text//$'\n'/'%0A'}"
           echo "::error title=Failed tests::$text"

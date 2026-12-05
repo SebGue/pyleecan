@@ -179,6 +179,10 @@ markers = [
 source = ["pyleecan"]
 omit = ["*/gui/resources/*", "*/ui_*.py"]
 
+[tool.coverage.report]
+# Floor of the fast tests (74 % on 2026-12-05), checked by the CI (Ubuntu, Python 3.14); raised with the coverage
+fail_under = 72
+
 [tool.tox]
 requires = ["tox>=4.21", "tox-uv>=1.11"]
 env_list = ["3.11", "3.12", "3.13", "3.14"]

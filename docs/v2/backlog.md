@@ -231,8 +231,6 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
   - Not planned: `PTH` (pathlib, 1100, churn without bugs), complexity (`PLR09xx`), `E501` (the formatter handles
     the code; long docstrings), `ERA001` (1871 blocks of commented code: removed package by package with the
     cleanup of Steps 16 and 17).
-- [ ] Coverage floor: `fail_under` of `[tool.coverage.report]` a little below the 80 % measured
-      (`docs/v2/coverage.md`), raised with the coverage.
 
 ## Release
 

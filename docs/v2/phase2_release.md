@@ -695,7 +695,7 @@ package; numpydoc without `self`; class summaries on one line). Left, details an
 - [x] pre-commit hooks in step with the dev group (2026-12-05): ruff of `uv.lock` in pre-commit and the CI (tested),
       `check-toml`, `check-yaml`, `check-merge-conflict`, `end-of-file-fixer` (its fixes in a commit of
       `.git-blame-ignore-revs`), the convention tests in the manual stage.
-- [ ] Coverage floor (`fail_under`).
+- [x] Coverage floor (2026-12-05): `fail_under = 72` (fast tests: 74 %), checked by the CI on Ubuntu, Python 3.14.
 - [x] Public API recorded by a test (`tests/data/public_api.txt`, `tools/api/public_api.py`), semantic versioning
       on it, deprecation (`_core/deprecation.py`) for at least one minor version, removal at the next major version;
       the policy in `docs/developer/api_policy.md` (2026-12-05).
