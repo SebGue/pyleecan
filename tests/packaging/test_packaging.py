@@ -228,6 +228,15 @@ def test_metadata():
     assert project["keywords"]
 
 
+def test_citation():
+    """CITATION.cff gives the version of the project (its schema: cffconvert in the CI)."""
+    import re
+
+    text = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    (version,) = re.findall(r'^version: "([^"]+)"$', text, re.MULTILINE)
+    assert version == PROJECT["project"]["version"]
+
+
 def test_version():
     import pyleecan
 

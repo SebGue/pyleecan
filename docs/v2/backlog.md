@@ -261,9 +261,8 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
       environment `pypi`), the environment `pypi` on GitHub, the repository enabled on Zenodo; a first pre-release
       tag (`v2.0.0a1`) to try the workflow; the private reports of vulnerabilities enabled (Settings, Security:
       `SECURITY.md` points to them).
-- [ ] `CITATION.cff` at the root (phase2_release.md Step 9): the citation of the release (GitHub button, Zenodo DOI),
-      validated by `cffconvert`, its version tested equal to the one of `pyproject.toml`; authors and ORCID to ask the
-      maintainer.
+- [ ] `CITATION.cff` (written 2026-12-05): the authors (today "Pyleecan Developers") with their ORCID, and the DOI of the
+      reference article (Bonneel et al., ICEM 2020, from the v1 tutorial), to ask the maintainer.
 - [ ] Tutorials rewritten for v2 (outdated, written for v1; the webinar notebooks use classes removed in v1 already).
 - [ ] User documentation and release note, with the public imports; say that a file with a function given by its
       source runs it when it is loaded (as in v1).

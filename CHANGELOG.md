@@ -419,6 +419,8 @@ v2 is faster.
   entries of v1 removed).
 - **FEMM commands of pyfemm** (official): the 610 copied wrappers of the handler are replaced by the
   functions of pyfemm, sending through the connection of each handler (`femm_handler.py`: 2800 -> 230 lines).
+- **Citation**: `CITATION.cff` (the "Cite this repository" button of GitHub, the DOI of Zenodo at each release),
+  validated by the CI, its version tested equal to the one of the package.
 - **Contributors**: `CONTRIBUTING.md` (bug reports, changes, tests, CHANGELOG, AI agents), issue forms for the bugs
   and the features, template of pull request (test, CHANGELOG, public API), `SECURITY.md` (private report of a
   vulnerability; a file loaded can run a function it holds).

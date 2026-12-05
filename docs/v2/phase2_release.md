@@ -281,7 +281,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
       request); short, it points to the developer guide (`docs/developer/`: setup with `uv`, tests, conventions,
       writing a class) and says how to report a bug, propose a change (branch, tests, CHANGELOG entry, CI green)
       and use an AI agent (`CLAUDE.md`).
-- [ ] `CITATION.cff` at the root (decided 2026-12-05): "Cite this repository" button of GitHub, read by Zenodo for
+- [x] `CITATION.cff` at the root (decided and written 2026-12-05; authors, ORCID and DOI left: backlog): "Cite this repository" button of GitHub, read by Zenodo for
       the DOI of each release; title, version and date of the release, license, repository, authors (names and
       ORCID to ask the maintainer), the reference article of pyleecan as `preferred-citation`. Checked by
       `cffconvert --validate` (a test or the CI), the version kept equal to the one of `pyproject.toml` (test).

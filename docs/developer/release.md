@@ -5,7 +5,8 @@ package on PyPI, then makes the GitHub release, which Zenodo archives.
 
 ## Steps
 
-1. The version in `pyproject.toml` (`version = "2.1.0"`, PEP 440; `2.1.0rc1` for a pre-release), then `uv lock`.
+1. The version in `pyproject.toml` (`version = "2.1.0"`, PEP 440; `2.1.0rc1` for a pre-release), then `uv lock`;
+   the same version in `CITATION.cff` (tested), with `date-released` for a release.
 2. The section of the version in `CHANGELOG.md` dated: `## [2.1.0] - 2027-03-01` (a pre-release may keep
    `Unreleased`; it takes the section of its release).
 3. The public API recorded again if it changed (see [API policy](api_policy.md)), the CI green on the commit.
