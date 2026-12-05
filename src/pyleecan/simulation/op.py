@@ -37,34 +37,16 @@ class OP(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
         def get_N0(self, *args: Any, **kwargs: Any) -> float: ...
 
-        @property
-        def Id_ref(self) -> Any: ...
-        @Id_ref.setter
-        def Id_ref(self, value: Any) -> None: ...
-
-        @property
-        def Iq_ref(self) -> Any: ...
-        @Iq_ref.setter
-        def Iq_ref(self, value: Any) -> None: ...
-
-        @property
-        def Ud_ref(self) -> Any: ...
-        @Ud_ref.setter
-        def Ud_ref(self, value: Any) -> None: ...
-
-        @property
-        def Uq_ref(self) -> Any: ...
-        @Uq_ref.setter
-        def Uq_ref(self, value: Any) -> None: ...
-
-        @property
-        def If_ref(self) -> Any: ...
-        @If_ref.setter
-        def If_ref(self, value: Any) -> None: ...
+        Id_ref: Any = Field(init=False)
+        Iq_ref: Any = Field(init=False)
+        Ud_ref: Any = Field(init=False)
+        Uq_ref: Any = Field(init=False)
+        If_ref: Any = Field(init=False)
 
         def get_felec(self, *args: Any, **kwargs: Any) -> float: ...
 

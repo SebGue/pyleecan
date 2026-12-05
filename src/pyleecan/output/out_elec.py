@@ -201,6 +201,7 @@ class OutElec(PyleecanModel):
             phase_label = "phase_" + data_dict["lam_label"]
             Phase = axes_dict[phase_label].model_copy(deep=True)
 
+            is_aper = False  # Anti-periodic time axis
             if is_freq:
                 N = 1
                 Freqs = Data1D(
@@ -216,7 +217,6 @@ class OutElec(PyleecanModel):
             else:
                 N = Time.get_length(is_smallestperiod=True)
                 Time_bis = Time.model_copy(deep=True)
-                is_aper = False
                 if "antiperiod" in Time_bis.symmetries:
                     is_aper = True
                     Time_bis.symmetries["period"] = Time_bis.symmetries.pop(
@@ -450,9 +450,9 @@ class OutElec(PyleecanModel):
 
             Idq_dict = OP.get_Id_Iq()
 
-            self.Jrms = np.sqrt(Idq_dict["Id"] ** 2 + Idq_dict["Iq"] ** 2) / (
-                Swire * Npcp
-            )
+            Jrms = np.sqrt(Idq_dict["Id"] ** 2 + Idq_dict["Iq"] ** 2) / (Swire * Npcp)
+            self.Jrms = Jrms
+            return Jrms
 
         return self.Jrms
 

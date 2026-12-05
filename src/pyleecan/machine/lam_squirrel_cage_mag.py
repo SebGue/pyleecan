@@ -79,6 +79,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         )
 
         # Holes surface(s)
+        hole_surf_list = []
         for hole in self.get_hole_list():
             Zh = hole.Zh
             assert (Zh % sym) == 0, (
@@ -95,7 +96,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
                 alpha=np.pi / Zh, lam=self, lam_label=self.get_label(machine=machine)
             )
 
-            hole_surf_list = []
             # Copy the hole for Zh / sym
             for ii in range(Zh // sym):
                 for surf in surf_hole:

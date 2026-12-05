@@ -60,27 +60,13 @@ class EEC(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def Phid(self) -> Any: ...
-        @Phid.setter
-        def Phid(self, value: Any) -> None: ...
-
-        @property
-        def Phiq(self) -> Any: ...
-        @Phiq.setter
-        def Phiq(self, value: Any) -> None: ...
-
-        @property
-        def Phid_mag(self) -> Any: ...
-        @Phid_mag.setter
-        def Phid_mag(self, value: Any) -> None: ...
-
-        @property
-        def Phiq_mag(self) -> Any: ...
-        @Phiq_mag.setter
-        def Phiq_mag(self, value: Any) -> None: ...
+        Phid: Any = Field(init=False)
+        Phiq: Any = Field(init=False)
+        Phid_mag: Any = Field(init=False)
+        Phiq_mag: Any = Field(init=False)
 
         def clear_parameters(self, *args: Any, **kwargs: Any) -> None: ...
 

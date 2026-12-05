@@ -118,3 +118,17 @@ def test_plot_LSPM(tmp_path):
     LSPM.shaft = Shaft(Drsh=rotor.Rint * 2)
     # LSPM.save(library_path("machine", "LSPM_001"))
     LSPM.plot(is_show_fig=False, save_path=join(tmp_path, "test_LSPM.png"))
+
+
+def test_rotor_surfaces_of_every_hole():
+    """Each set of holes adds its surfaces to the rotor (only the last one did), which builds without hole."""
+    from pyleecan import load_machine
+
+    machine = load_machine("LSPM_001")
+    rotor = machine.rotor
+    holes = rotor.hole
+    counts = []
+    for hole_list in ([], holes, holes + [h.model_copy(deep=True) for h in holes]):
+        rotor.hole = hole_list
+        counts.append(len(rotor.build_geometry(sym=1, machine=machine)))
+    assert counts[2] - counts[1] == counts[1] - counts[0] > 0

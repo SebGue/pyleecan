@@ -404,14 +404,14 @@ class Magnetics(PyleecanModel):
             # Enforce slice model depending on rotor skew
             slice_model = SliceModel(L=L)
 
-            if not is_rotor_skew:
+            if rotor_skew is None:
                 # Single slice model
                 Nslices = 2
                 z_list = [-0.5 * L, 0.5 * L]
                 is_step = True
                 angle_rotor = np.zeros(Nslices)
 
-            elif is_rotor_skew:
+            else:
                 # Slice model is given by skew slices
                 if rotor_skew.type_skew == "linear" and not rotor_skew.is_step:
                     if self.Nslices_enforced is None:

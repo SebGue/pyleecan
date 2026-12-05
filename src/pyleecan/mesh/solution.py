@@ -32,21 +32,17 @@ class Solution(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def field(self) -> Any: ...
-        @field.setter
-        def field(self, value: Any) -> None: ...
+        field: Any = Field(init=False)
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def field(self) -> Any: ...
-        @field.setter
-        def field(self, value: Any) -> None: ...
+        field: Any = Field(init=False)
 
         def get_axes_list(self, *args: Any, **kwargs: Any) -> Any: ...
 

@@ -44,7 +44,8 @@ class Data(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
         def get_values(self, *args: Any, **kwargs: Any) -> np.ndarray: ...
 
@@ -54,25 +55,10 @@ class Data(PyleecanModel):
 
         def get_axis_periodic(self, *args: Any, **kwargs: Any) -> Data: ...
 
-        @property
-        def symmetries(self) -> dict[str, Any]: ...
-        @symmetries.setter
-        def symmetries(self, value: dict[str, Any]) -> None: ...
-
-        @property
-        def is_components(self) -> bool: ...
-        @is_components.setter
-        def is_components(self, value: bool) -> None: ...
-
-        @property
-        def values(self) -> Any: ...
-        @values.setter
-        def values(self, value: Any) -> None: ...
-
-        @property
-        def sort_indices(self) -> Any: ...
-        @sort_indices.setter
-        def sort_indices(self, value: Any) -> None: ...
+        symmetries: dict[str, Any] = Field(init=False)
+        is_components: bool = Field(init=False)
+        values: Any = Field(init=False)
+        sort_indices: Any = Field(init=False)
 
         def get_axes(self, *args: Any, **kwargs: Any) -> Any: ...
 

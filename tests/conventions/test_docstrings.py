@@ -196,7 +196,8 @@ def undocumented_attributes(body, owner="", in_section=frozenset()):
     """(name, line) of the attributes of a module or class without a docstring below them.
 
     The fields of a class are described in the Attributes section of its docstring
-    (``in_section``), not below them.
+    (``in_section``), not below them. The ``if TYPE_CHECKING:`` blocks are skipped: they declare for the type
+    checkers the fields of the daughter classes, which describe them.
     """
     for i, node in enumerate(body):
         if isinstance(node, ast.Assign):
@@ -226,6 +227,10 @@ def undocumented_attributes(body, owner="", in_section=frozenset()):
         if isinstance(node, ast.ClassDef):
             section = frozenset(attribute_descriptions(ast.get_docstring(node)))
             yield from undocumented_attributes(node.body, node.name + ".", section)
+        elif (
+            isinstance(node, ast.If) and getattr(node.test, "id", "") == "TYPE_CHECKING"
+        ):
+            continue
         elif isinstance(node, (ast.If, ast.Try)):
             yield from undocumented_attributes(node.body, owner, in_section)
 
@@ -255,6 +260,9 @@ class A:
     """Name"""
     width: float = 1.0
     height: float = 1.0
+
+    if TYPE_CHECKING:
+        depth: float = Field(init=False)
 '''
     found = list(undocumented_attributes(ast.parse(code).body))
     assert found == [

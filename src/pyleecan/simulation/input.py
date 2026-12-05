@@ -62,22 +62,12 @@ class Input(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def angle_rotor_initial(self) -> Any: ...
-        @angle_rotor_initial.setter
-        def angle_rotor_initial(self, value: Any) -> None: ...
-
-        @property
-        def current_dir(self) -> Any: ...
-        @current_dir.setter
-        def current_dir(self, value: Any) -> None: ...
-
-        @property
-        def rot_dir(self) -> Any: ...
-        @rot_dir.setter
-        def rot_dir(self, value: Any) -> None: ...
+        angle_rotor_initial: Any = Field(init=False)
+        current_dir: Any = Field(init=False)
+        rot_dir: Any = Field(init=False)
 
         def gen_input(self, *args: Any, **kwargs: Any) -> None: ...
 

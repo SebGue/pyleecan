@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 
 import numpy as np
 from pydantic import Field
@@ -12,6 +12,7 @@ from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.output.lut import LUT
 from pyleecan.scidatatool.data_nd import DataND
+from pyleecan.scidatatool.data_time import DataTime
 
 
 class LUTdq(LUT):
@@ -783,8 +784,11 @@ class LUTdq(LUT):
                         f"The simulation {ii} of the look-up table has no winding flux"
                         " (OutMag.Phi_wind_slice)"
                     )
-                Phi_wind0 = Phi_wind_slice[stator_label].get_data_along(
-                    "time", "phase", "z=integrate"
+                Phi_wind0 = cast(
+                    DataTime,  # Along time
+                    Phi_wind_slice[stator_label].get_data_along(
+                        "time", "phase", "z=integrate"
+                    ),
                 )
 
                 # dqh transform
@@ -887,8 +891,11 @@ class LUTdq(LUT):
                             f"The simulation {ii} of the look-up table has no winding flux"
                             " (OutMag.Phi_wind_slice)"
                         )
-                    Phi_wind = Phi_wind_slice[stator_label].get_data_along(
-                        "time", "phase", "z=integrate"
+                    Phi_wind = cast(
+                        DataTime,  # Along time
+                        Phi_wind_slice[stator_label].get_data_along(
+                            "time", "phase", "z=integrate"
+                        ),
                     )
 
                     # dqh transform

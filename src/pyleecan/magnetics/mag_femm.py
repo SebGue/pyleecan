@@ -361,6 +361,7 @@ class MagFEMM(Magnetics):
                 )
 
                 axes_list = comp_x.axes
+                ref = comp_x  # Name and unit of the solution
 
                 new_solution = MS[key]
                 new_comp_x = new_solution.field.components["comp_x"]
@@ -374,6 +375,7 @@ class MagFEMM(Magnetics):
                 data = solution.field
                 axes_list = data.axes
                 field = data.values
+                ref = data  # Name and unit of the solution
 
                 new_solution = MS[key]
                 new_field = new_solution.field.values
@@ -383,7 +385,7 @@ class MagFEMM(Magnetics):
                 axis_slice.values = np.append(axis_slice.values, ii)
                 new_field = np.concatenate((field, new_field[:, :, None]), axis=2)
             else:
-                axis_slice = Data1D(name="z", values=[ii - 1, ii])
+                axis_slice = Data1D(name="z", values=np.array([ii - 1, ii]))
                 new_field = np.concatenate(
                     (field[:, :, None], new_field[:, :, None]), axis=2
                 )
@@ -397,18 +399,18 @@ class MagFEMM(Magnetics):
                 new_sol = SolutionVector.build_solution_vector(
                     field=new_field,
                     axis_list=new_axis_list,
-                    name=comp_x.name,
+                    name=ref.name,
                     symbol=solution.field.symbol,
-                    unit=comp_x.unit,
+                    unit=ref.unit,
                     type_element=solution.type_element,
                 )
             else:
                 new_sol = SolutionData.build_solution_data(
                     field=new_field,
                     axis_list=new_axis_list,
-                    name=data.name,
-                    symbol=data.symbol,
-                    unit=data.unit,
+                    name=ref.name,
+                    symbol=solution.field.symbol,
+                    unit=ref.unit,
                     type_element=solution.type_element,
                 )
 
@@ -1101,9 +1103,11 @@ class MagFEMM(Magnetics):
         out_dict["Rag"] = steps.Rag
         if not self._is_mesh_needed():
             return None, None, None
-        values = {
-            label: np.concatenate([res[0][label] for res in results], axis=0)
-            for label in results[0][0]
+        # Every worker has time steps (nb_worker <= Nt), so solutions of the mesh
+        arrays = [res[0] for res in results if res[0] is not None]
+        values: dict[FEMMSolutionLabel, np.ndarray] = {
+            label: np.concatenate([array[label] for array in arrays], axis=0)
+            for label in arrays[0]
         }
         return values, results[0][1], results[0][2]
 
@@ -1148,12 +1152,13 @@ class MagFEMM(Magnetics):
         if is_sliding_band and self.is_set_previous and os.path.isfile(ans_file):
             logger.debug("Delete existing result .ans file at: " + ans_file)
             os.remove(ans_file)
+        filetemp_fem, temp_ans = _temp_files(file)
         if not is_sliding_band:
-            filetemp_fem, ans_file = _temp_files(file)
+            ans_file = temp_ans
 
         Nmess = 4  # Messages of progress in the log
         Nloop = len(indices)
-        arrays = None
+        arrays: dict[FEMMSolutionLabel, np.ndarray] | None = None
         mesh, groups = None, None
         for k, ii in enumerate(indices):
             if id_worker == 0 and Nloop > Nmess:

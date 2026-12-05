@@ -362,12 +362,6 @@ class OutMag(PyleecanModel):
         indice_element_R = cast(Any, axes_dict["indice_element_R"]).values
         Nelem = Indice_Element.get_length()
 
-        if "indice_node" in axes_dict:
-            Indice_Node = axes_dict["indice_node"]
-            indice_node_S = cast(Any, axes_dict["indice_node_S"]).values
-            indice_node_R = cast(Any, axes_dict["indice_node_R"]).values
-            Nnode = Indice_Node.get_length()
-
         Nt = time_val.size
         Nz = axes_dict["z"].get_length(is_pattern=True)
 
@@ -378,10 +372,14 @@ class OutMag(PyleecanModel):
             sol_R = self.meshsolution[label + "_R"]
 
             if sol_S.type_element == "node":
-                Nval = Nnode
-                ind_S = indice_node_S
-                ind_R = indice_node_R
-                Indice = Indice_Node
+                if "indice_node" not in axes_dict:
+                    raise ValueError(
+                        f"The solution {label} is on the nodes, but OutMag.axes_dict has no indice_node axis"
+                    )
+                Indice = axes_dict["indice_node"]
+                ind_S = cast(Any, axes_dict["indice_node_S"]).values
+                ind_R = cast(Any, axes_dict["indice_node_R"]).values
+                Nval = Indice.get_length()
             else:
                 Nval = Nelem
                 ind_S = indice_element_S
@@ -428,7 +426,7 @@ class OutMag(PyleecanModel):
                     axis_list=axis_list,
                     name=vf_S.name,
                     symbol=sol_S.label,
-                    unit=comp_S.unit,
+                    unit=next(iter(vf_S.components.values())).unit,
                     type_element=sol_S.type_element,
                 )
 
@@ -560,23 +558,14 @@ class OutMag(PyleecanModel):
                 )
 
         # Store electromagnetic torque over time, and global values: average, peak to peak and ripple
-        if (
-            "Tem" in out_dict
-            or (
-                output is not None
-                and output.simu is not None
-                and output.simu.machine is not None
-                and self.B is not None
-                and "radial" in self.B.components.keys()
-                and "tangential" in self.B.components.keys()
-            )
-            and ax1_Tem is not None
-        ):
+        # (the one of the model, else the Maxwell stress tensor: None without the radial and tangential flux)
+        Tem_slice = None
+        if ax1_Tem is not None:
             if "Tem" in out_dict:
                 Tem_slice = out_dict.pop("Tem")
-            else:
+            elif output is not None:
                 Tem_slice = self.comp_torque_MT(output=output)
-
+        if Tem_slice is not None and ax1_Tem is not None:
             # Store electromagnetic torque per slice (in Newton)
             self.Tem_slice = DataTime(
                 name="Electromagnetic torque (axial density)",

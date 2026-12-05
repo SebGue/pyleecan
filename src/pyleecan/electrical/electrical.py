@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 from pydantic import Field
@@ -15,6 +15,7 @@ from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
@@ -191,7 +192,9 @@ class Electrical(PyleecanModel):
             Us_df = Us_dt.filter_spectral_leakage(freqs_th)
         else:
             # Get DataFreq object and frequency axis by taking FFT
-            Us_df = Us_dt.get_data_along("freqs<" + str(self.freq_max), "phase")
+            Us_df = cast(  # Along frequency
+                DataFreq, Us_dt.get_data_along("freqs<" + str(self.freq_max), "phase")
+            )
         Freqs = Us_df.axes[0]
         freqs = Freqs.get_values()
 
@@ -210,10 +213,13 @@ class Electrical(PyleecanModel):
         Us_df.values = Us_df.values[Iamp_n, :]
 
         # Voltage on the time axis of the simulation, with the filtered spectrum
-        Us_dt_simu = Us_dt.get_data_along(
-            "time=axis_data",
-            "phase[]",
-            axis_data={"time": output.elec.axes_dict["time"].get_values()},
+        Us_dt_simu = cast(
+            "DataTime",  # Along time
+            Us_dt.get_data_along(
+                "time=axis_data",
+                "phase[]",
+                axis_data={"time": output.elec.axes_dict["time"].get_values()},
+            ),
         )
         return {"Us": Us_dt_simu.to_datadual(datafreq=Us_df)}
 

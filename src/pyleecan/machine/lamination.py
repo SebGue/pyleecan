@@ -117,20 +117,14 @@ class Lamination(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
         from pyleecan.machine.winding import Winding
         from pyleecan.slot.hole import Hole
         from pyleecan.slot.slot import Slot
 
-        @property
-        def winding(self) -> Any: ...
-        @winding.setter
-        def winding(self, value: Any) -> None: ...
-
-        @property
-        def slot(self) -> Any: ...
-        @slot.setter
-        def slot(self, value: Any) -> None: ...
+        winding: Any = Field(init=False)
+        slot: Any = Field(init=False)
 
         def comp_angle_d_axis(self, *args: Any, **kwargs: Any) -> float: ...
 
@@ -150,10 +144,7 @@ class Lamination(PyleecanModel):
 
         def comp_fill_factor(self, *args: Any, **kwargs: Any) -> float: ...
 
-        @property
-        def hole(self) -> Any: ...
-        @hole.setter
-        def hole(self, value: Any) -> None: ...
+        hole: Any = Field(init=False)
 
         def set_pole_pair_number(self, *args: Any, **kwargs: Any) -> None: ...
 

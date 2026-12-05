@@ -368,6 +368,11 @@ v2 is faster.
 Bugs of v1 fixed in v2.
 
 - `Lamination.comp_surfaces`: `Syoke` subtracts the ventilations and notches (it was the whole lamination).
+- `LamSquirrelCageMag.build_geometry`: the surfaces of every set of holes (only the last one was kept), and a
+  rotor without hole builds (it was a `NameError`).
+- `OutMag.store`: the torque of the model without its time axis (`time_Tem`) is not stored, as the Maxwell stress
+  tensor one (a precedence of `or` / `and` built it on an axis None); a solution on the nodes without the
+  `indice_node` axis: an explicit error in `get_meshsolution` (it was a `NameError`).
 
 Files and configuration:
 

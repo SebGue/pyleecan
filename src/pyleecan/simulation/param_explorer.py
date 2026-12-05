@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Callable, ClassVar
 
+from pydantic import Field
+
 from pyleecan._core.functions import legacy_function_source
 from pyleecan._core.pyleecan_model import PyleecanModel
 
@@ -37,7 +39,8 @@ class ParamExplorer(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
         def get_N(self, *args: Any, **kwargs: Any) -> int: ...
 
@@ -45,10 +48,7 @@ class ParamExplorer(PyleecanModel):
 
         def get_max(self, *args: Any, **kwargs: Any) -> Any: ...
 
-        @property
-        def get_value(self) -> Any: ...
-        @get_value.setter
-        def get_value(self, value: Any) -> None: ...
+        get_value: Any = Field(init=False)
 
     def _set_getter(self, value) -> None:
         """Setter of getter.

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from pydantic import Field
+
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.output.out_mech import OutMech
@@ -23,10 +25,10 @@ class Stress(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def force(self) -> Any: ...
+        force: Any = Field(init=False)
 
         def init_mechanical_model(self, *args: Any, **kwargs: Any) -> None: ...
 

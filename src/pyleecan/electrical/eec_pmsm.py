@@ -801,10 +801,13 @@ class EEC_PMSM(EEC):
         )
 
         # Currents on the time axis of the simulation, with their spectrum
-        Is_dt = Is_df.get_data_along(
-            "time=axis_data",
-            "phase[]",
-            axis_data={"time": axes_dict["time"].get_values()},
+        Is_dt = cast(
+            "DataTime",  # Along time
+            Is_df.get_data_along(
+                "time=axis_data",
+                "phase[]",
+                axis_data={"time": axes_dict["time"].get_values()},
+            ),
         )
 
         return {

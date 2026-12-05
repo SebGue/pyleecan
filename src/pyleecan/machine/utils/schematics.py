@@ -44,7 +44,7 @@ def plot_quote(
     Zlim1,
     Zlim2,
     Z2,
-    offset_label=0,
+    offset_label: complex = 0,
     fig: Figure | None = None,
     ax: Axes | None = None,
     label=None,

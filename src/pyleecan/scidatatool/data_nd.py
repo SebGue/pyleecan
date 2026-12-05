@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import csv
 import os
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import numpy as np
 from pydantic import Field
@@ -1768,7 +1768,7 @@ class DataND(Data):
         unit: str = "SI",
         is_norm: bool = False,
         axis_data: dict | None = {},
-    ):
+    ) -> DataND:
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
 
         Parameters
@@ -1810,7 +1810,7 @@ class DataND(Data):
             Data_type = "DataND"
 
         # Dynamic import to avoid loop
-        DataClass = import_class(Data_type)
+        DataClass = cast("type[DataND]", import_class(Data_type))
 
         for axis_name in axes_name_new:
             if not isinstance(results[axis_name], str):

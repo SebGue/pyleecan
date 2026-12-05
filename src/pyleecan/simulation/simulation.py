@@ -69,37 +69,19 @@ class Simulation(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
         from pyleecan.electrical.electrical import Electrical
         from pyleecan.force.force import Force
         from pyleecan.loss.loss import Loss
         from pyleecan.magnetics.magnetics import Magnetics
         from pyleecan.mechanics.mechanics import Mechanics
 
-        @property
-        def elec(self) -> Electrical | None: ...
-        @elec.setter
-        def elec(self, value: Electrical | None) -> None: ...
-
-        @property
-        def mag(self) -> Magnetics | None: ...
-        @mag.setter
-        def mag(self, value: Magnetics | None) -> None: ...
-
-        @property
-        def force(self) -> Force | None: ...
-        @force.setter
-        def force(self, value: Force | None) -> None: ...
-
-        @property
-        def mech(self) -> Mechanics | None: ...
-        @mech.setter
-        def mech(self, value: Mechanics | None) -> None: ...
-
-        @property
-        def loss(self) -> Loss | None: ...
-        @loss.setter
-        def loss(self, value: Loss | None) -> None: ...
+        elec: Electrical | None = Field(init=False)
+        mag: Magnetics | None = Field(init=False)
+        force: Force | None = Field(init=False)
+        mech: Mechanics | None = Field(init=False)
+        loss: Loss | None = Field(init=False)
 
         def run_single(self, *args: Any, **kwargs: Any) -> None: ...
 
