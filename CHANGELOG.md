@@ -224,7 +224,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - Configuration: one package (`_core/config`); default font `sans-serif` (the one of matplotlib).
 - The colors of the plots are read when a plot is made: a change of the configuration is seen without
   restarting. The files of the library do not hold paths of the computers of their authors any more.
-- Python 3.11 or more, numpy 2, pydantic 2.12 or more.
+- Python 3.11 or more, numpy 2, pydantic 2.13 or more; minimum versions raised to the first ones working
+  with numpy 2 and Python 3.11: pandas 2.2.2, scipy 1.13, meshio 5.3.5, xlrd 2.0.1, deap 1.4.1 (`optimization`).
 - Fields without None when it was only a default: `InputVoltage.rot_dir`, `phase_dir`, `current_dir` are the
   reference directions (`ROT_DIR_REF`... of `simulation/input.py`) by default, `angle_rotor_initial` 0 (computed
   from the machine), `EEC.Tsta` and `Trot` 20, `OPMatrix.is_output_power` True, `MagFEMM.file_name` "",
@@ -392,6 +393,8 @@ v2 is faster.
   functions of pyfemm, sending through the connection of each handler (`femm_handler.py`: 2800 -> 230 lines).
 - **One configuration file** (`pyproject.toml`): build (`uv`), dependencies locked (`uv.lock`),
   pytest, coverage, ruff, ty, tox.
+- **Minimum versions tested**: a CI job installs the direct dependencies at the lowest versions of
+  `pyproject.toml` (`uv sync --resolution lowest-direct`) and runs the fast tests.
 - **Less code**: a new field is one line in one file (v1: CSV file, generated module, GUI
   limits and texts); a converted GUI page is about 15 lines (v1: 170 to 370, and its
   generated limits).

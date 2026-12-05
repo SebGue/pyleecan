@@ -28,9 +28,6 @@ node_modules
 /pyleecan.egg-info/
 /.tox/
 
-# Files written at the root by the tests
-/test_*.json
-
 # Coverage
 .coverage
 

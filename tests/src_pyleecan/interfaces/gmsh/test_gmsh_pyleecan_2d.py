@@ -34,6 +34,8 @@ mesh_dict = {
     "airbox_line_2": 10,
     "airbox_arc": 20,
 }
+
+
 @pytest.mark.gmsh
 def test_gmsh_ipm(tmp_path):
     """Check generation of the 2D mesh with gmsh."""
@@ -62,10 +64,12 @@ def test_gmsh_ipm(tmp_path):
         path_save=join(tmp_path, "GSMH_model_ipm.msh"),
     )
 
-    with open("test_gmsh_ipm.json", "w") as fw:
+    with open(join(tmp_path, "test_gmsh_ipm.json"), "w") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
-    return gmsh_dict
+    assert gmsh_dict  # The surfaces of the model
+
+
 @pytest.mark.gmsh
 def test_gmsh_spm(tmp_path):
     """Check generation of the 2D mesh with gmsh."""
@@ -95,10 +99,12 @@ def test_gmsh_spm(tmp_path):
         path_save=join(tmp_path, "GSMH_model_spm.msh"),
     )
 
-    with open("test_gmsh_spm.json", "w") as fw:
+    with open(join(tmp_path, "test_gmsh_spm.json"), "w") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
-    return gmsh_dict
+    assert gmsh_dict  # The surfaces of the model
+
+
 @pytest.mark.gmsh
 # @pytest.mark.SPMSM
 def test_gmsh_benchmark(tmp_path):
@@ -128,10 +134,10 @@ def test_gmsh_benchmark(tmp_path):
         path_save=join(tmp_path, "GSMH_model_benchmark.geo"),
     )
 
-    with open("test_gmsh_ipm.json", "w") as fw:
+    with open(join(tmp_path, "test_gmsh_ipm.json"), "w") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
-    return gmsh_dict
+    assert gmsh_dict  # The surfaces of the model
 
 
 def encode_complex(z):
