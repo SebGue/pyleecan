@@ -217,6 +217,10 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
 - [ ] `README.md`: maintenance notice, installation (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11
       and PySide2 is wrong), new documentation in place of the pyleecan.org links, FEMM 5.0 (Linux), ruff badge
       instead of black, migration from v1 (`GUIDE.md`), tutorials, roadmap.
+- [ ] `CONTRIBUTING.md` and `CITATION.cff` at the root (phase2_release.md Step 9): the first points to the developer
+      guide (bug reports, changes, tests, CHANGELOG, AI agents); the second gives the citation of the release
+      (GitHub button, Zenodo DOI), authors and ORCID to ask the maintainer, validated by `cffconvert`, its version
+      tested equal to the one of `pyproject.toml`.
 - [ ] Tutorials rewritten for v2 (outdated, written for v1; the webinar notebooks use classes removed in v1 already).
 - [ ] User documentation and release note, with the public imports; say that a file with a function given by its
       source runs it when it is loaded (as in v1).

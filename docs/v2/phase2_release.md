@@ -271,7 +271,14 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
         Jupyter notebook like the other tutorials (marimo is not a dependency yet): converted with them.
 - [ ] Release note, first: save the `.pkl` files as `.json` or `.h5` with v1
       before upgrading; `pip install "pyleecan<2"` to stay on v1.
-- [ ] `CONTRIBUTING.md`.
+- [ ] `CONTRIBUTING.md` at the root (decided 2026-12-05): shown by GitHub to the contributors (new issue, pull
+      request); short, it points to the developer guide (`docs/developer/`: setup with `uv`, tests, conventions,
+      writing a class) and says how to report a bug, propose a change (branch, tests, CHANGELOG entry, CI green)
+      and use an AI agent (`CLAUDE.md`).
+- [ ] `CITATION.cff` at the root (decided 2026-12-05): "Cite this repository" button of GitHub, read by Zenodo for
+      the DOI of each release; title, version and date of the release, license, repository, authors (names and
+      ORCID to ask the maintainer), the reference article of pyleecan as `preferred-citation`. Checked by
+      `cffconvert --validate` (a test or the CI), the version kept equal to the one of `pyproject.toml` (test).
 - [ ] Code comments naming the migration ("PLAN.md Step N", legacy paths)
       cleaned up.
 - [ ] Pull request to upstream from [roadmap.md](roadmap.md): merge commit, no
@@ -753,6 +760,7 @@ src/pyleecan/
 | `MANIFEST.in` | deleted | setuptools file, not read by `uv_build`; replaced by `[tool.uv.build-backend]` |
 | `Exe_gen/` | `tools/exe/` | uv-based release script; Windows, Ubuntu and macOS executables (to discuss) |
 | none | `CONTRIBUTING.md` | `CHANGELOG.md` carries the release notes |
+| none | `CITATION.cff` | citation of the release (GitHub, Zenodo) |
 
 Vendored code is installed under the `pyleecan` namespace, not as top-level
 packages: top-level `smoot`, `swat_em` or `scidatatool` packages would clash with
