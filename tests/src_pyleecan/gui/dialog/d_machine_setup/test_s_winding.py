@@ -84,7 +84,7 @@ class TestSWinding(object):
         )
 
         assert self.widget.c_wind_type.currentIndex() == 0
-        assert type(self.test_obj.stator.winding) == Winding
+        assert type(self.test_obj.stator.winding) is Winding
 
         self.test_obj = MachineSCIM()
         self.test_obj.stator = LamSlotWind()
@@ -114,10 +114,10 @@ class TestSWinding(object):
         """Check that the Widget allow to update type_winding."""
 
         self.widget.c_wind_type.setCurrentIndex(1)
-        assert type(self.widget.obj.winding) == WindingUD
+        assert type(self.widget.obj.winding) is WindingUD
 
         self.widget.c_wind_type.setCurrentIndex(0)
-        assert type(self.widget.obj.winding) == Winding
+        assert type(self.widget.obj.winding) is Winding
 
     def test_generate(self):
         """Check that the Widget allow to update qs."""

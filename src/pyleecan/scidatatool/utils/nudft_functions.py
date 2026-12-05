@@ -134,7 +134,7 @@ def is_uniform(vect_a: np.ndarray, rtol: float = 1e-05, atol: float = 1e-8) -> b
     boolean True if absolute(a - b) <= (atol + rtol * absolute(b))
     """
 
-    assert type(vect_a) == type(np.ndarray(shape=())), TypeError(
+    assert type(vect_a) is type(np.ndarray(shape=())), TypeError(
         "Time or space vector given must be a ndarray"
     )
     n = len(vect_a)

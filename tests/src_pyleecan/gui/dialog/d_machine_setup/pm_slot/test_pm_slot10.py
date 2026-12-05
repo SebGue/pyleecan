@@ -175,9 +175,9 @@ class TestPMSlot10(object):
             self.test_obj, material_dict=self.material_dict, notch_obj=notch
         )
         assert not self.widget.g_key.isChecked()
-        assert self.widget.unit_W1.isEnabled() == False
-        assert self.widget.in_W1.isEnabled() == False
-        assert self.widget.lf_W1.isEnabled() == False
+        assert not self.widget.unit_W1.isEnabled()
+        assert not self.widget.in_W1.isEnabled()
+        assert not self.widget.lf_W1.isEnabled()
 
         # Notch with key
         notch = Notch(key_mat=self.mat1)
@@ -186,14 +186,14 @@ class TestPMSlot10(object):
         )
 
         assert self.widget.g_key.isChecked()
-        assert self.widget.unit_W1.isEnabled() == True
-        assert self.widget.in_W1.isEnabled() == True
-        assert self.widget.lf_W1.isEnabled() == True
+        assert self.widget.unit_W1.isEnabled()
+        assert self.widget.in_W1.isEnabled()
+        assert self.widget.lf_W1.isEnabled()
         self.widget.g_key.setChecked(False)
         assert self.widget.notch_obj.key_mat is None
-        assert self.widget.unit_W1.isEnabled() == False
-        assert self.widget.in_W1.isEnabled() == False
-        assert self.widget.lf_W1.isEnabled() == False
+        assert not self.widget.unit_W1.isEnabled()
+        assert not self.widget.in_W1.isEnabled()
+        assert not self.widget.lf_W1.isEnabled()
         self.widget.g_key.setChecked(True)
         assert self.widget.notch_obj.key_mat.name == "Steel1"
         assert self.widget.w_key_mat.c_mat_type.currentIndex() == 1
@@ -220,9 +220,9 @@ class TestPMSlot10(object):
             self.test_obj, material_dict=self.material_dict, notch_obj=notch
         )
         assert not self.widget.g_key.isChecked()
-        assert self.widget.unit_H1.isEnabled() == False
-        assert self.widget.in_H1.isEnabled() == False
-        assert self.widget.lf_H1.isEnabled() == False
+        assert not self.widget.unit_H1.isEnabled()
+        assert not self.widget.in_H1.isEnabled()
+        assert not self.widget.lf_H1.isEnabled()
 
         # Notch with key
         notch = Notch(key_mat=self.mat1)
@@ -230,15 +230,15 @@ class TestPMSlot10(object):
             self.test_obj, material_dict=self.material_dict, notch_obj=notch
         )
         assert self.widget.g_key.isChecked()
-        assert self.widget.unit_H1.isEnabled() == True
-        assert self.widget.in_H1.isEnabled() == True
-        assert self.widget.lf_H1.isEnabled() == True
+        assert self.widget.unit_H1.isEnabled()
+        assert self.widget.in_H1.isEnabled()
+        assert self.widget.lf_H1.isEnabled()
 
         self.widget.g_key.setChecked(False)
         assert self.widget.notch_obj.key_mat is None
-        assert self.widget.unit_H1.isEnabled() == False
-        assert self.widget.in_H1.isEnabled() == False
-        assert self.widget.lf_H1.isEnabled() == False
+        assert not self.widget.unit_H1.isEnabled()
+        assert not self.widget.in_H1.isEnabled()
+        assert not self.widget.lf_H1.isEnabled()
         self.widget.g_key.setChecked(True)
         assert self.widget.notch_obj.key_mat.name == "Steel1"
         assert self.widget.w_key_mat.c_mat_type.currentIndex() == 1

@@ -183,18 +183,18 @@ class TestPWSlot23(object):
         assert self.widget.slot.W1 is not None
         assert self.widget.slot.W2 is not None
         self.widget.is_cst_tooth.setChecked(True)
-        assert self.widget.is_cst_tooth.isChecked() == True
+        assert self.widget.is_cst_tooth.isChecked()
         assert self.widget.slot.W1 is None
         assert self.widget.slot.W2 is None
-        assert self.widget.lf_W1.isEnabled() == False
-        assert self.widget.lf_W2.isEnabled() == False
-        assert self.widget.lf_W3.isEnabled() == True
+        assert not self.widget.lf_W1.isEnabled()
+        assert not self.widget.lf_W2.isEnabled()
+        assert self.widget.lf_W3.isEnabled()
 
         self.widget.is_cst_tooth.setChecked(False)
-        assert self.widget.is_cst_tooth.isChecked() == False
-        assert self.widget.lf_W1.isEnabled() == True
-        assert self.widget.lf_W2.isEnabled() == True
-        assert self.widget.lf_W3.isEnabled() == False
+        assert not self.widget.is_cst_tooth.isChecked()
+        assert self.widget.lf_W1.isEnabled()
+        assert self.widget.lf_W2.isEnabled()
+        assert not self.widget.lf_W3.isEnabled()
 
     def test_output_txt(self):
         """Check that the Output text is computed and correct."""

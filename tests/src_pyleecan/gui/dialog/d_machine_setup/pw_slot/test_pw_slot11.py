@@ -117,8 +117,8 @@ class TestPWSlot11:
         assert self.widget.lf_H1.value() == 30e-3
         assert self.widget.lf_H2.value() == 80e-3
         assert self.widget.lf_W0.value() == 30e-3
-        assert self.widget.lf_W1.value() == None
-        assert self.widget.lf_W2.value() == None
+        assert self.widget.lf_W1.value() is None
+        assert self.widget.lf_W2.value() is None
         assert self.widget.lf_W3.value() == 20e-3
         assert self.widget.lf_R1.value() == 1e-3
         assert self.widget.is_cst_tooth.isChecked()
@@ -261,18 +261,18 @@ class TestPWSlot11:
         assert self.widget.slot.W1 is not None
         assert self.widget.slot.W2 is not None
         self.widget.is_cst_tooth.setChecked(True)
-        assert self.widget.is_cst_tooth.isChecked() == True
+        assert self.widget.is_cst_tooth.isChecked()
         assert self.widget.slot.W1 is None
         assert self.widget.slot.W2 is None
-        assert self.widget.lf_W1.isEnabled() == False
-        assert self.widget.lf_W2.isEnabled() == False
-        assert self.widget.lf_W3.isEnabled() == True
+        assert not self.widget.lf_W1.isEnabled()
+        assert not self.widget.lf_W2.isEnabled()
+        assert self.widget.lf_W3.isEnabled()
 
         self.widget.is_cst_tooth.setChecked(False)
-        assert self.widget.is_cst_tooth.isChecked() == False
-        assert self.widget.lf_W1.isEnabled() == True
-        assert self.widget.lf_W2.isEnabled() == True
-        assert self.widget.lf_W3.isEnabled() == False
+        assert not self.widget.is_cst_tooth.isChecked()
+        assert self.widget.lf_W1.isEnabled()
+        assert self.widget.lf_W2.isEnabled()
+        assert not self.widget.lf_W3.isEnabled()
 
     def test_output_txt(self):
         """Check that the Output text is computed and correct."""

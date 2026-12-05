@@ -35,7 +35,7 @@ class TestHole(object):
 
         test_obj = LamHole(is_internal=True, Rext=0.075)
         test_obj.hole = [setup]
-        assert test_obj.hole[0].get_is_stator(lam=test_obj) == True
+        assert test_obj.hole[0].get_is_stator(lam=test_obj)
 
     def test_get_Rbo(self, setup):
         """Check that the get_rbo function can raise an error."""

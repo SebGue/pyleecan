@@ -30,7 +30,7 @@ class TestNotch(object):
             Wrvd=0.05,
         )
         test_obj.notch = [setup]
-        assert setup.notch_shape.is_outwards(lam=test_obj) == False
+        assert not setup.notch_shape.is_outwards(lam=test_obj)
 
     def test_get_Rbo(self, setup):
         """The shape of a notch is given the lamination of the notch."""

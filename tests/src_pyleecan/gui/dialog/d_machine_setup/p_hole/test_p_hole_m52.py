@@ -62,7 +62,7 @@ class TestPHoleM52(object):
         self.test_obj = LamHole(Rint=0.1, Rext=0.2)
         self.test_obj.hole = list()
         self.test_obj.hole.append(HoleM52(H0=0.10, H1=0.11, H2=0.12, W0=0.13, W3=0.17))
-        self.test_obj.hole[0].magnet_0 == None
+        self.test_obj.hole[0].magnet_0 is None
 
         self.widget = PHoleM52(self.test_obj.hole[0], self.material_dict, lam=self.test_obj)
         assert not self.widget.w_mat_1.isHidden()

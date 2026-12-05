@@ -70,7 +70,7 @@ class ConvertMC(Convert):
             True slot is in stator, False slot is in rotor
         """
         # definie the correct position in rotor or in stator
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -634,7 +634,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if machine.rotor.hole[hole_id].top_flat == False:
+        if not machine.rotor.hole[hole_id].top_flat:
             self.rules_list.append(
                 RuleComplex(
                     fct_name="embedded_breadloaf_holeM63",
@@ -748,7 +748,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if self.is_P_to_other == True:
+        if self.is_P_to_other:
             self.rules_list.append(
                 RuleEquation(
                     param=[
@@ -882,7 +882,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if self.is_P_to_other == True:
+        if self.is_P_to_other:
             self.rules_list.append(
                 RuleEquation(
                     param=[
@@ -1125,7 +1125,7 @@ class ConvertMC(Convert):
                 )
             )
 
-        if self.is_P_to_other == False:
+        if not self.is_P_to_other:
             if (
                 "YoungsCoefficient" in self.other_dict[f"[{material}]"]
                 and "PoissonsRatio" in self.other_dict[f"[{material}]"]
@@ -2283,7 +2283,7 @@ class ConvertMC(Convert):
             raise ConvertionError(
                 "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
             )
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2421,7 +2421,7 @@ class ConvertMC(Convert):
         is_stator : Bool
             A booleen to know, position in lamination
         """
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2519,7 +2519,7 @@ class ConvertMC(Convert):
         is_stator : Bool
             A booleen to know, position in lamination
         """
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2636,7 +2636,7 @@ class ConvertMC(Convert):
             raise ConvertionError(
                 "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
             )
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2734,7 +2734,7 @@ class ConvertMC(Convert):
             A booleen to know, position in lamination
         """
 
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -3278,7 +3278,7 @@ class ConvertMC(Convert):
             True slot is in stator, False slot is in rotor
         """
         # definie the correct position in rotor or in stator
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -3629,13 +3629,13 @@ class ConvertMC(Convert):
             name_hole = "Interior_U-Shape"
 
         elif isinstance(hole, HoleM62):
-            if hole.W0_is_rad == False:
+            if not hole.W0_is_rad:
                 name_hole = "Embedded_Parallel"
             else:
                 name_hole = "Embedded_Radial"
 
         elif isinstance(hole, HoleM63):
-            if hole.top_flat == False:
+            if not hole.top_flat:
                 name_hole = "Embedded_Breadleaof"
             else:
                 name_hole = "Interior_Flat(simple)"
@@ -4439,7 +4439,7 @@ class ConvertMC(Convert):
 
         # Motor-Cad has possibility to have 2 slots, nested one on top of the other
         # We have dicided to select just the top_BAR
-        if self.other_dict["[Design_Options]"]["Bottom_Bar"] != None:
+        if self.other_dict["[Design_Options]"]["Bottom_Bar"] is not None:
             get_logger(self).error(
                 f"Conversion with 2 slot in rotor is not accept in Pyleecan"
             )

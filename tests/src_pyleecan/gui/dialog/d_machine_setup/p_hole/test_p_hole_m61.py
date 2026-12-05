@@ -64,7 +64,7 @@ class TestPHoleM61(object):
         assert self.widget.lf_W2.value() == 0.15
         assert self.widget.lf_W3.value() == 0.17
 
-        assert self.widget.w_mat_1.isHidden() == False
+        assert not self.widget.w_mat_1.isHidden()
 
         self.test_obj.hole[0] = HoleM61(
             H0=0.21, H1=0.22, H2=0.18, W0=0.23, W1=0.24, W2=0.25, W3=0.27

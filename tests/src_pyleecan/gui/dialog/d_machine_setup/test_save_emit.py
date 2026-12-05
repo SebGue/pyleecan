@@ -48,7 +48,7 @@ class TestSaveEmit(object):
     def test_save_emit(self):
         """Check that the Widget allow send the save_needed signal."""
         self.widget.save_needed()
-        assert self.widget.is_save_needed == True
+        assert self.widget.is_save_needed
 
         with mock.patch(
             "PySide6.QtWidgets.QMessageBox.question",

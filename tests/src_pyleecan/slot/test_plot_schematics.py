@@ -371,13 +371,13 @@ class Test_plot_schematics(object):
         elif type_active == 5:
             file_name = schematics_name + "_key"
 
-        if value.is_internal == True:
+        if value.is_internal:
             file_name = file_name + "_int"
 
         else:
             file_name = file_name + "_ext"
 
-        if value.is_stator == True:
+        if value.is_stator:
             file_name = file_name + "_stator"
 
         else:

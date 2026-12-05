@@ -83,7 +83,7 @@ class OP(PyleecanModel):
         """
 
         # Extract arg_list it the function called from another script with *arg_list
-        if len(arg_list) == 1 and type(arg_list[0]) == tuple:
+        if len(arg_list) == 1 and type(arg_list[0]) is tuple:
             arg_list = arg_list[0]
         arg_list = list(arg_list)
 

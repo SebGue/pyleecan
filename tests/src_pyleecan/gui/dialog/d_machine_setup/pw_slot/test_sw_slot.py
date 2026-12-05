@@ -84,7 +84,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == 123
         assert self.widget.c_slot_type.currentText() == "Slot Type 10"
         assert self.widget.c_slot_type.currentIndex() == 1
-        assert type(self.widget.w_slot) == PWSlot10
+        assert type(self.widget.w_slot) is PWSlot10
 
         self.test_obj = MachineSCIM()
         self.test_obj.rotor = LamSlotWind(Rint=0.1, Rext=0.2)
@@ -109,7 +109,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 11"
         assert self.widget.c_slot_type.currentIndex() == 2
-        assert type(self.widget.w_slot) == PWSlot11
+        assert type(self.widget.w_slot) is PWSlot11
 
     def test_set_slot_12(self):
         """Check that you can edit a Slot 12."""
@@ -120,7 +120,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 12"
         assert self.widget.c_slot_type.currentIndex() == 3
-        assert type(self.widget.w_slot) == PWSlot12
+        assert type(self.widget.w_slot) is PWSlot12
 
     def test_set_slot_13(self):
         """Check that you can edit a Slot 13."""
@@ -131,7 +131,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 13"
         assert self.widget.c_slot_type.currentIndex() == 4
-        assert type(self.widget.w_slot) == PWSlot13
+        assert type(self.widget.w_slot) is PWSlot13
 
     def test_set_slot_14(self):
         """Check that you can edit a Slot 14."""
@@ -142,7 +142,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 14"
         assert self.widget.c_slot_type.currentIndex() == 5
-        assert type(self.widget.w_slot) == PWSlot14
+        assert type(self.widget.w_slot) is PWSlot14
 
     def test_set_slot_15(self):
         """Check that you can edit a Slot 15."""
@@ -153,7 +153,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 15"
         assert self.widget.c_slot_type.currentIndex() == 6
-        assert type(self.widget.w_slot) == PWSlot15
+        assert type(self.widget.w_slot) is PWSlot15
 
     def test_set_slot_16(self):
         """Check that you can edit a Slot 16."""
@@ -164,7 +164,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 16"
         assert self.widget.c_slot_type.currentIndex() == 7
-        assert type(self.widget.w_slot) == PWSlot16
+        assert type(self.widget.w_slot) is PWSlot16
 
     def test_set_slot_21(self):
         """Check that you can edit a Slot 21."""
@@ -175,7 +175,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 21"
         assert self.widget.c_slot_type.currentIndex() == 8
-        assert type(self.widget.w_slot) == PWSlot21
+        assert type(self.widget.w_slot) is PWSlot21
 
     def test_set_slot_22(self):
         """Check that you can edit a Slot 22."""
@@ -186,7 +186,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 22"
         assert self.widget.c_slot_type.currentIndex() == 9
-        assert type(self.widget.w_slot) == PWSlot22
+        assert type(self.widget.w_slot) is PWSlot22
 
     def test_set_slot_23(self):
         """Check that you can edit a Slot 23."""
@@ -197,7 +197,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 23"
         assert self.widget.c_slot_type.currentIndex() == 10
-        assert type(self.widget.w_slot) == PWSlot23
+        assert type(self.widget.w_slot) is PWSlot23
 
     def test_set_slot_24(self):
         """Check that you can edit a Slot 24."""
@@ -208,7 +208,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 24"
         assert self.widget.c_slot_type.currentIndex() == 11
-        assert type(self.widget.w_slot) == PWSlot24
+        assert type(self.widget.w_slot) is PWSlot24
 
     def test_set_slot_25(self):
         """Check that you can edit a Slot 25."""
@@ -219,7 +219,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 25"
         assert self.widget.c_slot_type.currentIndex() == 12
-        assert type(self.widget.w_slot) == PWSlot25
+        assert type(self.widget.w_slot) is PWSlot25
 
     def test_set_slot_26(self):
         """Check that you can edit a Slot 26."""
@@ -230,7 +230,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 26"
         assert self.widget.c_slot_type.currentIndex() == 13
-        assert type(self.widget.w_slot) == PWSlot26
+        assert type(self.widget.w_slot) is PWSlot26
 
     def test_set_slot_27(self):
         """Check that you can edit a Slot 27."""
@@ -241,7 +241,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 27"
         assert self.widget.c_slot_type.currentIndex() == 14
-        assert type(self.widget.w_slot) == PWSlot27
+        assert type(self.widget.w_slot) is PWSlot27
 
     def test_set_slot_28(self):
         """Check that you can edit a Slot 28."""
@@ -252,7 +252,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 28"
         assert self.widget.c_slot_type.currentIndex() == 15
-        assert type(self.widget.w_slot) == PWSlot28
+        assert type(self.widget.w_slot) is PWSlot28
 
     def test_set_slot_29(self):
         """Check that you can edit a Slot 29."""
@@ -263,7 +263,7 @@ class TestSWSlot(object):
         assert self.widget.si_Zs.value() == Zs
         assert self.widget.c_slot_type.currentText() == "Slot Type 29"
         assert self.widget.c_slot_type.currentIndex() == 16
-        assert type(self.widget.w_slot) == PWSlot29
+        assert type(self.widget.w_slot) is PWSlot29
 
     def test_set_Zs(self):
         """Check that the Widget allow to update Zs."""
@@ -321,8 +321,8 @@ class TestSWSlot(object):
         ]
         for ii in range(len(WIDGET_LIST)):
             self.widget.c_slot_type.setCurrentIndex(ii)
-            assert type(self.test_obj.stator.slot) == slot_list[ii]
-            assert type(self.widget.w_slot) == WIDGET_LIST[ii]
+            assert type(self.test_obj.stator.slot) is slot_list[ii]
+            assert type(self.widget.w_slot) is WIDGET_LIST[ii]
             assert self.widget.w_slot.w_out.out_Wlam.text() == "Stator width: 0.1 [m]"
 
 

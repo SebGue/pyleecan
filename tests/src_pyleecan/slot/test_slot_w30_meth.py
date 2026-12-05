@@ -243,7 +243,7 @@ class Test_SlotW30_meth(object):
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
 
-        if test_obj.is_internal == False:
+        if not test_obj.is_internal:
             assert a == 2 * arcsin(test_obj.slot.W0 / (2 * 0.1325))
         # Check that the analytical method returns the same result as the numerical one
         b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)

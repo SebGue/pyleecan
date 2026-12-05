@@ -153,9 +153,9 @@ class TestNotcheAddition(object):
 
         # Checking plot/preview function
         notche_wid.b_plot.clicked.emit()
-        assert notche_wid.err_msg == None
+        assert notche_wid.err_msg is None
         self.widget.w_step.notches_win.b_plot.clicked.emit()
-        assert self.widget.w_step.notches_win.err_msg == None
+        assert self.widget.w_step.notches_win.err_msg is None
 
         # Step 1-3 : Adding third notch with dimensions equal to 0
         self.widget.w_step.notches_win.b_add.clicked.emit()
@@ -270,9 +270,9 @@ class TestNotcheAddition(object):
         notche_wid.w_notch.lf_W0.editingFinished.emit()
         # Checking plot/preview function
         notche_wid.b_plot.clicked.emit()
-        assert notche_wid.err_msg == None
+        assert notche_wid.err_msg is None
         self.widget.w_step.notches_win.b_plot.clicked.emit()
-        assert self.widget.w_step.notches_win.err_msg == None
+        assert self.widget.w_step.notches_win.err_msg is None
 
         # Clicking on OK button
         self.widget.w_step.notches_win.b_ok.clicked.emit()
@@ -396,8 +396,8 @@ class TestNotcheAddition(object):
         assert notche_wid.c_notch_type.currentIndex() == 0
 
         assert notche_wid.si_Zn.value() == 48
-        assert notche_wid.w_notch.lf_H0.value() == None
-        assert notche_wid.w_notch.lf_W0.value() == None
+        assert notche_wid.w_notch.lf_H0.value() is None
+        assert notche_wid.w_notch.lf_W0.value() is None
 
         # Detecting that an error is raised after clicking on preview of DNotchTab
         with mock.patch(
@@ -538,9 +538,9 @@ class TestNotcheAddition(object):
         assert isinstance(notche_wid.w_notch, PMSlot10)
         notche_wid.w_notch.lf_H0.setValue(H0)
         notche_wid.w_notch.lf_W0.setValue(W0)
-        assert notche_wid.w_notch.lf_H0.value() == None
+        assert notche_wid.w_notch.lf_H0.value() is None
         notche_wid.w_notch.lf_H0.editingFinished.emit()
-        assert notche_wid.w_notch.lf_W0.value() == None
+        assert notche_wid.w_notch.lf_W0.value() is None
         notche_wid.w_notch.lf_W0.editingFinished.emit()
 
         self.widget.w_step.notches_win.b_cancel.clicked.emit()

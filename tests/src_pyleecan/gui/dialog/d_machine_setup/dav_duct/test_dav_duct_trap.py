@@ -55,7 +55,7 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
@@ -106,7 +106,7 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
@@ -119,7 +119,7 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
         # Second set
-        assert type(setup["widget"].tab_vent.widget(1).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(1).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(1).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
@@ -133,16 +133,16 @@ class TestDAVDuctTrap(object):
 
         # Third set
         setup["widget"].tab_vent.widget(2).c_vent_type.setCurrentIndex(VENT_TRAP_INDEX)
-        assert type(setup["widget"].tab_vent.widget(2).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(2).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(2).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
         )
         assert setup["widget"].tab_vent.widget(2).w_vent.si_Zh.value() == 8
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_H0.value() == None
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_D0.value() == None
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_W1.value() == None
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_W2.value() == None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_H0.value() is None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_D0.value() is None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_W1.value() is None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_W2.value() is None
         assert setup["widget"].tab_vent.widget(2).lf_Alpha0.value() == 0
 
     def test_remove_trap(self, setup):
@@ -157,7 +157,7 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX

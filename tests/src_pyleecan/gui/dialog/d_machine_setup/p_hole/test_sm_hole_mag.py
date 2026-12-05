@@ -393,7 +393,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(1)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM51
+        assert type(self.test_obj.rotor.hole[0]) is HoleM51
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -407,7 +407,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(2)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM52
+        assert type(self.test_obj.rotor.hole[0]) is HoleM52
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -421,7 +421,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(3)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM52R
+        assert type(self.test_obj.rotor.hole[0]) is HoleM52R
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -435,7 +435,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(4)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM53
+        assert type(self.test_obj.rotor.hole[0]) is HoleM53
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -449,7 +449,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(5)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM57
+        assert type(self.test_obj.rotor.hole[0]) is HoleM57
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -463,7 +463,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(6)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM58
+        assert type(self.test_obj.rotor.hole[0]) is HoleM58
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -477,7 +477,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(7)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM60
+        assert type(self.test_obj.rotor.hole[0]) is HoleM60
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -491,7 +491,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(8)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM61
+        assert type(self.test_obj.rotor.hole[0]) is HoleM61
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -505,7 +505,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(9)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM62
+        assert type(self.test_obj.rotor.hole[0]) is HoleM62
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -519,7 +519,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(10)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM63
+        assert type(self.test_obj.rotor.hole[0]) is HoleM63
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -544,8 +544,8 @@ class TestSMHoleMag(object):
         assert (
             self.widget2.tab_hole.widget(0).c_hole_type.currentText() == "Hole Type 51"
         )
-        assert type(self.test_obj2.rotor.hole[0]) == HoleM51
-        assert self.test_obj2.rotor.hole[0].magnet_0 == None
+        assert type(self.test_obj2.rotor.hole[0]) is HoleM51
+        assert self.test_obj2.rotor.hole[0].magnet_0 is None
         assert self.test_obj2.rotor.hole[0].Zh == 16
 
         # Set type 54
@@ -554,7 +554,7 @@ class TestSMHoleMag(object):
         assert (
             self.widget2.tab_hole.widget(0).c_hole_type.currentText() == "Hole Type 54"
         )
-        assert type(self.test_obj2.rotor.hole[0]) == HoleM54
+        assert type(self.test_obj2.rotor.hole[0]) is HoleM54
         assert self.test_obj2.rotor.hole[0].Zh == 16
 
     def test_add_remove_hole(self):
@@ -564,14 +564,14 @@ class TestSMHoleMag(object):
         self.widget.b_add.clicked.emit()
 
         assert len(self.test_obj.rotor.hole) == 2
-        assert type(self.test_obj.rotor.hole[1]) == HoleM50
+        assert type(self.test_obj.rotor.hole[1]) is HoleM50
         assert self.test_obj.rotor.hole[1].Zh == 8
         assert self.widget.tab_hole.count() == 2
 
         self.widget.b_add.clicked.emit()
 
         assert len(self.test_obj.rotor.hole) == 3
-        assert type(self.test_obj.rotor.hole[2]) == HoleM50
+        assert type(self.test_obj.rotor.hole[2]) is HoleM50
         assert self.test_obj.rotor.hole[2].Zh == 8
         assert self.widget.tab_hole.count() == 3
         assert self.widget.tab_hole.tabText(0) == "Hole Set 1"
@@ -583,7 +583,7 @@ class TestSMHoleMag(object):
         )
         b_remove.clicked.emit()
         assert len(self.test_obj.rotor.hole) == 2
-        assert type(self.test_obj.rotor.hole[1]) == HoleM50
+        assert type(self.test_obj.rotor.hole[1]) is HoleM50
         assert self.widget.tab_hole.count() == 2
 
         b_remove = self.widget.tab_hole.tabBar().tabButton(
@@ -612,7 +612,7 @@ class TestSMHoleMag(object):
         self.widget2.b_add.clicked.emit()
 
         assert len(self.test_obj2.rotor.hole) == 2
-        assert type(self.test_obj2.rotor.hole[1]) == HoleM50
+        assert type(self.test_obj2.rotor.hole[1]) is HoleM50
         assert self.test_obj2.rotor.hole[1].Zh == 16
         assert self.widget2.tab_hole.count() == 2
 

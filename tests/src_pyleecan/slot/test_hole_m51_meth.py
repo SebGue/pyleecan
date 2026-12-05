@@ -118,7 +118,7 @@ class Test_HoleM51_meth(object):
 
         assert len(result) == 7
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 4
@@ -152,7 +152,7 @@ class Test_HoleM51_meth(object):
 
         assert len(result) == 1
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 8

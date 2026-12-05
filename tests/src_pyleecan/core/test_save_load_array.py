@@ -19,7 +19,7 @@ def test_save_load_array(test_data, tmp_path):
     """Check that you can save and load an array."""
     # SetUp
     file_path = join(tmp_path, "test_data.csv")
-    assert isfile(file_path) == False
+    assert not isfile(file_path)
 
     # Save Test
     save_array(

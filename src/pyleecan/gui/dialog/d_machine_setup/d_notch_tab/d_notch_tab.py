@@ -206,7 +206,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         # We have to make sure the notches are correct before accepting it
         error = self.check()
 
-        if error == None:
+        if error is None:
             try:
                 self.obj.build_geometry(machine=self.machine)
             except NotchError as e:

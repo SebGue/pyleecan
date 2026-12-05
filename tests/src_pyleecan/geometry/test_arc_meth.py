@@ -854,7 +854,7 @@ def test_split_line(test_dict):
         )
     msg += "]"
     for ii in range(len(top_list)):
-        assert type(top_list[ii]) == type(test_dict["Zs_top"][ii]), (
+        assert type(top_list[ii]) is type(test_dict["Zs_top"][ii]), (
             "Type error for index " + str(ii) + " returned " + str(type(top_list[ii]))
         )
         assert abs(top_list[ii].get_center() - test_dict["center"]) == pytest.approx(
@@ -903,7 +903,7 @@ def test_split_line(test_dict):
         )
     msg += "]"
     for ii in range(len(bot_list)):
-        assert type(bot_list[ii]) == type(test_dict["Zs_bot"][ii]), (
+        assert type(bot_list[ii]) is type(test_dict["Zs_bot"][ii]), (
             "Type error for index " + str(ii) + " returned " + str(type(bot_list[ii]))
         )
         assert abs(bot_list[ii].get_center() - test_dict["center"]) == pytest.approx(

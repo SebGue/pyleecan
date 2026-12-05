@@ -43,13 +43,13 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         """Check optimization parameters before solving the problem."""
 
         # Check problem existence
-        if self.problem == None:
+        if self.problem is None:
             raise OptimizationAttributeError(
                 "The problem has not been defined, please add a problem to OptiGenAlgNsga2Deap."
             )
 
         # Check the problem contains at least one design variable
-        if self.problem.obj_func == None or (
+        if self.problem.obj_func is None or (
             isinstance(self.problem.obj_func, dict) and len(self.problem.obj_func) == 0
         ):
             raise OptimizationAttributeError(
@@ -85,7 +85,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 raise OptimizationAttributeError(mess)
 
         # Check the problem contains at least one objective function
-        if self.problem.design_var == None or (
+        if self.problem.design_var is None or (
             isinstance(self.problem.design_var, list)
             and len(self.problem.design_var) == 0
         ):
@@ -118,7 +118,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                     raise OptimizationAttributeError(mess)
 
         # Check constraints type
-        if self.problem.constraint != None:
+        if self.problem.constraint is not None:
             for cstr in self.problem.constraint:
                 # Check type of constraint
                 if cstr.type_const not in ["<=", "<", "==", "=", ">=", ">"]:
@@ -172,7 +172,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 i += 1
 
             # Start the simulation
-            if solver.problem.eval_func == None:
+            if solver.problem.eval_func is None:
                 solver.problem.simu.run()
             else:
                 solver.problem.eval_func(solver.xoutput)

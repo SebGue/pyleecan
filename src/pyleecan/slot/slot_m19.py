@@ -426,7 +426,7 @@ class SlotM19(Slot):
                     ax=ax,
                     label="W1",
                 )
-                if lam.is_internal == False and lam.is_stator == True:
+                if not lam.is_internal and lam.is_stator:
                     # Hkey
                     mid = point_dict["Zmid"]
                     line = Segment(begin=mid, end=mid - sign * self.H0)

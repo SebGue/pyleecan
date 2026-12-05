@@ -179,7 +179,7 @@ class WNotch(Ui_WNotch, QWidget):
 
     def set_alpha(self):
         """Set alpha value according to widgets."""
-        if self.lf_alpha.value() == None:
+        if self.lf_alpha.value() is None:
             self.lf_alpha.setValue(0)
         if self.c_alpha_unit.currentIndex() == 0:  # rad
             self.obj.notch[self.index].alpha = self.lf_alpha.value()

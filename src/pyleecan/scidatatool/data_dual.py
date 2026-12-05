@@ -149,7 +149,7 @@ class DataDual(DataND):
     def is_freq(*args):
         """Determine if input args require FreqPart."""
         is_freq = False
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]
         for arg in args:
             if "freqs" in arg or "wavenumber" in arg:

@@ -71,7 +71,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         """
 
         # Non valid simulation violate every constraints
-        if indiv.is_simu_valid == False:
+        if not indiv.is_simu_valid:
             indiv.cstr_viol = len(self.problem.constraint)
             return True  # To not add errors to infeasible
 
@@ -110,7 +110,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         logger = get_logger(self)
 
         # Check problem existence
-        if self.problem == None:
+        if self.problem is None:
             raise OptimizationAttributeError(
                 "The problem has not been defined, please add a problem to OptiGenAlgNsga2Deap."
             )
@@ -125,7 +125,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             logger.warning(mess)
 
         # Check the problem contains at least one design variable
-        if self.problem.obj_func == None or (
+        if self.problem.obj_func is None or (
             isinstance(self.problem.obj_func, dict) and len(self.problem.obj_func) == 0
         ):
             raise OptimizationAttributeError(
@@ -161,7 +161,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 raise OptimizationAttributeError(mess)
 
         # Check the problem contains at least one objective function
-        if self.problem.design_var == None or (
+        if self.problem.design_var is None or (
             isinstance(self.problem.design_var, list)
             and len(self.problem.design_var) == 0
         ):
@@ -194,7 +194,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     raise OptimizationAttributeError(mess)
 
         # Check constraints type
-        if self.problem.constraint != None:
+        if self.problem.constraint is not None:
             for cstr in self.problem.constraint:
                 # Check type of constraint
                 if cstr.type_const not in ["<=", "<", "==", "=", ">=", ">"]:
@@ -369,7 +369,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         """
 
         if random.random() < self.p_cross:
-            if self.crossover == None:
+            if self.crossover is None:
                 tools.cxOnePoint(indiv1, indiv2)
             else:
                 self.crossover(indiv1, indiv2)
@@ -423,7 +423,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             if self.problem.preprocessing is not None:
                 self.problem.preprocessing(indiv.output.simu)
 
-            if self.problem.eval_func == None:
+            if self.problem.eval_func is None:
                 indiv.output.simu.run(output=indiv.output)
             else:
                 self.problem.eval_func(indiv.output)
@@ -572,7 +572,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             if self.p_mutate < random.random():  # Perform mutation
                 is_mutation = True
 
-                if self.mutator == None:
+                if self.mutator is None:
                     if isinstance(
                         design_var, OptiDesignVarInterval
                     ):  # Interval variable
@@ -916,7 +916,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             if len(self.problem.constraint) > 0:
                 time = datetime.now().strftime("%H:%M:%S")
                 for indiv in pop:
-                    nb_infeasible += self.check_cstr(indiv) == False
+                    nb_infeasible += not self.check_cstr(indiv)
             print(
                 "\r{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.\n".format(
                     time, 0, nb_error, nb_infeasible
@@ -944,7 +944,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 # ngen
                 xoutput.xoutput_dict["ngen"].result.append(0)
 
-            if self.selector == None:
+            if self.selector is None:
                 pop = tools.selNSGA2(pop, self.size_pop)
             else:
                 parents = self.selector(pop, self.size_pop)
@@ -983,7 +983,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 # Evaluate the children
                 to_eval = []
                 for indiv in children:
-                    if indiv.fitness.valid == False:
+                    if not indiv.fitness.valid:
                         to_eval.append(indiv)
 
                 shape += len(to_eval)
@@ -1000,7 +1000,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 if len(self.problem.constraint) > 0:
                     time = datetime.now().strftime("%H:%M:%S")
                     for indiv in to_eval:
-                        nb_infeasible += self.check_cstr(indiv) == False
+                        nb_infeasible += not self.check_cstr(indiv)
                 print(
                     "\r{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.\n".format(
                         time, ngen, nb_error, nb_infeasible
@@ -1030,7 +1030,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     xoutput.xoutput_dict["ngen"].result.append(ngen)
 
                 # Sorting the population according to NSGA2
-                if self.selector == None:
+                if self.selector is None:
                     pop = tools.selNSGA2(pop + children, self.size_pop)
                 else:
                     pop = self.selector(pop, self.size_pop)

@@ -70,21 +70,21 @@ class TestDAVDuct(object):
         assert self.widget.tab_vent.currentIndex() == 0
 
         # First set
-        assert type(self.widget.tab_vent.widget(0).w_vent) == PVentCirc
+        assert type(self.widget.tab_vent.widget(0).w_vent) is PVentCirc
         assert (
             self.widget.tab_vent.widget(0).c_vent_type.currentIndex() == VENT_CIRC_INDEX
         )
         assert self.widget.tab_vent.widget(0).w_vent.si_Zh.value() == 8
 
         # 2nd set
-        assert type(self.widget.tab_vent.widget(1).w_vent) == PVentTrap
+        assert type(self.widget.tab_vent.widget(1).w_vent) is PVentTrap
         assert (
             self.widget.tab_vent.widget(1).c_vent_type.currentIndex() == VENT_TRAP_INDEX
         )
         assert self.widget.tab_vent.widget(1).w_vent.si_Zh.value() == 4
 
         # 3rd set
-        assert type(self.widget.tab_vent.widget(2).w_vent) == PVentPolar
+        assert type(self.widget.tab_vent.widget(2).w_vent) is PVentPolar
         assert (
             self.widget.tab_vent.widget(2).c_vent_type.currentIndex()
             == VENT_POLAR_INDEX

@@ -146,11 +146,11 @@ class TestSSimu(object):
         assert self.widget.g_losses_model.isChecked()
         assert self.widget.is_mesh_sol.isChecked()
         assert isinstance(self.widget.simu.loss, LossFEA)
-        assert self.widget.simu.mag.is_get_meshsolution == True
+        assert self.widget.simu.mag.is_get_meshsolution
 
         self.widget.g_losses_model.setChecked(False)
         assert not self.widget.g_losses_model.isChecked()
-        assert self.widget.simu.loss == None
+        assert self.widget.simu.loss is None
 
         self.widget.g_losses_model.setChecked(True)
 
@@ -168,11 +168,11 @@ class TestSSimu(object):
         assert self.widget.g_losses_model.isChecked()
         assert self.widget.is_mesh_sol.isChecked()
         assert isinstance(self.widget.simu.loss, LossFEA)
-        assert self.widget.simu.mag.is_get_meshsolution == True
+        assert self.widget.simu.mag.is_get_meshsolution
 
         self.widget.g_losses_model.setChecked(False)
         assert not self.widget.g_losses_model.isChecked()
-        assert self.widget.simu.loss == None
+        assert self.widget.simu.loss is None
 
         self.widget.g_losses_model.setChecked(True)
 
@@ -185,15 +185,15 @@ class TestSSimu(object):
 
     def test_set_save_mesh_solution(self):
         """Check that the Widget allow to update mesh solution."""
-        assert self.widget.simu.mag.is_get_meshsolution == False
+        assert not self.widget.simu.mag.is_get_meshsolution
 
         self.widget.is_mesh_sol.setChecked(True)
         assert self.widget.is_mesh_sol.isChecked()
-        assert self.widget.simu.mag.is_get_meshsolution == True
+        assert self.widget.simu.mag.is_get_meshsolution
 
         self.widget.is_mesh_sol.setChecked(False)
         assert not self.widget.is_mesh_sol.isChecked()
-        assert self.widget.simu.mag.is_get_meshsolution == False
+        assert not self.widget.simu.mag.is_get_meshsolution
 
     @pytest.mark.femm
     def test_simu(self, tmp_path):

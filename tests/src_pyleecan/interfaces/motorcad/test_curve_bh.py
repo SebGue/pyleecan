@@ -329,7 +329,7 @@ class TestComplexRulecurve_B_H(object):
         tab_curve_expected = curve_B_H
 
         # if file_mot haven't curve B(H), class of mag isn't change and value doesn't exist
-        if curve_B_H == None:
+        if curve_B_H is None:
             if isinstance(machine.stator.mat_type.mag.BH_curve, ImportMatrixVal):
                 raise Exception("BH_curve.value should not be defined")
             try:

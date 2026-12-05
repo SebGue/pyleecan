@@ -24,7 +24,7 @@ class TestSlot(object):
 
         test_obj = LamSlotWind(Rint=0.1, Rext=0.2)
         test_obj.slot = setup
-        assert test_obj.slot.is_outwards(lam=test_obj) == False
+        assert not test_obj.slot.is_outwards(lam=test_obj)
         setup.check(lam=test_obj)
 
     def test_get_is_stator(self, setup):
@@ -35,7 +35,7 @@ class TestSlot(object):
 
         test_obj = LamSlotWind(Rint=0.1, Rext=0.2)
         test_obj.slot = setup
-        assert test_obj.slot.get_is_stator(lam=test_obj) == True
+        assert test_obj.slot.get_is_stator(lam=test_obj)
 
     def test_get_Rbo(self, setup):
         """Check that the get_rbo function can raise an error."""

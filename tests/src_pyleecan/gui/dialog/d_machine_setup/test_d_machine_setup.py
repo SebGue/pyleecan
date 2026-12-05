@@ -94,7 +94,7 @@ class TestDMachineSetup(object):
         # To remember to update when adding a new machine type
         assert self.widget.w_step.c_type.count() == 8
         # Check load MachineType
-        assert type(self.widget.w_step) == SMachineType
+        assert type(self.widget.w_step) is SMachineType
         assert self.widget.w_step.c_type.currentIndex() == test_dict["index"]
         assert self.widget.w_step.c_type.currentText() == test_dict["type"]
         if test_dict["p"] is not None:
@@ -112,42 +112,42 @@ class TestDMachineSetup(object):
         # DFIM
         self.widget.w_step.c_type.setCurrentIndex(1)
         assert self.widget.w_step.c_type.currentText() == "DFIM"
-        assert type(self.widget.machine) == MachineDFIM
+        assert type(self.widget.machine) is MachineDFIM
         save_function(self.widget, tmp_path, "test_dfim_save")
         # SynRM
         self.widget.w_step.c_type.setCurrentIndex(2)
         assert self.widget.w_step.c_type.currentText() == "SynRM"
-        assert type(self.widget.machine) == MachineSyRM
+        assert type(self.widget.machine) is MachineSyRM
         save_function(self.widget, tmp_path, "test_synrm_save")
         # SIPMSM
         self.widget.w_step.c_type.setCurrentIndex(3)
         assert self.widget.w_step.c_type.currentText() == "SPMSM"
-        assert type(self.widget.machine) == MachineSIPMSM
+        assert type(self.widget.machine) is MachineSIPMSM
         save_function(self.widget, tmp_path, "test_sipmsm_save")
         # IPMSM
         self.widget.w_step.c_type.setCurrentIndex(4)
         assert self.widget.w_step.c_type.currentText() == "IPMSM"
-        assert type(self.widget.machine) == MachineIPMSM
+        assert type(self.widget.machine) is MachineIPMSM
         save_function(self.widget, tmp_path, "test_ipmsm_save")
         # WRSM
         self.widget.w_step.c_type.setCurrentIndex(5)
         assert self.widget.w_step.c_type.currentText() == "WRSM"
-        assert type(self.widget.machine) == MachineWRSM
+        assert type(self.widget.machine) is MachineWRSM
         save_function(self.widget, tmp_path, "test_wrsm_save")
         # SRM
         self.widget.w_step.c_type.setCurrentIndex(6)
         assert self.widget.w_step.c_type.currentText() == "SRM"
-        assert type(self.widget.machine) == MachineSRM
+        assert type(self.widget.machine) is MachineSRM
         save_function(self.widget, tmp_path, "test_srm_save")
         # LSPM
         self.widget.w_step.c_type.setCurrentIndex(7)
         assert self.widget.w_step.c_type.currentText() == "LSPM"
-        assert type(self.widget.machine) == MachineLSPM
+        assert type(self.widget.machine) is MachineLSPM
         save_function(self.widget, tmp_path, "test_lspm_save")
         # SCIM
         self.widget.w_step.c_type.setCurrentIndex(0)
         assert self.widget.w_step.c_type.currentText() == "SCIM"
-        assert type(self.widget.machine) == MachineSCIM
+        assert type(self.widget.machine) is MachineSCIM
 
 
 def save_function(widget, folder, file_name):
@@ -163,5 +163,5 @@ def save_function(widget, folder, file_name):
 
     assert isfile(file_path)
     # Check that the GUI have been updated
-    assert type(widget.w_step) == SMachineType
+    assert type(widget.w_step) is SMachineType
     assert widget.w_step.le_name.text() == file_name

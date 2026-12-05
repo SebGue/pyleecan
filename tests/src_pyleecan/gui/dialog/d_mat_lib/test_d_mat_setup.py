@@ -536,12 +536,12 @@ class TestDMatSetup(object):
         ):
             w_imp.b_import.clicked.emit()
         wimport = w_imp.wimport_excel
-        assert wimport.b_ok.isEnabled() == False
+        assert not wimport.b_ok.isEnabled()
         assert wimport.c_sheet.currentText() == "Feuil1"
         wimport.c_sheet.setCurrentIndex(1)
         assert wimport.c_sheet.currentText() == "Feuil2"
         wimport.le_range.setText("F8:G57")
-        assert wimport.b_ok.isEnabled() == True
+        assert wimport.b_ok.isEnabled()
         wimport.b_ok.clicked.emit()
 
         assert w_imp.si_row.value() == 50
@@ -567,12 +567,12 @@ class TestDMatSetup(object):
         ):
             w_imp.b_import.clicked.emit()
         wimport = w_imp.wimport_excel
-        assert wimport.b_ok.isEnabled() == False
+        assert not wimport.b_ok.isEnabled()
         assert wimport.c_sheet.currentText() == "Feuil1"
         wimport.c_sheet.setCurrentIndex(1)
         assert wimport.c_sheet.currentText() == "Feuil2"
         wimport.le_range.setText("F8:G57")
-        assert wimport.b_ok.isEnabled() == True
+        assert wimport.b_ok.isEnabled()
         wimport.b_ok.clicked.emit()
 
         assert w_imp.si_row.value() == 50
@@ -598,12 +598,12 @@ class TestDMatSetup(object):
         ):
             w_imp.b_import.clicked.emit()
         wimport = w_imp.wimport_excel
-        assert wimport.b_ok.isEnabled() == False
+        assert not wimport.b_ok.isEnabled()
         assert wimport.c_sheet.currentText() == "Feuil1"
         wimport.c_sheet.setCurrentIndex(1)
         assert wimport.c_sheet.currentText() == "Feuil2"
         wimport.le_range.setText("F8:G57")
-        assert wimport.b_ok.isEnabled() == True
+        assert wimport.b_ok.isEnabled()
         wimport.c_order.setCurrentIndex(1)
         wimport.b_ok.clicked.emit()
 
@@ -741,12 +741,12 @@ class TestDMatSetup(object):
         ):
             mat.b_import.clicked.emit()
         wimport = mat.wimport_excel
-        assert wimport.b_ok.isEnabled() == False
+        assert not wimport.b_ok.isEnabled()
         assert wimport.c_sheet.currentText() == "Feuil1"
         wimport.c_sheet.setCurrentIndex(1)
         assert wimport.c_sheet.currentText() == "Feuil2"
         wimport.le_range.setText("F8:H57")
-        assert wimport.b_ok.isEnabled() == True
+        assert wimport.b_ok.isEnabled()
         wimport.b_ok.clicked.emit()
 
         assert mat.si_row.value() == 50
@@ -904,8 +904,8 @@ class TestDMatSetup(object):
         )
 
         # Check if curve is not set
-        assert self.widget.w_setup.ax == None
-        assert self.widget.w_setup.fig == None
+        assert self.widget.w_setup.ax is None
+        assert self.widget.w_setup.fig is None
 
         self.widget.w_setup.b_plot_losses.clicked.emit()
 

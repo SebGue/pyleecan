@@ -88,8 +88,8 @@ class TestSMSlot(object):
         previous_slot = self.widget.obj.slot
         self.widget.c_NS_type.setCurrentIndex(0)
         # Check that the lamination is well updated
-        assert isinstance(self.widget.obj, LamSlotMag) == True
-        assert isinstance(self.widget.obj.slot, type(previous_slot)) == True
+        assert isinstance(self.widget.obj, LamSlotMag)
+        assert isinstance(self.widget.obj.slot, type(previous_slot))
         # Check that tab widget is well updated
         assert self.widget.tab_slot.count() == 1
 
@@ -97,9 +97,9 @@ class TestSMSlot(object):
         previous_slot = self.widget.obj.slot
         self.widget.c_NS_type.setCurrentIndex(1)
         # Check that the lamination is well updated
-        assert isinstance(self.widget.obj, LamSlotMagNS) == True
-        assert isinstance(self.widget.obj.slot, type(previous_slot)) == True
-        assert isinstance(self.widget.obj.slot_south, type(previous_slot)) == True
+        assert isinstance(self.widget.obj, LamSlotMagNS)
+        assert isinstance(self.widget.obj.slot, type(previous_slot))
+        assert isinstance(self.widget.obj.slot_south, type(previous_slot))
         # Check that tab widget is well updated
         assert self.widget.tab_slot.count() == 2
 

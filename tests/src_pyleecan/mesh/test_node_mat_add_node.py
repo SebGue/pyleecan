@@ -23,4 +23,4 @@ class Test_add_node(object):
     def test_add_node(self, setup):
         """Unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined."""
 
-        assert setup.node.add_node(np.array([1, 2])) == None
+        assert setup.node.add_node(np.array([1, 2])) is None

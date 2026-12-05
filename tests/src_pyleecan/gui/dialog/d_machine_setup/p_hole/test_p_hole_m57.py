@@ -68,7 +68,7 @@ class TestPHoleM57(object):
         assert self.widget.lf_W3.value() == 0.17
         assert self.widget.lf_W4.value() == 0.19
 
-        assert self.widget.w_mat_1.isHidden() == False
+        assert not self.widget.w_mat_1.isHidden()
 
         self.test_obj.hole[0] = HoleM57(
             H1=0.21, H2=0.22, W0=0.23, W1=0.24, W2=0.25, W3=0.27, W4=0.29
@@ -82,7 +82,7 @@ class TestPHoleM57(object):
         assert self.widget.lf_W3.value() == 0.27
         assert self.widget.lf_W4.value() == 0.29
 
-        assert self.widget2.w_mat_1.isHidden() == True
+        assert self.widget2.w_mat_1.isHidden()
 
     def test_set_W0(self):
         """Check that the Widget allow to update W0."""

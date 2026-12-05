@@ -405,7 +405,7 @@ class VectorField(PyleecanModel):
 
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
 
         if "comp_x" in self.components.keys() and "comp_y" in self.components.keys():
@@ -584,7 +584,7 @@ class VectorField(PyleecanModel):
 
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
 
         if (
@@ -832,7 +832,7 @@ class VectorField(PyleecanModel):
 
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
 
         if "comp_x" in self.components.keys() and "comp_y" in self.components.keys():
@@ -1031,7 +1031,7 @@ class VectorField(PyleecanModel):
 
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
 
         if (
@@ -1238,7 +1238,7 @@ class VectorField(PyleecanModel):
 
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
 
         if "comp_x" in self.components.keys() and "comp_y" in self.components.keys():
@@ -1526,7 +1526,7 @@ class VectorField(PyleecanModel):
 
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
 
         if "radial" in self.components.keys() or "tangential" in self.components.keys():

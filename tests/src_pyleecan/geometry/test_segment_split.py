@@ -131,8 +131,8 @@ class Test_Segment_Split(object):
 
         # Check split_line
         seg_top, seg_bot = seg.split_line(test_dict["Z1"], test_dict["Z2"])
-        assert type(seg_top) == list
-        assert type(seg_bot) == list
+        assert type(seg_top) is list
+        assert type(seg_bot) is list
         # Check top return
         if len(seg_top) > 0:
             assert len(seg_top) == 1

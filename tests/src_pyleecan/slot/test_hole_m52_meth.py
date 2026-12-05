@@ -118,7 +118,7 @@ class Test_Hole52_meth(object):
         result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert len(result) == 3
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 4
@@ -137,7 +137,7 @@ class Test_Hole52_meth(object):
         result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert len(result) == 1
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 8

@@ -57,7 +57,7 @@ def test_save_load_machine(tmp_path):
 
     # Save Test
     file_path = join(tmp_path, "test_machine.json")
-    assert isfile(file_path) == False
+    assert not isfile(file_path)
     test_obj.save(file_path)
     assert isfile(file_path)
 
@@ -92,7 +92,7 @@ def test_save_load_machine(tmp_path):
     assert type(result.shaft) is Shaft
     assert result.shaft.Lshaft == 0.65
 
-    assert result.frame == None
+    assert result.frame is None
 
 
 @pytest.mark.femm
@@ -136,7 +136,7 @@ def test_save_load_folder_path(tmp_path):
     logger.debug(file_path)
 
     # Check save
-    assert isfile(file_path) == False
+    assert not isfile(file_path)
     test_obj.save(loc_save_path, is_folder=True)
     assert isfile(file_path)
     assert isfile(join(loc_save_path, "MagnetPrius.json"))
@@ -328,7 +328,7 @@ def test_save_load_simu(tmp_path):
     file_path = join(tmp_path, "test_save_simu.json")
     logger.debug(file_path)
 
-    assert isfile(file_path) == False
+    assert not isfile(file_path)
     test_obj.save(file_path)
     assert isfile(file_path)
     test_obj2 = load(file_path)

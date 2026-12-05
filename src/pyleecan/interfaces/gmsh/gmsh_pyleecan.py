@@ -1218,7 +1218,7 @@ class gmsh_pyleecan:
 
         # Extrude the lamination
         for surf in surf_list:
-            if is_rect == True:
+            if is_rect:
                 ov = factory.extrude(
                     [(2, surf)], 0, 0, L, numElements=[Nlayer], recombine=True
                 )

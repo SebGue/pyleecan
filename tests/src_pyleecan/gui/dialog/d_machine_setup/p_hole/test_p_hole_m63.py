@@ -58,7 +58,7 @@ class TestPHoleM63(object):
         assert self.widget.lf_H0.value() == 0.21
         assert self.widget.lf_H1.value() == 0.22
         assert self.widget.lf_W0.value() == 0.8
-        assert self.widget.ck_is_top_flat.isChecked() == True
+        assert self.widget.ck_is_top_flat.isChecked()
 
     def test_set_W0(self):
         """Check that the Widget allow to update W0."""

@@ -249,7 +249,7 @@ class LamSlotMulti(Lamination):
         if is_bore:
             return any([slot.is_bore in [None, True] for slot in self.slot_list])
         else:
-            return any([slot.is_bore == False for slot in self.slot_list])
+            return any([not slot.is_bore for slot in self.slot_list])
 
     def plot(  # ty: ignore[invalid-method-override]
         self,

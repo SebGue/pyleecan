@@ -71,7 +71,7 @@ class TestPHoleM52R(object):
         self.test_obj.hole.append(
             HoleM52R(H0=0.10, H1=0.11, H2=0.12, W0=0.13, W1=0.17, R0=0.18)
         )
-        self.test_obj.hole[0].magnet_0 == None
+        self.test_obj.hole[0].magnet_0 is None
 
         self.widget = PHoleM52R(self.test_obj.hole[0], self.material_dict, lam=self.test_obj)
         assert not self.widget.w_mat_1.isHidden()

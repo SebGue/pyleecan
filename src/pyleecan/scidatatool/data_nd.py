@@ -1094,7 +1094,7 @@ class DataND(Data):
         # Read the axes input in args
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
 
         # Fix axes order
@@ -1352,7 +1352,7 @@ class DataND(Data):
         -------
         list of 1Darray of axes values, ndarray of magnitude of FT
         """
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
         return_dict = self.get_magnitude_along(
             args, unit=unit, is_norm=is_norm, axis_data=axis_data
@@ -1439,7 +1439,7 @@ class DataND(Data):
         """
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
 
         # Fix axes order
@@ -1719,7 +1719,7 @@ class DataND(Data):
         """
         if axis_data is None:
             axis_data = {}
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]  # if called from another script with *args
         return_dict = self.get_along(args, axis_data=axis_data)
         values = return_dict[self.symbol]
@@ -1995,7 +1995,7 @@ class DataND(Data):
             data_list = []
         if overall_axes is None:
             overall_axes = []
-        if len(arg_list) == 1 and type(arg_list[0]) == tuple:
+        if len(arg_list) == 1 and type(arg_list[0]) is tuple:
             arg_list = arg_list[0]
 
         axes_names = [
@@ -2811,7 +2811,7 @@ class DataND(Data):
             frames_list = ["=" + str(frame) for frame in frames_list]
 
         # detecting if we are animating a regular plot (=> computing limit for y) or a "fft" plot (=> limit already set)
-        if plot_options["y_min"] == None or plot_options["y_max"] == None:
+        if plot_options["y_min"] is None or plot_options["y_max"] is None:
             # Setting the options of the plot
             y_max = np.nanmax(result[self.symbol])
             y_min = np.nanmin(result[self.symbol])
@@ -2991,7 +2991,7 @@ class DataND(Data):
         # Local import: avoids circular imports
         from pyleecan.scidatatool.data_pattern import DataPattern
 
-        if len(arg_list) == 1 and type(arg_list[0]) == tuple:
+        if len(arg_list) == 1 and type(arg_list[0]) is tuple:
             arg_list = arg_list[0]  # if called from another script with *arg_list
 
         axes_names = [

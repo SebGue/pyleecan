@@ -1446,7 +1446,7 @@ class Lamination(PyleecanModel):
                 [notch.notch_shape.is_bore in [True, None] for notch in self.notch]
             )
         else:
-            return any([notch.notch_shape.is_bore == False for notch in self.notch])
+            return any([not notch.notch_shape.is_bore for notch in self.notch])
 
     def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius

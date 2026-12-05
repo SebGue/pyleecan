@@ -101,7 +101,7 @@ class Test_SlotW16_meth(object):
         test_obj = test_dict["test_obj"]
         surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
-        if test_obj.is_stator == False:
+        if not test_obj.is_stator:
             # Check label
             assert surf_list[0].label == "Rotor_Winding_R0-T0-S0"
             assert surf_list[1].label == "Rotor_Winding_R1-T0-S0"

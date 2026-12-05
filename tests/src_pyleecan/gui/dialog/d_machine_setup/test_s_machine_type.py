@@ -341,13 +341,13 @@ class TestSMachineType(object):
         self.widget.si_p.setValue(value)
 
         assert self.widget.machine.stator.winding.p == value
-        assert self.widget.machine.stator.winding.is_reverse_wind == None
-        assert self.widget.machine.stator.winding.Nslot_shift_wind == None
-        assert self.widget.machine.stator.winding.qs == None
-        assert self.widget.machine.stator.winding.Ntcoil == None
-        assert self.widget.machine.stator.winding.Npcp == None
-        assert self.widget.machine.stator.winding.type_connection == None
-        assert self.widget.machine.stator.winding.Lewout == None
+        assert self.widget.machine.stator.winding.is_reverse_wind is None
+        assert self.widget.machine.stator.winding.Nslot_shift_wind is None
+        assert self.widget.machine.stator.winding.qs is None
+        assert self.widget.machine.stator.winding.Ntcoil is None
+        assert self.widget.machine.stator.winding.Npcp is None
+        assert self.widget.machine.stator.winding.type_connection is None
+        assert self.widget.machine.stator.winding.Lewout is None
 
     def test_check(self):
         self.test_obj = MachineSyRM(name="test_machine_ipmsm", type_machine=5)

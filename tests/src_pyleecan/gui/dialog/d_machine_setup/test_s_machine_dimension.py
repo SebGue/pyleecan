@@ -65,8 +65,8 @@ class TestSMachineDimension(object):
         assert setup["widget"].lf_RRext.value() == 0.12
         assert round(abs(setup["widget"].lf_Wfra.value() - 0.02), 7) == 0
         assert setup["widget"].lf_Lfra.value() == 0.25
-        assert setup["widget"].g_frame.isChecked() == True
-        assert setup["widget"].g_shaft.isChecked() == True
+        assert setup["widget"].g_frame.isChecked()
+        assert setup["widget"].g_shaft.isChecked()
         assert setup["widget"].out_Drsh.text() == "Drsh = 0.22 [m]"
 
     def test_init_no_shaft(self, setup):
@@ -78,21 +78,21 @@ class TestSMachineDimension(object):
             material_dict=setup["material_dict"],
             is_stator=False,
         )
-        assert setup["widget"].g_shaft.isChecked() == False
+        assert not setup["widget"].g_shaft.isChecked()
         setup["test_obj"].shaft = incomplete(Shaft, Drsh=None)
         setup["widget"] = SMachineDimension(
             machine=setup["test_obj"],
             material_dict=setup["material_dict"],
             is_stator=False,
         )
-        assert setup["widget"].g_shaft.isChecked() == False
+        assert not setup["widget"].g_shaft.isChecked()
         setup["test_obj"].shaft = Shaft(Drsh=0)
         setup["widget"] = SMachineDimension(
             machine=setup["test_obj"],
             material_dict=setup["material_dict"],
             is_stator=False,
         )
-        assert setup["widget"].g_shaft.isChecked() == False
+        assert not setup["widget"].g_shaft.isChecked()
 
     def test_set_SRint(self, setup):
         """Check that the Widget allow to update SRint."""

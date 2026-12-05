@@ -46,7 +46,7 @@ class TestSWPole(object):
         """Check that the Widget initialize to the correct slot."""
         assert self.widget.in_Zs.text() == "Zs: 2*p = 8"
         assert self.widget.c_slot_type.currentIndex() == 0
-        assert type(self.widget.w_slot) == PWSlot60
+        assert type(self.widget.w_slot) is PWSlot60
 
     def test_init_61(self):
         """Check that the Widget initialize to the correct slot."""
@@ -68,20 +68,20 @@ class TestSWPole(object):
 
         assert self.widget.in_Zs.text() == "Zs: 2*p = 16"
         assert self.widget.c_slot_type.currentIndex() == 1
-        assert type(self.widget.w_slot) == PWSlot61
+        assert type(self.widget.w_slot) is PWSlot61
 
     def test_c_slot_type(self):
         """Check that the combobox allow to update the slot type."""
 
         self.widget.c_slot_type.setCurrentIndex(1)
-        assert type(self.test_obj.rotor.slot) == SlotW61
+        assert type(self.test_obj.rotor.slot) is SlotW61
         assert self.test_obj.rotor.slot.Zs == 8
-        assert type(self.widget.w_slot) == PWSlot61
+        assert type(self.widget.w_slot) is PWSlot61
 
         self.widget.c_slot_type.setCurrentIndex(0)
-        assert type(self.test_obj.rotor.slot) == SlotW60
+        assert type(self.test_obj.rotor.slot) is SlotW60
         assert self.test_obj.rotor.slot.Zs == 8
-        assert type(self.widget.w_slot) == PWSlot60
+        assert type(self.widget.w_slot) is PWSlot60
 
 
 if __name__ == "__main__":
