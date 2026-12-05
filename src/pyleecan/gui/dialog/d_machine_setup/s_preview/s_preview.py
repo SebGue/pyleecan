@@ -52,7 +52,7 @@ class SPreview(Ui_SPreview, QWidget):
             err_msg = "Error while plotting machine in Machine Summary:\n" + str(e)
             log_error(self, err_msg)
         self.w_plot.axes.set_axis_off()
-        self.w_plot.axes.axis("equal")
+        self.w_plot.axes.set_aspect("equal", adjustable="box")
         if self.w_plot.axes.get_legend() is not None:
             self.w_plot.axes.get_legend().remove()
         self.w_plot.draw()

@@ -178,7 +178,7 @@ class PVentUD(Ui_PVentUD, QWidget):
 
         # Update the Graph
         self.w_viewer.axes.set_axis_off()
-        self.w_viewer.axes.axis("equal")
+        self.w_viewer.axes.set_aspect("equal", adjustable="box")
         if self.w_viewer.axes.get_legend() is not None:
             self.w_viewer.axes.get_legend().remove()
         self.w_viewer.draw()

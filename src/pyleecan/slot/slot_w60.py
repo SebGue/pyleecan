@@ -865,7 +865,7 @@ class SlotW60(Slot):
                 )
 
             # Zooming and cleaning
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(abs(point_dict["Z1"]) * 0.5, abs(point_dict["Z1"]) * 1.2)
             ax.set_xlim(self.W1 * -0.5, self.W1 * 0.5)
             manager = plt.get_current_fig_manager()

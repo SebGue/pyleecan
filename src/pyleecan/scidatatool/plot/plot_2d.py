@@ -340,7 +340,7 @@ def plot_2D(
                 headlength=4,
             )
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
     elif type_plot == "curve_point":
         for i in range(ndatas):

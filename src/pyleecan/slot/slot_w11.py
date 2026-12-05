@@ -849,7 +849,7 @@ class SlotW11(Slot):
             Rint = min(point_dict["Z6"].real, point_dict["Z1"].real)
             Rext = max(point_dict["Z6"].real, point_dict["Z1"].real)
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Rint, Rext)
             ax.set_ylim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -1236,7 +1236,7 @@ class SlotW11(Slot):
             Rint = min(point_dict["Z6"].real, point_dict["Z1"].real)
             Rext = max(point_dict["Z6"].real, point_dict["Z1"].real)
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Rint, Rext)
             ax.set_ylim(-W, W)
             manager = plt.get_current_fig_manager()

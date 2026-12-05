@@ -1291,7 +1291,7 @@ class LamSlotWind(LamSlot):
             for patch in patches:
                 add_patch(ax, patch)
             # Axis Setup
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # Window title
             if is_winding_connection:
@@ -1398,7 +1398,7 @@ class LamSlotWind(LamSlot):
             # Clean figure
             if is_clean_plot:
                 ax.set_axis_off()
-                ax.axis("equal")
+                ax.set_aspect("equal", adjustable="box")
                 remove_legend(ax)
                 ax.set_title("")
 
@@ -1612,7 +1612,7 @@ class LamSlotWind(LamSlot):
         if manager is not None:
             manager.set_window_title(win_title)
 
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         ax.get_yaxis().set_visible(False)
 
         # Legend qs

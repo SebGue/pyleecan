@@ -425,7 +425,7 @@ class SlotM17(Slot):
             # Zooming and cleaning
             W = lam.Rext * 1.1
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(-W, W)
             ax.set_ylim(-W, W)
             manager = plt.get_current_fig_manager()

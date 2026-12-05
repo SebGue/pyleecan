@@ -859,7 +859,7 @@ class Test_Arc1_meth(object):
         plt.legend(
             ["R > 0, trigo", "R < 0, trigo", "R > 0, not trigo", "R < 0, not trigo"]
         )
-        plt.axis("equal")
+        plt.gca().set_aspect("equal", adjustable="box")
 
         plt.plot()
         fig = plt.gcf()

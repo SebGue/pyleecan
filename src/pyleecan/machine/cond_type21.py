@@ -244,7 +244,7 @@ class CondType21(Conductor):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The conductor is centered
         ax.set_xlim(0 - Wcond / 10, Wcond * 11.0 / 10.0)

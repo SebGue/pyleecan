@@ -435,7 +435,7 @@ class LamSlot(Lamination):
                 add_patch(ax, patch)
 
             # Axis Setup
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # The Lamination is centered in the figure
             Lim = self.Rext * 1.5

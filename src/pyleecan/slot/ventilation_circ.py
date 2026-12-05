@@ -410,7 +410,7 @@ class VentilationCirc(Hole):
             Rint = lam.Rint
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(-Rext / 10, Rext * 0.9)
             ax.set_xlim(Rext / 10, Rext)
             manager = plt.get_current_fig_manager()

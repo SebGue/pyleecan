@@ -478,7 +478,7 @@ class HoleM54(Hole):
             Rint = point_dict["Z3"].real * 0.9
             Rext = point_dict["Zc0"].real
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()

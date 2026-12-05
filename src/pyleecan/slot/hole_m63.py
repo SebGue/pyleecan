@@ -529,7 +529,7 @@ class HoleM63(HoleMag):
             Rint = lam.Rint
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -761,7 +761,7 @@ class HoleM63(HoleMag):
             Rint = lam.Rint
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()

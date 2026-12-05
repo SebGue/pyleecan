@@ -1254,7 +1254,7 @@ class Machine(PyleecanModel):
         ax.set_title(fig_title)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The Lamination is centered in the figure
         Lim = (Rext + Wfra) * 1.5  # Axes limit for plot
@@ -1275,7 +1275,7 @@ class Machine(PyleecanModel):
         # Clean figure
         if is_clean_plot:
             ax.set_axis_off()
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             remove_legend(ax)
             ax.set_title("")
 
@@ -1319,7 +1319,7 @@ class Machine(PyleecanModel):
         axes.set_title("Machine")
 
         # Axis Setup
-        axes.axis("equal")
+        axes.set_aspect("equal", adjustable="box")
 
         # The Lamination is centered in the figure
         Lim = (self.stator.Rext) * 1.5  # Axes limit for plot

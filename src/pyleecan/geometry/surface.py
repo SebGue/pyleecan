@@ -415,7 +415,7 @@ class Surface(PyleecanModel):
                 mid = line.get_middle()
                 ax.text(mid.real, mid.imag, str(ii))
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         if is_show_fig:
             show_fig(fig)

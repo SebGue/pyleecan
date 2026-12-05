@@ -285,7 +285,7 @@ class SurfLine(Surface):
             line.plot(fig=fig, ax=ax)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         if is_show_fig:
             show_fig(fig)

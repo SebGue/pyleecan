@@ -529,6 +529,6 @@ class Bore(PyleecanModel):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         show_fig(fig)
         return fig, ax

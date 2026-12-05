@@ -370,7 +370,7 @@ class BoreSinePole(Bore):
 
             # Zooming and cleaning
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(0, Rbo)
             ax.set_ylim(-Rbo / 10, Rbo * 1.1)
             manager = plt.get_current_fig_manager()

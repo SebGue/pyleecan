@@ -438,7 +438,7 @@ class LamSquirrelCage(LamSlotWind):
         ax.set_title("Squirrel Cage Rotor")
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         Lim = self.Rext * 1.5
         ax.set_xlim(-Lim, Lim)
         if sym == 1:
@@ -620,7 +620,7 @@ class LamSquirrelCage(LamSlotWind):
                     linewidth=MAIN_LINE_WIDTH,
                 )
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Lt / 4, (Lt / 2 + Le + Lscr) * 1.1)
             # ax.set_ylim(-self.Rext, self.Rext)
             manager = plt.get_current_fig_manager()
@@ -788,7 +788,7 @@ class LamSquirrelCage(LamSlotWind):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         ax.set_title("Squirrel Cage Rotor side view")
         # Set legend
         if self.is_stator:

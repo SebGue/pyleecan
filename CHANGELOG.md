@@ -381,6 +381,9 @@ v2 is faster.
 
 Bugs of v1 fixed in v2.
 
+- Plots of the machines, laminations, slots, holes (and the GUI): the equal aspect keeps the limits of the
+  plot (`set_aspect("equal", adjustable="box")`); matplotlib ignored the y limits with a warning ("Ignoring
+  fixed y limits to fulfill fixed data aspect").
 - `Lamination.comp_surfaces`: `Syoke` subtracts the ventilations and notches (it was the whole lamination).
 - `LamSquirrelCageMag.build_geometry`: the surfaces of every set of holes (only the last one was kept), and a
   rotor without hole builds (it was a `NameError`).

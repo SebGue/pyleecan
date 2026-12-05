@@ -341,7 +341,7 @@ class LamSlotMulti(Lamination):
                 add_patch(ax, patch)
 
             # Axis Setup
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # The Lamination is centered in the figure
             Lim = self.Rext * 1.5
@@ -359,7 +359,7 @@ class LamSlotMulti(Lamination):
             # Clean figure
             if is_clean_plot:
                 ax.set_axis_off()
-                ax.axis("equal")
+                ax.set_aspect("equal", adjustable="box")
                 remove_legend(ax)
                 ax.set_title("")
             if is_show_fig:

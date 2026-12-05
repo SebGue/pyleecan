@@ -685,7 +685,7 @@ class SlotM18_2(Slot):
             W = point_dict["ZM3"].imag * 3
             Rint, Rext = self.comp_radius(lam=lam)
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Rint, Rext)
             ax.set_ylim(-W, W)
             manager = plt.get_current_fig_manager()

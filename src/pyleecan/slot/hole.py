@@ -477,7 +477,7 @@ class Hole(PyleecanModel):
                 ax.plot(point_ref.real, point_ref.imag, "rx")
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         try:
             Lim = self.get_Rbo(lam=lam) * 1.2
             ax.set_xlim(-Lim, Lim)

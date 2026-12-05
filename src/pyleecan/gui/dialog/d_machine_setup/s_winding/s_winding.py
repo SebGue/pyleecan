@@ -707,5 +707,5 @@ class SWinding(Ui_SWinding, QWidget):
 
         # Update the Graph
         self.w_viewer.axes.set_axis_off()
-        self.w_viewer.axes.axis("equal")
+        self.w_viewer.axes.set_aspect("equal", adjustable="box")
         self.w_viewer.draw()

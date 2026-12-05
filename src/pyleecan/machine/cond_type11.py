@@ -282,7 +282,7 @@ class CondType11(Conductor):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The conductor is centered
         ax.set_xlim(0 - Wcond / 10, Wcond * 11.0 / 10.0)
@@ -528,7 +528,7 @@ class CondType11(Conductor):
             W = self.comp_width() * 1.1
             H = self.comp_height() * 1.1
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(-W * 0.1, W)
             ax.set_ylim(-H * 0.1, H)
             manager = plt.get_current_fig_manager()

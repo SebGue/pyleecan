@@ -301,7 +301,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         ax.set_title("Squirrel Cage Rotor with Magnets")
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         Lim = self.Rext * 1.5
         ax.set_xlim(-Lim, Lim)
         if sym == 1:

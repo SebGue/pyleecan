@@ -1034,7 +1034,7 @@ class HoleM51(HoleMag):
             Rint = (point_dict["Z13"] * np.exp(1j * alpha)).imag * 0.9
             Rext = lam.Rext * 1.1
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()

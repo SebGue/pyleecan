@@ -1066,7 +1066,7 @@ class Slot(PyleecanModel):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         if is_show_fig:
             show_fig(fig)
         return fig, ax
@@ -1189,7 +1189,7 @@ class Slot(PyleecanModel):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         Rbo = self.get_Rbo(lam=lam)
 
         Lim = Rbo * 1.2

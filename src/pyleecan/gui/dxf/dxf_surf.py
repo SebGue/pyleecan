@@ -352,7 +352,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self.canvas.mpl_connect("scroll_event", zoom)
 
         # Axis cleanup
-        axes.axis("equal")
+        axes.set_aspect("equal", adjustable="box")
         axes.set_axis_off()
 
     def open_document(self):

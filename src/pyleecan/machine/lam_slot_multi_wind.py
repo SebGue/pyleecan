@@ -489,7 +489,7 @@ class LamSlotMultiWind(LamSlotMulti):
                 add_patch(ax, patch)
 
             # Axis Setup
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # Window title
             if self.is_stator:

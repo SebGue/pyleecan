@@ -42,7 +42,7 @@ class Test_plot_dimensions(object):
         W = frame.Rext * 1.1
         fig = plt.gcf()
         ax = plt.gca()
-        plt.axis("equal")
+        plt.gca().set_aspect("equal", adjustable="box")
         ax.set_xlim(-W / 10, W)
         ax.set_ylim(-W / 10, W)
         ax.set_title("")
@@ -156,7 +156,7 @@ class Test_plot_dimensions(object):
         W = frame.Rext * 1.1
         fig = plt.gcf()
         ax = plt.gca()
-        plt.axis("equal")
+        plt.gca().set_aspect("equal", adjustable="box")
         ax.set_xlim(-W / 10, W)
         ax.set_ylim(-W / 10, W)
         ax.set_title("")
@@ -245,7 +245,7 @@ class Test_plot_dimensions(object):
         W = rotor.Rext * 1.1
         fig = plt.gcf()
         ax = plt.gca()
-        plt.axis("equal")
+        plt.gca().set_aspect("equal", adjustable="box")
         ax.set_xlim(-W / 10, W)
         ax.set_ylim(-W / 10, W)
         ax.set_title("")

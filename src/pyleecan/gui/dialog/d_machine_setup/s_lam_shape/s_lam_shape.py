@@ -321,7 +321,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
                 machine=self.machine,
             )
             self.w_viewer.axes.set_axis_off()
-            self.w_viewer.axes.axis("equal")
+            self.w_viewer.axes.set_aspect("equal", adjustable="box")
             self.w_viewer.draw()
         except Exception as e:
             if self.obj.is_stator:  # Adapt the text to the current lamination

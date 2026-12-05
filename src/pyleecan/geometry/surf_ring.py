@@ -244,7 +244,7 @@ class SurfRing(Surface):
             ax.plot([x1, x2], [y1, y2], "k")
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         show_fig(fig)
         return fig, ax

@@ -21,7 +21,7 @@ class MachinePlotWidget(QtWidgets.QGroupBox):
 
         layout.addWidget(self.canvas, 0, 0, 1, 1)
 
-        self.axes.axis("equal")
+        self.axes.set_aspect("equal", adjustable="box")
 
     def update_widget(self):
         """Plot the machine."""

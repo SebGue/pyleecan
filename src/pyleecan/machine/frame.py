@@ -303,7 +303,7 @@ class Frame(PyleecanModel):
             ax.set_title("Frame")
             for patch in patches:
                 add_patch(ax, patch)
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # The Lamination is centered in the figure
             Lim = self.Rext * 1.1
