@@ -1746,7 +1746,7 @@ pyleecan.output.LUTdq.Phi_dqh_mag: DataND | None
 pyleecan.output.LUTdq.Phi_dqh_mean: ndarray | None
 pyleecan.output.LUTdq.Tem_av: ndarray | None
 pyleecan.output.LUTdq.Tem_rip_pp: ndarray | None
-pyleecan.output.LUTdq.comp_MTPA(self, *, N0, Rs, Urms_max, Irms_max, load_rate=1, n_interp=10)
+pyleecan.output.LUTdq.comp_MTPA(self, *, N0, Rs, Urms_max, Irms_max, load_rate=1, n_interp=10, interp_method='linear', objective='torque')
 pyleecan.output.LUTdq.comp_grid(self)
 pyleecan.output.LUTdq.comp_power(self, *, N0, Rs, Urms_max, Irms_max, Pem_av_ref=None, Pem_av_in=None, is_generator=False, n_interp=10)
 pyleecan.output.LUTdq.get_Phi_dqh_mag(self)
@@ -3414,12 +3414,14 @@ pyleecan.use_case.UseCaseMTPA.Urms_max: float
 pyleecan.use_case.UseCaseMTPA.get_lut(self)
 pyleecan.use_case.UseCaseMTPA.get_simu(self)
 pyleecan.use_case.UseCaseMTPA.get_values(self, *, output)
+pyleecan.use_case.UseCaseMTPA.interp_method: Literal['linear', 'spline']
 pyleecan.use_case.UseCaseMTPA.is_loss: bool
 pyleecan.use_case.UseCaseMTPA.load_rate: ndarray
 pyleecan.use_case.UseCaseMTPA.lut_case: UseCaseLUTdq | LUTdq | None
 pyleecan.use_case.UseCaseMTPA.lut_dq: LUTdq | None
 pyleecan.use_case.UseCaseMTPA.lut_path: str
 pyleecan.use_case.UseCaseMTPA.n_interp: int
+pyleecan.use_case.UseCaseMTPA.objective: Literal['torque', 'efficiency']
 pyleecan.use_case.UseCaseResult(PyleecanModel)
 pyleecan.use_case.UseCaseResult.check(self)
 pyleecan.use_case.UseCaseResult.compare(self, other=None)

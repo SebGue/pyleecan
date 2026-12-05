@@ -1,10 +1,12 @@
 from __future__ import annotations
 
-from typing import ClassVar, cast
+from collections.abc import Callable
+from logging import Logger
+from typing import ClassVar, Literal, cast
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import scipy_interpolate
+from pyleecan._core.lazy_modules import scipy_interpolate, scipy_optimize
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
@@ -127,11 +129,15 @@ class LUTdq(LUT):
         Irms_max: float,
         load_rate: float = 1,
         n_interp: int = 10,
+        interp_method: Literal["linear", "spline"] = "linear",
+        objective: Literal["torque", "efficiency"] = "torque",
     ) -> dict:
-        """Operating point of Maximum Torque Per Ampere at a speed, within the voltage and current limits: the
-        torque of the load rate (1: the maximum torque; 0: no torque, at the lowest current), searched on a grid of
-        currents refined around it, the flux linkages (and the losses of the simulations) interpolated on the grid
-        of the table.
+        """Operating point of Maximum Torque Per Ampere at a speed, within the voltage and current limits.
+
+        An optimization (``scipy.optimize.minimize``, SLSQP) started from the best point of a grid of currents: the
+        largest torque within the current and voltage limits, then, below full load, the best point giving the
+        torque of the load rate (a fraction of this largest torque) within the limits. The flux linkages (and the
+        losses of the simulations) are interpolated on the grid of the table.
 
         Parameters
         ----------
@@ -144,165 +150,153 @@ class LUTdq(LUT):
         Irms_max : float
             Maximum RMS phase current [Arms]
         load_rate : float
-            Torque asked, as a fraction of the maximum torque at N0 (0 to 1)
+            Torque asked, as a fraction of the maximum torque at N0 (1: the maximum torque; 0: no torque)
         n_interp : int
-            Number of points of the search grid, shared between d and q in proportion to the currents of the table
+            Number of points of the starting grid, shared between d and q in proportion to the currents of the table
+        interp_method : {"linear", "spline"}
+            Interpolation of the flux linkages of the table: "linear" (as ``interp``), or a spline (cubic, or of
+            the degree the number of currents allows: smooth, but it may overshoot between the points of the table)
+        objective : {"torque", "efficiency"}
+            Point below full load: "torque", the lowest current giving the torque asked (MTPA); "efficiency", the
+            lowest losses (Joule losses and the losses of the simulations of the table, if any: maximum efficiency)
 
         Returns
         -------
         out_dict : dict
             Currents, voltages, flux linkages, torque, powers and efficiency of the operating point
         """
+        if interp_method not in ("linear", "spline"):
+            raise ValueError(
+                f"interp_method: 'linear' or 'spline', not {interp_method!r}"
+            )
+        if objective not in ("torque", "efficiency"):
+            raise ValueError(f"objective: 'torque' or 'efficiency', not {objective!r}")
+        if not 0 <= load_rate <= 1:
+            raise ValueError(f"load_rate between 0 and 1, not {load_rate}")
         machine = self.simu.machine
-        # Stator winding number of phases
         qs = machine.stator.winding.qs
-        # Number of pole pair
         p = machine.get_pole_pair_number()
-        # Electrical pulsation
-        ws = 2 * np.pi * N0 / 60 * p
-
-        # iteration until convergence is reached, and max number of iterations on EEC
-        delta_Tem = 1e10
-        delta_Tem_max = 0.1
-        Nmax = 20
-        niter_Tem = 1
-        Tem_max_old = 0
-        Id_old = 0
+        ws = 2 * np.pi * N0 / 60 * p  # Electrical pulsation
         Id_min, Id_max, Iq_min, Iq_max, Nd, Nq = _search_grid(self, n_interp)
-
-        # Check if there is a loss model
+        flux = _flux_interpolant(self, interp_method)
         # The base Simulation (a table reduced to its grid) has no loss model
-        is_loss_model = getattr(self.simu, "loss", None) is not None
+        if getattr(self.simu, "loss", None) is not None:
+            losses = _loss_interpolant(self, N0=N0)
+            losses_wo_joule = _loss_interpolant(
+                self, N0=N0, exclude_models=["LossModelWinding"]
+            )
+        else:
+            losses = losses_wo_joule = None
 
-        while abs(delta_Tem) > delta_Tem_max and niter_Tem < Nmax:
-            # Refine Id/Iq mesh
-            Id_vect = np.linspace(Id_min, Id_max, Nd)
-            Iq_vect = np.linspace(Iq_min, Iq_max, Nq)
-            Id, Iq = np.meshgrid(Id_vect, Iq_vect)
-            Id, Iq = Id.ravel(), Iq.ravel()
-
-            # Calculate maximum current
-            Imax_interp = np.sqrt(Id**2 + Iq**2)
-
-            # Interpolate Phid/Phiq on the refined mesh
-            Phid, Phiq = _interp_flux(self, Id, Iq)
-
-            # Calculate voltage (Ud/Uq) for the refined mesh
+        def values(Id: np.ndarray, Iq: np.ndarray) -> dict[str, np.ndarray]:
+            """Flux linkages, voltages, torque, losses and powers at the currents."""
+            Id, Iq = np.atleast_1d(Id), np.atleast_1d(Iq)
+            Phid, Phiq = flux(Id, Iq)
             Ud = Rs * Id - Phiq * ws
             Uq = Rs * Iq + Phid * ws
-            Umax_interp = np.sqrt(Ud**2 + Uq**2)
-
-            # Calculate electromagnetic torque
-            Tem_interp = qs * p * (Phid * Iq - Phiq * Id)
-
-            # Set maximum voltage condition
-            U_cond = Umax_interp <= Urms_max
-
-            if is_loss_model:
-                # Interpolate losses from LUT
-                Ploss_dqh = _interp_losses(self, Id, Iq, N0=N0)
-                Ploss_ovl = np.sum(Ploss_dqh, axis=1)
-                Ploss_dqh_wo_Joule = _interp_losses(
-                    self,
-                    Id,
-                    Iq,
-                    N0=N0,
-                    exclude_models=["LossModelWinding"],
+            if losses is not None and losses_wo_joule is not None:
+                Ploss = np.sum(losses(Id, Iq), axis=1)
+                # The input power covers the electrical power and the losses other than Joule
+                P_in = qs * (Ud * Id + Uq * Iq) + np.sum(
+                    losses_wo_joule(Id, Iq), axis=1
                 )
-                # The input power must cover electrical power + additional losses
-                P_in = qs * (Ud * Id + Uq * Iq) + np.sum(Ploss_dqh_wo_Joule, axis=1)
-            else:
-                # Only consider stator Joule losses
-                Ploss_ovl = qs * Rs * (Id**2 + Iq**2)
-                # The input power must cover electrical power + Joule losses
+            else:  # Stator Joule losses only
+                Ploss = qs * Rs * (Id**2 + Iq**2)
                 P_in = qs * (Ud * Id + Uq * Iq)
+            return {
+                "Id": Id,
+                "Iq": Iq,
+                "Phid": Phid,
+                "Phiq": Phiq,
+                "Ud": Ud,
+                "Uq": Uq,
+                "U": np.hypot(Ud, Uq),
+                "I": np.hypot(Id, Iq),
+                "Tem": qs * p * (Phid * Iq - Phiq * Id),
+                "Ploss": Ploss,
+                "P_in": P_in,
+                "P_out": P_in - Ploss,
+            }
 
-            # The output power is the input power minus all losses
-            P_out = P_in - Ploss_ovl
+        cache: dict[tuple[float, float], dict[str, np.ndarray]] = {}
 
-            if load_rate == 0:
-                # Finding indices of operating points satisfying voltage constraint for no torque production
-                i0 = np.logical_and(U_cond, Iq == 0)
+        def value(name: str):
+            """Function of the currents [Id, Iq] giving one value, for the optimizer.
 
-                # Finding index of operating point for lowest current
-                imin = np.argmin(np.abs(Imax_interp[i0]))
+            The values of the last point are kept: the objective and the constraints are computed at the same points.
+            """
 
-                # Transform target from reaching torque to reach minimum Id
-                delta_Tem = Id[i0][imin] - Id_old
+            def function(x) -> float:
+                key = (float(x[0]), float(x[1]))
+                if key not in cache:
+                    cache.clear()
+                    cache[key] = values(np.array([key[0]]), np.array([key[1]]))
+                return float(cache[key][name][0])
 
+            return function
+
+        Id_grid, Iq_grid = np.meshgrid(
+            np.linspace(Id_min, Id_max, Nd), np.linspace(Iq_min, Iq_max, Nq)
+        )
+        grid = values(Id_grid.ravel(), Iq_grid.ravel())
+        limits = [
+            {"type": "ineq", "fun": lambda x: 1 - _MARGIN - value("U")(x) / Urms_max},
+            {"type": "ineq", "fun": lambda x: 1 - _MARGIN - value("I")(x) / Irms_max},
+        ]
+        in_limits = (grid["U"] <= Urms_max) & (grid["I"] <= Irms_max)
+
+        # Largest torque within the limits
+        x = _optimize(
+            lambda x: -value("Tem")(x),
+            grid,
+            score=-grid["Tem"],
+            feasible=in_limits,
+            constraints=limits,
+            bounds=[(Id_min, Id_max), (Iq_min, Iq_max)],
+            logger=get_logger(self),
+        )
+        if load_rate < 1:
+            Tem_asked = load_rate * value("Tem")(x)
+            cost = "I" if objective == "torque" else "Ploss"
+            if load_rate == 0 or Tem_asked <= 0:  # No torque
+                torque = {"type": "eq", "fun": lambda x: value("Tem")(x) / qs / p}
+                at_torque = np.abs(grid["Tem"]) <= np.min(
+                    np.abs(grid["Tem"][in_limits]), initial=np.inf
+                )
             else:
-                # Set maximum current condition
-                I_cond = Imax_interp <= Irms_max
-
-                # Finding indices of operating points satisfying voltage and current constraints
-                i0 = np.logical_and(U_cond, I_cond)
-
-                # Finding index of operating point giving maximum positive torque among feasible operating points
-                imin = np.argmax(Tem_interp[i0])
-
-                # Maximum torque achieved for N0
-                Tem_max = Tem_interp[i0][imin]
-
-                if load_rate < 1:
-                    # Finding indices of operating points satisfying maximum voltage and torque level
-                    i0 = np.logical_and(U_cond, Tem_interp >= load_rate * Tem_max)
-
-                    # Finding index of operating points with lowest current among feasible operating points
-                    imin = np.argmin(Imax_interp[i0])
-
-                    # Check torque difference
-                    delta_Tem = np.abs(load_rate * Tem_max - Tem_interp[i0][imin])
-
-                else:
-                    # Check if maximum torque changes depending on Id/Iq discretization
-                    delta_Tem = Tem_max - Tem_max_old
-                    Tem_max_old = Tem_max
-
-            if abs(delta_Tem) > delta_Tem_max:
-                # Zoom in Id / Iq grid to achieve better accuracy on output values
-                jd = np.where(Id_vect == Id[i0][imin])[0][0]
-                jq = np.where(Iq_vect == Iq[i0][imin])[0][0]
-
-                jd_min = max([jd - 1, 0])
-                jd_max = min([jd + 1, Nd - 1])
-                jq_min = max([jq - 1, 0])
-                jq_max = min([jq + 1, Nq - 1])
-
-                Id_min = Id_vect[jd_min]
-                Id_max = Id_vect[jd_max]
-                Iq_min = Iq_vect[jq_min]
-                Iq_max = Iq_vect[jq_max]
-
-            niter_Tem = niter_Tem + 1
+                torque = {
+                    "type": "ineq",
+                    "fun": lambda x: value("Tem")(x) / Tem_asked - 1,
+                }
+                at_torque = grid["Tem"] >= Tem_asked
+            x = _optimize(
+                value(cost),
+                grid,
+                score=grid[cost],
+                feasible=in_limits & at_torque,
+                constraints=[*limits, torque],
+                bounds=[(Id_min, Id_max), (Iq_min, Iq_max)],
+                logger=get_logger(self),
+                start=x,
+            )
+        point = {name: float(array[0]) for name, array in values(x[0], x[1]).items()}
 
         # Launch warnings
-        if Umax_interp[i0][imin] > Urms_max:
+        if point["U"] > Urms_max * (1 + _TOLERANCE):
             get_logger(self).warning("Voltage constraint cannot be reached")
-
-        if Imax_interp[i0][imin] > Irms_max:
+        if point["I"] > Irms_max * (1 + _TOLERANCE):
             get_logger(self).warning("Current constraint cannot be reached")
 
         out_dict = {}
-
         # Calculate efficiency
-        out_dict["P_in"] = P_in[i0][imin]
-        out_dict["P_out"] = P_out[i0][imin]
-        eff = out_dict["P_out"] / out_dict["P_in"]
+        out_dict["P_in"] = point["P_in"]
+        out_dict["P_out"] = point["P_out"]
+        eff = out_dict["P_out"] / out_dict["P_in"] if out_dict["P_in"] != 0 else 0
         out_dict["efficiency"] = eff if eff > 0 else 0
-        # out_dict["efficiency"] = out_dict["P_out"] / out_dict["P_in"]
-
-        # Calculate torque from output power
-        out_dict["Tem_av"] = Tem_interp[i0][imin]
-
+        out_dict["Tem_av"] = point["Tem"]
         # Store voltage and currents
-        out_dict["Id"] = Id[i0][imin]
-        out_dict["Iq"] = Iq[i0][imin]
-        out_dict["Ud"] = Ud[i0][imin]
-        out_dict["Uq"] = Uq[i0][imin]
-
-        # Store dq fluxes
-        out_dict["Phid"] = Phid[i0][imin]
-        out_dict["Phiq"] = Phiq[i0][imin]
+        for name in ("Id", "Iq", "Ud", "Uq", "Phid", "Phiq"):
+            out_dict[name] = point[name]
 
         # Calculate flux linkage and back-emf
         Phidqh_mag = self.get_Phi_dqh_mag_mean()
@@ -316,14 +310,14 @@ class LUTdq(LUT):
         out_dict["Erms"] = ws * Phidqh_mag[0]
 
         # Calculate inductances
-        if Id[i0][imin] != 0:
-            out_dict["Ld"] = (Phid[i0][imin] - out_dict["Phid_mag"]) / Id[i0][imin]
-        if Iq[i0][imin] != 0:
-            out_dict["Lq"] = Phiq[i0][imin] / Iq[i0][imin]
+        if point["Id"] != 0:
+            out_dict["Ld"] = (point["Phid"] - out_dict["Phid_mag"]) / point["Id"]
+        if point["Iq"] != 0:
+            out_dict["Lq"] = point["Phiq"] / point["Iq"]
 
         # Calculate torque ripple
         if self.Tem_rip_pp is not None:
-            Tem_rip_pp = self.interp("Tem_rip_pp", Id[i0][imin], Iq[i0][imin])
+            Tem_rip_pp = self.interp("Tem_rip_pp", point["Id"], point["Iq"])
             out_dict["Tem_rip_pp"] = float(Tem_rip_pp)
             if out_dict["Tem_av"] == 0:
                 out_dict["Tem_rip_norm"] = 0
@@ -1021,6 +1015,99 @@ def _interp_losses(
     """Losses of the simulations of the table at the speed N0, interpolated on its grid at (Id, Iq) (N, 5):
     joule, stator core, magnets, rotor core, proximity (meant for LossFEA, its model names).
     """
+    return _loss_interpolant(LUT, N0=N0, exclude_models=exclude_models)(Id, Iq)
+
+
+def _search_grid(
+    LUT: LUTdq, n_interp: int
+) -> tuple[float, float, float, float, int, int]:
+    """Bounds of the currents of the table and numbers of currents of the search grid along d and q (n_interp shared
+    in proportion to the currents of the table, the grid computed if needed).
+    """
+    if LUT.Id is None or LUT.Iq is None:
+        LUT.comp_grid()
+    assert LUT.Id is not None and LUT.Iq is not None  # Set by comp_grid
+    n_Id, n_Iq = LUT.Id.size, LUT.Iq.size
+    Nd = n_Id if n_Id == 1 else max(2, int(n_Id * n_interp / (n_Id + n_Iq)))
+    Nq = n_Iq if n_Iq == 1 else max(2, int(n_Iq * n_interp / (n_Id + n_Iq)))
+    return (
+        float(LUT.Id.min()),
+        float(LUT.Id.max()),
+        float(LUT.Iq.min()),
+        float(LUT.Iq.max()),
+        Nd,
+        Nq,
+    )
+
+
+_TOLERANCE = 1e-6
+"""Relative tolerance of the constraints of the MTPA (voltage, current, torque)"""
+_MARGIN = 1e-9
+"""Relative margin of the optimizer inside the voltage and current limits: a point on a limit stays below it"""
+
+
+def _flux_interpolant(
+    LUT: LUTdq, method: str
+) -> Callable[[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]]:
+    """Flux linkages of the grid of the table as a function of (Id, Iq), built once.
+
+    Linear or spline interpolation; an error out of the grid.
+    """
+    if LUT.Id is None or LUT.Iq is None:
+        LUT.comp_grid()
+    Id, Iq, phid, phiq = LUT.Id, LUT.Iq, LUT.phid, LUT.phiq
+    assert Id is not None and Iq is not None  # Set by comp_grid
+    if phid is None or phiq is None:
+        raise ValueError(
+            "The grid has no flux linkages: the simulations of the table did not compute them"
+        )
+    if method == "linear":
+        interp_d = scipy_interpolate.RegularGridInterpolator(
+            (Id, Iq), phid, method="linear", bounds_error=False
+        )
+        interp_q = scipy_interpolate.RegularGridInterpolator(
+            (Id, Iq), phiq, method="linear", bounds_error=False
+        )
+
+        def interp(name_values, i_d, i_q):
+            return np.atleast_1d(name_values((i_d, i_q)))
+
+        functions = (interp_d, interp_q)
+    else:
+        if Id.size < 2 or Iq.size < 2:
+            raise ValueError(
+                "The spline interpolation needs at least two currents along d and q in the table: use 'linear'"
+            )
+        kx, ky = min(3, Id.size - 1), min(3, Iq.size - 1)
+        spline_d = scipy_interpolate.RectBivariateSpline(Id, Iq, phid, kx=kx, ky=ky)
+        spline_q = scipy_interpolate.RectBivariateSpline(Id, Iq, phiq, kx=kx, ky=ky)
+
+        def interp(spline, i_d, i_q):
+            inside = (i_d >= Id[0]) & (i_d <= Id[-1]) & (i_q >= Iq[0]) & (i_q <= Iq[-1])
+            return np.where(inside, spline.ev(i_d, i_q), np.nan)
+
+        functions = (spline_d, spline_q)
+
+    def flux(i_d: np.ndarray, i_q: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        Phid, Phiq = (interp(function, i_d, i_q) for function in functions)
+        if np.any(np.isnan(Phid)) or np.any(np.isnan(Phiq)):
+            raise ValueError(
+                "Currents out of the grid of the look-up table: Id in"
+                f" [{np.min(Id)}, {np.max(Id)}], Iq in [{np.min(Iq)}, {np.max(Iq)}]"
+            )
+        return Phid, Phiq
+
+    return flux
+
+
+def _loss_interpolant(
+    LUT: LUTdq, *, N0: float, exclude_models: list[str] | None = None
+) -> Callable[[np.ndarray, np.ndarray], np.ndarray]:
+    """Losses of the simulations of the table at the speed N0 as a function of (Id, Iq), built once.
+
+    Interpolated linearly on the grid (N, 5): joule, stator core, magnets, rotor core, proximity (meant for LossFEA,
+    its model names).
+    """
     if exclude_models is None:
         exclude_models = []
     name_list = ["joule", "stator core", "magnets", "rotor core", "proximity"]
@@ -1050,26 +1137,55 @@ def _interp_losses(
         method="linear",
         bounds_error=False,
     )
-    return np.atleast_2d(interpolant((Id, Iq)))
+    return lambda Id, Iq: np.atleast_2d(interpolant((Id, Iq)))
 
 
-def _search_grid(
-    LUT: LUTdq, n_interp: int
-) -> tuple[float, float, float, float, int, int]:
-    """Bounds of the currents of the table and numbers of currents of the search grid along d and q (n_interp shared
-    in proportion to the currents of the table, the grid computed if needed).
+def _optimize(
+    fun: Callable[[np.ndarray], float],
+    grid: dict[str, np.ndarray],
+    *,
+    score: np.ndarray,
+    feasible: np.ndarray,
+    constraints: list[dict],
+    bounds: list[tuple[float, float]],
+    logger: Logger,
+    start: np.ndarray | None = None,
+) -> np.ndarray:
+    """Currents [Id, Iq] minimizing fun within the constraints, by SLSQP.
+
+    Started from the feasible point of the grid of lowest score (else from start, or the point of the grid nearest
+    the constraints); the starting point kept when the result of SLSQP does not meet the constraints or is not
+    better.
     """
-    if LUT.Id is None or LUT.Iq is None:
-        LUT.comp_grid()
-    assert LUT.Id is not None and LUT.Iq is not None  # Set by comp_grid
-    n_Id, n_Iq = LUT.Id.size, LUT.Iq.size
-    Nd = n_Id if n_Id == 1 else max(2, int(n_Id * n_interp / (n_Id + n_Iq)))
-    Nq = n_Iq if n_Iq == 1 else max(2, int(n_Iq * n_interp / (n_Id + n_Iq)))
-    return (
-        float(LUT.Id.min()),
-        float(LUT.Id.max()),
-        float(LUT.Iq.min()),
-        float(LUT.Iq.max()),
-        Nd,
-        Nq,
+
+    def violation(x: np.ndarray) -> float:
+        """Sum of the violations of the constraints (relative)."""
+        return sum(
+            abs(c["fun"](x)) if c["type"] == "eq" else max(0.0, -c["fun"](x))
+            for c in constraints
+        )
+
+    points = np.column_stack([grid["Id"], grid["Iq"]])
+    if np.any(feasible):
+        x0 = points[np.flatnonzero(feasible)[np.argmin(score[feasible])]]
+    elif start is not None:
+        x0 = np.asarray(start, dtype=float)
+    else:
+        x0 = points[np.argmin([violation(point) for point in points])]
+    result = scipy_optimize.minimize(
+        fun,
+        x0,
+        method="SLSQP",
+        bounds=bounds,
+        constraints=constraints,
+        options={"ftol": 1e-10, "maxiter": 200},
     )
+    x = np.clip(result.x, [b[0] for b in bounds], [b[1] for b in bounds])
+    if violation(x) <= _TOLERANCE and (violation(x0) > _TOLERANCE or fun(x) <= fun(x0)):
+        return x
+    if violation(x0) <= violation(x):
+        logger.debug(
+            f"MTPA: SLSQP did not improve the starting point ({result.message})"
+        )
+        return x0
+    return x

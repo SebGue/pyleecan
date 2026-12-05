@@ -120,18 +120,9 @@ Rework of the look-up tables, before the release (maintainer, 2026-12-02):
   the synchronous and reluctant components given by `EEC_PMSM.comp_torque_sync_rel` (new fields of `OutElec`).
   Linked to the removal of `OutElec.Pj_losses` (the Joule losses by `LossModelJoule` of `Electrical.loss_dict`).
 
-- **MTPA by optimization** (maintainer, 2026-12-05): `LUTdq.comp_MTPA` searches a grid refined around the best
-  point. Bug found: below full load the torque asked is computed again on each refined grid (the maximum of the
-  zoomed grid, smaller), so the point gives 7 to 10 % less torque than asked (Prius table: 175.3 N.m for 187.8 asked
-  at 500 rpm, load rate 0.5; linear table: 127.3 for 137.2); at full load near the voltage limit the refinement can
-  leave the optimum (157.9 for 160.0 N.m at 8000 rpm). Prototype (`scipy.optimize.minimize`, SLSQP from the best
-  point of a 10 x 10 grid): maximum torque within the current and voltage limits, then the lowest current giving
-  the torque of the load rate within the voltage limit; the torque asked reached, the limits met, 2 to 50 ms a
-  point. To decide: the interpolation of the flux linkages (linear as `LUTdq.interp`: the same values as today,
-  gradients by finite differences, 10 to 30 ms; a spline: smooth, exact gradients, 2 to 10 ms, but up to 2.7 %
-  more torque than the linear one on a 3 x 3 table, and SLSQP reports a failure at 6000 rpm though its point is
-  feasible), the objective (torque, output power or efficiency with the losses of the table), a check of the
-  result (constraints) in place of `success`.
+- **MTPA by optimization** (done 2026-12-05, `LUTdq.comp_MTPA`: SLSQP, `interp_method`, `objective`). Left: the
+  maximum torque of a speed computed again for each load rate (`UseCaseMTPA` calls `comp_MTPA` by load rate and
+  speed: to reuse); `comp_power` still searches a refined grid (no drift of its target, a given power).
 - **Temperatures of the magnetic losses** (2026-12-04, to confirm with the maintainer): `Magnetics.comp_losses`
   gives the loss models the temperature of the magnets (`T_mag`) for the rotor, and the one of the windings of the
   electrical model (`simu.elec.Tsta`, 20 degrees Celsius without it) for the stator (proximity losses). The loss

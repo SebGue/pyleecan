@@ -88,3 +88,14 @@ def test_loss_models():
         "rotor core",
         "rotor magnets",
     ]
+
+
+def test_mtpa_options():
+    """The interpolation and the objective given to LUTdq.comp_MTPA: on a linear table without losses, the same
+    points."""
+    linear = mtpa_case(lut_dq=linear_lut())().values
+    spline = mtpa_case(
+        lut_dq=linear_lut(), interp_method="spline", objective="efficiency"
+    )().values
+    for key in ("Id", "Iq", "Tem_av"):
+        np.testing.assert_allclose(spline[key], linear[key], rtol=1e-4, atol=1e-3)

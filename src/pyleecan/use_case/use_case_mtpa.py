@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 from pydantic import Field
@@ -55,6 +55,10 @@ class UseCaseMTPA(UseCase):
         Number of points of the search grid of the MTPA, shared between d and q in proportion to the table
     is_loss : bool, default True
         True to compute the magnetic losses (MagLUTdq): the table needs its mesh solutions (UseCaseLUTdq.is_get_meshsolution)
+    interp_method : {'linear', 'spline'}, default "linear"
+        Interpolation of the flux linkages of the table in the search of the MTPA (LUTdq.comp_MTPA)
+    objective : {'torque', 'efficiency'}, default "torque"
+        Point below full load: the lowest current (MTPA) or the lowest losses (LUTdq.comp_MTPA)
     """
 
     lut_case: UseCaseLUTdq | LUTdq | None = None
@@ -67,6 +71,8 @@ class UseCaseMTPA(UseCase):
     Tsta: float = 20
     n_interp: int = Field(default=100, ge=2)
     is_loss: bool = True
+    interp_method: Literal["linear", "spline"] = "linear"
+    objective: Literal["torque", "efficiency"] = "torque"
 
     def get_lut(self) -> LUTdq:
         """Look-up table of the study, from the one of lut_case, lut_path and lut_dq which is given (lut_case
@@ -130,6 +136,8 @@ class UseCaseMTPA(UseCase):
                     Irms_max=self.Irms_max,
                     load_rate=float(load_rate),
                     n_interp=self.n_interp,
+                    interp_method=self.interp_method,
+                    objective=self.objective,
                 )
                 points.append([speed, point["Id"], point["Iq"]])
         simu = Simu1(name=self.name, machine=machine)

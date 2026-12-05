@@ -82,6 +82,12 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   secant and incremental inductances, new fields `Ld_inc`, `Lq_inc`), the resistance given or computed (not in the
   table); `ElecLUTslip(LUT_enforced=LUT)` for the tables of the induction machines. `Electrical` has no table: its
   parameters are given or computed (`set_eec_parameters`, the step a model of a table replaces). `MagLUT` and `MagLUTdq` (`pyleecan.magnetics`): the air gap flux density, the winding flux linkage and the mesh solutions of the table (for the losses), at the operating point (`MagLUT`) or interpolated linearly on the grid at the dq currents of each time step, PWM included (`MagLUTdq`), at any speed (same electrical angles); the torque from the interpolated flux density (Maxwell stress tensor). `OP.is_same_OP`, `LUT.is_same_OP`, `LUT.get_index_OP`, `LUTdq.get_interp_weights`; `angle_elec_deg` normalization of the time axis.
+- **MTPA by optimization**: `LUTdq.comp_MTPA` maximizes the torque within the current and voltage limits, then
+  below full load finds the best point giving the torque asked (`scipy.optimize.minimize`, SLSQP, started from the
+  best point of a grid of `n_interp` currents): the torque asked reached, the limits met. Options: `interp_method`,
+  the interpolation of the flux linkages, "linear" (default, as `LUTdq.interp`) or "spline" (smooth, faster: 8 against
+  27 ms a point on the Prius table); `objective`, "torque" (default: the lowest current, MTPA) or "efficiency" (the
+  lowest losses: Joule and the losses of the simulations of the table); the same options in `UseCaseMTPA`.
 - **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A kind of
   study is a class which builds its simulation from a few choices (`UseCaseLUTdq`: the currents of the grid, by
   their values or their bounds and number, the speed, the steps, the magnetic models; `UseCaseMTPA`: the
@@ -510,6 +516,9 @@ Files and configuration:
 
 Machine, slots and windings:
 
+- `LUTdq.comp_MTPA` below full load: the torque asked was computed again on each refined grid (the maximum of the
+  smaller grid), so the point gave 7 to 10 % less torque than asked (Toyota Prius table: 175.3 N.m for 187.8 asked);
+  near the voltage limit the refinement could leave the optimum. Now an optimization (below).
 - `check_var` with a type given by its module (`"numpy.ndarray"`): always a `NameError` (the module imported
   was never named); the type is now imported and checked.
 - `VentilationPolar.get_center`: the same wrong point for every duct (the radius `H0` added to an offset, the index of
