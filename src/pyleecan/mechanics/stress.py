@@ -17,9 +17,8 @@ class Stress(PyleecanModel):
 
     Attributes
     ----------
-    logger_name : str
+    logger_name : str, default "Pyleecan.Mechanics"
         Name of the logger to use
-        Default: "Pyleecan.Mechanics"
     """
 
     logger_name: str = "Pyleecan.Mechanics"

@@ -20,15 +20,12 @@ class BoreLSRPM(Bore):
 
     Attributes
     ----------
-    N : int
+    N : int, default 8, minimum 0
         Number of flower arc
-        Default: 8; Minimum: 0
-    Rarc : float
+    Rarc : float, unit m, default 0.0375, minimum 0
         Radius of the flower arc
-        Unit: m; Default: 0.0375; Minimum: 0
-    W1 : float
+    W1 : float, unit m, default 0.0035
         Width of segement
-        Unit: m; Default: 0.0035
     """
 
     N: int = Field(default=8, ge=0)

@@ -22,27 +22,20 @@ class DataLinspace(Data):
     ----------
     initial : float
         First value
-    final : float or None
+    final : float or None, default None
         Last value
-        Default: None
-    step : float or None
+    step : float or None, default None
         Step
-        Default: None
-    number : int or None
+    number : int or None, default None
         Number of steps
-        Default: None
-    include_endpoint : bool
+    include_endpoint : bool, default True
         True if the endpoint must be included
-        Default: True
-    is_components : bool
+    is_components : bool, default False
         True if the axis values are strings
-        Default: False
-    symmetries : dict
+    symmetries : dict, default {}
         Dictionary of the symmetries along each axis, used to reduce storage
-        Default: -1
-    is_overlay : bool
+    is_overlay : bool, default False
         True if axis must be used to overlay curves in plots
-        Default: False
     """
 
     initial: float

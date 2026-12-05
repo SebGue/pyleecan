@@ -50,39 +50,28 @@ class HoleM61(HoleMag):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, minimum 0
         Distance beetween two Hole
-        Unit: m; Minimum: 0
-    W1 : float or None
+    W1 : float or None, unit m, default None, minimum 0
         Magnet width
-        Unit: m; Default: None; Minimum: 0
-    W2 : float or None
+    W2 : float or None, unit m, default None, minimum 0
         Magnet width
-        Unit: m; Default: None; Minimum: 0
-    W3 : float
+    W3 : float, unit m, minimum 0
         Tooth width
-        Unit: m; Minimum: 0
-    H0 : float
+    H0 : float, unit m, minimum 0
         Distance from the lamination bore
-        Unit: m; Minimum: 0
-    H1 : float
+    H1 : float, unit m, minimum 0
         Magnet height
-        Unit: m; Minimum: 0
-    H2 : float
+    H2 : float, unit m, minimum 0
         Distance beetween the lamination bore and top of the slot
-        Unit: m; Minimum: 0
-    magnet_0 : Magnet or None
+    magnet_0 : Magnet or None, default Magnet()
         First Magnet
-        Default: Magnet()
-    magnet_1 : Magnet or None
+    magnet_1 : Magnet or None, default Magnet()
         Second Magnet
-        Default: Magnet()
-    magnet_2 : Magnet or None
+    magnet_2 : Magnet or None, default Magnet()
         Third Magnet
-        Default: Magnet()
-    magnet_3 : Magnet or None
+    magnet_3 : Magnet or None, default Magnet()
         Fourth Magnet
-        Default: Magnet()
     """
 
     W0: float = Field(ge=0, json_schema_extra={"unit": "m"})

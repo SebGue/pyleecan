@@ -27,11 +27,7 @@ if TYPE_CHECKING:
 
 
 class DataTime(DataND):
-    """Class for fields defined in time space
-
-    Attributes
-    ----------
-    """
+    """Class for fields defined in time space"""
 
     def dqh2n(
         self, n: int, is_n_rms: bool = False, phase_dir: int | None = None

@@ -23,9 +23,8 @@ class DriveWave(Drive):
 
     Attributes
     ----------
-    wave : Import or None
+    wave : Import, default Import()
         Wave generator
-        Default: Import()
     """
 
     wave: Import = Field(default_factory=lambda: Import())

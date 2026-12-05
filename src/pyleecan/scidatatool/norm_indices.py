@@ -8,11 +8,7 @@ from pyleecan.scidatatool.normalization import Normalization
 
 
 class NormIndices(Normalization):
-    """Return indices instead of axis values
-
-    Attributes
-    ----------
-    """
+    """Return indices instead of axis values"""
 
     def normalize(
         self,

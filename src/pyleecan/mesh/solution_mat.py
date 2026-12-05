@@ -18,15 +18,12 @@ class SolutionMat(Solution):
     ----------
     field : ndarray
         Matrix/Vector of the numerical values of the solutions.
-    indice : ndarray or None
+    indice : ndarray or None, default None
         Indices of loaded elements. Set to None if all elements are loaded
-        Default: None
-    axis_name : list or None
+    axis_name : list or None, default None
         List of axis names (e.g. "time", "direction")
-        Default: None
-    axis_size : list or None
+    axis_size : list or None, default None
         List of axis sizes
-        Default: None
     """
 
     field: NDArray

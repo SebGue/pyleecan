@@ -46,30 +46,22 @@ class HoleM60(HoleMag):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit rad, minimum 0
         Hole angular width
-        Unit: rad; Minimum: 0
-    W1 : float
+    W1 : float, unit m, minimum 0
         Magnet width
-        Unit: m; Minimum: 0
-    W2 : float
+    W2 : float, unit m, minimum 0
         Hole width
-        Unit: m; Minimum: 0
-    W3 : float
+    W3 : float, unit m, minimum 0
         Tooth width
-        Unit: m; Minimum: 0
-    H0 : float
+    H0 : float, unit m, minimum 0
         Magnet height
-        Unit: m; Minimum: 0
-    H1 : float
+    H1 : float, unit m, minimum 0
         Distance from the lamination bore
-        Unit: m; Minimum: 0
-    magnet_0 : Magnet or None
+    magnet_0 : Magnet or None, default Magnet()
         First Magnet
-        Default: Magnet()
-    magnet_1 : Magnet or None
+    magnet_1 : Magnet or None, default Magnet()
         Second Magnet
-        Default: Magnet()
     """
 
     W0: float = Field(ge=0, json_schema_extra={"unit": "rad"})

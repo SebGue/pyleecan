@@ -42,15 +42,12 @@ class VentilationPolar(Hole):
 
     Attributes
     ----------
-    D0 : float
+    D0 : float, unit m, default 1, minimum 0
         Height of the hole
-        Unit: m; Default: 1; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 1, minimum 0
         Radius of the bottom of Hole
-        Unit: m; Default: 1; Minimum: 0
-    W1 : float
+    W1 : float, unit rad, default 1, minimum 0, maximum 6.29
         Hole angular width
-        Unit: rad; Default: 1; Minimum: 0; Maximum: 6.29
     """
 
     D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})

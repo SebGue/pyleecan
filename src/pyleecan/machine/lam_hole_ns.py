@@ -24,12 +24,10 @@ class LamHoleNS(LamH):
 
     Attributes
     ----------
-    hole_north : [Hole] or None
+    hole_north : [Hole], default []
         lamination Holes for North pole
-        Default: []
-    hole_south : [Hole] or None
+    hole_south : [Hole], default []
         lamination Holes for South pole
-        Default: []
     """
 
     hole_north: list[Hole] = Field(default_factory=list)

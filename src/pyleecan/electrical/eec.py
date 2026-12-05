@@ -27,36 +27,26 @@ class EEC(PyleecanModel):
 
     Attributes
     ----------
-    type_skin_effect : int
+    type_skin_effect : int, default 1
         Skin effect for resistance and inductance
-        Default: 1
-    OP : OP or None
+    OP : OP or None, default None
         Operating Point
-        Default: None
-    Tsta : float or None
+    Tsta : float or None, unit deg Celsius, default 20
         Average stator temperature for operational EEC calculation
-        Unit: deg Celsius; Default: 20
-    Trot : float or None
+    Trot : float or None, unit deg Celsius, default 20
         Average rotor temperature for operational EEC calculation
-        Unit: deg Celsius; Default: 20
-    Xkr_skinS : float
+    Xkr_skinS : float, default 1
         Skin effect coefficient for resistances at stator side
-        Default: 1
-    Xke_skinS : float
+    Xke_skinS : float, default 1
         Skin effect coefficient for inductances at stator side
-        Default: 1
-    Xkr_skinR : float
+    Xkr_skinR : float, default 1
         Skin effect coefficient for resistances at rotor side
-        Default: 1
-    Xke_skinR : float
+    Xke_skinR : float, default 1
         Skin effect coefficient for inductances at rotor side
-        Default: 1
-    R1 : float or None
+    R1 : float or None, unit Ohm, default None
         Stator phase resistance
-        Unit: Ohm; Default: None
-    fluxlink : Magnetics or None
+    fluxlink : Magnetics or None, default None
         Magnetic model for flux linkage calculation
-        Default: None
     """
 
     type_skin_effect: int = 1

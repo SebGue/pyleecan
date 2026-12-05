@@ -18,9 +18,8 @@ class EndWinding(PyleecanModel):
 
     Attributes
     ----------
-    Lew_enforced : float
+    Lew_enforced : float, unit H, default 0, minimum 0
         Enforced end-winding lekage inductance (None in a file: 0)
-        Unit: H; Default: 0; Minimum: 0
     """
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("Lew_enforced",)

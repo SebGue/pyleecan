@@ -38,61 +38,42 @@ class UseCaseLUTdq(UseCase):
 
     Attributes
     ----------
-    N0 : float
+    N0 : float, unit rpm, default 1000
         Speed of the simulations
-        Unit: rpm; Default: 1000
-    Id : ndarray or None
+    Id : ndarray or None, unit Arms, default None
         d-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id
-        Unit: Arms; Default: None
-    Id_min : float or None
+    Id_min : float or None, unit Arms, default None
         Minimum d-axis RMS current of the grid (with Id_max and n_Id)
-        Unit: Arms; Default: None
-    Id_max : float or None
+    Id_max : float or None, unit Arms, default None
         Maximum d-axis RMS current of the grid
-        Unit: Arms; Default: None
-    n_Id : int or None
+    n_Id : int or None, default None, minimum 1
         Number of d-axis currents of the grid, from Id_min to Id_max
-        Default: None; Minimum: 1
-    Iq : ndarray or None
+    Iq : ndarray or None, unit Arms, default None
         q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq
-        Unit: Arms; Default: None
-    Iq_min : float or None
+    Iq_min : float or None, unit Arms, default None
         Minimum q-axis RMS current of the grid (with Iq_max and n_Iq)
-        Unit: Arms; Default: None
-    Iq_max : float or None
+    Iq_max : float or None, unit Arms, default None
         Maximum q-axis RMS current of the grid
-        Unit: Arms; Default: None
-    n_Iq : int or None
+    n_Iq : int or None, default None, minimum 1
         Number of q-axis currents of the grid, from Iq_min to Iq_max
-        Default: None; Minimum: 1
-    Nt_tot : int
+    Nt_tot : int, default 120, minimum 1
         Number of time steps of each simulation
-        Default: 120; Minimum: 1
-    Na_tot : int
+    Na_tot : int, default 2048, minimum 1
         Number of angular steps of each simulation
-        Default: 2048; Minimum: 1
-    is_periodicity_t : bool
+    is_periodicity_t : bool, default True
         True to use the time periodicity of the machine
-        Default: True
-    is_periodicity_a : bool
+    is_periodicity_a : bool, default True
         True to use the angular periodicity of the machine
-        Default: True
-    magnetic_models : list
+    magnetic_models : list of {'MagFEMM', 'MagElmer'}, default ['MagFEMM']
         Magnetic models ("MagFEMM", "MagElmer"); several: a table for each, compared
-        Default: ["MagFEMM"]
-    Kmesh_fineness : float
+    Kmesh_fineness : float, default 1
         Fineness of the mesh of the magnetic models (1: default mesh)
-        Default: 1
-    nb_worker : int
+    nb_worker : int, default 1, minimum 1
         Number of processes of the magnetic models
-        Default: 1; Minimum: 1
-    is_get_meshsolution : bool
+    is_get_meshsolution : bool, default False
         True to keep the magnetic fields on the mesh of each simulation (needed by the loss models on the mesh)
-        Default: False
-    loss : Loss or None
-        Loss model computed at each operating point of the grid (efficiency maps: ElecLUTdq interpolates the
-        losses); None: no losses
-        Default: None
+    loss : Loss or None, default None
+        Loss model computed at each operating point of the grid (efficiency maps: ElecLUTdq interpolates the losses); None: no losses
     """
 
     N0: float = Field(default=1000, gt=0, json_schema_extra={"unit": "rpm"})
@@ -132,8 +113,7 @@ class UseCaseLUTdq(UseCase):
     is_get_meshsolution: bool = False
     """True to keep the magnetic fields on the mesh of each simulation (needed by the loss models on the mesh)"""
     loss: Loss | None = None
-    """Loss model computed at each operating point of the grid (efficiency maps: ElecLUTdq interpolates the
-    losses); None: no losses"""
+    """Loss model computed at each operating point of the grid (efficiency maps: ElecLUTdq interpolates the losses); None: no losses"""
 
     def convert_output(self, output: Output) -> LUTdq:
         """The look-up table of the simulations of a variant, with its grid

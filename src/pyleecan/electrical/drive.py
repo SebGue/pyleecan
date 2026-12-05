@@ -12,15 +12,12 @@ class Drive(PyleecanModel):
 
     Attributes
     ----------
-    Umax : float
+    Umax : float, unit V, default 800, minimum 0
         Maximum RMS voltage of the Drive
-        Unit: V; Default: 800; Minimum: 0
-    Imax : float
+    Imax : float, unit A, default 800, minimum 0
         Maximum RMS current of the Drive
-        Unit: A; Default: 800; Minimum: 0
-    is_current : bool
+    is_current : bool, default False
         True to generate current waveform, False for voltage
-        Default: False
     """
 
     Umax: float = Field(default=800, ge=0, json_schema_extra={"unit": "V"})

@@ -49,48 +49,34 @@ class HoleM51(HoleMag):
 
     Attributes
     ----------
-    H0 : float
+    H0 : float, unit m, default 0.003, minimum 0
         Hole depth
-        Unit: m; Default: 0.003; Minimum: 0
-    H1 : float
+    H1 : float, unit m, default 0, minimum 0
         Distance from the lamination Bore
-        Unit: m; Default: 0; Minimum: 0
-    H2 : float
+    H2 : float, unit m, default 0.02, minimum 0
         Hole width
-        Unit: m; Default: 0.02; Minimum: 0
-    W0 : float
+    W0 : float, unit m, default 0.01, minimum 0
         Hole bottom width
-        Unit: m; Default: 0.01; Minimum: 0
-    W1 : float
+    W1 : float, unit rad, default 0, minimum 0
         Hole angular width
-        Unit: rad; Default: 0; Minimum: 0
-    W2 : float
+    W2 : float, unit m, default 0.01, minimum 0
         magnet_1 position
-        Unit: m; Default: 0.01; Minimum: 0
-    W3 : float
+    W3 : float, unit m, default 0, minimum 0
         magnet_1 width
-        Unit: m; Default: 0; Minimum: 0
-    W4 : float
+    W4 : float, unit m, default 0.01, minimum 0
         magnet_2 position
-        Unit: m; Default: 0.01; Minimum: 0
-    W5 : float
+    W5 : float, unit m, default 0.01, minimum 0
         magnet_2 width
-        Unit: m; Default: 0.01; Minimum: 0
-    W6 : float
+    W6 : float, unit m, default 0, minimum 0
         magnet_0 position
-        Unit: m; Default: 0; Minimum: 0
-    W7 : float
+    W7 : float, unit m, default 0, minimum 0
         magnet_0 width
-        Unit: m; Default: 0; Minimum: 0
-    magnet_0 : Magnet or None
+    magnet_0 : Magnet or None, default Magnet()
         First Magnet
-        Default: Magnet()
-    magnet_1 : Magnet or None
+    magnet_1 : Magnet or None, default Magnet()
         Second Magnet
-        Default: Magnet()
-    magnet_2 : Magnet or None
+    magnet_2 : Magnet or None, default Magnet()
         Third Magnet
-        Default: Magnet()
     """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})

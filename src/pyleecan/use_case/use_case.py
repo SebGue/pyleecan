@@ -38,37 +38,26 @@ class UseCase(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name of the use case (and of its simulation)
-        Default: ""
-    description : str
+    description : str, default ""
         What the use case studies
-        Default: ""
-    machines : list
+    machines : [Machine | str], default []
         Machines (objects, or names of machines of the library: "Toyota_Prius"); several: an axis of comparison
-        Default: []
-    axes : dict
-        Other comparisons: by axis name, the changes of the simulation by variant label
-        ({"mesh": {"coarse": {"mag": {"Kmesh_fineness": 0.5}}, "fine": {"mag": {"Kmesh_fineness": 2}}}})
-        Default: {}
-    simu_changes : dict
+    axes : {{dict}}, default {}
+        Other comparisons: by axis name, the changes of the simulation by variant label ({"mesh": {"coarse": {"mag": {"Kmesh_fineness": 0.5}}, "fine": {"mag": {"Kmesh_fineness": 2}}}})
+    simu_changes : dict, default {}
         Changes of the simulation of every variant, after the ones of the variant ({"input": {"Nrev": 2}})
-        Default: {}
-    fast : dict
+    fast : dict, default {}
         Changes of the use case at the fidelity "fast" ({"n_Id": 2, "simu_changes": {"mag": {...}}})
-        Default: {}
-    results : dict
+    results : {str}, default {}
         Other values asked, by name: their path in the output ("mag.Tem_av", "xoutput_dict.Tem_av.result")
-        Default: {}
-    references : list
+    references : [Reference], default []
         Expected values of the results, with their tolerance and source
-        Default: []
-    save_path : str
+    save_path : str, default ""
         File of the output (JSON); at the fidelity "fast", with "_fast" before the extension; "": not saved
-        Default: ""
-    is_reuse_output : bool
+    is_reuse_output : bool, default False
         True to load the output of save_path when the file exists instead of running the simulation
-        Default: False
     """
 
     name: str = ""
@@ -78,8 +67,7 @@ class UseCase(PyleecanModel):
     machines: list[Machine | str] = Field(default_factory=list)
     """Machines (objects, or names of machines of the library: "Toyota_Prius"); several: an axis of comparison"""
     axes: dict[str, dict[str, dict[str, Any]]] = Field(default_factory=dict)
-    """Other comparisons: by axis name, the changes of the simulation by variant label
-    ({"mesh": {"coarse": {"mag": {"Kmesh_fineness": 0.5}}, "fine": {"mag": {"Kmesh_fineness": 2}}}})"""
+    """Other comparisons: by axis name, the changes of the simulation by variant label ({"mesh": {"coarse": {"mag": {"Kmesh_fineness": 0.5}}, "fine": {"mag": {"Kmesh_fineness": 2}}}})"""
     simu_changes: dict[str, Any] = Field(default_factory=dict)
     """Changes of the simulation of every variant, after the ones of the variant ({"input": {"Nrev": 2}})"""
     fast: dict[str, Any] = Field(default_factory=dict)

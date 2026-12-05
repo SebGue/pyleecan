@@ -18,27 +18,20 @@ class UseCaseSimu(UseCase):
 
     Attributes
     ----------
-    input : Input or None
+    input : Input or None, default None
         Input of the simulation (InputCurrent...)
-        Default: None
-    elec : Electrical or None
+    elec : Electrical or None, default None
         Electrical model
-        Default: None
-    mag : Magnetics or None
+    mag : Magnetics or None, default None
         Magnetic model (MagFEMM, MagLUT...)
-        Default: None
-    force : Force or None
+    force : Force or None, default None
         Force model
-        Default: None
-    mech : Mechanics or None
+    mech : Mechanics or None, default None
         Mechanical model
-        Default: None
-    loss : Loss or None
+    loss : Loss or None, default None
         Loss model (LossFEA...)
-        Default: None
-    var_simu : VarSimu or None
+    var_simu : VarSimu or None, default None
         Multi-simulation of the study (VarLoadCurrent...)
-        Default: None
     """
 
     input: Input | None = None

@@ -24,9 +24,8 @@ class LamHole(LamH):
 
     Attributes
     ----------
-    hole : [Hole] or None
+    hole : [Hole], default []
         lamination Hole
-        Default: []
     """
 
     hole: list[Hole] = Field(default_factory=list)

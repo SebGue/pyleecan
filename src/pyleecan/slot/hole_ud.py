@@ -22,15 +22,12 @@ class HoleUD(HoleMag):
 
     Attributes
     ----------
-    surf_list : [Surface] or None
+    surf_list : [Surface], default []
         List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes
-        Default: []
-    magnet_dict : {Magnet} or None
+    magnet_dict : {Magnet}, default {}
         dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)
-        Default: {}
-    name : str
+    name : str, default ""
         Name of the hole (for save)
-        Default: ""
     """
 
     surf_list: list[Surface] = Field(default_factory=list)

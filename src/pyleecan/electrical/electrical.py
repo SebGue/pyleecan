@@ -30,27 +30,20 @@ class Electrical(PyleecanModel):
 
     Attributes
     ----------
-    eec : EEC or None
+    eec : EEC or None, default None
         Electrical Equivalent Circuit
-        Default: None
-    logger_name : str
+    logger_name : str, default "Pyleecan.Electrical"
         Name of the logger to use
-        Default: "Pyleecan.Electrical"
-    freq_max : float
+    freq_max : float, unit Hz, default 40000
         Maximum frequency to calculate voltage and current harmonics
-        Unit: Hz; Default: 40000
-    Tsta : float
+    Tsta : float, unit deg Celsius, default 20
         Average stator temperature for Electrical calculation
-        Unit: deg Celsius; Default: 20
-    Trot : float
+    Trot : float, unit deg Celsius, default 20
         Average rotor temperature for Electrical calculation
-        Unit: deg Celsius; Default: 20
-    type_skin_effect : int
+    type_skin_effect : int, default 1
         Skin effect for resistance and inductance
-        Default: 1
-    is_skin_effect_inductance : bool
+    is_skin_effect_inductance : bool, default True
         True to include skin effect on inductance if type_skin_effect != False
-        Default: True
     """
 
     eec: EEC | None = None

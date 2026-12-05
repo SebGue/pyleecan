@@ -207,6 +207,7 @@ class _Fields:
         self.imports = set()  # (module, name)
         self.modules = set()  # Modules imported by name
         self.field_names = set()
+        self.section = []  # Lines of the Attributes section of the class docstring
 
     def use(self, name):
         self.imports.add((self.module(IMPORTS[name]), name))
@@ -320,15 +321,69 @@ class _Fields:
             value = default
         else:
             value = f"{self.use('Field')}({', '.join([f'{key}={default}', *options])})"
-        lines = [f"{name}: {annotation} = {value}"]
-        if prop["desc"]:
-            lines.append(docstring(prop["desc"]))
-        return lines
+        # Described below the field (hover of the editors) and in the Attributes section of the
+        # class docstring (read at run time, also without the source), as the classes of pyleecan
+        details = [doc_type(annotation)]
+        if "unit" in extra:
+            details.append(f"unit {extra['unit']}")
+        details.append(f"default {doc_default(key, default)}")
+        for bound, word in (("ge", "minimum"), ("le", "maximum")):
+            for option in options:
+                if option.startswith(f"{bound}="):
+                    details.append(f"{word} {option[len(bound) + 1 :]}")
+        self.section.append(f"{name} : {', '.join(details)}")
+        desc = " ".join(prop["desc"].split())
+        if desc:
+            self.section.append("    " + desc)
+            return [f"{name}: {annotation} = {value}", docstring(prop["desc"])]
+        return [f"{name}: {annotation} = {value}"]
 
 
 def docstring(text):
     text = text.replace("\\", "\\\\").replace('"""', "'''")
     return f'"""{text} """' if text.endswith('"') else f'"""{text}"""'
+
+
+def class_docstring(desc, section):
+    """Lines of the docstring of a class, with its Attributes section (``W0 : float, unit m``)."""
+    if not section:
+        return [docstring(desc)]
+    lines = [desc, "", "Attributes", "----------", *section]
+    lines = [line.replace("\\", "\\\\").replace('"""', "'''") for line in lines]
+    return ['"""' + lines[0], *lines[1:], '"""']
+
+
+def doc_type(annotation):
+    """Type of a field as written by pyleecan in the Attributes sections (``attributes_section``)."""
+    optional = annotation.endswith(" | None")
+    text = annotation.removesuffix(" | None")
+    names = {
+        "NDArray": "ndarray",
+        "Complex": "complex",
+        "Callable[..., Any]": "function",
+        "list[Any]": "list",
+        "dict[str, Any]": "dict",
+    }
+    if text in names:
+        text = names[text]
+    elif text.startswith("list["):
+        text = "[" + doc_type(text[5:-1]) + "]"
+    elif text.startswith("dict[str, "):
+        text = "{" + doc_type(text[10:-1]) + "}"
+    elif text.startswith("_") and text.endswith("Type"):  # OP: _OPType | None
+        text = text[1:-4]
+    return text + " or None" if optional and text != "Any" else text
+
+
+def doc_default(key, source):
+    """Default of a field as written by pyleecan in the Attributes sections."""
+    if key == "default":
+        return source
+    if source in ("list", "dict"):
+        return "[]" if source == "list" else "{}"
+    if source.startswith("lambda: "):
+        return source[len("lambda: ") :]
+    return source + "()"  # Class
 
 
 # ---------------------------------------------------------------------------
@@ -1034,7 +1089,8 @@ class ClassConverter:
         # The errors and constants used by the class before it, the rest too
         out += [text + "\n\n" for text, _ in statements]
         out.append(f"class {self.names[name]}({base}):")
-        out.append("    " + docstring(legacy.desc or self.names[name]))
+        doc = class_docstring(legacy.desc or self.names[name], fields.section)
+        out += ["    " + line if line else "" for line in doc]
         body = [*constants, *([""] if constants else [])]
         body += field_lines
         out.append("")

@@ -47,24 +47,18 @@ class HoleM52(HoleMag):
 
     Attributes
     ----------
-    H0 : float
+    H0 : float, unit m, default 0.003, minimum 0
         Slot depth
-        Unit: m; Default: 0.003; Minimum: 0
-    W0 : float
+    W0 : float, unit m, default 0.003, minimum 0
         Magnet width
-        Unit: m; Default: 0.003; Minimum: 0
-    H1 : float
+    H1 : float, unit m, default 0, minimum 0
         Magnet height
-        Unit: m; Default: 0; Minimum: 0
-    W3 : float
+    W3 : float, unit m, default 0.013, minimum 0
         Tooth width
-        Unit: m; Default: 0.013; Minimum: 0
-    H2 : float
+    H2 : float, unit m, default 0.02, minimum 0
         Additional depth for the magnet
-        Unit: m; Default: 0.02; Minimum: 0
-    magnet_0 : Magnet or None
+    magnet_0 : Magnet or None, default Magnet()
         Magnet of the hole
-        Default: Magnet()
     """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})

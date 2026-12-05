@@ -15,9 +15,8 @@ class NormRef(Normalization):
 
     Attributes
     ----------
-    ref : float
+    ref : float, default 1
         reference value
-        Default: 1
     """
 
     ref: float = 1

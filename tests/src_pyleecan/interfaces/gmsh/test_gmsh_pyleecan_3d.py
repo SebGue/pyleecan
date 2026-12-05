@@ -36,4 +36,6 @@ def test_slot_10(tmp_path):
         mesh_size=5e-3,
         Nlayer=20,
         display=False,
+        # Not the sizes of the gmsh options of the user (~/.gmsh-options)
+        options={"Mesh.MeshSizeMin": 5e-3, "Mesh.MeshSizeMax": 5e-3},
     )

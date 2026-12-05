@@ -46,18 +46,14 @@ class SlotW22(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit rad, default 0.043633, minimum 0
         Slot isthmus orthoradial angular width.
-        Unit: rad; Default: 0.043633; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0.006, minimum 0
         Slot isthmus radial height.
-        Unit: m; Default: 0.006; Minimum: 0
-    H2 : float
+    H2 : float, unit m, default 0.04, minimum 0
         Slot radial height below wedge
-        Unit: m; Default: 0.04; Minimum: 0
-    W2 : float
+    W2 : float, unit rad, default 0.08725, minimum 0
         Angle between slot edges
-        Unit: rad; Default: 0.08725; Minimum: 0
     """
 
     W0: float = Field(default=0.043633, ge=0, json_schema_extra={"unit": "rad"})
@@ -65,7 +61,7 @@ class SlotW22(Slot):
     H0: float = Field(default=0.006, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus radial height."""
     H2: float = Field(default=0.04, ge=0, json_schema_extra={"unit": "m"})
-    """Slot radial height below wedge """
+    """Slot radial height below wedge"""
     W2: float = Field(default=0.08725, ge=0, json_schema_extra={"unit": "rad"})
     """Angle between slot edges"""
 

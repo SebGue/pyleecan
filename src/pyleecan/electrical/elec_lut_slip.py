@@ -21,9 +21,8 @@ class ElecLUTslip(Electrical):
 
     Attributes
     ----------
-    LUT_enforced : LUTslip or None
+    LUT_enforced : LUTslip or None, default None
         Look-up table of the machine (its equivalent circuit with the magnetizing tables Lm_table, Im_table)
-        Default: None
     """
 
     LUT_enforced: LUTslip | None = None

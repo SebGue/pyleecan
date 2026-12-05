@@ -21,24 +21,18 @@ class CondType13(Conductor):
 
     Attributes
     ----------
-    Wwire : float
+    Wwire : float, unit m, default 0.015, minimum 0
         cf schematics, single wire diameter without insulation [m]
-        Unit: m; Default: 0.015; Minimum: 0
-    Wins_cond : float
+    Wins_cond : float, unit m, default 0.015, minimum 0
         (advanced) cf schematics, winding coil insulation diameter [m]
-        Unit: m; Default: 0.015; Minimum: 0
-    Nwppc_rad : int
+    Nwppc_rad : int, default 1, minimum 1
         cf schematics, stator winding number of preformed wires (strands) in parallel per coil along radial (vertical) direction
-        Default: 1; Minimum: 1
-    Nwppc_tan : int
+    Nwppc_tan : int, default 1, minimum 1
         cf schematics, stator winding number of preformed wires (strands) in parallel per coil along tangential (horizontal) direction
-        Default: 1; Minimum: 1
-    Wins_wire : float
+    Wins_wire : float, unit m, default 0, minimum 0
         (advanced) cf schematics, winding strand insulation thickness [m]
-        Unit: m; Default: 0; Minimum: 0
-    Kwoh : float
+    Kwoh : float, default 0.5, minimum 0
         winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
-        Default: 0.5; Minimum: 0
     """
 
     Wwire: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})

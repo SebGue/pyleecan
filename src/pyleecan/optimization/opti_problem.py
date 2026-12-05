@@ -19,27 +19,20 @@ class OptiProblem(PyleecanModel):
 
     Attributes
     ----------
-    simu : Simulation
+    simu : Simulation, default Simulation()
         Default simulation
-        Default: Simulation()
-    design_var : [OptiDesignVar] or None
+    design_var : [OptiDesignVar], default []
         List of design variables
-        Default: []
-    obj_func : [OptiObjective] or None
+    obj_func : [OptiObjective], default []
         List of objective functions
-        Default: []
-    eval_func : function or None
+    eval_func : function or None, default None
         Function to evaluate before computing obj function and constraints
-        Default: None
-    constraint : [OptiConstraint] or None
+    constraint : [OptiConstraint], default []
         List containing the constraints
-        Default: []
-    preprocessing : function or None
+    preprocessing : function or None, default None
         Function to execute a preprocessing on the simulation right before it is run.
-        Default: None
-    datakeeper_list : [DataKeeper] or None
+    datakeeper_list : [DataKeeper], default []
         List of DataKeepers to run on every output
-        Default: []
     """
 
     simu: Simulation = Field(default_factory=lambda: Simulation())
@@ -51,7 +44,7 @@ class OptiProblem(PyleecanModel):
     eval_func: Callable[..., Any] | None = None
     """Function to evaluate before computing obj function and constraints"""
     constraint: list[OptiConstraint] = Field(default_factory=list)
-    """List containing the constraints """
+    """List containing the constraints"""
     preprocessing: Callable[..., Any] | None = None
     """Function to execute a preprocessing on the simulation right before it is run."""
     datakeeper_list: list[DataKeeper] = Field(default_factory=list)

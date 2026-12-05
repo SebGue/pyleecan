@@ -15,11 +15,7 @@ from pyleecan.machine.machine_dfim import MachineDFIM
 
 
 class MachineSCIM(MachineDFIM):
-    """Squirrel Cage Induction Machine
-
-    Attributes
-    ----------
-    """
+    """Squirrel Cage Induction Machine"""
 
     def check(self) -> None:
         """Check that the Machine object is correct

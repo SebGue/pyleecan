@@ -7,6 +7,8 @@ The API pages are generated from the docstrings (``autosummary``, ``docs/_build`
 """
 
 import pyleecan
+from pyleecan._core.class_info import attributes_section
+from pyleecan._core.docstring_sections import section_span
 
 project = "pyleecan"
 """Name of the project"""
@@ -84,8 +86,25 @@ def remember_class(app, what, name, obj, options, lines):
         app.env.temp_data["pyleecan_class"] = obj
 
 
+def add_attributes(app, what, name, obj, options, lines):
+    """Attributes section of a model built from its fields (description, type, unit, default, limits)
+
+    Replaces the section written in the class docstring, if any; runs before napoleon.
+    """
+    if what != "class" or not isinstance(getattr(obj, "model_fields", None), dict):
+        return
+    section = attributes_section(obj)
+    if not section:
+        return
+    start, end = section_span(lines, "Attributes")
+    if start is None:
+        start = end = len(lines)
+        section = ["", *section]
+    lines[start:end] = [*section, ""] if end < len(lines) else section
+
+
 def skip_field(app, what, name, obj, skip, options):
-    """Fields of a model: in the Attributes section of the class docstring (unit, default, limits)"""
+    """Fields of a model: in its Attributes section (``add_attributes``)"""
     cls = app.env.temp_data.get("pyleecan_class")
     if what == "class" and (
         name == "model_config" or name in getattr(cls, "model_fields", ())
@@ -97,4 +116,7 @@ def skip_field(app, what, name, obj, skip, options):
 def setup(app):
     """Hooks of autodoc"""
     app.connect("autodoc-process-docstring", remember_class)
+    app.connect(
+        "autodoc-process-docstring", add_attributes, priority=400
+    )  # Before napoleon (500)
     app.connect("autodoc-skip-member", skip_field)

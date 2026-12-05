@@ -126,6 +126,25 @@ def import_simulation(runs):
     return new_process(import_code(*names), runs)
 
 
+def import_all_classes(runs):
+    """Every class of pyleecan (v2 only)"""
+    if IS_V1:
+        raise NotImplementedError("v2 only")
+    return new_process(
+        "from pyleecan._core.class_info import _all_classes\n_all_classes('pyleecan')",
+        runs,
+    )
+
+
+def class_info(runs):
+    """Information on every class (field descriptions: GUI, documentation), v2 only"""
+    if IS_V1:
+        raise NotImplementedError("v2 only")
+    return new_process(
+        "from pyleecan._core.class_info import ClassInfo\nClassInfo()", runs
+    )
+
+
 def object_segment(runs):
     return repeat(get("Segment", "geometry"), runs)
 
@@ -366,6 +385,8 @@ CASES = {
         import_slot,
         import_machine,
         import_simulation,
+        import_all_classes,
+        class_info,
         object_segment,
         object_segment_points,
         object_lam_slot_wind,

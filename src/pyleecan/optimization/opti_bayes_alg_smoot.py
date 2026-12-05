@@ -30,12 +30,10 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
     Attributes
     ----------
-    size_pop : int
+    size_pop : int, default 40, minimum 1
         Number of individuals for each generation
-        Default: 40; Minimum: 1
-    nb_gen : int
+    nb_gen : int, default 100, minimum 1
         Number of generations for the genetic part
-        Default: 100; Minimum: 1
     """
 
     size_pop: int = Field(default=40, ge=1)

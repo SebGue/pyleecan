@@ -22,26 +22,20 @@ class ImportData(PyleecanModel):
 
     Attributes
     ----------
-    axes : [ImportData]
+    axes : [ImportData], default []
         List of axes of the data
-        Default: []
     field : Import
         Field (Import object)
-    unit : str
+    unit : str, default "SI"
         Unit of the field
-        Default: "SI"
-    name : str
+    name : str, default ""
         Name of the field
-        Default: ""
-    symbol : str
+    symbol : str, default ""
         Symbol of the field
-        Default: ""
-    normalizations : dict
+    normalizations : dict, default {}
         Dict of normalizations
-        Default: -1
-    symmetries : dict
+    symmetries : dict, default {}
         Dict of symmetries
-        Default: -1
     """
 
     axes: list[ImportData] = Field(default_factory=list)

@@ -19,33 +19,24 @@ class Material(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default "Material"
         name of the material
-        Default: "Material"
-    is_isotropic : bool
+    is_isotropic : bool, default False
         If Isotropic, uniformity in all orientations
-        Default: False
-    elec : MatElectrical
+    elec : MatElectrical, default MatElectrical()
         Electrical properties of the material
-        Default: MatElectrical()
-    mag : MatMagnetics
-        Magnetic properties of the material (None in a file: the default ones, mur_lin = 1)
-        Default: MatMagnetics()
-    struct : MatStructural
+    mag : MatMagnetics, default MatMagnetics()
+        Magnetic properties of the material
+    struct : MatStructural, default MatStructural()
         Structural properties of the material
-        Default: MatStructural()
-    HT : MatHT
+    HT : MatHT, default MatHT()
         Heat Transfer properties of the material
-        Default: MatHT()
-    eco : MatEconomical
+    eco : MatEconomical, default MatEconomical()
         Economical properties of the material
-        Default: MatEconomical()
-    desc : str
+    desc : str, default "Material description"
         material description
-        Default: "Material description"
-    path : str
+    path : str, default ""
         Path to the material file
-        Default: ""
     """
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("mag",)

@@ -20,9 +20,8 @@ class EndWindingCirc(EndWinding):
 
     Attributes
     ----------
-    coil_pitch : float or None
+    coil_pitch : float or None, default None
         effective coil pitch (override) for length calculation
-        Default: None
     """
 
     coil_pitch: float | None = None

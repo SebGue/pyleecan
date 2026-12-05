@@ -23,15 +23,12 @@ class CondType21(Conductor):
 
     Attributes
     ----------
-    Hbar : float
+    Hbar : float, unit m, default 0.01, minimum 0
         Bar height
-        Unit: m; Default: 0.01; Minimum: 0
-    Wbar : float
+    Wbar : float, unit m, default 0.01, minimum 0
         Bar width
-        Unit: m; Default: 0.01; Minimum: 0
-    Wins : float
+    Wins : float, unit m, default 0, minimum 0
         Width of insulation
-        Unit: m; Default: 0; Minimum: 0
     """
 
     Hbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})

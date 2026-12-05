@@ -22,30 +22,22 @@ class MatMagnetics(PyleecanModel):
 
     Attributes
     ----------
-    mur_lin : float or None
+    mur_lin : float or None, default 1, minimum 0
         Relative magnetic permeability
-        Default: 1; Minimum: 0
-    Brm20 : float or None
+    Brm20 : float or None, unit T, default 0
         magnet remanence induction at 20degC
-        Unit: T; Default: 0
-    alpha_Br : float or None
+    alpha_Br : float or None, default 0
         temperature coefficient for remanent flux density
-        Default: 0
-    Wlam : float or None
+    Wlam : float or None, unit m, default 0, minimum 0
         lamination sheet width without insulation [m] (0 == not laminated)
-        Unit: m; Default: 0; Minimum: 0
-    BH_curve : ImportMatrix or None
+    BH_curve : ImportMatrix or None, default ImportMatrix()
         nonlinear B(H) curve (two columns matrix, H and B(H))
-        Default: ImportMatrix()
-    LossData : ImportMatrix or None
+    LossData : ImportMatrix, unit W/kg, default ImportMatrix()
         specific loss data value triplets, i.e. B, f, P
-        Unit: W/kg; Default: ImportMatrix()
-    ModelBH : ModelBH or None
+    ModelBH : ModelBH, default ModelBH()
         a model of BH curve with an analytical expression
-        Default: ModelBH()
-    is_BH_extrapolate : bool
+    is_BH_extrapolate : bool, default False
         True to use ModelBH to fit input data and extrapolate BH curve
-        Default: False
     """
 
     mur_lin: float | None = Field(default=1, ge=0)

@@ -32,60 +32,42 @@ class OutMag(PyleecanModel):
 
     Attributes
     ----------
-    axes_dict : {Data} or None
+    axes_dict : {Data} or None, default None
         Dict containing axes data used for Magnetics
-        Default: None
-    B : VectorField or None
+    B : VectorField or None, unit H, default None
         Airgap flux density VectorField object
-        Unit: H; Default: None
-    Tem : DataND or None
+    Tem : DataND or None, unit N.m, default None
         Electromagnetic torque DataTime object
-        Unit: N.m; Default: None
-    Tem_av : float or None
+    Tem_av : float or None, unit N.m, default None
         Average Electromagnetic torque
-        Unit: N.m; Default: None
-    Tem_rip_norm : float or None
+    Tem_rip_norm : float or None, default None
         Peak to Peak Torque ripple normalized according to average torque (None if average torque=0)
-        Default: None
-    Tem_rip_pp : float or None
+    Tem_rip_pp : float or None, unit N.m, default None
         Peak to Peak Torque ripple
-        Unit: N.m; Default: None
-    Phi_wind_stator : DataND or None
+    Phi_wind_stator : DataND or None, unit Wb, default None
         Stator winding flux DataTime object
-        Unit: Wb; Default: None
-    Phi_wind : {DataND} or None
+    Phi_wind : {DataND} or None, unit Wb, default None
         Dict of lamination winding fluxlinkage DataTime objects
-        Unit: Wb; Default: None
-    emf : DataND or None
+    emf : DataND or None, unit V, default None
         Electromotive force DataTime object
-        Unit: V; Default: None
-    meshsolution : MeshSolution or None
+    meshsolution : MeshSolution or None, default None
         FEA software mesh and solution
-        Default: None
-    logger_name : str
+    logger_name : str, default "Pyleecan.Magnetics"
         Name of the logger to use
-        Default: "Pyleecan.Magnetics"
-    internal : OutInternal or None
+    internal : OutInternal or None, default None
         OutInternal object containg outputs related to a specific model
-        Default: None
-    Rag : float or None
+    Rag : float or None, default None
         Radius value for air-gap computation
-        Default: None
-    Pem_av : float or None
+    Pem_av : float or None, unit W, default None
         Average Electromagnetic power
-        Unit: W; Default: None
-    Slice : SliceModel or None
+    Slice : SliceModel or None, default None
         Slice model to account for skew
-        Default: None
-    Tem_slice : DataND or None
+    Tem_slice : DataND or None, unit N, default None
         Electromagnetic torque DataTime object including torque per slice
-        Unit: N; Default: None
-    Phi_wind_slice : {DataND} or None
+    Phi_wind_slice : {DataND} or None, unit Wb/m, default None
         Dict of lamination winding fluxlinkage DataTime objects per slice
-        Unit: Wb/m; Default: None
-    Tem_norm : float or None
+    Tem_norm : float or None, unit N.m, default 0.001
         Torque normalization
-        Unit: N.m; Default: 0.001
     """
 
     axes_dict: dict[str, Data] | None = None

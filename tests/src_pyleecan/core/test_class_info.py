@@ -20,3 +20,54 @@ def test_prop_types():
     assert (lam["Ksfill"]["min"], lam["Ksfill"]["max"]) == (0, 1)
     assert lam["winding"]["type"] == "Winding"
     assert class_dict["SurfLine"]["prop_dict"]["line_list"]["type"] == "[Line]"
+
+
+def test_attributes_section():
+    """Attributes section of the documentation: own fields, type, description, unit, default, limits"""
+    from pyleecan._core.class_info import attributes_section
+    from pyleecan.machine.lam_slot_wind import LamSlotWind
+    from pyleecan.slot.slot_w11 import SlotW11
+
+    lines = attributes_section(SlotW11)
+    assert lines[:4] == [
+        "Attributes",
+        "----------",
+        "W0 : float, unit m, minimum 0",
+        "    Slot isthmus width.",
+    ]
+    assert not any(line.startswith("Zs : ") for line in lines)  # Field of Slot
+    assert "W1 : float or None, unit m, default None, minimum 0" in lines
+    assert "H1_is_rad : bool, default False" in lines
+    lines = attributes_section(LamSlotWind)
+    assert "Ksfill : float or None, default None, minimum 0, maximum 1" in lines
+    assert "winding : Winding, default Winding()" in lines  # Default factory
+
+
+def test_attributes_section_choices():
+    """Choices of a Literal, also in a list, written as such (strings not escaped)"""
+    from pyleecan._core.class_info import attributes_section
+    from pyleecan.magnetics.mag_femm import MagFEMM
+    from pyleecan.magnetics.magnetics import Magnetics
+
+    assert "type_torque : {'MST', 'model'}, default \"MST\"" in attributes_section(
+        Magnetics
+    )
+    lines = attributes_section(MagFEMM)
+    line = next(line for line in lines if line.startswith("solution_list : "))
+    assert line.startswith(r"solution_list : list of {'B', 'H', '\mu', ")
+
+
+def test_attributes_section_every_class():
+    """A section for every class with own fields; no field without description"""
+    from pyleecan._core.class_info import _own_annotations, attributes_section
+
+    for name, info in class_dict.items():
+        cls = info["class"]
+        lines = attributes_section(cls)
+        own = [field for field in cls.model_fields if field in _own_annotations(cls)]
+        headers = [
+            line.split(" : ")[0]
+            for line in lines[2:]
+            if line and not line.startswith(" ")
+        ]
+        assert headers == own, name

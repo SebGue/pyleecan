@@ -21,9 +21,8 @@ class RuleEquation(Rule):
         dict all parameters
     equation : str
         conversion paramter to pyleecan (Y are always on other side
-    file_name : str or None
+    file_name : str or None, default None
         use just to debug, give name of file
-        Default: None
     """
 
     param: list[Any]

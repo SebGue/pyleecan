@@ -14,9 +14,8 @@ class RefElement(PyleecanModel):
 
     Attributes
     ----------
-    epsilon : float
+    epsilon : float, default 0.05, minimum 0.0
         Precision criterion
-        Default: 0.05; Minimum: 0.00E+00
     """
 
     epsilon: float = Field(default=0.05, ge=0.0)

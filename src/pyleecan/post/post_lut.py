@@ -23,12 +23,10 @@ class PostLUT(PostMethod):
 
     Attributes
     ----------
-    is_save_LUT : bool
+    is_save_LUT : bool, default True
         True to save LUT in PostLUT
-        Default: True
-    file_name : str
+    file_name : str, default "LUT"
         File name of the file created if is_save_LUT is True
-        Default: "LUT"
     """
 
     is_save_LUT: bool = True

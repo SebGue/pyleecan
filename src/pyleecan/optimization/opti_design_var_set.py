@@ -6,8 +6,4 @@ from pyleecan.optimization.opti_design_var import OptiDesignVar
 
 
 class OptiDesignVarSet(OptiDesignVar):
-    """Design variable of an optimization, in a set of values
-
-    Attributes
-    ----------
-    """
+    """Design variable of an optimization, in a set of values"""

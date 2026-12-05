@@ -33,11 +33,7 @@ if TYPE_CHECKING:
 
 
 class SlotM17(Slot):
-    """Full rotor magnet
-
-    Attributes
-    ----------
-    """
+    """Full rotor magnet"""
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.

@@ -27,15 +27,12 @@ class InputCurrent(InputVoltage):
 
     Attributes
     ----------
-    Is : ImportMatrix or None
+    Is : ImportMatrix or None, unit A, default None
         Stator currents as a function of time (each column correspond to one phase) to import
-        Unit: A; Default: None
-    Ir : ImportMatrix or None
+    Ir : ImportMatrix or None, unit A, default None
         Rotor currents as a function of time (each column correspond to one phase) to import
-        Unit: A; Default: None
-    Is_harm : ImportData or None
+    Is_harm : ImportData or None, unit A, default None
         Stator harmonic currents
-        Unit: A; Default: None
     """
 
     Is: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})

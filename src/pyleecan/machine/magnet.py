@@ -18,18 +18,14 @@ class Magnet(PyleecanModel):
 
     Attributes
     ----------
-    mat_type : Material or None
+    mat_type : Material, default Material()
         The Magnet material
-        Default: Material()
-    type_magnetization : int
+    type_magnetization : int, default 0, minimum 0, maximum 3
         Permanent magnet magnetization type: 0 for radial, 1 for parallel, 2 for Hallbach, 3 Tangential
-        Default: 0; Minimum: 0; Maximum: 3
-    Lmag : float or None
+    Lmag : float or None, unit m, default 0.95, minimum 0
         Magnet axial length (None: the length of the lamination)
-        Unit: m; Default: 0.95; Minimum: 0
-    Nseg : int
+    Nseg : int, default 1, minimum 1
         Number of segments
-        Default: 1; Minimum: 1
     """
 
     mat_type: Material = Field(default_factory=lambda: Material())

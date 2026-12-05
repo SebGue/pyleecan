@@ -13,15 +13,12 @@ class MatElectrical(PyleecanModel):
 
     Attributes
     ----------
-    rho : float or None
+    rho : float or None, unit ohm.m, default 0, minimum 0
         Resistivity at 20 deg C
-        Unit: ohm.m; Default: 0; Minimum: 0
-    epsr : float or None
+    epsr : float or None, default 1, minimum 0
         Relative dielectric constant
-        Default: 1; Minimum: 0
-    alpha : float or None
+    alpha : float or None, unit 1/K, default 0, minimum 0
         Thermal resistivity coefficient
-        Unit: 1/K; Default: 0; Minimum: 0
     """
 
     rho: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "ohm.m"})

@@ -14,9 +14,8 @@ class ImportMatrix(Import):
 
     Attributes
     ----------
-    is_transpose : bool
+    is_transpose : bool, default False
         True to transpose the Imported/Generated matrix
-        Default: False
     """
 
     is_transpose: bool = False

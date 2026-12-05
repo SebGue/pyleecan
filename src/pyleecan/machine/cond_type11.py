@@ -34,30 +34,22 @@ class CondType11(Conductor):
 
     Attributes
     ----------
-    Hwire : float
+    Hwire : float, unit m, default 0.01, minimum 0
         cf schematics, single strand height without insulation
-        Unit: m; Default: 0.01; Minimum: 0
-    Wwire : float
+    Wwire : float, unit m, default 0.01, minimum 0
         cf schematics, single strand width without insulation
-        Unit: m; Default: 0.01; Minimum: 0
-    Nwppc_rad : int
+    Nwppc_rad : int, default 1, minimum 1
         number of form wound strands in parallel per conductor along radial (vertical) direction
-        Default: 1; Minimum: 1
-    Nwppc_tan : int
+    Nwppc_tan : int, default 1, minimum 1
         number of form wound strands in parallel per conductor along tangential (horizontal) direction
-        Default: 1; Minimum: 1
-    Wins_wire : float
+    Wins_wire : float, unit m, default 0, minimum 0
         (advanced) cf schematics, winding strand insulation thickness
-        Unit: m; Default: 0; Minimum: 0
-    Wins_coil : float or None
-        (advanced) cf schematics, winding coil insulation  thickness
-        Unit: m; Default: 0; Minimum: 0
-    type_winding_shape : int
+    Wins_coil : float or None, unit m, default 0, minimum 0
+        (advanced) cf schematics, winding coil insulation thickness
+    type_winding_shape : int, default 0, minimum 0, maximum 1
         type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings
-        Default: 0; Minimum: 0; Maximum: 1
-    alpha_ew : float
+    alpha_ew : float, unit deg, default 58, minimum 0, maximum 180
         angle of winding overhang hairpin coils [deg]
-        Unit: deg; Default: 58; Minimum: 0; Maximum: 180
     """
 
     Hwire: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
@@ -71,7 +63,7 @@ class CondType11(Conductor):
     Wins_wire: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """(advanced) cf schematics, winding strand insulation thickness"""
     Wins_coil: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding coil insulation  thickness"""
+    """(advanced) cf schematics, winding coil insulation thickness"""
     type_winding_shape: int = Field(default=0, ge=0, le=1)
     """type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings"""
     alpha_ew: float = Field(default=58, ge=0, le=180, json_schema_extra={"unit": "deg"})

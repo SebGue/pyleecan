@@ -42,18 +42,14 @@ class SlotM10(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, default 0, minimum 0
         Slot isthmus width.
-        Unit: m; Default: 0; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0, minimum 0
         Slot isthmus height.
-        Unit: m; Default: 0; Minimum: 0
-    W1 : float
+    W1 : float, unit m, default 0, minimum 0
         Magnet width
-        Unit: m; Default: 0; Minimum: 0
-    H1 : float
+    H1 : float, unit m, default 0, minimum 0
         Magnet Height
-        Unit: m; Default: 0; Minimum: 0
     """
 
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR", default="y")

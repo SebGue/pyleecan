@@ -14,21 +14,16 @@ class OPslip(OP):
 
     Attributes
     ----------
-    I0_ref : float or None
+    I0_ref : float or None, unit Arms, default None
         Current rms value
-        Unit: Arms; Default: None
-    IPhi0_ref : float or None
+    IPhi0_ref : float or None, unit rad, default None
         Current phase
-        Unit: rad; Default: None
-    slip_ref : float
+    slip_ref : float, default 0
         Rotor mechanical slip
-        Default: 0
-    U0_ref : float or None
+    U0_ref : float or None, unit Vrms, default None
         stator voltage (phase to neutral)
-        Unit: Vrms; Default: None
-    UPhi0_ref : float or None
+    UPhi0_ref : float or None, unit rad, default None
         Voltage phase
-        Unit: rad; Default: None
     """
 
     I0_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})

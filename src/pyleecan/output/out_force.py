@@ -17,21 +17,16 @@ class OutForce(PyleecanModel):
 
     Attributes
     ----------
-    axes_dict : {Data} or None
+    axes_dict : {Data} or None, default None
         Dict containing axes data used for Force
-        Default: None
-    AGSF : VectorField or None
+    AGSF : VectorField or None, unit N.m^2, default None
         Air Gap Surface Force (mainly computed with Maxwell stress tensor)
-        Unit: N.m^2; Default: None
-    logger_name : str
+    logger_name : str, default "Pyleecan.Force"
         Name of the logger to use
-        Default: "Pyleecan.Force"
-    Rag : float or None
+    Rag : float or None, default None
         Radius value for air-gap computation
-        Default: None
-    meshsolution : MeshSolution or None
+    meshsolution : MeshSolution or None, default None
         Force computed on a mesh
-        Default: None
     """
 
     axes_dict: dict[str, Data] | None = None

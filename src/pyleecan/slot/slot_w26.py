@@ -47,21 +47,16 @@ class SlotW26(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, default 0.0122, minimum 0
         Slot isthmus width.
-        Unit: m; Default: 0.0122; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0.001, minimum 0
         Slot isthmus height.
-        Unit: m; Default: 0.001; Minimum: 0
-    H1 : float
+    H1 : float, unit m, default 0.003, minimum 0
         Slot depth
-        Unit: m; Default: 0.003; Minimum: 0
-    R1 : float
+    R1 : float, unit m, default 0.003, minimum 0
         Slot edge radius
-        Unit: m; Default: 0.003; Minimum: 0
-    R2 : float
+    R2 : float, unit m, default 0.003, minimum 0
         Slot top radius
-        Unit: m; Default: 0.003; Minimum: 0
     """
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
@@ -69,7 +64,7 @@ class SlotW26(Slot):
     H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus height."""
     H1: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot depth """
+    """Slot depth"""
     R1: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot edge radius"""
     R2: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})

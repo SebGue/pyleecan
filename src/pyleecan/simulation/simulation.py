@@ -30,39 +30,28 @@ class Simulation(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name of the simulation
-        Default: ""
-    desc : str
+    desc : str, default ""
         Simulation description
-        Default: ""
-    machine : Machine
+    machine : Machine, default Machine()
         Machine to simulate
-        Default: Machine()
-    input : Input or None
+    input : Input, default Input()
         Input of the simulation
-        Default: Input()
-    logger_name : str
+    logger_name : str, default "Pyleecan.Simulation"
         Name of the logger to use
-        Default: "Pyleecan.Simulation"
-    var_simu : VarSimu or None
+    var_simu : VarSimu or None, default None
         Multi-simulation definition
-        Default: None
-    postproc_list : [Post]
+    postproc_list : [Post], default []
         List of postprocessings to run on Output after the simulation
-        Default: []
-    index : int or None
+    index : int or None, default None, minimum 0
         Index of the simulation (if part of a multi-simulation)
-        Default: None; Minimum: 0
-    path_result : str or None
+    path_result : str or None, default None
         Path to the Result folder to use (None to use default one)
-        Default: None
-    layer : int
+    layer : int, default 0, minimum 0
         Layer of the simulation in a multi-simulation (0 is top simulation)
-        Default: 0; Minimum: 0
-    layer_log_warn : int or None
+    layer_log_warn : int or None, default None, minimum 0
         Enable to set the log console_handler to warning starting from a particular layer. layer_log_warn=2 => layer 0 and 1 info, layer 2 warning
-        Default: None; Minimum: 0
     """
 
     name: str = ""

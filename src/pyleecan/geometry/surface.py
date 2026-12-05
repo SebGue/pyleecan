@@ -36,12 +36,10 @@ class Surface(PyleecanModel):
 
     Attributes
     ----------
-    point_ref : complex
+    point_ref : complex, default 0j
         Center of symmetry
-        Default: 0
-    label : str
+    label : str, default ""
         Label of the surface
-        Default: ""
     """
 
     PATCH_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]

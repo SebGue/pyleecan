@@ -16,11 +16,7 @@ if TYPE_CHECKING:
 
 
 class LossModelWindagePyrhonen(LossModel):
-    """Windage loss model
-
-    Attributes
-    ----------
-    """
+    """Windage loss model"""
 
     def comp_loss(
         self,

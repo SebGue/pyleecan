@@ -35,21 +35,16 @@ class BoreSinePole(Bore):
 
     Attributes
     ----------
-    N : int
+    N : int, default 8, minimum 0
         Number of Poles
-        Default: 8; Minimum: 0
-    k : float
+    k : float, default 1, minimum 0
         pole width modifier
-        Default: 1; Minimum: 0
-    delta_d : float
+    delta_d : float, unit m, default 0.001, minimum 0
         d-axis air gap width
-        Unit: m; Default: 0.001; Minimum: 0
-    delta_q : float
+    delta_q : float, unit m, minimum 0
         q-axis air gap width
-        Unit: m; Default: None; Minimum: 0
-    W0 : float or None
+    W0 : float or None, unit m, default None, minimum 0
         Width of the pole
-        Unit: m; Default: None; Minimum: 0
     """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")

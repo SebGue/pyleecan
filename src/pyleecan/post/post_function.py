@@ -12,9 +12,8 @@ class PostFunction(Post):
 
     Attributes
     ----------
-    run : function or None
+    run : function or None, default None
         Post-processing that takes an output in argument
-        Default: None
     """
 
     run: Callable[..., Any] | None = None

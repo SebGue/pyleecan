@@ -12,36 +12,26 @@ class MatStructural(PyleecanModel):
 
     Attributes
     ----------
-    rho : float or None
+    rho : float or None, unit kg/m^3, default 7650, minimum 0
         mass per unit volume [kg/m3]
-        Unit: kg/m^3; Default: 7650; Minimum: 0
-    Ex : float or None
+    Ex : float or None, unit Pa, default 215000000000.0, minimum 0
         equivalent Young modulus (XY is lamination plane, Z is rotation axis)
-        Unit: Pa; Default: 215000000000.0; Minimum: 0
-    Ey : float or None
+    Ey : float or None, unit Pa, default 215000000000.0, minimum 0
         equivalent Young modulus (XY is lamination plane, Z is rotation axis)
-        Unit: Pa; Default: 215000000000.0; Minimum: 0
-    Ez : float or None
+    Ez : float or None, unit Pa, default 80000000000, minimum 0
         equivalent Young modulus (XY is lamination plane, Z is rotation axis)
-        Unit: Pa; Default: 80000000000; Minimum: 0
-    nu_xy : float or None
+    nu_xy : float or None, default 0.3, minimum 0
         equivalent Poisson ratio in the XY plane (XY is lamination plane, Z is rotation axis)
-        Default: 0.3; Minimum: 0
-    nu_xz : float or None
+    nu_xz : float or None, default 0.03, minimum 0
         equivalent Poisson ratio in the XZ plane (XY is lamination plane, Z is rotation axis)
-        Default: 0.03; Minimum: 0
-    nu_yz : float or None
+    nu_yz : float or None, default 0.03, minimum 0
         equivalent Poisson ratio in the YZ plane (XY is lamination plane, Z is rotation axis)
-        Default: 0.03; Minimum: 0
-    Gxz : float or None
+    Gxz : float or None, unit Pa, default 2000000000, minimum 0
         shear modulus in XY plane (XY is lamination plane, Z is rotation axis)
-        Unit: Pa; Default: 2000000000; Minimum: 0
-    Gxy : float or None
+    Gxy : float or None, unit Pa, default 0, minimum 0
         shear modulus in XZ plane (XY is lamination plane, Z is rotation axis)
-        Unit: Pa; Default: 0; Minimum: 0
-    Gyz : float or None
+    Gyz : float or None, unit Pa, default 2000000000, minimum 0
         shear modulus in YZ plane (XY is lamination plane, Z is rotation axis)
-        Unit: Pa; Default: 2000000000; Minimum: 0
     """
 
     rho: float | None = Field(default=7650, ge=0, json_schema_extra={"unit": "kg/m^3"})

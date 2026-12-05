@@ -27,15 +27,12 @@ class LamSlotMulti(Lamination):
 
     Attributes
     ----------
-    slot_list : [Slot] or None
+    slot_list : [Slot], default []
         List of lamination Slot
-        Default: []
-    alpha : ndarray
+    alpha : ndarray, unit [rad], default array([], dtype=float64)
         Angular position of the Slots
-        Unit: [rad]; Default: []
-    sym_dict_enforced : dict or None
+    sym_dict_enforced : dict or None, default None
         Dictionary to enforce the lamination symmetry
-        Default: None
     """
 
     slot_list: list[Slot] = Field(default_factory=list)

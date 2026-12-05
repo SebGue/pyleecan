@@ -11,11 +11,7 @@ from pyleecan.machine.winding import Winding
 
 
 class WindingSC(Winding):
-    """short-circuit winding (e.g. squirrel cage type)
-
-    Attributes
-    ----------
-    """
+    """short-circuit winding (e.g. squirrel cage type)"""
 
     # TODO: update docstring -> there should not be elementary circuits since
     #       every bar could have its own unique current

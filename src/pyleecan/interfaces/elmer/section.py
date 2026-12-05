@@ -16,21 +16,16 @@ class Section(Elmer):
 
     Attributes
     ----------
-    section : str
+    section : str, default ""
         Name of the section
-        Default: ""
-    id : int or None
+    id : int or None, default None
         Index of a numbered section
-        Default: None
-    comment : str
+    comment : str, default ""
         Section global comment
-        Default: ""
-    _statements : dict or None
+    statements : dict, default {}
         internal dict to store the sections statements
-        Default: {}
-    _comments : dict or None
+    comments : dict, default {}
         internal dict to store comments on single statements
-        Default: {}
     """
 
     section: str = ""

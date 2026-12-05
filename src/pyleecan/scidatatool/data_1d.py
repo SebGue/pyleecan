@@ -23,27 +23,20 @@ class Data1D(Data):
     ----------
     values : ndarray
         List or ndarray of the axis values
-    is_components : bool
+    is_components : bool, default False
         True if the axis values are strings
-        Default: False
-    symmetries : dict
+    symmetries : dict, default {}
         Dictionary of the symmetries along each axis, used to reduce storage
-        Default: -1
-    is_overlay : bool
+    is_overlay : bool, default False
         True if axis must be used to overlay curves in plots
-        Default: False
-    delimiter : str or None
+    delimiter : str or None, default None
         Character used to separate attributes in string case (e.g. "r=0, stator, radial")
-        Default: None
-    sort_indices : list or None
+    sort_indices : list or None, default None
         List of indices to use to sort axis
-        Default: None
-    filter : dict or None
+    filter : dict or None, default None
         Dict of filter keys
-        Default: None
-    char_to_rm : list or None
+    char_to_rm : list or None, default None
         List of characters to remove in filter table
-        Default: None
     """
 
     values: NDArray

@@ -61,48 +61,34 @@ class Lamination(PyleecanModel):
 
     Attributes
     ----------
-    L1 : float
+    L1 : float, unit m, default 0.35, minimum 0
         Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets
-        Unit: m; Default: 0.35; Minimum: 0
-    mat_type : Material or None
+    mat_type : Material, default Material()
         Lamination's material
-        Default: Material()
-    Nrvd : int or None
+    Nrvd : int or None, default 0, minimum 0
         number of radial air ventilation ducts in lamination
-        Default: 0; Minimum: 0
-    Wrvd : float or None
+    Wrvd : float or None, unit m, default 0, minimum 0
         axial width of ventilation ducts in lamination
-        Unit: m; Default: 0; Minimum: 0
-    Kf1 : float
+    Kf1 : float, default 0.95, minimum 0, maximum 1
         lamination stacking / packing factor
-        Default: 0.95; Minimum: 0; Maximum: 1
-    is_internal : bool
+    is_internal : bool, default True
         True for internal lamination topology, False for external lamination
-        Default: True
-    Rint : float
+    Rint : float, unit m, default 0, minimum 0
         To fill
-        Unit: m; Default: 0; Minimum: 0
-    Rext : float
+    Rext : float, unit m, default 1, minimum 0
         To fill
-        Unit: m; Default: 1; Minimum: 0
-    is_stator : bool
+    is_stator : bool, default True
         To fill
-        Default: True
-    axial_vent : [Hole] or None
+    axial_vent : [Hole], default []
         Axial ventilation ducts
-        Default: []
-    notch : [Notch] or None
+    notch : [Notch], default []
         Lamination bore notches
-        Default: []
-    skew : Skew or None
+    skew : Skew or None, default None
         Skew object
-        Default: None
-    bore : Bore or None
+    bore : Bore or None, default None
         Bore Shape
-        Default: None
-    yoke : Bore or None
+    yoke : Bore or None, default None
         Yoke Shape
-        Default: None
     """
 
     PLUS_HATCH: ClassVar[str] = "++"

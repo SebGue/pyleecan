@@ -21,15 +21,12 @@ class EndWindingRect(EndWinding):
 
     Attributes
     ----------
-    coil_pitch : float or None
+    coil_pitch : float or None, default None
         effective coil pitch (override) for length calculation
-        Default: None
-    lambda_length : float
+    lambda_length : float, default 0, minimum 0
         permeance factor related to end winding length
-        Default: 0; Minimum: 0
-    lambda_width : float
+    lambda_width : float, default 0, minimum 0
         permeance factor related to end winding width
-        Default: 0; Minimum: 0
     """
 
     coil_pitch: float | None = None

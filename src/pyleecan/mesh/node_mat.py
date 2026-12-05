@@ -15,18 +15,14 @@ class NodeMat(PyleecanModel):
 
     Attributes
     ----------
-    coordinate : ndarray
+    coordinate : ndarray, default array([], dtype=float64)
         Nodes coordinates
-        Default: []
-    nb_node : int
+    nb_node : int, default 0
         Total number of nodes
-        Default: 0
-    delta : float
+    delta : float, default 1e-10
         Sensibility for node searching
-        Default: 1e-10
-    indice : ndarray
+    indice : ndarray, default array([], dtype=int64)
         Nodes unique indices
-        Default: []
     """
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("coordinate", "indice")

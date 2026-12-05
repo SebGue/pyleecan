@@ -17,21 +17,16 @@ class ElmerResults(Elmer):
 
     Attributes
     ----------
-    data : dict or None
+    data : dict, default {}
         Dict with simulation results
-        Default: {}
-    file : str
+    file : str, default ""
         Filename of the results data file
-        Default: ""
-    usecols : list
+    usecols : list, default []
         List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded.
-        Default: []
-    columns : list
+    columns : list, default []
         List of columns data names
-        Default: []
-    is_scalars : bool
+    is_scalars : bool, default False
         Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed
-        Default: False
     """
 
     data: dict[str, Any] = Field(default_factory=dict)

@@ -32,24 +32,18 @@ class XOutput(Output):
 
     Attributes
     ----------
-    paramexplorer_list : [ParamExplorer] or None
+    paramexplorer_list : [ParamExplorer], default []
         List containing ParamExplorer
-        Default: []
-    output_list : [Output] or None
+    output_list : [Output], default []
         List containing Output (or Xoutput) for each simulation
-        Default: []
-    xoutput_dict : {DataKeeper} or None
+    xoutput_dict : {DataKeeper}, default {}
         dictionary containing DataKeeper
-        Default: {}
-    nb_simu : int
+    nb_simu : int, default 0, minimum 0
         Number of simulations excluding reference simulation
-        Default: 0; Minimum: 0
-    xoutput_ref : Output or None
+    xoutput_ref : Output or None, default None
         Xoutput (or Output) of the reference simulation (only if is_keep_all_output is True and not included in output_list)
-        Default: None
-    xoutput_ref_index : int or None
+    xoutput_ref_index : int or None, default None
         Index of the Xoutput (or Output) of the reference simulation in the output_list (only if is_keep_all_output is True)
-        Default: None
     """
 
     COLORS: ClassVar = PlotValue("COLOR_DICT", "COLOR_LIST")

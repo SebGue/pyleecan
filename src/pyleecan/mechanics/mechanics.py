@@ -16,12 +16,10 @@ class Mechanics(PyleecanModel):
 
     Attributes
     ----------
-    logger_name : str
+    logger_name : str, default "Pyleecan.Mechanics"
         Name of the logger to use
-        Default: "Pyleecan.Mechanics"
-    stress : Stress or None
+    stress : Stress or None, default None
         Stress model (StressElmer...): deformations and stresses of the machine; None: not computed
-        Default: None
     """
 
     logger_name: str = "Pyleecan.Mechanics"

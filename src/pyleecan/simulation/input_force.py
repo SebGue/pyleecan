@@ -19,9 +19,8 @@ class InputForce(Input):
 
     Attributes
     ----------
-    P : ImportVectorField or None
+    P : ImportVectorField or None, unit N.m^2, default None
         Magnetic air-gap surface force
-        Unit: N.m^2; Default: None
     """
 
     P: ImportVectorField | None = Field(

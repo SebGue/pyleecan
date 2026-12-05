@@ -16,9 +16,8 @@ class Notch(PyleecanModel):
 
     Attributes
     ----------
-    key_mat : Material or None
+    key_mat : Material or None, default None
         The material of the key (if None, no key to add)
-        Default: None
     """
 
     key_mat: Material | None = None

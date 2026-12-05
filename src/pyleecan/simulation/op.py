@@ -16,24 +16,18 @@ class OP(PyleecanModel):
 
     Attributes
     ----------
-    N0 : float or None
+    N0 : float or None, unit rpm, default None
         Rotor speed
-        Unit: rpm; Default: None
-    felec : float or None
+    felec : float or None, unit Hz, default None
         Electrical Frequency
-        Unit: Hz; Default: None
-    Tem_av_ref : float or None
+    Tem_av_ref : float or None, unit N.m, default None
         Output average electromagnetic torque
-        Unit: N.m; Default: None
-    Pem_av_ref : float or None
+    Pem_av_ref : float or None, unit W, default None
         Output average Electromagnetic Power
-        Unit: W; Default: None
-    Pem_av_in : float or None
+    Pem_av_in : float or None, unit W, default None
         Input average power (e.g. for generator mode)
-        Unit: W; Default: None
-    efficiency : float or None
+    efficiency : float or None, default None
         Efficiency
-        Default: None
     """
 
     N0: float | None = Field(default=None, json_schema_extra={"unit": "rpm"})

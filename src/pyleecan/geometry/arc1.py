@@ -20,18 +20,14 @@ class Arc1(Arc):
 
     Attributes
     ----------
-    begin : complex
+    begin : complex, default 0j
         begin point of the arc
-        Default: 0
-    end : complex
+    end : complex, default 0j
         end point of the arc
-        Default: 0
-    radius : float
+    radius : float, default 0
         Radius of the arc (can be + or -)
-        Default: 0
-    is_trigo_direction : bool
+    is_trigo_direction : bool, default True
         Rotation direction of the arc
-        Default: True
     """
 
     begin: Complex = 0j

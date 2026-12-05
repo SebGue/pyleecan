@@ -15,12 +15,10 @@ class NormAffine(Normalization):
 
     Attributes
     ----------
-    slope : float
+    slope : float, default 1
         slope of the axis function
-        Default: 1
-    offset : float
+    offset : float, default 0
         offset of the axis function
-        Default: 0
     """
 
     slope: float = 1

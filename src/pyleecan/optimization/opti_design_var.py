@@ -16,12 +16,10 @@ class OptiDesignVar(ParamExplorer):
 
     Attributes
     ----------
-    space : list
+    space : list, default [0, 1]
         Space of the variable
-        Default: [0, 1]
-    get_value : function or None
+    get_value : function or None, default None
         Function of the space to initiate the variable
-        Default: None
     """
 
     space: list[Any] = Field(default_factory=partial(deepcopy, [0, 1]))

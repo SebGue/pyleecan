@@ -18,9 +18,8 @@ class ImportMatrixVal(ImportMatrix):
 
     Attributes
     ----------
-    value : ndarray or None
+    value : ndarray or None, default None
         The matrix to return
-        Default: None
     """
 
     value: NDArray | None = None

@@ -23,13 +23,12 @@ class SurfLine(Surface):
 
     Attributes
     ----------
-    line_list : [Line]
+    line_list : [Line], default []
         List of Lines
-        Default: []
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """List of Lines """
+    """List of Lines"""
 
     def check(self) -> None:
         """assert the Surface is correct

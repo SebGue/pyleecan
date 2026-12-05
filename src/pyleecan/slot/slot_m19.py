@@ -41,15 +41,12 @@ class SlotM19(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit m, default 0, minimum 0
         Slot/magnet width. (top)
-        Unit: m; Default: 0; Minimum: 0
-    W1 : float
+    W1 : float, unit m, default 0, minimum 0
         Slot/magnet width. (bottom)
-        Unit: m; Default: 0; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0, minimum 0
         Magnet Height
-        Unit: m; Default: 0; Minimum: 0
     """
 
     W0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})

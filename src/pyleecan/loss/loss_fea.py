@@ -33,39 +33,28 @@ class LossFEA(Loss):
 
     Attributes
     ----------
-    k_ed_enforced : float or None
+    k_ed_enforced : float or None, unit W/(m3*T2*Hz2), default None
         User-defined eddy-current loss coefficient to enforce in Bertotti and Steinmetz iron loss model
-        Unit: W/(m3*T2*Hz2); Default: None
-    k_hy_enforced : float or None
+    k_hy_enforced : float or None, unit W/(m3*T2*Hz), default None
         User-defined hysteresis loss coefficient to enforce in Bertotti and Steinmetz iron loss model
-        Unit: W/(m3*T2*Hz); Default: None
-    k_p_enforced : float or None
+    k_p_enforced : float or None, unit W/(m3*T2*Hz2), default None
         User-defined proximity loss coefficient to enforce in proximity loss model
-        Unit: W/(m3*T2*Hz2); Default: None
-    type_skin_effect : int
+    type_skin_effect : int, default 1
         Skin effect for resistance calculation (0 to ignore skin effect, 1 to consider it)
-        Default: 1
-    type_loss_model_core : str
+    type_loss_model_core : str, default "Steinmetz"
         Loss model for iron cores : "Bertotti" or "Steinmetz"
-        Default: "Steinmetz"
-    is_stacking_factor : bool
+    is_stacking_factor : bool, default True
         True to consider lamination stacking factor when calculating core losses
-        Default: True
-    k_ex_enforced : float or None
+    k_ex_enforced : float or None, unit W/(m3*T2*Hz2), default None
         User-defined hysteresis loss coefficient to enforce in Bertotti iron loss model
-        Unit: W/(m3*T2*Hz2); Default: None
-    alpha_B_enforced : float or None
+    alpha_B_enforced : float or None, default None
         User-defined hysteresis loss exponent for flux density to enforce for in Bertotti and Steinmetz model
-        Default: None
-    is_calc_windage_loss : bool
+    is_calc_windage_loss : bool, default False
         True to calculate windage losses in the airgap
-        Default: False
-    alpha_f_enforced : float or None
+    alpha_f_enforced : float or None, default None
         User-defined hysteresis loss exponent for frequency to enforce for in Steinmetz model
-        Default: None
-    is_dynamic : bool
+    is_dynamic : bool, default False
         False to calculate average losses in frequency domain, True to calculate dynamic losses over time (not validated yet)
-        Default: False
     """
 
     k_ed_enforced: float | None = Field(
@@ -83,7 +72,7 @@ class LossFEA(Loss):
     type_skin_effect: int = 1
     """Skin effect for resistance calculation (0 to ignore skin effect, 1 to consider it)"""
     type_loss_model_core: str = "Steinmetz"
-    """Loss model for iron cores : "Bertotti" or "Steinmetz\""""
+    '''Loss model for iron cores : "Bertotti" or "Steinmetz"'''
     is_stacking_factor: bool = True
     """True to consider lamination stacking factor when calculating core losses"""
     k_ex_enforced: float | None = Field(

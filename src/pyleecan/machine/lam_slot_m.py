@@ -24,12 +24,10 @@ class LamSlotM(LamSlot):
 
     Attributes
     ----------
-    mur_lin_matrix : ndarray or None
+    mur_lin_matrix : ndarray or None, default None
         Matrix to enforce a different relative magnetic permeability for each magnet layer (shape: [Nrad, Ntan, Zs])
-        Default: None
-    Brm20_matrix : ndarray or None
+    Brm20_matrix : ndarray or None, default None
         Matrix to enforce a different magnet remanence induction at 20degC for each magnet layer (shape: [Nrad, Ntan, Zs])
-        Default: None
     """
 
     mur_lin_matrix: NDArray | None = None

@@ -19,18 +19,16 @@ class RuleSimple(Rule):
         parameter
     P_obj_path : str
         path pyleecan parameter in object machine
-    scaling_to_P : float
+    scaling_to_P : float, default 1
         conversion paramter to pyleecan
-        Default: 1
-    file_name : str or None
+    file_name : str or None, default None
         use just to debug, give name of file
-        Default: None
     """
 
     other_key_list: list[Any]
-    """parameter """
+    """parameter"""
     P_obj_path: str
-    """path pyleecan parameter in object machine """
+    """path pyleecan parameter in object machine"""
     scaling_to_P: float = 1
     """conversion paramter to pyleecan"""
     file_name: str | None = None

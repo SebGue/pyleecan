@@ -25,9 +25,8 @@ class MagLUTdq(MagLUT):
 
     Attributes
     ----------
-    LUT_enforced : LUTdq or None
+    LUT_enforced : LUTdq or None, default None
         Look-up table on a grid of dq currents with the outputs of its simulations (``UseCaseLUTdq``)
-        Default: None
     """
 
     LUT_enforced: LUTdq | None = None  # ty: ignore[invalid-mutable-override]

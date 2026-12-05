@@ -13,21 +13,16 @@ class ImportGenVectSin(ImportMatrix):
 
     Attributes
     ----------
-    f : float
+    f : float, unit Hz, default 100, minimum 0
         Frequency of the sinus to generate
-        Unit: Hz; Default: 100; Minimum: 0
-    A : float
+    A : float, default 1
         Amplitude of the sinus to generate
-        Default: 1
-    Phi : float
+    Phi : float, default 0, minimum -6.29, maximum 6.29
         Phase of the sinus to generate
-        Default: 0; Minimum: -6.29; Maximum: 6.29
-    N : int
+    N : int, default 1024, minimum 0
         Length of the vector to generate
-        Default: 1024; Minimum: 0
-    Tf : float
+    Tf : float, unit s, default 1, minimum 0
         End time of the sinus generation
-        Unit: s; Default: 1; Minimum: 0
     """
 
     f: float = Field(default=100, ge=0, json_schema_extra={"unit": "Hz"})

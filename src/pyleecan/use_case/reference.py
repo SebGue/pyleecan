@@ -14,24 +14,18 @@ class Reference(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Result compared: a name of the values of the result, or a path in them ("grid.Tem_av")
-        Default: ""
-    value : Any
+    value : Any, default None
         Expected value (number or array)
-        Default: None
-    rtol : float
+    rtol : float, default 0.01
         Relative tolerance
-        Default: 0.01
-    atol : float
+    atol : float, default 0
         Absolute tolerance
-        Default: 0
-    source : str
+    source : str, default ""
         Where the value comes from (publication, other code, measures, analytical, previous run)
-        Default: ""
-    fidelity : str or None
+    fidelity : {'full', 'fast'} or None, default None
         Fidelity of the use case the value is for ("full", "fast"), None for both
-        Default: None
     """
 
     name: str = ""

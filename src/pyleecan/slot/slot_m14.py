@@ -41,21 +41,16 @@ class SlotM14(Slot):
 
     Attributes
     ----------
-    W0 : float
+    W0 : float, unit rad, default 0.0122, minimum 0
         Slot isthmus angular width.
-        Unit: rad; Default: 0.0122; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 0.001, minimum 0
         Slot isthmus height.
-        Unit: m; Default: 0.001; Minimum: 0
-    W1 : float
+    W1 : float, unit rad, default 0.0122, minimum 0
         Magnet angular width
-        Unit: rad; Default: 0.0122; Minimum: 0
-    H1 : float
+    H1 : float, unit m, default 0.001, minimum 0
         Magnet Height
-        Unit: m; Default: 0.001; Minimum: 0
-    Rtopm : float
+    Rtopm : float, unit m, default 0.001, minimum 0
         Radius of the magnet top
-        Unit: m; Default: 0.001; Minimum: 0
     """
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "rad"})

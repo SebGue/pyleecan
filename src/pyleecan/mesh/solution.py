@@ -14,18 +14,14 @@ class Solution(PyleecanModel):
 
     Attributes
     ----------
-    type_element : str
+    type_element : str, default "triangle"
         Type of element (Point, Segment2, Triangle3, etc.)
-        Default: "triangle"
-    label : str
+    label : str, default ""
         Label to identify the solution
-        Default: ""
-    dimension : int
+    dimension : int, default 2, minimum 1, maximum 3
         Dimension of the physical problem
-        Default: 2; Minimum: 1; Maximum: 3
-    unit : str
+    unit : str, default ""
         Unit of the solution
-        Default: ""
     """
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("label",)

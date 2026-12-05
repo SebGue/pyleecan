@@ -42,12 +42,10 @@ class VentilationCirc(Hole):
 
     Attributes
     ----------
-    D0 : float
+    D0 : float, unit m, default 1, minimum 0
         Hole diameters
-        Unit: m; Default: 1; Minimum: 0
-    H0 : float
+    H0 : float, unit m, default 1, minimum 0
         Radius of the hole centers
-        Unit: m; Default: 1; Minimum: 0
     """
 
     D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})

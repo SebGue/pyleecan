@@ -16,11 +16,7 @@ if TYPE_CHECKING:
 
 
 class LUT(XOutput):
-    """Abstract class for Look Up Table (LUT)
-
-    Attributes
-    ----------
-    """
+    """Abstract class for Look Up Table (LUT)"""
 
     def get_eec(self) -> EEC | None:
         """Get the Electrical Equivalent Circuit

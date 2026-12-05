@@ -19,27 +19,20 @@ class ElementMat(PyleecanModel):
 
     Attributes
     ----------
-    connectivity : ndarray
+    connectivity : ndarray, default array([], dtype=int64)
         Matrix of connectivity for one element type
-        Default: []
-    nb_element : int
+    nb_element : int, default 0
         Total number of elements
-        Default: 0
-    nb_node_per_element : int
+    nb_node_per_element : int, default 0
         Define the number of node per element
-        Default: 0
-    indice : ndarray
+    indice : ndarray, default array([], dtype=int64)
         Element indices
-        Default: []
-    ref_element : RefElement or None
-        No description provided.
-        Default: None
-    gauss_point : GaussPoint or None
-        No description provided.
-        Default: None
-    scalar_product : ScalarProductL2 or None
-        No description provided.
-        Default: ScalarProductL2()
+    ref_element : RefElement or None, default None
+        Reference element
+    gauss_point : GaussPoint or None, default None
+        Gauss points of the element
+    scalar_product : ScalarProductL2, default ScalarProductL2()
+        Scalar product used for the projections
     """
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("connectivity", "indice")

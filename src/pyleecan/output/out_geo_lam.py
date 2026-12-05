@@ -14,36 +14,26 @@ class OutGeoLam(PyleecanModel):
 
     Attributes
     ----------
-    name_phase : list or None
+    name_phase : list or None, default None
         Name of the phases of the winding (if any)
-        Default: None
-    BH_curve : ndarray or None
+    BH_curve : ndarray or None, default None
         B(H) curve (two columns matrix, H and B(H))
-        Default: None
-    Ksfill : float or None
+    Ksfill : float or None, default None
         Slot fill factor
-        Default: None
-    S_slot : float or None
+    S_slot : float or None, unit m^2, default None
         Slot surface
-        Unit: m^2; Default: None
-    S_slot_wind : float or None
+    S_slot_wind : float or None, unit m^2, default None
         Slot winding surface
-        Unit: m^2; Default: None
-    S_wind_act : float or None
+    S_wind_act : float or None, unit m^2, default None
         Conductor active surface
-        Unit: m^2; Default: None
-    per_a : int or None
+    per_a : int or None, default None
         Number of spatial periodicities of the lamination
-        Default: None
-    is_antiper_a : bool or None
+    is_antiper_a : bool or None, default None
         True if an spatial anti-periodicity is possible after the periodicities
-        Default: None
-    per_t : int or None
+    per_t : int or None, default None
         Number of time periodicities of the lamination
-        Default: None
-    is_antiper_t : bool or None
+    is_antiper_t : bool or None, default None
         True if an time anti-periodicity is possible after the periodicities
-        Default: None
     """
 
     name_phase: list[Any] | None = None

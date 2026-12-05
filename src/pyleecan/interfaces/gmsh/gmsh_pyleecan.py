@@ -1372,8 +1372,10 @@ class gmsh_pyleecan:
         is_rect: bool = False,
         Nlayer: int = 20,
         display: bool = True,
+        options: dict[str, float] | None = None,
     ) -> None:
         """Draw 3D mesh of the lamination
+
         Parameters
         ----------
         lamination: LamSlot
@@ -1392,6 +1394,10 @@ class gmsh_pyleecan:
             Number of mesh layer on Z axis
         display : bool
             To display gmsh logs
+        options : dict[str, float] or None
+            gmsh options set after the ones of the files of the user
+            (``{"Mesh.MeshSizeMax": 0.005}``)
+
         Returns
         -------
         None
@@ -1415,6 +1421,8 @@ class gmsh_pyleecan:
         gmsh.option.setNumber("General.Terminal", int(display))
 
         gmsh.option.setNumber("Geometry.CopyMeshingMethod", 1)
+        for name, value in (options or {}).items():
+            gmsh.option.setNumber(name, value)
         model.add("Pyleecan")
 
         # Create all the points of the tooth

@@ -18,15 +18,12 @@ class RuleComplex(Rule):
 
     Attributes
     ----------
-    fct_name : str or None
+    fct_name : str or None, default None
         fonction name to convert
-        Default: None
-    folder : str or None
+    folder : str or None, default None
         name source
-        Default: None
-    param_dict : dict
+    param_dict : dict, default {}
         dict to pass param
-        Default: -1
     """
 
     fct_name: str | None = None
@@ -34,7 +31,7 @@ class RuleComplex(Rule):
     folder: str | None = None
     """name source"""
     param_dict: dict[str, Any] = Field(default_factory=dict)
-    """dict to pass param """
+    """dict to pass param"""
 
     def _set_fct_name(self, value: str) -> None:
         """find the path of a function

@@ -34,15 +34,12 @@ class VectorField(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name of the vector field
-        Default: ""
-    symbol : str
+    symbol : str, default ""
         Symbol of the vector field
-        Default: ""
-    components : {DataND} or None
+    components : {DataND}, default {}
         Dict of the components
-        Default: {}
     """
 
     name: str = ""

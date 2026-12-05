@@ -18,57 +18,40 @@ class RequestedAxis(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name requested in get_along command
-        Default: ""
-    corr_name : str
+    corr_name : str, default ""
         Corresponding axis if a transform is required
-        Default: ""
-    unit : str
+    unit : str, default ""
         Unit requested in get_along command
-        Default: ""
-    corr_unit : str
+    corr_unit : str, default ""
         Corresponding unit if a transform is required
-        Default: ""
-    extension : str
+    extension : str, default ""
         Extension of the requested axis (single or interval)
-        Default: ""
-    values : ndarray or None
+    values : ndarray or None, default None
         Values of the axis
-        Default: None
-    indices : list or None
+    indices : list or None, default None
         Indices of the axis
-        Default: None
-    input_data : ndarray or None
+    input_data : ndarray or None, default None
         Input data to interpolate on
-        Default: None
-    operation : str or None
+    operation : str or None, default None
         Operation to perform on the axis (coordinate change, etc)
-        Default: None
-    index : int or None
+    index : int or None, default None
         Index of the axis in the axes list
-        Default: None
-    transform : str or None
+    transform : str or None, default None
         Transform to perform on the axis (fft, ifft)
-        Default: None
-    is_pattern : bool
+    is_pattern : bool, default False
         To indicate if the axis is a DataPattern
-        Default: False
-    rebuild_indices : ndarray or None
+    rebuild_indices : ndarray or None, default None
         Indices to rebuild pattern
-        Default: None
-    is_step : bool
+    is_step : bool, default False
         To indicate if the pattern axis is step (for interpolation)
-        Default: False
-    noct : int or None
+    noct : int or None, default None
         To store 1/nth octave band
-        Default: None
-    corr_values : ndarray or None
+    corr_values : ndarray or None, default None
         To store original axis values (useful in case of non uniform fft)
-        Default: None
-    is_components : bool
+    is_components : bool, default False
         To indicate if the values are strings
-        Default: False
     """
 
     name: str = ""

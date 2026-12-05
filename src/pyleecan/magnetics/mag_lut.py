@@ -34,12 +34,10 @@ class MagLUT(Magnetics):
 
     Attributes
     ----------
-    LUT_enforced : LUT or None
+    LUT_enforced : LUT or None, default None
         Look-up table with the outputs of its simulations (computed with ``is_keep_all_output=True``)
-        Default: None
-    type_loss_interp : {"mesh", "coeff"}
+    type_loss_interp : {'mesh', 'coeff'}, default "mesh"
         Losses of ``loss_dict``: "mesh" computed by its loss models on the mesh solution of the table interpolated (the most accurate), "coeff" the coefficients of the losses of the table (``OutLoss.loss_dict``, computed with the table) interpolated with the same weights
-        Default: "mesh"
     """
 
     LUT_enforced: LUT | None = None

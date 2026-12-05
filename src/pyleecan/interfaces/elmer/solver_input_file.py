@@ -16,9 +16,8 @@ class SolverInputFile(Elmer):
 
     Attributes
     ----------
-    sections : list
+    sections : list, default []
         List of SIF sections
-        Default: []
     """
 
     MESH_FILE: ClassVar[str] = "Mesh"

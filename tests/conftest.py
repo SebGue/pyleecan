@@ -23,6 +23,23 @@ EXIT_STATUS = {"value": 0}
 """Exit status of the session, for the end of the process (Python 3.11)"""
 
 
+def pytest_collection_finish(session):
+    """Backend of pyplot back to Agg after the collection.
+
+    The modules of the GUI import ``matplotlib.backends.backend_qtagg``, which makes "qtagg" the
+    backend of pyplot: without a display (CI), the figures of the tests run after them failed
+    (``ImportError: Cannot load backend 'qtagg' ... 'headless' is currently running``). The GUI
+    uses the Qt canvas classes directly, not the backend of pyplot.
+    """
+    if (
+        "matplotlib" in sys.modules
+        and os.environ.get("MPLBACKEND", "").lower() == "agg"
+    ):
+        import matplotlib
+
+        matplotlib.use("Agg")
+
+
 def pytest_sessionfinish(session, exitstatus):
     """Keep the exit status of the session"""
     EXIT_STATUS["value"] = int(exitstatus)

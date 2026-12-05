@@ -12,9 +12,8 @@ class OPdqf(OPdq):
 
     Attributes
     ----------
-    If_ref : float or None
+    If_ref : float or None, unit Arms, default None
         DC rotor current
-        Unit: Arms; Default: None
     """
 
     If_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})

@@ -23,27 +23,20 @@ class OutLossModel(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name of the loss
-        Default: ""
-    loss_density : ndarray or None
+    loss_density : ndarray or None, default None
         Loss density
-        Default: None
-    coeff_dict : dict or None
+    coeff_dict : dict or None, default None
         dict of coefficients to compute the scalar value with respcet to frequency
-        Default: None
-    group : str
+    group : str, default ""
         group to which the loss applies
-        Default: ""
-    loss_model : str or None
+    loss_model : str or None, default None
         The name of the loss model used to compute the loss stored in this output
-        Default: None
-    scalar_value : float or None
+    scalar_value : float or None, default None
         To store the value of get_loss_scalar (for scalar losses or with coeff_dict cleaned)
-        Default: None
-    loss_data : DataND or None
+    loss_data : DataND or None, default None
         DataTime containing losses values over time and for each source of losses : core (hysteresis/eddy/excess) / Joule / proximity / Magnet / Windage
-        Default: None
     """
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("group",)
@@ -52,7 +45,7 @@ class OutLossModel(PyleecanModel):
     name: str = ""
     """Name of the loss"""
     loss_density: NDArray | None = None
-    """Loss density """
+    """Loss density"""
     coeff_dict: dict[str, Any] | None = None
     """dict of coefficients to compute the scalar value with respcet to frequency"""
     group: str = ""

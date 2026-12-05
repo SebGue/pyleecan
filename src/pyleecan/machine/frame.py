@@ -31,18 +31,14 @@ class Frame(PyleecanModel):
 
     Attributes
     ----------
-    Lfra : float or None
+    Lfra : float or None, unit m, default 0.35, minimum 0
         frame length [m]
-        Unit: m; Default: 0.35; Minimum: 0
-    Rint : float
+    Rint : float, unit m, default 0.2, minimum 0
         frame internal radius
-        Unit: m; Default: 0.2; Minimum: 0
-    Rext : float
+    Rext : float, unit m, default 0.2, minimum 0
         Frame external radius
-        Unit: m; Default: 0.2; Minimum: 0
-    mat_type : Material or None
+    mat_type : Material, default Material()
         Frame material
-        Default: Material()
     """
 
     FRAME_COLOR: ClassVar = PlotValue("COLOR_DICT", "FRAME_COLOR")

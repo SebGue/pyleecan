@@ -23,9 +23,8 @@ class ElecLUTdq(Electrical):
 
     Attributes
     ----------
-    LUT_enforced : LUTdq or None
+    LUT_enforced : LUTdq or None, default None
         Look-up table of the machine on a grid of dq currents (UseCaseLUTdq)
-        Default: None
     """
 
     LUT_enforced: LUTdq | None = None

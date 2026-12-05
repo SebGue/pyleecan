@@ -21,12 +21,10 @@ class SurfRing(Surface):
 
     Attributes
     ----------
-    out_surf : Surface or None
+    out_surf : Surface, default Surface()
         Outter surface
-        Default: Surface()
-    in_surf : Surface or None
+    in_surf : Surface, default Surface()
         Inner surface
-        Default: Surface()
     """
 
     out_surf: Surface = Field(default_factory=lambda: Surface())

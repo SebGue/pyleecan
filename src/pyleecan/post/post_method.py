@@ -6,11 +6,7 @@ from pyleecan.post.post import Post
 
 
 class PostMethod(Post):
-    """Abstract class for post-processing defined in the method run
-
-    Attributes
-    ----------
-    """
+    """Abstract class for post-processing defined in the method run"""
 
     def run(self, output):
         """Method to raise an NotImplementedError"""

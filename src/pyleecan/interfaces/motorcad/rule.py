@@ -15,9 +15,8 @@ class Rule(PyleecanModel):
 
     Attributes
     ----------
-    unit_type : str
+    unit_type : str, default "m"
         unit
-        Default: "m"
     """
 
     unit_type: str = "m"

@@ -25,9 +25,8 @@ class LamSlot(Lamination):
 
     Attributes
     ----------
-    slot : Slot
+    slot : Slot, default Slot()
         lamination Slot
-        Default: Slot()
     """
 
     slot: Slot = Field(default_factory=lambda: Slot())

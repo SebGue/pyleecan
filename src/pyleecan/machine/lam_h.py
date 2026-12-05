@@ -20,11 +20,7 @@ if TYPE_CHECKING:
 
 
 class LamH(Lamination):
-    """Lamination with Hole (Abstract class)
-
-    Attributes
-    ----------
-    """
+    """Lamination with Hole (Abstract class)"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

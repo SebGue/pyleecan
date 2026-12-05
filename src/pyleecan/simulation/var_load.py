@@ -23,9 +23,8 @@ class VarLoad(VarSimu):
 
     Attributes
     ----------
-    OP_matrix : OPMatrix or None
+    OP_matrix : OPMatrix or None, default None
         Operating point matrix object
-        Default: None
     """
 
     NAME: ClassVar = "Variable Load"

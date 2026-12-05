@@ -34,42 +34,30 @@ class VarSimu(PyleecanModel):
 
     Attributes
     ----------
-    name : str
+    name : str, default ""
         Name of the multi-simulation
-        Default: ""
-    desc : str
+    desc : str, default ""
         Multi-simulation description
-        Default: ""
-    datakeeper_list : [DataKeeper] or None
+    datakeeper_list : [DataKeeper], default []
         List containing DataKeepers to extract VarSimu results
-        Default: []
-    is_keep_all_output : bool
+    is_keep_all_output : bool, default False
         True to store every output in a list
-        Default: False
-    stop_if_error : bool
+    stop_if_error : bool, default False
         Stop the multi-simulation if a simulation fails
-        Default: False
-    var_simu : VarSimu or None
+    var_simu : VarSimu or None, default None
         Multi-simulation of a Multi-simulation definition
-        Default: None
-    nb_simu : int
+    nb_simu : int, default 0
         Number of simulations
-        Default: 0
-    is_reuse_femm_file : bool
+    is_reuse_femm_file : bool, default True
         True to reuse the femm file for each simulation (draw the machine only once, MagFEMM only)
-        Default: True
-    postproc_list : [Post] or None
+    postproc_list : [Post], default []
         List of post-processing to run on XOutput after the multisimulation
-        Default: []
-    pre_keeper_postproc_list : [Post] or None
+    pre_keeper_postproc_list : [Post] or None, default None
         If not None, replace the reference simulation postproc_list in each generated simulation (run before datakeeper)
-        Default: None
-    post_keeper_postproc_list : [Post] or None
+    post_keeper_postproc_list : [Post] or None, default None
         List of post-processing to run on output after each simulation (except reference one) after the datakeeper.
-        Default: None
-    is_reuse_LUT : bool
+    is_reuse_LUT : bool, default True
         True to reuse the look up table
-        Default: True
     """
 
     name: str = ""
@@ -77,11 +65,11 @@ class VarSimu(PyleecanModel):
     desc: str = ""
     """Multi-simulation description"""
     datakeeper_list: list[DataKeeper] = Field(default_factory=list)
-    """List containing DataKeepers to extract VarSimu results """
+    """List containing DataKeepers to extract VarSimu results"""
     is_keep_all_output: bool = False
     """True to store every output in a list"""
     stop_if_error: bool = False
-    """Stop the multi-simulation if a simulation fails """
+    """Stop the multi-simulation if a simulation fails"""
     var_simu: VarSimu | None = None
     """Multi-simulation of a Multi-simulation definition"""
     nb_simu: int = 0
