@@ -107,6 +107,11 @@ jupyter = [
     "pyvista[jupyter]>=0.49.1",
 ]
 
+[tool.marimo.runtime]
+# Changed modules reloaded, the cells using them marked stale (rerun by hand: no simulation started on save);
+# restart the kernel after a change of the fields or classes
+auto_reload = "lazy"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
