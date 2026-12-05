@@ -6,7 +6,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.config.plot_value import PlotValue
-from pyleecan._core.errors import LWC_SlotTooLong
+from pyleecan._core.errors import FieldMissingError, LWC_SlotTooLong
 from pyleecan._core.lazy_modules import mpl_lines, mpl_patches, plt
 from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import config_dict, dict_2D
@@ -528,13 +528,15 @@ class LamSlotWind(LamSlot):
 
         # Check that parent machine is not None
         if machine is None:
-            raise Exception("Cannot calculate mmf unit if parent machine is None")
+            raise FieldMissingError(
+                "Cannot calculate mmf unit if parent machine is None"
+            )
         else:
             pass
 
         # Compute the winding function and mmf
         if self.winding is None:
-            raise Exception("Cannot calculate mmf unit if winding is None")
+            raise FieldMissingError("Cannot calculate mmf unit if winding is None")
         else:
             # Get stator winding number of phases
             qs = self.winding.qs
@@ -542,12 +544,12 @@ class LamSlotWind(LamSlot):
         if current_dir is None:
             current_dir = CURRENT_DIR_REF
         elif current_dir not in [-1, 1]:
-            raise Exception("Cannot enforce current_dir other than +1 or -1")
+            raise ValueError("Cannot enforce current_dir other than +1 or -1")
 
         if phase_dir is None:
             phase_dir = PHASE_DIR_REF
         elif phase_dir not in [-1, 1]:
-            raise Exception("Cannot enforce phase_dir other than +1 or -1")
+            raise ValueError("Cannot enforce phase_dir other than +1 or -1")
 
         input = InputVoltage(
             OP=OPdq(felec=felec),
@@ -1177,7 +1179,7 @@ class LamSlotWind(LamSlot):
 
                     # Making sure that only one surface was selected for each slot
                     if len(start_slot_surf) != 1 or len(end_slot_surf) != 1:
-                        raise Exception(
+                        raise RuntimeError(
                             "Could not find the surface of the starting or ending slot of the winding"
                         )
                     else:

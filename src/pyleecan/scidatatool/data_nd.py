@@ -722,11 +722,11 @@ class DataND(Data):
             elif len(axes_list_new) == 3 and is_multiple_files:
                 nfiles = len(axes_list_new[2].values)
             elif len(axes_list_new) == 3:
-                raise Exception(
+                raise ValueError(
                     "cannot export more than 2 dimensions in single csv file. Activate is_multiple_files to write in multiple csv files."
                 )
             else:
-                raise Exception("cannot export more than 3 dimensions in csv file")
+                raise ValueError("cannot export more than 3 dimensions in csv file")
 
             for i in range(nfiles):
                 if nfiles > 1:
@@ -850,7 +850,7 @@ class DataND(Data):
                         csvWriter.writerows(matrix)
 
         else:
-            raise Exception("export format not supported")
+            raise ValueError("export format not supported")
 
     def filter_spectral_leakage(
         self,

@@ -173,7 +173,7 @@ class OutElec(PyleecanModel):
         """
 
         if is_fund_only and is_harm_only:
-            raise Exception("is_fund_only and is_harm_only cannot be both True")
+            raise ValueError("is_fund_only and is_harm_only cannot be both True")
 
         # Get object from OutElec
         quantity = data_dict["symbol"].replace("_", "")
@@ -466,11 +466,13 @@ class OutElec(PyleecanModel):
             if self.axes_dict is not None and "time" in self.axes_dict:
                 Time = self.axes_dict["time"]
             else:
-                raise Exception('You must define "time" property before calling get_Nr')
+                raise FieldMissingError(
+                    'You must define "time" property before calling get_Nr'
+                )
 
         N0 = None if self.OP is None else self.OP.get_N0()
         if N0 is None:
-            raise Exception('You must define "N0" before calling get_Nr')
+            raise FieldMissingError('You must define "N0" before calling get_Nr')
 
         # Same speed for every timestep
         Nr = N0 * np.ones(Time.get_length(is_smallestperiod=True))

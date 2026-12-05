@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 
@@ -43,7 +44,7 @@ class MatElectrical(PyleecanModel):
             T_op = T_ref
 
         if self.rho is None:
-            raise Exception("Cannot calculate conductivity if rh0 is None")
+            raise FieldMissingError("Cannot calculate conductivity if rh0 is None")
 
         if self.rho == 0:
             sigma = np.inf
@@ -74,7 +75,7 @@ class MatElectrical(PyleecanModel):
             T_op = T_ref
 
         if self.rho is None:
-            raise Exception("Cannot calculate resistivity if rho is None")
+            raise FieldMissingError("Cannot calculate resistivity if rho is None")
         if self.alpha is None:
             raise ValueError("Cannot calculate resistivity if alpha is None")
 

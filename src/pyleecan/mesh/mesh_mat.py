@@ -728,7 +728,7 @@ class MeshMat(Mesh):
         save_path_2 = os.path.dirname(save_path)
 
         if not os.path.isdir(save_path_2):
-            raise Exception(
+            raise FileNotFoundError(
                 f"Error while saving mesh to vtk, save path doesn't exist: {save_path}"
             )
         self.get_mesh_pv().save(save_path)

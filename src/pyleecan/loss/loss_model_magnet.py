@@ -89,7 +89,7 @@ class LossModelMagnet(LossModel):
                     f"Cannot calculate magnet losses for {type(hole0).__name__} (no magnet)"
                 )
         else:
-            raise Exception(
+            raise ValueError(
                 "Cannot calculate magnet losses for rotor lamination other than LamSlotMag or LamHole"
             )
         Lmag = magnet.comp_length(lam=machine.rotor)
@@ -185,7 +185,7 @@ class LossModelMagnet(LossModel):
                 Hmag = np.sqrt(hole0.comp_surface_magnet_id(0, lam=machine.rotor))
                 Wmag = Hmag
         else:
-            raise Exception(
+            raise ValueError(
                 "Cannot calculate magnet losses for rotor lamination other than LamSlotMag or LamHole"
             )
 
@@ -211,11 +211,11 @@ class LossModelMagnet(LossModel):
         felec = OP.get_felec()
 
         if output.mag is None:
-            raise Exception("Cannot calculate magnet losses if OutMag is None")
+            raise FieldMissingError("Cannot calculate magnet losses if OutMag is None")
 
         if meshsol is None:
             if output.mag.meshsolution is None:
-                raise Exception(
+                raise FieldMissingError(
                     "Cannot calculate magnet losses if OutMag.meshsolution is None"
                 )
             # Merge stator and rotor frame solutions on the same Time axis
@@ -228,7 +228,7 @@ class LossModelMagnet(LossModel):
         group_list = list(meshsol.group.keys())
 
         if self.group not in group_list:
-            raise Exception("Cannot calculate magnet losses for group=" + self.group)
+            raise ValueError("Cannot calculate magnet losses for group=" + self.group)
 
         # Extract the solution
         solution_A = meshsol["A_z^{element}"]

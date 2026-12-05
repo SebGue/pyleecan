@@ -345,7 +345,7 @@ class MeshSolution(PyleecanModel):
         save_path_2 = os.path.dirname(save_path)
 
         if not os.path.isdir(save_path_2):
-            raise Exception(
+            raise FileNotFoundError(
                 f"Error while saving mesh solution, save path doesn't exist: {save_path}"
             )
 
@@ -554,7 +554,7 @@ class MeshSolution(PyleecanModel):
                 ind_indices = 0
 
             else:
-                raise Exception(
+                raise ValueError(
                     "ERROR, MeshSolution axes list should contain 'indice' axis"
                 )
 

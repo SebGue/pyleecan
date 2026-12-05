@@ -39,7 +39,7 @@ class ImportMeshMat(Import):
         if file_extension == ".unv":
             nodes, elements = ImportMeshUnv(file_path=self.file_path).get_data()
         else:
-            raise Exception(f"{file_extension} files are not supported")
+            raise ValueError(f"{file_extension} files are not supported")
 
         # Define MeshMat object
         if min(nodes[:, 0]) == 0 and max(nodes[:, 0]) == len(nodes[:, 0]) - 1:

@@ -6,7 +6,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.config.plot_value import PlotValue
-from pyleecan._core.errors import C12_WireDontFit, NotPlotableError
+from pyleecan._core.errors import C12_WireDontFit, FieldMissingError, NotPlotableError
 from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.conductor import Conductor
@@ -184,7 +184,7 @@ class CondType12(Conductor):
                 Wins_wire = self._Wins_wire() if self._Wins_wire() is not None else 0
                 width = self.Wwire + 2 * Wins_wire
             else:
-                raise Exception("Conductor diameter not set")
+                raise FieldMissingError("Conductor diameter not set")
         else:
             width = self.Wins_cond
 

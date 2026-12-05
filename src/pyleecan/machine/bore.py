@@ -183,7 +183,7 @@ class Bore(PyleecanModel):
                 radius_desc_list, prop_dict=prop_dict, sym=sym
             )
         else:
-            raise Exception("Not implemented yet")
+            raise NotImplementedError("Not implemented yet")
 
     def merge_slot_connect(
         self,
@@ -476,7 +476,7 @@ class Bore(PyleecanModel):
             List of lines needed to draw the radius
         """
 
-        raise Exception("Not Implemented Yet")
+        raise NotImplementedError("Not Implemented Yet")
 
     def plot(
         self, fig: Figure | None = None, ax: Axes | None = None, *, lam: Lamination

@@ -138,7 +138,9 @@ class Electrical(PyleecanModel):
             )
 
         if PWM.U0 in [0, None]:
-            raise Exception("Cannot calculate PWM voltage if PWM.U0 is None or 0")
+            raise FieldMissingError(
+                "Cannot calculate PWM voltage if PWM.U0 is None or 0"
+            )
 
         # Get operating point
         OP = output.elec.OP

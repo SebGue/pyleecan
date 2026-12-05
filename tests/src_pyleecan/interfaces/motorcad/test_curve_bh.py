@@ -329,8 +329,9 @@ class TestComplexRulecurve_B_H:
 
         # if file_mot haven't curve B(H), class of mag isn't change and value doesn't exist
         if curve_B_H is None:
-            if isinstance(machine.stator.mat_type.mag.BH_curve, ImportMatrixVal):
-                raise Exception("BH_curve.value should not be defined")
+            assert not isinstance(
+                machine.stator.mat_type.mag.BH_curve, ImportMatrixVal
+            ), "BH_curve.value should not be defined"
             # The exception raised here was caught by a catch-all: the check never failed
             assert not hasattr(machine.stator.mat_type.mag.BH_curve, "value"), (
                 "BH_curve.value should not be defined"

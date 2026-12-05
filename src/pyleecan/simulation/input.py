@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import InputError
+from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
@@ -124,12 +124,12 @@ class Input(PyleecanModel):
 
         """
         if len(axes_list) == 0:
-            raise Exception("axes_list should not be empty")
+            raise ValueError("axes_list should not be empty")
 
         if (axes_list is None or len(axes_list) == 0) and (
             axes_dict_in is None or len(axes_dict_in) == 0
         ):
-            raise Exception(
+            raise ValueError(
                 "Cannot calculate axes if both axes list and axes dict are None"
             )
 
@@ -138,7 +138,7 @@ class Input(PyleecanModel):
             if hasattr(simu, "machine") and simu.machine is not None:
                 machine = simu.machine
             else:
-                raise Exception("Cannot calculate axes if simu.machine is None")
+                raise FieldMissingError("Cannot calculate axes if simu.machine is None")
 
         # Get machine pole pair number
         p = machine.get_pole_pair_number()

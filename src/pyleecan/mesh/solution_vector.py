@@ -136,7 +136,7 @@ class SolutionVector(Solution):
         elif "radial" in self.field.components:
             pass
         else:
-            raise Exception(
+            raise ValueError(
                 "self.field.components shall have either comp_x or radial key"
             )
 

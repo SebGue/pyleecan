@@ -65,7 +65,7 @@ def test_read_result_femm(text, expected):
 
 
 def test_read_error_femm():
-    with pytest.raises(Exception, match="error: no document 1"):
+    with pytest.raises(FEMMError, match="error: no document 1"):
         femm_handler._read_result("error: no document 1")
 
 

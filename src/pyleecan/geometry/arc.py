@@ -486,7 +486,7 @@ class Arc(Line):
             elif Zb.imag <= 0 and Ze.imag <= 0:
                 return [], [line]
             else:
-                raise Exception("Split Arc error (case 0 int)")
+                raise RuntimeError("Split Arc error (case 0 int)")
         if len(Z_int) == 1:
             # One intersection => Three possible lines
             # Begin => Intersection
@@ -530,7 +530,7 @@ class Arc(Line):
                 elif Zb.imag < -DELTA:
                     return [], [line3]
                 else:
-                    raise Exception("Split Arc error (case 1 int-Tangent)")
+                    raise RuntimeError("Split Arc error (case 1 int-Tangent)")
             # Return the correct line according to the points position
             elif Zb.imag > DELTA and abs(Ze.imag) > DELTA:  # Begin on top; End!=Int
                 return [line1], [line2]
@@ -546,7 +546,7 @@ class Arc(Line):
             elif Ze.imag < -DELTA:  # Begin==Int, End on Bot
                 return [], [line3]
             else:
-                raise Exception("Split Arc error (case 1 int-Non Tangent)")
+                raise RuntimeError("Split Arc error (case 1 int-Non Tangent)")
         elif len(Z_int) == 2:
             # Two intersection => Three possible lines
             # Begin => Intersection1 (intersection are ordered along the arc)
@@ -613,7 +613,7 @@ class Arc(Line):
                 elif Zm.imag < 0:
                     return [], [line4]
                 else:
-                    raise Exception("Split Arc error (case 2 int-Both)")
+                    raise RuntimeError("Split Arc error (case 2 int-Both)")
             elif Zb.imag > DELTA:  # Begin on top
                 return line_list, [line2]
             elif Zb.imag < -DELTA:  # Begin on bot

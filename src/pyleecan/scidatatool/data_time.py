@@ -48,7 +48,7 @@ class DataTime(DataND):
         """
 
         if "angle_elec" not in self.axes[0].normalizations:
-            raise Exception("Time axis should contain angle_elec normalization")
+            raise ValueError("Time axis should contain angle_elec normalization")
 
         # Get values for one time period converted in electrical angle and for all phases
         angle_elec = self.axes[0].get_values(
@@ -116,7 +116,7 @@ class DataTime(DataND):
             phase_dir = get_phase_dir_DataTime(self)
 
         if "angle_elec" not in self.axes[0].normalizations:
-            raise Exception("Time axis should contain angle_elec normalization")
+            raise ValueError("Time axis should contain angle_elec normalization")
 
         # Get values for one time period converted in electrical angle and for all phases
         angle_elec = self.axes[0].get_values(

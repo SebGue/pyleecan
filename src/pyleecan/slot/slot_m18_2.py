@@ -253,7 +253,7 @@ class SlotM18_2(Slot):
                 )
             )
         else:
-            raise Exception(
+            raise ValueError(
                 "Error Nrad=" + str(Nrad) + ", Ntan=" + str(Ntan) + ", is not available"
             )
 

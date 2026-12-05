@@ -164,7 +164,7 @@ def _read_result(text):
     if not text:
         return []
     if text[0] == "e":
-        raise Exception(text)
+        raise FEMMError(text)
     values = _read_numbers(text)
     if values is None:  # Complex numbers, texts, matrices
         values = eval(

@@ -1591,9 +1591,9 @@ class Lamination(PyleecanModel):
         from pyleecan.machine.lam_slot import LamSlot
 
         if self.notch is None:
-            raise Exception("No notch set")
+            raise ValueError("No notch set")
         if index > len(self.notch) - 1:
-            raise Exception(
+            raise ValueError(
                 "Requested notch index "
                 + str(index)
                 + ", "

@@ -746,7 +746,7 @@ class Machine(PyleecanModel):
             return BAR_COLOR, f"{label_dict['lam_type']} Bar"
 
         else:
-            raise Exception(f"Unknown label for plot {surf.label}")
+            raise ValueError(f"Unknown label for plot {surf.label}")
 
     def get_lam_by_label(self, label: str) -> Lamination:
         """Returns the lamination by its labels. Accepted labels are 'Stator-X' and
@@ -997,7 +997,7 @@ class Machine(PyleecanModel):
         for lam in lam_list:
             # Check that the pole pair number of lam is the same as the previous one
             if lam.get_pole_pair_number() != p:
-                raise Exception(
+                raise ValueError(
                     "ERROR, "
                     + lam.get_label(is_add_id=is_add_id, machine=self)
                     + " has a different pole pair number than "
@@ -1312,7 +1312,7 @@ class Machine(PyleecanModel):
             try:
                 lam.set_pole_pair_number(p)
             except Exception as e:
-                raise Exception(
+                raise ValueError(
                     "Cannot enforce pole pair number to lamination "
                     + lam.get_label(machine=self)
                     + ":\n"

@@ -71,7 +71,7 @@ class LamSlotM(LamSlot):
         # Get number of layer from enforced property matrix
         if self.mur_lin_matrix is not None and self.Brm20_matrix is not None:
             if self.mur_lin_matrix.shape != self.Brm20_matrix.shape:
-                raise Exception(
+                raise ValueError(
                     "Error mur_lin_matrix and Brm20_matrix shape must match"
                 )
             mat = self.mur_lin_matrix
@@ -86,7 +86,7 @@ class LamSlotM(LamSlot):
             return (1, 1)  # Default case
         # Check matrix shape
         if len(mat.shape) != 3 or mat.shape[2] != self.slot.Zs:
-            raise Exception("Error " + mat_name + " shape must be [Nrad, Ntan, Zs]!")
+            raise ValueError("Error " + mat_name + " shape must be [Nrad, Ntan, Zs]!")
 
         return mat.shape[0:2]
 

@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Literal, cast
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -242,7 +243,7 @@ class OutLoss(PyleecanModel):
 
         out = output
         if out.elec is None or out.elec.OP is None:
-            raise Exception("Error: OP is not set")
+            raise FieldMissingError("Error: OP is not set")
 
         power_dict = dict(
             [

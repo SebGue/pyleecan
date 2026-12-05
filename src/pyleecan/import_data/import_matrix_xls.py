@@ -96,7 +96,7 @@ class ImportMatrixXls(ImportMatrix):
                                 axes_dict[axis] = values[:, 0]
                             values = values[:, 1:]
                         else:
-                            raise Exception(
+                            raise ValueError(
                                 "ERROR: axes_colrows should contain either '1' or 'A'"
                             )
 
@@ -145,7 +145,7 @@ class ImportMatrixXls(ImportMatrix):
                             axes_dict[axis] = values[:, 0]
                         values = values[:, 1:]
                     else:
-                        raise Exception(
+                        raise ValueError(
                             "ERROR: axes_colrows should contain either '1' or 'A'"
                         )
             else:

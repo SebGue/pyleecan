@@ -317,7 +317,7 @@ class Arc3(Arc):
         Zc = self.get_center()
         R = self.comp_radius()
         if abs(np.abs(Z1 - Zc) - R) > 1e-6:
-            raise Exception("Point is not on the line")
+            raise ValueError("Point is not on the line")
 
         if is_begin:
             arc = Arc1(

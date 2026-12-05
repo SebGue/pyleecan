@@ -277,7 +277,7 @@ class Hole(PyleecanModel):
         elif lam.axial_vent is not None and self in lam.axial_vent:
             return (lam.axial_vent.index(self), VENT_LAB)
         else:
-            raise Exception("Error, impossible to get Hole R-id")
+            raise RuntimeError("Error, impossible to get Hole R-id")
 
     def get_Rbo(self, *, lam: Lamination) -> float:
         """Return the parent lamination bore radius.

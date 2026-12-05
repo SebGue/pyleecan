@@ -72,27 +72,27 @@ class DataFreq(DataND):
         """
 
         if not isinstance(other, type(self)):
-            raise Exception("other is not a DataFreq object")
+            raise TypeError("other is not a DataFreq object")
 
         if len(self.axes) > 1:
-            raise Exception("self contains more than one axis")
+            raise ValueError("self contains more than one axis")
 
         if len(other.axes) > 1:
-            raise Exception("other contains more than one axis")
+            raise ValueError("other contains more than one axis")
 
         if self.axes[0].name != "freqs":
-            raise Exception("self axis is not frequency axis")
+            raise ValueError("self axis is not frequency axis")
         else:
             freqs1 = self.axes[0].get_values()
             if np.any(freqs1) < 0:
-                raise Exception("self contains negative frequency values")
+                raise ValueError("self contains negative frequency values")
 
         if other.axes[0].name != "freqs":
-            raise Exception("other axis is not frequency axis")
+            raise ValueError("other axis is not frequency axis")
         else:
             freqs2 = other.axes[0].get_values()
             if np.any(freqs2) < 0:
-                raise Exception("other contains negative frequency values")
+                raise ValueError("other contains negative frequency values")
 
         # Fill metadata
         if name is None:
@@ -390,27 +390,27 @@ class DataFreq(DataND):
         """
 
         if not isinstance(other, type(self)):
-            raise Exception("other is not a DataFreq object")
+            raise TypeError("other is not a DataFreq object")
 
         if len(self.axes) > 1:
-            raise Exception("self contains more than one axis")
+            raise ValueError("self contains more than one axis")
 
         if len(other.axes) > 1:
-            raise Exception("other contains more than one axis")
+            raise ValueError("other contains more than one axis")
 
         if self.axes[0].name != "freqs":
-            raise Exception("self axis is not frequency axis")
+            raise ValueError("self axis is not frequency axis")
         else:
             freqs1 = self.axes[0].get_values()
             if np.any(freqs1) < 0:
-                raise Exception("self contains negative frequency values")
+                raise ValueError("self contains negative frequency values")
 
         if other.axes[0].name != "freqs":
-            raise Exception("other axis is not frequency axis")
+            raise ValueError("other axis is not frequency axis")
         else:
             freqs2 = other.axes[0].get_values()
             if np.any(freqs2) < 0:
-                raise Exception("other contains negative frequency values")
+                raise ValueError("other contains negative frequency values")
 
         # Fill metadata
         if name is None:

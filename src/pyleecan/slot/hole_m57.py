@@ -330,7 +330,7 @@ class HoleM57(HoleMag):
         elif not self.magnet_0 and not self.magnet_1 and self.W1 == 0:
             surf_list = [S12]
         else:
-            raise Exception("Not implemented Yet")
+            raise NotImplementedError("Not implemented Yet")
 
         # Apply the transformations
         for surf in surf_list:

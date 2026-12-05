@@ -40,7 +40,7 @@ def test_efficiency_map():
     path_to_LUT = join(RESULT_DIR, LUT_file_name)
 
     if not exists(split(path_to_LUT)[0]):
-        raise Exception("The path to LUT is not valid.")
+        raise FileNotFoundError("The path to LUT is not valid.")
 
     # Speed vector
     Nspeed = 50

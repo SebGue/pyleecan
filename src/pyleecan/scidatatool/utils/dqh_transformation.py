@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan.scidatatool.utils.set_routines import union1d_tol
 
 if TYPE_CHECKING:
@@ -232,7 +233,7 @@ def comp_Clarke_transform(
     """
 
     if phase_dir not in [-1, 1]:
-        raise Exception("Cannot enforce phase_dir other than +1 or -1")
+        raise ValueError("Cannot enforce phase_dir other than +1 or -1")
 
     # Phasor depending on fundamental field rotation direction
     phasor = np.linspace(0, phase_dir * 2 * np.pi * (n - 1) / n, n)
@@ -574,6 +575,8 @@ def get_phase_dir_freq(Z_n: np.ndarray, current_dir: int) -> int:
         # phase_dir / current_dir has the sign of phase shift angle
         phase_dir = current_dir * int(phase_shift_sign[0])
     else:
-        raise Exception("Cannot calculate phase_dir, please put phase_dir as input")
+        raise FieldMissingError(
+            "Cannot calculate phase_dir, please put phase_dir as input"
+        )
 
     return phase_dir

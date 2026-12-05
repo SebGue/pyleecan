@@ -242,7 +242,7 @@ class SlotCirc(Slot):
         """
 
         if self.is_H0_bore:
-            raise Exception("Error, slot is already H0 bore type!")
+            raise ValueError("Error, slot is already H0 bore type!")
 
         self.H0 = self.comp_height(lam=lam)
         self.is_H0_bore = True

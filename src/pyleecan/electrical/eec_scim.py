@@ -164,7 +164,7 @@ class EEC_SCIM(EEC):
         """
 
         if L1_ref is None:
-            raise Exception("L1 parameter for EEC_SCIM must be enforced !")
+            raise FieldMissingError("L1 parameter for EEC_SCIM must be enforced !")
             if self.type_comp_Lr == 1:
                 # analytic calculation
                 # L10 = machine.stator.slot.comp_inductance_leakage_ANL() #TODO
@@ -192,7 +192,7 @@ class EEC_SCIM(EEC):
         """
 
         if L2_ref is None:
-            raise Exception("L2 parameter for EEC_SCIM must be enforced !")
+            raise FieldMissingError("L2 parameter for EEC_SCIM must be enforced !")
             if self.type_comp_Lr == 1:
                 # analytic calculation
                 # L2 = machine.rotor.slot.comp_inductance_leakage_ANL() #TODO
@@ -249,7 +249,9 @@ class EEC_SCIM(EEC):
 
         # check if inductances have to be calculated
         if self.Lm_table is None or self.Im_table is None:
-            raise Exception("Lm_table and Im_table must be enforced for EEC_SCIM")
+            raise FieldMissingError(
+                "Lm_table and Im_table must be enforced for EEC_SCIM"
+            )
 
     def comp_R2(
         self,
@@ -487,7 +489,9 @@ class EEC_SCIM(EEC):
             E = Zm * Im
             U1 = E + Z1 * I1
         else:
-            raise Exception("Either U0_ref or I0_ref must be set to solve EEC_SCIM")
+            raise FieldMissingError(
+                "Either U0_ref or I0_ref must be set to solve EEC_SCIM"
+            )
 
         If = E / Rfe
         I2 = I1 - (Im + If)
@@ -582,7 +586,7 @@ class EEC_SCIM(EEC):
 
         # Get Im/Lm tables from LUT
         if eec_ref.Lm_table is None or eec_ref.Im_table is None:
-            raise Exception("LUT must contains Lm/Im tables to solve EEC_SCIM")
+            raise FieldMissingError("LUT must contains Lm/Im tables to solve EEC_SCIM")
         self.Lm_table = eec_ref.Lm_table / Xke_skinS_ref * self.Xke_skinS
         self.Im_table = eec_ref.Im_table
 

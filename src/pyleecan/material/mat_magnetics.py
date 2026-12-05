@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import BHShapeError
+from pyleecan._core.errors import BHShapeError, FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.material.model_bh import ModelBH as _field_type_ModelBH
@@ -105,7 +105,7 @@ class MatMagnetics(PyleecanModel):
 
         # Get magnetic remanent flux density at 20 degC from excitation coercitivity
         if self.Brm20 is None:
-            raise Exception("Cannot calculate Brm20 if Hc or mur_lin is None")
+            raise FieldMissingError("Cannot calculate Brm20 if Hc or mur_lin is None")
         else:
             Brm20 = self.Brm20
 
@@ -139,7 +139,7 @@ class MatMagnetics(PyleecanModel):
 
         # Calculate magnetic coercitivity at 20 degC from remanent flux density
         if self.Brm20 is None or self.mur_lin is None:
-            raise Exception("Cannot calculate Hc if Brm20 or mur_lin is None")
+            raise FieldMissingError("Cannot calculate Hc if Brm20 or mur_lin is None")
         if self.alpha_Br is None:
             raise ValueError("Cannot calculate Hc if alpha_Br is None")
 

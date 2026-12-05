@@ -59,7 +59,7 @@ class DMatLib(Ui_DMatLib, QDialog):
             elif isinstance(material_dict[key], str):
                 self.material_dict[key] = material_dict[key]
             else:
-                raise Exception("Unknow type in material_dict")
+                raise ValueError("Unknow type in material_dict")
         self.edited_material_list = list()  # Material from library with modifications
 
         # keep machine to edit materials (while closing)

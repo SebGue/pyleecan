@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from pyleecan._core.errors import InputError
+from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
@@ -83,7 +83,7 @@ class InputFlux(InputCurrent):
         if simu.machine is not None:
             pass
         else:
-            raise Exception("Cannot import flux if simu.machine is None")
+            raise FieldMissingError("Cannot import flux if simu.machine is None")
 
         logger = get_logger(simu)
 

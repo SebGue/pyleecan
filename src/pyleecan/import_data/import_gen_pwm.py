@@ -5,6 +5,7 @@ from typing import ClassVar
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.lazy_modules import plt, scipy_integrate, scipy_signal
 from pyleecan.import_data.import_matrix import ImportMatrix
 
@@ -178,11 +179,11 @@ class ImportGenPWM(ImportMatrix):
         # Check inputs
         if type_DPWM != 8:
             if fswimode in [1, 4]:
-                raise Exception(
+                raise ValueError(
                     "Only Sine PWM supports the variable fundamental frequency"
                 )
             if fmode == 1:
-                raise Exception(
+                raise ValueError(
                     "Only Sine PWM supports the variable fundamental frequency"
                 )
 
@@ -497,9 +498,13 @@ class ImportGenPWM(ImportMatrix):
         """
 
         if self.U0 is None:
-            raise Exception("Cannot calculate modulation index if self.U0 is None")
+            raise FieldMissingError(
+                "Cannot calculate modulation index if self.U0 is None"
+            )
 
         if self.Vdc1 is None:
-            raise Exception("Cannot calculate modulation index if self.Vdc1 is None")
+            raise FieldMissingError(
+                "Cannot calculate modulation index if self.Vdc1 is None"
+            )
 
         return 2 * np.sqrt(2) * self.U0 / self.Vdc1

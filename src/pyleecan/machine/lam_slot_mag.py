@@ -321,7 +321,7 @@ class LamSlotMag(LamSlotM):
 
         # Decode the magnet label
         if label_dict is None and label is None:
-            raise Exception("label_dict and label can't be both at None")
+            raise ValueError("label_dict and label can't be both at None")
         if label_dict is None:
             label_dict = decode_label(label)
 

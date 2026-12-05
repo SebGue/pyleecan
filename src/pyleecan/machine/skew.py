@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import dict_2D
@@ -105,7 +106,7 @@ class Skew(PyleecanModel):
             rate = angle_overall / sp
 
         elif abs(angle_overall - rate * sp) > 1e-4:
-            raise Exception(
+            raise ValueError(
                 "Input skew rate and angle_overall does not fulfill constraint: angle_overall=rate*slot_pitch"
             )
 
@@ -113,7 +114,7 @@ class Skew(PyleecanModel):
         if is_step:
             if type_skew in TYPE_SKEW_LIST and type_skew != "user-defined":
                 if Nstep is None or Nstep < 2:
-                    raise Exception(
+                    raise ValueError(
                         "Number of steps= "
                         + str(Nstep)
                         + " must be defined and > 1 for stepped skew of type: "
@@ -144,23 +145,23 @@ class Skew(PyleecanModel):
 
                 elif type_skew == "function":
                     if self.function is None:
-                        raise Exception(
+                        raise FieldMissingError(
                             "Function must be defined if type_skew == function"
                         )
                     try:
                         angle_list = self.function(np.array(z_list))
                     except Exception as error:
-                        raise Exception("Error in skew function definition") from error
+                        raise ValueError("Error in skew function definition") from error
 
                 else:
-                    raise Exception("Unknown stepped-skew type: " + str(type_skew))
+                    raise ValueError("Unknown stepped-skew type: " + str(type_skew))
 
                 # Put average skew angle to zero
                 angle_list = list(np.array(angle_list) - np.mean(angle_list))
 
             elif type_skew == "user-defined":
                 if angle_list is None:
-                    raise Exception(
+                    raise FieldMissingError(
                         "angle_list not provided for user-defined stepped skew"
                     )
 
@@ -172,22 +173,22 @@ class Skew(PyleecanModel):
 
                 else:
                     if len(angle_list) != len(z_list) - 1:
-                        raise Exception(
+                        raise ValueError(
                             "angle_list must have one element less than z_list for user-defined stepped skew"
                         )
 
                     if z_list[0] != -0.5:
-                        raise Exception(
+                        raise ValueError(
                             "First coordinate in z_list must be -0.5 (x L) for user-defined stepped skew"
                         )
 
                     if 0.5 in z_list:
-                        raise Exception(
+                        raise ValueError(
                             "0.5 (x L) must not be in z_list for user-defined stepped skew"
                         )
 
             else:
-                raise Exception("Unknown stepped-skew type: " + str(self.type_skew))
+                raise ValueError("Unknown stepped-skew type: " + str(self.type_skew))
 
         else:
             if type_skew == "linear":
@@ -196,7 +197,7 @@ class Skew(PyleecanModel):
                 angle_list = [z * angle_overall for z in z_list]
 
             else:
-                raise Exception("Only linear skew is available for continuous skew")
+                raise ValueError("Only linear skew is available for continuous skew")
 
         # Store z_list in absolute value
         z_list = [z * L for z in z_list]

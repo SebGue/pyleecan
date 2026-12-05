@@ -220,9 +220,9 @@ def circle_from_3_points(Z1, Z2, Z3):
     """
 
     if Z1.imag == Z2.imag and Z1.imag == Z3.imag:
-        raise Exception("Error: The 3 points are aligned !")
+        raise ValueError("Error: The 3 points are aligned !")
     if Z1.real == Z2.real and Z1.real == Z3.real:
-        raise Exception("Error: The 3 points are aligned !")
+        raise ValueError("Error: The 3 points are aligned !")
 
     # Avoid div by 0
     if Z3.imag == Z1.imag:

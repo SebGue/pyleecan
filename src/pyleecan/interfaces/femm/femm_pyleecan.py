@@ -1093,7 +1093,7 @@ class femm_pyleecan:
             elif NO_MESH_LAB in label_dict["surf_type"]:
                 prop_dict[label_dict["full"]] = "<No Mesh>"
             else:
-                raise Exception("Unknown label " + label_dict["full"])
+                raise ValueError("Unknown label " + label_dict["full"])
 
         FEMM_dict["materials"] = materials
         FEMM_dict["circuits"] = circuits
@@ -1826,7 +1826,7 @@ class femm_pyleecan:
             mesh_dict["element_size"] = maxelementsize
             mesh_dict["group"] = FEMM_dict["groups"]["GROUP_RC"]
         else:
-            raise Exception(
+            raise ValueError(
                 "Error while assigning surfaces in FEMM: Unknown label "
                 + label_dict["full"]
             )

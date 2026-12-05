@@ -231,7 +231,7 @@ class Output(PyleecanModel):
             elif self.mag.axes_dict is not None and "time" in self.mag.axes_dict:
                 Time = self.mag.axes_dict["time"]
             else:
-                raise Exception("No time axis given, cannot compute rotor angle")
+                raise ValueError("No time axis given, cannot compute rotor angle")
 
         if "angle_rotor" in (Time.normalizations or {}):
             # angle rotor is stored in degrees as normalization of Time axis
@@ -714,7 +714,7 @@ class Output(PyleecanModel):
 
         if is_contour:
             if MS_B_plot["A_z"].type_element != "node":
-                raise Exception(
+                raise ValueError(
                     "Cannot field lines if A_z calculated on nodes is not in meshsolution"
                 )
             mesh_pv_Az, field_A, field_name_A = MS_B_plot.get_mesh_field_pv(

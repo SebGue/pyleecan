@@ -167,7 +167,7 @@ class Surface(PyleecanModel):
                     elif BORE_LAB in line.prop_dict[RADIUS_PROP_LAB]:
                         label_dict["surf_type"] = LAM_LAB + BORE_LAB
                     else:
-                        raise Exception(
+                        raise ValueError(
                             "Unknown prop_dict for line of surface " + self.label
                         )
                 if (

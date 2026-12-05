@@ -292,7 +292,7 @@ class HoleM62(HoleMag):
         """
 
         if index != 0:
-            raise Exception("Only one magnet for HoleM62")
+            raise ValueError("Only one magnet for HoleM62")
         if self.magnet_0 is not None:
             return self.comp_surface(lam=lam)  # Full magnet, no air
         return 0

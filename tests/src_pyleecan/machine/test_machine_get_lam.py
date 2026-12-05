@@ -87,7 +87,7 @@ class Test_get_lam_methods:
 
         # Error two laminations
         mach.stator.winding.p = 3
-        with pytest.raises(Exception) as e:
+        with pytest.raises(ValueError) as e:
             mach.get_pole_pair_number()
         assert "ERROR, Stator has a different pole pair number than Rotor" == str(
             e.value
@@ -95,7 +95,7 @@ class Test_get_lam_methods:
 
         # Error 4 laminations
         stator_0.winding.p = 56
-        with pytest.raises(Exception) as e:
+        with pytest.raises(ValueError) as e:
             machine.get_pole_pair_number()
         assert "ERROR, Stator-0 has a different pole pair number than Rotor-1" == str(
             e.value

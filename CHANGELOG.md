@@ -341,6 +341,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   - `B904`: an error raised while handling another one keeps it as its cause (`raise ... from error`: the traceback
     shows the original error, not "During handling of the above exception, another exception occurred").
   - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.
+  - `TRY002`: no `raise Exception(...)` (127 in v1): the class of the error, so that a caller can catch it
+    (`ValueError` for a wrong value, `FieldMissingError` for a value not given or not computed yet, `TypeError`,
+    `NotImplementedError`, `FileNotFoundError`, `RuntimeError` for a failure of a geometry algorithm,
+    `FEMMError`); all are subclasses of `Exception`, a code catching `Exception` still catches them.
   - `PLW1514` (a preview rule of ruff, checked by `tests/conventions/test_open_encoding.py`): the encoding of each
     file opened in text mode, UTF-8 for the files of pyleecan (arrays, winding CSV, data exports), the code page of
     the system (`"locale"`) for the ones of FEMM, Elmer and Motor-CAD; the default was the code page of the system,

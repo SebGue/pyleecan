@@ -95,7 +95,7 @@ def antiderivate(
             values = np.swapaxes(values, 0, index)
 
         else:
-            raise Exception("Cannot anti-derivate along axis if axis size is 1")
+            raise ValueError("Cannot anti-derivate along axis if axis size is 1")
 
     else:
         raise AxisError("Derivation only available for time/angle/z/freqs")
@@ -153,7 +153,7 @@ def integrate_local(
         values_integ = np.swapaxes(values_integ, index, 0)
 
     else:
-        raise Exception("Cannot anti-derivate along axis if axis size is 1")
+        raise ValueError("Cannot anti-derivate along axis if axis size is 1")
 
     return values_integ
 
@@ -203,7 +203,7 @@ def integrate_local_pattern(
         values_int = np.swapaxes(values_int, index, 0)
 
     else:
-        raise Exception("Cannot locally integrate along axis if axis size is 1")
+        raise ValueError("Cannot locally integrate along axis if axis size is 1")
 
     return values_int, ax_int
 
@@ -287,7 +287,7 @@ def integrate(
                 values /= interval
 
     else:
-        raise Exception("Cannot anti-derivate along axis if axis size is 1")
+        raise ValueError("Cannot anti-derivate along axis if axis size is 1")
 
     return values
 
@@ -366,7 +366,7 @@ def derivate(
             values = np.swapaxes(values[1:-1, ...], 0, index)
 
         else:
-            raise Exception("Cannot derivate along axis if axis size is 1")
+            raise ValueError("Cannot derivate along axis if axis size is 1")
     else:
         raise AxisError("Derivation only available for time/angle/z/freqs")
 

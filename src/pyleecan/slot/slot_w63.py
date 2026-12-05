@@ -446,7 +446,7 @@ class SlotW63(Slot):
             Surface corresponding to the Winding Area
         """
 
-        raise Exception("get_surface_active not available for SlotW63")
+        raise NotImplementedError("get_surface_active not available for SlotW63")
 
     def get_surface_opening(
         self,

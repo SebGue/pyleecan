@@ -281,6 +281,7 @@ select = [
     "UP",  # pyupgrade: the syntax of Python 3.11 (list[int], X | None, f-strings, no (object))
     "I",  # Imports sorted: standard library, third party, pyleecan (isort)
     "B904",  # raise ... from error in an except block (the cause kept in the traceback)
+    "TRY002",  # No raise Exception(...): the class of the error, which a caller can catch
     "E711",  # Comparison to None with == (is None)
     "E712",  # Comparison to True or False with ==
     "E721",  # Comparison of types with == (is)
@@ -290,7 +291,7 @@ select = [
 ban-relative-imports = "all"
 
 [tool.ruff.lint.per-file-ignores]
-"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B", "PLW2901", "RUF012", "T201", "BLE001", "I", "UP"]  # Vendored code: self-contained, edited as little as possible
+"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B", "PLW2901", "RUF012", "T201", "BLE001", "I", "UP", "TRY002"]  # Vendored code: self-contained, edited as little as possible
 "**/ui_*.py" = ["D", "F811", "F841", "E7", "I", "UP"]  # Compiled from the .ui files
 "src/pyleecan/gui/**" = ["BLE001"]  # The GUI shows the error of any computation (dialog, "?") instead of stopping
 "tutorials/**" = ["B018", "T201"]  # marimo: the expression ending a cell is shown; prints for the reader

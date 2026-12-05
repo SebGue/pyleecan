@@ -106,17 +106,17 @@ class InputVoltage(Input):
 
         # Set rotor rotation direction
         if self.rot_dir not in [-1, 1]:
-            raise Exception("Cannot enforce rot_dir other than +1 or -1")
+            raise ValueError("Cannot enforce rot_dir other than +1 or -1")
         outgeo.rot_dir = self.rot_dir
 
         # Set current rotation direction
         if self.current_dir not in [-1, 1]:
-            raise Exception("Cannot enforce current_dir other than +1 or -1")
+            raise ValueError("Cannot enforce current_dir other than +1 or -1")
         outelec.current_dir = self.current_dir
 
         # Set phase rotation direction
         if self.phase_dir not in [-1, 1]:
-            raise Exception("Cannot enforce phase_dir other than +1 or -1")
+            raise ValueError("Cannot enforce phase_dir other than +1 or -1")
         outelec.phase_dir = self.phase_dir
 
         # Check if stator magnetomotive force direction is consistent with rotor direction

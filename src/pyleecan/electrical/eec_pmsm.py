@@ -590,7 +590,9 @@ class EEC_PMSM(EEC):
             out_dict["Iq"] = OP.get_Id_Iq()["Iq"]
 
         else:
-            raise Exception("Cannot solve EEC if both voltage or current are not given")
+            raise FieldMissingError(
+                "Cannot solve EEC if both voltage or current are not given"
+            )
 
         return out_dict
 

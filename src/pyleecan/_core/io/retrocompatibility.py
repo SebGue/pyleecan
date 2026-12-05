@@ -257,7 +257,7 @@ def convert_OP_matrix(obj_dict):
     elif type_OP_matrix == 2:
         arg_list = ["N0", "U0", "slip"]
     else:
-        raise Exception(
+        raise ValueError(
             "Error in retrocompatibility: type_OP_matrix=="
             + str(type_OP_matrix)
             + " doesn't exist"

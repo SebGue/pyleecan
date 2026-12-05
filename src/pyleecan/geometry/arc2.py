@@ -300,7 +300,7 @@ class Arc2(Arc):
         Zc = self.get_center()
         R = self.comp_radius()
         if abs(np.abs(Z1 - Zc) - R) > 1e-6:
-            raise Exception("Point is not on the line")
+            raise ValueError("Point is not on the line")
 
         if is_begin:
             self.angle = np.angle((Z1 - Zc) * np.exp(-1j * np.angle(self.begin)))

@@ -110,11 +110,11 @@ class LossModelProximity(LossModel):
         felec = OP.get_felec()
 
         if output.mag is None:
-            raise Exception("Cannot calculate core losses if OutMag is None")
+            raise FieldMissingError("Cannot calculate core losses if OutMag is None")
 
         if meshsol is None:
             if output.mag.meshsolution is None:
-                raise Exception(
+                raise FieldMissingError(
                     "Cannot calculate core losses if OutMag.meshsolution is None"
                 )
             # Merge stator and rotor frame solutions on the same Time axis
@@ -127,7 +127,7 @@ class LossModelProximity(LossModel):
         group_list = list(meshsol.group.keys())
 
         if self.group not in group_list:
-            raise Exception("Cannot calculate core losses for group=" + self.group)
+            raise ValueError("Cannot calculate core losses for group=" + self.group)
 
         try:
             solution_B = meshsol["B"]

@@ -575,7 +575,7 @@ class Segment(Line):
                 # Begin and end on bot
                 return [], [self.model_copy(deep=True)]
             else:
-                raise Exception("Split Segment error (case 0 int)")
+                raise RuntimeError("Split Segment error (case 0 int)")
             # return [self.copy()], []
         elif len(Z_int) == 1:
             # One intersection => Three possible lines
@@ -603,7 +603,7 @@ class Segment(Line):
             elif Ze.imag < -DELTA:  # End on bot
                 return [], [line3]
             else:
-                raise Exception("Split Segment error (case 1 int)")
+                raise RuntimeError("Split Segment error (case 1 int)")
         elif len(Z_int) == 2:
             # The segment is on the line => Copy the line twice
             return [self.model_copy(deep=True)], [self.model_copy(deep=True)]
@@ -620,7 +620,7 @@ class Segment(Line):
         """
 
         if not self.is_on_line(Z1):
-            raise Exception("Point is not on the line")
+            raise ValueError("Point is not on the line")
 
         if is_begin:
             self.end = Z1

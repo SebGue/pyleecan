@@ -583,7 +583,7 @@ class HoleM61(HoleMag):
         if index in [0, 3] and getattr(self, label) is not None:
             return self._magnet_widths()[1] * self.H1
         if index not in [0, 1, 2, 3]:
-            raise Exception("Error index isn't equal at 0, 1, 2 or 3")
+            raise ValueError("Error index isn't equal at 0, 1, 2 or 3")
         return 0
 
     def has_magnet(self) -> bool:
