@@ -6,6 +6,8 @@ The API pages are generated from the docstrings (``autosummary``, ``docs/_build`
 ``docs/api``, not versioned); the pages written by hand are in Markdown (MyST).
 """
 
+import re
+
 import pyleecan
 from pyleecan._core.class_info import attributes_section
 from pyleecan._core.docstring_sections import section_span
@@ -96,11 +98,36 @@ def add_attributes(app, what, name, obj, options, lines):
     section = attributes_section(obj)
     if not section:
         return
+    section = list_defaults_in_description(section)
     start, end = section_span(lines, "Attributes")
     if start is None:
         start = end = len(lines)
         section = ["", *section]
     lines[start:end] = [*section, ""] if end < len(lines) else section
+
+
+LIST_DEFAULT = re.compile(r"^(?P<head>\S+ : .*?), default (?P<default>\[.*\])(?P<tail>(?:, .*)?)$")
+"""Line of a field whose default is a list: ``name : type, default [...], limits``"""
+
+
+def list_defaults_in_description(section):
+    """Defaults which are lists moved from the type line to the description, as a literal.
+
+    Napoleon splits the type line on the brackets and commas (``[``, ``'B'``, ``]``), which gives a broken inline
+    markup; the docstrings of the source keep the convention ``name : type, default [...]``.
+    """
+    lines = list(section)
+    for index, line in enumerate(lines):
+        match = LIST_DEFAULT.match(line)
+        if match is None:
+            continue
+        lines[index] = match["head"] + match["tail"]
+        description = index + 1
+        if description < len(lines) and lines[description].startswith(" "):
+            lines[description] += f" (default ``{match['default']}``)"
+        else:
+            lines.insert(description, f"    Default ``{match['default']}``")
+    return lines
 
 
 def skip_field(app, what, name, obj, skip, options):
