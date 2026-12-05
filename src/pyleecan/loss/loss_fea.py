@@ -8,7 +8,11 @@ from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.utils.axes import comp_loss_axes
-from pyleecan.loss.utils.models import get_loss_models
+from pyleecan.loss.utils.models import (
+    get_loss_models_elec,
+    get_loss_models_mag,
+    get_loss_models_mech,
+)
 from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
@@ -126,8 +130,12 @@ class LossFEA(Loss):
         axes_dict, is_mirror = self.comp_axes(output)
 
         # Define all relevant loss models
-        self.model_dict = get_loss_models(
-            output.mag.meshsolution.group,
+        # The models of the electrical, magnetic and mechanical models, in the order of the names of the overall
+        # losses ("stator core + stator joule + ..."); the windage losses named "airgap windage"
+        groups = list(output.mag.meshsolution.group)
+        models = get_loss_models_elec(groups, type_skin_effect=self.type_skin_effect)
+        models |= get_loss_models_mag(
+            groups,
             type_loss_model_core=self.type_loss_model_core,
             is_stacking_factor=self.is_stacking_factor,
             k_hy=self.k_hy_enforced,
@@ -136,9 +144,19 @@ class LossFEA(Loss):
             alpha_B=self.alpha_B_enforced,
             alpha_f=self.alpha_f_enforced,
             k_p=self.k_p_enforced,
-            type_skin_effect=self.type_skin_effect,
-            is_windage=self.is_calc_windage_loss,
         )
+        if self.is_calc_windage_loss:
+            for model in get_loss_models_mech(groups).values():
+                models["airgap windage"] = model
+        order = [
+            "stator core",
+            "stator joule",
+            "stator proximity",
+            "rotor core",
+            "rotor magnets",
+            "airgap windage",
+        ]
+        self.model_dict = {name: models[name] for name in order if name in models}
 
         loss_dict = {}
         group_all, name_all = "", ""

@@ -576,6 +576,10 @@ by the types only.
       `Electrical.loss_dict` ("stator joule" by `LossModelJoule`, `OutElec.Pj_losses`, `P_in`, `P_out` removed with
       an entry of the migration tool), `Mechanics.loss_dict` (windage, bearings later), the names of `LossFEA` and
       of the look-up tables.
+      The loss models of each physical model (2026-12-05): `get_loss_models` of `Magnetics`, `Electrical` and
+      `Mechanics` (`pyleecan.loss.utils.models`: `get_loss_models_elec`, `_mag`, `_mech`, used by `LossFEA`), the
+      loss axes in `Magnetics.comp_axes` (`time_loss`, `freqs_loss`, as `LossFEA.comp_axes`), `UseCaseMTPA.is_loss`
+      (`MagLUTdq` with the magnetic losses).
 
 ### Step 14: use cases
 

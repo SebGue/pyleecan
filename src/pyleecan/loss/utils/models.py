@@ -1,4 +1,4 @@
-"""Loss models of the groups of a mesh (``LossFEA``, ``Magnetics.get_loss_models``)."""
+"""Loss models by physical model: electrical, magnetic and mechanical (``get_loss_models`` of each, ``LossFEA``)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,33 @@ from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
 from pyleecan.loss.loss_model_windage_pyrhonen import LossModelWindagePyrhonen
 
 
-def get_loss_models(
+def get_loss_models_elec(
+    groups: Iterable[str], *, type_skin_effect: int = 1
+) -> dict[str, LossModel]:
+    """Loss models of the electrical model: the Joule losses of the stator winding ("stator joule"), if any.
+
+    Parameters
+    ----------
+    groups : iterable of str
+        Groups of the mesh or parts of the machine ("stator winding"...)
+    type_skin_effect : int
+        Skin effect of the resistance (0 to ignore it, 1 to consider it)
+
+    Returns
+    -------
+    loss_models : dict
+        Loss models by name of the losses
+    """
+    if "stator winding" not in groups:
+        return {}
+    return {
+        "stator joule": LossModelJoule(
+            group="stator winding", type_skin_effect=type_skin_effect
+        )
+    }
+
+
+def get_loss_models_mag(
     groups: Iterable[str],
     *,
     type_loss_model_core: str = "Steinmetz",
@@ -24,20 +50,16 @@ def get_loss_models(
     alpha_B: float | None = None,
     alpha_f: float | None = None,
     k_p: float | None = None,
-    type_skin_effect: int = 1,
-    is_joule: bool = True,
-    is_windage: bool = False,
 ) -> dict[str, LossModel]:
-    """Loss models of the groups of a mesh, by name of the losses.
+    """Loss models of the magnetic model, computed from the magnetic fields, for the groups present.
 
-    The cores ("stator core", "rotor core": Bertotti or Steinmetz), the windings of the stator ("stator joule" if
-    ``is_joule``, "stator proximity"), the magnets ("rotor magnets") and the air gap ("airgap windage" if
-    ``is_windage``): a model for each group present.
+    The cores ("stator core", "rotor core": Bertotti or Steinmetz), the proximity losses of the stator winding
+    ("stator proximity") and the magnets ("rotor magnets").
 
     Parameters
     ----------
     groups : iterable of str
-        Groups of the mesh ("stator core", "stator winding", "rotor core", "rotor magnets", "airgap")
+        Groups of the mesh ("stator core", "stator winding", "rotor core", "rotor magnets")
     type_loss_model_core : {"Bertotti", "Steinmetz"}
         Loss model of the cores
     is_stacking_factor : bool
@@ -54,12 +76,6 @@ def get_loss_models(
         Exponent of the frequency of the core losses (Steinmetz)
     k_p : float or None
         Proximity loss coefficient [W/(m3*T2*Hz2)]
-    type_skin_effect : int
-        Skin effect of the resistance of the Joule losses (0 to ignore it, 1 to consider it)
-    is_joule : bool
-        True for the Joule losses of the stator winding
-    is_windage : bool
-        True for the windage losses of the air gap
 
     Returns
     -------
@@ -92,20 +108,31 @@ def get_loss_models(
             is_stacking_factor=is_stacking_factor,
         )
 
-    # In the order of LossFEA (the name of its overall losses)
     models: dict[str, LossModel] = {}
     if "stator core" in groups:
         models["stator core"] = core("stator core")
     if "stator winding" in groups:
-        if is_joule:
-            models["stator joule"] = LossModelJoule(
-                group="stator winding", type_skin_effect=type_skin_effect
-            )
         models["stator proximity"] = LossModelProximity(group="stator winding", k_p=k_p)
     if "rotor core" in groups:
         models["rotor core"] = core("rotor core")
     if "rotor magnets" in groups:
         models["rotor magnets"] = LossModelMagnet(group="rotor magnets")
-    if is_windage and "airgap" in groups:
-        models["airgap windage"] = LossModelWindagePyrhonen(group="airgap")
     return models
+
+
+def get_loss_models_mech(groups: Iterable[str]) -> dict[str, LossModel]:
+    """Loss models of the mechanical model: the windage losses of the air gap ("windage"), if any.
+
+    Parameters
+    ----------
+    groups : iterable of str
+        Groups of the mesh or parts of the machine ("airgap"...)
+
+    Returns
+    -------
+    loss_models : dict
+        Loss models by name of the losses
+    """
+    if "airgap" not in groups:
+        return {}
+    return {"windage": LossModelWindagePyrhonen(group="airgap")}

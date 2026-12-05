@@ -101,6 +101,7 @@ pyleecan.electrical.Electrical.comp_torque(self, out_dict, N0)
 pyleecan.electrical.Electrical.eec: EEC | None
 pyleecan.electrical.Electrical.freq_max: float
 pyleecan.electrical.Electrical.gen_drive(self, output)
+pyleecan.electrical.Electrical.get_loss_models(self, *, machine, type_skin_effect=1)
 pyleecan.electrical.Electrical.is_skin_effect_inductance: bool
 pyleecan.electrical.Electrical.logger_name: str
 pyleecan.electrical.Electrical.run(self, *, output)
@@ -1440,6 +1441,7 @@ pyleecan.material.ModelBH_linear_sat.param1: float
 pyleecan.material.ModelBH_linear_sat.param2: float
 pyleecan.mechanics
 pyleecan.mechanics.Mechanics(PyleecanModel)
+pyleecan.mechanics.Mechanics.get_loss_models(self)
 pyleecan.mechanics.Mechanics.logger_name: str
 pyleecan.mechanics.Mechanics.run(self, *, output)
 pyleecan.mechanics.Mechanics.stress: Stress | None

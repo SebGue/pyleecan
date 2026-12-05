@@ -10,7 +10,7 @@ from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.loss.loss_model import LossModel
 from pyleecan.loss.utils.axes import comp_loss_axes
-from pyleecan.loss.utils.models import get_loss_models
+from pyleecan.loss.utils.models import get_loss_models_mag
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.output.out_loss import LossName
 from pyleecan.simulation.slice_model import SliceModel
@@ -399,8 +399,9 @@ class Magnetics(PyleecanModel):
         """Loss models of the magnetic losses of a machine, as the ones of ``LossFEA``, for ``loss_dict``.
 
         The cores of the stator and rotor, the proximity losses of the stator winding (if any) and the magnets of the
-        rotor (if any), with the coefficients fitted on the loss curves of their materials; the Joule losses are
-        computed by the electrical model.
+        rotor (if any), with the coefficients fitted on the loss curves of their materials
+        (``pyleecan.loss.utils.models.get_loss_models_mag``); the Joule losses are the ones of the electrical model
+        (``Electrical.get_loss_models``), the windage losses of the mechanical model (``Mechanics.get_loss_models``).
 
         Parameters
         ----------
@@ -422,11 +423,10 @@ class Magnetics(PyleecanModel):
         has_magnet = getattr(machine.rotor, "has_magnet", None)
         if has_magnet is not None and has_magnet():
             groups.append("rotor magnets")
-        models = get_loss_models(
+        models = get_loss_models_mag(
             groups,
             type_loss_model_core=type_loss_model_core,
             is_stacking_factor=is_stacking_factor,
-            is_joule=False,
         )
         return cast("dict[LossName, LossModel]", models)
 

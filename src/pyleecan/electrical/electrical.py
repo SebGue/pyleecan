@@ -10,6 +10,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.electrical.eec import EEC
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.eec_scim import EEC_SCIM
+from pyleecan.loss.utils.models import get_loss_models_elec
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
@@ -18,7 +19,9 @@ from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
+    from pyleecan.loss.loss_model import LossModel
     from pyleecan.machine.machine import Machine
+    from pyleecan.output.out_loss import LossName
     from pyleecan.output.output import Output
 
 
@@ -219,6 +222,34 @@ class Electrical(PyleecanModel):
             ),
         )
         return {"Us": Us_dt_simu.to_datadual(datafreq=Us_df)}
+
+    def get_loss_models(
+        self, *, machine: Machine, type_skin_effect: int = 1
+    ) -> dict[LossName, LossModel]:
+        """Loss models of the losses of the electrical model: the Joule losses of the stator winding, if any.
+
+        As the ones of ``LossFEA`` (``pyleecan.loss.utils.models.get_loss_models_elec``); the magnetic losses are
+        the ones of the magnetic model (``Magnetics.get_loss_models``).
+
+        Parameters
+        ----------
+        machine : Machine
+            Machine of the simulation (its stator winding)
+        type_skin_effect : int
+            Skin effect of the resistance (0 to ignore it, 1 to consider it)
+
+        Returns
+        -------
+        loss_dict : dict
+            Loss models by name of the losses ("stator joule")
+        """
+        groups = (
+            ["stator winding"]
+            if getattr(machine.stator, "winding", None) is not None
+            else []
+        )
+        models = get_loss_models_elec(groups, type_skin_effect=type_skin_effect)
+        return cast("dict[LossName, LossModel]", models)
 
     def run(self, *, output: Output) -> None:
         """Run the Electrical module.

@@ -30,3 +30,10 @@ def test_simu_mech(tmp_path):
     loaded = load(tmp_path / "simu.json")
     assert isinstance(loaded.mech.stress, StressElmer)
     assert loaded.mech.stress.include_magnets is False
+
+
+def test_get_loss_models():
+    """The windage losses of the air gap, by the name of the losses of the simulation."""
+    loss_dict = Mechanics().get_loss_models()
+    assert list(loss_dict) == ["windage"]
+    assert loss_dict["windage"].group == "airgap"

@@ -58,8 +58,11 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   overall losses and the power balance (`OutLoss.comp_power`: input and output power, efficiency, mechanical
   torque). `MagLUT` and `MagLUTdq`: `type_loss_interp`, "mesh" the loss models on the interpolated mesh solution
   of the table (default), "coeff" the coefficients of the losses of the table interpolated.
-  `Magnetics.get_loss_models(machine=machine)`: the loss models of a machine, as the ones of `LossFEA` (cores,
-  proximity, magnets; `type_loss_model_core`, `is_stacking_factor`), for `loss_dict`. The axes of the losses in the
+  `get_loss_models` of each physical model, the loss models of the losses it computes, as the ones of `LossFEA`:
+  `Magnetics.get_loss_models(machine=machine)` (cores, proximity, magnets; `type_loss_model_core`,
+  `is_stacking_factor`), for `loss_dict`; `Electrical.get_loss_models(machine=machine)` (Joule losses of the stator)
+  and `Mechanics.get_loss_models()` (windage), for their `loss_dict` to come; the functions
+  `get_loss_models_elec`, `_mag` and `_mech` of `pyleecan.loss.utils.models`, also used by `LossFEA`. The axes of the losses in the
   magnetic axes (`Magnetics.comp_axes`: "time_loss", the longer period of the stator and rotor frames without
   anti-periodicity, "freqs_loss", the mean values), the same as `LossFEA` (`pyleecan.loss.utils.axes`), stored in
   `OutLoss.axes_dict` with the losses (`OutLoss.get_meshsolution`).
