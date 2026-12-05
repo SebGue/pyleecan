@@ -320,7 +320,8 @@ Objectives met (2026-12-01, `tools/benchmark/benchmark.py`, median of 5 runs, on
 - [x] Plots: limits of the polygons from their vertices (`add_patch`).
 - [x] FEMM (4.2): air gap read by one Lua script for each time step instead of one call for each point; results
       read without `eval`. The rest of a simulation is FEMM itself (80 %): Step 11.
-- [x] Memory: 451 MB for a simulation (imports included; 1045 MB in v1), 2.4 GB for a full test run.
+- [x] Memory: 451 MB for a simulation (imports included; 1045 MB in v1), 2.4 GB for a full test run. The
+      simulation was not recorded: measured again on named use cases before the release (backlog, Release).
 - [ ] Left, not needed for the objectives: `NodeMat.get_coord` (1.5 s of the FEMM simulation with losses),
       `mo_getb` without sliding band (one call for each point), retrocompatibility of the old files.
 

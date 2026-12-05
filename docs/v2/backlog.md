@@ -217,6 +217,18 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
 - [ ] `README.md`: maintenance notice, installation (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11
       and PySide2 is wrong), new documentation in place of the pyleecan.org links, FEMM 5.0 (Linux), ruff badge
       instead of black, migration from v1 (`GUIDE.md`), tutorials, roadmap.
+- [ ] Benchmark of v2 against v1 before the release (2026-12-05), to check the claims of the CHANGELOG
+      (Performance): the real speed gains and the memory, on named cases kept in `tools/benchmark` so that they
+      can be run again.
+      - Speed of whole use cases, not only the overhead of pyleecan (imports, objects, files): a FEMM simulation of
+        the Toyota Prius with losses, a look-up table and its MTPA, a sweep of operating points; v1 with FEMM 4.2,
+        v2 with FEMM 4.2 then 5.0, so that the gain of the rewrite and the one of FEMM 5.0 are told apart.
+      - Memory of the same cases: peak of the process (RSS) and of Python (`tracemalloc`), imports included; the
+        451 MB / 1045 MB of the CHANGELOG name no simulation.
+      - The gain of `_core/fast_fields.py` (second implementation of the checks of pydantic) on a real workflow (an
+        optimization creating thousands of machines, the GUI): kept if it matters there, else removed.
+      - Same computer, medians of several runs, versions of the libraries recorded; the CHANGELOG table and text
+        updated with the results.
 - [ ] `CONTRIBUTING.md` and `CITATION.cff` at the root (phase2_release.md Step 9): the first points to the developer
       guide (bug reports, changes, tests, CHANGELOG, AI agents); the second gives the citation of the release
       (GitHub button, Zenodo DOI), authors and ORCID to ask the maintainer, validated by `cffconvert`, its version

@@ -291,7 +291,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
 - **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`
   by the CI, without any error in the whole package (but the vendored code and the modules
-  compiled from the `.ui` files).
+  compiled from the `.ui` files). ty is still a preview (0.0.x), and its check of the variables which may be
+  unbound is off in 15 packages not cleaned yet (`[[tool.ty.overrides]]` of `pyproject.toml`).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
 - **Lint rules** (`ruff check`, `[tool.ruff.lint]` of `pyproject.toml`, checked by the CI without any warning; the
@@ -322,6 +323,12 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 
 ### Performance
 
+v2 starts, loads, saves and responds faster; the computation of a simulation is unchanged. The gains of the
+table below are in the work of pyleecan itself (imports, objects, files, plots, GUI); a simulation without FEMM
+takes the same time as in v1. In a study most of the time is spent in FEMM: its gains come from reading the air
+gap flux density at once and from FEMM 5.0 (below), not from the rewrite of the classes. To be measured again on
+use cases before the release (memory and speed, `docs/v2/backlog.md`).
+
 Measured on 2026-12-01 (Windows 11, Python 3.14, `tools/benchmark/benchmark.py`); ratio v2 / v1: below 1,
 v2 is faster.
 
@@ -343,15 +350,19 @@ v2 is faster.
 | load 37 machine files | 38 ms | 38 ms | 1.0 |
 | `==` of two machines | 32 us | 33 us | 1.05 |
 
-- The values are checked, yet the objects are built faster: the usual values do not need pydantic, the others
-  go through it. No parent link to set on each assignment, no reference cycle: an object is freed when it is no
+- The values are checked, yet the objects are built faster: the usual values (numbers, texts, booleans with
+  their limits) are checked by pyleecan (`_core/fast_fields.py`), the others go through pydantic. It is a second
+  implementation of these checks, tested to give the same values and errors as pydantic for each field of each
+  class (`tests/src_pyleecan/core/test_fast_fields.py`); the copy and `==` are pyleecan's too
+  (`PyleecanModel.__deepcopy__`, `__eq__`). No parent link to set on each assignment, no reference cycle: an object is freed when it is no
   longer used.
 - Imports: the libraries (`matplotlib`, `scipy`, `vtk`, `pandas`...) are loaded when they are used.
 - Imports: the field descriptions are read from the class docstrings, not from the source of the modules (which
   an executable may not have): every class 1.27 s -> 0.49 s, the simulation classes 0.58 s -> 0.25 s (Linux,
   Python 3.13, 2026-12-04, before the table above was measured again).
 - FEMM: the air gap flux density is read by one call for each time step (simulation with losses: 31 s -> 21 s).
-- Memory of a simulation: 451 MB (1045 MB in v1).
+- Memory of a simulation, imports included: 451 MB (1045 MB in v1), measured on 2026-12-01 on a simulation not
+  recorded; to be measured again, with the case, before the release.
 - FEMM 5.0 (Windows, without window): 3 to 4.6 times faster than FEMM 4.2, which still works. Version: environment
   variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]` (`"4.2"`, `"5.0"`), else the installed one (5.0 when both are).
   Linux: `tools/femm/build_femm5_linux.sh` builds FEMM 5.0 from its sources into `~/.local/opt/femm-qt`, where pyleecan
