@@ -97,7 +97,7 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
   (`from tests.data import REPO_DIR, TEST_DATA_DIR`), shared winding matrices `tests/data/windings.py`, modules
   checked by the conventions `tests/conventions/modules.py`. `tests/conftest.py` stays at the root (it applies to
   every test).
-- Lint: `ruff check` (no warning; the rules in `[tool.ruff.lint]` of `pyproject.toml`, listed in the CHANGELOG, "Code quality": a new rule is added there too), `ruff format` (not the GUI); types: `uv run ty check`
+- Lint: `uv run ruff check` (the ruff of `uv.lock`, also in pre-commit and the CI) (no warning; the rules in `[tool.ruff.lint]` of `pyproject.toml`, listed in the CHANGELOG, "Code quality": a new rule is added there too), `ruff format` (not the GUI); types: `uv run ty check`
   (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`). ty is the only type
   checker (not pyright/Pylance); `possibly-unresolved-reference` is an error, ignored in the packages of
   `[[tool.ty.overrides]]` not cleaned yet (Step 17).

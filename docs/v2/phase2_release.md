@@ -692,7 +692,10 @@ package; numpydoc without `self`; class summaries on one line). Left, details an
 - [ ] Lint rules, one commit each: `BLE001`, `B904`, `B905`, `B007`/`PLW2901`, `RUF012`, `T201` (the package writes
       through its logger), then `I001` and `UP` (automatic, commits listed in `.git-blame-ignore-revs`). Not
       planned: `PTH`, complexity, `E501`, `ERA001` (with the cleanup of Steps 16 and 17).
-- [ ] Coverage floor (`fail_under`), pre-commit hooks in step with the dev group.
+- [x] pre-commit hooks in step with the dev group (2026-12-05): ruff of `uv.lock` in pre-commit and the CI (tested),
+      `check-toml`, `check-yaml`, `check-merge-conflict`, `end-of-file-fixer` (its fixes in a commit of
+      `.git-blame-ignore-revs`), the convention tests in the manual stage.
+- [ ] Coverage floor (`fail_under`).
 - [x] Public API recorded by a test (`tests/data/public_api.txt`, `tools/api/public_api.py`), semantic versioning
       on it, deprecation (`_core/deprecation.py`) for at least one minor version, removal at the next major version;
       the policy in `docs/developer/api_policy.md` (2026-12-05).

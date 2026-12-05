@@ -233,9 +233,6 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
     cleanup of Steps 16 and 17).
 - [ ] Coverage floor: `fail_under` of `[tool.coverage.report]` a little below the 80 % measured
       (`docs/v2/coverage.md`), raised with the coverage.
-- [ ] Pre-commit (`.pre-commit-config.yaml`): ruff version kept equal to the one of the dev group (0.17.3 against
-      `>=0.17.1`; a test compares them), hooks `check-toml`, `check-yaml`, `end-of-file-fixer`; the convention tests
-      in a manual stage.
 - [ ] Support policy of the Python versions in the README: 3.11 kept for the industrial users, against SPEC 0
       (which drops 3.11 and 3.12); when a version is dropped.
 

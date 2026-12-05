@@ -8,4 +8,4 @@
 - [ ] An entry in `CHANGELOG.md` when a user sees the change
 - [ ] Public API changed: recorded (`python tools/api/public_api.py`), a removal or rename deprecated first
       (`docs/developer/api_policy.md`)
-- [ ] `uvx ruff check`, `uvx ruff format`, `uv run ty check` without error; the CI green
+- [ ] `uv run ruff check`, `uv run ruff format`, `uv run ty check` without error; the CI green

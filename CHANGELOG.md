@@ -424,6 +424,8 @@ v2 is faster.
 - **Contributors**: `CONTRIBUTING.md` (bug reports, changes, tests, CHANGELOG, AI agents), issue forms for the bugs
   and the features, template of pull request (test, CHANGELOG, public API), `SECURITY.md` (private report of a
   vulnerability; a file loaded can run a function it holds).
+- **pre-commit** (`uvx pre-commit install`): ruff (the version of `uv.lock`, the one of the CI, tested), TOML, YAML,
+  conflict markers and end of files before each commit; the convention tests on demand.
 - **One configuration file** (`pyproject.toml`): build (`uv`), dependencies locked (`uv.lock`),
   pytest, coverage, ruff, ty, tox.
 - **Minimum versions tested**: a CI job installs the direct dependencies at the lowest versions of

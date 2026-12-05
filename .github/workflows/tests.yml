@@ -18,11 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
-      - run: uvx ruff check
-      - run: uvx cffconvert --validate  # CITATION.cff
-      - run: uvx ruff format --check src/pyleecan  # GUI and vendored code excluded in pyproject.toml
       - run: uv sync --locked --all-extras --python 3.11
+      - run: uv run --no-sync ruff check  # The version of uv.lock, the one of pre-commit
+      - run: uv run --no-sync ruff format --check src/pyleecan  # GUI and vendored code excluded in pyproject.toml
       - run: uv run --no-sync ty check
+      - run: uvx cffconvert --validate  # CITATION.cff
 
   fast:
     strategy:

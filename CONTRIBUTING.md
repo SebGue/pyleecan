@@ -23,10 +23,12 @@ A security vulnerability is reported privately ([SECURITY.md](SECURITY.md)).
 
    ```
    uv run pytest -m "not slow and not very_slow and not femm and not elmer"
-   uvx ruff check
-   uvx ruff format
+   uv run ruff check
+   uv run ruff format
    uv run ty check
    ```
+
+   `uvx pre-commit install` runs ruff and the checks of the files before each commit.
 
 4. Add an entry to [CHANGELOG.md](CHANGELOG.md) when a user sees the change. A change of the public API (a name, a
    field, a parameter) is recorded (`python tools/api/public_api.py`) and follows the

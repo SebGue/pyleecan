@@ -127,7 +127,7 @@ dev = [
     "pytest-cov>=6",
     "pytest-qt>=4.4",
     "pytest-timeout>=2.3",
-    "ruff>=0.17.1",
+    "ruff>=0.17.6",
     "ty>=0.0.88",
 ]
 docs = [

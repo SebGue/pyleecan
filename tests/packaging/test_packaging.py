@@ -237,6 +237,17 @@ def test_citation():
     assert version == PROJECT["project"]["version"]
 
 
+def test_ruff_version():
+    """pre-commit runs the ruff of uv.lock, the one of the CI."""
+    import re
+
+    lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    (locked,) = [item["version"] for item in lock["package"] if item["name"] == "ruff"]
+    config = (ROOT / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    (rev,) = re.findall(r"ruff-pre-commit\s+rev: v(\S+)", config)
+    assert rev == locked
+
+
 def test_version():
     import pyleecan
 

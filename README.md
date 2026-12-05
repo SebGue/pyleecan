@@ -143,8 +143,8 @@ git clone <repository>                                                       # U
 cd pyleecan
 uv sync --all-extras                                                         # Environment in .venv, with the test tools
 uv run pytest -m "not slow and not very_slow and not femm and not elmer"    # Fast tests, as the CI
-uvx ruff check                                                               # Lint
-uvx ruff format                                                              # Format (GUI and vendored code excluded)
+uv run ruff check                                                            # Lint
+uv run ruff format                                                           # Format (GUI and vendored code excluded)
 uv run ty check                                                              # Types
 ```
 
