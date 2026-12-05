@@ -155,7 +155,7 @@ class Test_Hole52_meth(object):
         assert a[1].label == "Stator_HoleMag_R0-T0-S0"
         assert a[1].line_list[0] is not None
         assert a[1].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[1].line_list[2]
 
     @incomplete_allowed()
@@ -163,22 +163,22 @@ class Test_Hole52_meth(object):
         """Check that the check function can raise error."""
         test_obj = LamHole(is_internal=True, is_stator=False, hole=list(), Rext=0.1)
         test_obj.hole = [HoleM52(Zh=8, W0=None, W3=15e-3, H0=12e-3, H1=18e-3, H2=2e-3)]
-        with pytest.raises(S52_NoneError) as context:
+        with pytest.raises(S52_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52(Zh=8, W0=30e-3, W3=None, H0=12e-3, H1=18e-3, H2=2e-3)]
-        with pytest.raises(S52_NoneError) as context:
+        with pytest.raises(S52_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52(Zh=8, W0=30e-3, W3=15e-3, H0=None, H1=18e-3, H2=2e-3)]
-        with pytest.raises(S52_NoneError) as context:
+        with pytest.raises(S52_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52(Zh=8, W0=30e-3, W3=15e-3, H0=12e-3, H1=None, H2=2e-3)]
-        with pytest.raises(S52_NoneError) as context:
+        with pytest.raises(S52_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52(Zh=8, W0=30e-3, W3=15e-3, H0=12e-3, H1=18e-3, H2=None)]
-        with pytest.raises(S52_NoneError) as context:
+        with pytest.raises(S52_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [
             HoleM52(Zh=8, W0=0.9999999, W3=15e-3, H0=12e-3, H1=18e-3, H2=2e-3)
         ]
-        with pytest.raises(S52_W1CheckError) as context:
+        with pytest.raises(S52_W1CheckError):
             test_obj.hole[0].check(lam=test_obj)

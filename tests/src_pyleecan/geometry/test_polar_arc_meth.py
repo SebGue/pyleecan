@@ -102,5 +102,5 @@ class Test_PolarArc_meth(object):
             height=5,
         )
 
-        with pytest.raises(AnglePolarArcError) as context:
+        with pytest.raises(AnglePolarArcError):
             surface.check()

@@ -363,7 +363,6 @@ class ForceTensor(Force):
                 # elt physical fields values
                 Be = B[elt_indice, :, :]
                 He = H[elt_indice, :, :]
-                mue = mu[elt_indice, :]
                 mu_0 = 4 * np.pi * 1e-7
 
                 # reshaped for matrix product purpose

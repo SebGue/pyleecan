@@ -23,9 +23,9 @@ class Test_VentilationCirc(object):
 
     def test_build_geometry_errors(self, vent, lam):
         """Test that build_geometry can raise some errors."""
-        with pytest.raises(CircleBuildGeometryError) as context:
+        with pytest.raises(CircleBuildGeometryError):
             vent.build_geometry(alpha="dz", lam=lam)
-        with pytest.raises(CircleBuildGeometryError) as context:
+        with pytest.raises(CircleBuildGeometryError):
             vent.build_geometry(alpha=1, delta="dz", lam=lam)
 
     def test_build_geometry(self, vent, lam):

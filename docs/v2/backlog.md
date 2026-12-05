@@ -184,6 +184,11 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
       `RadiusArc1Error`); other slots with a null dimension to check.
 - [ ] `machine.check()` accepts a slot wider than the slot pitch (`SlotW11.W1 = 0.1` on `Toyota_Prius`): the
       checks of a slot compare its own dimensions only; a check against the lamination to add (all slots).
+- [ ] `tests/validation`: values computed or expected but never compared (21 unused variables, ruff F841 off there,
+      2026-12-05): `test_femm_jaguar_i_pace` (`exp_power_dict_t`), `test_force_tensor` (8), `test_femm_loss_spmsm_18s16p`
+      (3), `test_femm_loss_pmsm_prius` (2)...: compare them (FEMM, long runs), then remove the exception.
+- [ ] `MagElmer`: the phases D to F (more than 3 phases) get body forces 8 to 13, which are never written (only A to
+      C): an error of Elmer (v1 too).
 - [ ] `test_LossFEA_SPMSM` (`very_slow`, FEMM) fails, before the rework of `MagFEMM` too: cause to find.
 - [ ] Bayesian optimization tests (`test_binh_and_korn_bayes`, `test_zdt3_bayes`): option `random_state` not declared
       (vendored smoot and installed smt).

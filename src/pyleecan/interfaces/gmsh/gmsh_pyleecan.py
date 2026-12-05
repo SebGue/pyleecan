@@ -189,7 +189,6 @@ class gmsh_pyleecan:
         # get machine
         machine = output.simu.machine
         mesh_dict = {}
-        tol = 1e-6
 
         # Default stator mesh element size
         mesh_size_S = machine.stator.Rext / 100.0  # Stator
@@ -390,7 +389,6 @@ class gmsh_pyleecan:
 
         # nsurf = 0
         if not is_lam_only_R:
-            stator_cloops = []
             for surf in stator_list:
                 nsurf += 1
                 gmsh_dict.update(
@@ -738,10 +736,8 @@ class gmsh_pyleecan:
                         model.setPhysicalName(2, pg, s_data["label"])
                         if AIRGAP_LAB in s_data["label"] and BOT_LAB in s_data["label"]:
                             rotor_ag_before = (2, s_data["tag"])
-                            rotor_ag_key_before = s_key
                         if AIRGAP_LAB in s_data["label"] and TOP_LAB in s_data["label"]:
                             stator_ag_before = (2, s_data["tag"])
-                            stator_ag_key_before = s_key
 
                 if is_sliding_band and (not is_lam_only_R) and (not is_lam_only_S):
                     rotor_surf_gmsh_list = []
@@ -1264,7 +1260,6 @@ class gmsh_pyleecan:
             Outer surface (Air Box)
         """
         lam_list = machine.get_lam_list()
-        lam_int = lam_list[0]
         lam_ext = lam_list[1]
 
         R_ext = lam_ext.get_Ryoke()

@@ -194,7 +194,7 @@ class Test_SlotW24_meth(object):
         lam = LamSlot(is_internal=True, Rext=0.1325)
         lam.slot = SlotW24(Zs=69, H2=0.0015, W3=12e-3)
 
-        with pytest.raises(S24_HWCheckError) as context:
+        with pytest.raises(S24_HWCheckError):
             lam.slot.check(lam=lam)
 
     def test_get_surface_X(self):

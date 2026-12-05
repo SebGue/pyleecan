@@ -140,11 +140,7 @@ class SlotM19(Slot):
         """
 
         point_dict = self._comp_point_coordinate(lam=lam)
-        Zmid = point_dict["Zmid"]
-        Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
 
         Rbo = self.get_Rbo(lam=lam)
 
@@ -264,7 +260,6 @@ class SlotM19(Slot):
         st = self.get_name_lam(lam=lam, lam_label=lam_label)
 
         point_dict = self._comp_point_coordinate(lam=lam)
-        Zmid = point_dict["Zmid"]
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
         Z3 = point_dict["Z3"]

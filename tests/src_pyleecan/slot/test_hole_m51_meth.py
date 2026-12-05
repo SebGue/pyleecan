@@ -172,19 +172,19 @@ class Test_HoleM51_meth(object):
         assert a[1].label == "Rotor_HoleMag_R0-T0-S0"
         assert a[1].line_list[0] is not None
         assert a[1].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[1].line_list[2]
 
         assert a[3].label == "Rotor_HoleMag_R0-T1-S0"
         assert a[3].line_list[0] is not None
         assert a[3].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[3].line_list[2]
 
         assert a[5].label == "Rotor_HoleMag_R0-T2-S0"
         assert a[5].line_list[0] is not None
         assert a[5].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[5].line_list[2]
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)

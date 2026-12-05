@@ -273,10 +273,8 @@ class femm_pyleecan:
                 group = group[label_dict["S_id"]]
 
             elif VENT_LAB in label_dict["surf_type"]:
-                vent_obj = get_obj_from_label(machine, label_dict=label_dict)
                 prop = "Air"
             elif HOLEV_LAB in label_dict["surf_type"]:
-                hole_obj = get_obj_from_label(machine, label_dict=label_dict)
                 prop = "Air"
 
             # Set the surface property
@@ -1059,8 +1057,6 @@ class femm_pyleecan:
                     materials.append(mat_name)
                 prop_dict[label_dict["full"]] = mat_name
             elif VENT_LAB in label_dict["surf_type"]:  # Ventilation
-                vent = get_obj_from_label(machine, label_dict=label_dict)
-                material = vent.mat_void
                 # Check if the property already exist in FEMM
                 if "Air" not in materials:
                     self.handler.mi_addmaterial(
@@ -1069,8 +1065,6 @@ class femm_pyleecan:
                     materials.append("Air")
                 prop_dict[label_dict["full"]] = "Air"
             elif HOLEV_LAB in label_dict["surf_type"]:  # Hole Void
-                hole = get_obj_from_label(machine, label_dict=label_dict)
-                material = hole.mat_void
                 # Check if the property already exist in FEMM
                 if "Air" not in materials:
                     self.handler.mi_addmaterial(

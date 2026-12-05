@@ -245,7 +245,7 @@ class Test_SlotW13_meth(object):
             H1_is_rad=True,
         )
 
-        with pytest.raises(S13_H1rCheckError) as context:
+        with pytest.raises(S13_H1rCheckError):
             test_obj.check(lam=LamSlot(slot=test_obj))
 
     def test_get_surface_X(self):

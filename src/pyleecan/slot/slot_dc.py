@@ -414,7 +414,6 @@ class SlotDC(Slot):
         alpha = 2 * float(np.arcsin(self.W1 / (2 * Rbo)))
 
         # Compute all points coordinates
-        Z0 = Rbo * np.exp(1j * 0)
         Z1 = Rbo * np.exp(-1j * alpha / 2)
         if self.is_outwards(lam=lam):
             sign = +1

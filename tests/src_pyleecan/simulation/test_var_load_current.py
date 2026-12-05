@@ -4,7 +4,7 @@ from os.path import join
 
 import pytest
 from numpy.testing import assert_allclose
-from numpy import arange, array, exp, linspace, ones, pi, sqrt, zeros
+from numpy import arange, array, linspace, ones, pi, sqrt, zeros
 
 from pyleecan import load_machine
 from pyleecan.simulation.data_keeper import DataKeeper
@@ -36,9 +36,6 @@ def test_varload(tmp_path):
     # Definition of a sinusoidal current
     simu.input = InputCurrent()
     I0_rms = 250 / sqrt(2)
-    Phi0 = 140 * pi / 180  # Maximum Torque Per Amp
-    Id_ref = (I0_rms * exp(1j * Phi0)).real
-    Iq_ref = (I0_rms * exp(1j * Phi0)).imag
     Tem_av_ref = array(
         [79, 125, 160, 192, 237, 281, 319, 343, 353, 332, 266, 164, 22]
     )  # Yang et al, 2013

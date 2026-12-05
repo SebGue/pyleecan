@@ -104,7 +104,7 @@ class RequestedAxis(PyleecanModel):
 
         if self.operation is not None:
             module = import_module("pyleecan.scidatatool.utils.conversions")
-            func = getattr(module, self.operation)  # Conversion function
+            getattr(module, self.operation)  # Conversion function
         if isinstance(axis, DataPattern):
             self.is_pattern = True
             self.rebuild_indices = axis.rebuild_indices

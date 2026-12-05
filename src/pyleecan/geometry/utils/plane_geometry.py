@@ -169,7 +169,6 @@ def inter_circle_circle(Zc1: complex, R1: float, Zc2: complex, R2: float) -> lis
     # plt.show()
 
     # Set the coordinate system center Zc1, Zc2 on Ox+
-    Zc1p = 0
     Zc2p = (Zc2 - Zc1) * np.exp(-1j * np.angle(Zc2 - Zc1))
 
     if D > R1 + R2:

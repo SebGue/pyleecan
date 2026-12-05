@@ -77,7 +77,7 @@ class InputFlux(InputCurrent):
         InputCurrent.gen_input(self, simu=simu, output=output)
 
         if simu.machine is not None:
-            machine = simu.machine
+            pass
         else:
             raise Exception("Cannot import flux if simu.machine is None")
 

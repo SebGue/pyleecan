@@ -193,7 +193,7 @@ class Test_SlotW63_meth(object):
 
         test_obj = test_dict["test_obj"]
 
-        with pytest.raises(S63_WindError) as context:
+        with pytest.raises(S63_WindError):
             test_obj.slot.build_geometry_active(Nrad=0, Ntan=0, lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
@@ -203,7 +203,7 @@ class Test_SlotW63_meth(object):
         test_obj = test_dict["test_obj"].model_copy(deep=True)
 
         test_obj.is_internal = False
-        with pytest.raises(S63_InnerCheckError) as context:
+        with pytest.raises(S63_InnerCheckError):
             test_obj.slot.check(lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
@@ -241,7 +241,7 @@ class Test_SlotW63_meth(object):
             W2=15e-3,
         )
 
-        with pytest.raises(S63_W0CheckError) as context:
+        with pytest.raises(S63_W0CheckError):
             lam.slot.check(lam=lam)
 
     def test_SlotW63_check_S63_H0CheckError(self):
@@ -262,7 +262,7 @@ class Test_SlotW63_meth(object):
             W2=15e-3,
         )
 
-        with pytest.raises(S63_H0CheckError) as context:
+        with pytest.raises(S63_H0CheckError):
             lam.slot.check(lam=lam)
 
     def test_SlotW63_check_S63_W0CheckError_null_W0(self):
@@ -283,7 +283,7 @@ class Test_SlotW63_meth(object):
             W2=15e-3,
         )
 
-        with pytest.raises(S63_W0CheckError) as context:
+        with pytest.raises(S63_W0CheckError):
             lam.slot.check(lam=lam)
 
 

@@ -153,20 +153,20 @@ class Test_HoleM53_meth(object):
         assert a[1].label == "Stator_HoleMag_R0-T0-S0"
         assert a[1].line_list[0] is not None
         assert a[1].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[1].line_list[2]
 
         if test_obj.hole[0].W1 > 0:
             assert a[4].label == "Stator_HoleMag_R0-T1-S0"
             assert a[4].line_list[0] is not None
             assert a[4].line_list[1] is not None
-            with pytest.raises(IndexError) as context:
+            with pytest.raises(IndexError):
                 a[4].line_list[2]
         else:
             assert a[3].label == "Stator_HoleMag_R0-T1-S0"
             assert a[3].line_list[0] is not None
             assert a[3].line_list[1] is not None
-            with pytest.raises(IndexError) as context:
+            with pytest.raises(IndexError):
                 a[3].line_list[2]
 
     @pytest.mark.parametrize("test_dict", HoleM53_test_error)
@@ -189,7 +189,7 @@ class Test_HoleM53_meth(object):
 
         # Z11
 
-        with pytest.raises(Slot53InterError) as context:
+        with pytest.raises(Slot53InterError):
             test_obj.hole[0].build_geometry(lam=test_obj)
 
         test_obj.hole[0] = HoleM53(
@@ -205,7 +205,7 @@ class Test_HoleM53_meth(object):
         )
 
         # Z1
-        with pytest.raises(Slot53InterError) as context:
+        with pytest.raises(Slot53InterError):
             test_obj.hole[0].build_geometry(lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", HoleM53_test_error)

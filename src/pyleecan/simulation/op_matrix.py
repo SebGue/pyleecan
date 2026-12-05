@@ -205,8 +205,6 @@ class OPMatrix(PyleecanModel):
                 arg_list_lower.index("u0"),
                 arg_list_lower.index("uphi0"),
             )
-            U0 = OP_matrix[:, U0_index]
-            UPhi0 = OP_matrix[:, UPhi0_index]
             is_convert_U0 = True
             arg_list[U0_index] = "Ud"
             arg_list[UPhi0_index] = "Uq"

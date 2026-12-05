@@ -110,7 +110,6 @@ def test_FEMM_LamHoleNS(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]

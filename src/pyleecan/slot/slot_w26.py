@@ -495,9 +495,9 @@ class SlotW26(Slot):
             )  # center slot on Ox axis
             point_dict = self._comp_point_coordinate(lam=lam)
             if self.is_outwards(lam=lam):
-                sign = 1
+                pass
             else:
-                sign = -1
+                pass
             # Adding point label
             if is_add_point_label:
                 for name, Z in point_dict.items():

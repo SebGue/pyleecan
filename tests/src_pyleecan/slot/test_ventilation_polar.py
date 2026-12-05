@@ -24,9 +24,9 @@ class Test_VentilationPolar(object):
 
     def test_build_geometry_errors(self, vent, lam):
         """Test that build_geometry can raise some errors."""
-        with pytest.raises(PolarArcBuildGeometryError) as context:
+        with pytest.raises(PolarArcBuildGeometryError):
             vent.build_geometry(alpha="dz", lam=lam)
-        with pytest.raises(PolarArcBuildGeometryError) as context:
+        with pytest.raises(PolarArcBuildGeometryError):
             vent.build_geometry(alpha=1, delta="dz", lam=lam)
 
     def test_comp_surface(self, vent, lam):

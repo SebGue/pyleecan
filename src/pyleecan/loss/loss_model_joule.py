@@ -244,7 +244,6 @@ class LossModelJoule(LossModel):
         felec = OP.get_felec()
 
         Rs = lam.comp_resistance_wind(T=T_op)
-        qs = lam.winding.qs
 
         if self.type_skin_effect > 0:
             # Account for skin effect

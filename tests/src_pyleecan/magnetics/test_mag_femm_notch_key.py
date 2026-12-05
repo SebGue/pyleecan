@@ -132,7 +132,6 @@ def test_FEMM_NotchKey_Airgap(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]
@@ -252,7 +251,6 @@ def test_FEMM_NotchKey_inner(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]
@@ -354,7 +352,7 @@ def test_FEMM_NotchKey_NoCut(tmp_path):
         makedirs(res_path)
     B = load_machine("Benchmark")
     M400 = load_material("M400-50A")
-    M270 = load_material("M270-35A")
+    load_material("M270-35A")
     B.name = "Benchmark_NotchKey_FEMM_NoCut"
     # Reduce magnet width
     B.rotor.slot.W1 /= 2
@@ -460,7 +458,6 @@ def test_FEMM_NotchKey_NoCut(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]

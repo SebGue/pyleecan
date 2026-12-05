@@ -246,7 +246,7 @@ class Test_SlotW12_meth(object):
         lam = LamSlot(is_internal=True, Rext=0.1325)
         lam.slot = SlotW12(Zs=69, R2=0)
 
-        with pytest.raises(S12_R20CheckError) as context:
+        with pytest.raises(S12_R20CheckError):
             lam.slot.check(lam=lam)
 
 

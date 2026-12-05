@@ -138,18 +138,12 @@ class Arc1(Arc):
 
         # We use the complex representation of the point
         z1 = self.begin
-        z2 = self.end
         zc = self.get_center()
 
         # Geometric transformation : center is the origin, angle(begin) = 0
         Zstart = (z1 - zc) * np.exp(-1j * np.angle(z1 - zc))
-        Zend = (z2 - zc) * np.exp(-1j * np.angle(z1 - zc))
 
         # Generation of the point by rotation
-        if self.is_trigo_direction:
-            sign = 1
-        else:
-            sign = -1
         t = np.linspace(0, self.get_angle(), nb_point + 2)
         list_point = Zstart * np.exp(1j * t)
 
@@ -285,7 +279,6 @@ class Arc1(Arc):
 
         # We use the complex representation of the point
         z1 = self.begin
-        z2 = self.end
         zc = self.get_center()
 
         # Geometric transformation : center is the origine, angle(begin) = 0

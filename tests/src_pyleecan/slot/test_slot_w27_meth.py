@@ -245,7 +245,7 @@ class Test_SlotW27_meth(object):
             Zs=6, H0=0.05, W0=0.01, H1=0.125, W1=0.04, H2=0.05, W2=0.05, W3=0.00015
         )
 
-        with pytest.raises(S27_W03CheckError) as context:
+        with pytest.raises(S27_W03CheckError):
             test_obj.check(lam=LamSlot(slot=test_obj))
 
 

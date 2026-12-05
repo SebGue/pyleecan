@@ -245,8 +245,6 @@ class HoleM58(HoleMag):
         elif self.H2 is None:
             raise S58_NoneError("You must set H2 !")
 
-        Rext = self.get_Rext(lam=lam)
-
         if self.W0 < self.W1 + self.W2:
             raise S58_WCheckError("You must have W1+W2 <= W0")
 
@@ -460,7 +458,6 @@ class HoleM58(HoleMag):
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * np.pi / self.Zh
             Rbo = self.get_Rbo(lam=lam)
             point_dict = self._comp_point_coordinate(lam=lam)
 

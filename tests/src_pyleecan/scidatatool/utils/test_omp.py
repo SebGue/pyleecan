@@ -34,7 +34,7 @@ def test_omp_SMV():
 
     # Compute the signal the signal
     signal = f_1d(Time.values)
-    Field = DataTime(
+    DataTime(
         name="field", symbol="X", axes=[Time], values=signal, unit="dimless"
     )
 
@@ -124,7 +124,7 @@ def test_omp_dataND():
     time_coord, angle_coord = np.meshgrid(Time.get_values(), Angle.get_values())
     field = f_2d(angle_coord, time_coord).T
 
-    Field = DataTime(
+    DataTime(
         name="Field",
         symbol="X",
         unit="dimless",

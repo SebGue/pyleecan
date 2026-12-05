@@ -526,7 +526,6 @@ class LamSquirrelCage(LamSlotWind):
             Lt = self.comp_length()
             Hs = self.slot.comp_height(lam=self)
             Ha = self.slot.comp_height_active(lam=self)
-            Ho = Hs - Ha
             Le = self.winding.Lewout
             Lscr = self.Lscr
             Hscr = self.Hscr

@@ -136,19 +136,8 @@ def test_comp_normal_to_edge(tmp_path):
             key
         ].nb_node_per_element  # Number of nodes per element
 
-        mesh_element_key = mesh.element_dict[key]
-        connect = mesh.element_dict[
-            key
-        ].get_connectivity()  # Each row of connect is an element
-        nb_elem = len(connect)
-
-        nb_node = mesh.node.nb_node  # Total nodes number
-
         # Loop on element (elt)
         for elt_indice, elt_number in enumerate(indice):
-            node_number = mesh_element_key.get_connectivity(
-                elt_number
-            )  # elt nodes numbers, can differ from indices
             element_coordinate = mesh.get_element_coordinate(elt_number)[
                 key
             ]  # elt nodes coordonates

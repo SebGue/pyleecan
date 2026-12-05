@@ -164,8 +164,6 @@ class SlotW29(Slot):
         assert Z[Nrad][0] == Z6
         assert Z[0][Ntan] == Z8
         assert Z[Nrad][Ntan] == Z7
-        Z_8 = Z5 + (self.W2 / 2) + (self.W1 / 2)
-        Z_5 = Z5 + (self.W2 / 2) - (self.W1 / 2)
         # We go thought the zone by Rad then Tan, starting by (0,0)
         surf_list = []
         for jj in range(Ntan):  # jj from 0 to Ntan-1

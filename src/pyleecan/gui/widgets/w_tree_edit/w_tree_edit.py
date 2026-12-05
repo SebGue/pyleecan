@@ -126,7 +126,7 @@ class WTreeEdit(QWidget):
             # check if object has plot method
             try:
                 widget = obj.plot(is_create_appli=False)
-            except Exception as e:
+            except Exception:
                 widget = WTableParameterEdit(obj)
                 widget.dataChanged.connect(self.dataChanged.emit)
         # generic editor

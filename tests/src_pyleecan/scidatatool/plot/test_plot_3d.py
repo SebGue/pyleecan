@@ -37,8 +37,6 @@ def test_plot_3D(axis1, axis2, view_2D, plot_name, tmp_path):
     # wave parameters
     f = 1
     omega = 2 * pi * f  # angular frequency (rad/s)
-    k = 1.0  # angular wavenumber (rad⁻¹)
-    phi = 0.0  # phase offset
 
     field = 3 * sin(omega * time + 1 * angle) + cos(2 * omega * time + 5 * angle)
     Field = DataTime(name="Example field", symbol="Z", axes=[Time, Angle], values=field)

@@ -522,7 +522,6 @@ class MeshSolution(PyleecanModel):
         solution = self.get_solution(label=label)
 
         axes_list = solution.get_axes_list(*args_list)
-        ax_names = axes_list[0]
 
         field = solution.get_field(
             *args_list, is_squeeze=False
@@ -542,8 +541,6 @@ class MeshSolution(PyleecanModel):
             indices_normals = indices
 
         # Check dimensions
-        shape = field.shape
-        is_other_dim = False
 
         ## Check the existing axes and put indice and component in first position to ease transformation.
         if axes_list[0] is not None:

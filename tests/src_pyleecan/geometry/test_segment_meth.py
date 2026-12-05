@@ -150,7 +150,7 @@ class Test_Segment_meth(object):
         assert round(abs(abs(expect_begin - segment.begin) - 0), 7) == 0
         assert round(abs(abs(expect_end - segment.end) - 0), 7) == 0
 
-        with pytest.raises(AngleRotationSegmentError) as context:
+        with pytest.raises(AngleRotationSegmentError):
             segment.rotate("error")
 
     def test_translate(self):
@@ -169,7 +169,7 @@ class Test_Segment_meth(object):
         assert round(abs(abs(expect_begin - segment.begin) - 0), 7) == 0
         assert round(abs(abs(expect_end - segment.end) - 0), 7) == 0
 
-        with pytest.raises(PointTranslateSegmentError) as context:
+        with pytest.raises(PointTranslateSegmentError):
             segment.translate("error")
 
     @pytest.mark.parametrize("test_dict", split_half_test)

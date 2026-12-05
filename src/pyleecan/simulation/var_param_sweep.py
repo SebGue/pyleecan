@@ -50,7 +50,6 @@ class VarParamSweep(VarParam):
                 raise ParamExplorerError("ParamExplorer.value_list cannot be empty")
 
         # Default simulation index
-        N_simu = self.get_simu_number()
 
         # Keep every output if there is no DataKeeper defined
         if len(self.datakeeper_list) == 0 and self.is_keep_all_output is False:

@@ -42,8 +42,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
     def check_optimization_input(self) -> None:
         """Check optimization parameters before solving the problem."""
 
-        logger = get_logger(self)
-
         # Check problem existence
         if self.problem == None:
             raise OptimizationAttributeError(
@@ -334,7 +332,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             self.xoutput = xoutput
 
             # Set-up output data as list to be changed into ndarray at the end of the optimization
-            paramexplorer_value = []
             xoutput.xoutput_dict["n_iter"] = DataKeeper(
                 name="Generation number", symbol="n_iter"
             )
@@ -360,13 +357,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 # obj_func is a DataKeeper instance
                 xoutput.xoutput_dict[obj_func.symbol] = obj_func
 
-            n_iter = self.nb_iter
             xlimits = np.array([var.space for var in self.problem.design_var])
-
-            const = [
-                lambda x, i=i: self.eval_const(self.problem.constraint[i], x)
-                for i in range(len(self.problem.constraint))
-            ]
 
             time = datetime.now()
 

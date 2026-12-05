@@ -230,7 +230,7 @@ class Test_SlotW21_meth:
         lam = LamSlot(is_internal=True, Rext=0.1325)
         lam.slot = SlotW21(Zs=69, H2=0.0015, H1_is_rad=True, H1=3.14)
 
-        with pytest.raises(S21_H1rCheckError) as context:
+        with pytest.raises(S21_H1rCheckError):
             lam.slot.check(lam=lam)
 
     def test_get_surface_X(self):

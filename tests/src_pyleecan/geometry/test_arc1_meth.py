@@ -871,7 +871,7 @@ class Test_Arc1_meth(object):
             begin=1 - 5j,
             end=3 + 2j,
         )
-        with pytest.raises(AngleRotationArc1Error) as context:
+        with pytest.raises(AngleRotationArc1Error):
             arc.rotate("error")
 
     def test_translate_error(self):
@@ -880,7 +880,7 @@ class Test_Arc1_meth(object):
             begin=1 - 5j,
             end=3 + 2j,
         )
-        with pytest.raises(PointTranslateArc1Error) as context:
+        with pytest.raises(PointTranslateArc1Error):
             arc.translate("error")
 
 

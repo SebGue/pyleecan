@@ -26,9 +26,9 @@ class Test_VentilationTrap(object):
 
     def test_build_geometry_errors(self, vent, lam):
         """Test that build_geometry can raise some errors."""
-        with pytest.raises(TrapezeBuildGeometryError) as context:
+        with pytest.raises(TrapezeBuildGeometryError):
             vent.build_geometry(alpha="dz", lam=lam)
-        with pytest.raises(TrapezeBuildGeometryError) as context:
+        with pytest.raises(TrapezeBuildGeometryError):
             vent.build_geometry(alpha=1, delta="dz", lam=lam)
 
     def test_comp_surface(self, vent, lam):

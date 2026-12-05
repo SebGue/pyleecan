@@ -196,7 +196,6 @@ class HoleM63(HoleMag):
 
         # Comp magnet
         point_dict = self._comp_point_coordinate(lam=lam)
-        Rbo = self.get_Rbo(lam=lam)
 
         mag_dict = {}
         S0 = Segment(begin=point_dict["Z4"], end=point_dict["Z1"])

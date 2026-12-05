@@ -268,8 +268,6 @@ class SlotW30(Slot):
         Rbo = self.get_Rbo(lam=lam)
 
         # The bottom is an arc
-        alpha = self.comp_angle_opening(lam=lam)
-        Harc = float(Rbo * (1 - np.cos(alpha / 2)))
 
         if self.is_outwards(lam=lam):
             return abs(Z7) - Rbo
@@ -616,9 +614,9 @@ class SlotW30(Slot):
             )  # center slot on Ox axis
             point_dict = self._comp_point_coordinate(lam=lam)
             if self.is_outwards(lam=lam):
-                sign = 1
+                pass
             else:
-                sign = -1
+                pass
             Rbo = self.get_Rbo(lam=lam)
             sp = 2 * np.pi / self.Zs
             # Adding point label

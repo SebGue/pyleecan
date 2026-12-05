@@ -440,7 +440,8 @@ Machine, slots and windings:
 - `Machine.check`: infinite recursion for most machines, error without shaft, bars of `CondType22`
   refused; the checks of the laminations did not work in a class of the user.
 - `Bore.plot`: color of the stator for a rotor.
-- `Machine.plot_anim_rotor`: error with a lamination with holes.
+- `Machine.plot_anim_rotor`: error with a lamination with holes; the animation was not returned, so it stopped
+  once `plt.show()` returned (notebooks, interactive mode): it is returned, to be kept by the caller.
 - `ImportMatrixXls(is_allsheets=True)`: read `file.xlsx` whatever the path, and failed.
 - `Machine.check` refused valid machines: `SlotWLSRPM` (inverted check), one hole in a
   `LamSquirrelCageMag`, slots `SlotW28` filling the pitch (rounding), ventilation ducts between the

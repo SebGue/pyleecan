@@ -269,7 +269,7 @@ class SSimu(Ui_SSimu, QWidget):
             femm = femm_pyleecan()
             femm.handler.openfemm(1)  # 1 == open in background, 0 == open normally
             femm.handler.closefemm()
-        except Exception as e:
+        except Exception:
             msgBox = QMessageBox()
             msgBox.setTextFormat(Qt.TextFormat.RichText)
             msgBox.warning(

@@ -147,10 +147,8 @@ class SlotM12(Slot):
         """
 
         point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
         Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
 
         Rbo = self.get_Rbo(lam=lam)
 
@@ -181,8 +179,6 @@ class SlotM12(Slot):
         point_dict = self._comp_point_coordinate(lam=lam)
         ZM0 = point_dict["ZM0"]
         ZM1 = point_dict["ZM1"]
-        ZM2 = point_dict["ZM2"]
-        ZM3 = point_dict["ZM3"]
         ZM4 = point_dict["ZM4"]
 
         if self.is_outwards(lam=lam):

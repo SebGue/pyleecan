@@ -344,7 +344,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         is_save_needed : bool
             True if the material is different from the reference
         """
-        old_mat = self.mat
         self.mat = material
         self.init_name = self.mat.name  # Keep to revert rename
         self.init_path = self.mat.path

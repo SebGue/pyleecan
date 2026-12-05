@@ -25,7 +25,6 @@ def test_line():
     mesh.add_element(np.array([0, 2]), "line")
     mesh.add_element(np.array([1, 2]), "line")
 
-    c_line = mesh.element_dict["line"]
 
     # This node is inside
     test_pt = np.array([[0.7, 0]])

@@ -468,7 +468,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self : DXF_Surf
             a DXF_Surf object
         """
-        fig, axes = self.fig, self.axes
+        _fig, axes = self.fig, self.axes
         axes.clear()
         axes.set_axis_off()
 

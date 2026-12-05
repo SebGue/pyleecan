@@ -478,13 +478,6 @@ class MagElmer(Magnetics):
             Ncond_Bminus = 1
             Ncond_Cplus = 1
             Ncond_Cminus = 1
-            Ncond_Dplus = 1
-            Ncond_Dminus = 1
-            Ncond_Eplus = 1
-            Ncond_Eminus = 1
-            Ncond_Fplus = 1
-            Ncond_Fminus = 1
-            Npcp = machine.stator.winding.Npcp
             for surf in surf_list:
                 label = short_label(surf.label)
                 label_dict = decode_label(label)
@@ -593,22 +586,16 @@ class MagElmer(Magnetics):
                             Ncond_Cminus = abs(Ncond)
                         elif q_id == 3 and s == 1:
                             bodies[label]["bf"] = 8
-                            Ncond_Dplus = abs(Ncond)
                         elif q_id == 3 and s == -1:
                             bodies[label]["bf"] = 9
-                            Ncond_Dminus = abs(Ncond)
                         elif q_id == 4 and s == 1:
                             bodies[label]["bf"] = 10
-                            Ncond_Eplus = abs(Ncond)
                         elif q_id == 4 and s == -1:
                             bodies[label]["bf"] = 11
-                            Ncond_Eminus = abs(Ncond)
                         elif q_id == 5 and s == 1:
                             bodies[label]["bf"] = 12
-                            Ncond_Fplus = abs(Ncond)
                         elif q_id == 5 and s == -1:
                             bodies[label]["bf"] = 13
-                            Ncond_Fminus = abs(Ncond)
                         else:
                             pass
                 elif (
@@ -666,9 +653,6 @@ class MagElmer(Magnetics):
             current_angle = 0 - pp * degrees_step * skip_steps
             angle_shift = self.angle_rotor_shift - self.angle_stator_shift
             rotor_init_pos = machine.comp_angle_rotor_initial() + angle_shift
-            rotor_d_axis = (
-                machine.rotor.comp_angle_d_axis(machine=machine) * 180.0 / np.pi
-            )
             Ncond = 1  # Fixed for Now
             Cp = 1  # Fixed for Now
             qs = len(machine.stator.get_name_phase())
@@ -1247,7 +1231,7 @@ class MagElmer(Magnetics):
 
         # Loading parameters for readibility
         L1 = output.simu.machine.stator.comp_length()
-        save_path = self.get_path_save(output)
+        self.get_path_save(output)
 
         scalars_file = os.path.join(elmermesh_folder, "scalars.dat")
         ecp, mfe, agt, iv, im, tq = np.loadtxt(

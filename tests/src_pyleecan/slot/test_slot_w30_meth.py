@@ -280,35 +280,35 @@ class Test_SlotW30_meth(object):
         lam = LamSlot(is_internal=False, Rint=0.1325)
         lam.slot = SlotW30(H0=5e-3, H1=20e-3, R1=10e-3, R2=5e-3, W0=5e-3, W3=10e-3)
 
-        with pytest.raises(S30_R1Error) as context:
+        with pytest.raises(S30_R1Error):
             lam.slot.check(lam=lam)
 
         # R2 too hight
         lam = LamSlot(is_internal=False, Rint=0.1325)
         lam.slot = SlotW30(H0=5e-3, H1=20e-3, R1=1e-3, R2=15e-3, W0=5e-3, W3=10e-3)
 
-        with pytest.raises(S30_R2Error) as context:
+        with pytest.raises(S30_R2Error):
             lam.slot.check(lam=lam)
 
         # R1 + R2 > H1
         lam = LamSlot(is_internal=False, Rint=0.1325)
         lam.slot = SlotW30(H0=5e-3, H1=20e-3, R1=5e-3, R2=20e-3, W0=5e-3, W3=10e-3)
 
-        with pytest.raises(S30_R1Error) as context:
+        with pytest.raises(S30_R1Error):
             lam.slot.check(lam=lam)
 
         # W3 too high
         lam = LamSlot(is_internal=False, Rint=0.1325)
         lam.slot = SlotW30(H0=5e-3, H1=20e-3, R1=0, R2=0, W0=5e-3, W3=20e-3)
 
-        with pytest.raises(S30_W3Error) as context:
+        with pytest.raises(S30_W3Error):
             lam.slot.check(lam=lam)
 
         # W0
         lam = LamSlot(is_internal=False, Rint=0.1325)
         lam.slot = SlotW30(H0=5e-3, H1=20e-3, R1=10e-3, R2=0, W0=0, W3=20e-3)
 
-        with pytest.raises(S30_W0Error) as context:
+        with pytest.raises(S30_W0Error):
             lam.slot.check(lam=lam)
 
 

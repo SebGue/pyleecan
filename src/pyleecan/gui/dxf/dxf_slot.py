@@ -520,7 +520,6 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
             # Lamination definition
             if self.lam is None:
                 lam = LamSlot(slot=slot)
-                Rbo = abs(slot.line_list[0].get_begin())
             else:
                 lam = self.lam.model_copy(deep=True)
                 lam.slot = slot
@@ -627,7 +626,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         self : DXF_Slot
             a DXF_Slot object
         """
-        fig, axes = self.fig, self.axes
+        _fig, axes = self.fig, self.axes
         axes.clear()
         axes.set_axis_off()
 

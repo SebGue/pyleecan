@@ -406,8 +406,6 @@ class VentilationTrap(Hole):
                 )
 
             # Zooming and cleaning
-            W = abs(point_dict["Z2"].imag) * 1.3
-            Rint = lam.Rint
             Rext = lam.Rext
 
             ax.set_aspect("equal", adjustable="box")

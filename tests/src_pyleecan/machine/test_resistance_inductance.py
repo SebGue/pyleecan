@@ -25,7 +25,7 @@ def test_resistance_inductance():
     assert_almost_equal(Ks, 0.46, decimal=2)
 
     Toyota_Prius.stator.winding.end_winding = EndWindingCirc()
-    Lw_circ = Toyota_Prius.stator.winding.end_winding.comp_inductance(
+    Toyota_Prius.stator.winding.end_winding.comp_inductance(
         lam=Toyota_Prius.stator, winding=Toyota_Prius.stator.winding
     )
     Rs = Toyota_Prius.stator.comp_resistance_wind()
@@ -38,7 +38,7 @@ def test_resistance_inductance():
     Toyota_Prius.stator.winding.end_winding = EndWindingRect(
         lambda_length=lambda_length, lambda_width=lambda_width
     )
-    Lw_rect = Toyota_Prius.stator.winding.end_winding.comp_inductance(
+    Toyota_Prius.stator.winding.end_winding.comp_inductance(
         winding=Toyota_Prius.stator.winding, lam=Toyota_Prius.stator.winding
     )
     Rs = Toyota_Prius.stator.comp_resistance_wind()

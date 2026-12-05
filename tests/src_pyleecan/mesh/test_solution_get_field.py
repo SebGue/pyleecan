@@ -11,7 +11,6 @@ from pyleecan.scidatatool.vector_field import VectorField
 
 def test_SolutionMat():
     """Tests for get_field method from SolutionMat class."""
-    DELTA = 1e-10
 
     field = np.zeros((2, 3, 2))
     field[:, :, 0] = np.array([[1, 2, 3], [2, 3, 4]])
@@ -43,7 +42,6 @@ def test_SolutionMat():
 
 
 def test_SolutionVector():
-    DELTA = 1e-10
 
     Indices_Element = Data1D(name="indice", values=[0, 1, 2, 4], is_components=True)
     Time = DataLinspace(
@@ -95,7 +93,6 @@ def test_SolutionVector():
 
 
 def test_SolutionData():
-    DELTA = 1e-10
 
     Indices_Element = Data1D(name="indice", values=[0, 1, 2, 4], is_components=True)
     Time = DataLinspace(

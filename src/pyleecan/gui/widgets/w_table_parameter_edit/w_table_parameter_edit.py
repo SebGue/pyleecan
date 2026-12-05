@@ -38,7 +38,6 @@ class WTableParameterEdit(QWidget):
         """
         Resize all the columns (but the last) to fit the content or the minimum size.
         """
-        rootIndex = self._view.rootIndex()
         for colId in range(self._model.columnCount() - 1):
             self._view.resizeColumnToContents(colId)
 

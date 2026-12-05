@@ -165,13 +165,13 @@ class Test_SlotW28_meth(object):
         lam = LamSlot(is_internal=True, Rext=84e-3)
         lam.slot = SlotW28(Zs=420, W0=3.5e-3, H0=0.45e-3, R1=3.5e-3, H3=14e-3, W3=5e-3)
 
-        with pytest.raises(S28_ZsCheckError) as context:
+        with pytest.raises(S28_ZsCheckError):
             lam.slot.check(lam=lam)
 
         lam = LamSlot(is_internal=True, Rext=84e-3)
         lam.slot = SlotW28(Zs=420, W0=300.5, H0=0.45e-3, R1=3.5e-3, H3=14e-3, W3=5e-3)
 
-        with pytest.raises(S28_RboW0CheckError) as context:
+        with pytest.raises(S28_RboW0CheckError):
             lam.slot.check(lam=lam)
 
         # Test with Outwards and the error S28_R1R1CheckError to be sure that it works
@@ -181,7 +181,7 @@ class Test_SlotW28_meth(object):
         )
         lam.slot = SlotW28(Zs=1, W0=3.5e-53, H0=0, R1=30000000.5, H3=14e-3, W3=5e-3)
 
-        with pytest.raises(S28_R1R1CheckError) as context:
+        with pytest.raises(S28_R1R1CheckError):
             lam.slot.check(lam=lam)
 
 

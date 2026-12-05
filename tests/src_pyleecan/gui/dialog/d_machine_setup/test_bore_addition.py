@@ -151,7 +151,6 @@ class TestBoreAddition(object):
         """Checking that the UI allow the definition and the addition to a machine."""
 
         assert self.widget.machine.name == "Toyota_Prius"
-        Rbo = self.widget.machine.rotor.Rext
 
         # Step 1 : Checking bore groupBox and recovering dialog
         self.widget.nav_step.setCurrentRow(3)  # Stator Shape step

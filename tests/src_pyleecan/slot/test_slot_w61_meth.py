@@ -147,7 +147,7 @@ class Test_SlotW61_meth(object):
 
         test_obj = test_dict["test_obj"]
 
-        with pytest.raises(S61_WindError) as context:
+        with pytest.raises(S61_WindError):
             test_obj.slot.build_geometry_active(Nrad=0, Ntan=0, lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
@@ -157,7 +157,7 @@ class Test_SlotW61_meth(object):
         test_obj = test_dict["test_obj"].model_copy(deep=True)
 
         test_obj.is_internal = False
-        with pytest.raises(S61_InnerCheckError) as context:
+        with pytest.raises(S61_InnerCheckError):
             test_obj.slot.check(lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
@@ -185,7 +185,7 @@ class Test_SlotW61_meth(object):
 
         test_obj.slot.W3 = 50
         test_obj.is_internal = True
-        with pytest.raises(S61_WindWError) as context:
+        with pytest.raises(S61_WindWError):
             test_obj.slot.check(lam=test_obj)
 
 

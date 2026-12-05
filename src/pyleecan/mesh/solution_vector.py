@@ -134,9 +134,9 @@ class SolutionVector(Solution):
         axes = self.field.get_axes(*args)
 
         if "comp_x" in self.field.components:
-            comp = self.field.components["comp_x"]
+            pass
         elif "radial" in self.field.components:
-            comp = self.field.components["radial"]
+            pass
         else:
             raise Exception(
                 "self.field.components shall have either comp_x or radial key"

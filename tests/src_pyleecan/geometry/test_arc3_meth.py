@@ -337,7 +337,7 @@ class Test_Arc3_meth(object):
             end=3 + 2j,
             is_trigo_direction=True,
         )
-        with pytest.raises(AngleRotationArc3Error) as context:
+        with pytest.raises(AngleRotationArc3Error):
             arc.rotate("error")
 
     def test_discretize_error(self):
@@ -348,9 +348,9 @@ class Test_Arc3_meth(object):
             is_trigo_direction=False,
         )
 
-        with pytest.raises(NbPointArc3DError) as context:
+        with pytest.raises(NbPointArc3DError):
             arc.discretize(0.12564)
-        with pytest.raises(NbPointArc3DError) as context:
+        with pytest.raises(NbPointArc3DError):
             arc.discretize(-5)
 
     def test_translate_error(self):
@@ -361,7 +361,7 @@ class Test_Arc3_meth(object):
             is_trigo_direction=False,
         )
 
-        with pytest.raises(PointTranslateArc3Error) as context:
+        with pytest.raises(PointTranslateArc3Error):
             arc.translate("error")
 
     def test_check(self):
@@ -372,5 +372,5 @@ class Test_Arc3_meth(object):
             is_trigo_direction=False,
         )
 
-        with pytest.raises(PointArc3Error) as context:
+        with pytest.raises(PointArc3Error):
             arc.check()

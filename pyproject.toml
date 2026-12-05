@@ -225,6 +225,7 @@ select = [
     "N803",
     "N806",
     "F401",  # Unused imports
+    "F841",  # Unused local variables
 ]
 
 [tool.ruff.lint.flake8-tidy-imports]
@@ -233,4 +234,5 @@ ban-relative-imports = "all"
 [tool.ruff.lint.per-file-ignores]
 "src/pyleecan/_vendor/**" = ["TID252", "D", "F"]  # Vendored code: self-contained, edited as little as possible
 "**/ui_*.py" = ["D", "F"]  # Compiled from the .ui files
+"tests/validation/**" = ["F841"]  # Expected values never compared: to compare (backlog), not deleted
 "!{src/pyleecan/use_case,tests/src_pyleecan/use_case}/**" = ["N802", "N803", "N806"]  # Lowercase names: new modules

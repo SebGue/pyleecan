@@ -666,9 +666,9 @@ class SlotW63(Slot):
                 )
 
             if self.is_outwards(lam=lam):
-                sign = 1
+                pass
             else:
-                sign = -1
+                pass
             # Adding point label
             if is_add_point_label:
                 for name, Z in point_dict.items():

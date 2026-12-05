@@ -169,7 +169,6 @@ class BoreFlower(Bore):
             Z1 = lines[1].get_begin()
             Z2 = lines[1].get_end()
             Zm0 = lines[1].get_middle()
-            Zm1 = lines[2].get_middle()
             Rbo = lam.get_Rbo()
             H = self.Rarc / 8  # Small distance for label placement
 

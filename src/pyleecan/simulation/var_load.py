@@ -151,7 +151,7 @@ class VarLoad(VarSimu):
         if isinstance(value, str):  # Load from file
             try:
                 value = Loader.load(value)
-            except Exception as e:
+            except Exception:
                 get_logger(self).error(
                     "Error while loading " + value + ", setting None instead"
                 )

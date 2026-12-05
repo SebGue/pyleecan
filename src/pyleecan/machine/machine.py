@@ -1294,7 +1294,7 @@ class Machine(PyleecanModel):
 
     def plot_anim_rotor(
         self, Nframe: int, Tanim: float, Nrot: float = 1, is_loop: bool = True
-    ) -> None:
+    ) -> mpl_animation.FuncAnimation:
         """Plot the machine with an animation of the rotor
         (Internal Rotor for now ?).
 
@@ -1310,6 +1310,11 @@ class Machine(PyleecanModel):
             Number of rotation
         is_loop : bool
             True to activate the loop animation
+
+        Returns
+        -------
+        anim : FuncAnimation
+            Animation (kept by the caller: an animation without reference stops)
         """
 
         # Display
@@ -1364,6 +1369,7 @@ class Machine(PyleecanModel):
             repeat=is_loop,
         )
         plt.show()
+        return anim
 
     def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pole pairs of the machine.

@@ -353,11 +353,11 @@ class Test_SlotW11_2_meth(object):
             H1_is_rad=True,
         )
 
-        with pytest.raises(S11_2_H1rCheckError) as context:
+        with pytest.raises(S11_2_H1rCheckError):
             lam.slot.check(lam=lam)
 
         lam.slot.R1 = 0
-        with pytest.raises(S11_2_R1CheckError) as context:
+        with pytest.raises(S11_2_R1CheckError):
             lam.slot.check(lam=lam)
 
     def test_comp_W(self):

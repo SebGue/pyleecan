@@ -75,7 +75,6 @@ class LamHoleNS(LamH):
         )
 
         # Holes surface(s)
-        ii = 0
         for hole in self.hole_north:
             # Create the first hole surface(s)
             surf_hole = hole.build_geometry(

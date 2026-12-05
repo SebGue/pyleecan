@@ -312,7 +312,7 @@ class Test_SlotW23_meth(object):
             Zs=69, W0=1e-3, H0=1e-3, H2=0.0015, W3=12e-3, H1_is_rad=True, H1=3.14, is_cstt_tooth=True
         )
 
-        with pytest.raises(S23_H1rCheckError) as context:
+        with pytest.raises(S23_H1rCheckError):
             lam.slot.check(lam=lam)
 
     def test_get_surface_X(self):

@@ -76,8 +76,6 @@ class SlotWLSRPM(Slot):
 
         """
 
-        Rbo = self.get_Rbo(lam=lam)
-
         point_dict = self._comp_point_coordinate(lam=lam)
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
@@ -87,8 +85,6 @@ class SlotWLSRPM(Slot):
         Z6 = point_dict["Z6"]
         Z7 = point_dict["Z7"]
         Z8 = point_dict["Z8"]
-        Z9 = point_dict["Z9"]
-        Z10 = point_dict["Z10"]
 
         # Creation of curve
         curve_list = []
@@ -541,9 +537,9 @@ class SlotWLSRPM(Slot):
             )  # center slot on Ox axis
             point_dict = self._comp_point_coordinate(lam=lam)
             if self.is_outwards(lam=lam):
-                sign = 1
+                pass
             else:
-                sign = -1
+                pass
             sp = 2 * np.pi / self.Zs  # Slot pitch
             # Adding point label
             if is_add_point_label:
@@ -726,11 +722,9 @@ class SlotWLSRPM(Slot):
         Zcl = Rbo
 
         # relation bewteen the axis tooth and the axis slot
-        Zcht = Zch * np.exp(1j * hsp)
         xcht = Zch * np.cos(hsp)
         ycht = Zch * np.sin(hsp)
 
-        Zclt = Zcl * np.exp(1j * hsp)
         xclt = Zcl * np.cos(hsp)
         yclt = Zcl * np.sin(hsp)
 

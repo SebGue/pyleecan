@@ -88,10 +88,6 @@ class LamSlotMultiWind(LamSlotMulti):
         # getting the winding surface
         surf_list = []
         if self.slot_list is not None and self.slot_list[0].Zs != 0:
-            if self.is_stator:
-                st = "Stator"
-            else:
-                st = "Rotor"
             # getting angle between Slot
             angle = self.alpha
             # getting Nrad and Ntan

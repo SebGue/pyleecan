@@ -55,7 +55,6 @@ def test_units():
 
 
 def test_units_fft():
-    time = np.linspace(0, 10, 10, endpoint=False)
     angle = np.linspace(0, 2 * np.pi, 20, endpoint=False)
     Time = DataLinspace(
         name="time",

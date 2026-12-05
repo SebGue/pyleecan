@@ -151,7 +151,6 @@ class DTableData(Ui_DTableData, QDialog):
                     return
                 # Try to fill the table
                 try:
-                    old_data = self.data
                     self.data = val
                     self.col_header = None
                     self.update_widget()
@@ -355,7 +354,6 @@ class DTableData(Ui_DTableData, QDialog):
 
         # Try to fill the table
         try:
-            old_data = self.data
             self.data = val
             self.update_widget()
             self.emit_save()

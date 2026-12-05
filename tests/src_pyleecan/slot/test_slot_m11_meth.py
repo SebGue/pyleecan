@@ -131,7 +131,6 @@ class Test_Magnet_Type_11_meth(object):
         assert a == pytest.approx(test_obj.slot.W0, rel=DELTA)
         # Check that the analytical method returns the same result as the numerical one
         b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
-        msg = "Return " + str(a) + " expected " + str(b)
         assert a == pytest.approx(b, rel=DELTA)
 
     @pytest.mark.parametrize("test_dict", Mag11_test)

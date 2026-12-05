@@ -397,7 +397,7 @@ class SWinding(Ui_SWinding, QWidget):
                     self.obj.winding.is_change_layer = False
                 self.obj.winding.get_connection_mat(lam=self.obj)
 
-        except Exception as e:
+        except Exception:
             log_error(
                 self,
                 "Error while creating the winding:\nStar of slot algorithm didn't managed to find a solution for the combination Zs="

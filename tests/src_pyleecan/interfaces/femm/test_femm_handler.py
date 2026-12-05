@@ -81,7 +81,7 @@ def test_femm_handler_dump_is_loaded():
     from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 
     assert import_class("_FEMMHandler") is _FEMMHandler
-    OutMagFEMM = import_class("OutMagFEMM")
+    import_class("OutMagFEMM")
     dump = {"__class__": "_FEMMHandler", "HandleToFEMM": None}
     out = load({"__class__": "OutMagFEMM", "handler_list": [dump]})
     assert isinstance(out.handler_list[0], _FEMMHandler)  # Loaded (both backends)

@@ -310,8 +310,6 @@ class VentilationCirc(Hole):
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * np.pi / self.Zh
-            Rbo = self.get_Rbo(lam=lam)
             point_dict = self._comp_point_coordinate(lam=lam)
 
             # Adding point label
@@ -406,8 +404,6 @@ class VentilationCirc(Hole):
                 )
 
             # Zooming and cleaning
-            W = abs(point_dict["Z2"].imag) * 1.3
-            Rint = lam.Rint
             Rext = lam.Rext
 
             ax.set_aspect("equal", adjustable="box")
@@ -445,7 +441,6 @@ class VentilationCirc(Hole):
         point_dict: dict
             A dict of the slot point coordinates
         """
-        Rbo = self.get_Rbo(lam=lam)
 
         Z1 = (self.H0 - self.D0 / 2) * np.exp(1j * self.Alpha0)
         Z2 = (self.H0 + self.D0 / 2) * np.exp(1j * self.Alpha0)

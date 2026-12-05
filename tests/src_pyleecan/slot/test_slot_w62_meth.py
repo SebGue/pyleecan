@@ -258,7 +258,7 @@ class Test_SlotW62_meth(object):
 
         test_obj = test_dict["test_obj"]
 
-        with pytest.raises(S62_WindError) as context:
+        with pytest.raises(S62_WindError):
             test_obj.slot.build_geometry_active(Nrad=0, Ntan=0, lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW62_test)
@@ -268,7 +268,7 @@ class Test_SlotW62_meth(object):
         test_obj = test_dict["test_obj"].model_copy(deep=True)
 
         test_obj.is_internal = False
-        with pytest.raises(S62_InnerCheckError) as context:
+        with pytest.raises(S62_InnerCheckError):
             test_obj.slot.check(lam=test_obj)
 
     def test_SlotW62_check_S62_W0Error(self):
@@ -291,7 +291,7 @@ class Test_SlotW62_meth(object):
             H3=12e-3,
         )
 
-        with pytest.raises(S62_W0Error) as context:
+        with pytest.raises(S62_W0Error):
             lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_W1Error(self):
@@ -314,7 +314,7 @@ class Test_SlotW62_meth(object):
             H3=12e-3,
         )
 
-        with pytest.raises(S62_W1Error) as context:
+        with pytest.raises(S62_W1Error):
             lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_W2Error(self):
@@ -337,7 +337,7 @@ class Test_SlotW62_meth(object):
             H3=12e-3,
         )
 
-        with pytest.raises(S62_W2Error) as context:
+        with pytest.raises(S62_W2Error):
             lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_H1Error(self):
@@ -360,7 +360,7 @@ class Test_SlotW62_meth(object):
             H3=12e-3,
         )
 
-        with pytest.raises(S62_H1Error) as context:
+        with pytest.raises(S62_H1Error):
             lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_H2Error(self):
@@ -383,7 +383,7 @@ class Test_SlotW62_meth(object):
             H3=12e-3,
         )
 
-        with pytest.raises(S62_H2Error) as context:
+        with pytest.raises(S62_H2Error):
             lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_WindHError(self):
@@ -406,7 +406,7 @@ class Test_SlotW62_meth(object):
             H3=12e-3,
         )
 
-        with pytest.raises(S62_WindHError) as context:
+        with pytest.raises(S62_WindHError):
             lam.slot.check(lam=lam)
 
 

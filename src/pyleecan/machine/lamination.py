@@ -540,10 +540,8 @@ class Lamination(PyleecanModel):
         is_notch = self.has_notch(is_bore=is_bore)
         is_slot = self.has_slot(is_bore=is_bore)
         if is_bore:
-            R = self.get_Rbo()
             shape_obj = self.bore
         else:
-            R = self.get_Ryoke()
             shape_obj = self.yoke
 
         if shape_obj is None:  # Arc or Slot/Notch only

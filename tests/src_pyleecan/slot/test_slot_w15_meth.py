@@ -241,7 +241,7 @@ class Test_SlotW15_meth(object):
         """Check that the error is well raised."""
         test_obj = test_dict["test_obj"]
 
-        with pytest.raises(S15InnerError) as context:
+        with pytest.raises(S15InnerError):
             test_obj.slot._comp_point_coordinate(lam=test_obj)
 
     def test_get_surface_X(self):

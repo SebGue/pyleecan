@@ -200,7 +200,7 @@ class Test_SlotW60_meth(object):
 
         test_obj = test_dict["test_obj"]
 
-        with pytest.raises(S60_WindError) as context:
+        with pytest.raises(S60_WindError):
             test_obj.slot.build_geometry_active(Nrad=0, Ntan=0, lam=test_obj)
 
     def test_check(self):
@@ -218,7 +218,7 @@ class Test_SlotW60_meth(object):
             W3=2e-3,
         )
 
-        with pytest.raises(S60_InnerCheckError) as context:
+        with pytest.raises(S60_InnerCheckError):
             lam.slot.check(lam=lam)
 
         lam = LamSlot(is_internal=True, Rext=0.1325)
@@ -233,7 +233,7 @@ class Test_SlotW60_meth(object):
             H4=1e-3,
             W3=2e-3,
         )
-        with pytest.raises(S60_RCheckError) as context:
+        with pytest.raises(S60_RCheckError):
             lam.slot.check(lam=lam)
 
         lam.slot = SlotW60(
@@ -247,7 +247,7 @@ class Test_SlotW60_meth(object):
             H4=1e-3,
             W3=2,
         )
-        with pytest.raises(S60_WindWError) as context:
+        with pytest.raises(S60_WindWError):
             lam.slot.check(lam=lam)
 
 

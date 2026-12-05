@@ -114,7 +114,7 @@ class Test_add_element(object):
         assert not test1
         test2 = self.mesh.add_element(np.array([0, 1, 2]), "segment2")
         assert not test2
-        test3 = self.mesh.add_element(np.array([1, 1]), "segment2")
+        self.mesh.add_element(np.array([1, 1]), "segment2")
         assert not test2
 
         solution = np.array([0, 1], dtype=int)

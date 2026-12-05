@@ -415,10 +415,9 @@ class SlotM18(Slot):
             )  # center slot on Ox axis
             point_dict = self._comp_point_coordinate(lam=lam)
             if self.is_outwards(lam=lam):
-                sign = +1
+                pass
             else:
-                sign = -1
-            Rbo = self.get_Rbo(lam=lam)
+                pass
 
             # Adding point label
             if is_add_point_label:

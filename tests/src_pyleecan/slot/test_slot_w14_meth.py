@@ -369,7 +369,7 @@ class Test_SlotW14_meth(object):
         lam = LamSlot(is_internal=False, Rint=0.1325)
         lam.slot = SlotW14(H0=5e-3, H1=5e-3, H3=25e-3, W0=5e-3, W3=10)
 
-        with pytest.raises(S14_Rbo1CheckError) as context:
+        with pytest.raises(S14_Rbo1CheckError):
             lam.slot.check(lam=lam)
 
     def test_get_H1(self):
