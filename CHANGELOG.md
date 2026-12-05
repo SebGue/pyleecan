@@ -72,8 +72,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   parameters are given or computed (`set_eec_parameters`, the step a model of a table replaces). `MagLUT` and `MagLUTdq` (`pyleecan.magnetics`): the air gap flux density, the winding flux linkage and the mesh solutions of the table (for the losses), at the operating point (`MagLUT`) or interpolated linearly on the grid at the dq currents of each time step, PWM included (`MagLUTdq`), at any speed (same electrical angles); the torque from the interpolated flux density (Maxwell stress tensor). `OP.is_same_OP`, `LUT.is_same_OP`, `LUT.get_index_OP`, `LUTdq.get_interp_weights`; `angle_elec_deg` normalization of the time axis.
 - **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A kind of
   study is a class which builds its simulation from a few choices (`UseCaseLUTdq`: the currents of the grid, by
-  their values or their bounds and number, the speed, the steps, the magnetic models; `UseCaseSimu`: the objects
-  given, for any other study); a use case is an object of it. `UseCase`, the engine shared by all of them: the
+  their values or their bounds and number, the speed, the steps, the magnetic models; `UseCaseMTPA`: the
+  Maximum Torque Per Ampere of a PMSM from its table (a `LUTdq`, or a `UseCaseLUTdq` run first), by load rate and
+  speed within `Urms_max` and `Irms_max` or `Jrms_max`, the electrical model of the table at these points;
+  `UseCaseSimu`: the objects given, for any other study); a use case is an object of it. `UseCase`, the engine shared by all of them: the
   machines (objects or names of library machines), the variants compared (several machines, magnetic models, or
   `axes` of changes of the simulation: a `VarParamSweep` around the multi-simulation of the study), the changes
   of the fidelity "fast" (`fast={"n_Id": 2, "simu_changes": {"mag": {"Kmesh_fineness": 0.5}}}`: keyword arguments

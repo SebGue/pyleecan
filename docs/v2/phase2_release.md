@@ -599,6 +599,12 @@ the same definitions.
       compared with a reference table, simulations compared between them (variants of one use case, done), the
       MTPA (`UseCaseMTPA`: its table a `LUTdq` or a `UseCaseLUTdq` run first).
       Validated locally on the private data first, nothing of it public.
+  - [ ] `UseCaseMTPA` (2026-12-05): MTPA by load rate and speed from the table (`LUTdq.comp_MTPA`, `n_interp`
+        100: 10 misses the limit circle), then `ElecLUTdq` at these points (a `VarLoadCurrent` without magnetic
+        model; the same resistance as the search). Shown in the marimo tutorial `tutorials/tuto_mtpa_pmsm.py`
+        (Toyota Prius, limits of the v1 validation: 400 Vrms, 30 A/mm2; run by the maintainer first). To do: its
+        tests (a linear table, no FEMM), the v1 validation `test_elec_lut_dq_solve_mtpa.py` as a use case at
+        "full", marimo notebooks in `tests/tutorials`.
 - [ ] Each validation case of `tests/validation` becomes a use case (with its reference); its test runs it at
       `full`; the non-regression test of the same feature runs it at `fast` (one definition instead of two copies).
 - [ ] New physical validations: new use cases.

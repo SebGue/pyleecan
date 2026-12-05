@@ -100,6 +100,7 @@ notebook = [
     "ipykernel>=7.4.0",
     "ipympl>=0.10.0",
     "ipython>=9.17.1",
+    "marimo>=0.26.1",
     "nbconvert>=7.17.2",
     "pyvista[jupyter]>=0.49.1",
 ]
