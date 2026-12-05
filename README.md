@@ -2,7 +2,7 @@
 
 [![PyPI version](https://badge.fury.io/py/pyleecan.svg)](https://badge.fury.io/py/pyleecan)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-<a href="https://github.com/psf/black"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-000000.svg"></a>
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 ## ⚠️ Maintenance Notice ⚠️
 
@@ -28,8 +28,72 @@ For example, PhD students should start with PYLEECAN:
 To achieve all of that, Pyleecan is **open source** with a very permissive license (Apache V2 license).
 
 ## Getting Started
-The procedure to install and use Pyleecan is detailed on ~~[pyleecan website](https://www.pyleecan.org/get.pyleecan.html)~~
-Warning: Pyleecan is not yet compatible with Python 3.11 due to PySide2. We plan to update pyleecan to 3.11 when we will have the time to do so. 
+
+Pyleecan runs on Python 3.11 to 3.14 (Windows, Linux, macOS). The project is managed with
+[uv](https://docs.astral.sh/uv/), which installs Python, the packages and the tools.
+
+### 1. Install uv
+
+- Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+  (or `winget install --id=astral-sh.uv -e`)
+- Linux, macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+Open a new terminal, then check: `uv --version`. Other ways to install it:
+[uv documentation](https://docs.astral.sh/uv/getting-started/installation/).
+
+### 2. Install Python
+
+uv downloads the Python it needs by itself; to install one beforehand:
+
+```
+uv python install 3.13
+```
+
+A Python already installed (3.11 to 3.14) is used too.
+
+### 3. Use pyleecan in a project
+
+```
+uv init my_study
+cd my_study
+uv add "git+https://github.com/Eomys/pyleecan"                # pyleecan 2, from the repository until its release
+uv add "git+https://github.com/Eomys/pyleecan" --extra all    # with the optional models (gmsh, optimization...)
+uv run python my_script.py
+```
+
+Optional parts (`--extra`): `gmsh` (mesh), `optimization` (deap, pymoo, smt), `omp` (scikit-learn), `all`. Then in
+Python:
+
+```python
+from pyleecan import load_machine
+
+machine = load_machine("Toyota_Prius")
+machine.plot()
+```
+
+The graphical interface: `uv run pyleecan`.
+
+### 4. FEMM
+
+The magnetic model `MagFEMM` needs [FEMM](https://www.femm.info): FEMM 5.0 (Windows, Linux, macOS) or FEMM 4.2
+(Windows). See [docs/how_to/femm.md](docs/how_to/femm.md).
+
+### 5. Develop pyleecan
+
+```
+git clone https://github.com/Eomys/pyleecan
+cd pyleecan
+uv sync --all-extras                                                # Environment in .venv, with the test tools
+uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # Fast tests (as the CI)
+uvx ruff check                                                      # Lint
+uvx ruff format                                                     # Format (the GUI and vendored code excluded)
+uv run ty check                                                     # Types
+```
+
+In VS Code, open the folder and install the recommended extensions (`.vscode/extensions.json`: Ruff, ty, Python).
+The rules are in `pyproject.toml` and checked by the CI, whatever the editor. More: [docs/developer/setup.md](docs/developer/setup.md),
+and the changes of pyleecan 2 in the [CHANGELOG](CHANGELOG.md) (to migrate v1 code: the `pyleecan-migrate` tool of [tools/migration](tools/migration),
+[docs/migration.md](docs/migration.md)).
 
 ## Origin and Current Status of the Project
 [EOMYS ENGINEERING](https://eomys.com/?lang=en) initiated this open-source project in 2018 for the study of electric motors. The project is now backed by [Green Forge Coop](https://www.linkedin.com/company/greenforgecoop/) non profit organization, who also supports the development of [Mosqito](https://github.com/Eomys/MoSQITo) for sound quality and [SciDataTool](https://github.com/Eomys/SciDataTool) for efficient scientific data exploitation. 

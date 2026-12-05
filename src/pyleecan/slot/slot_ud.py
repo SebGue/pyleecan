@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class SlotUD(Slot):
-    """"User defined" Slot from a line list.
+    """User-defined slot from a line list.
 
     Attributes
     ----------

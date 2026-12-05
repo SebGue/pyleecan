@@ -194,6 +194,10 @@ possibly-unresolved-reference = "ignore"
 [tool.ruff]
 exclude = ["*.ipynb"]
 
+[tool.ruff.format]
+# Not formatted: the GUI (modules compiled from the .ui files, hand-written ones close to them) and the vendored code
+exclude = ["src/pyleecan/gui/**", "src/pyleecan/_vendor/**"]
+
 [tool.ruff.lint]
 select = [
     "E9",  # Syntax

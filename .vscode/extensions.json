@@ -1,0 +1,8 @@
+{
+    // Suggested by VS Code when the folder is opened: the checks of the CI in the editor
+    "recommendations": [
+        "charliermarsh.ruff", // Lint and format (pyproject.toml)
+        "astral-sh.ty", // Types (pyproject.toml)
+        "ms-python.python" // Python, with Pylance for the hovers, completion and navigation
+    ]
+}

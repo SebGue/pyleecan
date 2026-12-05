@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 class SlotUD2(Slot):
-    """"User defined" Slot from a line list and a surface.
+    """User-defined slot from a line list and a surface.
 
     Attributes
     ----------
