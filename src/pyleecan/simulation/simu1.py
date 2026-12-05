@@ -73,22 +73,20 @@ class Simu1(Simulation):
 
         if self.force is not None:
             self.force.run(output=output)
-        # if self.HT is not None:
-        #     self.HT.run()
         if self.mech is not None:
             self.mech.run(output=output)
         # if self.ac is not None:
         #     self.ac.run()
-
-        # Losses of the models (their loss_dict), then the loss model or the power balance
-        if self.mag is not None:
-            self.mag.comp_losses(output=output)
         if self.loss is not None:
+            # Run the overall loss model and the power balance
             self.loss.run(output=output)
         elif output.loss.loss_dict:
+            # Calculate the power balance from the loss calculated within each models
             output.loss.comp_power(output=output)
-        # Running postprocessings
+        # if self.HT is not None:
+        #     self.HT.run()
 
+        # Running postprocessings
         if self.postproc_list:
             logger.info("Running simulation postprocessings...")
             for postproc in self.postproc_list:

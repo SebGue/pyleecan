@@ -666,6 +666,10 @@ class Magnetics(PyleecanModel):
         output.mag.store(out_dict, axes_dict, output=output)
         output.mag.comp_power(output=output)
 
+        # Calculate magnetic losses
+        if self.loss_dict is not None:
+            self.comp_losses(output=output)
+
     def solve_slices(
         self,
         output: Output,
