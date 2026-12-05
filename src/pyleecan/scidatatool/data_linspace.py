@@ -87,6 +87,9 @@ class DataLinspace(Data):
                 symmetries = {}
             else:
                 symmetries = {sym: Nper}
+                if len(values_per) == 1 and N > 1:
+                    # One sample left: the step of the axis rebuilds the periods
+                    symmetries["delta"] = float(values[1] - values[0])
 
             New_axis = DataLinspace(
                 initial=self.initial,

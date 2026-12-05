@@ -304,3 +304,13 @@ def test_input_without_operating_point():
         InputCurrent().set_Id_Iq(I0=10, Phi0=0)
     with pytest.raises(InputError, match="InputCurrent.OP is not set"):
         InputCurrent().comp_axis_time(p=4)
+
+
+def test_comp_axis_time_one_sample_per_period():
+    """8 time steps on 4 antiperiods (fidelity "fast"): one sample, the full axis rebuilt."""
+    input = InputCurrent(OP=OPdq(N0=1000), Nt_tot=8)
+    Time = input.comp_axis_time(p=4, per_t=4, is_antiper_t=True)
+    assert Time.get_values(is_smallestperiod=True).size == 1
+    full = input.comp_axis_time(p=4).get_values()
+    assert full.size == 8
+    assert_array_almost_equal(Time.get_values(), full)

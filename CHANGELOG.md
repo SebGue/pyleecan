@@ -381,6 +381,9 @@ v2 is faster.
 
 Bugs of v1 fixed in v2.
 
+- Time axis with one time step per period (`Nt_tot` equal to the number of (anti-)periods, the fidelity
+  "fast"): the periodic axis keeps the step of the full one (`delta` of the symmetries, `get_axis_periodic`),
+  instead of failing with "must provide delta for symmetries with one sample".
 - Plots of the machines, laminations, slots, holes (and the GUI): the equal aspect keeps the limits of the
   plot (`set_aspect("equal", adjustable="box")`); matplotlib ignored the y limits with a warning ("Ignoring
   fixed y limits to fulfill fixed data aspect").
