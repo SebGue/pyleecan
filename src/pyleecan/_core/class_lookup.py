@@ -54,6 +54,7 @@ CLASS_PACKAGES = (
     "machine",
     "magnetics",
     "material",
+    "mechanics",
     "mesh",
     "optimization",
     "output",
@@ -61,7 +62,6 @@ CLASS_PACKAGES = (
     "scidatatool",
     "simulation",
     "slot",
-    "structural",
     "use_case",
 )
 """Sub-packages holding the classes ("folder.sub_folder" for a nested one)"""
@@ -90,28 +90,6 @@ class ClassLookup:
         self._module_paths = None
         self._classes = {}
         self.user_classes = {}
-
-    def _find_class(self, class_name):
-        if (
-            not isinstance(class_name, str)
-            or not class_name.isidentifier()
-            or class_name.startswith("_")
-        ):
-            return None
-        path = self.module_path(class_module_name(class_name))
-        if path is None:
-            return None
-        target = self.package + "." + path
-        try:
-            module = import_module(target)
-        except ModuleNotFoundError as error:
-            if error.name != target:  # Missing dependency of an existing module
-                raise
-            return None
-        cls = getattr(module, class_name, None)
-        if not isinstance(cls, type) or cls.__module__ != module.__name__:
-            return None
-        return cls
 
     def find_class(self, class_name):
         """Return the class defined in the module named after it, or None."""
@@ -191,6 +169,28 @@ class ClassLookup:
         """
         if not cls.__module__.startswith(self.package + "."):
             self.user_classes[cls.__name__] = cls
+
+    def _find_class(self, class_name):
+        if (
+            not isinstance(class_name, str)
+            or not class_name.isidentifier()
+            or class_name.startswith("_")
+        ):
+            return None
+        path = self.module_path(class_module_name(class_name))
+        if path is None:
+            return None
+        target = self.package + "." + path
+        try:
+            module = import_module(target)
+        except ModuleNotFoundError as error:
+            if error.name != target:  # Missing dependency of an existing module
+                raise
+            return None
+        cls = getattr(module, class_name, None)
+        if not isinstance(cls, type) or cls.__module__ != module.__name__:
+            return None
+        return cls
 
 
 def class_module_name(class_name):

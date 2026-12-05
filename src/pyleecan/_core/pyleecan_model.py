@@ -17,8 +17,8 @@
   type. Unknown keys are rejected, except when loading (``loading``).
 - Metadata: the fields are described in the Attributes section of the class docstring,
   read at run time (``docstring_sections``): no source needed. Bounds are
-  ``annotated_types.Ge``/``Le`` and the unit is in ``json_schema_extra``: everything is in
-  ``model_fields``.
+  ``annotated_types.Ge``/``Le`` and the unit ends the description (``Slot isthmus width [m]``,
+  ``description_unit``): everything is in ``model_fields``.
 """
 
 from copy import deepcopy
@@ -60,7 +60,6 @@ from pyleecan._core.incomplete import (
     required_fields,
     set_empty,
 )
-from pyleecan._core.memory import size_of
 from pyleecan._core.loading import (
     is_loading,
     known_values,
@@ -68,6 +67,7 @@ from pyleecan._core.loading import (
     put_empty_items,
     read_files,
 )
+from pyleecan._core.memory import size_of
 from pyleecan._core.validation_errors import check_error
 
 
@@ -214,8 +214,66 @@ class PyleecanModel(BaseModel, PyleecanBase):
             raise check_error(type(self), error) from error
 
     def __sizeof__(self):
-        """Size of the object with its fields"""
+        """Size of the object with its fields."""
         return object.__sizeof__(self) + sum(map(size_of, self.__dict__.values()))
+
+    def copy(self, *args, **kwargs):
+        """The copy of pydantic is shallow, the one of v1 was deep."""
+        raise AttributeError(
+            f"{type(self).__name__}.copy() does not exist: use model_copy(deep=True)"
+        )
+
+    @classmethod
+    def from_object(cls, other):
+        """Object of this class with the fields it shares with another object.
+
+        To change the class of an object (``Lamination.from_object(lam_slot)``); the
+        values are copied, the fields of this class only keep their default value.
+        """
+        names = set(cls.model_fields) & set(type(other).model_fields)
+        values = {name: deepcopy(getattr(other, name)) for name in names}
+        with incomplete_allowed():  # The other object can be incomplete
+            return cls(**values)
+
+    def model_dump_json(self, *, indent=None):  # ty: ignore[invalid-method-override]
+        """JSON text of the object, exact (NaN, arrays...: ``io/encoding``)."""
+        import orjson
+
+        from pyleecan._core.io.encoding import encode
+
+        option = orjson.OPT_INDENT_2 if indent else 0
+        return orjson.dumps(encode(self), option=option).decode()
+
+    def model_post_init(self, context):
+        """Run the custom setters on the values which are not given."""
+        deferred = _DEFERRED_SETTERS.get()
+        for name in self._custom_setters:
+            if name not in deferred:  # Called by __init__ with the given value
+                call_custom_setter(self, name, getattr(self, name))
+
+    @classmethod
+    def model_validate_json(cls, json_data):  # ty: ignore[invalid-method-override]
+        """Object of a JSON text written by ``model_dump_json``."""
+        from pyleecan._core.io.encoding import decode
+        from pyleecan._core.io.loader import Loader
+
+        return cls.model_validate(decode(Loader.parse(json_data)))
+
+    def save(self, save_path="", is_folder=False, type_handle_old=2):
+        """Save the object in a .json file.
+
+        Parameters
+        ----------
+        save_path : str
+            Path of the file, or of the folder in folder mode
+        is_folder : bool
+            True to save the simulation, the machine and the materials in their own files
+        type_handle_old : int
+            Old files in folder mode: 0 nothing, 1 deleted, 2 moved to "Backup"
+        """
+        from pyleecan._core.io.saver import save
+
+        save(self, save_path, is_folder=is_folder, type_handle_old=type_handle_old)
 
     @field_validator("*", mode="before")
     @classmethod
@@ -259,64 +317,6 @@ class PyleecanModel(BaseModel, PyleecanBase):
             set_empty(obj, name)
         put_empty_items(obj, items)
         return obj
-
-    def copy(self, *args, **kwargs):
-        """The copy of pydantic is shallow, the one of v1 was deep."""
-        raise AttributeError(
-            f"{type(self).__name__}.copy() does not exist: use model_copy(deep=True)"
-        )
-
-    @classmethod
-    def from_object(cls, other):
-        """Object of this class with the fields it shares with another object.
-
-        To change the class of an object (``Lamination.from_object(lam_slot)``); the
-        values are copied, the fields of this class only keep their default value.
-        """
-        names = set(cls.model_fields) & set(type(other).model_fields)
-        values = {name: deepcopy(getattr(other, name)) for name in names}
-        with incomplete_allowed():  # The other object can be incomplete
-            return cls(**values)
-
-    def model_dump_json(self, *, indent=None):  # ty: ignore[invalid-method-override]
-        """JSON text of the object, exact (NaN, arrays...: ``io/encoding``)."""
-        import orjson
-
-        from pyleecan._core.io.encoding import encode
-
-        option = orjson.OPT_INDENT_2 if indent else 0
-        return orjson.dumps(encode(self), option=option).decode()
-
-    def model_post_init(self, context):
-        """Run the custom setters on the values which are not given"""
-        deferred = _DEFERRED_SETTERS.get()
-        for name in self._custom_setters:
-            if name not in deferred:  # Called by __init__ with the given value
-                call_custom_setter(self, name, getattr(self, name))
-
-    @classmethod
-    def model_validate_json(cls, json_data):  # ty: ignore[invalid-method-override]
-        """Object of a JSON text written by ``model_dump_json``."""
-        from pyleecan._core.io.encoding import decode
-        from pyleecan._core.io.loader import Loader
-
-        return cls.model_validate(decode(Loader.parse(json_data)))
-
-    def save(self, save_path="", is_folder=False, type_handle_old=2):
-        """Save the object in a .json file
-
-        Parameters
-        ----------
-        save_path : str
-            Path of the file, or of the folder in folder mode
-        is_folder : bool
-            True to save the simulation, the machine and the materials in their own files
-        type_handle_old : int
-            Old files in folder mode: 0 nothing, 1 deleted, 2 moved to "Backup"
-        """
-        from pyleecan._core.io.saver import save
-
-        save(self, save_path, is_folder=is_folder, type_handle_old=type_handle_old)
 
 
 def _import_model(class_name):

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -7,16 +6,14 @@ from numpy import pi
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w16 import SlotW16
-
 from tests.data.windings import wind_mat, wind_mat2
-
 
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_16_plot(object):
+class Test_Slot_16_plot:
     def setup_method(self):
-        """Run at the begining of every test to setup the lamination"""
+        """Run at the begining of every test to setup the lamination."""
         plt.close("all")
         test_obj = LamSlotWind(
             Rint=92.5e-3,
@@ -34,7 +31,7 @@ class Test_Slot_16_plot(object):
         self.test_obj = test_obj
 
     def test_Lam_Wind_16_wind_22(self, tmp_path):
-        """Test lamination plot with Slot 16 and winding rad=2, tan=2"""
+        """Test lamination plot with Slot 16 and winding rad=2, tan=2."""
         print("\nTest plot Slot 16")
         lamination = self.test_obj
         lamination.winding = WindingUD(wind_mat=wind_mat, qs=4, p=4, Lewout=60e-3)
@@ -45,7 +42,7 @@ class Test_Slot_16_plot(object):
         assert len(fig.axes[0].patches) == 26
 
     def test_Lam_Wind_16_wind_tan(self, tmp_path):
-        """Test lamination plot with Slot 16 and winding rad=1, tan=2"""
+        """Test lamination plot with Slot 16 and winding rad=1, tan=2."""
         lamination = self.test_obj
         lamination.winding = WindingUD(qs=3, p=3)
         lamination.winding.init_as_CW2LT(lam=lamination)
@@ -56,7 +53,7 @@ class Test_Slot_16_plot(object):
         assert len(fig.axes[0].patches) == 14
 
     def test_Lam_Wind_16_wind_rad(self, tmp_path):
-        """Test lamination plot with Slot 16 and winding rad=2, tan=1"""
+        """Test lamination plot with Slot 16 and winding rad=2, tan=1."""
         lamination = self.test_obj
         lamination.winding = WindingUD(wind_mat=wind_mat2, qs=3, p=3, Lewout=60e-3)
         lamination.plot(is_show_fig=False)
@@ -66,7 +63,7 @@ class Test_Slot_16_plot(object):
         assert len(fig.axes[0].patches) == 14
 
     def test_Lam_Wind_16_tooth(self, tmp_path):
-        """Test the Slot 16 tooth plot"""
+        """Test the Slot 16 tooth plot."""
         lamination = self.test_obj
         tooth = lamination.slot.get_surface_tooth(lam=lamination)
         tooth.plot(color="r", is_show_fig=False)

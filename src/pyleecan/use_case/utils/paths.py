@@ -1,4 +1,4 @@
-"""Values read by their path in an object ("mag.Tem_av", "output_list.0.mag.Tem_av")"""
+"""Values read by their path in an object ("mag.Tem_av", "output_list.0.mag.Tem_av")."""
 
 from typing import Any
 
@@ -6,7 +6,7 @@ import numpy as np
 
 
 def get_path(obj, path: str) -> Any:
-    """Value at a path in an object: attributes, keys of the dictionaries, indices of the lists
+    """Value at a path in an object: attributes, keys of the dictionaries, indices of the lists.
 
     Parameters
     ----------
@@ -27,7 +27,7 @@ def get_path(obj, path: str) -> Any:
 
 
 def _child(obj, part: str, path: str):
-    """Attribute, key or item of an object"""
+    """Attribute, key or item of an object."""
     if obj is None:
         raise AttributeError(f"{path}: None before {part}")
     if isinstance(obj, dict):

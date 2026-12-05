@@ -1,32 +1,34 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from random import uniform
 
-import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import (
+    PCondType21,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import (
+    PCondType22,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.machine.cond_type21 import CondType21
 from pyleecan.machine.cond_type22 import CondType22
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w22 import SlotW22
-from tests.src_pyleecan.gui import gui_option, incomplete  # Set unit as [m]
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import PCondType21
-from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import PCondType22
-from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
+from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 
 
-class TestSBar(object):
-    """Test that the widget SBar behave like it should"""
+class TestSBar:
+    """Test that the widget SBar behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSBar")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -35,11 +37,11 @@ class TestSBar(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         test_obj = MachineSCIM()
         test_obj.rotor = LamSquirrelCage(Hscr=0.11, Lscr=0.12)
@@ -66,7 +68,7 @@ class TestSBar(object):
         self.material_dict = material_dict
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_Hscr.value() == 0.11
         assert self.widget.lf_Lscr.value() == 0.12
@@ -128,7 +130,7 @@ class TestSBar(object):
         assert self.widget.w_bar.w_out.out_ratio.text() == "Sbar / Sslot: 100 [%]"
 
     def test_set_Hscr(self):
-        """Check that the Widget allow to update Hscr"""
+        """Check that the Widget allow to update Hscr."""
         # Clear the field before writing the new value
         self.widget.lf_Hscr.clear()
         value = round(uniform(0, 1), 4)
@@ -138,7 +140,7 @@ class TestSBar(object):
         assert self.test_obj.rotor.Hscr == value
 
     def test_set_Lscr(self):
-        """Check that the Widget allow to update Lscr"""
+        """Check that the Widget allow to update Lscr."""
         # Clear the field before writing the new value
         self.widget.lf_Lscr.clear()
         value = round(uniform(0, 1), 4)
@@ -148,7 +150,7 @@ class TestSBar(object):
         assert self.test_obj.rotor.Lscr == value
 
     def test_set_Hbar(self):
-        """Check that the Widget allow to update Hbar"""
+        """Check that the Widget allow to update Hbar."""
         # Clear the field before writing the new value
         self.widget.w_bar.lf_Hbar.clear()
         value = round(uniform(0, 1), 4)
@@ -158,7 +160,7 @@ class TestSBar(object):
         assert self.test_obj.rotor.winding.conductor.Hbar == value
 
     def test_set_Wbar(self):
-        """Check that the Widget allow to update Wbar"""
+        """Check that the Widget allow to update Wbar."""
         # Clear the field before writing the new value
         self.widget.w_bar.lf_Wbar.clear()
         value = round(uniform(0, 1), 4)
@@ -168,7 +170,7 @@ class TestSBar(object):
         assert self.test_obj.rotor.winding.conductor.Wbar == value
 
     def test_set_Lewout(self):
-        """Check that the Widget allow to update Lewout"""
+        """Check that the Widget allow to update Lewout."""
         # Clear the field before writing the new value
         self.widget.lf_Lewout.clear()
         value = round(uniform(0, 1), 4)
@@ -178,7 +180,7 @@ class TestSBar(object):
         assert self.test_obj.rotor.winding.Lewout == value
 
     def test_set_material(self):
-        """Check that the combobox update the material"""
+        """Check that the combobox update the material."""
         self.widget.w_mat_scr.c_mat_type.setCurrentIndex(0)
         assert self.test_obj.rotor.ring_mat.name == "test1"
         assert self.test_obj.rotor.ring_mat.elec.rho == 0.31
@@ -192,7 +194,7 @@ class TestSBar(object):
         assert self.test_obj.rotor.ring_mat.elec.rho == 0.33
 
     def test_set_cond_type(self):
-        """Check that you can change the conductor type"""
+        """Check that you can change the conductor type."""
         # To remember to update the test
         assert self.widget.c_bar_type.count() == 2
         # Check init position
@@ -206,7 +208,7 @@ class TestSBar(object):
         assert type(self.test_obj.rotor.winding.conductor) is CondType21
 
     def test_init_PCondType21(self):
-        """Check that the init is setting a conductor if None"""
+        """Check that the init is setting a conductor if None."""
         self.test_obj.rotor = LamSquirrelCage(Hscr=0.21, Lscr=0.22)
         self.test_obj.rotor.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         self.test_obj.rotor.winding.Lewout = 0.23
@@ -218,7 +220,7 @@ class TestSBar(object):
         assert type(self.widget.machine.rotor.winding.conductor) is CondType21
 
     def test_init_PCondType22(self):
-        """Check that the init is setting a conductor if None"""
+        """Check that the init is setting a conductor if None."""
         self.test_obj.rotor = LamSquirrelCage(Hscr=0.21, Lscr=0.22)
         self.test_obj.rotor.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         self.test_obj.rotor.winding.Lewout = 0.23
@@ -230,7 +232,7 @@ class TestSBar(object):
         assert type(self.widget.machine.rotor.winding.conductor) is CondType22
 
     def test_check(self):
-        """Check that the check method return errors"""
+        """Check that the check method return errors."""
         lam = LamSquirrelCage(Hscr=0.21, Lscr=0.22)
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         set_empty(lam.winding, "Lewout")

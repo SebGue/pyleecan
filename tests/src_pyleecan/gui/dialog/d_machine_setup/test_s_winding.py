@@ -1,28 +1,28 @@
-# -*- coding: utf-8 -*-
 
-from tests.src_pyleecan.gui import incomplete
 import sys
-from os.path import join, isfile
+from os.path import isfile, join
 from random import uniform
+from unittest import mock
+
 from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
-import mock
-import pytest
+
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_scim import MachineSCIM
-from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
-from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
+from pyleecan.slot.slot_w22 import SlotW22
+from tests.src_pyleecan.gui import incomplete
 
 
-class TestSWinding(object):
-    """Test that the widget SWinding behave like it should"""
+class TestSWinding:
+    """Test that the widget SWinding behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSWinding")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -30,7 +30,7 @@ class TestSWinding(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         test_obj = MachineSCIM()
         test_obj.stator = LamSlotWind()
@@ -57,11 +57,11 @@ class TestSWinding(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
         assert self.widget.in_Zs.text() == "Slot number: 36"
         assert self.widget.in_p.text() == "Pole pair number: 3"
         assert self.widget.si_qs.value() == 6
@@ -85,7 +85,7 @@ class TestSWinding(object):
         )
 
         assert self.widget.c_wind_type.currentIndex() == 0
-        assert type(self.test_obj.stator.winding) == Winding
+        assert type(self.test_obj.stator.winding) is Winding
 
         self.test_obj = MachineSCIM()
         self.test_obj.stator = LamSlotWind()
@@ -112,16 +112,16 @@ class TestSWinding(object):
         assert not self.widget.machine.stator.winding.is_reverse_wind
 
     def test_set_wind_type(self):
-        """Check that the Widget allow to update type_winding"""
+        """Check that the Widget allow to update type_winding."""
 
         self.widget.c_wind_type.setCurrentIndex(1)
-        assert type(self.widget.obj.winding) == WindingUD
+        assert type(self.widget.obj.winding) is WindingUD
 
         self.widget.c_wind_type.setCurrentIndex(0)
-        assert type(self.widget.obj.winding) == Winding
+        assert type(self.widget.obj.winding) is Winding
 
     def test_generate(self):
-        """Check that the Widget allow to update qs"""
+        """Check that the Widget allow to update qs."""
         self.widget.si_qs.setValue(3)
         self.widget.c_layer_def.setCurrentIndex(2)
         self.widget.si_coil_pitch.setValue(5)
@@ -160,28 +160,28 @@ class TestSWinding(object):
             self.widget.b_import.clicked.emit()
 
     def test_set_is_reverse(self):
-        """Check that the Widget allow to update is_reverse_wind"""
+        """Check that the Widget allow to update is_reverse_wind."""
         self.widget.is_reverse.setCheckState(Qt.Unchecked)
         assert not self.widget.obj.winding.is_reverse_wind
         self.widget.is_reverse.setCheckState(Qt.Checked)
         assert self.widget.obj.winding.is_reverse_wind
 
     def test_set_is_reverse_layer(self):
-        """Check that the Widget allow to update is_reverse_layer"""
+        """Check that the Widget allow to update is_reverse_layer."""
         self.widget.is_reverse_layer.setCheckState(Qt.Unchecked)
         assert not self.widget.obj.winding.is_reverse_layer
         self.widget.is_reverse_layer.setCheckState(Qt.Checked)
         assert self.widget.obj.winding.is_reverse_layer
 
     def test_set_is_permute_B_C(self):
-        """Check that the Widget allow to update is_permute_B_C"""
+        """Check that the Widget allow to update is_permute_B_C."""
         self.widget.is_permute_B_C.setCheckState(Qt.Unchecked)
         assert not self.widget.obj.winding.is_permute_B_C
         self.widget.is_permute_B_C.setCheckState(Qt.Checked)
         assert self.widget.obj.winding.is_permute_B_C
 
     def test_set_c_layer_def(self):
-        """Check that the Widget allow to update layer definition"""
+        """Check that the Widget allow to update layer definition."""
 
         # First state: machine has two layers
         assert self.widget.obj.winding.Nlayer == 2
@@ -204,7 +204,7 @@ class TestSWinding(object):
         assert self.widget.obj.winding.is_change_layer
 
     def test_set_Nslot(self):
-        """Check that the Widget allow to update Nslot"""
+        """Check that the Widget allow to update Nslot."""
         self.widget.si_Nslot.clear()  # Clear the field before writing
         value = int(uniform(0, 100))
         self.widget.si_Nslot.setValue(value)
@@ -212,7 +212,7 @@ class TestSWinding(object):
         assert self.widget.obj.winding.Nslot_shift_wind == value
 
     def test_set_Npcp(self):
-        """Check that the Widget allow to update Npcp"""
+        """Check that the Widget allow to update Npcp."""
         self.widget.si_Npcp.clear()  # Clear the field before writing
         value = int(uniform(1, 3))
         self.widget.si_Npcp.setValue(value)
@@ -220,7 +220,7 @@ class TestSWinding(object):
         assert self.widget.obj.winding.Npcp == value
 
     def test_check(self):
-        """Check that the check works correctly"""
+        """Check that the check works correctly."""
         rotor = LamSlotWind()
         rotor.slot = SlotW22(Zs=36, H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         rotor.winding = incomplete(Winding, p=8, qs=None)

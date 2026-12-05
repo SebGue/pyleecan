@@ -13,18 +13,16 @@ if TYPE_CHECKING:
 
 
 class VarParamSweep(VarParam):
-    """Handle multisimulation by varying parameters"""
+    """Handle multisimulation by varying parameters."""
 
     NAME: ClassVar = "Parameter Sweep"
     """Name of the multi-simulation in the messages and outputs"""
 
     def check_param(self, *, simu: Simulation) -> None:
-        """Check VarParamSweep parameters validity
+        """Check VarParamSweep parameters validity.
 
         Parameters
         ----------
-        self : VarParamSweep
-            A VarParamSweep object
         simu : Simulation
             Simulation holding the object
 
@@ -50,7 +48,6 @@ class VarParamSweep(VarParam):
                 raise ParamExplorerError("ParamExplorer.value_list cannot be empty")
 
         # Default simulation index
-        N_simu = self.get_simu_number()
 
         # Keep every output if there is no DataKeeper defined
         if len(self.datakeeper_list) == 0 and self.is_keep_all_output is False:
@@ -68,12 +65,10 @@ class VarParamSweep(VarParam):
                 raise DataKeeperError("DataKeeper.keeper must be defined")
 
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
-        """Generate all the simulation for the multi-simulation
+        """Generate all the simulation for the multi-simulation.
 
         Parameters
         ----------
-        self : VarParamSweep
-            a VarParamSweep object
         ref_simu : Simulation
             Reference simulation to copy / update
 
@@ -117,7 +112,7 @@ class VarParamSweep(VarParam):
 
             # Edit it using setter
             for setter, value, symbol in zip(
-                setter_list, simu_param_values, params_symbol_list
+                setter_list, simu_param_values, params_symbol_list, strict=True
             ):
                 params_value_dict[symbol].append(value)
                 setter(new_simu, value)
@@ -142,12 +137,7 @@ class VarParamSweep(VarParam):
         return multisim_dict
 
     def get_simu_number(self) -> int:
-        """Return the number of simulation defined by the Param Explorer
-
-        Parameters
-        ----------
-        self : VarParamSweep
-            A VarParamSweep object
+        """Return the number of simulation defined by the Param Explorer.
 
         Returns
         -------

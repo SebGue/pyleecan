@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 
 class RefQuad4(RefElement):
-    """Store quadrangel elements for 2D mesh"""
+    """Store quadrangel elements for 2D mesh."""
 
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1
@@ -18,8 +18,6 @@ class RefQuad4(RefElement):
 
         Parameters
         ----------
-        self : RefQuad4
-             a RefQuad4 object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -39,18 +37,16 @@ class RefQuad4(RefElement):
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray | None:
-        """Return the coordinate of the equivalent point in the ref element
+        """Return the coordinate of the equivalent point in the ref element.
 
         Parameters
         ----------
-        self : RefQuad4
-            a RefQuad4 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
             coordinates of a point
 
-            Returns
+        Returns
         -------
         pt1_ref : ndarray
             coordinates of the ref point
@@ -59,7 +55,7 @@ class RefQuad4(RefElement):
         return None
 
     def grad_shape_function(self, point):
-        """Return the gradient of linear shape functions in reference triangle for a given point"""
+        """Return the gradient of linear shape functions in reference triangle for a given point."""
         # TODO
         return None
 
@@ -73,8 +69,6 @@ class RefQuad4(RefElement):
 
         Parameters
         ----------
-        self : RefQuad4
-            a RefQuad4 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -110,6 +104,6 @@ class RefQuad4(RefElement):
         return None, None
 
     def shape_function(self, points):
-        """Return the values of linear shape functions in reference triangle for a given point"""
+        """Return the values of linear shape functions in reference triangle for a given point."""
         # TODO
         return None, None

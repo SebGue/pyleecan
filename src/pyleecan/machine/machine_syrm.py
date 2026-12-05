@@ -9,7 +9,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineSyRM(MachineSync):
-    """Synchronous Reluctance Machine
+    """Synchronous Reluctance Machine.
 
     Attributes
     ----------
@@ -20,17 +20,10 @@ class MachineSyRM(MachineSync):
     """
 
     rotor: LamHole = Field(default_factory=lambda: LamHole())
-    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
-
-        Parameters
-        ----------
-        self : MachineSyRM
-            The machine object to check
+        """Check that the Machine object is correct.
 
         Returns
         -------
@@ -38,6 +31,7 @@ class MachineSyRM(MachineSync):
 
 
         Raises
+        ------
         _______
         M3C_WrongRotor
             The Rotor of a Machine_Type_3 must be a LamHole
@@ -59,12 +53,7 @@ class MachineSyRM(MachineSync):
             raise MSy_PError("The stator and the rotor must have the same value for p")
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
-
-        Parameters
-        ----------
-        self : MachineSyRM
-            A MachineSyRM object
+        """Return a string with the may information about the machine architecture.
 
         Returns
         -------

@@ -1,23 +1,26 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
 from logging import getLogger
+from typing import TYPE_CHECKING, Any
 
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan.machine.bore import Bore
-from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import (
+    PBoreFlower,
+)
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import (
+    PBoreSinePole,
+)
+from pyleecan.gui.dialog.d_machine_setup.d_bore.ui_d_bore import Ui_DBore
 from pyleecan.gui.utils.draft import empty_object
-from pyleecan.gui.utils.spin_info import set_help
 from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import PBoreFlower
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import PBoreSinePole
-from pyleecan.gui.dialog.d_machine_setup.d_bore.ui_d_bore import Ui_DBore
-from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.gui.utils.spin_info import set_help
+from pyleecan.machine.bore import Bore
+from pyleecan.machine.bore_flower import BoreFlower
 
 # List to convert index of combobox to bore type
 WIDGET_LIST = [
@@ -32,7 +35,7 @@ BORE_NAME = [wid.bore_name for wid in WIDGET_LIST]
 
 
 class DBore(Ui_DBore, QDialog):
-    """Step to set the bore with winding"""
+    """Step to set the bore with winding."""
 
     if TYPE_CHECKING:
         # Page of the bore (of WIDGET_LIST), for the type checkers
@@ -44,12 +47,10 @@ class DBore(Ui_DBore, QDialog):
     """Signal: the machine changed (to save)"""
 
     def __init__(self, lam):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
-        self : DBore
-            A DBore widget
         lam : Lamination
             current lamination to edit
         """
@@ -102,12 +103,7 @@ class DBore(Ui_DBore, QDialog):
         self.b_ok.clicked.connect(self.valid_bore)
 
     def check(self):
-        """Check that the current lamination have all the needed field set
-
-        Parameters
-        ----------
-        self: DBore
-            A DBore object
+        """Check that the current lamination have all the needed field set.
 
         Returns
         -------
@@ -117,16 +113,14 @@ class DBore(Ui_DBore, QDialog):
         return self.w_bore.problem()
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def s_change_bore(self, index):
-        """Signal to update the bore object and widget
+        """Signal to update the bore object and widget.
 
         Parameters
         ----------
-        self : DBore
-            A DBore object
         index : int
             Current index of the combobox
         """
@@ -135,13 +129,7 @@ class DBore(Ui_DBore, QDialog):
         self.s_update_bore()
 
     def s_plot(self):
-        """Try to plot the lamination
-
-        Parameters
-        ----------
-        self : DBore
-            A DBore object
-        """
+        """Try to plot the lamination."""
         # We have to make sure the bore is right before trying to plot it
         error = self.check()
         if self.lam.is_stator:
@@ -164,13 +152,7 @@ class DBore(Ui_DBore, QDialog):
                 log_error(self, err_msg)
 
     def s_update_bore(self):
-        """Update the bore widget
-
-        Parameters
-        ----------
-        self : DBore
-            A DBore object
-        """
+        """Update the bore widget."""
 
         # Regenerate the pages with the new values
         self.w_bore.hide()  # Deleted by Qt (no garbage collection crash)
@@ -182,13 +164,7 @@ class DBore(Ui_DBore, QDialog):
         self.main_layout.insertWidget(1, self.w_bore)
 
     def set_alpha(self):
-        """Signal to update the value of alpha according to the line edit
-
-        Parameters
-        ----------
-        self : DBore
-            A DBore object
-        """
+        """Signal to update the value of alpha according to the line edit."""
         alpha = self.lf_alpha.value() or 0
         if self.c_alpha_unit.currentIndex() == 1:  # deg
             alpha = alpha * pi / 180
@@ -198,12 +174,10 @@ class DBore(Ui_DBore, QDialog):
         self.saveNeeded.emit()
 
     def set_bore_type(self, index):
-        """Initialize self.lam with the bore corresponding to index
+        """Initialize self.lam with the bore corresponding to index.
 
         Parameters
         ----------
-        self : DBore
-            A DBore object
         index : int
             Index of the selected bore type in the list
         """
@@ -226,13 +200,7 @@ class DBore(Ui_DBore, QDialog):
         self.saveNeeded.emit()
 
     def valid_bore(self):
-        """Validate the bore and update the lamination
-
-        Parameters
-        ----------
-        self : DBore
-            a DBore object
-        """
+        """Validate the bore and update the lamination."""
         error = self.check()
 
         if error:  # Error => Display it

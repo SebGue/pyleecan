@@ -3,13 +3,13 @@ import numpy as np
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_model_joule import LossModelJoule
 from pyleecan.loss.loss_model_magnet import LossModelMagnet
 from pyleecan.loss.loss_model_proximity import LossModelProximity
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 
@@ -68,7 +68,6 @@ def find_best_phi0_jaguar():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
     )
 
     simu_vop = simu.model_copy(deep=True)
@@ -86,7 +85,7 @@ def find_best_phi0_jaguar():
 @pytest.mark.femm
 @pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Loss_Jaguar():
-    """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
+    """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation."""
 
     machine = load_machine("Jaguar_I_Pace")
     machine.plot()
@@ -115,7 +114,6 @@ def test_FEMM_Loss_Jaguar():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
         is_sliding_band=True,
     )
 
@@ -196,7 +194,7 @@ def test_FEMM_Loss_Jaguar():
 @pytest.mark.femm
 @pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Loss_Jaguar_no_skew():
-    """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
+    """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation."""
 
     machine = load_machine("Jaguar_I_Pace_no_skew")
 
@@ -222,7 +220,6 @@ def test_FEMM_Loss_Jaguar_no_skew():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
         # is_sliding_band=True
     )
 

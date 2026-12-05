@@ -40,7 +40,7 @@ def test_matrix():
 
 
 def test_slices():
-    """One import for each slice"""
+    """One import for each slice."""
     flux = [ImportMatrixVal(value=FLUX), ImportMatrixVal(value=2 * FLUX)]
     position = np.array([-0.02, 0.02])
     out = run(B_dict={"B_{rad}": flux}, slice=position, **axes())
@@ -52,7 +52,7 @@ def test_slices():
 
 
 def test_excel(tmp_path):
-    """Axes in the first row (angle) and the first column (time)"""
+    """Axes in the first row (angle) and the first column (time)."""
     path = (tmp_path / "flux.xlsx").as_posix()
     table = np.zeros((N_TIME + 1, N_ANGLE + 1))
     table[1:, 0], table[0, 1:], table[1:, 1:] = TIME, ANGLE, FLUX

@@ -3,9 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-from pydantic import Field
 
-from pyleecan._core.errors import InputError
+from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
@@ -22,7 +21,7 @@ if TYPE_CHECKING:
 
 
 class InputFlux(InputCurrent):
-    """Input to skip the magnetic module and start with the structural one
+    """Input to skip the magnetic module and start with the mechanical one.
 
     Attributes
     ----------
@@ -38,42 +37,32 @@ class InputFlux(InputCurrent):
         Dict of Import objects or lists for each component of the flux
     unit : str or None, default None
         Unit of the flux if not T
-    slice : ndarray or None, unit m, default None
-        Slice axis values
+    slice : ndarray or None, default None
+        Slice axis values [m]
     B_enforced : VectorField or None, default None
         Airgap flux density as VectorField object
     """
 
     per_a: int = 1
-    """Angle periodicity"""
     per_t: int = 1
-    """Time periodicity"""
     is_antiper_a: bool = False
-    """If angle is antiperiodic"""
     is_antiper_t: bool = False
-    """If time is antiperiodic"""
     B_dict: dict[str, Any] | None = None
-    """Dict of Import objects or lists for each component of the flux"""
     unit: str | None = None
-    """Unit of the flux if not T"""
-    slice: NDArray | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """Slice axis values"""
+    slice: NDArray | None = None
     B_enforced: VectorField | None = None
-    """Airgap flux density as VectorField object"""
 
     def gen_input(
         self,
         *,
         simu: Simulation,
         output: Output,
-        VERBOSE_KEY={"B_{rad}": "Radial", "B_{circ}": "Tangential", "B_{ax}": "Axial"},
+        VERBOSE_KEY=None,
     ) -> None:
-        """Generate the input for the force/stress module (magnetic output)
+        """Generate the input for the force/stress module (magnetic output).
 
         Parameters
         ----------
-        self : InputFlux
-            An InputFlux object
         simu : Simulation
             Simulation holding the input
         output : Output
@@ -83,12 +72,18 @@ class InputFlux(InputCurrent):
         """
 
         # Call InputCurrent.gen_input()
+        if VERBOSE_KEY is None:
+            VERBOSE_KEY = {
+                "B_{rad}": "Radial",
+                "B_{circ}": "Tangential",
+                "B_{ax}": "Axial",
+            }
         InputCurrent.gen_input(self, simu=simu, output=output)
 
         if simu.machine is not None:
-            machine = simu.machine
+            pass
         else:
-            raise Exception("Cannot import flux if simu.machine is None")
+            raise FieldMissingError("Cannot import flux if simu.machine is None")
 
         logger = get_logger(simu)
 

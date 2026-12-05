@@ -1,36 +1,35 @@
-from os import makedirs
-from os.path import join, isdir
 from multiprocessing import cpu_count
+from os import makedirs
+from os.path import isdir, join
 
 import pytest
-from numpy import exp, sqrt, pi, max as np_max, ones
+from numpy import exp, ones, pi, sqrt
+from numpy import max as np_max
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.bore_ud import BoreUD
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.geometry.segment import Segment
-from pyleecan.machine.bore_ud import BoreUD
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m18 import SlotM18
 from pyleecan.slot.slot_m18_2 import SlotM18_2
-from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan.machine.bore_flower import BoreFlower
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.force.force_mt import ForceMT
-
-from pyleecan.definitions import dict_2D
-
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_polar import VentilationPolar
 
 
 # python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_periodicity.py
 @pytest.mark.femm
 def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
-    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
+    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules."""
 
     SPMSM_015 = load_machine("SPMSM_015")
 
@@ -167,7 +166,7 @@ def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
     assert_array_almost_equal(time3, time4, decimal=6)
 @pytest.mark.femm
 def test_FEMM_periodicity_time(tmp_path):
-    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
+    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules."""
 
     SPMSM_015 = load_machine("SPMSM_015")
 
@@ -296,14 +295,12 @@ def test_FEMM_periodicity_time(tmp_path):
     arg_list = ["time"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    time = result["time"]
 
     # Check Flux spatio-temporal reconstruction full
     Bflux2 = out2.mag.B
     arg_list = ["time"]
     result2 = Bflux2.get_rphiz_along(*arg_list)
     Brad2 = result2["radial"]
-    time = result2["time"]
 
     assert_array_almost_equal(Brad, Brad2, decimal=2)
 
@@ -312,18 +309,16 @@ def test_FEMM_periodicity_time(tmp_path):
     arg_list = ["time"]
     result_AGSF = AGSF.get_rphiz_along(*arg_list)
     Prad = result_AGSF["radial"]
-    time = result_AGSF["time"]
 
     AGSF2 = out2.force.AGSF
     arg_list = ["time"]
     result_AGSF2 = AGSF2.get_rphiz_along(*arg_list)
     Prad2 = result_AGSF2["radial"]
-    time = result_AGSF2["time"]
 
     assert_array_almost_equal(Prad / 100000, Prad2 / 100000, decimal=2)
 @pytest.mark.femm
 def test_FEMM_periodicity_angle(tmp_path):
-    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
+    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules."""
 
     SPMSM_015 = load_machine("SPMSM_015")
     # Add ventilation ducts on symmetry lines
@@ -359,7 +354,7 @@ def test_FEMM_periodicity_angle(tmp_path):
     H0 = SPMSM_015.stator.slot.H0 * 0.8
     NBS = SlotCirc(Zs=Zs, W0=W0, H0=H0)
     SPMSM_015.stator.notch = [NotchEvenDist(alpha=0, notch_shape=NBS)]
-    NYS = SlotM10(Zs=Zs, W0=W0, H0=H0, is_bore=False)
+    SlotM10(Zs=Zs, W0=W0, H0=H0, is_bore=False)
     # SPMSM_015.stator.notch.append(NotchEvenDist(alpha=0, notch_shape=NYS))
 
     Zr = SPMSM_015.rotor.slot.Zs
@@ -367,7 +362,7 @@ def test_FEMM_periodicity_angle(tmp_path):
     H0 = SPMSM_015.rotor.comp_height_yoke() * 0.05
     NBR = SlotCirc(Zs=Zr, W0=W0, H0=H0)
     SPMSM_015.rotor.notch = [NotchEvenDist(alpha=0.001, notch_shape=NBR)]
-    NYR = SlotM10(Zs=Zr, W0=W0, H0=H0, is_bore=False)
+    SlotM10(Zs=Zr, W0=W0, H0=H0, is_bore=False)
     # SPMSM_015.rotor.notch.append(NotchEvenDist(alpha=0, notch_shape=NYR))
 
     # fig, ax = SPMSM_015.plot(sym=3, is_clean_plot=True)
@@ -485,7 +480,6 @@ def test_FEMM_periodicity_angle(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]
@@ -495,7 +489,7 @@ def test_FEMM_periodicity_angle(tmp_path):
     assert_array_almost_equal(Brad, Brad2, decimal=1)
 @pytest.mark.femm
 def test_Bore_sym(tmp_path):
-    """Check that angular periodicity can be applied on Bore shape"""
+    """Check that angular periodicity can be applied on Bore shape."""
     res_path = join(tmp_path, "test_Bore_sym")
     if not isdir(res_path):
         makedirs(res_path)
@@ -654,7 +648,7 @@ def test_Bore_sym(tmp_path):
     assert_array_almost_equal(Brad, Brad2, decimal=1)
 @pytest.mark.femm
 def test_Ring_Magnet(tmp_path):
-    """Check that a machine with Ring magnet can be simulated with sym"""
+    """Check that a machine with Ring magnet can be simulated with sym."""
     machine = load_machine("SPMSM_001")
     machine.rotor.slot = SlotM18.from_object(machine.rotor.slot)
     simu = Simu1(name="test_FEMM_periodicity_RingMag", machine=machine)
@@ -741,7 +735,7 @@ def test_Ring_Magnet(tmp_path):
     assert_array_almost_equal(time, time2, decimal=6)
 @pytest.mark.femm
 def test_Ring_Magnet_2(tmp_path):
-    """Check that a machine with 2 Ring magnet can be simulated with sym"""
+    """Check that a machine with 2 Ring magnet can be simulated with sym."""
     machine = load_machine("SPMSM_001")
     H0 = machine.rotor.slot.H0
     machine.rotor.slot = SlotM18_2.from_object(machine.rotor.slot)

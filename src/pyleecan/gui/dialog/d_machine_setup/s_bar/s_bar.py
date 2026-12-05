@@ -5,16 +5,20 @@ from typing import TYPE_CHECKING, Any
 from PySide6.QtWidgets import QListView
 
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import (
+    PCondType21,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import (
+    PCondType22,
+)
 from pyleecan.gui.dialog.d_machine_setup.s_bar.ui_s_bar import Ui_SBar
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
 from pyleecan.gui.utils.draft import Draft, missing_fields, missing_message
-from pyleecan.gui.widgets.draft_page import DraftPage
 from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.utils.spin_info import set_help
+from pyleecan.gui.widgets.draft_page import DraftPage
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import PCondType21
-from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import PCondType22
 
 # Information to fill the conductor type combobox
 WIDGET_LIST = [PCondType21, PCondType22]
@@ -26,7 +30,7 @@ COND_NAME = [wid.cond_name for wid in WIDGET_LIST]
 
 
 class SBar(Ui_SBar, DraftPage):
-    """Step to setup the Rotor Bar for SCIM machine"""
+    """Step to setup the Rotor Bar for SCIM machine."""
 
     if TYPE_CHECKING:
         # Page of the conductor (of WIDGET_LIST), for the type checkers
@@ -42,12 +46,10 @@ class SBar(Ui_SBar, DraftPage):
     """Fields set in the object of the machine, which the draft follows (materials)"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the widget according to machine
+        """Initialize the widget according to machine.
 
         Parameters
         ----------
-        self : SBar
-            A SBar widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -72,13 +74,13 @@ class SBar(Ui_SBar, DraftPage):
         self.start(machine.rotor)
 
     def apply_draft(self):
-        """Put the drafts of the page and of the bar in the machine"""
+        """Put the drafts of the page and of the bar in the machine."""
         super().apply_draft()
         self.w_bar.apply_draft()
 
     @classmethod
     def check(cls, lamination):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -106,26 +108,26 @@ class SBar(Ui_SBar, DraftPage):
             return str(e)
 
     def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
+        """Message of what is wrong in the draft (None: valid)."""
         if self.machine.rotor.ring_mat is None:
             return "You must set the ring material !"
         return None
 
     def get_object(self):
-        """Object of the machine"""
+        """Object of the machine."""
         return self.machine.rotor
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         return self.g_bar
 
     def init_draft(self):
-        """Values of the draft to set before the page shows them"""
+        """Values of the draft to set before the page shows them."""
         self.winding_draft = Draft(self.machine.rotor.winding, ("Lewout",))
         self.drafts.append(self.winding_draft)
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         self.add_field(
             self.winding_draft,
             "Lewout",
@@ -163,29 +165,21 @@ class SBar(Ui_SBar, DraftPage):
         self.b_plot.clicked.connect(self.s_plot)
 
     def problem(self):
-        """Message of what is wrong in the page or in the bar (None: valid)"""
+        """Message of what is wrong in the page or in the bar (None: valid)."""
         problem = super().problem()
         bar_problem = self.w_bar.problem()  # Always: to show its errors
         return problem or bar_problem
 
     def s_plot(self):
-        """Try to plot the machine
-
-        Parameters
-        ----------
-        self : SBar
-            A SBar object
-        """
+        """Try to plot the machine."""
         self.machine.plot()
         set_plot_gui_icon()
 
     def s_set_bar_type(self, index):
-        """Setup the Gui for the selected conductor type
+        """Setup the Gui for the selected conductor type.
 
         Parameters
         ----------
-        self : SBar
-            A SBar object
         index : int
             Index of the selected conductor type
         """
@@ -199,7 +193,7 @@ class SBar(Ui_SBar, DraftPage):
             log_error(self, "Error while selecting bar type:\n" + str(e))
 
     def set_object(self, obj):
-        """Values of the rotor set by the page"""
+        """Values of the rotor set by the page."""
         rotor = self.machine.rotor
         for target, source, name in (
             (rotor, obj, "Hscr"),
@@ -213,7 +207,7 @@ class SBar(Ui_SBar, DraftPage):
                 setattr(target, name, value)
 
     def show_bar(self, index):
-        """Show the page of a conductor"""
+        """Show the page of a conductor."""
         layout = self.g_bar.layout()
         assert layout is not None  # set by the ui file
         layout.removeWidget(self.w_bar)

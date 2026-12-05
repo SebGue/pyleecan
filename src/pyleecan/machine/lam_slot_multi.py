@@ -5,15 +5,19 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import LamSlotMultiAlphaError
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 from pyleecan.slot.slot import Slot
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
-from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -21,34 +25,24 @@ if TYPE_CHECKING:
 
 
 class LamSlotMulti(Lamination):
-    """Lamination with list of Slot
+    """Lamination with list of Slot.
 
     Attributes
     ----------
     slot_list : [Slot], default []
         List of lamination Slot
-    alpha : ndarray, unit [rad], default array([], dtype=float64)
-        Angular position of the Slots
+    alpha : ndarray, default array([], dtype=float64)
+        Angular position of the Slots [rad]
     sym_dict_enforced : dict or None, default None
         Dictionary to enforce the lamination symmetry
     """
 
     slot_list: list[Slot] = Field(default_factory=list)
-    """List of lamination Slot"""
-    alpha: NDArray = Field(
-        default_factory=lambda: np.array([]), json_schema_extra={"unit": "[rad]"}
-    )
-    """Angular position of the Slots"""
+    alpha: NDArray = Field(default_factory=lambda: np.array([]))
     sym_dict_enforced: dict[str, Any] | None = None
-    """Dictionary to enforce the lamination symmetry"""
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
-
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
+        """Check that the Lamination object is correct.
 
         Returns
         -------
@@ -83,12 +77,7 @@ class LamSlotMulti(Lamination):
             )
 
     def comp_height_yoke(self) -> float:
-        """Compute the yoke height
-
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
+        """Compute the yoke height.
 
         Returns
         -------
@@ -102,12 +91,7 @@ class LamSlotMulti(Lamination):
         return self.Rext - self.Rint - H
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
-
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
+        """Compute the periodicity factor of the lamination.
 
         Returns
         -------
@@ -133,11 +117,6 @@ class LamSlotMulti(Lamination):
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Lamination, Ventilation, Slot).
 
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
-
         Returns
         -------
         S_dict: dict
@@ -155,12 +134,7 @@ class LamSlotMulti(Lamination):
         return S_dict
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
-
-        Parameters
-        ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
+        """Return the number of pair of pole of the Lamination.
 
         Returns
         -------
@@ -172,12 +146,10 @@ class LamSlotMulti(Lamination):
         return self.get_Zs() // 2
 
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
-        """Returns an ordered description of the slot
+        """Returns an ordered description of the slot.
 
         Parameters
         ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
         sym: int
             Number of symmetry
         is_bore : bool
@@ -214,12 +186,7 @@ class LamSlotMulti(Lamination):
         return slot_list
 
     def get_Zs(self) -> int:
-        """Return the number of Slot of the Lamination
-
-        Parameters
-        ----------
-        self : LamSlotMulti
-            a LamSlotMulti object
+        """Return the number of Slot of the Lamination.
 
         Returns
         -------
@@ -232,12 +199,10 @@ class LamSlotMulti(Lamination):
 
     def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
-        (notches not taken into account, cf has_notch)
+        (notches not taken into account, cf has_notch).
 
         Parameters
         ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
         is_bore : bool
             True check if there are slots on the bore, else yoke
 
@@ -254,7 +219,7 @@ class LamSlotMulti(Lamination):
         if is_bore:
             return any([slot.is_bore in [None, True] for slot in self.slot_list])
         else:
-            return any([slot.is_bore == False for slot in self.slot_list])
+            return any([not slot.is_bore for slot in self.slot_list])
 
     def plot(  # ty: ignore[invalid-method-override]
         self,
@@ -273,12 +238,10 @@ class LamSlotMulti(Lamination):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> list | tuple[Figure, Axes]:
-        """Plot the Lamination with empty Slots in a matplotlib fig
+        """Plot the Lamination with empty Slots in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -346,7 +309,7 @@ class LamSlotMulti(Lamination):
                 add_patch(ax, patch)
 
             # Axis Setup
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # The Lamination is centered in the figure
             Lim = self.Rext * 1.5
@@ -364,11 +327,11 @@ class LamSlotMulti(Lamination):
             # Clean figure
             if is_clean_plot:
                 ax.set_axis_off()
-                ax.axis("equal")
+                ax.set_aspect("equal", adjustable="box")
                 remove_legend(ax)
                 ax.set_title("")
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
         else:
             return patches

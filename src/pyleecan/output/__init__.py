@@ -22,8 +22,8 @@ if TYPE_CHECKING:
     from pyleecan.output.out_mag import OutMag
     from pyleecan.output.out_mag_elmer import OutMagElmer
     from pyleecan.output.out_mag_femm import OutMagFEMM
+    from pyleecan.output.out_mech import OutMech
     from pyleecan.output.out_post import OutPost
-    from pyleecan.output.out_struct import OutStruct
     from pyleecan.output.output import Output
     from pyleecan.output.xoutput import XOutput
 
@@ -41,8 +41,8 @@ __all__ = [
     "OutMag",
     "OutMagElmer",
     "OutMagFEMM",
+    "OutMech",
     "OutPost",
-    "OutStruct",
     "Output",
     "XOutput",
 ]
@@ -63,8 +63,8 @@ __getattr__, __dir__ = lazy_classes(
         "OutMag": "out_mag",
         "OutMagElmer": "out_mag_elmer",
         "OutMagFEMM": "out_mag_femm",
+        "OutMech": "out_mech",
         "OutPost": "out_post",
-        "OutStruct": "out_struct",
         "Output": "output",
         "XOutput": "xoutput",
     },

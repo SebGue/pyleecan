@@ -1,19 +1,17 @@
-# -*- coding: utf-8 -*-
 
-import sys
-
-from pyleecan.slot.hole_m50 import HoleM50
-from pyleecan.machine.lam_hole import LamHole
 
 import pytest
 
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole_m50 import HoleM50
 
-class TestHole(object):
-    """Test that the methods of Hole behave like it should"""
+
+class TestHole:
+    """Test that the methods of Hole behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         return HoleM50(
             Zh=8,
@@ -29,17 +27,17 @@ class TestHole(object):
         )
 
     def test_get_is_stator(self, setup):
-        """Check that the get_is_stator function can raise an error"""
+        """Check that the get_is_stator function can raise an error."""
 
         with pytest.raises(TypeError, match="'lam'"):
             setup.get_is_stator()
 
         test_obj = LamHole(is_internal=True, Rext=0.075)
         test_obj.hole = [setup]
-        assert test_obj.hole[0].get_is_stator(lam=test_obj) == True
+        assert test_obj.hole[0].get_is_stator(lam=test_obj)
 
     def test_get_Rbo(self, setup):
-        """Check that the get_rbo function can raise an error"""
+        """Check that the get_rbo function can raise an error."""
 
         with pytest.raises(TypeError, match="'lam'"):
             setup.get_Rbo()

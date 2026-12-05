@@ -1,15 +1,15 @@
 import sys
-from os.path import join, isfile, isdir
-from os import makedirs
-import mock
+from os.path import isfile, join
+from unittest import mock
+
 import pytest
 from PySide6 import QtWidgets
 
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
-from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
-from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
-from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import library_path, load_matlib
+from pyleecan.definitions import DATA_DIR
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
+from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 
 matlib_path = join(DATA_DIR, "material")
 machine_path = join(DATA_DIR, "machine")
@@ -55,9 +55,9 @@ load_preview_test = [SCIM_dict, IPMSM_dict]
 
 
 # python -m pytest ./tests/src_pyleecan/gui/dialog/d_machine_setup/test_s_preview.py
-class TestSPreview(object):
+class TestSPreview:
     def setup_method(self):
-        """Setup the workspace and the GUI"""
+        """Setup the workspace and the GUI."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -66,7 +66,7 @@ class TestSPreview(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSPreview")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -75,13 +75,13 @@ class TestSPreview(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after all the test"""
+        """Exit the app after all the test."""
         cls.app.quit()
 
     @pytest.mark.parametrize("test_dict", load_preview_test)
     @pytest.mark.femm
     def test_load(self, test_dict, tmp_path):
-        """Check that you can load a machine"""
+        """Check that you can load a machine."""
         assert isfile(test_dict["file_path"])
 
         return_value = (test_dict["file_path"], "Json (*.json)")

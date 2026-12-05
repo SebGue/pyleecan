@@ -6,7 +6,12 @@ from math import exp
 from types import FunctionType
 from typing import Any
 
-import femm as pyfemm
+from pyleecan._core.optional_module import missing_module
+
+try:
+    import femm as pyfemm
+except ImportError as error:
+    raise missing_module("femm", "femm") from error
 
 if hasattr(pyfemm, "FemmSession"):  # Python binding of FEMM 5.0: also named femm
     raise ImportError(
@@ -26,11 +31,8 @@ except ImportError:
 from pyleecan._core.errors import FEMMError
 
 
-class _FEMMHandler(object):
-    """
-    Object to handle FEMM
-    enable to start FEMM and run commands in it
-    """
+class _FEMMHandler:
+    """Handler of FEMM 4.2: starts FEMM and runs commands in it."""
 
     __hash__ = None
 
@@ -43,7 +45,8 @@ class _FEMMHandler(object):
 
     def __getattr__(self, name: str) -> Callable[..., Any]:
         """Command of FEMM not defined here: the function of pyfemm (official), sending through
-        this handler"""
+        this handler.
+        """
         if name.startswith("__"):
             raise AttributeError(name)
         try:
@@ -57,13 +60,6 @@ class _FEMMHandler(object):
         self.HandleToFEMM = HandleToFEMM
         if is_windows_os:
             pythoncom.CoInitialize()
-
-    def _pyfemm(self) -> dict[str, Callable[..., Any]]:
-        """Functions of pyfemm sending through this handler (made once)"""
-        commands = self.__dict__.get("_commands")
-        if commands is None:
-            commands = self.__dict__["_commands"] = _bind_pyfemm(self)
-        return commands
 
     def callfemm(self, myString):
         """Send a command, and return its values."""
@@ -87,7 +83,7 @@ class _FEMMHandler(object):
         return _FEMMHandler()
 
     def doargs(self, *arg):
-        """Text of the arguments of a command (pyfemm)"""
+        """Text of the arguments of a command (pyfemm)."""
         return self._pyfemm()["doargs"](*arg)
 
     def mi_readdxf2(self, docname, tol):
@@ -101,16 +97,16 @@ class _FEMMHandler(object):
         )
 
     def model_dump(self, **kwargs):
-        """Saved data: the connection to FEMM is not saved"""
+        """Saved data: the connection to FEMM is not saved."""
         return {"__class__": "_FEMMHandler"}
 
     @classmethod
     def model_validate(cls, data, **kwargs):
-        """Handler of saved data: not connected to FEMM"""
+        """Handler of saved data: not connected to FEMM."""
         return cls()
 
     def num(self, n):
-        """Text of a number for FEMM (pyfemm)"""
+        """Text of a number for FEMM (pyfemm)."""
         return self._pyfemm()["num"](n)
 
     def openfemm(self, *arg):
@@ -133,7 +129,7 @@ class _FEMMHandler(object):
             self.main_restore()
 
     def run_lua(self, name: str, **values) -> None:
-        """Run a Lua script of the folder of the FEMM interface, its words being replaced by values
+        """Run a Lua script of the folder of the FEMM interface, its words being replaced by values.
 
         The script is written next to the files of my_path (one of the values), then removed.
 
@@ -144,15 +140,24 @@ class _FEMMHandler(object):
         **values
             {word of the script: value}; my_path: beginning of the path of the script
         """
-        with open(os.path.join(os.path.dirname(__file__), name)) as file:
+        with open(
+            os.path.join(os.path.dirname(__file__), name), encoding="utf-8"
+        ) as file:
             script = file.read()
         for word, value in values.items():
             script = script.replace(word, str(value))
         path = values["my_path"] + ".lua"
-        with open(path, "w") as file:
+        with open(path, "w", encoding="locale") as file:
             file.write(script)
         self.callfemm(f'dofile("{path}")')
         os.remove(path)
+
+    def _pyfemm(self) -> dict[str, Callable[..., Any]]:
+        """Functions of pyfemm sending through this handler (made once)."""
+        commands = self.__dict__.get("_commands")
+        if commands is None:
+            commands = self.__dict__["_commands"] = _bind_pyfemm(self)
+        return commands
 
 
 def _read_result(text):
@@ -160,7 +165,7 @@ def _read_result(text):
     if not text:
         return []
     if text[0] == "e":
-        raise Exception(text)
+        raise FEMMError(text)
     values = _read_numbers(text)
     if values is None:  # Complex numbers, texts, matrices
         values = eval(
@@ -188,7 +193,7 @@ def _read_numbers(text):
 
 def _bind_pyfemm(handler) -> dict[str, Callable[..., Any]]:
     """Functions of pyfemm (official) sending through a handler: the same code with the names
-    of the handler for its connection (callfemm, callfemm_noeval) and its texts (num, doargs)
+    of the handler for its connection (callfemm, callfemm_noeval) and its texts (num, doargs).
 
     pyfemm keeps one connection in its module; a handler has its own (parallel workers).
     """

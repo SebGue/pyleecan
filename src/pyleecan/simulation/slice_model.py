@@ -3,15 +3,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-from pydantic import Field
 
-from pyleecan._core.lazy_modules import scipy_stats
 from pyleecan._core.errors import InputError
+from pyleecan._core.lazy_modules import scipy_stats
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
+from pyleecan.definitions import dict_2D
 from pyleecan.scidatatool.data_pattern import DataPattern
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
-from pyleecan.definitions import dict_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -21,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class SliceModel(PyleecanModel):
-    """Class to hande slices in magnetics model
+    """Class to hande slices in magnetics model.
 
     Attributes
     ----------
@@ -29,14 +28,14 @@ class SliceModel(PyleecanModel):
         Type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")
     Nslices : int, default 5
         Number of slices
-    z_list : list or None, unit m, default None
-        List of slice positions
-    angle_rotor : ndarray or None, unit rad, default None
-        Array of rotor skew angles in case of skew
-    angle_stator : ndarray or None, unit rad, default None
-        Array of stator skew angles in case of skew
-    L : float or None, unit m, default None
-        Machine length (mean of rotor/stator lengths)
+    z_list : list or None, default None
+        List of slice positions [m]
+    angle_rotor : ndarray or None, default None
+        Array of rotor skew angles in case of skew [rad]
+    angle_stator : ndarray or None, default None
+        Array of stator skew angles in case of skew [rad]
+    L : float or None, default None
+        Machine length (mean of rotor/stator lengths) [m]
     is_step : bool or None, default None
         True to define slices as steps
     is_skew : bool or None, default None
@@ -44,31 +43,16 @@ class SliceModel(PyleecanModel):
     """
 
     type_distribution: str | None = None
-    """Type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")"""
     Nslices: int = 5
-    """Number of slices"""
-    z_list: list[Any] | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """List of slice positions"""
-    angle_rotor: NDArray | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Array of rotor skew angles in case of skew"""
-    angle_stator: NDArray | None = Field(
-        default=None, json_schema_extra={"unit": "rad"}
-    )
-    """Array of stator skew angles in case of skew"""
-    L: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """Machine length (mean of rotor/stator lengths)"""
+    z_list: list[Any] | None = None
+    angle_rotor: NDArray | None = None
+    angle_stator: NDArray | None = None
+    L: float | None = None
     is_step: bool | None = None
-    """True to define slices as steps"""
     is_skew: bool | None = None
-    """True if slices account for skew"""
 
     def get_data(self) -> DataPattern:
-        """Return the slice data object
-
-        Parameters
-        ----------
-        self : SliceModel
-            a SliceModel object
+        """Return the slice data object.
 
         Returns
         -------
@@ -114,12 +98,7 @@ class SliceModel(PyleecanModel):
         return Slice
 
     def get_distribution(self) -> list:
-        """Returns the slice distribution
-
-        Parameters
-        ----------
-        self : SliceModel
-            a SliceModel object
+        """Returns the slice distribution.
 
         Returns
         -------
@@ -191,12 +170,10 @@ class SliceModel(PyleecanModel):
         save_path: str | None = None,
         win_title: str | None = None,
     ) -> None:
-        """Plots skew angle
+        """Plots skew angle.
 
         Parameters
         ----------
-        self : SliceModel
-            a SliceModel object
         skew_axis : Axes, optional
             Not used
         fig : Figure, optional

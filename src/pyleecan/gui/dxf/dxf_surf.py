@@ -1,28 +1,31 @@
 from logging import getLogger
-from os.path import dirname, isfile, splitext, basename
+from os.path import basename, dirname, isfile, splitext
+
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
+)
+from matplotlib.backends.backend_qtagg import (
     NavigationToolbar2QT as NavigationToolbar,
 )
-from pyleecan._core.lazy_modules import ezdxf
 from numpy import angle as np_angle
 from numpy import array
 from PySide6.QtCore import QUrl
-from PySide6.QtGui import QIcon, QDesktopServices
+from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWidgets import (
     QDialog,
     QFileDialog,
     QMessageBox,
 )
 
-from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
-from pyleecan.gui.resources import pixmap_dict
 from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.lazy_modules import ezdxf
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.gui.dxf.dxf_to_pyleecan import convert_dxf_with_FEMM, dxf_to_pyleecan_list
 from pyleecan.gui.dxf.ui_dxf_surf import Ui_DXF_Surf
+from pyleecan.gui.resources import pixmap_dict
 from pyleecan.machine.utils.labels import HOLEV_LAB
+from pyleecan.slot.hole_ud import HoleUD
 
 # Column index for table
 
@@ -47,18 +50,16 @@ Z_TOL = 1e-4
 
 
 class DXF_Surf(Ui_DXF_Surf, QDialog):
-    """Dialog to create Vents or BoreUD objects from DXF files"""
+    """Dialog to create Vents or BoreUD objects from DXF files."""
 
     convert_dxf_with_FEMM = convert_dxf_with_FEMM
     """Conversion of a DXF file by FEMM (attribute: replaced in the tests)"""
 
     def __init__(self, dxf_path=None, Zh=None, lam=None, is_vent=True):
-        """Initialize the Dialog
+        """Initialize the Dialog.
 
         Parameters
         ----------
-        self : DXF_Surf
-            a DXF_Surf object
         dxf_path : str
             Path to a dxf file to read
         """
@@ -124,12 +125,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self.show()
 
     def check_selection(self):
-        """Check if every line in the selection form a surface
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
+        """Check if every line in the selection form a surface.
 
         Returns
         -------
@@ -159,17 +155,12 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         return True
 
     def enable_tolerance(self):
-        """Enable/Disable tolerance widget"""
+        """Enable/Disable tolerance widget."""
         self.lf_tol.setEnabled(self.is_convert.isChecked())
         self.in_tol.setEnabled(self.is_convert.isChecked())
 
     def get_hole(self):
-        """Generate the HoleUD object corresponding to the selected surfaces
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
+        """Generate the HoleUD object corresponding to the selected surfaces.
 
         Returns
         -------
@@ -200,12 +191,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         return hole
 
     def get_surface(self):
-        """Validate the selection and create a surface object
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
+        """Validate the selection and create a surface object.
 
         Returns
         -------
@@ -238,13 +224,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         return surf
 
     def init_graph(self):
-        """Initialize the viewer
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Initialize the viewer."""
         # Init fig
         fig, axes = plt.subplots(tight_layout=False)
         self.fig = fig
@@ -284,7 +264,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
 
         # Setup interaction with graph
         def select_line(event):
-            """Function to select/unselect the closest line from click"""
+            """Function to select/unselect the closest line from click."""
             # Ignore if matplotlib action is clicked
             is_ignore = False
             for action in self.toolbar.actions():
@@ -317,7 +297,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
                 self.canvas.draw()
 
         def zoom(event):
-            """Function to zoom/unzoom according the mouse wheel"""
+            """Function to zoom/unzoom according the mouse wheel."""
 
             base_scale = 0.8  # Scaling factor
             # get the current x and y limits
@@ -352,17 +332,11 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self.canvas.mpl_connect("scroll_event", zoom)
 
         # Axis cleanup
-        axes.axis("equal")
+        axes.set_aspect("equal", adjustable="box")
         axes.set_axis_off()
 
     def open_document(self):
-        """Open a new dxf in the viewer
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Open a new dxf in the viewer."""
 
         if self.dxf_path is None:
             return  # No file
@@ -397,17 +371,11 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
             )
 
     def open_tuto(self):
-        """Open the tutorial video in a web browser"""
+        """Open the tutorial video in a web browser."""
         QDesktopServices.openUrl(QUrl(self.url))
 
     def plot(self):
-        """Plot the current state of the hole
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Plot the current state of the hole."""
         hole = self.get_hole()
         if self.lam is None:
             hole.plot(is_add_arrow=True)
@@ -418,7 +386,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
             self.lam.plot(fig=fig, ax=ax2)
 
     def remove_selection(self):
-        """Remove the selection"""
+        """Remove the selection."""
         # Remove selection
         self.selected_list = [0 for line in self.line_list]
         # Redraw all the lines (in black)
@@ -429,13 +397,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self.canvas.draw()
 
     def save(self):
-        """Save the HoleUD object in a json file
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
+        """Save the HoleUD object in a json file."""
 
         hole = self.get_hole()
 
@@ -456,19 +418,13 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
                 )
 
     def set_center(self):
-        """Update the position of the center"""
+        """Update the position of the center."""
         self.Zcenter = self.lf_center_x.value() + 1j * self.lf_center_y.value()
         self.update_graph()
 
     def update_graph(self):
-        """Clean and redraw all the lines in viewer
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-        """
-        fig, axes = self.fig, self.axes
+        """Clean and redraw all the lines in viewer."""
+        _fig, axes = self.fig, self.axes
         axes.clear()
         axes.set_axis_off()
 

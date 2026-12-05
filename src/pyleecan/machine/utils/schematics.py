@@ -44,12 +44,12 @@ def plot_quote(
     Zlim1,
     Zlim2,
     Z2,
-    offset_label=0,
+    offset_label: complex = 0,
     fig: Figure | None = None,
     ax: Axes | None = None,
     label=None,
 ) -> None:
-    """Function to plot a "quote" for the scematics"""
+    """Function to plot a "quote" for the scematics."""
     from pyleecan.geometry.segment import Segment
 
     line1 = Segment(begin=Z1, end=Zlim1)

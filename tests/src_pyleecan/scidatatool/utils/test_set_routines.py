@@ -1,11 +1,15 @@
 import numpy as np
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.scidatatool.utils.set_routines import intersect1d_tol, union1d_tol, unique_tol
+from pyleecan.scidatatool.utils.set_routines import (
+    intersect1d_tol,
+    union1d_tol,
+    unique_tol,
+)
 
 
 def test_set_routines():
-    """Test to validate set routines"""
+    """Test to validate set routines."""
 
     decimal = 4
 

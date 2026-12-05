@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 
 from unittest import TestCase
 
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.fpgn_seg import FPGNSeg
@@ -12,11 +10,10 @@ from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 from pyleecan.mesh.ref_triangle3 import RefTriangle3
-from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
 
 
 class unittest_ref_nodes(TestCase):
-    """Tests for get_ref_point methods"""
+    """Tests for get_ref_point methods."""
 
     def test_line2(self):
         DELTA = 1e-10

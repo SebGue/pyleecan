@@ -1,5 +1,4 @@
 
-import pytest
 
 from numpy import pi
 from numpy.testing import assert_almost_equal
@@ -7,9 +6,8 @@ from numpy.testing import assert_almost_equal
 from pyleecan import load_machine
 
 
-
 def test_temperature_effect_magnet():
-    """Validation of temperature effects on magnet properties"""
+    """Validation of temperature effects on magnet properties."""
 
     T_ref = 20
     T_op = 100

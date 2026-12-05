@@ -8,7 +8,7 @@ from pyleecan.machine.machine_async import MachineAsync
 
 
 class MachineDFIM(MachineAsync):
-    """Doubly Fed Induction Machine
+    """Doubly Fed Induction Machine.
 
     Attributes
     ----------
@@ -19,23 +19,17 @@ class MachineDFIM(MachineAsync):
     """
 
     rotor: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
-
-        Parameters
-        ----------
-        self : MachineDFIM
-            A MachineDFIM object
+        """Check that the Machine object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         M4C_WrongRotor
             The Rotor of a MachineDFIM must be a LamSlotWind
@@ -57,12 +51,7 @@ class MachineDFIM(MachineAsync):
             )
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
-
-        Parameters
-        ----------
-        self : MachineDFIM
-            A MachineDFIM object
+        """Return a string with the may information about the machine architecture.
 
         Returns
         -------

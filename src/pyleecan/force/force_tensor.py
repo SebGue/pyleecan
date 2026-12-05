@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from pydantic import Field
-
 import numpy as np
+from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.force.force import Force
@@ -22,20 +21,18 @@ if TYPE_CHECKING:
 
 
 class ForceTensor(Force):
-    """Force various tensors (Maxwell, magnetostrictive) model for radial flux machines
+    """Force various tensors (Maxwell, magnetostrictive) model for radial flux machines.
 
     Attributes
     ----------
     group : str or None, default "stator core"
-        Name of the group selected for magnetic force computation. If None, all the domain is selected.
+        Name of the group selected for magnetic force computation. If None, all the domain is selected
     tensor : dict, default {}
         Force model(s) to be used in addition to the Maxwell tensor (``{"magnetostriction": True}``)
     """
 
     group: str | None = "stator core"
-    """Name of the group selected for magnetic force computation. If None, all the domain is selected."""
     tensor: dict[str, Any] = Field(default_factory=dict)
-    """Force model(s) to be used in addition to the Maxwell tensor (``{"magnetostriction": True}``)"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("tensor",)
     """Fields whose None (files of v1) is their default"""
@@ -45,8 +42,6 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-        self : ForceTensor
-            a ForceTensor object
         output : Output
             an Output object (to update)
         axes_dict: {Data}
@@ -79,9 +74,6 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-        self : ForceTensor
-            A ForceTensor object
-
         output : Output
             an Output object (to update)
         axes_dict : dict
@@ -119,9 +111,15 @@ class ForceTensor(Force):
         meshsolution = MeshSolution(mesh=mesh.model_copy(deep=True), dimension=dim)
 
         # Load magnetic flux B and H and mu objects
-        B_sol = meshsolution_group.get_solution(label="B")
-        H_sol = meshsolution_group.get_solution(label="H")
-        mu_sol = meshsolution_group.get_solution(label=r"\mu")
+        try:
+            B_sol = meshsolution_group.get_solution(label="B")
+            H_sol = meshsolution_group.get_solution(label="H")
+            mu_sol = meshsolution_group.get_solution(label=r"\mu")
+        except KeyError as error:
+            raise KeyError(
+                f"{error.args[0]} ForceTensor needs B, H and \\mu: give them in the solution_list of the magnetic"
+                " model"
+            ) from error
 
         # Import time vector from Time Data object
         if self.is_periodicity_t is not None:
@@ -156,13 +154,14 @@ class ForceTensor(Force):
         Hy = resultH["comp_y"]
         H = np.stack((Hx, Hy), axis=2)
 
-        resultmu = mu_sol.field.get_along(
+        # Relative permeability along x (the one along y for anisotropic materials)
+        resultmu = mu_sol.field.get_xyz_along(
             "indice",
             "time=axis_data",
             axis_data={"time": time},
             is_squeeze=False,
         )
-        mu = resultmu["\\mu"]
+        mu = resultmu["comp_x"]
 
         # Move time axis at the end for clarity purpose
         B = np.moveaxis(B, 0, -1)
@@ -211,7 +210,7 @@ class ForceTensor(Force):
         self,
         M: np.ndarray,
         Nt_tot,
-        polynomial_coeffs=[[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]],
+        polynomial_coeffs=None,
     ):
         """Compute magnetostrictive tensor.
 
@@ -219,7 +218,6 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-
         M : array
             Magnetization vector in the elements, field, material, ...
 
@@ -238,6 +236,8 @@ class ForceTensor(Force):
 
         """
         # Coeffs from a reference material in IEEETranMagn2004
+        if polynomial_coeffs is None:
+            polynomial_coeffs = [[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]]
         a10 = polynomial_coeffs[0][0]
         a12 = polynomial_coeffs[0][1]
         a14 = polynomial_coeffs[0][2]
@@ -271,8 +271,9 @@ class ForceTensor(Force):
 
     @staticmethod
     def cross2d(a, b):
-        """z component of the cross product of two 2-D vectors
-        (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
+        """Z component of the cross product of two 2-D vectors
+        (np.cross no longer accepts 2-D vectors since numpy 2.0).
+        """
         return a[0] * b[1] - a[1] * b[0]
 
     def element_loop(
@@ -284,16 +285,14 @@ class ForceTensor(Force):
         indice,
         dim,
         Nt_tot,
-        polynomial_coeffs: list = [[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]],
+        polynomial_coeffs: list | None = None,
     ):
-        """compute nodal forces with a loop on elements and nodes
+        """Compute nodal forces with a loop on elements and nodes.
 
         from publications:
 
         Parameters
         ----------
-        self : ForceTensor
-            A ForceTensor object
         mesh : MeshMat
             A Mesh object
         B : ndarray
@@ -321,6 +320,8 @@ class ForceTensor(Force):
         """
 
         # For every type of element (now only Triangle3, TO BE extended)
+        if polynomial_coeffs is None:
+            polynomial_coeffs = [[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]]
         for key in mesh.element_dict:
             # Number of nodes per element
             nb_node_per_element = mesh.element_dict[key].nb_node_per_element
@@ -358,7 +359,6 @@ class ForceTensor(Force):
                 # elt physical fields values
                 Be = B[elt_indice, :, :]
                 He = H[elt_indice, :, :]
-                mue = mu[elt_indice, :]
                 mu_0 = 4 * np.pi * 1e-7
 
                 # reshaped for matrix product purpose

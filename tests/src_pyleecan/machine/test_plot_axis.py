@@ -2,24 +2,24 @@ from os.path import join
 
 import matplotlib.pyplot as plt
 import pytest
-from numpy import argmax, cos, abs as np_abs, angle as np_angle, exp, pi, array, zeros
-from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
+from numpy import abs as np_abs
+from numpy import angle as np_angle
+from numpy import argmax, array, cos, exp, pi, zeros
 
+from pyleecan import load_machine
+from pyleecan.definitions import config_dict, dict_2D
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.output.output import Output
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import dict_2D
-from pyleecan.definitions import config_dict
-
 
 CURVE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["CURVE_COLORS"]
 
 
 def test_axis_LamSlotMag(tmp_path):
-    """Axis convention for LamSlot with magnet"""
+    """Axis convention for LamSlot with magnet."""
     SIPMSM_001 = load_machine("SIPMSM_001")
     SIPMSM_001.rotor.plot(is_show_fig=False, machine=SIPMSM_001)
     R1 = SIPMSM_001.rotor.Rext * 1.1
@@ -66,7 +66,7 @@ def test_axis_LamSlotMag(tmp_path):
 
 
 def test_axis_LamHoleMag(tmp_path):
-    """Axis convention for LamHole with magnet"""
+    """Axis convention for LamHole with magnet."""
     Toyota_Prius = load_machine("Toyota_Prius")
     Toyota_Prius.rotor.plot(is_show_fig=False, machine=Toyota_Prius)
     R1 = Toyota_Prius.rotor.Rext * 1.1
@@ -113,7 +113,7 @@ def test_axis_LamHoleMag(tmp_path):
 
 
 def test_axis_LamHole(tmp_path):
-    """Axis convention for LamHole"""
+    """Axis convention for LamHole."""
     SynRM_001 = load_machine("SynRM_001")
     SynRM_001.rotor.plot(is_show_fig=False, machine=SynRM_001)
     R1 = SynRM_001.rotor.Rext * 1.1
@@ -162,7 +162,7 @@ def test_axis_LamHole(tmp_path):
 
 @pytest.mark.femm
 def test_axis_LamWind(tmp_path):
-    """Axis convention for LamWind"""
+    """Axis convention for LamWind."""
     SCIM_001 = load_machine("Railway_Traction")
     SCIM_001.stator.plot(is_show_fig=False, machine=SCIM_001)
     R1 = SCIM_001.stator.Rext * 1.1
@@ -268,7 +268,7 @@ def test_axis_LamWind(tmp_path):
         is_periodicity_t=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     out = Output(simu=simu)
     simu.run(output=out)

@@ -1,27 +1,25 @@
-from PySide6 import QtWidgets
-from os.path import join, isfile
-from os import remove
-import mock
-import sys
 import logging
-from numpy import pi
-from numpy.testing import assert_almost_equal
+import sys
+from os.path import join
+from unittest import mock
+
 import pytest
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
-from pyleecan.machine.bore_flower import BoreFlower
-from pyleecan.machine.bore_sine_pole import BoreSinePole
-from pyleecan.definitions import DATA_DIR
+from PySide6 import QtWidgets
+
 from pyleecan import library_path
-from pyleecan._core.io.load import load_matlib, load
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan._core.io.load import load_matlib
+from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import (
-    PBoreSinePole,
-)
 from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import (
     PBoreFlower,
 )
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import (
+    PBoreSinePole,
+)
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.bore_sine_pole import BoreSinePole
 
 matlib_path = join(DATA_DIR, "material")
 machine_name = "Toyota_Prius"
@@ -31,12 +29,12 @@ mpl_logger.setLevel(logging.WARNING)
 
 
 # python -m pytest ./tests/src_pyleecan/gui/dialog/d_machine_setup/test_bore_addition.py
-class TestBoreAddition(object):
-    """Test that the widget SLamShape enables to add Bore shape"""
+class TestBoreAddition:
+    """Test that the widget SLamShape enables to add Bore shape."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestBoreShape")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -44,7 +42,7 @@ class TestBoreAddition(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -64,11 +62,11 @@ class TestBoreAddition(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_boreflower_addition(self):
-        """Checking that the UI allow the definition and the addition to a machine"""
+        """Checking that the UI allow the definition and the addition to a machine."""
 
         assert self.widget.machine.name == "Toyota_Prius"
 
@@ -152,10 +150,9 @@ class TestBoreAddition(object):
         assert self.widget.w_step.obj.bore is None
 
     def test_boresin_addition(self):
-        """Checking that the UI allow the definition and the addition to a machine"""
+        """Checking that the UI allow the definition and the addition to a machine."""
 
         assert self.widget.machine.name == "Toyota_Prius"
-        Rbo = self.widget.machine.rotor.Rext
 
         # Step 1 : Checking bore groupBox and recovering dialog
         self.widget.nav_step.setCurrentRow(3)  # Stator Shape step

@@ -22,7 +22,7 @@ print(machine.stator.slot.W0)  # Slot opening [m]
 | `pyleecan.geometry` | lines, arcs, surfaces |
 | `pyleecan.material` | materials and their properties |
 | `pyleecan.simulation` | simulations, inputs, operating points, multi-simulations |
-| `pyleecan.electrical`, `magnetics`, `force`, `loss`, `structural` | models of each physics |
+| `pyleecan.electrical`, `magnetics`, `force`, `loss`, `mechanics` | models of each physics |
 | `pyleecan.output` | results of a simulation |
 | `pyleecan.post`, `optimization`, `mesh`, `scidatatool` | post-processing, optimization, meshes, data |
 

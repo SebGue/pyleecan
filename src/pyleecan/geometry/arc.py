@@ -10,8 +10,8 @@ from pyleecan.geometry.utils.plane_geometry import (
     inter_circle_circle,
     inter_line_circle,
 )
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.schematics import TEXT_BOX
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 
 
 class Arc(Line):
-    """Abstract class for arc"""
+    """Abstract class for arc."""
 
     ARC_NPOINT_D: ClassVar = 99
     """Default number of points of an arc in discretize"""
@@ -35,12 +35,10 @@ class Arc(Line):
         def get_angle(self, *args: Any, **kwargs: Any) -> float: ...
 
     def comp_distance(self, Z: complex) -> float:
-        """Compute the distance of a point to the Arc
+        """Compute the distance of a point to the Arc.
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         Z : complex
             Complex coordinate of the point
 
@@ -71,12 +69,10 @@ class Arc(Line):
     ) -> float:
         """
         Computes the number of segments per arc degrees in
-        function of the elementsize of the region
+        function of the elementsize of the region.
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         elementsize : float
             max element size parameter
         maxseg_amp : float
@@ -125,7 +121,7 @@ class Arc(Line):
         group=None,
         is_draw: bool = True,
     ) -> None:
-        """Draw the Arc object in FEMM and assign the property
+        """Draw the Arc object in FEMM and assign the property.
 
         Parameters
         ----------
@@ -219,12 +215,10 @@ class Arc(Line):
 
     def intersect_line(self, Z1, Z2) -> list:
         """Return a list (0, 1 or 2 complex) of coordinates of the
-        intersection of the arc with a line defined by two complex
+        intersection of the arc with a line defined by two complex.
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         Z1 : complex
             First point of the line
         Z2 : complex
@@ -271,12 +265,10 @@ class Arc(Line):
 
     def intersect_obj(self, other: Line, is_on_line: bool = True) -> list:
         """Find the intersection points between this line
-        and another line object
+        and another line object.
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         other : Line
             The other line object to intersect
         is_on_line : bool
@@ -321,12 +313,7 @@ class Arc(Line):
         return Z_list
 
     def is_arc(self) -> bool:
-        """Check if the line is an Arc
-
-        Parameters
-        ----------
-        self : Arc
-            An Arc object
+        """Check if the line is an Arc.
 
         Returns
         -------
@@ -337,12 +324,10 @@ class Arc(Line):
         return True
 
     def is_on_line(self, Z: complex) -> bool:
-        """Check is a point defined by its complex coordinate is on the arc
+        """Check is a point defined by its complex coordinate is on the arc.
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         Z : complex
             Complex coordinate of the point
 
@@ -394,12 +379,10 @@ class Arc(Line):
         offset_label: complex = 0,
         fontsize: int = 12,
     ) -> tuple[Figure, Axes]:
-        """Plot the Arc
+        """Plot the Arc.
 
         Parameters
         ----------
-        self : Arc
-            An Arc object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -461,12 +444,10 @@ class Arc(Line):
         DELTA=1e-07,
     ):
         """Cut the Arc according to a line defined by two complex
-        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis
+        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis.
 
         Parameters
         ----------
-        self : Arc
-            an Arc object
         Z1 : complex
             First point of the cutting Line
         Z2 : complex
@@ -505,7 +486,7 @@ class Arc(Line):
             elif Zb.imag <= 0 and Ze.imag <= 0:
                 return [], [line]
             else:
-                raise Exception("Split Arc error (case 0 int)")
+                raise RuntimeError("Split Arc error (case 0 int)")
         if len(Z_int) == 1:
             # One intersection => Three possible lines
             # Begin => Intersection
@@ -549,7 +530,7 @@ class Arc(Line):
                 elif Zb.imag < -DELTA:
                     return [], [line3]
                 else:
-                    raise Exception("Split Arc error (case 1 int-Tangent)")
+                    raise RuntimeError("Split Arc error (case 1 int-Tangent)")
             # Return the correct line according to the points position
             elif Zb.imag > DELTA and abs(Ze.imag) > DELTA:  # Begin on top; End!=Int
                 return [line1], [line2]
@@ -565,7 +546,7 @@ class Arc(Line):
             elif Ze.imag < -DELTA:  # Begin==Int, End on Bot
                 return [], [line3]
             else:
-                raise Exception("Split Arc error (case 1 int-Non Tangent)")
+                raise RuntimeError("Split Arc error (case 1 int-Non Tangent)")
         elif len(Z_int) == 2:
             # Two intersection => Three possible lines
             # Begin => Intersection1 (intersection are ordered along the arc)
@@ -632,7 +613,7 @@ class Arc(Line):
                 elif Zm.imag < 0:
                     return [], [line4]
                 else:
-                    raise Exception("Split Arc error (case 2 int-Both)")
+                    raise RuntimeError("Split Arc error (case 2 int-Both)")
             elif Zb.imag > DELTA:  # Begin on top
                 return line_list, [line2]
             elif Zb.imag < -DELTA:  # Begin on bot

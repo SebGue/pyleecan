@@ -1,4 +1,3 @@
-import pytest
 from numpy import array, cos, linspace, meshgrid, nan, pi, repeat
 from numpy.testing import assert_array_almost_equal
 
@@ -8,7 +7,7 @@ from pyleecan.scidatatool.data_time import DataTime
 
 
 def test_slice():
-    """Test slicing"""
+    """Test slicing."""
     X = DataLinspace(name="time", unit="m", initial=0, final=10, number=11)
     Y = DataLinspace(name="Y", unit="m", initial=0, final=100, number=11)
     y, x = meshgrid(Y.get_values(), X.get_values())

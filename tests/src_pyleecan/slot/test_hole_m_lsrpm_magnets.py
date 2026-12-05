@@ -10,7 +10,6 @@ import pytest
 from pyleecan import load_machine
 
 
-
 def test_hole_mlsrpm_magnet_totals():
     machine = load_machine("LSRPM_001")
     lam = machine.rotor

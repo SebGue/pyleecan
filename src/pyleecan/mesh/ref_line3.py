@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 
 class RefLine3(RefElement):
-    """Store line elements for 2D mesh"""
+    """Store line elements for 2D mesh."""
 
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1
@@ -18,8 +18,6 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        self : RefLine3
-             a RefLine3 object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -37,18 +35,16 @@ class RefLine3(RefElement):
         return None
 
     def get_ref_point(self, element_coordinate, point: np.ndarray) -> np.ndarray | None:
-        """Return the coordinate of the equivalent point in the ref element
+        """Return the coordinate of the equivalent point in the ref element.
 
         Parameters
         ----------
-        self : RefLine3
-            a RefLine3 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
             coordinates of a point
 
-            Returns
+        Returns
         -------
         pt1_ref : ndarray
             coordinates of the ref point
@@ -57,7 +53,7 @@ class RefLine3(RefElement):
         return None
 
     def grad_shape_function(self, point):
-        """Return the gradient of linear shape functions in reference triangle for a given point"""
+        """Return the gradient of linear shape functions in reference triangle for a given point."""
         # TODO
         return None
 
@@ -71,8 +67,6 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        self : RefLine3
-            a RefLine3 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -108,6 +102,6 @@ class RefLine3(RefElement):
         return None, None
 
     def shape_function(self, points):
-        """Return the values of linear shape functions in reference triangle for a given point"""
+        """Return the values of linear shape functions in reference triangle for a given point."""
         # TODO
         return None, None

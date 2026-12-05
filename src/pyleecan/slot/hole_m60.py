@@ -5,19 +5,18 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     ParentMissingError,
     S60_NoneError,
     S60_WCheckError,
 )
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.hole_mag import HoleMag
 from pyleecan.machine.utils.labels import HOLEM_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -29,7 +28,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole_mag import HoleMag
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -40,159 +40,36 @@ if TYPE_CHECKING:
 
 
 class HoleM60(HoleMag):
-    """V shape slot for buried magnet
+    """V shape slot for buried magnet.
 
     Attributes
     ----------
-    W0 : float, unit rad, minimum 0
-        Hole angular width
-    W1 : float, unit m, minimum 0
-        Magnet width
-    W2 : float, unit m, minimum 0
-        Hole width
-    W3 : float, unit m, minimum 0
-        Tooth width
-    H0 : float, unit m, minimum 0
-        Magnet height
-    H1 : float, unit m, minimum 0
-        Distance from the lamination bore
+    W0 : float, minimum 0
+        Hole angular width [rad]
+    W1 : float, minimum 0
+        Magnet width [m]
+    W2 : float, minimum 0
+        Hole width [m]
+    W3 : float, minimum 0
+        Tooth width [m]
+    H0 : float, minimum 0
+        Magnet height [m]
+    H1 : float, minimum 0
+        Distance from the lamination bore [m]
     magnet_0 : Magnet or None, default Magnet()
         First Magnet
     magnet_1 : Magnet or None, default Magnet()
         Second Magnet
     """
 
-    W0: float = Field(ge=0, json_schema_extra={"unit": "rad"})
-    """Hole angular width"""
-    W1: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Magnet width"""
-    W2: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Hole width"""
-    W3: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
-    H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Magnet height"""
-    H1: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination bore"""
+    W0: float = Field(ge=0)
+    W1: float = Field(ge=0)
+    W2: float = Field(ge=0)
+    W3: float = Field(ge=0)
+    H0: float = Field(ge=0)
+    H1: float = Field(ge=0)
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Second Magnet"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleM60
-            A HoleM60 object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        # comp point coordinate (in complex)
-        # Draw the left side with center P
-        Z0 = 1j * self.H0 / (2 * np.sin(self.W0 / 2))
-        Z1 = -self.W3 / 2 + 1j * (Z0.imag + (self.W3 / 2) / np.tan(self.W0 / 2))
-        Z2 = (
-            Z1.real
-            - np.sin(self.W0 / 2) * (self.W2 - self.H0)
-            + 1j * (Z1.imag + np.cos(self.W0 / 2) * (self.W2 - self.H0))
-        )
-
-        # Draw the left hole with center P2
-        Z3h = -self.H0 / 2 - 1j * self.H0 / 2
-        Z4h = -1j * self.H0
-        Z5h = self.W2 - self.H0 - 1j * self.H0
-        Z6h = self.W2 - self.H0 / 2 - 1j * (self.H0 / 2)
-        w = self.W2 - self.H0
-        ZM1h = (w - self.W1) / 2 + self.W1
-        ZM2h = (w - self.W1) / 2
-        ZM4h = (w - self.W1) / 2 + self.W1 - 1j * self.H0
-        ZM3h = (w - self.W1) / 2 - 1j * self.H0
-
-        # Revert translation and rotation to center left hole in P
-        Z3 = Z3h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
-        Z4 = Z4h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
-        Z5 = Z5h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
-        Z6 = Z6h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
-        ZM1 = ZM1h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
-        ZM2 = ZM2h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
-        ZM3 = ZM3h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
-        ZM4 = ZM4h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
-
-        # Revert translation to center left hole in machine's center
-        Z = 1j * (np.sqrt((Rbo - self.H1) ** 2 - Z3.real**2) - Z3.imag)
-        Z0 += Z
-        Z1 += Z
-        Z2 += Z
-        Z3 += Z
-        Z4 += Z
-        Z5 += Z
-        Z6 += Z
-        ZM1 += Z
-        ZM2 += Z
-        ZM3 += Z
-        ZM4 += Z
-
-        # Rotation of angle -pi / 2 to respect slot conventions
-        Z *= np.exp(-1j * np.pi / 2)
-        Z0 *= np.exp(-1j * np.pi / 2)
-        Z1 *= np.exp(-1j * np.pi / 2)
-        Z2 *= np.exp(-1j * np.pi / 2)
-        Z3 *= np.exp(-1j * np.pi / 2)
-        Z4 *= np.exp(-1j * np.pi / 2)
-        Z5 *= np.exp(-1j * np.pi / 2)
-        Z6 *= np.exp(-1j * np.pi / 2)
-        ZM1 *= np.exp(-1j * np.pi / 2)
-        ZM2 *= np.exp(-1j * np.pi / 2)
-        ZM3 *= np.exp(-1j * np.pi / 2)
-        ZM4 *= np.exp(-1j * np.pi / 2)
-
-        # Draw the right hole by symmetry
-        Z1s = Z1.conjugate()
-        Z2s = Z2.conjugate()
-        Z3s = Z3.conjugate()
-        Z4s = Z4.conjugate()
-        Z5s = Z5.conjugate()
-        Z6s = Z6.conjugate()
-        ZM1s = ZM1.conjugate()
-        ZM2s = ZM2.conjugate()
-        ZM3s = ZM3.conjugate()
-        ZM4s = ZM4.conjugate()
-
-        point_dict = {}
-        point_dict["Z"] = Z
-        point_dict["Z0"] = Z0
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        point_dict["ZM1"] = ZM1
-        point_dict["ZM2"] = ZM2
-        point_dict["ZM3"] = ZM3
-        point_dict["ZM4"] = ZM4
-        point_dict["Z1s"] = Z1s
-        point_dict["Z2s"] = Z2s
-        point_dict["Z3s"] = Z3s
-        point_dict["Z4s"] = Z4s
-        point_dict["Z5s"] = Z5s
-        point_dict["Z6s"] = Z6s
-        point_dict["ZM1s"] = ZM1s
-        point_dict["ZM2s"] = ZM2s
-        point_dict["ZM3s"] = ZM3s
-        point_dict["ZM4s"] = ZM4s
-
-        return point_dict
 
     def build_geometry(
         self,
@@ -205,12 +82,10 @@ class HoleM60(HoleMag):
     ) -> list:
         """Compute the curve (Segment) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : HoleM60
-            A HoleM60 object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -369,12 +244,10 @@ class HoleM60(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM60 object is correct
+        """Check that the HoleM60 object is correct.
 
         Parameters
         ----------
-        self : HoleM60
-            A HoleM60 object
         lam : Lamination
             Lamination holding the hole
 
@@ -383,6 +256,7 @@ class HoleM60(HoleMag):
         None
 
         Raises
+        ------
         _______
         S60_WCheckError
             You must have W1+H0 <= W2
@@ -406,12 +280,10 @@ class HoleM60(HoleMag):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
-        self : HoleM60
-            a HoleM60 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -443,12 +315,10 @@ class HoleM60(HoleMag):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the slot
+        """Compute the radius of the min and max circle that contains the slot.
 
         Parameters
         ----------
-        self : HoleM60
-            A HoleM60 object
         lam : Lamination
             Lamination holding the hole
 
@@ -477,12 +347,10 @@ class HoleM60(HoleMag):
         return (Rmin, Rmax)
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
-        self : HoleM60
-            A HoleM60 object
         index : int
             Index of the magnet to compute the surface
         lam : Lamination
@@ -501,12 +369,7 @@ class HoleM60(HoleMag):
         return 0
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
-
-        Parameters
-        ----------
-        self : HoleM60
-            A HoleM60 object
+        """Return if the Hole has magnets.
 
         Returns
         -------
@@ -530,12 +393,10 @@ class HoleM60(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : HoleM60
-            A HoleM60 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -633,8 +494,8 @@ class HoleM60(HoleMag):
 
         # Adding point label
         if is_add_point_label:
-            for name, Z in point_dict.items():
-                Z = Z * np.exp(1j * alpha)
+            for name, point in point_dict.items():
+                Z = point * np.exp(1j * alpha)
                 ax.text(
                     Z.real,
                     Z.imag,
@@ -838,7 +699,7 @@ class HoleM60(HoleMag):
         Rint = lam.Rint
         Rext = lam.Rext
 
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         ax.set_ylim(Rint, Rext)
         ax.set_xlim(-W, W)
         manager = plt.get_current_fig_manager()
@@ -855,17 +716,124 @@ class HoleM60(HoleMag):
             plt.close(fig=fig)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
-
-        Parameters
-        ----------
-        self : HoleM60
-            a HoleM60 object
-        """
+        """Remove the magnet (set to None) of the Hole."""
 
         self.magnet_0 = None
         self.magnet_1 = None
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        # comp point coordinate (in complex)
+        # Draw the left side with center P
+        Z0 = 1j * self.H0 / (2 * np.sin(self.W0 / 2))
+        Z1 = -self.W3 / 2 + 1j * (Z0.imag + (self.W3 / 2) / np.tan(self.W0 / 2))
+        Z2 = (
+            Z1.real
+            - np.sin(self.W0 / 2) * (self.W2 - self.H0)
+            + 1j * (Z1.imag + np.cos(self.W0 / 2) * (self.W2 - self.H0))
+        )
+
+        # Draw the left hole with center P2
+        Z3h = -self.H0 / 2 - 1j * self.H0 / 2
+        Z4h = -1j * self.H0
+        Z5h = self.W2 - self.H0 - 1j * self.H0
+        Z6h = self.W2 - self.H0 / 2 - 1j * (self.H0 / 2)
+        w = self.W2 - self.H0
+        ZM1h = (w - self.W1) / 2 + self.W1
+        ZM2h = (w - self.W1) / 2
+        ZM4h = (w - self.W1) / 2 + self.W1 - 1j * self.H0
+        ZM3h = (w - self.W1) / 2 - 1j * self.H0
+
+        # Revert translation and rotation to center left hole in P
+        Z3 = Z3h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
+        Z4 = Z4h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
+        Z5 = Z5h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
+        Z6 = Z6h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
+        ZM1 = ZM1h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
+        ZM2 = ZM2h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
+        ZM3 = ZM3h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
+        ZM4 = ZM4h * np.exp(1j * np.angle(Z1 - Z2)) + Z2
+
+        # Revert translation to center left hole in machine's center
+        Z = 1j * (np.sqrt((Rbo - self.H1) ** 2 - Z3.real**2) - Z3.imag)
+        Z0 += Z
+        Z1 += Z
+        Z2 += Z
+        Z3 += Z
+        Z4 += Z
+        Z5 += Z
+        Z6 += Z
+        ZM1 += Z
+        ZM2 += Z
+        ZM3 += Z
+        ZM4 += Z
+
+        # Rotation of angle -pi / 2 to respect slot conventions
+        Z *= np.exp(-1j * np.pi / 2)
+        Z0 *= np.exp(-1j * np.pi / 2)
+        Z1 *= np.exp(-1j * np.pi / 2)
+        Z2 *= np.exp(-1j * np.pi / 2)
+        Z3 *= np.exp(-1j * np.pi / 2)
+        Z4 *= np.exp(-1j * np.pi / 2)
+        Z5 *= np.exp(-1j * np.pi / 2)
+        Z6 *= np.exp(-1j * np.pi / 2)
+        ZM1 *= np.exp(-1j * np.pi / 2)
+        ZM2 *= np.exp(-1j * np.pi / 2)
+        ZM3 *= np.exp(-1j * np.pi / 2)
+        ZM4 *= np.exp(-1j * np.pi / 2)
+
+        # Draw the right hole by symmetry
+        Z1s = Z1.conjugate()
+        Z2s = Z2.conjugate()
+        Z3s = Z3.conjugate()
+        Z4s = Z4.conjugate()
+        Z5s = Z5.conjugate()
+        Z6s = Z6.conjugate()
+        ZM1s = ZM1.conjugate()
+        ZM2s = ZM2.conjugate()
+        ZM3s = ZM3.conjugate()
+        ZM4s = ZM4.conjugate()
+
+        point_dict = {}
+        point_dict["Z"] = Z
+        point_dict["Z0"] = Z0
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        point_dict["ZM1"] = ZM1
+        point_dict["ZM2"] = ZM2
+        point_dict["ZM3"] = ZM3
+        point_dict["ZM4"] = ZM4
+        point_dict["Z1s"] = Z1s
+        point_dict["Z2s"] = Z2s
+        point_dict["Z3s"] = Z3s
+        point_dict["Z4s"] = Z4s
+        point_dict["Z5s"] = Z5s
+        point_dict["Z6s"] = Z6s
+        point_dict["ZM1s"] = ZM1s
+        point_dict["ZM2s"] = ZM2s
+        point_dict["ZM3s"] = ZM3s
+        point_dict["ZM4s"] = ZM4s
+
+        return point_dict

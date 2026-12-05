@@ -1,7 +1,25 @@
+# pre-commit install: the checks of the CI on the files of each commit. The version of ruff is the one of uv.lock
+# (tested: tests/packaging/test_packaging.py). The convention tests on demand: pre-commit run --hook-stage manual
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.3
+    rev: v0.17.6
     hooks:
       - id: ruff-check
       - id: ruff-format
-        files: ^(src/pyleecan/(?!gui/|_vendor/)|tests/repository/)
+        files: ^src/pyleecan/  # As the CI; the GUI and the vendored code excluded in pyproject.toml
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-toml
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+        exclude: ^(src/pyleecan/library/|tests/data/|.*\.svg$)
+  - repo: local
+    hooks:
+      - id: conventions
+        name: convention tests
+        entry: uv run --no-sync pytest tests/conventions -q
+        language: system
+        pass_filenames: false
+        stages: [manual]

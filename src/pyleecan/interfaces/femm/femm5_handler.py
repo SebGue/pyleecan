@@ -34,7 +34,7 @@ _lock = Lock()
 
 
 class _FEMM5Handler(_FEMMHandler):
-    """Object to handle FEMM 5.0: one process and one connection for each object"""
+    """Object to handle FEMM 5.0: one process and one connection for each object."""
 
     def __deepcopy__(self, memo=None):
         return _FEMM5Handler()
@@ -45,6 +45,75 @@ class _FEMM5Handler(_FEMMHandler):
         self.file: Any = None
         self.process: subprocess.Popen | None = None
         self.port: int | None = None
+
+    def call_array(self, command, size):
+        """Array (n, size) of the numbers given by a command (the whole mesh in one call)."""
+        values = self._send(command).split("\t")
+        return np.array(values, dtype=float).reshape(-1, size)
+
+    def callfemm(self, myString):
+        """Send a command, and return its values."""
+        text = self._send(myString)
+        values = [_read_value(x.strip()) for x in text.split("\t") if x.strip()]
+        return values[0] if len(values) == 1 else values
+
+    def callfemm_noeval(self, myString):
+        """Send a command, without its values."""
+        self._send(myString)
+
+    def closefemm(self):
+        """Close the connection: FEMM ends with it."""
+        if self.file is not None:
+            self.file.close()
+        if self.HandleToFEMM is not None:
+            self.HandleToFEMM.close()
+        self.file = self.HandleToFEMM = None
+        if self.process is not None:
+            try:
+                self.process.wait(CLOSE_DELAY)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait()
+            self.process = None
+        if self.port is not None:
+            _used_ports.discard(self.port)
+            self.port = None
+
+    def copy(self):
+        """New handler, not connected to FEMM."""
+        return _FEMM5Handler()
+
+    def doargs(self, *arg):
+        """Text of the arguments of a command (None and False: 0, as for FEMM 4.2)."""
+        return super().doargs(*(0 if x is None or x is False else x for x in arg))
+
+    def mi_readdxf2(self, docname, tol):
+        """Read a DXF file with a tolerance (the errors are not printed)."""
+        self.callfemm(f"mi_readdxf({self.quote(docname)}, {tol})")
+
+    def mi_savedxf2(self, docname, tol):
+        """Save a DXF file with a tolerance (the errors are not printed)."""
+        self.callfemm(f"mi_savedxf({self.quote(docname)}, {tol})")
+
+    def num(self, n):
+        """Text of a number (None and False: 0, as for FEMM 4.2)."""
+        return super().num(0 if n is None or n is False else n)
+
+    def openfemm(self, *arg, femmpath=""):
+        """Start FEMM: openfemm(1) without window, openfemm() with its window."""
+        if self.HandleToFEMM is not None:
+            raise FEMMError("An instance FEMM is already open")
+        path = femmpath or find_femm5(is_window=not arg or arg[0] == 0)
+        if not path:
+            raise FEMMError(
+                "FEMM 5.0 is not found: install it, or set the environment variable "
+                "FEMM_DIR to the folder of femm_headless"
+            )
+        if not any(self._start(path) for _ in range(ATTEMPTS)):
+            raise FEMMError(f"FEMM 5.0 does not start: {path}")
+        self.callfemm(
+            "setcurrentdirectory(" + self.quote(self.fixpath(os.getcwd())) + ")"
+        )
 
     def _send(self, command):
         """Text given by FEMM for a command."""
@@ -87,75 +156,6 @@ class _FEMM5Handler(_FEMMHandler):
             return True
         self.closefemm()
         return False
-
-    def call_array(self, command, size):
-        """Array (n, size) of the numbers given by a command (the whole mesh in one call)."""
-        values = self._send(command).split("\t")
-        return np.array(values, dtype=float).reshape(-1, size)
-
-    def callfemm(self, myString):
-        """Send a command, and return its values."""
-        text = self._send(myString)
-        values = [_read_value(x.strip()) for x in text.split("\t") if x.strip()]
-        return values[0] if len(values) == 1 else values
-
-    def callfemm_noeval(self, myString):
-        """Send a command, without its values."""
-        self._send(myString)
-
-    def closefemm(self):
-        """Close the connection: FEMM ends with it."""
-        if self.file is not None:
-            self.file.close()
-        if self.HandleToFEMM is not None:
-            self.HandleToFEMM.close()
-        self.file = self.HandleToFEMM = None
-        if self.process is not None:
-            try:
-                self.process.wait(CLOSE_DELAY)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
-                self.process.wait()
-            self.process = None
-        if self.port is not None:
-            _used_ports.discard(self.port)
-            self.port = None
-
-    def copy(self):
-        """New handler, not connected to FEMM"""
-        return _FEMM5Handler()
-
-    def doargs(self, *arg):
-        """Text of the arguments of a command (None and False: 0, as for FEMM 4.2)"""
-        return super().doargs(*(0 if x is None or x is False else x for x in arg))
-
-    def mi_readdxf2(self, docname, tol):
-        """Read a DXF file with a tolerance (the errors are not printed)."""
-        self.callfemm(f"mi_readdxf({self.quote(docname)}, {tol})")
-
-    def mi_savedxf2(self, docname, tol):
-        """Save a DXF file with a tolerance (the errors are not printed)."""
-        self.callfemm(f"mi_savedxf({self.quote(docname)}, {tol})")
-
-    def num(self, n):
-        """Text of a number (None and False: 0, as for FEMM 4.2)"""
-        return super().num(0 if n is None or n is False else n)
-
-    def openfemm(self, *arg, femmpath=""):
-        """Start FEMM: openfemm(1) without window, openfemm() with its window."""
-        if self.HandleToFEMM is not None:
-            raise FEMMError("An instance FEMM is already open")
-        path = femmpath or find_femm5(is_window=not arg or arg[0] == 0)
-        if not path:
-            raise FEMMError(
-                "FEMM 5.0 is not found: install it, or set the environment variable "
-                "FEMM_DIR to the folder of femm_headless"
-            )
-        if not any(self._start(path) for _ in range(ATTEMPTS)):
-            raise FEMMError(f"FEMM 5.0 does not start: {path}")
-        self.callfemm(
-            "setcurrentdirectory(" + self.quote(self.fixpath(os.getcwd())) + ")"
-        )
 
 
 def find_femm5(is_window: bool = False) -> str | None:

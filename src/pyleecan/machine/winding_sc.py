@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 import numpy as np
 
 from pyleecan._core.errors import WindingError, WindingT10DefQsError
@@ -9,7 +8,7 @@ from pyleecan.machine.winding import Winding
 
 
 class WindingSC(Winding):
-    """short-circuit winding (e.g. squirrel cage type)"""
+    """Short-circuit winding (e.g. squirrel cage type)."""
 
     # TODO: update docstring -> there should not be elementary circuits since
     #       every bar could have its own unique current
@@ -18,12 +17,10 @@ class WindingSC(Winding):
     ):
         """Compute the Winding Matrix (for winding type 10)
         type 10 : Squirrel cage Winding (elementary circuit loop involving bar n°1
-        and bar n°Zr for alphar0_rad=0) (Nlay_rad=Nlay_tan=1)
+        and bar n°Zr for alphar0_rad=0) (Nlay_rad=Nlay_tan=1).
 
         Parameters
         ----------
-        self : WindingSC
-            a WindingSC object
         Zs : int
             Number of Slot (Integer >0)
         p : int
@@ -95,12 +92,10 @@ class WindingSC(Winding):
     def comp_periodicity(  # ty: ignore[invalid-method-override]
         self, lam: Lamination | None = None
     ) -> tuple[int | None, bool]:
-        """Computes the winding matrix (anti-)periodicity
+        """Computes the winding matrix (anti-)periodicity.
 
         Parameters
         ----------
-        self : WindingSC
-            A WindingSC object
         lam : Lamination, optional
             Lamination holding the winding
 
@@ -130,12 +125,10 @@ class WindingSC(Winding):
             return None, False
 
     def get_dim_wind(self, lam: Lamination | None = None):
-        """Get the two first dimension of the winding matrix
+        """Get the two first dimension of the winding matrix.
 
         Parameters
         ----------
-        self : WindingSC
-            a WindingSC object
         lam : Lamination, optional
             Lamination holding the winding
 

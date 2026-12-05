@@ -16,6 +16,8 @@ from pyleecan.import_data.import_gen_pwm import ImportGenPWM
 from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
+
+
 def test_elec_simulation_with_pwm():
     machine = load_machine("Toyota_Prius")
     simu = Simu1(name="test_elec_pwm_dqh", machine=machine)

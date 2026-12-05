@@ -1,21 +1,23 @@
 import sys
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
-import pytest
+
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
+
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.p_hole_m57 import (
+    PHoleM57,
+)
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.machine.lam_hole import LamHole
 from pyleecan.material.material import Material
 from pyleecan.slot.hole_m57 import HoleM57
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.p_hole_m57 import PHoleM57
 
 
-class TestPHoleM57(object):
-    """Test that the widget PHoleM57 behave like it should"""
+class TestPHoleM57:
+    """Test that the widget PHoleM57 behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPHoleM57")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -24,11 +26,11 @@ class TestPHoleM57(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         test_obj = LamHole(Rint=0.1, Rext=0.2)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -60,7 +62,7 @@ class TestPHoleM57(object):
         self.material_dict = material_dict
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_H1.value() == 0.11
         assert self.widget.lf_H2.value() == 0.12
@@ -70,7 +72,7 @@ class TestPHoleM57(object):
         assert self.widget.lf_W3.value() == 0.17
         assert self.widget.lf_W4.value() == 0.19
 
-        assert self.widget.w_mat_1.isHidden() == False
+        assert not self.widget.w_mat_1.isHidden()
 
         self.test_obj.hole[0] = HoleM57(
             H1=0.21, H2=0.22, W0=0.23, W1=0.24, W2=0.25, W3=0.27, W4=0.29
@@ -84,10 +86,10 @@ class TestPHoleM57(object):
         assert self.widget.lf_W3.value() == 0.27
         assert self.widget.lf_W4.value() == 0.29
 
-        assert self.widget2.w_mat_1.isHidden() == True
+        assert self.widget2.w_mat_1.isHidden()
 
     def test_set_W0(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         # Clear the field before writing the new value
         self.widget.lf_W0.clear()
         QTest.keyClicks(self.widget.lf_W0, "0.31")
@@ -98,7 +100,7 @@ class TestPHoleM57(object):
         assert self.test_obj.hole[0].W0 == 0.31
 
     def test_set_W1(self):
-        """Check that the Widget allow to update W1"""
+        """Check that the Widget allow to update W1."""
         self.widget.lf_W1.clear()
         QTest.keyClicks(self.widget.lf_W1, "0.32")
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
@@ -108,7 +110,7 @@ class TestPHoleM57(object):
         assert self.test_obj.hole[0].W1 == 0.32
 
     def test_set_W2(self):
-        """Check that the Widget allow to update W2"""
+        """Check that the Widget allow to update W2."""
         self.widget.lf_W2.clear()
         QTest.keyClicks(self.widget.lf_W2, "0.33")
         self.widget.lf_W2.editingFinished.emit()  # To trigger the slot
@@ -118,7 +120,7 @@ class TestPHoleM57(object):
         assert self.test_obj.hole[0].W2 == 0.33
 
     def test_set_W3(self):
-        """Check that the Widget allow to update W3"""
+        """Check that the Widget allow to update W3."""
         self.widget.lf_W3.clear()
         QTest.keyClicks(self.widget.lf_W3, "0.323")
         self.widget.lf_W3.editingFinished.emit()  # To trigger the slot
@@ -128,7 +130,7 @@ class TestPHoleM57(object):
         assert self.test_obj.hole[0].W3 == 0.323
 
     def test_set_W4(self):
-        """Check that the Widget allow to update W4"""
+        """Check that the Widget allow to update W4."""
         self.widget.lf_W4.clear()
         QTest.keyClicks(self.widget.lf_W4, "0.334")
         self.widget.lf_W4.editingFinished.emit()  # To trigger the slot
@@ -138,7 +140,7 @@ class TestPHoleM57(object):
         assert self.test_obj.hole[0].W4 == 0.334
 
     def test_set_H1(self):
-        """Check that the Widget allow to update H1"""
+        """Check that the Widget allow to update H1."""
         self.widget.lf_H1.clear()
         QTest.keyClicks(self.widget.lf_H1, "0.35")
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
@@ -148,7 +150,7 @@ class TestPHoleM57(object):
         assert self.test_obj.hole[0].H1 == 0.35
 
     def test_set_H2(self):
-        """Check that the Widget allow to update H2"""
+        """Check that the Widget allow to update H2."""
         self.widget.lf_H2.clear()
         QTest.keyClicks(self.widget.lf_H2, "0.36")
         self.widget.lf_H2.editingFinished.emit()  # To trigger the slot

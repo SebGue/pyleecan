@@ -25,7 +25,7 @@ U0 = 0.8 * 500 / (2 * np.sqrt(2))
 
 
 def run(current_dir=-1, L_inc=None, input_class=InputVoltage):
-    """Electrical simulation with a sine PWM, without skin effect"""
+    """Electrical simulation with a sine PWM, without skin effect."""
     simu = Simu1(name="eec_pwm", machine=load_machine("Toyota_Prius"))
     if input_class is InputVoltage:
         OP = OPdq(N0=1000, Ud_ref=U0, Uq_ref=0)
@@ -51,7 +51,7 @@ def run(current_dir=-1, L_inc=None, input_class=InputVoltage):
 
 
 def harmonics(out):
-    """Frequencies above 1 kHz, magnitudes of the voltage and of the current of the first phase"""
+    """Frequencies above 1 kHz, magnitudes of the voltage and of the current of the first phase."""
     Us, Is = out.elec.Us, out.elec.Is
     U = Us.get_magnitude_along("freqs", "phase[0]")
     current = Is.get_magnitude_along("freqs", "phase[0]")
@@ -63,7 +63,8 @@ def harmonics(out):
 @pytest.mark.parametrize("current_dir", [-1, 1])
 def test_harmonics_per_phase(current_dir):
     """Each harmonic current is the one of the phase circuit (the direction of the currents was not taken into
-    account: each harmonic got the impedance of the one 2 * felec away)"""
+    account: each harmonic got the impedance of the one 2 * felec away).
+    """
     _, out = run(current_dir=current_dir)
     freqs, U, current = harmonics(out)
     assert freqs.size > 10  # Sidebands of 1, 2 and 3 times the switching frequency
@@ -73,7 +74,7 @@ def test_harmonics_per_phase(current_dir):
 
 
 def test_fundamental():
-    """The fundamental current is the one of the circuit at the fundamental voltage of the PWM"""
+    """The fundamental current is the one of the circuit at the fundamental voltage of the PWM."""
     _, out = run()
     OP = out.elec.OP
     eec = EEC_PMSM(R1=R1, Ld=L, Lq=L, Phid_mag=0.1, Phiq_mag=0)
@@ -89,7 +90,8 @@ def test_fundamental():
 
 def test_incremental_inductance():
     """The harmonics use the incremental inductances, the fundamental the secant ones: half the incremental
-    inductances, about twice the harmonic currents (the coupling terms keep the secant inductances)"""
+    inductances, about twice the harmonic currents (the coupling terms keep the secant inductances).
+    """
     _, out = run()
     _, out_inc = run(L_inc=L / 2)
     freqs, U, current = harmonics(out_inc)
@@ -103,7 +105,7 @@ def test_incremental_inductance():
 
 
 def test_time_axis():
-    """The current and the voltage are given on the time axis of the simulation"""
+    """The current and the voltage are given on the time axis of the simulation."""
     _, out = run()
     time = out.elec.axes_dict["time"].get_values()
     assert time.size == 256
@@ -113,7 +115,8 @@ def test_time_axis():
 
 def test_input_operating_point_kept():
     """Current driven: the electrical model stores the currents of the PWM in the operating point of the
-    output, not in the one of the input"""
+    output, not in the one of the input.
+    """
     simu, out = run(input_class=InputCurrent)
     assert out.elec.OP is not simu.input.OP
     assert simu.input.OP.Id_ref == -50

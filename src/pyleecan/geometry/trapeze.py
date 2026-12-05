@@ -3,40 +3,31 @@ from __future__ import annotations
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import TrapezeError
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surface import Surface
 
 
 class Trapeze(Surface):
-    """Trapeze defined by  the center of symmetry(point_ref), the label, the polar angle, the height and the big and small weight
+    """Trapeze defined by  the center of symmetry(point_ref), the label, the polar angle, the height and the big and small weight.
 
     Attributes
     ----------
-    height : float, unit m, default 1, minimum 0
-        the height of the Trapeze
-    W2 : float, unit m, default 1, minimum 0
-        the big base of Trapeze
-    W1 : float, unit m, default 1, minimum 0
-        the small base of the Trapeze
+    height : float, default 1, minimum 0
+        The height of the Trapeze [m]
+    W2 : float, default 1, minimum 0
+        The big base of Trapeze [m]
+    W1 : float, default 1, minimum 0
+        The small base of the Trapeze [m]
     """
 
-    height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the height of the Trapeze"""
-    W2: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the big base of Trapeze"""
-    W1: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the small base of the Trapeze"""
+    height: float = Field(default=1, ge=0)
+    W2: float = Field(default=1, ge=0)
+    W1: float = Field(default=1, ge=0)
 
     def check(self) -> None:
-        """Check if the Trapeze object is correct
-
-        Parameters
-        ----------
-        self : Trapeze
-            a Trapeze Object
-
+        """Check if the Trapeze object is correct.
 
         Returns
         -------
@@ -57,13 +48,7 @@ class Trapeze(Surface):
             raise TrapezeError("the W2 base of Trapeze must be greater than 0")
 
     def comp_length(self) -> float:
-        """Returns the length of the Trapeze
-
-        Parameters
-        ----------
-        self : Trapeze
-            a Trapeze object
-
+        """Returns the length of the Trapeze.
 
         Returns
         -------
@@ -80,12 +65,10 @@ class Trapeze(Surface):
         return length
 
     def comp_point_ref(self, is_set: bool = False) -> complex:
-        """Compute the point ref of the Surface
+        """Compute the point ref of the Surface.
 
         Parameters
         ----------
-        self : Trapeze
-            A Trapeze object
         is_set: bool
             True to update the point_ref property
 
@@ -98,12 +81,7 @@ class Trapeze(Surface):
         return self.point_ref
 
     def comp_surface(self) -> float:
-        """Compute the Trapeze surface
-
-        Parameters
-        ----------
-        self : Trapeze
-            A Trapeze object
+        """Compute the Trapeze surface.
 
         Returns
         -------
@@ -115,12 +93,10 @@ class Trapeze(Surface):
         return self.height * (self.W2 + self.W1) / 2
 
     def discretize(self, Npoint: int = -1) -> list:
-        """It returns the discretize version of the Trapeze
+        """It returns the discretize version of the Trapeze.
 
         Parameters
         ----------
-        self : Trapeze
-            a Trapeze object
         Npoint : int
             Number of point on each line (Default value = -1 => use the line default discretization)
 
@@ -142,13 +118,7 @@ class Trapeze(Surface):
         return point_list
 
     def get_lines(self) -> list:
-        """Returns the Lines that delimit the Trapeze
-
-        Parameters
-        ----------
-        self : Trapeze
-            a Trapeze object
-
+        """Returns the Lines that delimit the Trapeze.
 
         Returns
         -------
@@ -184,13 +154,10 @@ class Trapeze(Surface):
         is_edge_only: bool = False,
         linestyle: str | None = None,
     ) -> list[mpl_patches.Polygon]:
-        """Returns the Trapeze Patch to be display in matplotlib
+        """Returns the Trapeze Patch to be display in matplotlib.
 
         Parameters
         ----------
-        self : Trapeze
-            a Trapeze object
-
         color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -233,7 +200,7 @@ class Trapeze(Surface):
         for ii in range(len(Z_list)):
             Zr_list.append(Z_list[ii].real)
             Zi_list.append(Z_list[ii].imag)
-        point_list = list(zip(Zr_list, Zi_list))
+        point_list = list(zip(Zr_list, Zi_list, strict=True))
         return [
             mpl_patches.Polygon(
                 point_list,
@@ -245,13 +212,10 @@ class Trapeze(Surface):
         ]
 
     def rotate(self, angle: float) -> None:
-        """Rotate the surface
+        """Rotate the surface.
 
         Parameters
         ----------
-        self : Trapeze
-            a Trapeze Object
-
         angle : float
             angle for rotation [rad]
 
@@ -267,13 +231,10 @@ class Trapeze(Surface):
         self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
-        """Translate the Trapeze
+        """Translate the Trapeze.
 
         Parameters
         ----------
-        self : Trapeze
-            a Trapeze object
-
         Zt : complex
             Complex value for translation
 

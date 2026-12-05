@@ -3,18 +3,18 @@ from multiprocessing import cpu_count
 from os.path import join
 
 import pytest
+from numpy import arange, array, linspace, ones, pi, sqrt, zeros
 from numpy.testing import assert_allclose
-from numpy import arange, array, exp, linspace, ones, pi, sqrt, zeros
 
 from pyleecan import load_machine
+from pyleecan.definitions import config_dict
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import DATA_DIR, config_dict
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 
 @pytest.mark.femm
@@ -31,14 +31,11 @@ def test_varload(tmp_path):
     # Run only Magnetic module
     simu.elec = None
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     # Definition of a sinusoidal current
     simu.input = InputCurrent()
     I0_rms = 250 / sqrt(2)
-    Phi0 = 140 * pi / 180  # Maximum Torque Per Amp
-    Id_ref = (I0_rms * exp(1j * Phi0)).real
-    Iq_ref = (I0_rms * exp(1j * Phi0)).imag
     Tem_av_ref = array(
         [79, 125, 160, 192, 237, 281, 319, 343, 353, 332, 266, 164, 22]
     )  # Yang et al, 2013

@@ -1,40 +1,38 @@
-# -*- coding: utf-8 -*-
 
 import sys
-import pytest
+
 from numpy import pi
 from numpy.testing import assert_almost_equal
-
 from PySide6 import QtWidgets
 
 from pyleecan import load_machine
-from pyleecan.machine.skew import Skew
 from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
+from pyleecan.machine.skew import Skew
 
 
-class TestSSkew(object):
-    """Test that the widget SSkew behave like it should"""
+class TestSSkew:
+    """Test that the widget SSkew behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
         else:
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Create widget before each test"""
+        """Create widget before each test."""
         self.machine = load_machine("Toyota_Prius")
         self.widget = SSkew(machine=self.machine, material_dict=None, is_stator=False)
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Check that the Widget init is correct"""
+        """Check that the Widget init is correct."""
         assert self.widget.machine.rotor.skew is None
         assert self.widget.machine.stator.skew is None
         assert not self.widget.g_activate.isChecked()
@@ -83,7 +81,7 @@ class TestSSkew(object):
         )
 
     def test_set_continuous(self):
-        """Check that you can set a continuous skew"""
+        """Check that you can set a continuous skew."""
         self.widget.g_activate.setChecked(True)
         self.widget.cb_type.setCurrentIndex(1)
         assert self.widget.machine.rotor.skew.type_skew == "vshape"
@@ -126,7 +124,7 @@ class TestSSkew(object):
         )
 
     def test_set_user_defined(self):
-        """Check that you can set a continuous skew"""
+        """Check that you can set a continuous skew."""
         self.widget.g_activate.setChecked(True)  # Activate skew
         self.widget.cb_step.setCurrentIndex(0)  # Go to step skew
         self.widget.cb_type.setCurrentIndex(3)  # Go to user-defined
@@ -166,7 +164,7 @@ class TestSSkew(object):
         ]
 
     def test_init_skew(self):
-        """Check that the GUI can be initialize with a skew"""
+        """Check that the GUI can be initialize with a skew."""
         self.machine = load_machine("Toyota_Prius")
         self.machine.rotor.skew = Skew(
             Nstep=4, is_step=True, rate=0.5, type_skew="vshape"

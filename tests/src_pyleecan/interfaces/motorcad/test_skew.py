@@ -1,9 +1,9 @@
 import pytest
+from numpy import pi
 
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.skew import Skew
-from numpy import pi
 
 skew_l = list()
 
@@ -60,10 +60,10 @@ skew_l.append(
 )
 
 
-class TestComplexRuleSkew(object):
+class TestComplexRuleSkew:
     @pytest.mark.parametrize("test_dict", skew_l)
     def test_skew(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

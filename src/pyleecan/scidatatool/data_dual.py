@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_nd import DataND
@@ -8,7 +7,7 @@ from pyleecan.scidatatool.data_time import DataTime
 
 
 class DataDual(DataND):
-    """Class for fields defined in both time and freq domains
+    """Class for fields defined in both time and freq domains.
 
     ``axes`` and ``values`` are those of the domain used last (``get_along``).
 
@@ -25,23 +24,17 @@ class DataDual(DataND):
     """
 
     axes_dt: list[Data]
-    """List of the Data1D objects corresponding to the axes in time/space domain"""
     values_dt: NDArray
-    """Values of the field in time/space domain"""
     axes_df: list[Data]
-    """List of the Data1D objects corresponding to the axes in fourier domain"""
     values_df: NDArray
-    """Values of the field in fourier domain"""
 
     def dqh2n(
         self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
     ) -> DataTime:
-        """dqh to n phase coordinate transformation of the time data
+        """Dqh to n phase coordinate transformation of the time data.
 
         Parameters
         ----------
-        self : DataDual
-            A DataDual object
         n : int
             number of phases
         is_n_rms : bool
@@ -71,16 +64,15 @@ class DataDual(DataND):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
         is_squeeze: bool = True,
         is_magnitude: bool = False,
         corr_unit=None,
     ):
         """Returns the ndarray of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
-        self: DataDual
-            a DataDual object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -102,6 +94,8 @@ class DataDual(DataND):
         """
 
         # Get best attributes (time/space or fourier)
+        if axis_data is None:
+            axis_data = {}
         if self.is_freq(*args):
             self.axes = self.axes_df
             self.values = self.values_df
@@ -122,12 +116,12 @@ class DataDual(DataND):
 
     def get_axes(self, *args):
         """Returns the list of axes.
+
         Parameters
         ----------
-        self: DataDual
-            a DataDual object
         args : list
             list of axes names
+
         Returns
         -------
         axes_list : list of axes (Data)
@@ -147,9 +141,9 @@ class DataDual(DataND):
 
     @staticmethod
     def is_freq(*args):
-        """Determine if input args require FreqPart"""
+        """Determine if input args require FreqPart."""
         is_freq = False
-        if len(args) == 1 and type(args[0]) == tuple:
+        if len(args) == 1 and type(args[0]) is tuple:
             args = args[0]
         for arg in args:
             if "freqs" in arg or "wavenumber" in arg:
@@ -158,12 +152,10 @@ class DataDual(DataND):
         return is_freq
 
     def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
-        """n phases to dqh equivalent coordinate transformation of the time data
+        """N phases to dqh equivalent coordinate transformation of the time data.
 
         Parameters
         ----------
-        self : DataDual
-            A DataDual object
         is_dqh_rms : bool
             True to return dq currents in rms value (Pyleecan convention), False to return peak values
         phase_dir : int

@@ -5,66 +5,51 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import BHShapeError
+from pyleecan._core.errors import BHShapeError, FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.material.model_bh import ModelBH as _field_type_ModelBH
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure
 
 
 class MatMagnetics(PyleecanModel):
-    """magnetic material properties
+    """Magnetic material properties.
 
     Attributes
     ----------
     mur_lin : float or None, default 1, minimum 0
         Relative magnetic permeability
-    Brm20 : float or None, unit T, default 0
-        magnet remanence induction at 20degC
+    Brm20 : float or None, default 0
+        Magnet remanence induction at 20degC [T]
     alpha_Br : float or None, default 0
-        temperature coefficient for remanent flux density
-    Wlam : float or None, unit m, default 0, minimum 0
-        lamination sheet width without insulation [m] (0 == not laminated)
+        Temperature coefficient for remanent flux density
+    Wlam : float or None, default 0, minimum 0
+        Lamination sheet width without insulation (0 == not laminated) [m]
     BH_curve : ImportMatrix or None, default ImportMatrix()
-        nonlinear B(H) curve (two columns matrix, H and B(H))
-    LossData : ImportMatrix, unit W/kg, default ImportMatrix()
-        specific loss data value triplets, i.e. B, f, P
+        Nonlinear B(H) curve (two columns matrix, H and B(H))
+    LossData : ImportMatrix, default ImportMatrix()
+        Specific loss data value triplets, i.e. B, f, P [W/kg]
     ModelBH : ModelBH, default ModelBH()
-        a model of BH curve with an analytical expression
+        A model of BH curve with an analytical expression
     is_BH_extrapolate : bool, default False
         True to use ModelBH to fit input data and extrapolate BH curve
     """
 
     mur_lin: float | None = Field(default=1, ge=0)
-    """Relative magnetic permeability"""
-    Brm20: float | None = Field(default=0, json_schema_extra={"unit": "T"})
-    """magnet remanence induction at 20degC"""
+    Brm20: float | None = 0
     alpha_Br: float | None = 0
-    """temperature coefficient for remanent flux density"""
-    Wlam: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """lamination sheet width without insulation [m] (0 == not laminated)"""
+    Wlam: float | None = Field(default=0, ge=0)
     BH_curve: ImportMatrix | None = Field(default_factory=lambda: ImportMatrix())
-    """nonlinear B(H) curve (two columns matrix, H and B(H))"""
-    LossData: ImportMatrix = Field(
-        default_factory=lambda: ImportMatrix(), json_schema_extra={"unit": "W/kg"}
-    )
-    """specific loss data value triplets, i.e. B, f, P"""
+    LossData: ImportMatrix = Field(default_factory=lambda: ImportMatrix())
     ModelBH: _field_type_ModelBH = Field(default_factory=lambda: _field_type_ModelBH())
-    """a model of BH curve with an analytical expression"""
     is_BH_extrapolate: bool = False
-    """True to use ModelBH to fit input data and extrapolate BH curve"""
 
     def get_BH(self) -> np.ndarray | None:
         """Return the B(H) curve of the material according to the Import object.
         If there is no B(H) curve linear data are computed from mur_lin.
-
-        Parameters
-        ----------
-        self : MatMagnetics
-            a MatMagnetics object
 
         Returns
         -------
@@ -99,12 +84,10 @@ class MatMagnetics(PyleecanModel):
         return BH
 
     def get_Brm(self, T_op: float | None = None, T_ref: float = 20) -> float:
-        """Get magnetic remanent flux density
+        """Get magnetic remanent flux density.
 
         Parameters
         ----------
-        self : MatMagnetics
-            a MatMagnetics object
         T_op: float
             Material operational temperature [degC]
         T_ref: float
@@ -122,7 +105,7 @@ class MatMagnetics(PyleecanModel):
 
         # Get magnetic remanent flux density at 20 degC from excitation coercitivity
         if self.Brm20 is None:
-            raise Exception("Cannot calculate Brm20 if Hc or mur_lin is None")
+            raise FieldMissingError("Cannot calculate Brm20 if Hc or mur_lin is None")
         else:
             Brm20 = self.Brm20
 
@@ -135,12 +118,10 @@ class MatMagnetics(PyleecanModel):
         return Brm
 
     def get_Hc(self, T_op: float | None = None, T_ref: float = 20) -> float:
-        """Get magnetic excitation coercitivity
+        """Get magnetic excitation coercitivity.
 
         Parameters
         ----------
-        self : MatMagnetics
-            a MatMagnetics object
         T_op: float
             Material operational temperature [degC]
         T_ref: float
@@ -158,7 +139,7 @@ class MatMagnetics(PyleecanModel):
 
         # Calculate magnetic coercitivity at 20 degC from remanent flux density
         if self.Brm20 is None or self.mur_lin is None:
-            raise Exception("Cannot calculate Hc if Brm20 or mur_lin is None")
+            raise FieldMissingError("Cannot calculate Hc if Brm20 or mur_lin is None")
         if self.alpha_Br is None:
             raise ValueError("Cannot calculate Hc if alpha_Br is None")
 
@@ -177,12 +158,10 @@ class MatMagnetics(PyleecanModel):
         color: str = "r",
         is_show_fig: bool = True,
     ) -> Figure:
-        """Plot the curve B(H) at the specified frequency
+        """Plot the curve B(H) at the specified frequency.
 
         Parameters
         ----------
-        self : MatMagnetics
-            a MatMagnetics object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the gcf (Default value = None)
         grid : bool
@@ -207,6 +186,6 @@ class MatMagnetics(PyleecanModel):
             axes.set_ylabel("B [T]")
             axes.set_title("B(H) curve")
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
 
         return fig

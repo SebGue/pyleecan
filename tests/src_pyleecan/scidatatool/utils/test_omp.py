@@ -3,13 +3,16 @@ import pytest
 
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.scidatatool.utils.omp import comp_undersampled_axe, comp_undersampling
-from pyleecan.scidatatool.utils.omp import omp
+from pyleecan.scidatatool.utils.omp import (
+    comp_undersampled_axe,
+    comp_undersampling,
+    omp,
+)
 
 
 def test_omp_SMV():
     """
-    Test the recovery of a sparse undersampled signal in the SMV (1D) situation
+    Test the recovery of a sparse undersampled signal in the SMV (1D) situation.
     """
 
     def f_1d(t: np.ndarray) -> np.ndarray:
@@ -17,7 +20,7 @@ def test_omp_SMV():
         Create a 1D function with the following Fourier transform coefficients:
         - 2 at 0 Hz
         - 4 at 12 Hz
-        - 1 at 20 Hz
+        - 1 at 20 Hz.
         """
 
         return (
@@ -34,9 +37,7 @@ def test_omp_SMV():
 
     # Compute the signal the signal
     signal = f_1d(Time.values)
-    Field = DataTime(
-        name="field", symbol="X", axes=[Time], values=signal, unit="dimless"
-    )
+    DataTime(name="field", symbol="X", axes=[Time], values=signal, unit="dimless")
 
     # Randomly choose observations of the signal
     # Fix seed to avoid problem due to random non uniform sampling
@@ -72,7 +73,7 @@ def test_omp_SMV():
 
 def test_comp_undersampled_axe():
     """
-    Test if comp_undersampled_axe is able to recover the observations - samples indices array M
+    Test if comp_undersampled_axe is able to recover the observations - samples indices array M.
     """
 
     n = 100
@@ -94,7 +95,7 @@ def test_comp_undersampled_axe():
 def test_omp_dataND():
     """
     Test the recovery of a sparse undersampled signal in the MMV situation
-    using the method DataND.orthogonal_mp
+    using the method DataND.orthogonal_mp.
     """
 
     def f_2d(theta: np.ndarray, t: np.ndarray) -> np.ndarray:
@@ -104,7 +105,7 @@ def test_omp_dataND():
         - 3 at 10 Hz
         Wavenumber:
         - 20 {°}
-        - 40 {°}
+        - 40 {°}.
         """
 
         return (
@@ -124,7 +125,7 @@ def test_omp_dataND():
     time_coord, angle_coord = np.meshgrid(Time.get_values(), Angle.get_values())
     field = f_2d(angle_coord, time_coord).T
 
-    Field = DataTime(
+    DataTime(
         name="Field",
         symbol="X",
         unit="dimless",
@@ -165,7 +166,7 @@ def test_omp_dataND():
 
 def test_comp_undersampling():
     """
-    Test the undersampling function and that we can recover the undersampled indices
+    Test the undersampling function and that we can recover the undersampled indices.
     """
     Time = Data1D(
         name="time",
@@ -187,7 +188,7 @@ def test_comp_undersampling():
 
 
 def test_omp_dictionary():
-    """The dictionaries given are used"""
+    """The dictionaries given are used."""
     pytest.importorskip("sklearn")
     time = np.linspace(0, 1, 50, endpoint=False)
     kept = np.arange(0, 50, 2)
@@ -196,3 +197,16 @@ def test_omp_dictionary():
     signal = atoms @ np.array([[0.0], [2.0], [0.0]])
     result = omp(signal[kept], kept, 50, n_coefs=1, dictionary=(atoms[kept], atoms))
     np.testing.assert_allclose(result.ravel(), signal.ravel(), atol=1e-12)
+
+
+def test_omp_three_axes():
+    """A field with 3 axes: the assertion message (it was an IndexError of its format)."""
+    axes = [
+        Data1D(name=name, unit="", values=np.arange(2.0))
+        for name in ("time", "angle", "z")
+    ]
+    field = DataTime(
+        name="X", symbol="X", unit="", axes=axes, values=np.zeros((2, 2, 2))
+    )
+    with pytest.raises(AssertionError, match=r"Dimension error: 3 not in \(1, 2\)"):
+        field.orthogonal_mp(axes[0])

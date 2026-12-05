@@ -3,36 +3,32 @@ from __future__ import annotations
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class MatElectrical(PyleecanModel):
-    """material electrical properties
+    """Material electrical properties.
 
     Attributes
     ----------
-    rho : float or None, unit ohm.m, default 0, minimum 0
-        Resistivity at 20 deg C
+    rho : float or None, default 0, minimum 0
+        Resistivity at 20 deg C [ohm.m]
     epsr : float or None, default 1, minimum 0
         Relative dielectric constant
-    alpha : float or None, unit 1/K, default 0, minimum 0
-        Thermal resistivity coefficient
+    alpha : float or None, default 0, minimum 0
+        Thermal resistivity coefficient [1/K]
     """
 
-    rho: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "ohm.m"})
-    """Resistivity at 20 deg C"""
+    rho: float | None = Field(default=0, ge=0)
     epsr: float | None = Field(default=1, ge=0)
-    """Relative dielectric constant"""
-    alpha: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "1/K"})
-    """Thermal resistivity coefficient"""
+    alpha: float | None = Field(default=0, ge=0)
 
     def get_conductivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
-        """Get conductivity for given temperature T_op
+        """Get conductivity for given temperature T_op.
 
         Parameters
         ----------
-        self : MatElectrical
-            a MatElectrical object
         T_op: float
             Material operational temperature [degC]
         T_ref: float
@@ -48,7 +44,7 @@ class MatElectrical(PyleecanModel):
             T_op = T_ref
 
         if self.rho is None:
-            raise Exception("Cannot calculate conductivity if rh0 is None")
+            raise FieldMissingError("Cannot calculate conductivity if rh0 is None")
 
         if self.rho == 0:
             sigma = np.inf
@@ -60,12 +56,10 @@ class MatElectrical(PyleecanModel):
         return sigma
 
     def get_resistivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
-        """Get resistivity for given temperature T_op
+        """Get resistivity for given temperature T_op.
 
         Parameters
         ----------
-        self : MatElectrical
-            a MatElectrical object
         T_op: float
             Material operational temperature [degC]
         T_ref: float
@@ -81,7 +75,7 @@ class MatElectrical(PyleecanModel):
             T_op = T_ref
 
         if self.rho is None:
-            raise Exception("Cannot calculate resistivity if rho is None")
+            raise FieldMissingError("Cannot calculate resistivity if rho is None")
         if self.alpha is None:
             raise ValueError("Cannot calculate resistivity if alpha is None")
 

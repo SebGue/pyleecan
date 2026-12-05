@@ -13,7 +13,8 @@ if TYPE_CHECKING:
 
 
 def rebuild_symmetries(values: np.ndarray, axis_index: int, symmetries: dict):
-    """Reconstructs the field of a Data object taking symmetries into account
+    """Reconstructs the field of a Data object taking symmetries into account.
+
     Parameters
     ----------
     values: ndarray
@@ -22,6 +23,7 @@ def rebuild_symmetries(values: np.ndarray, axis_index: int, symmetries: dict):
         Index of the axis along which the symmetry is made
     symmetries: dict
         Dictionary of the symmetries along one axis
+
     Returns
     -------
     ndarray of the reconstructed field
@@ -39,20 +41,22 @@ def rebuild_symmetries(values: np.ndarray, axis_index: int, symmetries: dict):
 
 
 def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
-    """Reconstructs the field of a Data object taking symmetries into account
+    """Reconstructs the field of a Data object taking symmetries into account.
+
     Parameters
     ----------
     values: ndarray
         ndarray of a the axis values
     symmetries: dict
         Dictionary of the symmetries along the axis
+
     Returns
     -------
     ndarray of the reconstructed axis
     """
     values_new = values
     if "period" in symmetries.keys():
-        for i in range(symmetries["period"] - 1):
+        for _ in range(symmetries["period"] - 1):
             if len(values) == 1:
                 if "delta" in symmetries.keys():
                     values_new = np.append(
@@ -68,7 +72,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
                     )
                 )
     elif "antiperiod" in symmetries.keys():
-        for i in range(symmetries["antiperiod"] - 1):
+        for _ in range(symmetries["antiperiod"] - 1):
             if len(values) == 1:
                 if "delta" in symmetries.keys():
                     values_new = np.append(
@@ -87,7 +91,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
 
 
 def mytile(values, n, axis_index):
-    """Repeat an array n times along an axis"""
+    """Repeat an array n times along an axis."""
     values_shape = values.shape
     reps = np.ones(len(values_shape), dtype=int)
     reps[axis_index] = n

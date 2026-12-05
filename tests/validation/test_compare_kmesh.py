@@ -1,23 +1,21 @@
-# -*- coding: utf-8 -*-
-import pytest
-
 from os.path import join
 
+import pytest
+
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
 from pyleecan.force.force_mt import ForceMT
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
-
-from pyleecan.definitions import dict_2D
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
 def test_compare_Kmesh(tmp_path):
-    """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers"""
+    """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers."""
 
     # Load machine
     Benchmark = load_machine("Benchmark")

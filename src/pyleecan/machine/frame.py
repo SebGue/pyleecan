@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.config.plot_value import PlotValue
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.circle import Circle
@@ -14,7 +14,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.surf_ring import SurfRing
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -25,16 +25,16 @@ if TYPE_CHECKING:
 
 
 class Frame(PyleecanModel):
-    """machine frame
+    """Frame of the machine: cylinder around the stator.
 
     Attributes
     ----------
-    Lfra : float or None, unit m, default 0.35, minimum 0
-        frame length [m]
-    Rint : float, unit m, default 0.2, minimum 0
-        frame internal radius
-    Rext : float, unit m, default 0.2, minimum 0
-        Frame external radius
+    Lfra : float or None, default 0.35, minimum 0
+        Frame length [m]
+    Rint : float, default 0.2, minimum 0
+        Frame internal radius [m]
+    Rext : float, default 0.2, minimum 0
+        Frame external radius [m]
     mat_type : Material, default Material()
         Frame material
     """
@@ -42,14 +42,10 @@ class Frame(PyleecanModel):
     FRAME_COLOR: ClassVar = PlotValue("COLOR_DICT", "FRAME_COLOR")
     """Color of the frame in the plots"""
 
-    Lfra: float | None = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
-    """frame length [m]"""
-    Rint: float = Field(default=0.2, ge=0, json_schema_extra={"unit": "m"})
-    """frame internal radius"""
-    Rext: float = Field(default=0.2, ge=0, json_schema_extra={"unit": "m"})
-    """Frame external radius"""
+    Lfra: float | None = Field(default=0.35, ge=0)
+    Rint: float = Field(default=0.2, ge=0)
+    Rext: float = Field(default=0.2, ge=0)
     mat_type: Material = Field(default_factory=lambda: Material())
-    """Frame material"""
 
     def build_geometry(
         self,
@@ -59,12 +55,10 @@ class Frame(PyleecanModel):
         *,
         machine: Machine | None,
     ) -> list:
-        """Build the geometry of the Frame
+        """Build the geometry of the Frame.
 
         Parameters
         ----------
-        self : Frame
-            Frame Object
         sym : int
             symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -128,12 +122,7 @@ class Frame(PyleecanModel):
         return surf_list
 
     def comp_height_eq(self) -> float:
-        """Computation of the Frame equivalent Height for the mechanical model
-
-        Parameters
-        ----------
-        self : Frame
-            A Frame object
+        """Computation of the Frame equivalent Height for the mechanical model.
 
         Returns
         -------
@@ -145,12 +134,10 @@ class Frame(PyleecanModel):
         return self.Rext - self.Rint
 
     def comp_mass(self, *, machine: Machine) -> float:
-        """Compute the mass of the Frame
+        """Compute the mass of the Frame.
 
         Parameters
         ----------
-        self : Frame
-            A Frame object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
@@ -170,12 +157,10 @@ class Frame(PyleecanModel):
             return self.mat_type.comp_mass(Vfra)
 
     def comp_surface(self, *, machine: Machine) -> float:
-        """Compute the surface of the Frame
+        """Compute the surface of the Frame.
 
         Parameters
         ----------
-        self : Frame
-            A Frame object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
@@ -194,12 +179,10 @@ class Frame(PyleecanModel):
         return S_ext - S_int
 
     def comp_volume(self, *, machine: Machine) -> float:
-        """Compute the volume of the Frame
+        """Compute the volume of the Frame.
 
         Parameters
         ----------
-        self : Frame
-            A Frame object
         machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
@@ -217,12 +200,7 @@ class Frame(PyleecanModel):
             return Sfra * self.Lfra
 
     def get_length(self) -> float:
-        """Return the length of the Frame
-
-        Parameters
-        ----------
-        self : Frame
-            A Frame object
+        """Return the length of the Frame.
 
         Returns
         -------
@@ -250,12 +228,10 @@ class Frame(PyleecanModel):
         is_show_fig: bool = True,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes] | None:
-        """Plot the Frame in a matplotlib fig
+        """Plot the Frame in a matplotlib fig.
 
         Parameters
         ----------
-        self : Frame
-            A Frame object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -307,7 +283,7 @@ class Frame(PyleecanModel):
             ax.set_title("Frame")
             for patch in patches:
                 add_patch(ax, patch)
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # The Lamination is centered in the figure
             Lim = self.Rext * 1.1
@@ -319,6 +295,6 @@ class Frame(PyleecanModel):
                 label_leg.append("Frame")
                 ax.legend(patch_leg, label_leg)
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
         return None

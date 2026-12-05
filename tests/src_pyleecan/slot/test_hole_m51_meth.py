@@ -1,15 +1,11 @@
-# -*- coding: utf-8 -*-
 
 import pytest
+from numpy import pi
 
-from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m51 import HoleM51
-
 from pyleecan.machine.magnet import Magnet
-from numpy import exp, arcsin, ndarray, pi
+from pyleecan.slot.hole_m51 import HoleM51
 
 # For AlmostEqual
 DELTA = 1e-4
@@ -49,12 +45,12 @@ HoleM51_test.append(
 )
 
 
-class Test_HoleM51_meth(object):
-    """pytest for holeB51 methods"""
+class Test_HoleM51_meth:
+    """Pytest for holeB51 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -65,7 +61,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_surface_mag(self, test_dict):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface_magnets(lam=test_obj)
 
@@ -76,7 +72,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_alpha(self, test_dict):
-        """Check that the computation of the alpha is correct"""
+        """Check that the computation of the alpha is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_alpha(lam=test_obj)
 
@@ -87,7 +83,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_width(self, test_dict):
-        """Check that the computation of width is correct"""
+        """Check that the computation of width is correct."""
         test_obj = test_dict["test_obj"]
 
         a = test_obj.hole[0].comp_width(lam=test_obj)
@@ -97,7 +93,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the radius is correct"""
+        """Check that the computation of the radius is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_radius(lam=test_obj)
 
@@ -113,13 +109,13 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_build_geometry_with_magnet(self, test_dict):
-        """Check that the surf list is correct with magnet"""
+        """Check that the surf list is correct with magnet."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].build_geometry(lam=test_obj)
 
         assert len(result) == 7
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 4
@@ -144,7 +140,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_build_geometry_no_magnet(self, test_dict):
-        """Check that the surf list is correct without magnet"""
+        """Check that the surf list is correct without magnet."""
         test_obj = LamHole.from_object(test_dict["test_obj"])
         test_obj.hole[0].magnet_0 = None
         test_obj.hole[0].magnet_1 = None
@@ -153,14 +149,14 @@ class Test_HoleM51_meth(object):
 
         assert len(result) == 1
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 8
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_build_geometry_simplified_parallel(self, test_dict):
-        """Check that the build geometry method works"""
+        """Check that the build geometry method works."""
 
         # is_simplified to True and magnetization Parallel
 
@@ -173,24 +169,24 @@ class Test_HoleM51_meth(object):
         assert a[1].label == "Rotor_HoleMag_R0-T0-S0"
         assert a[1].line_list[0] is not None
         assert a[1].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[1].line_list[2]
 
         assert a[3].label == "Rotor_HoleMag_R0-T1-S0"
         assert a[3].line_list[0] is not None
         assert a[3].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[3].line_list[2]
 
         assert a[5].label == "Rotor_HoleMag_R0-T2-S0"
         assert a[5].line_list[0] is not None
         assert a[5].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[5].line_list[2]
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_build_geometry_Z6(self, test_dict):
-        """Check if Z6 is different between Zint[0].real > 0 or Zint[1].real > 0"""
+        """Check if Z6 is different between Zint[0].real > 0 or Zint[1].real > 0."""
 
         test_obj = test_dict["test_obj"]
 
@@ -232,7 +228,7 @@ class Test_HoleM51_meth(object):
         assert lst[0].line_list[1].begin != lst2[0].line_list[1].begin
 
     def test_comp_surface_magnet_id(self):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = LamHole(
             Rint=45e-3 / 2, Rext=81.5e-3, is_stator=False, is_internal=True, L1=0.9
         )

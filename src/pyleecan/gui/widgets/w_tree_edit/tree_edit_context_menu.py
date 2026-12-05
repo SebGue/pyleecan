@@ -1,8 +1,10 @@
-from PySide6.QtWidgets import QFileDialog, QMessageBox, QMenu, QInputDialog
+from logging import getLogger
+
+from PySide6.QtWidgets import QFileDialog, QInputDialog, QMenu, QMessageBox
 
 from pyleecan._core.class_lookup import import_class
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.io.load import load
-
 from pyleecan.gui.widgets.class_tree_widget import ClassTreeWidget
 
 FILE_TYPES = "Json (*.json)"
@@ -10,10 +12,10 @@ FILE_TYPES = "Json (*.json)"
 
 
 class TreeEditContextMenu(QMenu):
-    """Menu of an item of the tree of an object"""
+    """Menu of an item of the tree of an object."""
 
     def __init__(self, obj_dict, parent):
-        super(TreeEditContextMenu, self).__init__()
+        super().__init__()
         self._parent = parent  # parent widget
         self._obj_dict = obj_dict
 
@@ -195,7 +197,7 @@ class TreeEditContextMenu(QMenu):
                 ref_type = self._obj_dict["ref_typ"]
                 daughter_types = self._parent.class_dict[ref_type]["daughters"]
                 if obj_type == ref_type or obj_type in daughter_types:
-                    print(f"Loaded class {type(obj).__name__}")
+                    getLogger(GUI_LOG_NAME).debug(f"Loaded class {type(obj).__name__}")
                     self.setProp(obj)
                 else:
                     msg = f"Wrong object type '{obj_type}', '{ref_type}' expected."

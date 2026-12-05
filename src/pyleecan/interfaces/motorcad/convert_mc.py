@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, cast
 import os
+from typing import Any, cast
 
 import numpy as np
 
@@ -56,21 +56,19 @@ from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
 class ConvertMC(Convert):
-    """convertorMC abstract"""
+    """Conversion of a machine between pyleecan and Motor-CAD (.mot files)."""
 
     def add_rule_condtype11(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to condtype11
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
         # definie the correct position in rotor or in stator
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -135,12 +133,10 @@ class ConvertMC(Convert):
 
     def add_rule_condtype12(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to condtype12
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
@@ -203,19 +199,17 @@ class ConvertMC(Convert):
 
     def add_rule_holeM52(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -225,7 +219,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Bridge_Thickness"],
+                other_key_list=["[Dimensions]", "Bridge_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H0",
                 unit_type="m",
                 scaling_to_P=1,
@@ -255,7 +249,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Web_Thickness"],
+                other_key_list=["[Dimensions]", "Web_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].W3",
                 unit_type="m",
                 scaling_to_P=1,
@@ -265,19 +259,17 @@ class ConvertMC(Convert):
 
     def add_rule_holeM57(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -355,19 +347,17 @@ class ConvertMC(Convert):
 
     def add_rule_holeM60(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -452,19 +442,17 @@ class ConvertMC(Convert):
 
     def add_rule_holeM61(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -473,7 +461,7 @@ class ConvertMC(Convert):
         )
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Thickness"],
+                other_key_list=["[Dimensions]", "Magnet_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H1",
                 unit_type="m",
                 scaling_to_P=1,
@@ -503,7 +491,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Post"],
+                other_key_list=["[Dimensions]", "Magnet_Post"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].W0",
                 unit_type="m",
                 scaling_to_P=1,
@@ -521,12 +509,10 @@ class ConvertMC(Convert):
 
     def add_rule_holeM62(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
@@ -537,7 +523,7 @@ class ConvertMC(Convert):
             )
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -547,7 +533,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Thickness"],
+                other_key_list=["[Dimensions]", "Magnet_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H0",
                 unit_type="m",
                 scaling_to_P=1,
@@ -557,7 +543,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Embed_Depth"],
+                other_key_list=["[Dimensions]", "Magnet_Embed_Depth"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H1",
                 unit_type="m",
                 scaling_to_P=1,
@@ -579,7 +565,7 @@ class ConvertMC(Convert):
         else:
             self.rules_list.append(
                 RuleSimple(
-                    other_key_list=["[Dimensions]", f"Magnet_Arc_[ED]"],
+                    other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
                     P_obj_path=f"machine.rotor.hole[{hole_id}].W0",
                     unit_type="ED",
                     scaling_to_P=1,
@@ -589,12 +575,10 @@ class ConvertMC(Convert):
 
     def add_rule_holeM63(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         hole_id : int
             A int to know the number of hole
         """
@@ -606,7 +590,7 @@ class ConvertMC(Convert):
             )
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -616,7 +600,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Thickness"],
+                other_key_list=["[Dimensions]", "Magnet_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H0",
                 unit_type="m",
                 scaling_to_P=1,
@@ -626,7 +610,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Bridge_Thickness"],
+                other_key_list=["[Dimensions]", "Bridge_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H1",
                 unit_type="m",
                 scaling_to_P=1,
@@ -634,7 +618,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if machine.rotor.hole[hole_id].top_flat == False:
+        if not machine.rotor.hole[hole_id].top_flat:
             self.rules_list.append(
                 RuleComplex(
                     fct_name="embedded_breadloaf_holeM63",
@@ -648,7 +632,7 @@ class ConvertMC(Convert):
         else:
             self.rules_list.append(
                 RuleSimple(
-                    other_key_list=["[Dimensions]", f"Magnet_Width"],
+                    other_key_list=["[Dimensions]", "Magnet_Width"],
                     P_obj_path=f"machine.rotor.hole[{hole_id}].W0",
                     unit_type="m",
                     scaling_to_P=1,
@@ -658,12 +642,10 @@ class ConvertMC(Convert):
 
     def add_rule_lamination(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to lamination (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -698,12 +680,7 @@ class ConvertMC(Convert):
 
     def add_rule_machine_dimension(self) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
@@ -748,7 +725,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if self.is_P_to_other == True:
+        if self.is_P_to_other:
             self.rules_list.append(
                 RuleEquation(
                     param=[
@@ -834,12 +811,7 @@ class ConvertMC(Convert):
 
     def add_rule_machine_dimension_surface_magnet(self) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
@@ -882,7 +854,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if self.is_P_to_other == True:
+        if self.is_P_to_other:
             self.rules_list.append(
                 RuleEquation(
                     param=[
@@ -1007,12 +979,7 @@ class ConvertMC(Convert):
 
     def add_rule_machine_type(self) -> None:
         """Create and adapt all the rules related to machine type
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
@@ -1021,12 +988,10 @@ class ConvertMC(Convert):
 
     def add_rule_material(self, path_P, material) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
         material : str
@@ -1125,7 +1090,7 @@ class ConvertMC(Convert):
                 )
             )
 
-        if self.is_P_to_other == False:
+        if not self.is_P_to_other:
             if (
                 "YoungsCoefficient" in self.other_dict[f"[{material}]"]
                 and "PoissonsRatio" in self.other_dict[f"[{material}]"]
@@ -1221,12 +1186,10 @@ class ConvertMC(Convert):
 
     def add_rule_material_magnetics(self, path_P, material) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
         material : str
@@ -1287,12 +1250,10 @@ class ConvertMC(Convert):
 
     def add_rule_notch_slotM19(self, is_stator: bool, nb_notch: int) -> None:
         """Create and adapt all the rules related to lamination (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         nb_notch : int
@@ -1304,7 +1265,7 @@ class ConvertMC(Convert):
                     "[Dimensions]",
                     "PoleNotchDepth",
                 ],
-                P_obj_path=f"machine.rotor.notch[0].notch_shape.H0",
+                P_obj_path="machine.rotor.notch[0].notch_shape.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1317,7 +1278,7 @@ class ConvertMC(Convert):
                     "[Dimensions]",
                     "Pole_Number",
                 ],
-                P_obj_path=f"machine.rotor.notch[0].notch_shape.Zs",
+                P_obj_path="machine.rotor.notch[0].notch_shape.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1330,18 +1291,13 @@ class ConvertMC(Convert):
 
     def add_rule_parallel_slot_slotW29(self) -> None:
         """Create and adapt all the rules related to Pole
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Poles"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1350,8 +1306,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"PoleTipRadialDepth"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                other_key_list=["[Dimensions]", "PoleTipRadialDepth"],
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1360,8 +1316,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"SyncRotorSlot_Depth"],
-                P_obj_path=f"machine.rotor.slot.H2",
+                other_key_list=["[Dimensions]", "SyncRotorSlot_Depth"],
+                P_obj_path="machine.rotor.slot.H2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1370,8 +1326,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"SyncRotorSlot_Width"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                other_key_list=["[Dimensions]", "SyncRotorSlot_Width"],
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1380,8 +1336,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"SyncRotorSlot_Width"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                other_key_list=["[Dimensions]", "SyncRotorSlot_Width"],
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1390,8 +1346,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"SyncRotorSlot_Width"],
-                P_obj_path=f"machine.rotor.slot.W2",
+                other_key_list=["[Dimensions]", "SyncRotorSlot_Width"],
+                P_obj_path="machine.rotor.slot.W2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1400,12 +1356,7 @@ class ConvertMC(Convert):
 
     def add_rule_parallel_tooth_slotW63(self) -> None:
         """Create and adapt all the rules related to Pole
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
@@ -1496,12 +1447,10 @@ class ConvertMC(Convert):
 
     def add_rule_rotor_bar(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to condtype12
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
@@ -1513,11 +1462,10 @@ class ConvertMC(Convert):
 
     def add_rule_rotor_slotW11_2(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW11 (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
+
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -1527,7 +1475,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Bars"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1536,7 +1484,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_[T]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1546,7 +1494,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Tooth_Width_T"],
-                P_obj_path=f"machine.rotor.slot.W3",
+                P_obj_path="machine.rotor.slot.W3",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1556,7 +1504,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1566,7 +1514,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Corner_Radius[T]"],
-                P_obj_path=f"machine.rotor.slot.R1",
+                P_obj_path="machine.rotor.slot.R1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1576,7 +1524,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Tip_Angle_[T]"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="deg",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1598,17 +1546,17 @@ class ConvertMC(Convert):
                         },
                         {
                             "src": "pyleecan",
-                            "path": f"machine.rotor.slot.H2",
+                            "path": "machine.rotor.slot.H2",
                             "variable": "x",
                         },
                         {
                             "src": "pyleecan",
-                            "path": f"machine.rotor.slot.H1",
+                            "path": "machine.rotor.slot.H1",
                             "variable": "a",
                         },
                         {
                             "src": "pyleecan",
-                            "path": f"machine.rotor.slot.H0",
+                            "path": "machine.rotor.slot.H0",
                             "variable": "b",
                         },
                     ],
@@ -1620,11 +1568,10 @@ class ConvertMC(Convert):
 
     def add_rule_rotor_slotW23(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW23
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
+
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -1634,7 +1581,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Bars"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1643,7 +1590,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_[T]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1653,7 +1600,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Width_[T]"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1663,7 +1610,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1673,7 +1620,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Tip_Angle_[T]"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="deg",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1683,7 +1630,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H2",
+                P_obj_path="machine.rotor.slot.H2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1692,7 +1639,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Width_[T]"],
-                P_obj_path=f"machine.rotor.slot.W2",
+                P_obj_path="machine.rotor.slot.W2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1701,12 +1648,10 @@ class ConvertMC(Convert):
 
     def add_rule_rotor_slotW26(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW23 (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -1716,7 +1661,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Bars"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1726,7 +1671,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_[T]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1736,7 +1681,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1746,7 +1691,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Width_[T]"],
-                P_obj_path=f"machine.rotor.slot.R1",
+                P_obj_path="machine.rotor.slot.R1",
                 unit_type="m",
                 scaling_to_P=0.5,
                 file_name=__file__,
@@ -1755,11 +1700,10 @@ class ConvertMC(Convert):
 
     def add_rule_rotor_slotW30(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW23 (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
+
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -1769,7 +1713,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Bars"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1778,7 +1722,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_[T]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1787,7 +1731,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1797,7 +1741,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Tooth_Width_T"],
-                P_obj_path=f"machine.rotor.slot.W3",
+                P_obj_path="machine.rotor.slot.W3",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1806,7 +1750,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1816,7 +1760,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "BarT_Opening_Radius"],
-                P_obj_path=f"machine.rotor.slot.R1",
+                P_obj_path="machine.rotor.slot.R1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1826,7 +1770,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "BarT_Opening_Radius"],
-                P_obj_path=f"machine.rotor.slot.R2",
+                P_obj_path="machine.rotor.slot.R2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1835,18 +1779,13 @@ class ConvertMC(Convert):
 
     def add_rule_salient_pole_slotW62(self) -> None:
         """Create and adapt all the rules related to Pole
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Poles"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1855,8 +1794,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Depth"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                other_key_list=["[Dimensions]", "Pole_Depth"],
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1865,8 +1804,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Rotor_Coil_Width"],
-                P_obj_path=f"machine.rotor.slot.W2",
+                other_key_list=["[Dimensions]", "Rotor_Coil_Width"],
+                P_obj_path="machine.rotor.slot.W2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1875,8 +1814,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Rotor_Coil_Depth"],
-                P_obj_path=f"machine.rotor.slot.H2",
+                other_key_list=["[Dimensions]", "Rotor_Coil_Depth"],
+                P_obj_path="machine.rotor.slot.H2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1885,8 +1824,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Width"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                other_key_list=["[Dimensions]", "Pole_Width"],
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1895,8 +1834,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Liner_Pole_Tip"],
-                P_obj_path=f"machine.rotor.slot.H3",
+                other_key_list=["[Dimensions]", "Liner_Pole_Tip"],
+                P_obj_path="machine.rotor.slot.H3",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1905,8 +1844,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Liner_Pole_Side"],
-                P_obj_path=f"machine.rotor.slot.W3",
+                other_key_list=["[Dimensions]", "Liner_Pole_Side"],
+                P_obj_path="machine.rotor.slot.W3",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1928,7 +1867,7 @@ class ConvertMC(Convert):
                     },
                     {
                         "src": "pyleecan",
-                        "path": f"machine.rotor.slot.W1",
+                        "path": "machine.rotor.slot.W1",
                         "variable": "x",
                     },
                 ],
@@ -1944,12 +1883,7 @@ class ConvertMC(Convert):
 
     def add_rule_skew(self) -> None:
         """Create and adapt all the rules related to skew
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
@@ -1961,18 +1895,13 @@ class ConvertMC(Convert):
 
     def add_rule_slotM11(self) -> None:
         """Create and adapt all the rules related to slotM11
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1982,7 +1911,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1992,7 +1921,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2002,7 +1931,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2012,7 +1941,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2021,18 +1950,13 @@ class ConvertMC(Convert):
 
     def add_rule_slotM12(self) -> None:
         """Create and adapt all the rules related to slotM12
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2042,7 +1966,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2055,18 +1979,13 @@ class ConvertMC(Convert):
 
     def add_rule_slotM13(self) -> None:
         """Create and adapt all the rules related to slotM13
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2076,7 +1995,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2089,17 +2008,12 @@ class ConvertMC(Convert):
 
     def add_rule_slotM14(self) -> None:
         """Create and adapt all the rules related to slotM14
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2108,7 +2022,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2118,7 +2032,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2128,7 +2042,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2141,12 +2055,7 @@ class ConvertMC(Convert):
 
     def add_rule_slotM15(self) -> None:
         """Create and adapt all the rules related to slotM15
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         machine = self.machine
@@ -2156,8 +2065,8 @@ class ConvertMC(Convert):
             )
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2167,7 +2076,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2177,7 +2086,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2188,7 +2097,7 @@ class ConvertMC(Convert):
             self.rules_list.append(
                 RuleSimple(
                     other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                    P_obj_path=f"machine.rotor.slot.H0",
+                    P_obj_path="machine.rotor.slot.H0",
                     unit_type="m",
                     scaling_to_P=1,
                     file_name=__file__,
@@ -2205,18 +2114,13 @@ class ConvertMC(Convert):
 
     def add_rule_slotM16(self) -> None:
         """Create and adapt all the rules related to slotM16
-        Extend rules_list within Converter object
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        Extend rules_list within Converter object.
         """
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2226,7 +2130,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Opening"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2236,7 +2140,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2246,7 +2150,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Inset"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2256,7 +2160,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Inset"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2265,12 +2169,10 @@ class ConvertMC(Convert):
 
     def add_rule_slotW11(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW11 (lam radius,...)
-        Extend self.rules_list within Converter object
+        Extend self.rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
@@ -2280,7 +2182,7 @@ class ConvertMC(Convert):
             raise ConvertionError(
                 "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
             )
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2409,16 +2311,14 @@ class ConvertMC(Convert):
 
     def add_rule_slotW14(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW14 (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2507,16 +2407,14 @@ class ConvertMC(Convert):
 
     def add_rule_slotW21(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW21 (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2618,12 +2516,10 @@ class ConvertMC(Convert):
 
     def add_rule_slotW23(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW23 (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
@@ -2633,7 +2529,7 @@ class ConvertMC(Convert):
             raise ConvertionError(
                 "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
             )
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2721,17 +2617,15 @@ class ConvertMC(Convert):
 
     def add_rule_slotW29(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW29 (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         """
 
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -2823,12 +2717,10 @@ class ConvertMC(Convert):
 
     def add_rule_ventilationCirc(self, is_stator: bool, duct_id: int) -> None:
         """Create and adapt all the rules related to lamination (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         duct_id : int
@@ -3003,12 +2895,10 @@ class ConvertMC(Convert):
 
     def add_rule_ventilationPolar(self, is_stator: bool, duct_id: int) -> None:
         """Create and adapt all the rules related to lamination (lam radius,...)
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         duct_id : int
@@ -3088,12 +2978,10 @@ class ConvertMC(Convert):
 
     def add_rule_ventilationTrap(self, is_stator: bool, duct_id: int) -> None:
         """Create and adapt all the rules related to duct
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             A booleen to know, position in lamination
         duct_id : int
@@ -3265,17 +3153,15 @@ class ConvertMC(Convert):
 
     def add_rule_winding(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to winding
-        Extend rules_list within Converter object
+        Extend rules_list within Converter object.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : Bool
             True slot is in stator, False slot is in rotor
         """
         # definie the correct position in rotor or in stator
-        if is_stator == True:
+        if is_stator:
             lam_name = "stator"
         else:
             lam_name = "rotor"
@@ -3329,12 +3215,10 @@ class ConvertMC(Convert):
         )
 
     def convert_conductor_to_other(self, is_stator) -> None:
-        """selects step to add rules for conductor
+        """Selects step to add rules for conductor.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True for the stator, False for the rotor
         """
@@ -3370,12 +3254,10 @@ class ConvertMC(Convert):
         )
 
     def convert_conductor_to_P(self, is_stator) -> None:
-        """selects step to add rules for conductor in stator
+        """Selects step to add rules for conductor in stator.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True for the stator, False for the rotor
         """
@@ -3413,12 +3295,10 @@ class ConvertMC(Convert):
         )
 
     def convert_duct_to_other(self, is_stator: bool) -> None:
-        """selects step to add rules for duct
+        """Selects step to add rules for duct.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -3480,12 +3360,10 @@ class ConvertMC(Convert):
         )
 
     def convert_duct_to_P(self, is_stator: bool) -> None:
-        """selection step to add rules for duct
+        """Selection step to add rules for duct.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True lam is in stator, False lam is in rotor
 
@@ -3551,7 +3429,7 @@ class ConvertMC(Convert):
 
                 # Shaft_spoke
                 elif type_duct == f"{lam_name}_Shaft_Spoke_Ducts":
-                    get_logger(self).info(f"ShaftSpoke ins't define in pyleecan")
+                    get_logger(self).info("ShaftSpoke ins't define in pyleecan")
 
                 # Arcduct
                 elif type_duct == f"{lam_name}_Arc_Ducts":
@@ -3574,7 +3452,7 @@ class ConvertMC(Convert):
                 ]
 
         # Duplication of the sets
-        for duct_id in range(number_duct):
+        for _ in range(number_duct):
             axial_vent.append(Ventilation_class())
 
         get_logger(self).info(
@@ -3582,15 +3460,10 @@ class ConvertMC(Convert):
         )
 
     def convert_hole_to_other(self) -> None:
-        """Selects correct hole and implements it in dict
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        """Selects correct hole and implements it in dict.
 
         Returns
-        ---------
+        -------
         len_hole : int
             The number of hole
         """
@@ -3620,19 +3493,19 @@ class ConvertMC(Convert):
 
         elif isinstance(hole, HoleM60):
             name_hole = "Interior_V(simple)"
-            get_logger(self).warning(f"Approximation for W3, Magnet_Post")
+            get_logger(self).warning("Approximation for W3, Magnet_Post")
 
         elif isinstance(hole, HoleM61):
             name_hole = "Interior_U-Shape"
 
         elif isinstance(hole, HoleM62):
-            if hole.W0_is_rad == False:
+            if not hole.W0_is_rad:
                 name_hole = "Embedded_Parallel"
             else:
                 name_hole = "Embedded_Radial"
 
         elif isinstance(hole, HoleM63):
-            if hole.top_flat == False:
+            if not hole.top_flat:
                 name_hole = "Embedded_Breadleaof"
             else:
                 name_hole = "Interior_Flat(simple)"
@@ -3651,15 +3524,10 @@ class ConvertMC(Convert):
         get_logger(self).info(f"Conversion {hole_type} into {name_hole}")
 
     def convert_hole_to_P(self) -> None:
-        """Selects correct hole and implements it in obj machine
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        """Selects correct hole and implements it in obj machine.
 
         Returns
-        ---------
+        -------
         len_hole : int
             The number of hole
         """
@@ -3694,7 +3562,7 @@ class ConvertMC(Convert):
             machine.rotor.hole.append(incomplete_object(HoleM63))
             machine.rotor.hole[0].top_flat = True
             get_logger(self).warning(
-                f"HoleM63 : Approximation for H1, Pole Arc isn't present in Pyleecan"
+                "HoleM63 : Approximation for H1, Pole Arc isn't present in Pyleecan"
             )
 
         elif hole_type == "Interior_Flat_Web":
@@ -3704,12 +3572,12 @@ class ConvertMC(Convert):
         # possibility to have many set for the same Hole
         elif hole_type == "Interior_VSimple":
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
-            for hole_id in range(number_hole):
+            for _ in range(number_hole):
                 machine.rotor.hole.append(incomplete_object(HoleM60))
 
         elif hole_type == "Interior_VShape":
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
-            for hole_id in range(number_hole):
+            for _ in range(number_hole):
                 machine.rotor.hole.append(HoleM57())
                 get_logger(self).warning(
                     "HoleM57 : Approximation check the settings for HoleM57"
@@ -3717,7 +3585,7 @@ class ConvertMC(Convert):
 
         elif hole_type == "Interior_UShape":
             number_hole = self.other_dict["[Dimensions]"]["Magnet_Layers"]
-            for hole_id in range(number_hole):
+            for _ in range(number_hole):
                 machine.rotor.hole.append(incomplete_object(HoleM61))
 
         else:
@@ -3727,14 +3595,14 @@ class ConvertMC(Convert):
 
         # writing exception/approximation for Hole
         if isinstance(machine.rotor.hole[0], HoleM60):
-            get_logger(self).warning(f"HoleM60 : Approximation for W3, Magnet_Post")
+            get_logger(self).warning("HoleM60 : Approximation for W3, Magnet_Post")
 
         if isinstance(machine.rotor.hole[0], HoleM63):
-            get_logger(self).warning(f"HoleM63 : Approximation for W0")
+            get_logger(self).warning("HoleM63 : Approximation for W0")
 
         if isinstance(machine.rotor.hole[0], HoleM57):
             get_logger(self).warning(
-                f"HoleM57 : Approximation Pole Arc has not equivalent in pyleecan "
+                "HoleM57 : Approximation Pole Arc has not equivalent in pyleecan "
             )
 
         get_logger(self).info(
@@ -3742,13 +3610,7 @@ class ConvertMC(Convert):
         )
 
     def convert_machine_to_other(self) -> None:  # conversion to MotorCAD
-        """Update other_dict with the correct machine type
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Update other_dict with the correct machine type."""
         # check the direction of conversion
         motor_type = type(self.machine).__name__
 
@@ -3780,13 +3642,7 @@ class ConvertMC(Convert):
             self.other_dict["[Calc_Options]"]["Motor_Type"] = name_machine
 
     def convert_machine_to_P(self) -> None:
-        """Update machine with the correct machine type
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Update machine with the correct machine type."""
         # conversion to Pyleecan
         motor_type = self.other_dict["[Calc_Options]"]["Motor_Type"]
         magnet_type = self.other_dict["[Design_Options]"]["BPM_Rotor"]
@@ -3831,13 +3687,7 @@ class ConvertMC(Convert):
         )
 
     def convert_magnet_to_other(self) -> None:
-        """Selects correct magnet and implements it in dict
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct magnet and implements it in dict."""
 
         # conversion to Motor-CAD
         machine = self.machine
@@ -3886,13 +3736,7 @@ class ConvertMC(Convert):
         get_logger(self).info(f"Conversion {magnet_type} into {name_slot}")
 
     def convert_magnet_to_P(self) -> None:
-        """Selects correct magnet and implements it in obj machine
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct magnet and implements it in obj machine."""
         # conversion to pyleecan
         machine = self.machine
         if machine is None:
@@ -3948,12 +3792,10 @@ class ConvertMC(Convert):
         )
 
     def convert_material_to_other(self, path_P) -> str:
-        """Selects correct material and implements it in dict (not implemented)
+        """Selects correct material and implements it in dict (not implemented).
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
 
@@ -3967,17 +3809,15 @@ class ConvertMC(Convert):
         return ""
 
     def convert_material_to_P(self, path_P) -> str:
-        """Selects correct material path and return path in file.mot
+        """Selects correct material path and return path in file.mot.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         path_P : str
             Path of the material in the machine ("machine.stator.mat_type")
 
         Returns
-        ---------
+        -------
         material_path : string
             Path to select material in file .mot
         """
@@ -4013,18 +3853,16 @@ class ConvertMC(Convert):
         if material_path != "":
             try:
                 material_path = self.other_dict["[Material]"][material_path]
-            except:
+            except KeyError:
                 material_path = ""
 
         return material_path
 
     def convert_notch_to_other(self, is_stator: bool) -> None:
-        """selection step to add rules for notch
+        """Selection step to add rules for notch.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -4061,12 +3899,10 @@ class ConvertMC(Convert):
             get_logger(self).error("Motor-CAD machine can't have stator notch")
 
     def convert_notch_to_P(self, is_stator: bool) -> None:
-        """selects step to add rules for notch
+        """Selects step to add rules for notch.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -4099,17 +3935,15 @@ class ConvertMC(Convert):
             get_logger(self).error("MC machine can't have notch in stator")
 
     def convert_other_to_dict(self, file_path: str) -> None:
-        """converts file .mot into dict and creates other_unit_dict
+        """Converts file .mot into dict and creates other_unit_dict.
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
         file_path : str
             Path to the file to convert
 
         Returns
-        ----------
+        -------
         other_dict: dict
             dict with param present in file .mot without unit
         other_unit_dict : dict
@@ -4122,7 +3956,7 @@ class ConvertMC(Convert):
         if not os.path.isfile(file_path):
             raise ValueError(f"Error: This file doesn't exist: {file_path}")
         else:
-            with open(os.path.join(file_path, file_path)) as file:
+            with open(os.path.join(file_path, file_path), encoding="locale") as file:
                 ####
                 # .mot files are organized as follow:
                 # the file is compose different part, with a title into [], and after a list of value, after restart an other part, we have a space
@@ -4155,9 +3989,9 @@ class ConvertMC(Convert):
                 ####
 
                 other_dict = {}
-                for line in file:
+                for raw_line in file:
                     # deleted \n in line
-                    line = line.strip("\n")
+                    line = raw_line.strip("\n")
                     # separation different part like .mot
                     if line == "":
                         pass
@@ -4213,12 +4047,7 @@ class ConvertMC(Convert):
                 self.other_unit_dict = cast(dict, other_unit_dict)
 
     def convert_pole_to_other(self) -> None:
-        """Selects correct pole and implements it in dict
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct pole and implements it in dict."""
         # conversion to motor-cad
         machine = self.machine
         if machine is None:
@@ -4253,14 +4082,7 @@ class ConvertMC(Convert):
         )
 
     def convert_pole_to_P(self) -> None:
-        """Selects correct pole and implements it in obj machine
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-
-        """
+        """Selects correct pole and implements it in obj machine."""
 
         machine = self.machine
         if machine is None:
@@ -4299,16 +4121,11 @@ class ConvertMC(Convert):
 
         if isinstance(pole_type, SlotW63):
             get_logger(self).warning(
-                f"SlotW62 : Approximation for W2 has not equivalent in Motor-CAD"
+                "SlotW62 : Approximation for W2 has not equivalent in Motor-CAD"
             )
 
     def convert_skew_to_other(self) -> None:
-        """Selects correct skew and implements it in dict
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct skew and implements it in dict."""
 
         machine = self.machine
         if machine is None:
@@ -4319,13 +4136,7 @@ class ConvertMC(Convert):
             self.add_rule_skew()
 
     def convert_skew_to_P(self) -> None:
-        """Selects correct skew and implements it in obj machine
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct skew and implements it in obj machine."""
         # conversion to pyleecan
         machine = self.machine
         if machine is None:
@@ -4341,16 +4152,10 @@ class ConvertMC(Convert):
             # initialisation to set the skew in rotor
             machine.rotor.skew = Skew()
 
-            get_logger(self).info(f"Conversion skew ")
+            get_logger(self).info("Conversion skew ")
 
     def convert_slot_rotor_to_other(self) -> None:
-        """Selects correct slot for rotor and implements it in dict
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct slot for rotor and implements it in dict."""
         # conversion to pyleecan
         machine = self.machine
         if machine is None:
@@ -4386,13 +4191,7 @@ class ConvertMC(Convert):
             self.other_dict["[Design_Options]"]["Top_Bar"] = name_slot
 
     def convert_slot_rotor_to_P(self) -> None:
-        """Selects correct slot for rotor and implements it in obj machine
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct slot for rotor and implements it in obj machine."""
         machine = self.machine
         if machine is None:
             raise ConvertionError(
@@ -4434,19 +4233,13 @@ class ConvertMC(Convert):
 
         # Motor-Cad has possibility to have 2 slots, nested one on top of the other
         # We have dicided to select just the top_BAR
-        if self.other_dict["[Design_Options]"]["Bottom_Bar"] != None:
+        if self.other_dict["[Design_Options]"]["Bottom_Bar"] is not None:
             get_logger(self).error(
-                f"Conversion with 2 slot in rotor is not accept in Pyleecan"
+                "Conversion with 2 slot in rotor is not accept in Pyleecan"
             )
 
     def convert_slot_to_other(self) -> None:
-        """Selects correct slot and implements it in dict
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct slot and implements it in dict."""
 
         # conversion to pyleecan
         machine = self.machine
@@ -4485,13 +4278,7 @@ class ConvertMC(Convert):
             self.other_dict["[Calc_Options]"]["Slot_Type"] = name_slot
 
     def convert_slot_to_P(self) -> None:
-        """Selects correct slot and implements it in obj machine
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects correct slot and implements it in obj machine."""
         machine = self.machine
         if machine is None:
             raise ConvertionError(
@@ -4588,13 +4375,7 @@ class ConvertMC(Convert):
             )
 
     def init_other_unit(self) -> None:
-        """Selects units and creates a dict with all conversion
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
-        """
+        """Selects units and creates a dict with all conversion."""
 
         machine = self.machine
         if machine is None:
@@ -4622,7 +4403,7 @@ class ConvertMC(Convert):
 
     @staticmethod
     def isfloat(value):
-        """True if the text is a number"""
+        """True if the text is a number."""
         try:
             float(value)
             return True
@@ -4631,7 +4412,7 @@ class ConvertMC(Convert):
 
     @staticmethod
     def isint(value):
-        """True if the text is an integer"""
+        """True if the text is an integer."""
         try:
             int(value)
             return True
@@ -4639,13 +4420,8 @@ class ConvertMC(Convert):
             return False
 
     def select_SIPMSM_machine_dimension(self) -> None:
-        """select the correct rule for machine dimension
-        if the slot is in surface conversion to machine dimension is different
-
-        Parameters
-        ----------
-        self : ConvertMC
-            A ConvertMC object
+        """Select the correct rule for machine dimension
+        if the slot is in surface conversion to machine dimension is different.
         """
         machine = self.machine
         if machine is None:

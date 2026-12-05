@@ -1,27 +1,28 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
 from logging import getLogger
+from typing import TYPE_CHECKING, Any
 
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.ui_w_notch import Ui_WNotch
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import (
+    WSlotCirc,
+)
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage, empty_slot
-from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.machine.lam_slot import LamSlot
 
 
 class WNotch(Ui_WNotch, QWidget):
-    """Widget to Setup a single notch in a list"""
+    """Widget to Setup a single notch in a list."""
 
     if TYPE_CHECKING:
         # Page of the notch (of wid_list), for the type checkers
@@ -33,12 +34,10 @@ class WNotch(Ui_WNotch, QWidget):
     """Signal: the machine changed (to save)"""
 
     def __init__(self, parent, index, material_dict=None):
-        """Initialize the GUI according to lamination
+        """Initialize the GUI according to lamination.
 
         Parameters
         ----------
-        self : WNotch
-            A WNotch object
         parent :
             A parent widget containing the lamination to edit
         index : int
@@ -131,17 +130,12 @@ class WNotch(Ui_WNotch, QWidget):
         self.b_plot.clicked.connect(self.preview_notch)
 
     def apply_draft(self):
-        """Put the shape being edited in the notch, even if it is not finished"""
+        """Put the shape being edited in the notch, even if it is not finished."""
         if isinstance(self.w_notch, SlotPage):
             self.w_notch.apply_draft()
 
     def check(self):
-        """Check that the current machine have all the needed field set
-
-        Parameters
-        ----------
-        self : WNotch
-            A WnotchMag widget
+        """Check that the current machine have all the needed field set.
 
         Returns
         -------
@@ -154,18 +148,18 @@ class WNotch(Ui_WNotch, QWidget):
         return self.w_notch.check(self.lam_notch)
 
     def connect_notch(self):
-        """Connect the signals of the page giving the shape of the notch"""
+        """Connect the signals of the page giving the shape of the notch."""
         if isinstance(self.w_notch, PWSlotUD):  # Update Zs
             self.w_notch.ZsChanged.connect(self.set_Zs_UD)
         else:
             self.w_notch.draftApplied.connect(self.update_shape)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def preview_notch(self):
-        """Preview the notch on the lamination"""
+        """Preview the notch on the lamination."""
         self.err_msg = None
         error = self.check()
         if error:  # Error => Display it
@@ -178,8 +172,8 @@ class WNotch(Ui_WNotch, QWidget):
             set_plot_gui_icon()
 
     def set_alpha(self):
-        """Set alpha value according to widgets"""
-        if self.lf_alpha.value() == None:
+        """Set alpha value according to widgets."""
+        if self.lf_alpha.value() is None:
             self.lf_alpha.setValue(0)
         if self.c_alpha_unit.currentIndex() == 0:  # rad
             self.obj.notch[self.index].alpha = self.lf_alpha.value()
@@ -189,7 +183,7 @@ class WNotch(Ui_WNotch, QWidget):
             self.w_notch.update_graph()
 
     def set_alpha_unit(self):
-        """Change the current unit of alpha"""
+        """Change the current unit of alpha."""
         self.lf_alpha.blockSignals(True)
         if self.c_alpha_unit.currentIndex() == 0:  # rad
             self.lf_alpha.setValue(self.obj.notch[self.index].alpha)
@@ -198,12 +192,10 @@ class WNotch(Ui_WNotch, QWidget):
         self.lf_alpha.blockSignals(False)
 
     def set_notch_type(self, c_index):
-        """Initialize self.obj with the notch corresponding to index
+        """Initialize self.obj with the notch corresponding to index.
 
         Parameters
         ----------
-        self : WNotch
-            A WNotch object
         c_index : int
             Index of the selected notch type in the combobox
         """
@@ -241,7 +233,7 @@ class WNotch(Ui_WNotch, QWidget):
         self.saveNeeded.emit()
 
     def set_Zn(self):
-        """Set the value of Zn"""
+        """Set the value of Zn."""
         self.lam_notch.slot.Zs = self.si_Zn.value()
         if isinstance(self.w_notch, PWSlotUD):
             self.w_notch.update_graph()
@@ -250,12 +242,12 @@ class WNotch(Ui_WNotch, QWidget):
             self.w_notch.draft_changed()
 
     def set_Zs_UD(self):
-        """Update the number of slots from the user-defined slot"""
+        """Update the number of slots from the user-defined slot."""
         self.si_Zn.blockSignals(True)
         self.si_Zn.setValue(self.w_notch.slot.Zs)
         self.obj.notch[self.index].notch_shape = self.w_notch.slot  # Update pointer
         self.si_Zn.blockSignals(False)
 
     def update_shape(self):
-        """The notch gets the shape being edited"""
+        """The notch gets the shape being edited."""
         self.obj.notch[self.index].notch_shape = self.lam_notch.slot

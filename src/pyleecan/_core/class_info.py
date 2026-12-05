@@ -6,7 +6,6 @@ is read from the pydantic models: field annotations, defaults, ``Field``
 docstring by ``PyleecanModel``: no source needed).
 """
 
-import re
 import sys
 from collections.abc import Callable, Mapping
 from dataclasses import MISSING, fields
@@ -31,7 +30,11 @@ from pydantic_core import PydanticUndefined
 
 from pyleecan._core.base import PyleecanBase, is_pyleecan_class
 from pyleecan._core.class_lookup import ClassLookup, class_module_name
-from pyleecan._core.docstring_sections import section_span
+from pyleecan._core.docstring_sections import (
+    description_text,
+    description_unit,
+    section_span,
+)
 
 BASE_TYPES = (bool, complex, float, int, str)
 """Python types reported by their plain name"""
@@ -107,7 +110,7 @@ class ClassInfo:
         )
 
     def get_dict(self):
-        """Information on every class: {class name: dict}"""
+        """Information on every class: {class name: dict}."""
         return self.class_dict
 
     def get_mothers(self, cls_name, stop=""):
@@ -166,23 +169,20 @@ def _build_class_dict(package):
     return class_dict
 
 
-def attributes_section(cls, descriptions=None):
+def attributes_section(cls):
     """Lines of the NumPy Attributes section of a model, built from its own fields.
 
     One entry per field defined in the class body: a line with the name, the type (``or None``
-    when it can be None), the unit, the default and the limits, from the annotation and
-    ``Field`` (``W0 : float, unit m, default 0.01, minimum 0``), then the description: the
-    docstring written by hand below the field (``descriptions``, read from the source by
-    ``tools/docs/write_attributes.py``), else the description of the field (read from the
-    section at run time). The description has its lines of its own: the hovers of the editors
-    join the lines of a paragraph.
+    when it can be None), the default and the limits, from the annotation and ``Field``
+    (``W0 : float, default 0.01, minimum 0``), then the description, written by hand in the
+    section, ending with the unit in brackets (``Slot isthmus width [m]``; read from the section at
+    run time). The description has its lines of its own: the hovers of the editors join the lines
+    of a paragraph.
 
     Parameters
     ----------
     cls : type
         Pyleecan model
-    descriptions : dict or None
-        {field name: docstring below the field}; None: the descriptions of the fields
 
     Returns
     -------
@@ -197,12 +197,7 @@ def attributes_section(cls, descriptions=None):
         type_name = _doc_type_name(info.annotation)
         if _can_be_none(info.annotation) and type_name != "Any":
             type_name += " or None"
-        extra = (
-            info.json_schema_extra if isinstance(info.json_schema_extra, dict) else {}
-        )
         details = [type_name]
-        if extra.get("unit"):
-            details.append(f"unit {extra['unit']}")
         default = _doc_default(info)
         if default is not None:
             details.append(f"default {default}")
@@ -212,8 +207,7 @@ def attributes_section(cls, descriptions=None):
             elif isinstance(item, Le):
                 details.append(f"maximum {item.le!r}")
         lines.append(f"{name} : {', '.join(details)}")
-        desc = info.description if descriptions is None else descriptions.get(name)
-        desc = " ".join((desc or "").split())
+        desc = " ".join((info.description or "").split())
         if desc:
             lines.append("    " + desc)
     if not lines:
@@ -229,14 +223,30 @@ def _can_be_none(annotation):
 
 
 def _doc_type_name(annotation):
-    """Type of a field in a docstring: the Pyleecan type string, ``Any``, the choices of a Literal."""
+    """Type of a field in a docstring: the Pyleecan type string, ``Any``, the choices of a Literal
+    (also in a list: ``list of {'B', 'A'}``).
+    """
     if get_origin(annotation) in (Union, UnionType):
         not_none = [arg for arg in get_args(annotation) if arg is not NoneType]
         if len(not_none) == 1:
             annotation = not_none[0]
     if get_origin(annotation) is Literal:
-        return "{" + ", ".join(repr(arg) for arg in get_args(annotation)) + "}"
+        return _doc_choices(annotation)
+    if (
+        get_origin(annotation) is list
+        and get_origin(get_args(annotation)[0]) is Literal
+    ):
+        return "list of " + _doc_choices(get_args(annotation)[0])
     return _type_name(annotation) or "Any"
+
+
+def _doc_choices(annotation):
+    """Choices of a Literal in a docstring, ``{'MST', 'model'}`` (strings as written, not escaped)."""
+    choices = [
+        f"'{arg}'" if isinstance(arg, str) else repr(arg)
+        for arg in get_args(annotation)
+    ]
+    return "{" + ", ".join(choices) + "}"
 
 
 def _doc_default(info):
@@ -244,7 +254,7 @@ def _doc_default(info):
     if info.default_factory is not None:
         try:
             value = info.default_factory()
-        except Exception:  # A factory needing the validated data
+        except TypeError:  # A factory needing the validated data
             return None
         if isinstance(value, PyleecanBase):
             return type(value).__name__ + "()"
@@ -289,7 +299,9 @@ def _class_info(cls):
     )
     own_names = set(_own_annotations(cls))
     properties = [
-        _prop_info(cls, field, getattr(field.field, "description", None) or "")
+        _prop_info(
+            cls, field, description_text(getattr(field.field, "description", None))
+        )
         for field in _class_fields(cls)
         if field.name in own_names or field.name not in mother_fields
     ]
@@ -333,12 +345,13 @@ def _own_methods(cls):
     module_file = getattr(sys.modules[cls.__module__], "__file__", None)
     methods = []
     for name, value in vars(cls).items():
-        if isinstance(value, (staticmethod, classmethod)):
-            value = value.__func__
-        if not isinstance(value, FunctionType) or name in COMPILER_METHODS:
+        function = (
+            value.__func__ if isinstance(value, (staticmethod, classmethod)) else value
+        )
+        if not isinstance(function, FunctionType) or name in COMPILER_METHODS:
             continue
         # Dunders added by @dataclass come from outside the class module
-        if name in DATACLASS_METHODS and value.__code__.co_filename != module_file:
+        if name in DATACLASS_METHODS and function.__code__.co_filename != module_file:
             continue
         methods.append(name)
     return sorted(methods)
@@ -381,6 +394,7 @@ def _class_fields(cls):
         for name, info in cls.model_fields.items():
             extra = info.json_schema_extra
             metadata = dict(extra) if isinstance(extra, dict) else {}
+            metadata["unit"] = description_unit(info.description)
             for item in info.metadata:  # Field(ge=..., le=...)
                 if isinstance(item, Ge):
                     metadata["min"] = item.ge

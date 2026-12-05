@@ -9,38 +9,32 @@ if TYPE_CHECKING:
 
 
 class RuleSimple(Rule):
-    """simple rules
+    """Rule of conversion: a parameter copied, with a scaling.
 
     Attributes
     ----------
     other_key_list : list
-        parameter
+        Parameter
     P_obj_path : str
-        path pyleecan parameter in object machine
+        Path pyleecan parameter in object machine
     scaling_to_P : float, default 1
-        conversion paramter to pyleecan
+        Conversion paramter to pyleecan
     file_name : str or None, default None
-        use just to debug, give name of file
+        Use just to debug, give name of file
     """
 
     other_key_list: list[Any]
-    """parameter"""
     P_obj_path: str
-    """path pyleecan parameter in object machine"""
     scaling_to_P: float = 1
-    """conversion paramter to pyleecan"""
     file_name: str | None = None
-    """use just to debug, give name of file"""
 
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict
     ):
-        """Selects value in machine and implements it in other_dict
+        """Selects value in machine and implements it in other_dict.
 
         Parameters
         ----------
-        self : RuleSimple
-            A RuleSimple object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
@@ -72,12 +66,10 @@ class RuleSimple(Rule):
         return other_dict
 
     def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
-        """Selects value in other_dict and implements it in machine
+        """Selects value in other_dict and implements it in machine.
 
         Parameters
         ----------
-        self : RuleSimple
-            A RuleSimple object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine

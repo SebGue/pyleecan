@@ -8,9 +8,13 @@ from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.machine import Machine
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.machine.utils.labels import MAG_LAB, decode_label
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -18,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotM(LamSlot):
-    """Lamination with Slot for Magnets
+    """Lamination with Slot for Magnets.
 
     Attributes
     ----------
@@ -29,24 +33,15 @@ class LamSlotM(LamSlot):
     """
 
     mur_lin_matrix: NDArray | None = None
-    """Matrix to enforce a different relative magnetic permeability for each magnet layer (shape: [Nrad, Ntan, Zs])"""
     Brm20_matrix: NDArray | None = None
-    """Matrix to enforce a different magnet remanence induction at 20degC for each magnet layer (shape: [Nrad, Ntan, Zs])"""
-
-    def _magnets(self) -> list:
-        """Magnets of the lamination (the north one first)"""
-        names = ("magnet", "magnet_north", "magnet_south")
-        return [getattr(self, name) for name in names if hasattr(self, name)]
 
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
-        By convention the first magnet is +
+        By convention the first magnet is +.
 
         Parameters
         ----------
-        self : LamSlotM
-            A LamSlotM object
         machine : Machine
             Machine holding the lamination
 
@@ -65,12 +60,7 @@ class LamSlotM(LamSlot):
         return angle
 
     def get_dim_active(self):
-        """Return the dimension of the active part of the lamination (Nrad, Ntan)
-
-        Parameters
-        ----------
-        self : LamSlotM
-            A LamSlotM object
+        """Return the dimension of the active part of the lamination (Nrad, Ntan).
 
         Returns
         -------
@@ -81,7 +71,7 @@ class LamSlotM(LamSlot):
         # Get number of layer from enforced property matrix
         if self.mur_lin_matrix is not None and self.Brm20_matrix is not None:
             if self.mur_lin_matrix.shape != self.Brm20_matrix.shape:
-                raise Exception(
+                raise ValueError(
                     "Error mur_lin_matrix and Brm20_matrix shape must match"
                 )
             mat = self.mur_lin_matrix
@@ -96,17 +86,15 @@ class LamSlotM(LamSlot):
             return (1, 1)  # Default case
         # Check matrix shape
         if len(mat.shape) != 3 or mat.shape[2] != self.slot.Zs:
-            raise Exception("Error " + mat_name + " shape must be [Nrad, Ntan, Zs]!")
+            raise ValueError("Error " + mat_name + " shape must be [Nrad, Ntan, Zs]!")
 
         return mat.shape[0:2]
 
     def get_magnet_number(self, sym: int = 1) -> int:
-        """Return the number of magnet on the Lamination
+        """Return the number of magnet on the Lamination.
 
         Parameters
         ----------
-        self : LamSlotM
-            A LamSlotM object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
 
@@ -137,12 +125,10 @@ class LamSlotM(LamSlot):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot a Lamination with Magnets in a matplotlib fig
+        """Plot a Lamination with Magnets in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamSlotM
-            A LamSlotM object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -256,7 +242,7 @@ class LamSlotM(LamSlot):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The Lamination is centered in the figure
         Lim = self.Rext * 1.5
@@ -282,10 +268,15 @@ class LamSlotM(LamSlot):
         # Clean figure
         if is_clean_plot:
             ax.set_axis_off()
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             remove_legend(ax)
             ax.set_title("")
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
+
+    def _magnets(self) -> list:
+        """Magnets of the lamination (the north one first)."""
+        names = ("magnet", "magnet_north", "magnet_south")
+        return [getattr(self, name) for name in names if hasattr(self, name)]

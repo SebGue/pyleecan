@@ -9,27 +9,24 @@ from pyleecan.geometry.surf_line import SurfLine
 
 
 class DXFImport(PyleecanModel):
-    """Use a DXF to define a lamination
+    """Use a DXF to define a lamination.
 
     Attributes
     ----------
     file_path : str, default ""
         Path to the DXF file to import
     surf_dict : dict, default {}
-        dictionary to assign the surfaces: key=complex reference point coordinate, value=label of the surface
+        Dictionary to assign the surfaces: key=complex reference point coordinate, value=label of the surface
     BC_list : list, default []
         List of tuple to apply boundary conditions (complex reference point coordinate, is_arc, label of the BC to apply)
     """
 
     file_path: str = ""
-    """Path to the DXF file to import"""
     surf_dict: dict[Any, Any] = Field(default_factory=dict)
-    """dictionary to assign the surfaces: key=complex reference point coordinate, value=label of the surface"""
     BC_list: list[Any] = Field(default_factory=list)
-    """List of tuple to apply boundary conditions (complex reference point coordinate, is_arc, label of the BC to apply)"""
 
     def get_surfaces(self):
-        """Convert surf_dict to a list of surfaces without lines"""
+        """Convert surf_dict to a list of surfaces without lines."""
 
         surf_list = []
 

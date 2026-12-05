@@ -116,7 +116,7 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | FEMM 5.0, look-up tables (`LUTdqGrid`): before the release | in progress |
 | Documentation, tutorials, migration tool | to do |
 | Use cases (validation and non-regression on the same definitions) | to do |
-| Mechanical model (`structural` -> `mechanical`: modal, vibration, noise): before the release | to do |
+| Mechanical model (`structural` -> `mechanics` done; modal, vibration, noise): before the release | in progress |
 
 ## What changes for the users
 

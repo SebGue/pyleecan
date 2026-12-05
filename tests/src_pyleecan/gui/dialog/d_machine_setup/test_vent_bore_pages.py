@@ -1,16 +1,16 @@
 """The pages of the ventilations and bores edit drafts."""
 
 from os.path import join
+from unittest import mock
 
-import mock
 import pytest
 
 from pyleecan import load_machine
-from pyleecan._core.io.load import load, load_matlib
+from pyleecan._core.io.load import load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
-from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.bore_sine_pole import BoreSinePole
 from pyleecan.machine.lam_hole import LamHole
@@ -19,7 +19,6 @@ from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 VALUES = {
     VentilationCirc: {"H0": 0.02, "D0": 0.01},
@@ -134,7 +133,7 @@ def test_bore(qapp, bore_lam):
 
 
 def test_impossible_bore(qapp, bore_lam):
-    """Errors of the geometry"""
+    """Errors of the geometry."""
     dialog = DBore(bore_lam)
     type_text(dialog.w_bore, "Rarc", "0.001")
     assert dialog.check() is not None
@@ -143,7 +142,7 @@ def test_impossible_bore(qapp, bore_lam):
 
 
 def test_remove_bore(qapp):
-    """Bore removed by its own checkbox"""
+    """Bore removed by its own checkbox."""
     machine = load_machine("Toyota_Prius")
     machine.rotor.bore = BoreFlower(N=8, Rarc=0.06, alpha=0.39)
     step = SLamShape(machine, load_matlib(join(DATA_DIR, "material")))

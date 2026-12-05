@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 from pyleecan._core.errors import InputError
 from pyleecan._core.functions import SourceFunction
 from pyleecan.simulation.input_voltage import InputVoltage
@@ -10,15 +9,13 @@ from pyleecan.simulation.var_load import VarLoad
 
 
 class VarLoadVoltage(VarLoad):
-    """Generate a multisimulation with InputVoltage at variable operating point"""
+    """Generate a multisimulation with InputVoltage at variable operating point."""
 
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
-        """Generate all the simulation for the multi-simulation
+        """Generate all the simulation for the multi-simulation.
 
         Parameters
         ----------
-        self : VarLoadVoltage
-            A VarLoadVoltage object
         ref_simu : Simulation
             Reference simulation to copy / update
 
@@ -67,17 +64,17 @@ class VarLoadVoltage(VarLoad):
     def get_elec_datakeeper(
         self, symbol_list: list, is_multi: bool = False, *, simu: Simulation
     ) -> list:
-        """Generate DataKeepers to store by default results from electric module
+        """Generate DataKeepers to store by default results from electric module.
+
         Parameters
         ----------
-        self: VarLoadVoltage
-            A VarLoadVoltage object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
             True for multi-simulation of multi-simulation
         simu : Simulation
             Simulation of the object
+
         Returns
         -------
         dk_list: list
@@ -109,12 +106,10 @@ class VarLoadVoltage(VarLoad):
         return dk_list
 
     def get_input_list(self, *, simu: Simulation):
-        """Return a list of InputVoltage to set the Operating point
+        """Return a list of InputVoltage to set the Operating point.
 
         Parameters
         ----------
-        self : VarLoadVoltage
-            A VarLoadVoltage object
         simu : Simulation
             Simulation holding the object
 

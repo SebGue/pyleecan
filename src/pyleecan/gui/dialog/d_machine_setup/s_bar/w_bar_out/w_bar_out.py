@@ -7,10 +7,10 @@ from pyleecan.gui import gui_option
 
 
 class WBarOut(QGroupBox):
-    """Setup of QGroupBox for output for Winding Slot"""
+    """Setup of QGroupBox for output for Winding Slot."""
 
     def __init__(self, parent=None):
-        """Initialize the widget"""
+        """Initialize the widget."""
         # Main widget setup
         QGroupBox.__init__(self, parent)
         self.u = gui_option.unit
@@ -35,13 +35,7 @@ class WBarOut(QGroupBox):
         self.main_layout.addWidget(self.out_ratio)
 
     def comp_output(self):
-        """Update the Output text with the computed values
-
-        Parameters
-        ----------
-        self : WBarOut
-            A WBarOut object
-        """
+        """Update the Output text with the computed values."""
 
         # For readibility
         parent: Any = self.parent()

@@ -1,23 +1,19 @@
-from numpy import pi, zeros, linspace, cos
+import json
+from multiprocessing import cpu_count
 from os.path import join
 
 import pytest
-
-import json
-
-from multiprocessing import cpu_count
+from numpy import cos, linspace, pi, zeros
 
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.force.force_mt import ForceMT
-from pyleecan.magnetics.mag_femm import MagFEMM
-
 from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D, dict_3D
-
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.slow
@@ -26,7 +22,7 @@ from pyleecan.definitions import dict_2D, dict_3D
 def test_AGSF_SynRM(tmp_path, nb_worker=int(cpu_count() / 2)):
     """Validation of a SynRM machine from Syr-e r29 open source software
     https://sourceforge.net/projects/syr-e/
-    Test compute air-gap surface force with Maxwell Tensor and load the results
+    Test compute air-gap surface force with Maxwell Tensor and load the results.
     """
     # The aim of this validation test is to compute the torque as a function of Phi0
     # As (for now) there is no electrical model, we will compute the current for each Phi0 here
@@ -116,7 +112,7 @@ def test_AGSF_SynRM(tmp_path, nb_worker=int(cpu_count() / 2)):
     load_path = join(tmp_path, "Output.json")
 
     # Test to load the Meshsolution object (inside the output):
-    with open(load_path) as json_file:
+    with open(load_path, encoding="utf-8") as json_file:
         json_tmp = json.load(json_file)
         out = load(json_tmp)
 

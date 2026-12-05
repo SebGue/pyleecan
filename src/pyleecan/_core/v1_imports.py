@@ -30,7 +30,7 @@ MAX_NAMES = 8
 
 
 class V1ImportError(ModuleNotFoundError):
-    """A pyleecan v1 import, with the v2 import to use"""
+    """A pyleecan v1 import, with the v2 import to use."""
 
 
 @cache
@@ -45,9 +45,10 @@ def v1_packages():
     """v1 packages holding the modules of ``v1_names``."""
     packages = {f"pyleecan.{root}" for root in ROOTS if root not in MODULES}
     for module in v1_names():
-        while module.count(".") > 2:
-            module = module.rpartition(".")[0]
-            packages.add(module)
+        package = module
+        while package.count(".") > 2:
+            package = package.rpartition(".")[0]
+            packages.add(package)
     return packages
 
 
@@ -79,15 +80,17 @@ def v1_message(module, name=None):
 
 
 class _V1Package(Loader):
-    """Loader of a v1 package without content: importing one of its modules looks for
-    the package first, the error is raised for the module."""
+    """Loader of a v1 package without content.
+
+    Importing one of its modules looks for the package first, the error is raised for the module.
+    """
 
     def create_module(self, spec):
-        """Default module"""
+        """Default module."""
         return None
 
     def exec_module(self, module):
-        """Module whose names raise the error of the v1 import"""
+        """Module whose names raise the error of the v1 import."""
 
         def missing(name):
             # Asked by the import system and by inspection tools, not by the user
@@ -101,10 +104,10 @@ class _V1Package(Loader):
 
 
 class V1Finder(MetaPathFinder):
-    """Raises the errors of the v1 imports"""
+    """Raises the errors of the v1 imports."""
 
     def find_spec(self, fullname, path=None, target=None):
-        """Package of v1 (its names raise an error), error for a module of v1"""
+        """Package of v1 (its names raise an error), error for a module of v1."""
         if not is_v1(fullname):
             return None
         if fullname in v1_packages():

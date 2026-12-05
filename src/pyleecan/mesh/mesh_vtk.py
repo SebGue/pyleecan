@@ -49,7 +49,7 @@ else:
 
 
 class MeshVTK(Mesh):
-    """Gather the mesh storage format
+    """Gather the mesh storage format.
 
     Attributes
     ----------
@@ -76,25 +76,15 @@ class MeshVTK(Mesh):
     """
 
     mesh: vtkPointSet | None = Field(default=None, json_schema_extra={"as_dict": "1"})
-    """Pyvista object of the mesh (optional)"""
     is_pyvista_mesh: bool = False
-    """Store the pyvista object"""
     format: str = "vtk"
-    """Format in which the mesh is stored"""
     path: str | None = None
-    """Path where the mesh is stored"""
     name: str = "mesh"
-    """Name of the mesh file"""
     surf: PolyData | None = Field(default=None, json_schema_extra={"as_dict": "1"})
-    """Pyvista object of the outer surface"""
     is_vtk_surf: bool = False
-    """Save the surface mesh in a vtk file"""
     surf_path: str = ""
-    """Path where the outer surface is stored"""
     surf_name: str = ""
-    """Name of the outer surface file"""
     node_normals: NDArray | None = None
-    """Array of normals to nodes (element vertices)"""
 
     def convert(
         self,
@@ -105,14 +95,12 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         meshtype : str
             a type of Mesh object: MeshVTK or MeshMat
         scale : float
             scale factor
 
-            Returns
+        Returns
         -------
         new_mesh : Mesh
             a Mesh object
@@ -194,8 +182,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
 
@@ -226,7 +212,7 @@ class MeshVTK(Mesh):
 
         # Get the connectivity of each element
         for cell_type, start_offset, end_offset in zip(
-            mesh.celltypes, mesh.cell_offsets[:-1], mesh.cell_offsets[1:]
+            mesh.celltypes, mesh.cell_offsets[:-1], mesh.cell_offsets[1:], strict=True
         ):
             nodes_indice = mesh.cell_connectivity[start_offset:end_offset]
             elements[pv_to_str[cell_type]].append(nodes_indice)
@@ -242,8 +228,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
 
@@ -262,8 +246,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
 
@@ -321,7 +303,7 @@ class MeshVTK(Mesh):
         self, indices: np.typing.ArrayLike | None = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
-        If indices is not specified, returns every node coordinates
+        If indices is not specified, returns every node coordinates.
 
         Parameters
         ----------
@@ -345,8 +327,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
         loc : str
@@ -382,12 +362,10 @@ class MeshVTK(Mesh):
             return normals[indices, :]
 
     def get_path(self, name: str | None = None, file_format: str = "vtk") -> str:
-        """return the path to the file to save the mesh
+        """Return the path to the file to save the mesh.
 
         Parameters
         ----------
-        self : MeshVTK
-            MeshVTK Object
         name : str
             Name of the file to use (None: use self.name)
         file_format : str
@@ -414,8 +392,6 @@ class MeshVTK(Mesh):
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         indices : list
             list of the points to extract (optional)
 
@@ -450,15 +426,13 @@ class MeshVTK(Mesh):
 
     def perm_coord(
         self,
-        perm_coord_list: list = [0, 1, 2],
+        perm_coord_list: list | None = None,
         path_meshVTK: str | None = None,
     ) -> MeshVTK:
-        """Returns the current MeshVTK object with permuted coordinates
+        """Returns the current MeshVTK object with permuted coordinates.
 
         Parameters
         ----------
-        self : MeshVTK
-            a MeshVTK object
         perm_coord_list : list
             list of the coordinates to be permuted
         path_meshVTK : str
@@ -471,6 +445,8 @@ class MeshVTK(Mesh):
 
         """
         # convert into MeshMat object
+        if perm_coord_list is None:
+            perm_coord_list = [0, 1, 2]
         mesh_mat = self.convert(meshtype="MeshMat", scale=1)
 
         # extract nodes en elements
@@ -510,12 +486,10 @@ class MeshVTK(Mesh):
         return self
 
     def save_vtk(self, save_path: str) -> None:
-        """Copy file vtk use for object meshVTK into path give by save_path
+        """Copy file vtk use for object meshVTK into path give by save_path.
 
         Parameters
         ----------
-        self : MeshVTK
-            an MeshVTK object
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
 
@@ -526,14 +500,14 @@ class MeshVTK(Mesh):
             save_path = f"{save_path_L[0]}.vtk"
         else:
             if save_path_L[-1] != "vtk":
-                err_msg = f"Error save path extension is not .vtk"
+                err_msg = "Error save path extension is not .vtk"
                 get_logger(self).error(err_msg)
 
         # Check if save_path exist
         save_path_2 = os.path.dirname(save_path)
 
         if not os.path.isdir(save_path_2):
-            raise Exception(
+            raise FileNotFoundError(
                 f"Error while saving mesh to vtk, save path doesn't exist: {save_path}"
             )
 

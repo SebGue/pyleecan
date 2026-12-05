@@ -1,27 +1,21 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
 from PySide6 import QtWidgets
-from PySide6.QtTest import QTest
-from numpy import pi
-from pyleecan.material.material import Material
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.slot.slot_ud import SlotUD
+
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.material.material import Material
+from pyleecan.slot.slot_ud import SlotUD
 
 
-import pytest
-
-
-class TestPWSlotUD(object):
-    """Test that the widget PWSlotUD behave like it should"""
+class TestPWSlotUD:
+    """Test that the widget PWSlotUD behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPWSlotUD")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -30,11 +24,11 @@ class TestPWSlotUD(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         self.material_dict = {LIB_KEY: list(), MACH_KEY: list()}
         self.mat1 = Material(name="Mat1")
@@ -55,7 +49,7 @@ class TestPWSlotUD(object):
         self.widget = PWSlotUD(self.test_obj, self.material_dict)
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert not self.widget.g_wedge.isChecked()
         self.test_obj.slot = SlotUD(
@@ -67,7 +61,7 @@ class TestPWSlotUD(object):
         assert self.widget.w_wedge_mat.c_mat_type.currentText() == "Mat4"
 
     def test_set_wedge(self):
-        """Check that the GUI enables to edit the wedges"""
+        """Check that the GUI enables to edit the wedges."""
         assert self.test_obj.slot.wedge_mat is None
         assert not self.widget.g_wedge.isChecked()
         # Add new wedge
@@ -91,7 +85,7 @@ class TestPWSlotUD(object):
         assert self.test_obj.slot.wedge_mat.name == "M400-50A"
 
     def test_open_dxf_gui(self):
-        """Check that the DXF gui can be open"""
+        """Check that the DXF gui can be open."""
         assert self.widget.dxf_gui is None
         self.widget.b_dxf.clicked.emit()
         assert self.widget.dxf_gui is not None

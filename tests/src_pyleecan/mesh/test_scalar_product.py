@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 
 from unittest import TestCase
 
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.fpgn_seg import FPGNSeg
@@ -14,7 +12,7 @@ from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 
 
 class unittest_scalar_product(TestCase):
-    """Tests for scalar_product methods"""
+    """Tests for scalar_product methods."""
 
     def test_line_line(self):
         DELTA = 1e-10
@@ -55,7 +53,7 @@ class unittest_scalar_product(TestCase):
             nb_func_per_element,
         ] = c_line.ref_element.shape_function(gauss_points)
         jacob = np.zeros((nb_gauss_points, 2, 2))
-        detJ = np.zeros((nb_gauss_points))
+        detJ = np.zeros(nb_gauss_points)
         for ig in range(nb_gauss_points):
             [jacob[ig, :], detJ[ig]] = c_line.ref_element.jacobian(
                 gauss_points[ig, :], vert
@@ -86,7 +84,7 @@ class unittest_scalar_product(TestCase):
             nb_func_per_element,
         ] = c_line.ref_element.shape_function(gauss_points)
         jacob = np.zeros((nb_gauss_points, 2, 2))
-        detJ = np.zeros((nb_gauss_points))
+        detJ = np.zeros(nb_gauss_points)
         for ig in range(nb_gauss_points):
             [jacob[ig, :], detJ[ig]] = c_line.ref_element.jacobian(
                 gauss_points[ig, :], vert

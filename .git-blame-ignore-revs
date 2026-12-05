@@ -101,3 +101,17 @@ a03fb820d0360e9229f30ff14fdef42ace476255
 00963a751aa2e83be1aed8498923dd8458a10c9e
 # Machine test modules named after the module they test (moves only)
 1175f07836febadb953d3a2d16f988c81802e8f1
+# Structural package renamed mechanics (moves only)
+a51ea01ef57d0e8e9adac7be5deaf89a21e2050b
+
+# Docstrings: capital letter and final period of the summaries (PEP 257, ruff D400/D403/D415)
+3697761d6c3561ad90d5490187a52f2650c0aee9
+
+# Methods of the classes reordered: special, public, then private (code moved only)
+e2147daf1e967e1883adf34210e5c85265a10fa7
+# End of file: a final line break (pre-commit end-of-file-fixer)
+e119e183de562d810ed9ef3dfbc95671c3f4ccfb
+# Imports sorted (ruff I001, automatic)
+ca39115523942b4fb1354578c063dc6ddd46f333
+# pyupgrade (ruff UP) for Python 3.11
+ff06d4dd90577a5bd781eaddb932c2af2e11261d

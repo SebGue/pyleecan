@@ -6,8 +6,9 @@ from typing import TYPE_CHECKING, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
+from pyleecan._core.config.loggers import get_log_file
 from pyleecan._core.errors import OptimizationAttributeError
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_bayes_alg import OptiBayesAlg
 from pyleecan.optimization.opti_design_var_interval import (
@@ -16,15 +17,16 @@ from pyleecan.optimization.opti_design_var_interval import (
 from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.xoutput import XOutput
+from pyleecan.scidatatool.plot.figure import show_fig
 from pyleecan.simulation.data_keeper import DataKeeper
 
 if TYPE_CHECKING:
-    from matplotlib.figure import Figure
     from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 
 class OptiBayesAlgSmoot(OptiBayesAlg):
-    """Multi-objectives optimization problem with some constraints
+    """Multi-objectives optimization problem with some constraints.
 
     Attributes
     ----------
@@ -35,23 +37,19 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
     """
 
     size_pop: int = Field(default=40, ge=1)
-    """Number of individuals for each generation"""
     nb_gen: int = Field(default=100, ge=1)
-    """Number of generations for the genetic part"""
 
     def check_optimization_input(self) -> None:
-        """Check optimization parameters before solving the problem"""
-
-        logger = get_logger(self)
+        """Check optimization parameters before solving the problem."""
 
         # Check problem existence
-        if self.problem == None:
+        if self.problem is None:
             raise OptimizationAttributeError(
                 "The problem has not been defined, please add a problem to OptiGenAlgNsga2Deap."
             )
 
         # Check the problem contains at least one design variable
-        if self.problem.obj_func == None or (
+        if self.problem.obj_func is None or (
             isinstance(self.problem.obj_func, dict) and len(self.problem.obj_func) == 0
         ):
             raise OptimizationAttributeError(
@@ -62,14 +60,10 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             for obj_func in self.problem.obj_func:
                 if not isinstance(obj_func, OptiObjective):
                     raise TypeError(
-                        "Wrong obj_func type: OptiObjective expected, got {}".format(
-                            type(obj_func).__name__
-                        )
+                        f"Wrong obj_func type: OptiObjective expected, got {type(obj_func).__name__}"
                     )
                 elif not callable(obj_func.keeper):
-                    mess = "The objective function '{}' is not callable, please define the attribute 'keeper'.".format(
-                        obj_func.name
-                    )
+                    mess = f"The objective function '{obj_func.name}' is not callable, please define the attribute 'keeper'."
                     raise OptimizationAttributeError(mess)
 
             # Check if objectives and other datakeepers have different symbol
@@ -87,7 +81,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 raise OptimizationAttributeError(mess)
 
         # Check the problem contains at least one objective function
-        if self.problem.design_var == None or (
+        if self.problem.design_var is None or (
             isinstance(self.problem.design_var, list)
             and len(self.problem.design_var) == 0
         ):
@@ -99,28 +93,22 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 if not isinstance(design_var, OptiDesignVarInterval) and not isinstance(
                     design_var, OptiDesignVarSet
                 ):
-                    mess = "The design variable '{}' is expected to be an OptiDesignVarSet or an OptiDesignVarInterval.".format(
-                        design_var.name
-                    )
+                    mess = f"The design variable '{design_var.name}' is expected to be an OptiDesignVarSet or an OptiDesignVarInterval."
                     raise OptimizationAttributeError(mess)
                 elif design_var.symbol in [None, ""]:
-                    mess = "The design variable '{}' has no symbol.".format(
-                        design_var.name
-                    )
+                    mess = f"The design variable '{design_var.name}' has no symbol."
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.get_value):
-                    mess = "OptiDesignVar '{}' get_value is not callable.".format(
-                        design_var.name
+                    mess = (
+                        f"OptiDesignVar '{design_var.name}' get_value is not callable."
                     )
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.setter):
-                    mess = "OptiDesignVar '{}' setter is not callable.".format(
-                        design_var.name
-                    )
+                    mess = f"OptiDesignVar '{design_var.name}' setter is not callable."
                     raise OptimizationAttributeError(mess)
 
         # Check constraints type
-        if self.problem.constraint != None:
+        if self.problem.constraint is not None:
             for cstr in self.problem.constraint:
                 # Check type of constraint
                 if cstr.type_const not in ["<=", "<", "==", "=", ">=", ">"]:
@@ -131,15 +119,13 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 # Check getter
                 elif not callable(cstr.keeper):
                     mess = (
-                        "The constraint '{}' function keeper is not callable.".format(
-                            cstr.name
-                        )
+                        f"The constraint '{cstr.name}' function keeper is not callable."
                     )
                     raise OptimizationAttributeError(mess)
 
     def eval_const(self, constraint, input_x):
         """
-        Evaluate the constraint at given points x
+        Evaluate the constraint at given points x.
         """
         constraint_values = []
 
@@ -160,7 +146,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         return constraint_values
 
     def evaluate(solver, input_x):
-        """Run the simulation of each point and return the values of the objectives"""
+        """Run the simulation of each point and return the values of the objectives."""
         # Clean previous obj value
         for obj in solver.problem.obj_func:
             obj.result.clear()
@@ -174,7 +160,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 i += 1
 
             # Start the simulation
-            if solver.problem.eval_func == None:
+            if solver.problem.eval_func is None:
                 solver.problem.simu.run()
             else:
                 solver.problem.eval_func(solver.xoutput)
@@ -200,11 +186,10 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         is_show_fig: bool = True,
         save_path: str | None = None,
     ):
-        """Plot the pareto front for 2 objective functions
+        """Plot the pareto front for 2 objective functions.
 
         Parameters
         ----------
-        self : OptiBayesAlgSmoot
         x_symbol : str
             symbol of the first objective function
         y_symbol: str
@@ -294,20 +279,15 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             plt.close(fig=fig)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         if return_ax:
             return ax
         else:
-            fig.show()
+            show_fig(fig)
 
     def solve(self):
-        """Method to perform Bayesian optimization using Smoot tools
-
-        Parameters
-        ----------
-        self : OptiBayesAlgSmoot
-            Solver to perform Bayesian model creation, then use a genetic algorithm
+        """Method to perform Bayesian optimization using Smoot tools.
 
         Returns
         -------
@@ -321,19 +301,11 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         self.check_optimization_input()
 
         # Display information
-        try:
-            filename = getattr(get_logger(self).handlers[0], "stream").name
-            print(
-                "{} Starting optimization... \n\tLog file: {}\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
-                    datetime.now().strftime("%H:%M:%S"), filename, self.nb_iter
-                )
-            )
-        except (AttributeError, IndexError):
-            print(
-                "{} Starting optimization...\n\tNumber of iterations: {}\n\t".format(
-                    datetime.now().strftime("%H:%M:%S"), self.nb_iter
-                )
-            )
+        get_logger(self).info(
+            f"{datetime.now().strftime('%H:%M:%S')} Starting optimization...\n"
+            f"\tLog file: {get_log_file(get_logger(self)) or 'none'}\n"
+            f"\tNumber of iterations: {self.nb_iter}\n"
+        )
 
         try:
             # Add the reference output to multi_output
@@ -342,7 +314,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             self.xoutput = xoutput
 
             # Set-up output data as list to be changed into ndarray at the end of the optimization
-            paramexplorer_value = []
             xoutput.xoutput_dict["n_iter"] = DataKeeper(
                 name="Generation number", symbol="n_iter"
             )
@@ -368,13 +339,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 # obj_func is a DataKeeper instance
                 xoutput.xoutput_dict[obj_func.symbol] = obj_func
 
-            n_iter = self.nb_iter
             xlimits = np.array([var.space for var in self.problem.design_var])
-
-            const = [
-                lambda x, i=i: self.eval_const(self.problem.constraint[i], x)
-                for i in range(len(self.problem.constraint))
-            ]
 
             time = datetime.now()
 
@@ -396,8 +361,8 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
             final_time = datetime.now() - time
 
-            print(
-                "{} End of optimization, solved in {}.\n".format(
+            get_logger(self).info(
+                "{} End of optimization, solved in {}.".format(
                     datetime.now().strftime("%H:%M:%S"), final_time
                 )
             )
@@ -416,5 +381,5 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             return xoutput
 
         except Exception as err:
-            logger.error("{}: {}".format(type(err).__name__, err))
+            logger.error(f"{type(err).__name__}: {err}")
             raise err

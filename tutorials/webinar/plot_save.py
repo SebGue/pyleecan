@@ -1,9 +1,10 @@
-import matplotlib.pyplot as plt
 from os.path import join
+
+import matplotlib.pyplot as plt
 
 
 def plot_save(output):
-    """Save the machine and torque of the simulation"""
+    """Save the machine and torque of the simulation."""
 
     # Plot machine
     output.simu.machine.plot()

@@ -14,7 +14,7 @@ RADII = ("Rint", "Rext")
 
 
 class SMachineDimension(Ui_SMachineDimension, DraftPage):
-    """Step to setup the Machine dimension
+    """Step to setup the Machine dimension.
 
     One draft for each object: stator (``draft``), rotor, shaft and frame. The shaft and the
     frame are added to the machine by their checkboxes, with their materials; their radii
@@ -28,12 +28,10 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
     """Widget showing the schematics"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the widget according to machine
+        """Initialize the widget according to machine.
 
         Parameters
         ----------
-        self : SMachineDimension
-            A SMachineDimension widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -59,12 +57,12 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
 
     @classmethod
     def all_fields(cls):
-        """Fields set by the user"""
+        """Fields set by the user."""
         return RADII
 
     @staticmethod
     def check(machine):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -106,7 +104,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
             return str(e)
 
     def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
+        """Message of what is wrong in the draft (None: valid)."""
         update = {
             name: lam.model_copy(update={key: getattr(draft.obj, key) for key in RADII})
             for name, lam, draft in (
@@ -119,7 +117,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         return self.check(self.machine.model_copy(update=update))
 
     def comp_output(self):
-        """Update the airgap"""
+        """Update the airgap."""
         stator, rotor = self.draft.obj, self.rotor_draft.obj
         inner, outer = rotor.Rext, stator.Rint
         if not self.machine.rotor.is_internal:
@@ -134,7 +132,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
             self.out_Drsh.setText(f"{self.tr('Drsh = ')}{Drsh} [{unit}]")
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         mag = "_mag" if isinstance(self.machine.rotor, LamSlotMag) else ""
         if not self.machine.rotor.is_internal:
             return "Dim_Ext_Rotor" + mag
@@ -142,19 +140,19 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         return f"Dim_In_Rotor_{shaft}{mag}"
 
     def get_object(self):
-        """Object of the machine"""
+        """Object of the machine."""
         return self.machine.stator
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         return self.out_airgap
 
     def has_rotor_bore(self, is_shaft):
-        """True if the internal radius of the rotor has to be set"""
+        """True if the internal radius of the rotor has to be set."""
         return is_shaft or not self.machine.rotor.is_internal
 
     def init_draft(self):
-        """Values of the draft to set before the page shows them"""
+        """Values of the draft to set before the page shows them."""
         machine = self.machine
         self.rotor_draft = Draft(machine.rotor, RADII)
         self.shaft_draft = Draft(machine.shaft or Shaft(Lshaft=None), ())
@@ -172,7 +170,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         self.frame_draft.labels = {"Rext": "Wfra"}
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         for draft, name, widget in (
             (self.draft, "Rint", "SRint"),
             (self.draft, "Rext", "SRext"),
@@ -210,7 +208,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         self.g_frame.toggled.connect(self.set_frame)
 
     def set_frame(self, is_checked):
-        """Signal to add or remove the frame, according to g_frame"""
+        """Signal to add or remove the frame, according to g_frame."""
         self.frame_draft.errors.clear()
         for name in ("Rext", "Lfra"):  # To fill
             self.frame_draft.set(name, None)
@@ -227,7 +225,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         self.draft_changed()
 
     def set_object(self, obj):
-        """Values of the machine set by the page"""
+        """Values of the machine set by the page."""
         machine = self.machine
         for name in RADII:
             set_value(machine.stator, name, getattr(obj, name))
@@ -244,7 +242,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
             machine.frame.Lfra = self.frame_draft.obj.Lfra
 
     def set_shaft(self, is_checked):
-        """Signal to add or remove the shaft, according to g_shaft"""
+        """Signal to add or remove the shaft, according to g_shaft."""
         self.rotor_draft.errors.pop("Rint", None)
         if is_checked:
             shaft = self.shaft_draft.result()
@@ -260,7 +258,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         self.draft_changed()
 
     def update_materials(self):
-        """Lists of the materials of the shaft and frame of the machine"""
+        """Lists of the materials of the shaft and frame of the machine."""
         for widget, obj in (
             (self.w_mat_0, self.machine.shaft),
             (self.w_mat_1, self.machine.frame),
@@ -271,7 +269,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
                 )
 
     def update_page(self):
-        """Show the state of the draft"""
+        """Show the state of the draft."""
         is_bore = self.has_rotor_bore(self.g_shaft.isChecked())
         self.rotor_draft.needed = RADII if is_bore else ("Rext",)
         self.frame_draft.needed = ("Rext",) if self.g_frame.isChecked() else ()
@@ -280,19 +278,19 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
 
 
 def has_width(frame):
-    """True for a frame with a width"""
+    """True for a frame with a width."""
     if frame is None or frame.Rint is None or frame.Rext is None:
         return False
     return frame.comp_height_eq() != 0
 
 
 def has_diameter(shaft):
-    """True for a shaft with a diameter"""
+    """True for a shaft with a diameter."""
     return shaft is not None and shaft.Drsh not in (None, 0)
 
 
 def set_value(obj, name, value):
-    """Set a field, possibly empty (unfinished machine)"""
+    """Set a field, possibly empty (unfinished machine)."""
     if value is None:
         set_empty(obj, name)
     else:

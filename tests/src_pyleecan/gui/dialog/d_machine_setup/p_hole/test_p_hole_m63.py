@@ -1,22 +1,23 @@
 import sys
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
-import pytest
+
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
+
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.p_hole_m63 import (
+    PHoleM63,
+)
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.machine.lam_hole import LamHole
 from pyleecan.material.material import Material
 from pyleecan.slot.hole_m63 import HoleM63
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.p_hole_m63 import PHoleM63
-from numpy import pi
 
 
-class TestPHoleM63(object):
-    """Test that the widget PHoleM63 behave like it should"""
+class TestPHoleM63:
+    """Test that the widget PHoleM63 behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPHoleM63")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -25,11 +26,11 @@ class TestPHoleM63(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         test_obj = LamHole(Rint=0.1, Rext=0.5)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -50,7 +51,7 @@ class TestPHoleM63(object):
         self.material_dict = material_dict
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_H0.value() == 0.11
         assert self.widget.lf_H1.value() == 0.12
@@ -61,10 +62,10 @@ class TestPHoleM63(object):
         assert self.widget.lf_H0.value() == 0.21
         assert self.widget.lf_H1.value() == 0.22
         assert self.widget.lf_W0.value() == 0.8
-        assert self.widget.ck_is_top_flat.isChecked() == True
+        assert self.widget.ck_is_top_flat.isChecked()
 
     def test_set_W0(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         # Clear the field before writing the new value
         self.widget.lf_W0.clear()
         QTest.keyClicks(self.widget.lf_W0, "0.31")
@@ -75,7 +76,7 @@ class TestPHoleM63(object):
         assert self.test_obj.hole[0].W0 == 0.31
 
     def test_set_H0(self):
-        """Check that the Widget allow to update H0"""
+        """Check that the Widget allow to update H0."""
         self.widget.lf_H0.clear()
         QTest.keyClicks(self.widget.lf_H0, "0.35")
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
@@ -85,7 +86,7 @@ class TestPHoleM63(object):
         assert self.test_obj.hole[0].H0 == 0.35
 
     def test_set_H1(self):
-        """Check that the Widget allow to update H1"""
+        """Check that the Widget allow to update H1."""
         self.widget.lf_H1.clear()
         QTest.keyClicks(self.widget.lf_H1, "0.36")
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
@@ -95,7 +96,7 @@ class TestPHoleM63(object):
         assert self.test_obj.hole[0].H1 == 0.36
 
     def test_set_top_flat(self):
-        """Check that the Widget allow to update top_flat"""
+        """Check that the Widget allow to update top_flat."""
         self.widget.apply_draft()
         assert not self.test_obj.hole[0].top_flat
         self.widget.ck_is_top_flat.setChecked(True)

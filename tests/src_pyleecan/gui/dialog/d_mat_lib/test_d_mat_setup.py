@@ -1,25 +1,24 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from os import mkdir
-from os.path import join, isdir, isfile
-import mock
+from os.path import isfile, join
 from random import uniform
-from shutil import rmtree, copyfile
-from numpy import array, transpose
+from shutil import copyfile
+from unittest import mock
+
 import pytest
+from numpy import array, transpose
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QMessageBox
+
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY, DMatLib
 from pyleecan.gui.utils.draft import empty_all
-from pyleecan.material.mat_magnetics import MatMagnetics
-from pyleecan.material.material import Material
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib, LIB_KEY, MACH_KEY
-import matplotlib.pyplot as plt
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
+from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.material.material import Material
 from tests.data import TEST_DATA_DIR
 
 csv_path = join(TEST_DATA_DIR, "test_BH_Import.csv")
@@ -30,12 +29,12 @@ csv_path_Loss = join(TEST_DATA_DIR, "test_Loss_Import.csv")
 excel_path_Loss = join(TEST_DATA_DIR, "test_Loss_Import.xlsx")
 
 
-class TestDMatSetup(object):
-    """Test that the widget DMatSetup behave like it should"""
+class TestDMatSetup:
+    """Test that the widget DMatSetup behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestDMatSetup")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -44,12 +43,12 @@ class TestDMatSetup(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     @pytest.fixture(autouse=True)
     def setup(self, tmp_path):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         work_path = join(tmp_path, "Material")
         mkdir(work_path)
         copyfile(
@@ -100,7 +99,7 @@ class TestDMatSetup(object):
         self.test_obj = test_obj
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
         assert self.widget.w_setup.nav_ther.currentIndex() == 1
         assert self.widget.w_setup.nav_meca.currentIndex() == 1
         assert self.widget.w_setup.le_name.text() == "Magnet1"
@@ -211,7 +210,7 @@ class TestDMatSetup(object):
         self.widget = DMatLib(material_dict=self.material_dict)
 
     def test_set_name(self):
-        """Check that you can change the name and the path"""
+        """Check that you can change the name and the path."""
         self.widget.w_setup.le_name.setText("Magnet2")
         with mock.patch(
             "PySide6.QtWidgets.QMessageBox.question",
@@ -222,7 +221,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.path == join(self.work_path, "Magnet2.json")
 
     def test_set_rho_elec(self):
-        """Check that the Widget allow to update rho_elec"""
+        """Check that the Widget allow to update rho_elec."""
         self.widget.w_setup.lf_rho_elec.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_rho_elec, str(value))
@@ -231,7 +230,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.elec.rho == value
 
     def test_set_alpha_elec(self):
-        """Check that the Widget allow to update alpha_elec"""
+        """Check that the Widget allow to update alpha_elec."""
         self.widget.w_setup.lf_alpha_elec.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_alpha_elec, str(value))
@@ -240,7 +239,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.elec.alpha == value
 
     def test_set_mur_lin(self):
-        """Check that the Widget allow to update mur_lin"""
+        """Check that the Widget allow to update mur_lin."""
         self.widget.w_setup.lf_mur_lin.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_mur_lin, str(value))
@@ -257,7 +256,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.mag.mur_lin == value
 
     def test_set_Wlam(self):
-        """Check that the Widget allow to update Wlam"""
+        """Check that the Widget allow to update Wlam."""
         self.widget.w_setup.lf_Wlam.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_Wlam, str(value))
@@ -266,7 +265,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.mag.Wlam == value
 
     def test_set_Brm20(self):
-        """Check that the Widget allow to update Brm20"""
+        """Check that the Widget allow to update Brm20."""
         self.material_dict[LIB_KEY][0].mag = MatMagnetics()
         self.widget = DMatLib(material_dict=self.material_dict)
         self.widget.w_setup.lf_Brm20.clear()  # Clear the field before writing
@@ -277,7 +276,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.mag.Brm20 == value
 
     def test_set_alpha_Br(self):
-        """Check that the Widget allow to update alpha_Br"""
+        """Check that the Widget allow to update alpha_Br."""
         # Set Material for Magnet
         self.material_dict[LIB_KEY][0].mag = MatMagnetics()
         self.widget = DMatLib(material_dict=self.material_dict)
@@ -289,7 +288,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.mag.alpha_Br == value / 100
 
     def test_set_rho_meca(self):
-        """Check that the Widget allow to update rho_meca"""
+        """Check that the Widget allow to update rho_meca."""
         self.widget.w_setup.lf_rho_meca.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_rho_meca, str(value))
@@ -298,7 +297,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.rho == value
 
     def test_set_E(self):
-        """Check that the Widget allow to update E"""
+        """Check that the Widget allow to update E."""
         self.widget.w_setup.lf_E.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_E, str(value))
@@ -309,7 +308,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.Ez / 1e9 == value
 
     def test_set_Ex(self):
-        """Check that the Widget allow to update Ex"""
+        """Check that the Widget allow to update Ex."""
         self.widget.w_setup.lf_Ex.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_Ex, str(value))
@@ -318,7 +317,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.Ex / 1e9 == value
 
     def test_set_Ey(self):
-        """Check that the Widget allow to update Ey"""
+        """Check that the Widget allow to update Ey."""
         self.widget.w_setup.lf_Ey.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_Ey, str(value))
@@ -327,7 +326,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.Ey / 1e9 == value
 
     def test_set_Ez(self):
-        """Check that the Widget allow to update Ez"""
+        """Check that the Widget allow to update Ez."""
         self.widget.w_setup.lf_Ez.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_Ez, str(value))
@@ -336,7 +335,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.Ez / 1e9 == value
 
     def test_set_nu(self):
-        """Check that the Widget allow to update nu"""
+        """Check that the Widget allow to update nu."""
         self.widget.w_setup.lf_nu.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_nu, str(value))
@@ -347,7 +346,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.nu_xz == value
 
     def test_set_nu_xy(self):
-        """Check that the Widget allow to update nu_xy"""
+        """Check that the Widget allow to update nu_xy."""
         self.widget.w_setup.lf_nu_xy.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_nu_xy, str(value))
@@ -356,7 +355,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.nu_xy == value
 
     def test_set_nu_xz(self):
-        """Check that the Widget allow to update nu_xz"""
+        """Check that the Widget allow to update nu_xz."""
         self.widget.w_setup.lf_nu_xz.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_nu_xz, str(value))
@@ -365,7 +364,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.nu_xz == value
 
     def test_set_nu_yz(self):
-        """Check that the Widget allow to update nu_yz"""
+        """Check that the Widget allow to update nu_yz."""
         self.widget.w_setup.lf_nu_yz.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_nu_yz, str(value))
@@ -374,7 +373,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.nu_yz == value
 
     def test_set_G(self):
-        """Check that the Widget allow to update G"""
+        """Check that the Widget allow to update G."""
         self.widget.w_setup.lf_G.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_G, str(value))
@@ -385,7 +384,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.Gxz / 1e9 == value
 
     def test_set_Gxy(self):
-        """Check that the Widget allow to update Gxy"""
+        """Check that the Widget allow to update Gxy."""
         self.widget.w_setup.lf_Gxy.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_Gxy, str(value))
@@ -394,7 +393,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.Gxy / 1e9 == value
 
     def test_set_Gyz(self):
-        """Check that the Widget allow to update Gyz"""
+        """Check that the Widget allow to update Gyz."""
         self.widget.w_setup.lf_Gyz.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_Gyz, str(value))
@@ -403,7 +402,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.Gyz / 1e9 == value
 
     def test_set_Gxz(self):
-        """Check that the Widget allow to update Gxz"""
+        """Check that the Widget allow to update Gxz."""
         self.widget.w_setup.lf_Gxz.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.w_setup.lf_Gxz, str(value))
@@ -412,7 +411,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.struct.Gxz / 1e9 == value
 
     def test_set_is_isotropic(self):
-        """Check that the Widget allow to change value of is_isotropic"""
+        """Check that the Widget allow to change value of is_isotropic."""
         self.widget.w_setup.cb_material_type.setCurrentIndex(0)
 
         assert self.widget.w_setup.cb_material_type.currentText() == "Orthotropic"
@@ -426,7 +425,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.nav_ther.currentIndex() == 1
 
     def test_set_cost_unit(self):
-        """Check that the Widget allow to update cost_unit"""
+        """Check that the Widget allow to update cost_unit."""
         self.widget.w_setup.lf_cost_unit.clear()
         value = 0.4548
         QTest.keyClicks(self.widget.w_setup.lf_cost_unit, str(value))
@@ -435,7 +434,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.eco.cost_unit == value
 
     def test_set_CP(self):
-        """Check that the Widget allow to update mat.HT.Cp"""
+        """Check that the Widget allow to update mat.HT.Cp."""
         self.widget.w_setup.lf_Cp.clear()
         value = 0.4548
         QTest.keyClicks(self.widget.w_setup.lf_Cp, str(value))
@@ -444,7 +443,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.HT.Cp == value
 
     def test_set_alpha(self):
-        """Check that the Widget allow to update mat.HT.alpha"""
+        """Check that the Widget allow to update mat.HT.alpha."""
         self.widget.w_setup.lf_alpha.clear()
         value = 0.4548
         QTest.keyClicks(self.widget.w_setup.lf_alpha, str(value))
@@ -453,7 +452,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.HT.alpha == value
 
     def test_set_lambda(self):
-        """Check that the Widget allow to update mat.HT.lambda"""
+        """Check that the Widget allow to update mat.HT.lambda."""
         self.widget.w_setup.lf_L.clear()
         value = 0.4548
         QTest.keyClicks(self.widget.w_setup.lf_L, str(value))
@@ -464,7 +463,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.HT.lambda_z == value
 
     def test_set_lambda_x_y_z(self):
-        """Check that the Widget allow to update mat.HT.lambda_x_y_z"""
+        """Check that the Widget allow to update mat.HT.lambda_x_y_z."""
         self.widget.w_setup.lf_Lx.clear()
         value = 0.4548
         QTest.keyClicks(self.widget.w_setup.lf_Lx, str(value))
@@ -487,7 +486,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.HT.lambda_z == value
 
     def test_BH_setup(self, tmp_path):
-        """Check that the BH curve behave have expected"""
+        """Check that the BH curve behave have expected."""
         w_imp = self.widget.w_setup.tab_values
         assert w_imp.si_row.value() == 4
         assert w_imp.si_col.value() == 2
@@ -538,12 +537,12 @@ class TestDMatSetup(object):
         ):
             w_imp.b_import.clicked.emit()
         wimport = w_imp.wimport_excel
-        assert wimport.b_ok.isEnabled() == False
+        assert not wimport.b_ok.isEnabled()
         assert wimport.c_sheet.currentText() == "Feuil1"
         wimport.c_sheet.setCurrentIndex(1)
         assert wimport.c_sheet.currentText() == "Feuil2"
         wimport.le_range.setText("F8:G57")
-        assert wimport.b_ok.isEnabled() == True
+        assert wimport.b_ok.isEnabled()
         wimport.b_ok.clicked.emit()
 
         assert w_imp.si_row.value() == 50
@@ -569,12 +568,12 @@ class TestDMatSetup(object):
         ):
             w_imp.b_import.clicked.emit()
         wimport = w_imp.wimport_excel
-        assert wimport.b_ok.isEnabled() == False
+        assert not wimport.b_ok.isEnabled()
         assert wimport.c_sheet.currentText() == "Feuil1"
         wimport.c_sheet.setCurrentIndex(1)
         assert wimport.c_sheet.currentText() == "Feuil2"
         wimport.le_range.setText("F8:G57")
-        assert wimport.b_ok.isEnabled() == True
+        assert wimport.b_ok.isEnabled()
         wimport.b_ok.clicked.emit()
 
         assert w_imp.si_row.value() == 50
@@ -600,12 +599,12 @@ class TestDMatSetup(object):
         ):
             w_imp.b_import.clicked.emit()
         wimport = w_imp.wimport_excel
-        assert wimport.b_ok.isEnabled() == False
+        assert not wimport.b_ok.isEnabled()
         assert wimport.c_sheet.currentText() == "Feuil1"
         wimport.c_sheet.setCurrentIndex(1)
         assert wimport.c_sheet.currentText() == "Feuil2"
         wimport.le_range.setText("F8:G57")
-        assert wimport.b_ok.isEnabled() == True
+        assert wimport.b_ok.isEnabled()
         wimport.c_order.setCurrentIndex(1)
         wimport.b_ok.clicked.emit()
 
@@ -658,7 +657,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.mag.BH_curve.value[3, 1] == 0.03
 
     def test_losses_table(self):
-        """The table has the losses in columns, the material in lines"""
+        """The table has the losses in columns, the material in lines."""
         setup = self.widget.w_setup
         setup.set_save_needed(is_save_needed=False)
         value = setup.mat.mag.LossData.value.copy()
@@ -676,7 +675,7 @@ class TestDMatSetup(object):
         assert (setup.mat.mag.LossData.value == value).all()
 
     def test_losse_curve(self, tmp_path):
-        """Check that the losse curve behave have expected"""
+        """Check that the losse curve behave have expected."""
         mat = self.widget.w_setup.tab_values_losses
         assert mat.si_row.value() == 5
         assert mat.si_col.value() == 3
@@ -743,12 +742,12 @@ class TestDMatSetup(object):
         ):
             mat.b_import.clicked.emit()
         wimport = mat.wimport_excel
-        assert wimport.b_ok.isEnabled() == False
+        assert not wimport.b_ok.isEnabled()
         assert wimport.c_sheet.currentText() == "Feuil1"
         wimport.c_sheet.setCurrentIndex(1)
         assert wimport.c_sheet.currentText() == "Feuil2"
         wimport.le_range.setText("F8:H57")
-        assert wimport.b_ok.isEnabled() == True
+        assert wimport.b_ok.isEnabled()
         wimport.b_ok.clicked.emit()
 
         assert mat.si_row.value() == 50
@@ -906,8 +905,8 @@ class TestDMatSetup(object):
         )
 
         # Check if curve is not set
-        assert self.widget.w_setup.ax == None
-        assert self.widget.w_setup.fig == None
+        assert self.widget.w_setup.ax is None
+        assert self.widget.w_setup.fig is None
 
         self.widget.w_setup.b_plot_losses.clicked.emit()
 

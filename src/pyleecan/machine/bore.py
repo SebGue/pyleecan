@@ -10,7 +10,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.utils.plane_geometry import cut_lines_between_angles
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -22,14 +22,14 @@ if TYPE_CHECKING:
 
 
 class Bore(PyleecanModel):
-    """Abstract class for Bore shape
+    """Abstract class for Bore shape.
 
     Attributes
     ----------
     type_merge_slot : int, default 1, minimum 0, maximum 2
-        how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)
-    alpha : float, unit rad, default 0
-        Angular offset for the bore shape
+        How to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)
+    alpha : float, default 0
+        Angular offset for the bore shape [rad]
     """
 
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
@@ -38,9 +38,7 @@ class Bore(PyleecanModel):
     """Color of a stator bore in the plots"""
 
     type_merge_slot: int = Field(default=1, ge=0, le=2)
-    """how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)"""
-    alpha: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """Angular offset for the bore shape"""
+    alpha: float = 0
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -53,12 +51,10 @@ class Bore(PyleecanModel):
         ) -> tuple[int, bool]: ...
 
     def comp_Rmax(self, *, lam: Lamination) -> float:
-        """Compute the maximum radius of the Bore shape
+        """Compute the maximum radius of the Bore shape.
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -77,12 +73,10 @@ class Bore(PyleecanModel):
         return np.max(np.abs(np.array(point_list)))
 
     def comp_Rmin(self, *, lam: Lamination) -> float:
-        """Compute the minimum radius of the Bore shape
+        """Compute the minimum radius of the Bore shape.
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -101,12 +95,10 @@ class Bore(PyleecanModel):
         return np.min(np.abs(np.array(point_list)))
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Returns the area of the shape
+        """Returns the area of the shape.
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -119,12 +111,10 @@ class Bore(PyleecanModel):
         return self.get_surface(lam=lam).comp_surface()
 
     def get_surface(self, *, lam: Lamination) -> Surface:
-        """Returns the bore shape as a Surface object
+        """Returns the bore shape as a Surface object.
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -139,12 +129,10 @@ class Bore(PyleecanModel):
         return SurfLine(line_list=line_list, point_ref=0, label="Bore")
 
     def is_yoke(self, *, lam: Lamination) -> bool:
-        """Return if the Shape is for the Bore or Yoke radius
+        """Return if the Shape is for the Bore or Yoke radius.
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         lam : Lamination
             Lamination holding the bore
 
@@ -164,7 +152,7 @@ class Bore(PyleecanModel):
         *,
         lam: Lamination,
     ) -> list:
-        """Merge the Bore shape with notches/slot on the bore/yoke
+        """Merge the Bore shape with notches/slot on the bore/yoke.
 
         Parameters
         ----------
@@ -195,7 +183,7 @@ class Bore(PyleecanModel):
                 radius_desc_list, prop_dict=prop_dict, sym=sym
             )
         else:
-            raise Exception("Not implemented yet")
+            raise NotImplementedError("Not implemented yet")
 
     def merge_slot_connect(
         self,
@@ -208,7 +196,7 @@ class Bore(PyleecanModel):
         """Merge the Bore shape with notches/slot on the bore/yoke
         Connect method: Add lines between radius and notch/slot
         (To use when the radius shape have circular part matchine the radius
-        or when radius lines are bellow normal radius)
+        or when radius lines are bellow normal radius).
 
         Parameters
         ----------
@@ -313,7 +301,7 @@ class Bore(PyleecanModel):
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
         Intersect method: cut lines of notch/slot to make the radius end match notch/slot begin
-        technically reduice slot/notch height without changing yoke height
+        technically reduice slot/notch height without changing yoke height.
 
         Parameters
         ----------
@@ -342,7 +330,7 @@ class Bore(PyleecanModel):
             radius_desc_list[-1]["end_angle"] = 2 * np.pi / sym
 
         # Replace Arc radius from desc by lines from shape
-        for ii, desc_dict in enumerate(radius_desc_list):
+        for desc_dict in radius_desc_list:
             if desc_dict["label"] == "Radius":
                 desc_dict["lines"] = cut_lines_between_angles(
                     radius_lines, desc_dict["begin_angle"], desc_dict["end_angle"]
@@ -471,7 +459,7 @@ class Bore(PyleecanModel):
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
         Translate method: Translate lines of notch/slot to match the radius of the shape
-        technically Keep the slot/notch height by reduicing the yoke height
+        technically Keep the slot/notch height by reduicing the yoke height.
 
         Parameters
         ----------
@@ -488,17 +476,15 @@ class Bore(PyleecanModel):
             List of lines needed to draw the radius
         """
 
-        raise Exception("Not Implemented Yet")
+        raise NotImplementedError("Not Implemented Yet")
 
     def plot(
         self, fig: Figure | None = None, ax: Axes | None = None, *, lam: Lamination
     ) -> tuple[Figure, Axes]:
-        """Plot the Bore in a matplotlib fig
+        """Plot the Bore in a matplotlib fig.
 
         Parameters
         ----------
-        self : Bore
-            A Bore object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
@@ -531,6 +517,6 @@ class Bore(PyleecanModel):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
-        fig.show()
+        ax.set_aspect("equal", adjustable="box")
+        show_fig(fig)
         return fig, ax

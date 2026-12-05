@@ -1186,7 +1186,7 @@
   },
   "pyleecan.Classes.Mode": {
    "Mode": {
-    "to": "pyleecan.structural:Mode"
+    "to": "pyleecan.mechanics:Mode"
    }
   },
   "pyleecan.Classes.ModelBH": {
@@ -1396,7 +1396,7 @@
   },
   "pyleecan.Classes.OutStruct": {
    "OutStruct": {
-    "to": "pyleecan.output:OutStruct"
+    "to": "pyleecan.output:OutMech"
    }
   },
   "pyleecan.Classes.Output": {
@@ -1781,12 +1781,12 @@
   },
   "pyleecan.Classes.StructElmer": {
    "StructElmer": {
-    "to": "pyleecan.structural:StructElmer"
+    "to": "pyleecan.mechanics:StressElmer"
    }
   },
   "pyleecan.Classes.Structural": {
    "Structural": {
-    "to": "pyleecan.structural:Structural"
+    "to": "pyleecan.mechanics:Stress"
    }
   },
   "pyleecan.Classes.SurfLine": {
@@ -5359,7 +5359,7 @@
     "removed": "RuntimeError"
    },
    "StructElmer_BP_dict": {
-    "removed": "use StructElmer._get_BP_dict()"
+    "removed": "use StressElmer._get_BP_dict()"
    },
    "StructElmer_BP_list": {
     "removed": "constant of the v1 methods"
@@ -6902,7 +6902,7 @@
     "to": "pyleecan._core.config.loggers:GUI_LOG_NAME"
    },
    "SUB_LOG_LIST": {
-    "to": "pyleecan._core.config.loggers:SUB_LOG_LIST"
+    "removed": "the loggers of the modules need no setup: they use the handlers of their parent"
    },
    "CONSOLE_LEVEL": {
     "to": "pyleecan._core.config.loggers:CONSOLE_LEVEL"
@@ -6923,7 +6923,7 @@
     "to": "pyleecan._core.config.loggers:FILE_DATE_FORMAT"
    },
    "gen_logger_config_dict": {
-    "to": "pyleecan._core.config.loggers:gen_logger_config_dict"
+    "removed": "pyleecan no longer uses dictConfig (it closed the handlers of the application): set_logger(name, log_path) sets up a logger"
    },
    "init_default_log": {
     "to": "pyleecan._core.config.loggers:init_default_log"
@@ -7007,11 +7007,6 @@
   "pyleecan.Functions.Plot.plot_A_4D": {
    "plot_A_4D": {
     "removed": "removed in v1 (1.0): plot the fields with their methods (plot_4D_Data)"
-   }
-  },
-  "pyleecan.Classes.MagLUT": {
-   "MagLUT": {
-    "to": "pyleecan.magnetics:MagLUT"
    }
   }
  },
@@ -9062,7 +9057,9 @@
     "force",
     "loss"
    ],
-   "renamed": {},
+   "renamed": {
+    "struct": "mech"
+   },
    "removed": []
   },
   "LUTdq": {
@@ -9094,7 +9091,9 @@
     "force",
     "loss"
    ],
-   "renamed": {},
+   "renamed": {
+    "struct": "mech"
+   },
    "removed": []
   },
   "LUTslip": {
@@ -9124,7 +9123,9 @@
     "force",
     "loss"
    ],
-   "renamed": {},
+   "renamed": {
+    "struct": "mech"
+   },
    "removed": []
   },
   "LamH": {
@@ -10038,7 +10039,9 @@
     "type_meshsolution"
    ],
    "renamed": {},
-   "removed": []
+   "removed": [
+    "is_calc_torque_energy"
+   ]
   },
   "Magnet": {
    "class": "Magnet",
@@ -10254,8 +10257,8 @@
   },
   "Mode": {
    "class": "Mode",
-   "module": "pyleecan.structural.mode",
-   "package": "pyleecan.structural",
+   "module": "pyleecan.mechanics.mode",
+   "package": "pyleecan.mechanics",
    "mothers": [
     "SolutionMat",
     "Solution"
@@ -11008,8 +11011,8 @@
    "removed": []
   },
   "OutStruct": {
-   "class": "OutStruct",
-   "module": "pyleecan.output.out_struct",
+   "class": "OutMech",
+   "module": "pyleecan.output.out_mech",
    "package": "pyleecan.output",
    "mothers": [],
    "parameters": [
@@ -11038,7 +11041,9 @@
     "force",
     "loss"
    ],
-   "renamed": {},
+   "renamed": {
+    "struct": "mech"
+   },
    "removed": []
   },
   "ParamExplorer": {
@@ -11449,7 +11454,9 @@
     "layer",
     "layer_log_warn"
    ],
-   "renamed": {},
+   "renamed": {
+    "struct": "mech"
+   },
    "removed": []
   },
   "Simulation": {
@@ -12402,11 +12409,11 @@
    "removed": []
   },
   "StructElmer": {
-   "class": "StructElmer",
-   "module": "pyleecan.structural.struct_elmer",
-   "package": "pyleecan.structural",
+   "class": "StressElmer",
+   "module": "pyleecan.mechanics.stress_elmer",
+   "package": "pyleecan.mechanics",
    "mothers": [
-    "Structural"
+    "Stress"
    ],
    "parameters": [
     "Kmesh_fineness",
@@ -12419,18 +12426,20 @@
     "logger_name"
    ],
    "renamed": {},
-   "removed": []
+   "removed": [],
+   "note": "StressElmer is the stress model of the mechanical model: simu.mech = Mechanics(stress=StressElmer(...))"
   },
   "Structural": {
-   "class": "Structural",
-   "module": "pyleecan.structural.structural",
-   "package": "pyleecan.structural",
+   "class": "Stress",
+   "module": "pyleecan.mechanics.stress",
+   "package": "pyleecan.mechanics",
    "mothers": [],
    "parameters": [
     "logger_name"
    ],
    "renamed": {},
-   "removed": []
+   "removed": [],
+   "note": "Stress is the stress model of the mechanical model: simu.mech = Mechanics(stress=...)"
   },
   "SurfLine": {
    "class": "SurfLine",
@@ -12873,41 +12882,9 @@
     "force",
     "loss"
    ],
-   "renamed": {},
-   "removed": []
-  },
-  "MagLUT": {
-   "class": "MagLUT",
-   "module": "pyleecan.magnetics.mag_lut",
-   "package": "pyleecan.magnetics",
-   "mothers": [
-    "Magnetics"
-   ],
-   "parameters": [
-    "is_remove_slotS",
-    "is_remove_slotR",
-    "is_remove_ventS",
-    "is_remove_ventR",
-    "is_mmfs",
-    "is_mmfr",
-    "type_BH_stator",
-    "type_BH_rotor",
-    "is_periodicity_t",
-    "is_periodicity_a",
-    "angle_stator_shift",
-    "angle_rotor_shift",
-    "logger_name",
-    "Slice_enforced",
-    "Nslices_enforced",
-    "type_distribution_enforced",
-    "is_current_harm",
-    "T_mag",
-    "is_periodicity_rotor",
-    "is_get_meshsolution",
-    "type_meshsolution",
-    "LUT_enforced"
-   ],
-   "renamed": {},
+   "renamed": {
+    "struct": "mech"
+   },
    "removed": []
   }
  },
@@ -14242,19 +14219,22 @@
   "LossModelBertotti": {
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14267,19 +14247,22 @@
    },
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14287,19 +14270,22 @@
   "LossModelMagnet": {
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14307,25 +14293,28 @@
   "LossModelProximity": {
    "comp_coeff": {
     "added": [
-     "loss",
+     "Tsta",
      "simu"
     ]
    },
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14333,19 +14322,22 @@
   "LossModelSteinmetz": {
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14353,25 +14345,27 @@
   "LossModelWindagePyrhonen": {
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_value": {
     "added": [
-     "loss",
      "output"
     ]
    }
@@ -14384,7 +14378,8 @@
    },
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -17247,25 +17242,6 @@
     ]
    }
   },
-  "StructElmer": {
-   "gen_case": {
-    "added": [
-     "simu"
-    ]
-   },
-   "run": {
-    "added": [
-     "output"
-    ]
-   }
-  },
-  "Structural": {
-   "run": {
-    "added": [
-     "output"
-    ]
-   }
-  },
   "VarLoad": {
    "set_OP_array": {
     "added": [
@@ -17589,7 +17565,19 @@
     ]
    }
   },
-  "MagLUT": {
+  "StressElmer": {
+   "gen_case": {
+    "added": [
+     "simu"
+    ]
+   },
+   "run": {
+    "added": [
+     "output"
+    ]
+   }
+  },
+  "Stress": {
    "run": {
     "added": [
      "output"
@@ -17622,6 +17610,8 @@
   "Pickle files (.pkl) do not load: save them as .json with v1 before upgrading. .h5 files are converted by tools/migration.",
   "Functions given by their source (lambda or .py file of ParamExplorer, DataKeeper, PostFunction) may hold v1 imports: convert them too.",
   "SciDataTool is the sub-package pyleecan.scidatatool.",
-  "ElecLUTdq computes no look-up table (comp_LUTdq, LUT_simu, is_grid_dq, n_Id, n_Iq, Id_min, Id_max, Iq_min and Iq_max removed): compute it with UseCaseLUTdq (pyleecan.use_case) and give it in LUT_enforced. ElecLUTdq solves the equivalent circuit at the operating point of the input, its parameters interpolated in the table: the MTPA and the power search are methods of the table, LUTdq.comp_MTPA and LUTdq.comp_power (solve_MTPA, solve_power, n_interp, Urms_max, Jrms_max, Irms_max and load_rate of ElecLUTdq removed). Electrical takes no table (LUT_enforced removed): ElecLUTdq for a LUTdq, ElecLUTslip for a LUTslip."
+  "ElecLUTdq computes no look-up table (comp_LUTdq, LUT_simu, is_grid_dq, n_Id, n_Iq, Id_min, Id_max, Iq_min and Iq_max removed): compute it with UseCaseLUTdq (pyleecan.use_case) and give it in LUT_enforced. ElecLUTdq solves the equivalent circuit at the operating point of the input, its parameters interpolated in the table: the MTPA and the power search are methods of the table, LUTdq.comp_MTPA and LUTdq.comp_power (solve_MTPA, solve_power, n_interp, Urms_max, Jrms_max, Irms_max and load_rate of ElecLUTdq removed). Electrical takes no table (LUT_enforced removed): ElecLUTdq for a LUTdq, ElecLUTslip for a LUTslip.",
+  "MagFEMM.is_calc_torque_energy is replaced by Magnetics.type_torque (every magnetic model): is_calc_torque_energy=True -> type_torque=\"model\" (the torque of the solver: FEMM weighted stress tensor on the rotor), False -> type_torque=\"MST\" (Maxwell stress tensor in the air gap, from the air gap flux density). The default is now \"MST\" (it was the FEMM torque): give type_torque=\"model\" to keep the torques of v1. Files of v1 load without the flag (the default applies).",
+  "The structural model is the mechanical model (package pyleecan.mechanics): simu.struct -> simu.mech, a Mechanics holding the stress model (StructElmer -> Mechanics(stress=StressElmer(...)), Structural -> Stress), output.struct -> output.mech (OutStruct -> OutMech); the struct of a material (MatStructural) is unchanged."
  ]
 }

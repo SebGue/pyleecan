@@ -1,17 +1,14 @@
-# -*- coding: utf-8 -*-
 import pytest
 
-
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot_w63 import SlotW63
-from pyleecan.slot.slot import Slot
 from pyleecan._core.errors import (
-    S63_InnerCheckError,
-    S63_WindError,
-    S63_W0CheckError,
     S63_H0CheckError,
+    S63_InnerCheckError,
+    S63_W0CheckError,
+    S63_WindError,
 )
-
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w63 import SlotW63
 
 # For AlmostEqual
 DELTA = 1e-5
@@ -121,12 +118,12 @@ slotW63_test.append(
 )
 
 
-class Test_SlotW63_meth(object):
-    """pytest for SlotW63 methods"""
+class Test_SlotW63_meth:
+    """Pytest for SlotW63 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -141,7 +138,7 @@ class Test_SlotW63_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -156,7 +153,7 @@ class Test_SlotW63_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
 
@@ -170,7 +167,7 @@ class Test_SlotW63_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
@@ -181,7 +178,7 @@ class Test_SlotW63_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
     def test_build_geometry_active_is_stator_true(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2, lam=test_obj)
         a = result
@@ -189,21 +186,21 @@ class Test_SlotW63_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
     def test_build_geometry_active_error(self, test_dict):
-        """Check that the ERROR is raised"""
+        """Check that the ERROR is raised."""
 
         test_obj = test_dict["test_obj"]
 
-        with pytest.raises(S63_WindError) as context:
+        with pytest.raises(S63_WindError):
             test_obj.slot.build_geometry_active(Nrad=0, Ntan=0, lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
     def test_check_Inner_error(self, test_dict):
-        """Check that the ERROR is raised"""
+        """Check that the ERROR is raised."""
 
         test_obj = test_dict["test_obj"].model_copy(deep=True)
 
         test_obj.is_internal = False
-        with pytest.raises(S63_InnerCheckError) as context:
+        with pytest.raises(S63_InnerCheckError):
             test_obj.slot.check(lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW63_test)
@@ -224,7 +221,7 @@ class Test_SlotW63_meth(object):
         assert abs((S1 - S2) / S1) < DELTA, msg
 
     def test_SlotW63_check_S63_W0CheckError_H1(self):
-        """Check if the error S63_W0CheckError is correctly raised in the check method"""
+        """Check if the error S63_W0CheckError is correctly raised in the check method."""
         lam = LamSlot(
             Rint=0.135,
             Rext=0.3,
@@ -241,11 +238,11 @@ class Test_SlotW63_meth(object):
             W2=15e-3,
         )
 
-        with pytest.raises(S63_W0CheckError) as context:
+        with pytest.raises(S63_W0CheckError):
             lam.slot.check(lam=lam)
 
     def test_SlotW63_check_S63_H0CheckError(self):
-        """Check if the error S63_H0CheckError is correctly raised in the check method"""
+        """Check if the error S63_H0CheckError is correctly raised in the check method."""
         lam = LamSlot(
             Rint=0.135,
             Rext=0.3,
@@ -262,11 +259,11 @@ class Test_SlotW63_meth(object):
             W2=15e-3,
         )
 
-        with pytest.raises(S63_H0CheckError) as context:
+        with pytest.raises(S63_H0CheckError):
             lam.slot.check(lam=lam)
 
     def test_SlotW63_check_S63_W0CheckError_null_W0(self):
-        """Check if the error S63_H0CheckError is correctly raised in the check method"""
+        """Check if the error S63_H0CheckError is correctly raised in the check method."""
         lam = LamSlot(
             Rint=0.135,
             Rext=0.3,
@@ -283,7 +280,7 @@ class Test_SlotW63_meth(object):
             W2=15e-3,
         )
 
-        with pytest.raises(S63_W0CheckError) as context:
+        with pytest.raises(S63_W0CheckError):
             lam.slot.check(lam=lam)
 
 

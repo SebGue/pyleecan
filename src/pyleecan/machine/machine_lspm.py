@@ -9,7 +9,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineLSPM(MachineSync):
-    """Line Start Permanent Magnet Machine
+    """Line Start Permanent Magnet Machine.
 
     Attributes
     ----------
@@ -20,17 +20,10 @@ class MachineLSPM(MachineSync):
     """
 
     rotor: LamSquirrelCageMag = Field(default_factory=lambda: LamSquirrelCageMag())
-    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
-
-        Parameters
-        ----------
-        self : MachineLSPM
-            The machine object to check
+        """Check that the Machine object is correct.
 
         Returns
         -------
@@ -38,6 +31,7 @@ class MachineLSPM(MachineSync):
 
 
         Raises
+        ------
         _______
         M3C_WrongRotor
             The Rotor of a Machine_Type_3 must be a LamHole
@@ -56,12 +50,7 @@ class MachineLSPM(MachineSync):
             )
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
-
-        Parameters
-        ----------
-        self : MachineLSPM
-            A MachineLSPM object
+        """Return a string with the may information about the machine architecture.
 
         Returns
         -------

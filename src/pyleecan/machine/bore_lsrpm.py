@@ -14,32 +14,24 @@ if TYPE_CHECKING:
 
 
 class BoreLSRPM(Bore):
-    """Class for Bore LSRPM
+    """Class for Bore LSRPM.
 
     Attributes
     ----------
     N : int, default 8, minimum 0
         Number of flower arc
-    Rarc : float, unit m, default 0.0375, minimum 0
-        Radius of the flower arc
-    W1 : float, unit m, default 0.0035
-        Width of segement
+    Rarc : float, default 0.0375, minimum 0
+        Radius of the flower arc [m]
+    W1 : float, default 0.0035
+        Width of segement [m]
     """
 
     N: int = Field(default=8, ge=0)
-    """Number of flower arc"""
-    Rarc: float = Field(default=0.0375, ge=0, json_schema_extra={"unit": "m"})
-    """Radius of the flower arc"""
-    W1: float = Field(default=0.0035, json_schema_extra={"unit": "m"})
-    """Width of segement"""
+    Rarc: float = Field(default=0.0375, ge=0)
+    W1: float = 0.0035
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the Bore
-
-        Parameters
-        ----------
-        self : BoreLSRPM
-            A BoreLSRPM object
+        """Compute the periodicity factor of the Bore.
 
         Returns
         -------
@@ -52,12 +44,10 @@ class BoreLSRPM(Bore):
         return self.N, False
 
     def get_bore_line(self, prop_dict: dict | None = None, *, lam: Lamination) -> list:
-        """Return the bore line description
+        """Return the bore line description.
 
         Parameters
         ----------
-        self : BoreLSRPM
-            A BoreLSRPM object
         prop_dict : dict
             Property dictionary to apply on the lines
         lam : Lamination

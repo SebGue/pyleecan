@@ -1,6 +1,5 @@
 import matplotlib.pyplot as plt
 import numpy as np
-import pytest
 
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
@@ -9,7 +8,7 @@ from pyleecan.scidatatool.data_time import DataTime
 
 def test_nudft_1d():
     """
-    Test DFT on non-uniform frequencies
+    Test DFT on non-uniform frequencies.
     """
 
     def f_1d(x: np.ndarray) -> np.ndarray:
@@ -18,7 +17,7 @@ def test_nudft_1d():
         - 4 at 0 Hz
         - 20 at 4 Hz
         - 16 at 6 Hz
-        - 10 at 20 Hz
+        - 10 at 20 Hz.
         """
         return (
             4
@@ -57,7 +56,7 @@ def test_nudft_1d():
 def test_inudft_1d():
     """
     Test iDFT on non-uniform frequencies, use nudft and inudft
-    to compare with initial time series
+    to compare with initial time series.
     """
 
     def f_1d(x: np.ndarray) -> np.ndarray:
@@ -66,7 +65,7 @@ def test_inudft_1d():
         - 1 at 0 Hz
         - 5 at 2 Hz
         - 3 at 10 Hz
-        - 8 at 13 Hz
+        - 8 at 13 Hz.
         """
         return (
             12.5
@@ -126,7 +125,7 @@ def test_force_nudft_1d():
         - 2 at 0 Hz
         - 3 at 3 Hz
         - 4 at 9 Hz
-        - 5 at 15 Hz
+        - 5 at 15 Hz.
         """
         return (
             2
@@ -171,7 +170,7 @@ def test_nudft_2d():
         - 1 at 0 Hz
         - 2 at 15 Hz
         Wavenumber:
-        - 3 at 10 {°}
+        - 3 at 10 {°}.
         """
 
         return 1 + 3 * np.sin(10 * 2 * np.pi * theta) + 2 * np.sin(15 * 2 * np.pi * t)
@@ -233,7 +232,7 @@ def test_nudft_2d_wavenumber():
         - 1 at 0 Hz
         - 2 at 15 Hz
         Wavenumber:
-        - 3 at 10 {rad^-1}
+        - 3 at 10 {rad^-1}.
         """
 
         return 1 + 2 * np.sin(4 * 2 * np.pi * t) + 3 * np.sin(80 * theta)
@@ -318,7 +317,7 @@ def test_nudft_2d_wavenumber():
 
 def test_non_uniform_time_1d():
     """
-    Perform inudft on a uniform spectrum to construct non uniform time serie
+    Perform inudft on a uniform spectrum to construct non uniform time serie.
     """
     # Fix seed to avoid problem due to random non uniform sampling generation
     np.random.seed(5)
@@ -329,7 +328,7 @@ def test_non_uniform_time_1d():
         - 1 at 0 Hz
         - 5 at 2 Hz
         - 3 at 10 Hz
-        - 8 at 13 Hz
+        - 8 at 13 Hz.
         """
         return (
             12.5

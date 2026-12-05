@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan.scidatatool.utils.set_routines import union1d_tol
 
 if TYPE_CHECKING:
@@ -19,7 +20,7 @@ def n2dqh(
     is_dqh_rms: bool = True,
     phase_dir: int | None = None,
 ) -> np.ndarray:
-    """n phases to dqh equivalent coordinate transformation
+    """N phases to dqh equivalent coordinate transformation.
 
     Parameters
     ----------
@@ -54,7 +55,7 @@ def n2dqh(
 
 
 def n2abc(Z_n: np.ndarray, phase_dir: int | None = None) -> np.ndarray:
-    """n phase to 3 phases equivalent coordinate transformation, i.e. Clarke transformation
+    """N phase to 3 phases equivalent coordinate transformation, i.e. Clarke transformation.
 
     Parameters
     ----------
@@ -80,7 +81,7 @@ def n2abc(Z_n: np.ndarray, phase_dir: int | None = None) -> np.ndarray:
 
 
 def abc2dqh(Z_abc: np.ndarray, angle_elec: np.ndarray) -> np.ndarray:
-    """alpha-beta-gamma to dqh coordinate transformation
+    """alpha-beta-gamma to dqh coordinate transformation.
 
     Parameters
     ----------
@@ -121,7 +122,7 @@ def dqh2n(
     is_n_rms: bool = False,
     phase_dir: int | None = None,
 ) -> np.ndarray:
-    """dqh to n phase coordinate transformation
+    """Dqh to n phase coordinate transformation.
 
     Parameters
     ----------
@@ -152,7 +153,7 @@ def dqh2n(
 
 
 def abc2n(Z_abc: np.ndarray, n: int = 3, phase_dir: int | None = None) -> np.ndarray:
-    """3 phase equivalent to n phase coordinate transformation, i.e. Clarke transformation
+    """3 phase equivalent to n phase coordinate transformation, i.e. Clarke transformation.
 
     Parameters
     ----------
@@ -179,7 +180,7 @@ def abc2n(Z_abc: np.ndarray, n: int = 3, phase_dir: int | None = None) -> np.nda
 
 
 def dqh2abc(Z_dqh: np.ndarray, angle_elec: np.ndarray) -> np.ndarray:
-    """dqh to alpha-beta-gamma coordinate transformation
+    """Dqh to alpha-beta-gamma coordinate transformation.
 
     Parameters
     ----------
@@ -213,7 +214,7 @@ def dqh2abc(Z_dqh: np.ndarray, angle_elec: np.ndarray) -> np.ndarray:
 def comp_Clarke_transform(
     n: int, is_inv: bool = False, phase_dir: int | None = None
 ) -> np.ndarray:
-    """Compute Clarke transformation for given number of phases and rotating direction of phases
+    """Compute Clarke transformation for given number of phases and rotating direction of phases.
 
     Parameters
     ----------
@@ -232,7 +233,7 @@ def comp_Clarke_transform(
     """
 
     if phase_dir not in [-1, 1]:
-        raise Exception("Cannot enforce phase_dir other than +1 or -1")
+        raise ValueError("Cannot enforce phase_dir other than +1 or -1")
 
     # Phasor depending on fundamental field rotation direction
     phasor = np.linspace(0, phase_dir * 2 * np.pi * (n - 1) / n, n)
@@ -247,7 +248,7 @@ def comp_Clarke_transform(
 
 
 def get_phase_dir_DataTime(data_n: DataTime) -> int:
-    """Get the phase rotating direction of input n-phase DataTime object
+    """Get the phase rotating direction of input n-phase DataTime object.
 
     Parameters
     ----------
@@ -273,7 +274,7 @@ def get_phase_dir_DataTime(data_n: DataTime) -> int:
 
 
 def get_phase_dir(Z_n: np.ndarray, current_dir: int) -> int:
-    """Get the phase rotating direction of input n-phase quantity by looking at phase of maximum component
+    """Get the phase rotating direction of input n-phase quantity by looking at phase of maximum component.
 
     Parameters
     ----------
@@ -283,7 +284,7 @@ def get_phase_dir(Z_n: np.ndarray, current_dir: int) -> int:
         direction of current waveform: +/-1 (-1 clockwise) to enforce
 
     Returns
-    ----------
+    -------
     phase_dir : int
         rotating direction of phases +/-1
     """
@@ -308,7 +309,7 @@ def n2dqh_freq(
     felec: float,
     is_dqh_rms: bool = True,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """n phases to dqh equivalent coordinate transformation
+    """N phases to dqh equivalent coordinate transformation.
 
     Parameters
     ----------
@@ -345,7 +346,7 @@ def n2dqh_freq(
 def abc2dqh_freq(
     Z_abc: np.ndarray, freqs: np.ndarray, current_dir: int, felec: float
 ) -> tuple[np.ndarray, np.ndarray]:
-    """alpha-beta-gamma to dqh coordinate transformation
+    """alpha-beta-gamma to dqh coordinate transformation.
 
     Parameters
     ----------
@@ -415,7 +416,7 @@ def dqh2n_freq(
     phase_dir: int | None = None,
     is_n_rms: bool = False,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """dqh to n phase coordinate transformation
+    """Dqh to n phase coordinate transformation.
 
     Parameters
     ----------
@@ -456,7 +457,7 @@ def dqh2n_freq(
 def dqh2abc_freq(
     Z_dqh: np.ndarray, freqs: np.ndarray, current_dir: int, felec: float
 ) -> tuple[np.ndarray, np.ndarray]:
-    """dqh to alpha-beta-gamma coordinate transformation
+    """Dqh to alpha-beta-gamma coordinate transformation.
 
     Parameters
     ----------
@@ -520,7 +521,7 @@ def dqh2abc_freq(
 
 
 def get_phase_dir_DataFreq(data_n: DataFreq) -> int:
-    """Get the phase rotating direction of input n-phase DataFreq object
+    """Get the phase rotating direction of input n-phase DataFreq object.
 
     Parameters
     ----------
@@ -546,7 +547,7 @@ def get_phase_dir_DataFreq(data_n: DataFreq) -> int:
 
 
 def get_phase_dir_freq(Z_n: np.ndarray, current_dir: int) -> int:
-    """Get the phase rotating direction of input n-phase quantity by looking at phase of maximum component
+    """Get the phase rotating direction of input n-phase quantity by looking at phase of maximum component.
 
     Parameters
     ----------
@@ -556,7 +557,7 @@ def get_phase_dir_freq(Z_n: np.ndarray, current_dir: int) -> int:
         direction of current waveform: +/-1 (-1 clockwise) to enforce
 
     Returns
-    ----------
+    -------
     phase_dir : int
         rotating direction of phases +/-1
     """
@@ -574,6 +575,8 @@ def get_phase_dir_freq(Z_n: np.ndarray, current_dir: int) -> int:
         # phase_dir / current_dir has the sign of phase shift angle
         phase_dir = current_dir * int(phase_shift_sign[0])
     else:
-        raise Exception("Cannot calculate phase_dir, please put phase_dir as input")
+        raise FieldMissingError(
+            "Cannot calculate phase_dir, please put phase_dir as input"
+        )
 
     return phase_dir

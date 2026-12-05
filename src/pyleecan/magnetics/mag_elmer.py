@@ -2,29 +2,19 @@ from __future__ import annotations
 
 import os
 import subprocess
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import meshio
 from pyleecan import __version__
 from pyleecan._core.errors import FieldMissingError, NotImplementedYetError
+from pyleecan._core.lazy_modules import meshio
 from pyleecan._core.logger_context import get_logger
+from pyleecan.interfaces.elmer.utils.find_binary import find_binary
+from pyleecan.machine.dxf_import import DXFImport
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.magnetics.magnetics import Magnetics
-from pyleecan.mesh.mesh_solution import MeshSolution
-from pyleecan.mesh.mesh_vtk import MeshVTK
-from pyleecan.mesh.solution_data import SolutionData
-from pyleecan.mesh.solution_vector import SolutionVector
-from pyleecan.output.out_mag_elmer import OutMagElmer
-from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.scidatatool.norm_ref import NormRef
-from pyleecan.scidatatool.vector_field import VectorField
-from pyleecan.machine.dxf_import import DXFImport
-from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,
@@ -62,6 +52,16 @@ from pyleecan.machine.utils.labels import (
     get_obj_from_label,
     short_label,
 )
+from pyleecan.magnetics.magnetics import Magnetics
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.mesh_vtk import MeshVTK
+from pyleecan.mesh.solution_data import SolutionData
+from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.output.out_mag_elmer import OutMagElmer
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.norm_ref import NormRef
+from pyleecan.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output
@@ -69,15 +69,19 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data_nd import DataND
 
 
+ElmerSolutionLabel = Literal["B", "A", "H", "J"]
+"""Labels of the solutions of the mesh given by Elmer (``MagElmer.SOLUTIONS``)"""
+
+
 class MagElmer(Magnetics):
-    """Magnetic module: Finite Element model with Elmer
+    """Magnetic module: Finite Element model with Elmer.
 
     Attributes
     ----------
     Kmesh_fineness : float, default 1
-        global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)
+        Global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)
     Kgeo_fineness : float, default 1
-        global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)
+        Global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)
     file_name : str, default ""
         Name of the file to save the Elmer model
     FEA_dict : dict, default {}
@@ -96,66 +100,37 @@ class MagElmer(Magnetics):
         To import an existing simulation file
     nb_worker : int, default 1
         To run Elmer in parallel (the parallelization is on the time loop)
+    solution_list : list of {'B', 'A', 'H', 'J'}, default ['B', 'A', 'H', 'J']
+        Labels of the solutions kept in the mesh solution (``is_get_mesh`` and ``is_save_FEA``), among the ones Elmer gives (``MagElmer.SOLUTIONS``, values of the elements)
     """
 
-    Kmesh_fineness: float = 1
-    """global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)"""
-    Kgeo_fineness: float = 1
-    """global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)"""
-    file_name: str = ""
-    """Name of the file to save the Elmer model"""
-    FEA_dict: dict[str, Any] = Field(default_factory=dict)
-    """To enforce user-defined values for Elmer main parameters"""
-    is_get_mesh: bool = False
-    """To save FEA mesh for latter post-procesing"""
-    is_save_FEA: bool = False
-    """To save FEA mesh and solution in a file"""
-    transform_list: list[Any] = Field(default_factory=list)
-    """List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)"""
-    rotor_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
-    stator_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
-    import_file: str = ""
-    """To import an existing simulation file"""
-    nb_worker: int = 1
-    """To run Elmer in parallel (the parallelization is on the time loop)"""
+    SOLUTIONS: ClassVar[dict[ElmerSolutionLabel, tuple[str, str, str]]] = {
+        "B": ("Magnetic Flux Density B", "T", "magnetic flux density e"),
+        "A": ("Magnetic Vector Potential A", "Wb", "magnetic vector potential e"),
+        "H": ("Magnetic Field H", "A/m", "magnetic field strength e"),
+        "J": ("Current Density J", "A/mm2", "current density e"),
+    }
+    """Solutions of the mesh given by Elmer (``solution_list``), label: name, unit, key of the Elmer results (values
+    of the elements)"""
 
-    @staticmethod
-    def _get_BP_dict():
-        """Build the mapping of Pyleecan labels to magnetic Elmer boundaries."""
-        rotor_label = ROTOR_LAB + "-0_"
-        stator_label = STATOR_LAB + "-0_"
-        return {
-            AS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
-            AS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            SBS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
-            SBS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            SBR_B_LAB: "SB_ROTOR_BOUNDARY",
-            rotor_label + YSR_LAB: "MASTER_ROTOR_BOUNDARY",
-            rotor_label + YSL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            stator_label + YSR_LAB: "MASTER_STATOR_BOUNDARY",
-            stator_label + YSL_LAB: "SLAVE_STATOR_BOUNDARY",
-            SHAFTSR_LAB: "MASTER_ROTOR_BOUNDARY",
-            SHAFTSL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            AS_TR_LAB: "MASTER_STATOR_BOUNDARY",
-            AS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
-            AR_T_LAB: "AIRGAP_ARC_BOUNDARY",
-            SBS_TR_LAB: "MASTER_STATOR_BOUNDARY",
-            SBS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
-            SBR_T_LAB: "SB_STATOR_BOUNDARY",
-            AIRBOX_SR_LAB: "MASTER_STATOR_BOUNDARY",
-            AIRBOX_SL_LAB: "SLAVE_STATOR_BOUNDARY",
-            AIRBOX_R_LAB: "VP0_BOUNDARY",
-        }
+    Kmesh_fineness: float = 1
+    Kgeo_fineness: float = 1
+    file_name: str = ""
+    FEA_dict: dict[str, Any] = Field(default_factory=dict)
+    is_get_mesh: bool = False
+    is_save_FEA: bool = False
+    transform_list: list[Any] = Field(default_factory=list)
+    rotor_dxf: DXFImport | None = None
+    stator_dxf: DXFImport | None = None
+    import_file: str = ""
+    nb_worker: int = 1
+    solution_list: list[ElmerSolutionLabel] = Field(default=["B", "A", "H", "J"])
 
     def gen_elmer_mesh(self, output: Output) -> bool:
-        """Call ElmerGrid process to convert mesh from Gmsh format to Elmer's compatible
+        """Call ElmerGrid process to convert mesh from Gmsh format to Elmer's compatible.
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output : Output
             an Output object (to update)
 
@@ -200,8 +175,6 @@ class MagElmer(Magnetics):
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output: Output
             An Output object
 
@@ -231,113 +204,48 @@ class MagElmer(Magnetics):
         )
 
         Indices = Data1D(name="indice", values=indices, is_components=True)
-        # store_dict = {
-        #     "magnetic vector potential": {
-        #         "name": "Magnetic Vector Potential A",
-        #         "unit": "Wb",
-        #         "symbol": "A",
-        #         "norm": 1,
-        #     },
-        #     "magnetic flux density": {
-        #         "name": "Magnetic Flux Density B",
-        #         "unit": "T",
-        #         "symbol": "B",
-        #         "norm": 1,
-        #     },
-        #     "magnetic field strength": {
-        #         "name": "Magnetic Field H",
-        #         "unit": "A/m",
-        #         "symbol": "H",
-        #         "norm": 1,
-        #     },
-        #     "current density": {
-        #         "name": "Current Density J",
-        #         "unit": "A/mm2",
-        #         "symbol": "J",
-        #         "norm": 1,
-        #     }
-        # }
-        store_dict: dict[str, dict[str, Any]] = {
-            "magnetic flux density e": {
-                "name": "Magnetic Flux Density B",
-                "unit": "T",
-                "symbol": "B",
-                "norm": 1,
-            },
-            "magnetic vector potential e": {
-                "name": "Magnetic Vector Potential A",
-                "unit": "Wb",
-                "symbol": "A",
-                "norm": 1,
-            },
-            "magnetic field strength e": {
-                "name": "Magnetic Field H",
-                "unit": "A/m",
-                "symbol": "H",
-                "norm": 1,
-            },
-            "current density e": {
-                "name": "Current Density J",
-                "unit": "A/mm2",
-                "symbol": "J",
-                "norm": 1,
-            },
-        }
         comp_ext = ["x", "y", "z"]
         sol_dict: dict[str, Any] = {}
-        # for key, value in pt_data.items():
-        for key, value in cell_data.items():
-            if key in store_dict:
-                # siz = value.shape[1]
-                siz = value[0].shape[1]
-                if siz > 3:
-                    print("Some Message")
-                    siz = 3
-                components = []
-                comp_name = []
-                values = np.append(value[0], value[1], axis=0)
-                for i in range(siz):
-                    if siz == 1:
-                        ext = ""
-                    else:
-                        ext = comp_ext[i]
+        # The solutions of solution_list (values of the elements)
+        for label in self.solution_list:
+            name, unit, key = self.SOLUTIONS[label]
+            if key not in cell_data:
+                raise ValueError(
+                    f"MagElmer: no '{key}' in the Elmer results {result_filename} (label {label} of solution_list)"
+                )
+            value = cell_data[key]
+            siz = value[0].shape[1]
+            if siz > 3:
+                get_logger(self).warning(
+                    f"MagElmer: {label} has {siz} components, only the first 3 are kept"
+                )
+                siz = 3
+            components = []
+            comp_name = []
+            values = np.append(value[0], value[1], axis=0)
+            for i in range(siz):
+                ext = "" if siz == 1 else comp_ext[i]
+                data = DataTime(
+                    name=name + ext,
+                    unit=unit,
+                    symbol=label + ext,
+                    axes=[Indices],
+                    values=values[:, i],
+                    normalizations={"ref": NormRef(ref=1)},
+                )
+                components.append(data)
+                comp_name.append("comp_" + ext)
 
-                    data = DataTime(
-                        name=store_dict[key]["name"] + ext,
-                        unit=store_dict[key]["unit"],
-                        symbol=store_dict[key]["symbol"] + ext,
-                        axes=[Indices],
-                        # values=value[:, i],
-                        values=values[:, i],
-                        normalizations={"ref": NormRef(ref=store_dict[key]["norm"])},
-                    )
-
-                    components.append(data)
-                    comp_name.append("comp_" + ext)
-
-                if siz == 1:
-                    field = components[0]
-                    sol_dict[store_dict[key]["symbol"]] = SolutionData(
-                        field=field,
-                        # type_element="point",
-                        type_element="triangle",
-                        label=store_dict[key]["symbol"],
-                    )
-                else:
-                    comps: dict[str, DataND] = {}
-                    for i in range(siz):
-                        comps[comp_name[i]] = components[i]
-                    field = VectorField(
-                        name=store_dict[key]["name"],
-                        symbol=store_dict[key]["symbol"],
-                        components=comps,
-                    )
-                    sol_dict[store_dict[key]["symbol"]] = SolutionVector(
-                        field=field,
-                        # type_element="point",
-                        type_element="triangle",
-                        label=store_dict[key]["symbol"],
-                    )
+            if siz == 1:
+                sol_dict[label] = SolutionData(
+                    field=components[0], type_element="triangle", label=label
+                )
+            else:
+                comps: dict[str, DataND] = dict(zip(comp_name, components, strict=True))
+                field = VectorField(name=name, symbol=label, components=comps)
+                sol_dict[label] = SolutionVector(
+                    field=field, type_element="triangle", label=label
+                )
 
         meshsol.solution_dict = sol_dict
         output.mag.meshsolution = meshsol
@@ -345,16 +253,14 @@ class MagElmer(Magnetics):
         return True
 
     def get_path_save(self, output: Output) -> str:
-        """Return the path to save the Elmer simulation
+        """Return the path to save the Elmer simulation.
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output : Output
             an Output object
 
-            Returns
+        Returns
         -------
         save_path: str
             Path to save the Elmer simulation
@@ -369,16 +275,14 @@ class MagElmer(Magnetics):
         return save_dir
 
     def get_path_save_fea(self, output: Output) -> str:
-        """Return the path to save the Elmer simulation
+        """Return the path to save the Elmer simulation.
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output : Output
             an Output object
 
-            Returns
+        Returns
         -------
         save_path: str
             Path to save the .fem file
@@ -413,12 +317,10 @@ class MagElmer(Magnetics):
     ):
         """
         Solve Elmer model to calculate airgap flux density, torque instantaneous/average/ripple values,
-        flux induced in stator windings and flux density, field and permeability maps
+        flux induced in stator windings and flux density, field and permeability maps.
 
         Parameters
         ----------
-        self: MagElmer
-            A MagElmer object
         output: Output
             An Output object
         sym: int
@@ -472,19 +374,23 @@ class MagElmer(Magnetics):
 
         # TO-DO: Time vector must be greater than one
         timesize_str = np.array2string(
-            np.diff(time), separator=" ", formatter={"float_kind": lambda x: "%.2e" % x}
+            np.diff(time),
+            separator=" ",
+            formatter={"float_kind": lambda x: format(x, ".2e")},
         )
         time = np.append(time, time[1] + time[-1])
         timesize_str = np.array2string(
-            np.diff(time), separator=" ", formatter={"float_kind": lambda x: "%.2e" % x}
+            np.diff(time),
+            separator=" ",
+            formatter={"float_kind": lambda x: format(x, ".2e")},
         )
         timelen = len(time) - 1
         ones_str = np.array2string(
-            np.ones(timelen), separator=" ", formatter={"int": lambda x: "%d" % x}
+            np.ones(timelen), separator=" ", formatter={"int": lambda x: format(x, "d")}
         )
         timeinterval_str = ones_str.replace(".", "")
 
-        with open(mesh_names_file, "rt") as f:
+        with open(mesh_names_file, encoding="locale") as f:
             for line in f:
                 fields = line.strip().split()
                 if fields[0] == "$":
@@ -503,7 +409,7 @@ class MagElmer(Magnetics):
                             "tg": None,
                         }
 
-        with open(rotor_mat_file, "wt") as ro:
+        with open(rotor_mat_file, "w", encoding="locale") as ro:
             ro.write(f"! File Generated by pyleecan v{__version__}\n")
             ro.write(
                 f"! Material Name: {machine.rotor.mat_type.name}\n"
@@ -517,7 +423,7 @@ class MagElmer(Magnetics):
             )
             ro.write("End\n")
 
-        with open(stator_mat_file, "wt") as ro:
+        with open(stator_mat_file, "w", encoding="locale") as ro:
             ro.write(f"! File Generated by pyleecan v{__version__}\n")
             ro.write(
                 f"! Material Name: {machine.stator.mat_type.name}\n"
@@ -539,7 +445,7 @@ class MagElmer(Magnetics):
         surf_wind = machine.stator.slot.comp_surface_active(lam=machine.stator)
         ror = machine.rotor.comp_radius_mec()
         sir = machine.stator.comp_radius_mec()
-        with open(elmer_sim_file, "wt") as fo:
+        with open(elmer_sim_file, "w", encoding="locale") as fo:
             fo.write(f"! File Generated by pyleecan v{__version__}\n")
             fo.write(f"$ WM = 2*pi*{Speed}/60        ! Mechanical Frequency [rad/s]\n")
             fo.write(f"$ PP = {pp}                ! Pole pairs\n")
@@ -566,13 +472,6 @@ class MagElmer(Magnetics):
             Ncond_Bminus = 1
             Ncond_Cplus = 1
             Ncond_Cminus = 1
-            Ncond_Dplus = 1
-            Ncond_Dminus = 1
-            Ncond_Eplus = 1
-            Ncond_Eminus = 1
-            Ncond_Fplus = 1
-            Ncond_Fminus = 1
-            Npcp = machine.stator.winding.Npcp
             for surf in surf_list:
                 label = short_label(surf.label)
                 label_dict = decode_label(label)
@@ -681,22 +580,16 @@ class MagElmer(Magnetics):
                             Ncond_Cminus = abs(Ncond)
                         elif q_id == 3 and s == 1:
                             bodies[label]["bf"] = 8
-                            Ncond_Dplus = abs(Ncond)
                         elif q_id == 3 and s == -1:
                             bodies[label]["bf"] = 9
-                            Ncond_Dminus = abs(Ncond)
                         elif q_id == 4 and s == 1:
                             bodies[label]["bf"] = 10
-                            Ncond_Eplus = abs(Ncond)
                         elif q_id == 4 and s == -1:
                             bodies[label]["bf"] = 11
-                            Ncond_Eminus = abs(Ncond)
                         elif q_id == 5 and s == 1:
                             bodies[label]["bf"] = 12
-                            Ncond_Fplus = abs(Ncond)
                         elif q_id == 5 and s == -1:
                             bodies[label]["bf"] = 13
-                            Ncond_Fminus = abs(Ncond)
                         else:
                             pass
                 elif (
@@ -754,9 +647,6 @@ class MagElmer(Magnetics):
             current_angle = 0 - pp * degrees_step * skip_steps
             angle_shift = self.angle_rotor_shift - self.angle_stator_shift
             rotor_init_pos = machine.comp_angle_rotor_initial() + angle_shift
-            rotor_d_axis = (
-                machine.rotor.comp_angle_d_axis(machine=machine) * 180.0 / np.pi
-            )
             Ncond = 1  # Fixed for Now
             Cp = 1  # Fixed for Now
             qs = len(machine.stator.get_name_phase())
@@ -913,13 +803,11 @@ class MagElmer(Magnetics):
                     )
                 else:
                     fo.write(
-                        "\nMaterial {0}\n"
-                        '\tName = "PM_{1}"\n'
-                        "\tRelative Permeability = {2}\n"
-                        "\tElectric Conductivity = {4}\n"
-                        "End\n".format(
-                            mat_number, m, magnet_permeability, round(conductivity_m, 2)
-                        )
+                        f"\nMaterial {mat_number}\n"
+                        f'\tName = "PM_{m}"\n'
+                        f"\tRelative Permeability = {magnet_permeability}\n"
+                        f"\tElectric Conductivity = {round(conductivity_m, 2)}\n"
+                        "End\n"
                     )
 
             fo.write("\n!--- BODY FORCES ---\n")
@@ -1140,22 +1028,22 @@ class MagElmer(Magnetics):
             fo.write(f"\tNonlinear System Newton After Iterations = {5}\n")
             fo.write(f"\tNonlinear System Relaxation Factor = {0.9}\n")
             fo.write(
-                "\tNonlinear System Convergence Without Constraints = {0}\n".format(
+                "\tNonlinear System Convergence Without Constraints = {}\n".format(
                     "Logical True"
                 )
             )
-            fo.write("\tExport Lagrange Multiplier = {0}\n".format("Logical True"))
+            fo.write("\tExport Lagrange Multiplier = {}\n".format("Logical True"))
             fo.write(
-                "\tLinear System Abort Not Converged = {0}\n".format("Logical False")
+                "\tLinear System Abort Not Converged = {}\n".format("Logical False")
             )
-            fo.write("\tLinear System Solver = {0}\n".format("Direct"))
-            fo.write("\tLinear System Direct Method = {0}\n".format("umfpack"))
-            fo.write("\tOptimize Bandwidth = {0}\n".format("Logical True"))
-            fo.write("\tLinear System Preconditioning =  {0}\n".format("ILU2"))
+            fo.write("\tLinear System Solver = {}\n".format("Direct"))
+            fo.write("\tLinear System Direct Method = {}\n".format("umfpack"))
+            fo.write("\tOptimize Bandwidth = {}\n".format("Logical True"))
+            fo.write("\tLinear System Preconditioning =  {}\n".format("ILU2"))
             fo.write(f"\tLinear System Max Iterations =  {5000}\n")
             fo.write(f"\tLinear System Residual Output =  {20}\n")
             fo.write(f"\tLinear System Convergence Tolerance =  {1e-7}\n")
-            fo.write("\tMortar BCs Additive =  {0}\n".format("Logical True"))
+            fo.write("\tMortar BCs Additive =  {}\n".format("Logical True"))
             fo.write("End\n")
 
             fo.write(
@@ -1185,7 +1073,7 @@ class MagElmer(Magnetics):
                 "\nSolver 4\n"
                 "\tExec Solver = After Timestep\n"
                 '\tProcedure = "ResultOutputSolve" "ResultOutputSolver"\n'
-                '\tOutput File Name = "{0}"\n'
+                '\tOutput File Name = "{}"\n'
                 "\tVtu Format = True\n"
                 "\tBinary Output = True\n"
                 "\tSingle Precision = True\n"
@@ -1198,7 +1086,7 @@ class MagElmer(Magnetics):
                 "\nSolver 5\n"
                 "\tExec Solver = After Timestep\n"
                 "\tEquation = SaveLine\n"
-                '\tFilename = "{0}"\n'
+                '\tFilename = "{}"\n'
                 '\tProcedure = "SaveData" "SaveLine"\n'
                 "\tVariable 1 = Magnetic Flux Density 1\n"
                 "\tVariable 2 = Magnetic Flux Density 2\n"
@@ -1212,7 +1100,7 @@ class MagElmer(Magnetics):
             fo.write(
                 "\nSolver 6\n"
                 "\tExec Solver = After Timestep\n"
-                '\tFilename = "{0}"\n'
+                '\tFilename = "{}"\n'
                 '\tProcedure = "SaveData" "SaveScalars"\n'
                 "\tShow Norm Index = 1\n"
                 "End\n".format("scalars.dat")
@@ -1335,7 +1223,7 @@ class MagElmer(Magnetics):
 
         # Loading parameters for readibility
         L1 = output.simu.machine.stator.comp_length()
-        save_path = self.get_path_save(output)
+        self.get_path_save(output)
 
         scalars_file = os.path.join(elmermesh_folder, "scalars.dat")
         ecp, mfe, agt, iv, im, tq = np.loadtxt(
@@ -1402,12 +1290,10 @@ class MagElmer(Magnetics):
     def solve_slice(
         self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
     ):
-        """Build and solve Elmer model to calculate and store magnetic quantities
+        """Build and solve Elmer model to calculate and store magnetic quantities.
 
         Parameters
         ----------
-        self : MagElmer
-            a MagElmer object
         output : Output
             an Output object
         axes_dict: {Data}
@@ -1482,7 +1368,7 @@ class MagElmer(Magnetics):
 
         # post process GMSH mesh with ElmerGrid
         if not self.gen_elmer_mesh(output):
-            print("Something went wrong!")
+            get_logger(self).error("ElmerGrid could not convert the mesh of GMSH")
 
         # elmermesh_folder = self.get_path_save_fea(output)
         # cmd_elmergrid = [
@@ -1525,3 +1411,31 @@ class MagElmer(Magnetics):
         # TODO store other Elmer outputs in out_dict
 
         return out_dict
+
+    @staticmethod
+    def _get_BP_dict():
+        """Build the mapping of Pyleecan labels to magnetic Elmer boundaries."""
+        rotor_label = ROTOR_LAB + "-0_"
+        stator_label = STATOR_LAB + "-0_"
+        return {
+            AS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
+            AS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            SBS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
+            SBS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            SBR_B_LAB: "SB_ROTOR_BOUNDARY",
+            rotor_label + YSR_LAB: "MASTER_ROTOR_BOUNDARY",
+            rotor_label + YSL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            stator_label + YSR_LAB: "MASTER_STATOR_BOUNDARY",
+            stator_label + YSL_LAB: "SLAVE_STATOR_BOUNDARY",
+            SHAFTSR_LAB: "MASTER_ROTOR_BOUNDARY",
+            SHAFTSL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            AS_TR_LAB: "MASTER_STATOR_BOUNDARY",
+            AS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
+            AR_T_LAB: "AIRGAP_ARC_BOUNDARY",
+            SBS_TR_LAB: "MASTER_STATOR_BOUNDARY",
+            SBS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
+            SBR_T_LAB: "SB_STATOR_BOUNDARY",
+            AIRBOX_SR_LAB: "MASTER_STATOR_BOUNDARY",
+            AIRBOX_SL_LAB: "SLAVE_STATOR_BOUNDARY",
+            AIRBOX_R_LAB: "VP0_BOUNDARY",
+        }

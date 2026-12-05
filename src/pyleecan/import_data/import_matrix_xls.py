@@ -6,14 +6,15 @@ from typing import Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import pd
 from pyleecan._core.errors import XlsFileError
-from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan._core.functions import resolve_wildcard_path
+from pyleecan._core.lazy_modules import pd
+from pyleecan._core.optional_module import check_module
+from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportMatrixXls(ImportMatrix):
-    """Import the data from an xls file
+    """Import the data from an xls file.
 
     Attributes
     ----------
@@ -24,7 +25,7 @@ class ImportMatrixXls(ImportMatrix):
     skiprows : int, default 0, minimum 0
         To skip some rows in the file (header)
     usecols : str or None, default None
-        list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")
+        List of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")
     axes_colrows : dict or None, default None
         To read axes in first line/column
     is_allsheets : bool, default False
@@ -32,27 +33,16 @@ class ImportMatrixXls(ImportMatrix):
     """
 
     file_path: str = ""
-    """Path of the file to load"""
     sheet: str = ""
-    """Name of the sheet to load"""
     skiprows: int = Field(default=0, ge=0)
-    """To skip some rows in the file (header)"""
     usecols: str | None = None
-    """list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")"""
     axes_colrows: dict[str, Any] | None = None
-    """To read axes in first line/column"""
     is_allsheets: bool = False
-    """To read all sheets in a 3D matrix"""
 
     def get_data(  # ty: ignore[invalid-method-override]
         self,
     ) -> np.ndarray | tuple[np.ndarray, dict]:
-        """Return the object's matrix
-
-        Parameters
-        ----------
-        self : ImportMatrixXls
-            an ImportMatrixXls object
+        """Return the object's matrix.
 
         Returns
         -------
@@ -63,6 +53,9 @@ class ImportMatrixXls(ImportMatrix):
         file_path = resolve_wildcard_path(self.file_path)
         if not os.path.isfile(file_path):
             raise XlsFileError("ERROR: The xls file doesn't exist " + self.file_path)
+        # The reader of pandas: xlrd for the .xls files, openpyxl for the others
+        reader = "xlrd" if file_path.lower().endswith(".xls") else "openpyxl"
+        check_module(reader, "excel")
         if self.usecols == "":
             self.usecols = None
 
@@ -103,7 +96,7 @@ class ImportMatrixXls(ImportMatrix):
                                 axes_dict[axis] = values[:, 0]
                             values = values[:, 1:]
                         else:
-                            raise Exception(
+                            raise ValueError(
                                 "ERROR: axes_colrows should contain either '1' or 'A'"
                             )
 
@@ -152,7 +145,7 @@ class ImportMatrixXls(ImportMatrix):
                             axes_dict[axis] = values[:, 0]
                         values = values[:, 1:]
                     else:
-                        raise Exception(
+                        raise ValueError(
                             "ERROR: axes_colrows should contain either '1' or 'A'"
                         )
             else:

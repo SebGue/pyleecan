@@ -1,12 +1,10 @@
-# -*- coding: utf-8 -*-
 
 import pytest
+from numpy import angle, pi
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m15 import SlotM15
-from numpy import pi, exp, sqrt, arcsin, angle
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import ParentMissingError
+from pyleecan.slot.slot_m15 import SlotM15
 
 mm = 1e-3
 
@@ -83,12 +81,12 @@ Mag15_test.append(
 DELTA = 1e-4
 
 
-class Test_Magnet_Type_15_meth(object):
-    """unittest for MagnetType15 methods"""
+class Test_Magnet_Type_15_meth:
+    """Unittest for MagnetType15 methods."""
 
     @pytest.mark.parametrize("test_dict", Mag15_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -104,7 +102,7 @@ class Test_Magnet_Type_15_meth(object):
 
     @pytest.mark.parametrize("test_dict", Mag15_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the active surface is correct"""
+        """Check that the computation of the active surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -120,7 +118,7 @@ class Test_Magnet_Type_15_meth(object):
 
     @pytest.mark.parametrize("test_dict", Mag15_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -136,7 +134,7 @@ class Test_Magnet_Type_15_meth(object):
 
     @pytest.mark.parametrize("test_dict", Mag15_test)
     def test_comp_height_active(self, test_dict):
-        """Check that the computation of the active height is correct"""
+        """Check that the computation of the active height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height_active(lam=test_obj)
 
@@ -152,18 +150,17 @@ class Test_Magnet_Type_15_meth(object):
 
     @pytest.mark.parametrize("test_dict", Mag15_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle is correct"""
+        """Check that the computation of the average opening angle is correct."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == pytest.approx(test_dict["Ao"], rel=DELTA)
         # Check that the analytical method returns the same result as the numerical one
         b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
-        msg = "Return " + str(a) + " expected " + str(b)
         assert a == pytest.approx(b, rel=DELTA)
 
     @pytest.mark.parametrize("test_dict", Mag15_test)
     def test_comp_width_opening(self, test_dict):
-        """Check that the computation of the average opening width is correct"""
+        """Check that the computation of the average opening width is correct."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_width_opening(lam=test_obj)
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
@@ -171,14 +168,14 @@ class Test_Magnet_Type_15_meth(object):
 
     @pytest.mark.parametrize("test_dict", Mag15_test)
     def test_comp_mec_radius(self, test_dict):
-        """Check that the computation of the mechanical radius is correct"""
+        """Check that the computation of the mechanical radius is correct."""
         test_obj = test_dict["test_obj"]
         a = test_obj.comp_radius_mec()
         assert a == pytest.approx(test_dict["Rmec"], rel=DELTA)
 
     @pytest.mark.parametrize("test_dict", Mag15_test)
     def test_comp_point_coordinate(self, test_dict):
-        """Check that the point coordinates are correct"""
+        """Check that the point coordinates are correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
         Z1 = point_dict["Z1"]

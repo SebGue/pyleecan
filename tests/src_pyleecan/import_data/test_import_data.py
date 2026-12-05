@@ -1,17 +1,16 @@
-# -*- coding: utf-8 -*-
 
-from numpy import array, array_equal, linspace, pi, sqrt, transpose
+import pytest
+from numpy import array, linspace, pi, sqrt, transpose
 from numpy.random import uniform
 from numpy.testing import assert_array_almost_equal
 
+from pyleecan._core.errors import GenSinDimError, GenSinEmptyError, GenSinTransposeError
 from pyleecan.import_data.import_gen_matrix_sin import ImportGenMatrixSin
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_gen_vect_sin import ImportGenVectSin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
-from pyleecan._core.errors import GenSinDimError, GenSinEmptyError, GenSinTransposeError
 from tests.src_pyleecan.import_data import test_file
-import pytest
 
 ImportMatrix_test = list()
 mat = uniform(0, 1, (4, 4))
@@ -171,18 +170,18 @@ ImportMatrix_test.append(
 )
 
 
-class Test_Import_test(object):
-    """unittest for Import object methods"""
+class Test_Import_test:
+    """Unittest for Import object methods."""
 
     @pytest.mark.parametrize("test_dict", ImportMatrix_test)
     def test_ImportMatrix(self, test_dict):
-        """Check that the import of a Matrix is correct"""
+        """Check that the import of a Matrix is correct."""
 
         result = test_dict["test_obj"].get_data()
         assert_array_almost_equal(test_dict["exp"], result)
 
     def test_ImportGenMatrixSin_init(self):
-        """Check that the ImportGenMatrixSin can be set by list"""
+        """Check that the ImportGenMatrixSin can be set by list."""
         f = [100, 100, 100]
         A = [1, 0.5, 2]
         Phi = linspace(0, 2 * pi, 3, endpoint=False)
@@ -211,7 +210,7 @@ class Test_Import_test(object):
         assert test_obj.sin_list[2].Tf == 2.5
 
     def test_ImportGenMatrixSin_Error(self):
-        """Check that the ImportGenMatrixSin can detect wrong input"""
+        """Check that the ImportGenMatrixSin can detect wrong input."""
         test_obj = ImportGenMatrixSin(sin_list=[], is_transpose=True)
         with pytest.raises(GenSinEmptyError):
             test_obj.get_data()

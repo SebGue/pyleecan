@@ -1,4 +1,6 @@
 __pycache__/
+__marimo__/
+*.code-workspace
 *.pyc
 .idea/
 Internal/
@@ -25,9 +27,6 @@ node_modules
 /.vscode/settings.json
 /pyleecan.egg-info/
 /.tox/
-
-# Files written at the root by the tests
-/test_*.json
 
 # Coverage
 .coverage

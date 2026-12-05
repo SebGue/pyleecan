@@ -25,17 +25,15 @@ if TYPE_CHECKING:
 
 
 class DataTime(DataND):
-    """Class for fields defined in time space"""
+    """Class for fields defined in time space."""
 
     def dqh2n(
         self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
     ) -> DataTime:
-        """dqh to n phase coordinate transformation of DataTime object
+        """Dqh to n phase coordinate transformation of DataTime object.
 
         Parameters
         ----------
-        self : DataTime
-            data object containing values over time in dqh frame
         n: int
             number of phases
         is_n_rms : boolean
@@ -50,7 +48,7 @@ class DataTime(DataND):
         """
 
         if "angle_elec" not in self.axes[0].normalizations:
-            raise Exception("Time axis should contain angle_elec normalization")
+            raise ValueError("Time axis should contain angle_elec normalization")
 
         # Get values for one time period converted in electrical angle and for all phases
         angle_elec = self.axes[0].get_values(
@@ -96,12 +94,10 @@ class DataTime(DataND):
         return data_n
 
     def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
-        """n phases to dqh equivalent coordinate transformation of DataTime object
+        """N phases to dqh equivalent coordinate transformation of DataTime object.
 
         Parameters
         ----------
-        self : DataTime
-            data object containing values over time and phase axes
         is_dqh_rms : boolean
             True to return dq currents in rms value (Pyleecan convention), False to return peak values
         phase_dir: int
@@ -120,7 +116,7 @@ class DataTime(DataND):
             phase_dir = get_phase_dir_DataTime(self)
 
         if "angle_elec" not in self.axes[0].normalizations:
-            raise Exception("Time axis should contain angle_elec normalization")
+            raise ValueError("Time axis should contain angle_elec normalization")
 
         # Get values for one time period converted in electrical angle and for all phases
         angle_elec = self.axes[0].get_values(
@@ -167,10 +163,7 @@ class DataTime(DataND):
 
     def time_to_freq(self):
         """Performs the Fourier Transform and stores the resulting field in a DataFreq object.
-        Parameters
-        ----------
-        self : DataTime
-            a DataTime object
+
         Returns
         -------
         a DataFreq object
@@ -181,7 +174,7 @@ class DataTime(DataND):
         from pyleecan.scidatatool.data_pattern import DataPattern
 
         axes_str = []
-        for i, axis in enumerate(self.axes):
+        for axis in self.axes:
             if axis.is_components:
                 axis_str = axis.name + str(list(range(len(axis.values))))
             elif axis.name == "time":
@@ -243,12 +236,12 @@ class DataTime(DataND):
 
     def to_datadual(self, datafreq: DataFreq | None = None):
         """Creates a DataDual object.
+
         Parameters
         ----------
-        self : DataTime
-            a DataTime object
         datafreq : DataFreq
             a DataFreq object
+
         Returns
         -------
         a DataDual object

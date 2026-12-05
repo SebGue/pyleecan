@@ -1,12 +1,15 @@
 """Step 14 geometry review: default edge colors of get_patches, empty SurfLine,
-missing FEMM_dict of Surface.draw_FEMM."""
+missing FEMM_dict of Surface.draw_FEMM.
+"""
 
-import mock
+from unittest import mock
+
 import numpy as np
 import pytest
 from matplotlib.colors import to_rgba
 
 from pyleecan._core.errors import CheckTypeError
+from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.circle import Circle
@@ -14,7 +17,6 @@ from pyleecan.geometry.polar_arc import PolarArc
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.surf_ring import SurfRing
 from pyleecan.geometry.trapeze import Trapeze
-from pyleecan.definitions import config_dict
 
 COLOR_DICT = config_dict["PLOT"]["COLOR_DICT"]
 
@@ -71,14 +73,14 @@ def test_discretize_npoint():
     ids=["SurfLine", "PolarArc", "Trapeze"],
 )
 def test_point_ref_required(cls, values):
-    """A surface always has a reference point: None is refused"""
+    """A surface always has a reference point: None is refused."""
     with pytest.raises(CheckTypeError):
         cls(point_ref=None, **values)
 
 
 @pytest.mark.parametrize("is_trigo", [True, False])
 def test_draw_femm_long_arc(is_trigo):
-    """Arc above 180 deg: drawn in two halves, each one selected by its middle"""
+    """Arc above 180 deg: drawn in two halves, each one selected by its middle."""
     arc = Arc1(
         begin=1,
         end=-1j if is_trigo else 1j,

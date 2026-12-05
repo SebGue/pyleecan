@@ -418,7 +418,7 @@ def test_get_data_along_derivate():
 
 
 def test_get_data_along_to_linspace():
-    """Test to_linspace method that is called in get_data_along"""
+    """Test to_linspace method that is called in get_data_along."""
     Time = Data1D(name="time", unit="s", values=np.linspace(0, 1, 100))
     Angle = Data1D(name="angle", unit="rad", values=np.array([0]))
     Phase = Data1D(
@@ -486,7 +486,7 @@ def test_get_data_along_integrate_local():
 
 @pytest.mark.parametrize("is_aper", [False, True])
 def test_integrate_local_trapezoid(is_aper):
-    """Same as the trapezoidal rule, on the axis given"""
+    """Same as the trapezoidal rule, on the axis given."""
     x = np.linspace(0, 1, 50, endpoint=False)
     values = np.vstack((np.cos(np.pi * x), np.sin(2 * np.pi * x)))
     result = integrate_local(values, x, 1, 1, is_aper, True, False)
@@ -591,7 +591,8 @@ if __name__ == "__main__":
 @pytest.mark.parametrize("phase", [0, np.pi / 2, 1])
 def test_get_data_along_antiderivate_antiperiod(phase):
     """Anti-periodic time axis (half period stored): the antiderivative is anti-periodic too,
-    without the offset of the mean over half a period nor a wrong first value (v1)"""
+    without the offset of the mean over half a period nor a wrong first value (v1).
+    """
     f = 50
     omega = 2 * np.pi * f
     Time = DataLinspace(

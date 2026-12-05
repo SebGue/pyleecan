@@ -1,25 +1,17 @@
 from os.path import join
 
-
 from numpy import array, pi, zeros
+
 from pyleecan import load_material
-from pyleecan.machine.lam_hole import LamHole
-
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-
 from pyleecan.machine.bore_lsrpm import BoreLSRPM
-
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.shaft import Shaft
+from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
 from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
-from pyleecan.machine.winding_ud import WindingUD
-
-
-from pyleecan.machine.cond_type11 import CondType11
-from pyleecan.machine.shaft import Shaft
-
-from pyleecan.definitions import DATA_DIR
 
 
 def test_LSRPM(tmp_path):
@@ -139,7 +131,6 @@ def test_LSRPM(tmp_path):
             R3=0.0165,
         )
     )
-    rotor.mat_type
     rotor.bore = BoreLSRPM(N=8, Rarc=0.0375, alpha=0)
 
     # Set shaft

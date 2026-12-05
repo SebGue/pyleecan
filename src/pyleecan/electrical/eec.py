@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
@@ -15,13 +15,12 @@ if TYPE_CHECKING:
 
     from pyleecan.machine.machine import Machine
     from pyleecan.output.output import Output
-    from pyleecan.scidatatool.data_freq import DataFreq
     from pyleecan.scidatatool.data_nd import DataND
     from pyleecan.simulation.op import OP as _OP
 
 
 class EEC(PyleecanModel):
-    """Equivalent Electrical Circuit abstract class
+    """Equivalent Electrical Circuit abstract class.
 
     Attributes
     ----------
@@ -29,10 +28,10 @@ class EEC(PyleecanModel):
         Skin effect for resistance and inductance
     OP : OP or None, default None
         Operating Point
-    Tsta : float or None, unit deg Celsius, default 20
-        Average stator temperature for operational EEC calculation
-    Trot : float or None, unit deg Celsius, default 20
-        Average rotor temperature for operational EEC calculation
+    Tsta : float, default 20
+        Average stator temperature for operational EEC calculation [deg Celsius]
+    Trot : float, default 20
+        Average rotor temperature for operational EEC calculation [deg Celsius]
     Xkr_skinS : float, default 1
         Skin effect coefficient for resistances at stator side
     Xke_skinS : float, default 1
@@ -41,68 +40,45 @@ class EEC(PyleecanModel):
         Skin effect coefficient for resistances at rotor side
     Xke_skinR : float, default 1
         Skin effect coefficient for inductances at rotor side
-    R1 : float or None, unit Ohm, default None
-        Stator phase resistance
+    R1 : float or None, default None
+        Stator phase resistance [Ohm]
     fluxlink : Magnetics or None, default None
         Magnetic model for flux linkage calculation
     """
 
     type_skin_effect: int = 1
-    """Skin effect for resistance and inductance"""
     OP: _field_type_OP | None = None
-    """Operating Point"""
-    Tsta: float | None = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average stator temperature for operational EEC calculation"""
-    Trot: float | None = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average rotor temperature for operational EEC calculation"""
+    Tsta: float = 20
+    Trot: float = 20
     Xkr_skinS: float = 1
-    """Skin effect coefficient for resistances at stator side"""
     Xke_skinS: float = 1
-    """Skin effect coefficient for inductances at stator side"""
     Xkr_skinR: float = 1
-    """Skin effect coefficient for resistances at rotor side"""
     Xke_skinR: float = 1
-    """Skin effect coefficient for inductances at rotor side"""
-    R1: float | None = Field(default=None, json_schema_extra={"unit": "Ohm"})
-    """Stator phase resistance"""
+    R1: float | None = None
     fluxlink: Magnetics | None = None
-    """Magnetic model for flux linkage calculation"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def Phid(self) -> Any: ...
-        @Phid.setter
-        def Phid(self, value: Any) -> None: ...
-
-        @property
-        def Phiq(self) -> Any: ...
-        @Phiq.setter
-        def Phiq(self, value: Any) -> None: ...
-
-        @property
-        def Phid_mag(self) -> Any: ...
-        @Phid_mag.setter
-        def Phid_mag(self, value: Any) -> None: ...
-
-        @property
-        def Phiq_mag(self) -> Any: ...
-        @Phiq_mag.setter
-        def Phiq_mag(self, value: Any) -> None: ...
+        Phid: Any = Field(init=False)
+        Phiq: Any = Field(init=False)
+        Phid_mag: Any = Field(init=False)
+        Phiq_mag: Any = Field(init=False)
 
         def clear_parameters(self, *args: Any, **kwargs: Any) -> None: ...
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("Tsta", "Trot")
+    """Fields whose None (files of v1) is their default"""
 
     def comp_fluxlinkage(
         self, machine: Machine, OP: _OP | None = None, Nt_tot=None
     ) -> tuple[np.ndarray, DataND]:
-        """Compute flux linkage using magnetic model in self.fluxlink
+        """Compute flux linkage using magnetic model in self.fluxlink.
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         machine: Machine
             a Machine object
         OP: OP
@@ -111,7 +87,7 @@ class EEC(PyleecanModel):
             Number of time steps for magnetic calculation
 
         Returns
-        ----------
+        -------
         Phi_dqh_mean: ndarray
             Flux linkage in dqh frame
         Phi_wind: DataND
@@ -151,9 +127,9 @@ class EEC(PyleecanModel):
         # Post-Process
         stator_label = machine.stator.get_label(machine=machine)
 
-        if out.mag.Phi_wind is None:
+        if not out.mag.Phi_wind:
             raise FieldMissingError(
-                "OutMag.Phi_wind is None: the simulation stored no winding flux linkage"
+                "OutMag.Phi_wind is empty: the simulation stored no winding flux linkage"
             )
         Phi_wind: Any = out.mag.Phi_wind[stator_label]
 
@@ -163,19 +139,17 @@ class EEC(PyleecanModel):
         return Phi_dqh_mean, Phi_wind
 
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
-        """Compute the electrical Joule losses
+        """Compute the electrical Joule losses.
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         machine : Machine
             a Machine object
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """
@@ -189,8 +163,6 @@ class EEC(PyleecanModel):
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -206,13 +178,11 @@ class EEC(PyleecanModel):
         T_ref: float | None = None,
         *,
         machine: Machine,
-    ) -> None:
-        """Compute the stator phase resistance for the equivalent electrical circuit
+    ) -> float:
+        """Compute and set the stator phase resistance for the equivalent electrical circuit.
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         R1_ref : float
             reference resistance
         T_ref : float
@@ -220,6 +190,10 @@ class EEC(PyleecanModel):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        R1 : float
+            Stator phase resistance [Ohm]
         """
 
         if R1_ref is None:
@@ -236,23 +210,20 @@ class EEC(PyleecanModel):
             Tfact1 = CondS.comp_temperature_effect(T_op=self.Tsta, T_ref=T_ref)
             R1_ref = R1_ref * Tfact1
         # Stator resistance
-        self.R1 = R1_ref * self.Xkr_skinS
+        self.R1 = R1 = R1_ref * self.Xkr_skinS
+        return R1
 
     def comp_skin_effect(self, *, machine: Machine) -> None:
-        """Compute the skin effect factors (update value in object)
+        """Compute the skin effect factors (update value in object).
 
         Parameters
         ----------
-        self : EEC
-            An EEC objects
         machine : Machine
             Machine of the equivalent circuit
 
         """
 
         assert self.OP is not None
-        assert self.Tsta is not None
-        assert self.Trot is not None
         CondS = machine.stator.winding.conductor
         felec = self.OP.get_felec()
 
@@ -274,15 +245,10 @@ class EEC(PyleecanModel):
         )
 
     def solve(self) -> dict:
-        """Compute the parameters dict for the equivalent electrical circuit
-
-        Parameters
-        ----------
-        self : EEC
-            an EEC object
+        """Compute the parameters dict for the equivalent electrical circuit.
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """
@@ -300,12 +266,10 @@ class EEC(PyleecanModel):
         is_filter_freqs: bool = False,
         rtol: float = 1e-6,
     ) -> dict:
-        """Stator currents of the PWM voltage, for each voltage harmonic
+        """Stator currents of the PWM voltage, for each voltage harmonic.
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         output: Output
             An Output object
         Us : DataND
@@ -327,12 +291,10 @@ class EEC(PyleecanModel):
         )
 
     def update_from_ref(self, LUT_ref: Any, *, machine: Machine) -> None:
-        """Compute and set the parameter attributes of the EEC from a reference LUT
+        """Compute and set the parameter attributes of the EEC from a reference LUT.
 
         Parameters
         ----------
-        self : EEC
-            an EEC object
         LUT_ref : LUTdq
             a LUTdq object
         machine : Machine

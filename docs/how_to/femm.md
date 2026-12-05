@@ -4,10 +4,13 @@ The magnetic model `MagFEMM` draws the machine in [FEMM](https://www.femm.info) 
 
 ## Install
 
+Pyleecan talks to FEMM with the commands of pyfemm: install it with the extra `femm` (`pip install pyleecan[femm]`,
+or `[all]`), for both versions.
+
 - **FEMM 5.0** (Windows, Linux, macOS): its installer sets `FEMM_DIR`; pyleecan also looks in `c:/femm-qt/bin`
   (Windows) and on the `PATH`. On Linux it can be built from its sources with
   `tools/femm/build_femm5_linux.sh` of the repository.
-- **FEMM 4.2** (Windows only), with `pip install pyfemm` (installed with pyleecan).
+- **FEMM 4.2** (Windows only), through its COM interface.
 
 When both are installed FEMM 5.0 is used. To choose: the environment variable `PYLEECAN_FEMM` (`4.2` or `5.0`),
 or `config_dict["MAIN"]["FEMM_VERSION"]` (`from pyleecan.definitions import config_dict`).

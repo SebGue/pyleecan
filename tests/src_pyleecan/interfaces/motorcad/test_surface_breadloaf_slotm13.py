@@ -2,8 +2,8 @@ import pytest
 from numpy import pi
 
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_m13 import SlotM13
 
 slotM13_test = list()
@@ -82,10 +82,10 @@ slotM13_test.append(
 )
 
 
-class TestComplexRuleSlotM13(object):
+class TestComplexRuleSlotM13:
     @pytest.mark.parametrize("test_dict", slotM13_test)
     def test_surface_breadloaf_slotM13(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

@@ -14,7 +14,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class DataLinspace(Data):
-    """Class for axes defined as linspaces
+    """Class for axes defined as linspaces.
 
     Attributes
     ----------
@@ -37,29 +37,19 @@ class DataLinspace(Data):
     """
 
     initial: float
-    """First value"""
     final: float | None = None
-    """Last value"""
     step: float | None = None
-    """Step"""
     number: int | None = None
-    """Number of steps"""
     include_endpoint: bool = True
-    """True if the endpoint must be included"""
     is_components: bool = False
-    """True if the axis values are strings"""
     symmetries: dict[str, Any] = Field(default_factory=dict)
-    """Dictionary of the symmetries along each axis, used to reduce storage"""
     is_overlay: bool = False
-    """True if axis must be used to overlay curves in plots"""
 
     def get_axis_periodic(self, Nper: int, is_aper: bool = False) -> DataLinspace:
         """Returns the vector 'axis' taking symmetries into account.
 
         Parameters
         ----------
-        self: DataLinspace
-            a DataLinspace object
         Nper: int
             number of periods
         is_aper: bool
@@ -95,6 +85,9 @@ class DataLinspace(Data):
                 symmetries = {}
             else:
                 symmetries = {sym: Nper}
+                if len(values_per) == 1 and N > 1:
+                    # One sample left: the step of the axis rebuilds the periods
+                    symmetries["delta"] = float(values[1] - values[0])
 
             New_axis = DataLinspace(
                 initial=self.initial,
@@ -116,7 +109,7 @@ class DataLinspace(Data):
         return New_axis
 
     def get_final_step(self) -> tuple[float, float]:
-        """Last value and step of the axis, which must have both
+        """Last value and step of the axis, which must have both.
 
         Returns
         -------
@@ -141,10 +134,9 @@ class DataLinspace(Data):
         is_smallestperiod: bool = False,
     ):
         """Returns the length of the axis taking symmetries into account.
+
         Parameters
         ----------
-        self: DataLinspace
-            a DataLinspace object
         is_oneperiod: bool
             return values on a single period
         is_antiperiod: bool
@@ -188,10 +180,7 @@ class DataLinspace(Data):
 
     def get_periodicity(self):
         """Gives periodicity of the axis.
-        Parameters
-        ----------
-        self: DataLinspace
-            a DataLinspace object
+
         Returns
         -------
         per, is_antiper
@@ -223,10 +212,9 @@ class DataLinspace(Data):
         is_full: bool = False,
     ):
         """Returns the vector 'axis' by rebuilding the linspace, symmetries and unit included.
+
         Parameters
         ----------
-        self: DataLinspace
-            a DataLinspace object
         unit: str
             requested unit
         is_oneperiod: bool
@@ -353,10 +341,7 @@ class DataLinspace(Data):
 
     def has_period(self):
         """Indicates if an axis has symmetries.
-        Parameters
-        ----------
-        self: DataLinspace
-            a DataLinspace object
+
         Returns
         -------
         Boolean

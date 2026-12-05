@@ -1,21 +1,23 @@
-from pyleecan.machine.machine_ud import MachineUD
-from pyleecan.machine.lamination import Lamination
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.machine.shaft import Shaft
-from pyleecan.machine.frame import Frame
-from pyleecan.geometry.segment import Segment
 from os.path import join
-from numpy import exp, pi
+
 import matplotlib.pyplot as plt
-from pyleecan.scidatatool.plot.figure import init_fig
+from numpy import exp, pi
+
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.machine_ud import MachineUD
+from pyleecan.machine.shaft import Shaft
 from pyleecan.machine.utils.schematics import ARROW_WIDTH, SC_FONT_SIZE
+from pyleecan.scidatatool.plot.figure import init_fig
 
 ARROW_COLOR = "r"
 
 
-class Test_plot_dimensions(object):
+class Test_plot_dimensions:
     def test_Shaft_Rotor_Stator(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Shaft_Rotor_Stator.png"
         file_path = join(tmp_path, file_name)
         # Machine definition
@@ -42,7 +44,7 @@ class Test_plot_dimensions(object):
         W = frame.Rext * 1.1
         fig = plt.gcf()
         ax = plt.gca()
-        plt.axis("equal")
+        plt.gca().set_aspect("equal", adjustable="box")
         ax.set_xlim(-W / 10, W)
         ax.set_ylim(-W / 10, W)
         ax.set_title("")
@@ -130,7 +132,7 @@ class Test_plot_dimensions(object):
         plt.close()
 
     def test_Rotor_Stator(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Rotor_Stator.png"
         file_path = join(tmp_path, file_name)
         # Machine definition
@@ -156,7 +158,7 @@ class Test_plot_dimensions(object):
         W = frame.Rext * 1.1
         fig = plt.gcf()
         ax = plt.gca()
-        plt.axis("equal")
+        plt.gca().set_aspect("equal", adjustable="box")
         ax.set_xlim(-W / 10, W)
         ax.set_ylim(-W / 10, W)
         ax.set_title("")
@@ -222,7 +224,7 @@ class Test_plot_dimensions(object):
         plt.close()
 
     def test_Stator_Rotor(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Stator_Rotor.png"
         file_path = join(tmp_path, file_name)
         # Machine definition
@@ -245,7 +247,7 @@ class Test_plot_dimensions(object):
         W = rotor.Rext * 1.1
         fig = plt.gcf()
         ax = plt.gca()
-        plt.axis("equal")
+        plt.gca().set_aspect("equal", adjustable="box")
         ax.set_xlim(-W / 10, W)
         ax.set_ylim(-W / 10, W)
         ax.set_title("")
@@ -300,7 +302,7 @@ class Test_plot_dimensions(object):
         plt.close()
 
     def test_plot_SCR_schematics(self, tmp_path):
-        """Generate the schematics for Short Circuit Ring"""
+        """Generate the schematics for Short Circuit Ring."""
         file_name = "ShortCircuitRing_schematics.png"
         file_path = join(tmp_path, file_name)
         # Plot schematics

@@ -1,18 +1,15 @@
-# -*- coding: utf-8 -*-
 
 import pytest
+from numpy import pi
 
+from pyleecan._core.errors import S54_NoneError
 from pyleecan._core.incomplete import incomplete_allowed
-from pyleecan.geometry.segment import Segment
-from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
+from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m54 import HoleM54
 from pyleecan.slot.hole import Hole
-from pyleecan._core.errors import S54_NoneError
-
-from numpy import exp, arcsin, ndarray, pi
+from pyleecan.slot.hole_m54 import HoleM54
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -27,12 +24,12 @@ HoleM54_test.append(
 )
 
 
-class Test_HoleM54_meth(object):
-    """pytest for HoleM54 methods"""
+class Test_HoleM54_meth:
+    """Pytest for HoleM54 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM54_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -48,7 +45,7 @@ class Test_HoleM54_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM54_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the radius is correct"""
+        """Check that the computation of the radius is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_radius(lam=test_obj)
 
@@ -64,19 +61,19 @@ class Test_HoleM54_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM54_test)
     def test_build_geometry(self, test_dict):
-        """Check that the surf list is correct"""
+        """Check that the surf list is correct."""
         test_obj = LamHole.from_object(test_dict["test_obj"])
         result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert len(result) == 1
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 4
-        assert type(result[0].line_list[0]) == Arc1
-        assert type(result[0].line_list[1]) == Arc3
-        assert type(result[0].line_list[2]) == Arc1
-        assert type(result[0].line_list[3]) == Arc3
+        assert type(result[0].line_list[0]) is Arc1
+        assert type(result[0].line_list[1]) is Arc3
+        assert type(result[0].line_list[2]) is Arc1
+        assert type(result[0].line_list[3]) is Arc3
 
         # is_stator to True
 
@@ -86,17 +83,17 @@ class Test_HoleM54_meth(object):
 
     @incomplete_allowed()
     def test_check(self):
-        """Check that the check function can raise error"""
+        """Check that the check function can raise error."""
         test_obj = LamHole(is_internal=True, is_stator=False, hole=list(), Rext=0.1)
         test_obj.hole = [HoleM54(Zh=8, W0=0.3, H0=30e-3, H1=10e-3, R1=None)]
-        with pytest.raises(S54_NoneError) as context:
+        with pytest.raises(S54_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM54(Zh=8, W0=0.3, H0=30e-3, H1=None, R1=60e-3)]
-        with pytest.raises(S54_NoneError) as context:
+        with pytest.raises(S54_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM54(Zh=8, W0=0.3, H0=None, H1=10e-3, R1=60e-3)]
-        with pytest.raises(S54_NoneError) as context:
+        with pytest.raises(S54_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM54(Zh=8, W0=None, H0=30e-3, H1=10e-3, R1=60e-3)]
-        with pytest.raises(S54_NoneError) as context:
+        with pytest.raises(S54_NoneError):
             test_obj.hole[0].check(lam=test_obj)

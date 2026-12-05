@@ -1,16 +1,17 @@
+import logging
 import sys
-from os.path import isdir, isfile, join
-from shutil import rmtree
 from multiprocessing import cpu_count
-import matplotlib.pyplot as plt
-from os import makedirs, listdir, remove
-from numpy import max as np_max
+from os import listdir, makedirs
+from os.path import isfile, join
+from unittest import mock
 
-from PySide6 import QtWidgets
-import mock
+import matplotlib.pyplot as plt
 import pytest
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.shaft import Shaft
+from numpy import max as np_max
+from PySide6 import QtWidgets
+
+from pyleecan._core.io.load import load_matlib
+from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
@@ -19,35 +20,29 @@ from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension
 from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
     SMachineType,
 )
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import (
-    WHoleMag,
-)
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import (
-    PHoleM50,
-)
+from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import (
     PCondType11,
 )
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import (
     PCondType12,
 )
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import (
+    PHoleM50,
+)
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import (
+    WHoleMag,
+)
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type12 import CondType12
-from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
-from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
-from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
-
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
-
-from pyleecan._core.io.load import load_matlib
-
-from pyleecan.definitions import DATA_DIR
-
-import logging
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.shaft import Shaft
 
 mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
@@ -55,12 +50,12 @@ mpl_logger.setLevel(logging.WARNING)
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestNewMachinePrius(object):
-    """Test that you can create the Toyota prius"""
+class TestNewMachinePrius:
+    """Test that you can create the Toyota prius."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test NewMachinePrius")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -68,7 +63,7 @@ class TestNewMachinePrius(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -76,11 +71,11 @@ class TestNewMachinePrius(object):
         )
 
     def build_Toyota_Prius(self, tmp_path):
-        """Create a new machine, return the folder of the results"""
+        """Create a new machine, return the folder of the results."""
         res_path = (tmp_path / "results").as_posix()
         makedirs(res_path)
         # Load data for readibility
-        self.widget.nav_step.count() == 12
+        assert self.widget.nav_step.count() == 12
 
         ################
         # 1 Machine Type
@@ -654,12 +649,12 @@ class TestNewMachinePrius(object):
         return res_path
 
     def test_Toyota_Prius(self, tmp_path):
-        """Machine set with the GUI, up to the definition of the simulation"""
+        """Machine set with the GUI, up to the definition of the simulation."""
         self.build_Toyota_Prius(tmp_path)
 
     @pytest.mark.femm
     def test_Toyota_Prius_femm(self, tmp_path):
-        """Simulation run from the GUI"""
+        """Simulation run from the GUI."""
         res_path = self.build_Toyota_Prius(tmp_path)
         assert len(listdir(res_path)) == 0
         with mock.patch("PySide6.QtWidgets.QMessageBox.information", return_value=None):

@@ -1,29 +1,27 @@
-# -*- coding: utf-8 -*-
-
-from os.path import join, isfile
-from os import remove
 
 import sys
+from os.path import isfile, join
+from unittest import mock  # for unittest of raw_input
 
-import mock  # for unittest of raw_input
+import pytest
 from PySide6 import QtWidgets
+from PySide6.QtCore import Qt
 
-from pyleecan.machine.machine_syrm import MachineSyRM
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.machine_dfim import MachineDFIM
-from pyleecan.machine.machine_scim import MachineSCIM
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.machine.machine_wrsm import MachineWRSM
-from pyleecan.machine.machine_srm import MachineSRM
-from pyleecan.machine.machine_lspm import MachineLSPM
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan._core.io.load import load_matlib
-from tests.data import TEST_DATA_DIR
 from pyleecan.definitions import DATA_DIR
-
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
     SMachineType,
 )
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_lspm import MachineLSPM
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.machine_srm import MachineSRM
+from pyleecan.machine.machine_syrm import MachineSyRM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from tests.data import TEST_DATA_DIR
 
 load_test = list()
 load_test.append({"type": "SCIM", "index": 0, "name": "SCIM_001", "p": 1, "count": 12})
@@ -42,23 +40,19 @@ load_test.append(
     {"type": "SRM", "index": 6, "name": "SRM_test_load", "p": None, "count": 11}
 )
 load_test.append({"type": "LSPM", "index": 7, "name": "LSPM_001", "p": 2, "count": 13})
-from PySide6.QtCore import Qt
 
 ENABLE_ITEM = Qt.ItemIsSelectable | Qt.ItemIsEnabled
-
-
-import pytest
 
 
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestDMachineSetup(object):
-    """Test that the widget DMachineSetup behave like it should"""
+class TestDMachineSetup:
+    """Test that the widget DMachineSetup behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestDMachineSetup")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -66,7 +60,7 @@ class TestDMachineSetup(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -75,12 +69,12 @@ class TestDMachineSetup(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     @pytest.mark.parametrize("test_dict", load_test)
     def test_load(self, test_dict):
-        """Check that you can load a machine"""
+        """Check that you can load a machine."""
 
         return_value = (
             join(join(TEST_DATA_DIR, "load_gui"), test_dict["name"] + ".json"),
@@ -95,7 +89,7 @@ class TestDMachineSetup(object):
         # To remember to update when adding a new machine type
         assert self.widget.w_step.c_type.count() == 8
         # Check load MachineType
-        assert type(self.widget.w_step) == SMachineType
+        assert type(self.widget.w_step) is SMachineType
         assert self.widget.w_step.c_type.currentIndex() == test_dict["index"]
         assert self.widget.w_step.c_type.currentText() == test_dict["type"]
         if test_dict["p"] is not None:
@@ -107,52 +101,52 @@ class TestDMachineSetup(object):
         assert self.widget.nav_step.count() == test_dict["count"]
 
     def test_set_save_machine_type(self, tmp_path):
-        """Check that the Widget allow to change the machine type and save"""
+        """Check that the Widget allow to change the machine type and save."""
         # Check that all the machine type are available
         assert self.widget.w_step.c_type.count() == 8
         # DFIM
         self.widget.w_step.c_type.setCurrentIndex(1)
         assert self.widget.w_step.c_type.currentText() == "DFIM"
-        assert type(self.widget.machine) == MachineDFIM
+        assert type(self.widget.machine) is MachineDFIM
         save_function(self.widget, tmp_path, "test_dfim_save")
         # SynRM
         self.widget.w_step.c_type.setCurrentIndex(2)
         assert self.widget.w_step.c_type.currentText() == "SynRM"
-        assert type(self.widget.machine) == MachineSyRM
+        assert type(self.widget.machine) is MachineSyRM
         save_function(self.widget, tmp_path, "test_synrm_save")
         # SIPMSM
         self.widget.w_step.c_type.setCurrentIndex(3)
         assert self.widget.w_step.c_type.currentText() == "SPMSM"
-        assert type(self.widget.machine) == MachineSIPMSM
+        assert type(self.widget.machine) is MachineSIPMSM
         save_function(self.widget, tmp_path, "test_sipmsm_save")
         # IPMSM
         self.widget.w_step.c_type.setCurrentIndex(4)
         assert self.widget.w_step.c_type.currentText() == "IPMSM"
-        assert type(self.widget.machine) == MachineIPMSM
+        assert type(self.widget.machine) is MachineIPMSM
         save_function(self.widget, tmp_path, "test_ipmsm_save")
         # WRSM
         self.widget.w_step.c_type.setCurrentIndex(5)
         assert self.widget.w_step.c_type.currentText() == "WRSM"
-        assert type(self.widget.machine) == MachineWRSM
+        assert type(self.widget.machine) is MachineWRSM
         save_function(self.widget, tmp_path, "test_wrsm_save")
         # SRM
         self.widget.w_step.c_type.setCurrentIndex(6)
         assert self.widget.w_step.c_type.currentText() == "SRM"
-        assert type(self.widget.machine) == MachineSRM
+        assert type(self.widget.machine) is MachineSRM
         save_function(self.widget, tmp_path, "test_srm_save")
         # LSPM
         self.widget.w_step.c_type.setCurrentIndex(7)
         assert self.widget.w_step.c_type.currentText() == "LSPM"
-        assert type(self.widget.machine) == MachineLSPM
+        assert type(self.widget.machine) is MachineLSPM
         save_function(self.widget, tmp_path, "test_lspm_save")
         # SCIM
         self.widget.w_step.c_type.setCurrentIndex(0)
         assert self.widget.w_step.c_type.currentText() == "SCIM"
-        assert type(self.widget.machine) == MachineSCIM
+        assert type(self.widget.machine) is MachineSCIM
 
 
 def save_function(widget, folder, file_name):
-    """Function to save a machine from the GUI"""
+    """Function to save a machine from the GUI."""
     file_path = join(folder, file_name + ".json")
 
     return_value = (file_path, "Json (*.json)")
@@ -164,5 +158,5 @@ def save_function(widget, folder, file_name):
 
     assert isfile(file_path)
     # Check that the GUI have been updated
-    assert type(widget.w_step) == SMachineType
+    assert type(widget.w_step) is SMachineType
     assert widget.w_step.le_name.text() == file_name

@@ -5,14 +5,14 @@ import pandas as pd
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.interfaces.elmer.section import Section
 from pyleecan.errors import CheckTypeError
 from pyleecan.import_data.import_data import ImportData
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.interfaces.elmer.section import Section
 from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.material.mat_electrical import MatElectrical
-from pyleecan.structural.mode import Mode
+from pyleecan.mechanics.mode import Mode
 
 
 def test_section_comment():
@@ -53,7 +53,7 @@ def test_missing_value(method, message):
 
 
 def test_import_data_field_required():
-    """The source of the data is given to the constructor"""
+    """The source of the data is given to the constructor."""
     with pytest.raises(CheckTypeError, match="field"):
         ImportData()
 
@@ -73,7 +73,7 @@ def test_find_binary_elmer():
 
 
 def test_plot_winding_many_phases():
-    """The colors of the configuration are repeated, and not changed"""
+    """The colors of the configuration are repeated, and not changed."""
     lam = load_machine("Railway_Traction").stator
     n_colors = len(lam.PHASE_COLORS)
     n_rad, n_tan = lam.winding.get_dim_wind(lam=lam)

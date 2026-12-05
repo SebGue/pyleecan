@@ -47,7 +47,7 @@ def test_light_import(use):
 
 
 def test_light_gui():
-    """The libraries of some actions of the GUI (DXF, Excel, equations)"""
+    """The libraries of some actions of the GUI (DXF, Excel, equations)."""
     code = "import pyleecan.gui.dialog.d_machine_setup.d_machine_setup\n"
     code += "import sys; print(*sys.modules)"
     result = subprocess.run(

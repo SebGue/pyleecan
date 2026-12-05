@@ -12,27 +12,24 @@ if TYPE_CHECKING:
 
 
 class EndWinding(PyleecanModel):
-    """Abstract Class of the machine's end winding
+    """Abstract Class of the machine's end winding.
 
     Attributes
     ----------
-    Lew_enforced : float, unit H, default 0, minimum 0
-        Enforced end-winding lekage inductance (None in a file: 0)
+    Lew_enforced : float, default 0, minimum 0
+        Enforced end-winding lekage inductance (None in a file: 0) [H]
     """
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("Lew_enforced",)
     """Fields whose None in a file means their default value"""
 
-    Lew_enforced: float = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
-    """Enforced end-winding lekage inductance (None in a file: 0)"""
+    Lew_enforced: float = Field(default=0, ge=0)
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
-        """Return the enforced end winding inductance
+        """Return the enforced end winding inductance.
 
         Parameters
         ----------
-        self: EndWinding
-            A EndWinding object
         winding : Winding
             Winding holding the object
         lam : Lamination
@@ -53,12 +50,11 @@ class EndWinding(PyleecanModel):
 
         Parameters
         ----------
-        self: EndWinding
-            A EndWinding object
         winding : Winding
             Winding holding the object
         lam : Lamination
             Lamination of the winding
+
         Returns
         -------
         end_wind_length : float

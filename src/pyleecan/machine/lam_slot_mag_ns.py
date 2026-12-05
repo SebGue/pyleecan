@@ -10,7 +10,6 @@ from pyleecan._core.errors import LMC_SlotTooLong
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_m import LamSlotM
 from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.slot import Slot
 from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     COND_BOUNDARY_PROP_LAB,
@@ -22,13 +21,14 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     update_RTS_index,
 )
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
 
 
 class LamSlotMagNS(LamSlotM):
-    """Lamination with Slot for Magnets with uneven north/south
+    """Lamination with Slot for Magnets with uneven north/south.
 
     Attributes
     ----------
@@ -41,11 +41,8 @@ class LamSlotMagNS(LamSlotM):
     """
 
     magnet_north: Magnet = Field(default_factory=lambda: import_class("Magnet")())
-    """North Magnet of the lamination"""
     magnet_south: Magnet = Field(default_factory=lambda: import_class("Magnet")())
-    """South Magnet of the lamination"""
     slot_south: Slot = Field(default_factory=lambda: Slot())
-    """South slot of the lamination"""
 
     def build_geometry(
         self,
@@ -56,12 +53,10 @@ class LamSlotMagNS(LamSlotM):
         machine: Machine | None = None,
         is_magnet: bool = True,
     ) -> list:
-        """Build the geometry of the LamSlotMag
+        """Build the geometry of the LamSlotMag.
 
         Parameters
         ----------
-        self : LamSlotMagNS
-            LamSlotMagNS object
         is_magnet : bool
             If True build the magnet surfaces
         sym : int
@@ -232,18 +227,14 @@ class LamSlotMagNS(LamSlotM):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
+        """Check that the Lamination object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         LMC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)
@@ -257,12 +248,7 @@ class LamSlotMagNS(LamSlotM):
             raise LMC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses (Mlam, Mmag)
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
+        """Compute the Lamination masses (Mlam, Mmag).
 
         Returns
         -------
@@ -293,12 +279,7 @@ class LamSlotMagNS(LamSlotM):
         return M_dict
 
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
-        """Compute the geometric periodicity factor of the lamination
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
+        """Compute the geometric periodicity factor of the lamination.
 
         Returns
         -------
@@ -311,12 +292,7 @@ class LamSlotMagNS(LamSlotM):
         return self.comp_periodicity_spatial()
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
+        """Compute the periodicity factor of the lamination.
 
         Returns
         -------
@@ -355,12 +331,7 @@ class LamSlotMagNS(LamSlotM):
         return per_a, is_antiper_a
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag)
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
+        """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag).
 
         Returns
         -------
@@ -381,12 +352,7 @@ class LamSlotMagNS(LamSlotM):
         return S_dict
 
     def comp_volumes(self) -> dict:
-        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag)
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
+        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag).
 
         Returns
         -------
@@ -411,12 +377,7 @@ class LamSlotMagNS(LamSlotM):
         return V_dict
 
     def get_all_mag_obj(self) -> list[Magnet]:
-        """Return all the magnet object for all the layers
-
-        Parameters
-        ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
+        """Return all the magnet object for all the layers.
 
         Returns
         -------
@@ -440,12 +401,10 @@ class LamSlotMagNS(LamSlotM):
     def get_magnet_by_label(
         self, label: str | None = None, label_dict: dict | None = None
     ) -> Magnet:
-        """Return the magnet corresponding to the label
+        """Return the magnet corresponding to the label.
 
         Parameters
         ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
         label : str
             A surface id (ex Rotor-0_Magnet_R0-T0-S0)
         label_dict : dict
@@ -459,7 +418,7 @@ class LamSlotMagNS(LamSlotM):
 
         # Decode the magnet label
         if label_dict is None and label is None:
-            raise Exception("label_dict and label can't be both at None")
+            raise ValueError("label_dict and label can't be both at None")
         if label_dict is None:
             label_dict = decode_label(label)
 
@@ -469,12 +428,10 @@ class LamSlotMagNS(LamSlotM):
             return self.magnet_south
 
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
-        """Returns an ordered description of the slot
+        """Returns an ordered description of the slot.
 
         Parameters
         ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
         sym: int
             Number of symmetry
         is_bore : bool
@@ -525,12 +482,10 @@ class LamSlotMagNS(LamSlotM):
         return slot_list
 
     def set_Lmag(self, value: float) -> None:
-        """Set the Length of the magnet
+        """Set the Length of the magnet.
 
         Parameters
         ----------
-        self : LamSlotMagNS
-            A LamSlotMagNS object
         value : float
             Value to set [m]
         """

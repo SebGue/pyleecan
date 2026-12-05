@@ -4,7 +4,6 @@
 import pytest
 
 
-
 def test_field_missing_error_raised_by_a_method():
     from pyleecan._core.errors import FieldMissingError
     from pyleecan.force.force_mt import ForceMT

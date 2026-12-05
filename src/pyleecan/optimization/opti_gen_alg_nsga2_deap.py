@@ -12,9 +12,11 @@ from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import plt
+from pyleecan._core.config.loggers import get_log_file
 from pyleecan._core.errors import OptimizationAttributeError
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.optional_module import OptionalModule
 from pyleecan.optimization.opti_design_var_interval import (
     OptiDesignVarInterval,
 )
@@ -23,10 +25,10 @@ from pyleecan.optimization.opti_gen_alg import OptiGenAlg
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.output import Output
 from pyleecan.output.xoutput import XOutput
+from pyleecan.scidatatool.plot.figure import show_fig
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.var_simu import VarSimu
-from pyleecan._core.optional_module import OptionalModule
 
 base = OptionalModule("deap.base", "optimization")
 """deap.base, imported when it is used (extra optimization)"""
@@ -36,13 +38,12 @@ tools = OptionalModule("deap.tools", "optimization")
 """deap.tools, imported when it is used (extra optimization)"""
 
 if TYPE_CHECKING:
-    from matplotlib.figure import Figure
-
     from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 
 class OptiGenAlgNsga2Deap(OptiGenAlg):
-    """Multi-objectives optimization problem with some constraints
+    """Multi-objectives optimization problem with some constraints.
 
     Attributes
     ----------
@@ -51,15 +52,12 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     """
 
     toolbox: Any = None
-    """DEAP toolbox"""
 
     def check_cstr(self, indiv: Any) -> bool:
-        """Check the number of constraints violations of the individual
+        """Check the number of constraints violations of the individual.
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
-            Global optimization problem solver
         indiv : individual
             Individual of the population
 
@@ -70,7 +68,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         """
 
         # Non valid simulation violate every constraints
-        if indiv.is_simu_valid == False:
+        if not indiv.is_simu_valid:
             indiv.cstr_viol = len(self.problem.constraint)
             return True  # To not add errors to infeasible
 
@@ -104,27 +102,25 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         return indiv.cstr_viol == 0
 
     def check_optimization_input(self) -> None:
-        """Check optimization parameters before solving the problem"""
+        """Check optimization parameters before solving the problem."""
 
         logger = get_logger(self)
 
         # Check problem existence
-        if self.problem == None:
+        if self.problem is None:
             raise OptimizationAttributeError(
                 "The problem has not been defined, please add a problem to OptiGenAlgNsga2Deap."
             )
 
         # Check population size
         if self.size_pop % 4 > 0:
-            mess = "Change population size from {} to {} to fit with the tournament selection".format(
-                self.size_pop, self.size_pop + (self.size_pop % 4)
-            )
+            mess = f"Change population size from {self.size_pop} to {self.size_pop + (self.size_pop % 4)} to fit with the tournament selection"
             self.size_pop += self.size_pop % 4
 
             logger.warning(mess)
 
         # Check the problem contains at least one design variable
-        if self.problem.obj_func == None or (
+        if self.problem.obj_func is None or (
             isinstance(self.problem.obj_func, dict) and len(self.problem.obj_func) == 0
         ):
             raise OptimizationAttributeError(
@@ -135,14 +131,10 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             for obj_func in self.problem.obj_func:
                 if not isinstance(obj_func, OptiObjective):
                     raise TypeError(
-                        "Wrong obj_func type: OptiObjective expected, got {}".format(
-                            type(obj_func).__name__
-                        )
+                        f"Wrong obj_func type: OptiObjective expected, got {type(obj_func).__name__}"
                     )
                 elif not callable(obj_func.keeper):
-                    mess = "The objective function '{}' is not callable, please define the attribute 'keeper'.".format(
-                        obj_func.name
-                    )
+                    mess = f"The objective function '{obj_func.name}' is not callable, please define the attribute 'keeper'."
                     raise OptimizationAttributeError(mess)
 
             # Check if objectives and other datakeepers have different symbol
@@ -160,7 +152,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 raise OptimizationAttributeError(mess)
 
         # Check the problem contains at least one objective function
-        if self.problem.design_var == None or (
+        if self.problem.design_var is None or (
             isinstance(self.problem.design_var, list)
             and len(self.problem.design_var) == 0
         ):
@@ -172,28 +164,22 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 if not isinstance(design_var, OptiDesignVarInterval) and not isinstance(
                     design_var, OptiDesignVarSet
                 ):
-                    mess = "The design variable '{}' is expected to be an OptiDesignVarSet or an OptiDesignVarInterval.".format(
-                        design_var.name
-                    )
+                    mess = f"The design variable '{design_var.name}' is expected to be an OptiDesignVarSet or an OptiDesignVarInterval."
                     raise OptimizationAttributeError(mess)
                 elif design_var.symbol in [None, ""]:
-                    mess = "The design variable '{}' has no symbol.".format(
-                        design_var.name
-                    )
+                    mess = f"The design variable '{design_var.name}' has no symbol."
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.get_value):
-                    mess = "OptiDesignVar '{}' get_value is not callable.".format(
-                        design_var.name
+                    mess = (
+                        f"OptiDesignVar '{design_var.name}' get_value is not callable."
                     )
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.setter):
-                    mess = "OptiDesignVar '{}' setter is not callable.".format(
-                        design_var.name
-                    )
+                    mess = f"OptiDesignVar '{design_var.name}' setter is not callable."
                     raise OptimizationAttributeError(mess)
 
         # Check constraints type
-        if self.problem.constraint != None:
+        if self.problem.constraint is not None:
             for cstr in self.problem.constraint:
                 # Check type of constraint
                 if cstr.type_const not in ["<=", "<", "==", "=", ">=", ">"]:
@@ -204,15 +190,13 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 # Check getter
                 elif not callable(cstr.keeper):
                     mess = (
-                        "The constraint '{}' function keeper is not callable.".format(
-                            cstr.name
-                        )
+                        f"The constraint '{cstr.name}' function keeper is not callable."
                     )
                     raise OptimizationAttributeError(mess)
 
     @staticmethod
     def choseDCD(indiv_1, indiv_2):
-        """Chose between two individuals
+        """Chose between two individuals.
 
         Parameters
         ----------
@@ -255,7 +239,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def create_indiv(create, output: Output, design_var_list: list):
-        """Create individual using DEAP tools
+        """Create individual using DEAP tools.
 
         Parameters
         ----------
@@ -266,8 +250,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         design_var_list : list
             Design variables
 
-        Returns:
-        --------
+        Returns
+        -------
         indiv : list
             individual
         """
@@ -304,16 +288,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         return ind
 
     def create_toolbox(self) -> None:
-        """OptiGenAlgNsga2Deap method to create DEAP toolbox
-        Parameters
-        ----------
-        self : OptiGenAlgNsga2Deap
-
-        Returns
-        -------
-        self : OptiGenAlgNsga2Deap
-            OptiGenAlgNsga2Deap with toolbox created
-        """
+        """Create the DEAP toolbox (``self.toolbox``)."""
 
         # Create toolbox
         self.toolbox = base.Toolbox()
@@ -348,13 +323,10 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         )
 
     def cross(self, indiv1, indiv2) -> bool:
-        """Perform the crossover (One crossover by default)
+        """Perform the crossover (One crossover by default).
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
-            Optimization solver
-
         indiv1 : individual
             first individual to modify
         indiv2 : individual
@@ -367,7 +339,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         """
 
         if random.random() < self.p_cross:
-            if self.crossover == None:
+            if self.crossover is None:
                 tools.cxOnePoint(indiv1, indiv2)
             else:
                 self.crossover(indiv1, indiv2)
@@ -377,11 +349,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             return False
 
     def delete_toolbox(self) -> None:
-        """OptiGenAlgNsga2Deap method to delete DEAP toolbox
-        Parameters
-        ----------
-        self : OptiGenAlgNsga2Deap
-        """
+        """OptiGenAlgNsga2Deap method to delete DEAP toolbox."""
 
         # Delete toolbox
         self.toolbox = None
@@ -392,12 +360,10 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         delattr(module, "Individual")
 
     def evaluate(self, indiv: Any) -> bool:
-        """Evaluate the individual according to the solver method
+        """Evaluate the individual according to the solver method.
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
-            optimization solver
         indiv : individual
             individual to evaluate
 
@@ -420,7 +386,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             if self.problem.preprocessing is not None:
                 self.problem.preprocessing(indiv.output.simu)
 
-            if self.problem.eval_func == None:
+            if self.problem.eval_func is None:
                 indiv.output.simu.run(output=indiv.output)
             else:
                 self.problem.eval_func(indiv.output)
@@ -432,11 +398,11 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 try:
                     fitness.append(float(obj_func.keeper(indiv.output)))
                 # Raise KeyboardInterrupt to stop optimization
-                except KeyboardInterrupt:
-                    raise KeyboardInterrupt
+                except KeyboardInterrupt as error:
+                    raise KeyboardInterrupt from error
 
                 # Except error and try to compute the error_keeper
-                except Exception as err:
+                except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                     logger.warning(
                         "Objectiv computation " + obj_func.name + " failed:" + str(err)
                     )
@@ -446,10 +412,10 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                         try:
                             fitness.append(float(obj_func.error_keeper(indiv.output)))
                         # Raise KeyboardInterrupt to stop optimization
-                        except KeyboardInterrupt:
-                            raise KeyboardInterrupt
+                        except KeyboardInterrupt as error:
+                            raise KeyboardInterrupt from error
                         # Set the fitness value as infinity
-                        except Exception as err:
+                        except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                             logger.warning(
                                 "Objectiv error computation "
                                 + obj_func.name
@@ -469,9 +435,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                             f"The DataKeeper '{datakeeper.name}' has no keeper"
                         )
                     datakeeper.result.append(datakeeper.keeper(indiv.output))
-                except KeyboardInterrupt:
-                    raise KeyboardInterrupt("Stopped by the user.")
-                except Exception as err:
+                except KeyboardInterrupt as error:
+                    raise KeyboardInterrupt("Stopped by the user.") from error
+                except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                     logger.warning(
                         "DataKeeper"
                         + datakeeper.name
@@ -483,9 +449,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                             datakeeper.result.append(
                                 datakeeper.error_keeper(indiv.output.simu)
                             )
-                        except KeyboardInterrupt:
-                            raise KeyboardInterrupt("Stopped by the user.")
-                        except Exception as err:
+                        except KeyboardInterrupt as error:
+                            raise KeyboardInterrupt("Stopped by the user.") from error
+                        except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                             logger.warning(
                                 "DataKeeper"
                                 + datakeeper.name
@@ -500,10 +466,10 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
             evaluation_failure = False  # Evaluation succeed
 
-        except KeyboardInterrupt:
-            raise KeyboardInterrupt("Stopped by the user.")
+        except KeyboardInterrupt as error:
+            raise KeyboardInterrupt("Stopped by the user.") from error
 
-        except:
+        except Exception:  # noqa: BLE001 (a simulation which fails is recorded, logged)
             # Logging
             print("The following simulation failed :", file=tb)
 
@@ -529,9 +495,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                         datakeeper.result.append(
                             datakeeper.error_keeper(indiv.output.simu)
                         )
-                    except KeyboardInterrupt:
-                        raise KeyboardInterrupt("Stopped by the user.")
-                    except Exception as err:
+                    except KeyboardInterrupt as error:
+                        raise KeyboardInterrupt("Stopped by the user.") from error
+                    except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                         logger.warning(
                             "DataKeeper"
                             + datakeeper.name
@@ -551,7 +517,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         """Mutate the individual design variables with different strategies according to the variables types :
             - interval : Polynomial Bounded mutation or user defined
             - set : Resampling the variable according to its initialization function
-            - pyleecan : Resampling the variable according to its initialization function
+            - pyleecan : Resampling the variable according to its initialization function.
 
         Parameters
         ----------
@@ -569,7 +535,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             if self.p_mutate < random.random():  # Perform mutation
                 is_mutation = True
 
-                if self.mutator == None:
+                if self.mutator is None:
                     if isinstance(
                         design_var, OptiDesignVarInterval
                     ):  # Interval variable
@@ -607,11 +573,10 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         is_show_fig: bool = True,
         save_path: str | None = None,
     ):
-        """Plot the pareto front for 2 objective functions
+        """Plot the pareto front for 2 objective functions.
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
         x_symbol : str
             symbol of the first objective function
         y_symbol: str
@@ -689,11 +654,11 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         for idx, sim in enumerate(design_var_values.tolist()):
             legend = f"Individual Nr. {indx[0][idx_non_dom[idx]]}\n"
             for ii, symbol in enumerate(design_var_symbols):
-                legend += "{:11.10}=".format(symbol)  # sim[d_var])
+                legend += f"{symbol:11.10}="  # sim[d_var])
                 if isinstance(sim[ii], float):
-                    legend += " {:3.3e}\n".format(sim[ii])
+                    legend += f" {sim[ii]:3.3e}\n"
                 else:
-                    legend += "{:>11.10}\n".format(str(sim[ii]))
+                    legend += f"{str(sim[ii]):>11.10}\n"
             legend_annot.append(legend[:-1])
         if ax is None:
             fig, ax = plt.subplots()
@@ -753,7 +718,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         annot.set_visible(False)
 
         def update_annot(ind):
-            """Update annotation"""
+            """Update annotation."""
             # Get ind position
             pos = np.asarray(sc.get_offsets())[ind["ind"][0]]
             annot.xy = (pos[0], pos[1])
@@ -787,25 +752,18 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             plt.close(fig=fig)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         if return_ax:
             return ax
         else:
-            fig.show()
+            show_fig(fig)
 
     @staticmethod
     def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:
-        """Print the progress of a generation and the design variables of a simulation"""
-        print(
-            "\r{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
-                time,
-                gen_id,
-                (simu_id + 1),
-                size_pop,
-                (simu_id) * 100 / size_pop,
-                nb_error,
-            )
+        """Print the progress of a generation and the design variables of a simulation."""
+        get_logger().info(
+            f"{time}  gen {gen_id:>5}: simu {simu_id + 1}/{size_pop} ({(simu_id) * 100 / size_pop:>5.2f}%), {nb_error:>4} errors."
         )
         msg = "Design Variables: "
         for ii in range(len(to_eval[simu_id])):
@@ -815,11 +773,11 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 + format(to_eval[simu_id][ii], ".2e")
                 + ", "
             )
-        print(msg[:-2])
+        get_logger().info(msg[:-2])
 
     @staticmethod
     def print_obj(obj_func, indiv) -> None:
-        """Print the objectives of an individual"""
+        """Print the objectives of an individual."""
         msg = "Objectives: "
         for ii in range(len(obj_func)):
             msg += (
@@ -828,15 +786,13 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 + format(indiv.fitness.values[ii], ".2e")
                 + ", "
             )
-        print(msg[:-2] + "\n")
+        get_logger().info(msg[:-2])
 
     def solve(self, xoutput=None):
-        """Method to perform NSGA-II using DEAP tools
+        """Method to perform NSGA-II using DEAP tools.
 
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
-            Solver to perform NSGA-II
         xoutput : XOutput, optional
             Object to fill with the results (None: new one)
 
@@ -854,22 +810,12 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         self.check_optimization_input()
 
         # Display information
-        try:
-            filename = getattr(get_logger(self).handlers[0], "stream").name
-            print(
-                "{} Starting optimization... \n\tLog file: {}\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
-                    datetime.now().strftime("%H:%M:%S"),
-                    filename,
-                    self.nb_gen,
-                    self.size_pop,
-                )
-            )
-        except (AttributeError, IndexError):
-            print(
-                "{} Starting optimization...\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
-                    datetime.now().strftime("%H:%M:%S"), self.nb_gen, self.size_pop
-                )
-            )
+        get_logger(self).info(
+            f"{datetime.now().strftime('%H:%M:%S')} Starting optimization...\n"
+            f"\tLog file: {get_log_file(get_logger(self)) or 'none'}\n"
+            f"\tNumber of generations: {self.nb_gen}\n"
+            f"\tPopulation size: {self.size_pop}\n"
+        )
 
         try:
             # Keep number of evalutation to create the shape
@@ -923,11 +869,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             if len(self.problem.constraint) > 0:
                 time = datetime.now().strftime("%H:%M:%S")
                 for indiv in pop:
-                    nb_infeasible += self.check_cstr(indiv) == False
-            print(
-                "\r{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.\n".format(
-                    time, 0, nb_error, nb_infeasible
-                )
+                    nb_infeasible += not self.check_cstr(indiv)
+            get_logger(self).info(
+                f"{time}  gen {0:>5}: Finished, {nb_error:>4} errors,{nb_infeasible:>4} infeasible."
             )
 
             # Add pop to XOutput
@@ -951,7 +895,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 # ngen
                 xoutput.xoutput_dict["ngen"].result.append(0)
 
-            if self.selector == None:
+            if self.selector is None:
                 pop = tools.selNSGA2(pop, self.size_pop)
             else:
                 parents = self.selector(pop, self.size_pop)
@@ -974,7 +918,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     child.fitness = deepcopy(indiv.fitness)
                     children.append(child)
 
-                for indiv1, indiv2 in zip(children[::2], children[::-2]):
+                for indiv1, indiv2 in zip(children[::2], children[::-2], strict=True):
                     # Crossover
                     is_cross = self.cross(indiv1, indiv2)
 
@@ -990,7 +934,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 # Evaluate the children
                 to_eval = []
                 for indiv in children:
-                    if indiv.fitness.valid == False:
+                    if not indiv.fitness.valid:
                         to_eval.append(indiv)
 
                 shape += len(to_eval)
@@ -1007,11 +951,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 if len(self.problem.constraint) > 0:
                     time = datetime.now().strftime("%H:%M:%S")
                     for indiv in to_eval:
-                        nb_infeasible += self.check_cstr(indiv) == False
-                print(
-                    "\r{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.\n".format(
-                        time, ngen, nb_error, nb_infeasible
-                    )
+                        nb_infeasible += not self.check_cstr(indiv)
+                get_logger(self).info(
+                    f"{time}  gen {ngen:>5}: Finished, {nb_error:>4} errors,{nb_infeasible:>4} infeasible."
                 )
 
                 # Add pop to XOutput
@@ -1037,7 +979,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     xoutput.xoutput_dict["ngen"].result.append(ngen)
 
                 # Sorting the population according to NSGA2
-                if self.selector == None:
+                if self.selector is None:
                     pop = tools.selNSGA2(pop + children, self.size_pop)
                 else:
                     pop = self.selector(pop, self.size_pop)
@@ -1093,13 +1035,13 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             return xoutput
 
         except Exception as err:
-            logger.error("{}: {}".format(type(err).__name__, err))
+            logger.error(f"{type(err).__name__}: {err}")
             raise err
 
     @staticmethod
     def tournamentDCD(pop: list, size: int) -> list:
         """Select individuals from the population with a tournament based on the domination and the crowding distance
-        This function is inspired by DEAP selTournamentDCD function at https://github.com/DEAP/deap/blob/master/deap/tools/emo.py
+        This function is inspired by DEAP selTournamentDCD function at https://github.com/DEAP/deap/blob/master/deap/tools/emo.py.
 
         Parameters
         ----------
@@ -1144,7 +1086,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def update(indiv: Any) -> None:
-        """Update the individual output after the mutation
+        """Update the individual output after the mutation.
 
         Parameters
         ----------

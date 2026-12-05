@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotMag(LamSlotM):
-    """Lamination with Slot for Magnets
+    """Lamination with Slot for Magnets.
 
     Attributes
     ----------
@@ -36,7 +36,6 @@ class LamSlotMag(LamSlotM):
     """
 
     magnet: Magnet = Field(default_factory=lambda: import_class("Magnet")())
-    """Magnet of the lamination"""
 
     def build_geometry(
         self,
@@ -47,12 +46,10 @@ class LamSlotMag(LamSlotM):
         machine: Machine | None = None,
         is_magnet: bool = True,
     ) -> list:
-        """Build the geometry of the LamSlotMag
+        """Build the geometry of the LamSlotMag.
 
         Parameters
         ----------
-        self : LamSlotMag
-            LamSlotMag object
         is_magnet : bool
             If True build the magnet surfaces
         sym : int
@@ -182,18 +179,14 @@ class LamSlotMag(LamSlotM):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
-
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
+        """Check that the Lamination object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         LMC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)
@@ -206,12 +199,7 @@ class LamSlotMag(LamSlotM):
             raise LMC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses (Mlam, Mmag)
-
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
+        """Compute the Lamination masses (Mlam, Mmag).
 
         Returns
         -------
@@ -240,12 +228,7 @@ class LamSlotMag(LamSlotM):
         return M_dict
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag)
-
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
+        """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag).
 
         Returns
         -------
@@ -262,12 +245,7 @@ class LamSlotMag(LamSlotM):
         return S_dict
 
     def comp_volumes(self) -> dict:
-        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag)
-
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
+        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag).
 
         Returns
         -------
@@ -286,12 +264,7 @@ class LamSlotMag(LamSlotM):
         return V_dict
 
     def get_all_mag_obj(self) -> list[Magnet]:
-        """Return all the magnet object for all the layers
-
-        Parameters
-        ----------
-        self : LamSlotMag
-            A LamSlotMag object
+        """Return all the magnet object for all the layers.
 
         Returns
         -------
@@ -328,12 +301,10 @@ class LamSlotMag(LamSlotM):
     def get_magnet_by_label(
         self, label: str | None = None, label_dict: dict | None = None
     ) -> Magnet:
-        """Return the magnet corresponding to the label
+        """Return the magnet corresponding to the label.
 
         Parameters
         ----------
-        self : LamSlotMag
-            A LamSlotMag object
         label : str
             A surface id (ex Rotor-0_Magnet_R0-T0-S0)
         label_dict : dict
@@ -351,7 +322,7 @@ class LamSlotMag(LamSlotM):
 
         # Decode the magnet label
         if label_dict is None and label is None:
-            raise Exception("label_dict and label can't be both at None")
+            raise ValueError("label_dict and label can't be both at None")
         if label_dict is None:
             label_dict = decode_label(label)
 
@@ -372,12 +343,10 @@ class LamSlotMag(LamSlotM):
         return self.magnet
 
     def set_Lmag(self, value: float) -> None:
-        """Set the Length of the magnet
+        """Set the Length of the magnet.
 
         Parameters
         ----------
-        self : LamSlotMag
-            A LamSlotMag object
         value : float
             Value to set [m]
         """

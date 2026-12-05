@@ -3,6 +3,17 @@
 import pytest
 
 from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import WIDGET_LIST as MAG_LIST
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import (
+    WSlotCirc,
+)
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.pw_slot14 import PWSlot14
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot16.pw_slot16 import PWSlot16
@@ -10,26 +21,14 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.pw_slot22 import PWSl
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot23.pw_slot23 import PWSlot23
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import WIDGET_LIST
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import WIDGET_LIST as MAG_LIST
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import (
-    WSlotCirc,
-)
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
+from pyleecan.gui.resources import pixmap_dict
 from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.material.material import Material
-from pyleecan.gui.resources import pixmap_dict
-from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w11_2 import SlotW11_2
 from pyleecan.slot.slot_w16 import SlotW16
-from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 INTERNAL = ("SlotW16", "SlotW60", "SlotW61", "SlotW62", "SlotW63")
 PAGES = [page for page in WIDGET_LIST if issubclass(page, SlotPage)]
@@ -181,7 +180,7 @@ def test_page(qapp, page_type, slot_type):
 
 @pytest.mark.parametrize("page_type, slot_type", CASES)
 def test_units(qapp, page_type, slot_type):
-    """The unit of the class is one of the widgets, or there is a combobox"""
+    """The unit of the class is one of the widgets, or there is a combobox."""
     page = page_type(make(slot_type), MATERIALS)
     for name in page.fields:
         unit = page.float_fields[name].edit.unit
@@ -197,7 +196,7 @@ def test_units(qapp, page_type, slot_type):
 
 
 def test_no_geometry(qapp):
-    """Design rules fulfilled, but no geometry"""
+    """Design rules fulfilled, but no geometry."""
     lam = make(SlotW16, W0=0.1, W3=0.36, H0=5e-3, H2=0.03, R1=5e-3)
     assert lam.slot.check(lam=lam) is None
     page = PWSlot16(lam)
@@ -295,7 +294,7 @@ def test_length_of_magnet(qapp):
 
 @pytest.mark.parametrize("page_type", [PMSlot10, PMSlot11])
 def test_key(qapp, page_type):
-    """The size of the magnet is the one of the key of a notch"""
+    """The size of the magnet is the one of the key of a notch."""
     lam = make(page_type.slot_type, W0=0.02, H0=2e-3)
     notch = NotchEvenDist(notch_shape=lam.slot)
     page = page_type(lam, MATERIALS, notch_obj=notch)
@@ -334,7 +333,7 @@ def test_circ(qapp):
 
 
 def test_angle_of_pole(qapp):
-    """The unit of the combobox was ignored"""
+    """The unit of the combobox was ignored."""
     lam = make(PWSlot63.slot_type)
     page = PWSlot63(lam)
     page.c_H1_unit.setCurrentIndex(1)
@@ -343,7 +342,7 @@ def test_angle_of_pole(qapp):
 
 
 def test_material_replaced(qapp):
-    """The library dialog replaces a renamed material in the machine: the draft follows"""
+    """The library dialog replaces a renamed material in the machine: the draft follows."""
     lam = make(PWSlot14.slot_type)
     lam.slot.wedge_mat = MATERIALS[LIB_KEY][0]
     page = PWSlot14(lam, MATERIALS)

@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     ParentMissingError,
     S60_InnerCheckError,
@@ -15,11 +14,11 @@ from pyleecan._core.errors import (
     S60_WindHError,
     S60_WindWError,
 )
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot import Slot
 from pyleecan.machine.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -32,7 +31,8 @@ from pyleecan.machine.utils.schematics import (
     TEXT_BOX,
     plot_quote,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -44,223 +44,44 @@ if TYPE_CHECKING:
 
 
 class SlotW60(Slot):
-    """SlotW60
+    """Slot between two salient poles with a rounded pole shoe (radius R1), a rectangular coil on each side of the pole.
 
     Attributes
     ----------
-    W1 : float, unit m, default 0.02, minimum 0
-        Pole top width
-    W2 : float, unit m, default 0.03, minimum 0
-        Pole bottom width
-    H1 : float, unit m, default 0.05, minimum 0
-        Pole top height
-    H2 : float, unit m, default 0.15, minimum 0
-        Pole bottom height
-    R1 : float, unit m, default 0.03, minimum 0
-        Pole top radius
-    H3 : float, unit m, default 0, minimum 0
-        Top Distance Ploe-coil
-    H4 : float, unit m, default 0, minimum 0
-        Bottom Distance Ploe-coil
-    W3 : float, unit m, default 0, minimum 0
-        Edge Distance Ploe-coil
+    W1 : float, default 0.02, minimum 0
+        Pole top width [m]
+    W2 : float, default 0.03, minimum 0
+        Pole bottom width [m]
+    H1 : float, default 0.05, minimum 0
+        Pole top height [m]
+    H2 : float, default 0.15, minimum 0
+        Pole bottom height [m]
+    R1 : float, default 0.03, minimum 0
+        Pole top radius [m]
+    H3 : float, default 0, minimum 0
+        Top Distance Ploe-coil [m]
+    H4 : float, default 0, minimum 0
+        Bottom Distance Ploe-coil [m]
+    W3 : float, default 0, minimum 0
+        Edge Distance Ploe-coil [m]
     """
 
-    W1: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Pole top width"""
-    W2: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
-    """Pole bottom width"""
-    H1: float = Field(default=0.05, ge=0, json_schema_extra={"unit": "m"})
-    """Pole top height"""
-    H2: float = Field(default=0.15, ge=0, json_schema_extra={"unit": "m"})
-    """Pole bottom height"""
-    R1: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
-    """Pole top radius"""
-    H3: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Top Distance Ploe-coil"""
-    H4: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Bottom Distance Ploe-coil"""
-    W3: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Edge Distance Ploe-coil"""
-
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
-
-        Parameters
-        ----------
-        self : SlotW60
-            A SlotW60 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-
-        point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
-        Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
-        Z5 = point_dict["Z5"]
-        Z6 = point_dict["Z6"]
-        Z7 = point_dict["Z7"]
-        Z8 = point_dict["Z8"]
-        Z9 = point_dict["Z9"]
-        Z10 = point_dict["Z10"]
-        Z11 = point_dict["Z11"]
-        Zw1 = point_dict["Zw1"]
-        Zw2 = point_dict["Zw2"]
-        Zw3 = point_dict["Zw3"]
-        Zw4 = point_dict["Zw4"]
-        Zw1s = point_dict["Zw1s"]
-        Zw2s = point_dict["Zw2s"]
-        Zw3s = point_dict["Zw3s"]
-        Zw4s = point_dict["Zw4s"]
-
-        # Creation of curve
-        line_dict = {}
-        line_dict["1-2"] = Arc1(begin=Z1, end=Z2, radius=self.R1)
-        line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
-        line_dict["4-5"] = Segment(begin=Z4, end=Z5)
-        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
-        line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
-        line_dict["8-9"] = Segment(begin=Z8, end=Z9)
-        line_dict["9-10"] = Segment(begin=Z9, end=Z10)
-        line_dict["10-11"] = Arc1(begin=Z10, end=Z11, radius=self.R1)
-        line_dict["11-1"] = Arc1(
-            begin=Z11, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
-        )
-        # Winding lines
-        line_dict["w3-w4"] = Segment(begin=Zw3, end=Zw4)
-        line_dict["w4-w1"] = Segment(begin=Zw4, end=Zw1)
-        line_dict["w1-w2"] = Segment(begin=Zw1, end=Zw2)
-        line_dict["w2-w3"] = Segment(begin=Zw2, end=Zw3)
-
-        line_dict["w3s-w4s"] = Segment(begin=Zw3s, end=Zw4s)
-        line_dict["w4s-w1s"] = Segment(begin=Zw4s, end=Zw1s)
-        line_dict["w1s-w2s"] = Segment(begin=Zw1s, end=Zw2s)
-        line_dict["w2s-w3s"] = Segment(begin=Zw2s, end=Zw3s)
-        # For opening surface (first winding)
-        line_dict["4-w1"] = Segment(begin=Z4, end=Zw1)
-        line_dict["w2-5"] = Segment(begin=Zw2, end=Z5)
-        line_dict["3-w4"] = Segment(begin=Z3, end=Zw4)
-        line_dict["w3-6"] = Segment(begin=Zw3, end=Z6)
-        line_dict["w1-w4"] = Segment(begin=Zw1, end=Zw4)
-        line_dict["w4-w3"] = Segment(begin=Zw4, end=Zw3)
-        line_dict["w3-w2"] = Segment(begin=Zw3, end=Zw2)
-        # For opening surface (first winding)
-        line_dict["7-w2s"] = Segment(begin=Z7, end=Zw2s)
-        line_dict["w1s-8"] = Segment(begin=Zw1s, end=Z8)
-        line_dict["6-w3s"] = Segment(begin=Z6, end=Zw3s)
-        line_dict["w4s-9"] = Segment(begin=Zw4s, end=Z9)
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinate needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotW60
-            A SlotW60 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-        hsp = np.pi / self.Zs
-
-        # Zxt => In the tooth ref (Ox as the sym axis of the tooth)
-        Z1t = Rbo
-
-        # Height of the arc (Z2t, Rbo-R1, Z2t.conjugate())
-        alpha = np.arcsin(self.W1 / (2 * self.R1))
-        Harc = float(self.R1 * (1 - np.cos(alpha)))
-
-        Z2t = Rbo - Harc + 1j * self.W1 / 2
-        Z3t = Z2t - self.H1
-        Z4t = Z3t.real + 1j * self.W2 / 2
-        Z5t = Z4t - self.H2
-        Z6t = (Z5t.real / np.cos(hsp)) * np.exp(1j * hsp)
-
-        # Go to the slot ref
-        Z1 = Z1t * np.exp(-1j * hsp)
-        Z2 = Z2t * np.exp(-1j * hsp)
-        Z3 = Z3t * np.exp(-1j * hsp)
-        Z4 = Z4t * np.exp(-1j * hsp)
-        Z5 = Z5t * np.exp(-1j * hsp)
-        Z6 = Z6t * np.exp(-1j * hsp)
-        Z7 = Z5.conjugate()
-        Z8 = Z4.conjugate()
-        Z9 = Z3.conjugate()
-        Z10 = Z2.conjugate()
-        Z11 = Z1.conjugate()
-
-        # Compute the point in the tooth ref
-        Z4t = Z4 * np.exp(1j * hsp)
-        Z5t = Z5 * np.exp(1j * hsp)
-        Zw1t = Z4t - self.H3
-        Zw2t = Z5t + self.H4
-        Zw3t = Zw2t + 1j * ((self.W1 - self.W2) / 2 - self.W3)
-        Zw4t = Zw1t + 1j * ((self.W1 - self.W2) / 2 - self.W3)
-
-        # Go back to slot ref
-        Zw1 = Zw1t * np.exp(1j * -hsp)
-        Zw2 = Zw2t * np.exp(1j * -hsp)
-        Zw3 = Zw3t * np.exp(1j * -hsp)
-        Zw4 = Zw4t * np.exp(1j * -hsp)
-        Zw1s = Zw1.conjugate()
-        Zw2s = Zw2.conjugate()
-        Zw3s = Zw3.conjugate()
-        Zw4s = Zw4.conjugate()
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        point_dict["Z7"] = Z7
-        point_dict["Z8"] = Z8
-        point_dict["Z9"] = Z9
-        point_dict["Z10"] = Z10
-        point_dict["Z11"] = Z11
-        point_dict["Zc"] = (Rbo - self.R1) * np.exp(1j * (np.pi / self.Zs))
-        point_dict["Zw5"] = (Z3t - self.H2) * np.exp(-1j * hsp)
-        point_dict["Zw5s"] = point_dict["Zw5"].conjugate()
-        point_dict["Zw1"] = Zw1
-        point_dict["Zw2"] = Zw2
-        point_dict["Zw3"] = Zw3
-        point_dict["Zw4"] = Zw4
-        point_dict["Zw1s"] = Zw1s
-        point_dict["Zw2s"] = Zw2s
-        point_dict["Zw3s"] = Zw3s
-        point_dict["Zw4s"] = Zw4s
-
-        return point_dict
+    W1: float = Field(default=0.02, ge=0)
+    W2: float = Field(default=0.03, ge=0)
+    H1: float = Field(default=0.05, ge=0)
+    H2: float = Field(default=0.15, ge=0)
+    R1: float = Field(default=0.03, ge=0)
+    H3: float = Field(default=0, ge=0)
+    H4: float = Field(default=0, ge=0)
+    W3: float = Field(default=0, ge=0)
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         lam : Lamination
             Lamination holding the slot
 
@@ -299,12 +120,10 @@ class SlotW60(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Split the slot winding area in several zone
+        """Split the slot winding area in several zone.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         Nrad : int
             Number of radial layer
         Ntan : int
@@ -328,7 +147,7 @@ class SlotW60(Slot):
             List of surface delimiting the winding zone
 
         Raises
-        -------
+        ------
         S60_WindError
             Slot 60 can use only for winding with Nrad=1 and Ntan=2
 
@@ -388,12 +207,10 @@ class SlotW60(Slot):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotW60 object is correct
+        """Check that the SlotW60 object is correct.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -402,7 +219,7 @@ class SlotW60(Slot):
         None
 
         Raises
-        -------
+        ------
         S60_InnerCheckError
            Slot 60 is for inner lamination only
         S60_W21CheckError
@@ -432,12 +249,10 @@ class SlotW60(Slot):
             raise S60_WindWError("You must have W3 < (W1-W2)/2")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         lam : Lamination
             Lamination holding the slot
 
@@ -452,12 +267,10 @@ class SlotW60(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -478,12 +291,10 @@ class SlotW60(Slot):
         return Rbo - abs(Z5)
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -509,12 +320,10 @@ class SlotW60(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -559,12 +368,10 @@ class SlotW60(Slot):
         return Sring - (St + Sarc_top + Stri - Sarc_bot1 - Sarc_bot2)
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner surface for winding
+        """Compute the Slot inner surface for winding.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -587,12 +394,10 @@ class SlotW60(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -609,7 +414,7 @@ class SlotW60(Slot):
             Surface corresponding to the Winding Area
         """
 
-        raise Exception("get_surface_active not available for SlotW60")
+        raise NotImplementedError("get_surface_active not available for SlotW60")
 
     def get_surface_opening(
         self,
@@ -619,12 +424,10 @@ class SlotW60(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -711,12 +514,10 @@ class SlotW60(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -803,9 +604,9 @@ class SlotW60(Slot):
                 )
 
             if self.is_outwards(lam=lam):
-                sign = 1
+                pass
             else:
-                sign = -1
+                pass
             # Adding point label
             if is_add_point_label:
                 for name, Z in point_dict.items():
@@ -1042,7 +843,7 @@ class SlotW60(Slot):
                 )
 
             # Zooming and cleaning
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(abs(point_dict["Z1"]) * 0.5, abs(point_dict["Z1"]) * 1.2)
             ax.set_xlim(self.W1 * -0.5, self.W1 * 0.5)
             manager = plt.get_current_fig_manager()
@@ -1059,5 +860,170 @@ class SlotW60(Slot):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Z1 = point_dict["Z1"]
+        Z2 = point_dict["Z2"]
+        Z3 = point_dict["Z3"]
+        Z4 = point_dict["Z4"]
+        Z5 = point_dict["Z5"]
+        Z6 = point_dict["Z6"]
+        Z7 = point_dict["Z7"]
+        Z8 = point_dict["Z8"]
+        Z9 = point_dict["Z9"]
+        Z10 = point_dict["Z10"]
+        Z11 = point_dict["Z11"]
+        Zw1 = point_dict["Zw1"]
+        Zw2 = point_dict["Zw2"]
+        Zw3 = point_dict["Zw3"]
+        Zw4 = point_dict["Zw4"]
+        Zw1s = point_dict["Zw1s"]
+        Zw2s = point_dict["Zw2s"]
+        Zw3s = point_dict["Zw3s"]
+        Zw4s = point_dict["Zw4s"]
+
+        # Creation of curve
+        line_dict = {}
+        line_dict["1-2"] = Arc1(begin=Z1, end=Z2, radius=self.R1)
+        line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
+        line_dict["4-5"] = Segment(begin=Z4, end=Z5)
+        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
+        line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
+        line_dict["8-9"] = Segment(begin=Z8, end=Z9)
+        line_dict["9-10"] = Segment(begin=Z9, end=Z10)
+        line_dict["10-11"] = Arc1(begin=Z10, end=Z11, radius=self.R1)
+        line_dict["11-1"] = Arc1(
+            begin=Z11, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
+        )
+        # Winding lines
+        line_dict["w3-w4"] = Segment(begin=Zw3, end=Zw4)
+        line_dict["w4-w1"] = Segment(begin=Zw4, end=Zw1)
+        line_dict["w1-w2"] = Segment(begin=Zw1, end=Zw2)
+        line_dict["w2-w3"] = Segment(begin=Zw2, end=Zw3)
+
+        line_dict["w3s-w4s"] = Segment(begin=Zw3s, end=Zw4s)
+        line_dict["w4s-w1s"] = Segment(begin=Zw4s, end=Zw1s)
+        line_dict["w1s-w2s"] = Segment(begin=Zw1s, end=Zw2s)
+        line_dict["w2s-w3s"] = Segment(begin=Zw2s, end=Zw3s)
+        # For opening surface (first winding)
+        line_dict["4-w1"] = Segment(begin=Z4, end=Zw1)
+        line_dict["w2-5"] = Segment(begin=Zw2, end=Z5)
+        line_dict["3-w4"] = Segment(begin=Z3, end=Zw4)
+        line_dict["w3-6"] = Segment(begin=Zw3, end=Z6)
+        line_dict["w1-w4"] = Segment(begin=Zw1, end=Zw4)
+        line_dict["w4-w3"] = Segment(begin=Zw4, end=Zw3)
+        line_dict["w3-w2"] = Segment(begin=Zw3, end=Zw2)
+        # For opening surface (first winding)
+        line_dict["7-w2s"] = Segment(begin=Z7, end=Zw2s)
+        line_dict["w1s-8"] = Segment(begin=Zw1s, end=Z8)
+        line_dict["6-w3s"] = Segment(begin=Z6, end=Zw3s)
+        line_dict["w4s-9"] = Segment(begin=Zw4s, end=Z9)
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinate needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+        hsp = np.pi / self.Zs
+
+        # Zxt => In the tooth ref (Ox as the sym axis of the tooth)
+        Z1t = Rbo
+
+        # Height of the arc (Z2t, Rbo-R1, Z2t.conjugate())
+        alpha = np.arcsin(self.W1 / (2 * self.R1))
+        Harc = float(self.R1 * (1 - np.cos(alpha)))
+
+        Z2t = Rbo - Harc + 1j * self.W1 / 2
+        Z3t = Z2t - self.H1
+        Z4t = Z3t.real + 1j * self.W2 / 2
+        Z5t = Z4t - self.H2
+        Z6t = (Z5t.real / np.cos(hsp)) * np.exp(1j * hsp)
+
+        # Go to the slot ref
+        Z1 = Z1t * np.exp(-1j * hsp)
+        Z2 = Z2t * np.exp(-1j * hsp)
+        Z3 = Z3t * np.exp(-1j * hsp)
+        Z4 = Z4t * np.exp(-1j * hsp)
+        Z5 = Z5t * np.exp(-1j * hsp)
+        Z6 = Z6t * np.exp(-1j * hsp)
+        Z7 = Z5.conjugate()
+        Z8 = Z4.conjugate()
+        Z9 = Z3.conjugate()
+        Z10 = Z2.conjugate()
+        Z11 = Z1.conjugate()
+
+        # Compute the point in the tooth ref
+        Z4t = Z4 * np.exp(1j * hsp)
+        Z5t = Z5 * np.exp(1j * hsp)
+        Zw1t = Z4t - self.H3
+        Zw2t = Z5t + self.H4
+        Zw3t = Zw2t + 1j * ((self.W1 - self.W2) / 2 - self.W3)
+        Zw4t = Zw1t + 1j * ((self.W1 - self.W2) / 2 - self.W3)
+
+        # Go back to slot ref
+        Zw1 = Zw1t * np.exp(1j * -hsp)
+        Zw2 = Zw2t * np.exp(1j * -hsp)
+        Zw3 = Zw3t * np.exp(1j * -hsp)
+        Zw4 = Zw4t * np.exp(1j * -hsp)
+        Zw1s = Zw1.conjugate()
+        Zw2s = Zw2.conjugate()
+        Zw3s = Zw3.conjugate()
+        Zw4s = Zw4.conjugate()
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        point_dict["Z7"] = Z7
+        point_dict["Z8"] = Z8
+        point_dict["Z9"] = Z9
+        point_dict["Z10"] = Z10
+        point_dict["Z11"] = Z11
+        point_dict["Zc"] = (Rbo - self.R1) * np.exp(1j * (np.pi / self.Zs))
+        point_dict["Zw5"] = (Z3t - self.H2) * np.exp(-1j * hsp)
+        point_dict["Zw5s"] = point_dict["Zw5"].conjugate()
+        point_dict["Zw1"] = Zw1
+        point_dict["Zw2"] = Zw2
+        point_dict["Zw3"] = Zw3
+        point_dict["Zw4"] = Zw4
+        point_dict["Zw1s"] = Zw1s
+        point_dict["Zw2s"] = Zw2s
+        point_dict["Zw3s"] = Zw3s
+        point_dict["Zw4s"] = Zw4s
+
+        return point_dict

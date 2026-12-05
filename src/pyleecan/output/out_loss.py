@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Literal, cast
 
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class OutLoss(PyleecanModel):
-    """Gather the loss module outputs
+    """Gather the loss module outputs.
 
     Attributes
     ----------
@@ -29,48 +30,89 @@ class OutLoss(PyleecanModel):
         Name of the logger to use
     meshsolution : MeshSolution or None, default None
         FEA software mesh and solution
-    P_in : float or None, unit W, default None
-        Input electric power used to calculate efficiency
-    P_out : float or None, unit W, default None
-        Output mechanical power used to calculate efficiency
+    P_in : float or None, default None
+        Input electric power used to calculate efficiency [W]
+    P_out : float or None, default None
+        Output mechanical power used to calculate efficiency [W]
     efficiency : float or None, default None
         Efficiency (p.u)
-    Tmech_av : float or None, unit Nm, default None
-        Average mechanical torque
+    Tmech_av : float or None, default None
+        Average mechanical torque [Nm]
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Magnetics"""
     loss_dict: dict[str, OutLossModel] = Field(default_factory=dict)
-    """Dict containing OutLossModel objects for each type of loss"""
     logger_name: str = "Pyleecan.Loss"
-    """Name of the logger to use"""
     meshsolution: MeshSolution | None = None
-    """FEA software mesh and solution"""
-    P_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Input electric power used to calculate efficiency"""
-    P_out: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Output mechanical power used to calculate efficiency"""
+    P_in: float | None = None
+    P_out: float | None = None
     efficiency: float | None = None
-    """Efficiency (p.u)"""
-    Tmech_av: float | None = Field(default=None, json_schema_extra={"unit": "Nm"})
-    """Average mechanical torque"""
+    Tmech_av: float | None = None
 
     def __getitem__(self, idx):
-        """Method to behave like a dict and iterate in the object"""
+        """Method to behave like a dict and iterate in the object."""
         return self.loss_dict.__getitem__(idx)
 
     def __len__(self) -> int:
-        """Method to behave like a dict and iterate in the object"""
+        """Method to behave like a dict and iterate in the object."""
         return len(self.loss_dict)
 
-    def get_loss_density_ag(self, *, output: Output) -> float:
-        """Get loss density in the airgap
+    def comp_power(self, *, output: Output) -> None:
+        """Overall losses ("overall": the sum of the coefficients of the losses) and power balance: input power
+        (electromagnetic power and Joule losses), output power, efficiency, mechanical torque; done by the
+        simulation when its models computed losses (their ``loss_dict``) without loss model (``simu.loss``).
 
         Parameters
         ----------
-        self : OutLoss
-            an OutLoss object
+        output : Output
+            Output of the simulation holding the object
+        """
+        OP = output.elec.OP
+        if OP is None:
+            raise ValueError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
+        Pem_av = output.mag.Pem_av
+        if Pem_av is None:
+            raise ValueError(
+                "The power balance needs the electromagnetic power (OutMag.Pem_av): run a magnetic model"
+            )
+        felec = OP.get_felec()
+        losses = {
+            name: loss for name, loss in self.loss_dict.items() if name != "overall"
+        }
+        coeff_dict: dict[str, float] = {}
+        for name, loss in losses.items():
+            if not loss.coeff_dict:
+                raise ValueError(
+                    f"The losses {name!r} have no coefficients (OutLossModel.coeff_dict)"
+                )
+            for key, value in loss.coeff_dict.items():
+                coeff_dict[key] = coeff_dict.get(key, 0) + value
+        overall = OutLossModel(
+            name=" + ".join(losses),
+            coeff_dict=coeff_dict,
+            group=" + ".join(loss.group for loss in losses.values()),
+        )
+        self.loss_dict["overall"] = overall
+        P_joule = 0.0
+        for name in JOULE_LOSSES:
+            if name in losses:
+                value = losses[name].get_loss_scalar(felec)
+                assert value is not None  # Given by coeff_dict
+                P_joule += value
+        loss_overall = overall.get_loss_scalar(felec)
+        assert loss_overall is not None  # Given by coeff_dict
+        self.P_in = Pem_av + P_joule
+        self.P_out = self.P_in - loss_overall
+        self.efficiency = self.P_out / self.P_in
+        self.Tmech_av = self.P_out / (2 * np.pi * OP.get_N0() / 60)
+
+    def get_loss_density_ag(self, *, output: Output) -> float:
+        """Get loss density in the airgap.
+
+        Parameters
+        ----------
         output : Output
             Output of the simulation holding the object
 
@@ -93,12 +135,7 @@ class OutLoss(PyleecanModel):
         return loss_density_ag
 
     def get_loss_overall(self) -> float:
-        """Get overall loss by summing all losses in OutLoss
-
-        Parameters
-        ----------
-        self : OutLoss
-            an OutLoss object
+        """Get overall loss by summing all losses in OutLoss.
 
         Returns
         -------
@@ -116,12 +153,10 @@ class OutLoss(PyleecanModel):
         return overall_loss
 
     def get_meshsolution(self, output: Output | None = None) -> MeshSolution:
-        """Get loss density meshsolution
+        """Get loss density meshsolution.
 
         Parameters
         ----------
-        self : OutLoss
-            an OutLoss object
         output : Output, optional
             Output of the simulation holding the object
 
@@ -193,12 +228,10 @@ class OutLoss(PyleecanModel):
         return self.meshsolution
 
     def get_power_dict(self, *, output: Output) -> dict[str, float | None]:
-        """Return a dictionnary with all the scalar losses
+        """Return a dictionnary with all the scalar losses.
 
         Parameters
         ----------
-        self : OutLoss
-            An OutLoss object
         output : Output
             Output of the simulation holding the object
 
@@ -210,7 +243,7 @@ class OutLoss(PyleecanModel):
 
         out = output
         if out.elec is None or out.elec.OP is None:
-            raise Exception("Error: OP is not set")
+            raise FieldMissingError("Error: OP is not set")
 
         power_dict = dict(
             [
@@ -232,12 +265,10 @@ class OutLoss(PyleecanModel):
         *,
         output: Output,
     ) -> None:
-        """Plot the losses as a fct of speed
+        """Plot the losses as a fct of speed.
 
         Parameters
         ----------
-        self : OutLoss
-            An OutLoss object
         N0_array : ndarray
             speed array to use as X axis [rpm]
         save_path : str
@@ -272,3 +303,20 @@ class OutLoss(PyleecanModel):
             is_show_fig=is_show_fig,
             save_path=save_path,
         )
+
+
+LossName = Literal[
+    "stator joule",
+    "rotor joule",
+    "stator proximity",
+    "stator core",
+    "rotor core",
+    "rotor magnets",
+    "windage",
+    "bearings",
+]
+"""Names of the losses computed by the models of the simulation (``loss_dict`` of the electrical, magnetic and
+mechanical models), the keys of ``OutLoss.loss_dict``"""
+
+JOULE_LOSSES: tuple[LossName, ...] = ("stator joule", "rotor joule")
+"""Losses in the windings, from the currents: the input power is the electromagnetic power plus them"""

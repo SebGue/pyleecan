@@ -1,17 +1,18 @@
-import numpy as np
 from os.path import join
+
+import numpy as np
+import pytest
+
 from pyleecan import load_machine
-from tests.data import TEST_DATA_DIR
+from pyleecan.definitions import dict_2D
+from pyleecan.machine.dxf_import import DXFImport
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
+from tests.data import TEST_DATA_DIR
 
-from pyleecan.machine.dxf_import import DXFImport
-from pyleecan.simulation.input_current import InputCurrent
 
-from pyleecan.magnetics.mag_femm import MagFEMM
-import pytest
-from pyleecan.definitions import dict_2D
-from pyleecan.definitions import DATA_DIR
 @pytest.mark.femm
 def test_FEMM_import_dxf(tmp_path):
     """Validation of the TOYOTA Prius electrical machine.
@@ -32,7 +33,7 @@ def test_FEMM_import_dxf(tmp_path):
     )
     # Run only Magnetic module
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     simu.input = InputCurrent()
     simu.input.OP = OPdq(Id_ref=-100, Iq_ref=200, N0=2000)

@@ -1,22 +1,13 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
 from logging import getLogger
+from typing import TYPE_CHECKING, Any
 
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.slot.slot import Slot
-from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan.slot.slot_w11 import SlotW11
-from pyleecan.slot.slot_w11_2 import SlotW11_2
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot import Ui_SWSlot
-from pyleecan.gui.utils.spin_info import set_spin_info
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSlot10
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.pw_slot12 import PWSlot12
@@ -36,7 +27,15 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSl
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot30.pw_slot30 import PWSlot30
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage, empty_slot
-from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot import Ui_SWSlot
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.spin_info import set_spin_info
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_ud2 import SlotUD2
+from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.slot.slot_w11_2 import SlotW11_2
 
 # List to convert index of combobox to slot type
 WIDGET_LIST = [
@@ -67,7 +66,7 @@ SLOT_NAME = [wid.slot_name for wid in WIDGET_LIST]
 
 
 class SWSlot(Ui_SWSlot, QWidget):
-    """Step to set the slot with winding"""
+    """Step to set the slot with winding."""
 
     if TYPE_CHECKING:
         # Page of the slot (of WIDGET_LIST), for the type checkers
@@ -82,12 +81,10 @@ class SWSlot(Ui_SWSlot, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
-        self : SWSlot
-            A SWSlot widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -155,13 +152,13 @@ class SWSlot(Ui_SWSlot, QWidget):
         self.b_plot.clicked.connect(self.s_plot)
 
     def apply_draft(self):
-        """Put the slot being edited in the lamination, even if it is not finished"""
+        """Put the slot being edited in the lamination, even if it is not finished."""
         if isinstance(self.w_slot, SlotPage):
             self.w_slot.apply_draft()
 
     @staticmethod
     def check(lam):
-        """Check that the current lamination have all the needed field set
+        """Check that the current lamination have all the needed field set.
 
         Parameters
         ----------
@@ -191,22 +188,20 @@ class SWSlot(Ui_SWSlot, QWidget):
             return str(e)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def problem(self):
-        """Message of what is wrong in the slot being edited (None if it is valid)"""
+        """Message of what is wrong in the slot being edited (None if it is valid)."""
         if isinstance(self.w_slot, SlotPage):
             return self.w_slot.problem()
         return None
 
     def s_change_slot(self, index):
-        """Signal to update the slot object and widget
+        """Signal to update the slot object and widget.
 
         Parameters
         ----------
-        self : SWSlot
-            A SWSlot object
         index : int
             Current index of the combobox
         """
@@ -215,13 +210,7 @@ class SWSlot(Ui_SWSlot, QWidget):
         self.s_update_slot()
 
     def s_plot(self):
-        """Try to plot the lamination
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        """
+        """Try to plot the lamination."""
         # We have to make sure the slot is right before trying to plot it
         error = self.problem() or self.check(self.obj)
         if self.obj.is_stator:
@@ -259,13 +248,7 @@ class SWSlot(Ui_SWSlot, QWidget):
                 )
 
     def s_update_slot(self):
-        """Update the slot widget
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        """
+        """Update the slot widget."""
 
         # Regenerate the pages with the new values
         self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
@@ -282,12 +265,10 @@ class SWSlot(Ui_SWSlot, QWidget):
             self.w_slot.ZsChanged.connect(self.set_Zs_UD)
 
     def set_slot_pitch(self, Zs):
-        """Update out_slot_pitch with the correct value
+        """Update out_slot_pitch with the correct value.
 
         Parameters
         ----------
-        self : SWSlot
-            A SWSlot object
         Zs : int
             The current value of Zs
         """
@@ -301,19 +282,17 @@ class SWSlot(Ui_SWSlot, QWidget):
 
             self.out_Slot_pitch.setText(
                 sp_txt
-                + "%.4g" % (Slot_pitch)
+                + format(Slot_pitch, ".4g")
                 + " [°] ("
-                + "%.4g" % (Slot_pitch_rad)
+                + format(Slot_pitch_rad, ".4g")
                 + " [rad])"
             )
 
     def set_slot_type(self, index):
-        """Initialize self.obj with the slot corresponding to index
+        """Initialize self.obj with the slot corresponding to index.
 
         Parameters
         ----------
-        self : SWSlot
-            A SWSlot object
         index : int
             Index of the selected slot type in the list
         """
@@ -343,13 +322,7 @@ class SWSlot(Ui_SWSlot, QWidget):
         self.saveNeeded.emit()
 
     def set_Zs(self):
-        """Signal to update the value of Zs according to the spinbox
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        """
+        """Signal to update the value of Zs according to the spinbox."""
         value = self.si_Zs.value()
         self.obj.slot.Zs = value
         # Clear previous winding matrix (if needed)
@@ -372,7 +345,7 @@ class SWSlot(Ui_SWSlot, QWidget):
         self.saveNeeded.emit()
 
     def set_Zs_UD(self):
-        """Update the number of slots from the user-defined slot"""
+        """Update the number of slots from the user-defined slot."""
         self.si_Zs.blockSignals(True)
         self.obj.slot = self.w_slot.slot  # Update pointer
         self.si_Zs.setValue(self.obj.slot.Zs)

@@ -2,18 +2,18 @@ from os.path import join
 
 import matplotlib.pyplot as plt
 from numpy import exp, pi
+
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ud import MachineUD
+from pyleecan.machine.utils.schematics import P_FONT_SIZE, TEXT_BOX
+from pyleecan.machine.winding import Winding
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan.machine.winding import Winding
-
-from pyleecan.machine.utils.schematics import P_FONT_SIZE, TEXT_BOX
 
 
 def test_MachineUD(tmp_path):
-    """Lamination label on MachineUD"""
+    """Lamination label on MachineUD."""
 
     file_path = join(tmp_path, "Lamination_label.png")
 

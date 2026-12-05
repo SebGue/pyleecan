@@ -1,8 +1,8 @@
 """The pages of the lamination, simulation and materials check the values."""
 
 from os.path import join
+from unittest import mock
 
-import mock
 import pytest
 
 from pyleecan import load_machine
@@ -14,7 +14,6 @@ from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShap
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY, DMatLib
 from pyleecan.material.material import Material
-from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 CRITICAL = "PySide6.QtWidgets.QMessageBox.critical"
 
@@ -136,7 +135,7 @@ def test_material(matlib):
 
 @pytest.mark.parametrize("mach", mach_list, ids=lambda mach: mach["name"])
 def test_new_machine(qapp, materials, mach, tmp_path):
-    """Empty machine: every page opened, saved and loaded"""
+    """Empty machine: every page opened, saved and loaded."""
     machine = mach["init_machine"].model_copy(deep=True)
     widget = DMachineSetup(machine=machine, material_dict=materials)
     assert widget.last_index == 0

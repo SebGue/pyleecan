@@ -5,14 +5,13 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import ParentMissingError
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot import Slot
 from pyleecan.geometry.utils.plane_geometry import circle_from_3_points
+from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.utils.labels import DRAW_PROP_LAB, WIND_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -24,7 +23,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -36,168 +36,29 @@ if TYPE_CHECKING:
 
 
 class SlotCirc(Slot):
-    """Circular slot (for notches)
+    """Circular slot (for notches).
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.01, minimum 0
-        Slot isthmus width.
-    H0 : float, unit m, default 0.03, minimum 0
-        Slot height
+    W0 : float, default 0.01, minimum 0
+        Slot isthmus width [m]
+    H0 : float, default 0.03, minimum 0
+        Slot height [m]
     is_H0_bore : bool, default True
         True to define H0 from top of arc to bore radius, False top arc to middle of W0 segment
     """
 
-    W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H0: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height"""
+    W0: float = Field(default=0.01, ge=0)
+    H0: float = Field(default=0.03, ge=0)
     is_H0_bore: bool = True
-    """True to define H0 from top of arc to bore radius, False top arc to middle of W0 segment"""
-
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
-
-        Parameters
-        ----------
-        self : SlotCirc
-            A SlotCirc object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-
-        point_dict = self._comp_point_coordinate(lam=lam)
-        R0 = self._comp_R0(lam=lam)
-
-        if self.H0 < self.W0 / 2:
-            sign = -1
-        else:
-            sign = 1
-        # Creation of curve
-        if self.is_outwards(lam=lam):
-            full_arc = Arc1(
-                begin=point_dict["Z1"],
-                end=point_dict["Z2"],
-                radius=-R0 * sign,
-                is_trigo_direction=True,
-            )
-        else:
-            full_arc = Arc1(
-                begin=point_dict["Z1"],
-                end=point_dict["Z2"],
-                radius=R0 * sign,
-                is_trigo_direction=False,
-            )
-
-        line_dict = {}
-        line_dict["1-2"] = full_arc
-        # Split arc to avoid angle > 180 deg (for FEMM)
-        line_dict["1-M"] = full_arc.model_copy(deep=True)
-        line_dict["1-M"].split_half(is_begin=True)
-        line_dict["M-2"] = full_arc.model_copy(deep=True)
-        line_dict["M-2"].split_half(is_begin=False)
-        # Closing arc
-        line_dict["2-1"] = Arc1(
-            begin=point_dict["Z2"],
-            end=point_dict["Z1"],
-            radius=-self.get_Rbo(lam=lam),
-            is_trigo_direction=False,
-        )
-
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotCirc
-            A SlotCirc object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        if self.is_H0_bore is None:
-            self.is_H0_bore = True  # Set default value
-        Rbo = self.get_Rbo(lam=lam)
-        alpha = self.comp_angle_opening(lam=lam)
-
-        Z1 = Rbo * np.exp(-1j * alpha / 2)
-        Z2 = Rbo * np.exp(1j * alpha / 2)
-        if self.is_H0_bore:
-            if self.is_outwards(lam=lam):
-                ZM = Rbo + self.H0
-            else:
-                ZM = Rbo - self.H0
-            R0, _ = circle_from_3_points(Z1, Z2, ZM)
-            ZH = Rbo
-        else:
-            if self.is_outwards(lam=lam):
-                ZM = (Z1 + Z2) / 2 + self.H0
-            else:
-                ZM = (Z1 + Z2) / 2 - self.H0
-            ZH = (Z1 + Z2) / 2
-            R0 = None
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["ZM"] = ZM
-        point_dict["ZH"] = ZH  # For H0 schematics
-        # Store R0 for _comp_R0
-        if R0 is not None:
-            point_dict["R0"] = R0
-        return point_dict
-
-    def _comp_R0(self, *, lam: Lamination) -> float:
-        """Compute the radius of the circle
-
-        Parameters
-        ----------
-        self : SlotCirc
-            A SlotCirc object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        R0 : float
-            Radius of the circle [m]
-        """
-
-        if self.is_H0_bore is None:
-            self.is_H0_bore = True  # Set default value
-
-        if self.is_H0_bore:
-            return self._comp_point_coordinate(lam=lam)["R0"]
-        else:
-            # R0 is the radius of the circle
-            # Pythagore in Triangle: Center, Z2, middle(Z1,Z2)
-            # R0**2 = (W0/2)**2 + (H0-R0)**2
-
-            return ((self.W0 / 2) ** 2 + self.H0**2) / (2 * self.H0)
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination
             Lamination holding the slot
 
@@ -216,12 +77,10 @@ class SlotCirc(Slot):
         return [line for line in curve_list if line is not None]
 
     def check(self, *, lam: Lamination):
-        """Check that the SlotCirc object is correct
+        """Check that the SlotCirc object is correct.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -232,12 +91,10 @@ class SlotCirc(Slot):
         pass
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         lam : Lamination
             Lamination holding the slot
 
@@ -253,12 +110,10 @@ class SlotCirc(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the top of the Slot is an Arc
+        Caution, the top of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -273,12 +128,10 @@ class SlotCirc(Slot):
         return self.comp_height_active(lam=lam)
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -303,12 +156,10 @@ class SlotCirc(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -324,12 +175,10 @@ class SlotCirc(Slot):
         return self.comp_surface_active(lam=lam)
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner surface for winding (by analytical computation)
+        """Compute the Slot inner surface for winding (by analytical computation).
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -365,12 +214,10 @@ class SlotCirc(Slot):
 
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -386,18 +233,16 @@ class SlotCirc(Slot):
         return 0
 
     def convert_to_H0_bore(self, *, lam: Lamination) -> None:
-        """Convert the slot to the other definition of H0
+        """Convert the slot to the other definition of H0.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object with is_H0_bore==False
         lam : Lamination
             Lamination holding the slot
         """
 
         if self.is_H0_bore:
-            raise Exception("Error, slot is already H0 bore type!")
+            raise ValueError("Error, slot is already H0 bore type!")
 
         self.H0 = self.comp_height(lam=lam)
         self.is_H0_bore = True
@@ -410,12 +255,10 @@ class SlotCirc(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full active surface
+        """Return the full active surface.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -469,12 +312,10 @@ class SlotCirc(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -509,12 +350,10 @@ class SlotCirc(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : SlotCirc
-            A SlotCirc object
         is_default : int
             0: current slot values, 1: default internal rotor schematics, 2: default external stator schematics
         is_return_default : bool
@@ -651,7 +490,7 @@ class SlotCirc(Slot):
             W = self.W0 / 2 * 1.4
             Rint, Rext = self.comp_radius(lam=lam)
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Rint, Rext)
             ax.set_ylim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -668,5 +507,133 @@ class SlotCirc(Slot):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+
+        point_dict = self._comp_point_coordinate(lam=lam)
+        R0 = self._comp_R0(lam=lam)
+
+        if self.H0 < self.W0 / 2:
+            sign = -1
+        else:
+            sign = 1
+        # Creation of curve
+        if self.is_outwards(lam=lam):
+            full_arc = Arc1(
+                begin=point_dict["Z1"],
+                end=point_dict["Z2"],
+                radius=-R0 * sign,
+                is_trigo_direction=True,
+            )
+        else:
+            full_arc = Arc1(
+                begin=point_dict["Z1"],
+                end=point_dict["Z2"],
+                radius=R0 * sign,
+                is_trigo_direction=False,
+            )
+
+        line_dict = {}
+        line_dict["1-2"] = full_arc
+        # Split arc to avoid angle > 180 deg (for FEMM)
+        line_dict["1-M"] = full_arc.model_copy(deep=True)
+        line_dict["1-M"].split_half(is_begin=True)
+        line_dict["M-2"] = full_arc.model_copy(deep=True)
+        line_dict["M-2"].split_half(is_begin=False)
+        # Closing arc
+        line_dict["2-1"] = Arc1(
+            begin=point_dict["Z2"],
+            end=point_dict["Z1"],
+            radius=-self.get_Rbo(lam=lam),
+            is_trigo_direction=False,
+        )
+
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        if self.is_H0_bore is None:
+            self.is_H0_bore = True  # Set default value
+        Rbo = self.get_Rbo(lam=lam)
+        alpha = self.comp_angle_opening(lam=lam)
+
+        Z1 = Rbo * np.exp(-1j * alpha / 2)
+        Z2 = Rbo * np.exp(1j * alpha / 2)
+        if self.is_H0_bore:
+            if self.is_outwards(lam=lam):
+                ZM = Rbo + self.H0
+            else:
+                ZM = Rbo - self.H0
+            R0, _ = circle_from_3_points(Z1, Z2, ZM)
+            ZH = Rbo
+        else:
+            if self.is_outwards(lam=lam):
+                ZM = (Z1 + Z2) / 2 + self.H0
+            else:
+                ZM = (Z1 + Z2) / 2 - self.H0
+            ZH = (Z1 + Z2) / 2
+            R0 = None
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["ZM"] = ZM
+        point_dict["ZH"] = ZH  # For H0 schematics
+        # Store R0 for _comp_R0
+        if R0 is not None:
+            point_dict["R0"] = R0
+        return point_dict
+
+    def _comp_R0(self, *, lam: Lamination) -> float:
+        """Compute the radius of the circle.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        R0 : float
+            Radius of the circle [m]
+        """
+
+        if self.is_H0_bore is None:
+            self.is_H0_bore = True  # Set default value
+
+        if self.is_H0_bore:
+            return self._comp_point_coordinate(lam=lam)["R0"]
+        else:
+            # R0 is the radius of the circle
+            # Pythagore in Triangle: Center, Z2, middle(Z1,Z2)
+            # R0**2 = (W0/2)**2 + (H0-R0)**2
+
+            return ((self.W0 / 2) ** 2 + self.H0**2) / (2 * self.H0)

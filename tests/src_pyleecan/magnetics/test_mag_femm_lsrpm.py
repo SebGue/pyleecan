@@ -1,12 +1,11 @@
 # Load the machine
 
-import matplotlib.pyplot as plt
 import pytest
-from numpy import array, cos, linspace, ones, pi, sqrt, zeros
+from numpy import array, cos, linspace, pi, sqrt, zeros
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 
@@ -71,7 +70,7 @@ def test_LSRPM_simulation():
     # Only the magnetic module is defined
     simu_femm.elec = None
     simu_femm.force = None
-    simu_femm.struct = None
+    simu_femm.mech = None
     simu_femm.mag.is_periodicity_a = True
     simu_femm.mag.is_periodicity_t = True
     simu_femm.mag.nb_worker = (

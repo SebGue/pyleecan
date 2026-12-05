@@ -5,44 +5,36 @@ from typing import Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import (
     AngleRotationCircleError,
     PointTranslateCircleError,
     RadiusCircleError,
 )
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.pyleecan_model import Complex
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.surface import Surface
 
 
 class Circle(Surface):
-    """Circle define by  the center of circle(point_ref), the label and the radius
+    """Circle define by  the center of circle(point_ref), the label and the radius.
 
     Attributes
     ----------
     radius : float, default 1, minimum 0
         Radius of the circle
     center : complex, default 0j
-        center of the Circle
+        Center of the Circle
     prop_dict : dict, default {}
         Property dict to apply on the lines
     """
 
     radius: float = Field(default=1, ge=0)
-    """Radius of the circle"""
     center: Complex = 0j
-    """center of the Circle"""
     prop_dict: dict[str, Any] = Field(default_factory=dict)
-    """Property dict to apply on the lines"""
 
     def check(self) -> None:
-        """assert the Circle is correct (the radius > 0)
-
-        Parameters
-        ----------
-        self : Circle
-            A Circle object
+        """Assert the Circle is correct (the radius > 0).
 
         Returns
         -------
@@ -58,12 +50,7 @@ class Circle(Surface):
             raise RadiusCircleError("The radius of a circle must be >= 0")
 
     def comp_length(self) -> float:
-        """Compute the length of the circle
-
-        Parameters
-        ----------
-        self : Circle
-            A Circle object
+        """Compute the length of the circle.
 
         Returns
         -------
@@ -79,12 +66,10 @@ class Circle(Surface):
         return length
 
     def comp_point_ref(self, is_set: bool = False) -> complex:
-        """Compute the point ref of the Surface
+        """Compute the point ref of the Surface.
 
         Parameters
         ----------
-        self : Circle
-            A Circle object
         is_set: bool
             True to update the point_ref property
 
@@ -100,12 +85,7 @@ class Circle(Surface):
         return point_ref
 
     def comp_surface(self) -> float:
-        """Compute the circle surface
-
-        Parameters
-        ----------
-        self : Circle
-            A Circle object
+        """Compute the circle surface.
 
         Returns
         -------
@@ -121,9 +101,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-        self : Circle
-            A Circle Object
-
         Npoint : int
             Number of point on each line (Default value = -1 => use the line default discretization)
 
@@ -147,12 +124,7 @@ class Circle(Surface):
         return point_list
 
     def get_lines(self) -> list:
-        """Get the lines needed to draw the surface (2 Arc3)
-
-        Parameters
-        ----------
-        self : Circle
-            A circle Object
+        """Get the lines needed to draw the surface (2 Arc3).
 
         Returns
         -------
@@ -181,12 +153,10 @@ class Circle(Surface):
         is_edge_only: bool = False,
         linestyle: str | None = None,
     ) -> list[mpl_patches.Circle]:
-        """Returns the Circle Patch to be display in matplotlib
+        """Returns the Circle Patch to be display in matplotlib.
 
         Parameters
         ----------
-        self : Circle
-            a Circle object
         color : str or tuple
             the color of the Patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -228,13 +198,10 @@ class Circle(Surface):
         ]
 
     def rotate(self, angle: float) -> None:
-        """Rotation of the Circle of angle
+        """Rotation of the Circle of angle.
 
         Parameters
         ----------
-        self : Circle
-            An Circle Object
-
         angle : float
             the angle of rotation [rad]
 
@@ -243,7 +210,7 @@ class Circle(Surface):
         None
 
         Raises
-        -------
+        ------
         AngleRotationCircleError
             The angle must be a float or int
         """
@@ -261,13 +228,10 @@ class Circle(Surface):
             self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
-        """Translate the Circle object
+        """Translate the Circle object.
 
         Parameters
         ----------
-        self : Circle
-            An Circle object
-
         Zt : complex
             Complex value for translation
 
@@ -277,7 +241,7 @@ class Circle(Surface):
         None
 
         Raises
-        -------
+        ------
         PointTranslateCircleError
             The point must be a complex number or int or float
 

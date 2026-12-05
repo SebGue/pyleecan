@@ -5,14 +5,13 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import ParentMissingError, SLSRPM_NoneError
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.hole_mag import HoleMag
 from pyleecan.machine.utils.labels import HOLEM_LAB, update_RTS_index
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -24,7 +23,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole_mag import HoleMag
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -35,127 +35,36 @@ if TYPE_CHECKING:
 
 
 class HoleMLSRPM(HoleMag):
-    """V shape slot for buried magnet
+    """V shape slot for buried magnet.
 
     Attributes
     ----------
-    H1 : float, unit m, default 0.002373479, minimum 0
-        Magnet depth
-    W0 : float, unit m, default 0.00388, minimum 0
-        Magnet top width
-    W1 : float, unit rad, default 0.219911482, minimum 0
-        Magnet width angular 1
-    W2 : float, unit m, default 0.0007, minimum 0
-        Small distance
-    R1 : float, unit m, default 0.0003, minimum 0
-        Rounding radius
-    R2 : float, unit m, default 0.019327
-        Radius 2
-    R3 : float, unit m, default 0.0165
-        Radius 3
+    H1 : float, default 0.002373479, minimum 0
+        Magnet depth [m]
+    W0 : float, default 0.00388, minimum 0
+        Magnet top width [m]
+    W1 : float, default 0.219911482, minimum 0
+        Magnet width angular 1 [rad]
+    W2 : float, default 0.0007, minimum 0
+        Small distance [m]
+    R1 : float, default 0.0003, minimum 0
+        Rounding radius [m]
+    R2 : float, default 0.019327
+        Radius 2 [m]
+    R3 : float, default 0.0165
+        Radius 3 [m]
     magnet_0 : Magnet or None, default Magnet()
         Magnet of the hole
     """
 
-    H1: float = Field(default=0.002373479, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet depth"""
-    W0: float = Field(default=0.00388, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet top width"""
-    W1: float = Field(default=0.219911482, ge=0, json_schema_extra={"unit": "rad"})
-    """Magnet width angular 1"""
-    W2: float = Field(default=0.0007, ge=0, json_schema_extra={"unit": "m"})
-    """Small distance"""
-    R1: float = Field(default=0.0003, ge=0, json_schema_extra={"unit": "m"})
-    """Rounding radius"""
-    R2: float = Field(default=0.019327, json_schema_extra={"unit": "m"})
-    """Radius 2"""
-    R3: float = Field(default=0.0165, json_schema_extra={"unit": "m"})
-    """Radius 3"""
+    H1: float = Field(default=0.002373479, ge=0)
+    W0: float = Field(default=0.00388, ge=0)
+    W1: float = Field(default=0.219911482, ge=0)
+    W2: float = Field(default=0.0007, ge=0)
+    R1: float = Field(default=0.0003, ge=0)
+    R2: float = 0.019327
+    R3: float = 0.0165
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Magnet of the hole"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-        Rbo = self.get_Rbo(lam=lam)
-        # Z1
-        delta1 = np.arcsin((self.R1 + self.W2) / (self.R1 + self.R3))
-        alpha1 = self.W1 - delta1
-        Z1 = self.R3 * np.exp(-1j * alpha1)
-
-        # Zc1
-        Zc1 = (self.R3 + self.R1) * np.exp(-1j * alpha1)
-        xc1 = (self.R3 + self.R1) * np.cos(alpha1)
-        yc1 = -(self.R3 + self.R1) * np.sin(alpha1)
-
-        # Z2
-        x2 = (-1 / np.tan(self.W1) * xc1 + yc1 - self.W2 / np.cos(self.W1)) / -(
-            np.tan(self.W1) + 1 / np.tan(self.W1)
-        )
-        y2 = -np.tan(self.W1) * x2 + self.W2 / np.cos(self.W1)
-        Z2 = x2 + 1j * y2
-
-        # Z3
-        a3 = 1 + np.tan(self.W1) ** 2
-        b3 = -2 * np.tan(self.W1) * self.W2 / np.cos(self.W1)
-        c3 = (self.W2 / np.cos(self.W1)) ** 2 - self.R2**2
-
-        x3 = (-b3 + np.sqrt(b3**2 - 4 * a3 * c3)) / (2 * a3)
-        y3 = -np.tan(self.W1) * x3 + self.W2 / np.cos(self.W1)
-        Z3 = x3 + 1j * y3
-        # Z5
-        x5 = Rbo - self.H1
-        y5 = -self.W0 / 2
-        Z5 = x5 + 1j * y5
-        # Zc2
-        xc2 = Rbo - self.H1 - self.R1
-        yc2 = -self.W0 / 2
-        Zc2 = xc2 + 1j * yc2
-        # Z4
-        a4 = (xc2 - x3) ** 2 - self.R1**2
-        b4 = 2 * (xc2 - x3) * (y3 - yc2)
-        c4 = (y3 - yc2) ** 2 - self.R1**2
-        alpha2 = (-b4 - np.sqrt(b4**2 - 4 * a4 * c4)) / (2 * a4)
-        x4 = (xc2 / alpha2 + yc2 + alpha2 * x3 - y3) / (alpha2 + 1 / alpha2)
-        y4 = alpha2 * (x4 - x3) + y3
-        Z4 = x4 + 1j * y4
-        Zw1 = self.R2 * np.exp(1j * self.W1)
-        Zw2 = Zw1 + self.W2 * np.exp(1j * -(np.pi / 2 - self.W1))
-        # symmetry
-        Z6 = Z5.conjugate()
-        Z7 = Z4.conjugate()
-        Z8 = Z3.conjugate()
-        Z9 = Z2.conjugate()
-        Z10 = Z1.conjugate()
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        point_dict["Z7"] = Z7
-        point_dict["Z8"] = Z8
-        point_dict["Z9"] = Z9
-        point_dict["Z10"] = Z10
-        point_dict["Zc1"] = Zc1
-        point_dict["Zc2"] = Zc2
-        point_dict["Zw1"] = Zw1
-        point_dict["Zw2"] = Zw2
-        return point_dict
 
     def build_geometry(
         self,
@@ -168,12 +77,10 @@ class HoleMLSRPM(HoleMag):
     ) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -331,22 +238,16 @@ class HoleMLSRPM(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleMLSRPM object is correct
+        """Check that the HoleMLSRPM object is correct.
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
         lam : Lamination
             Lamination holding the hole
 
         Returns
         -------
         None
-
-        Raises
-        -------
-
         """
 
         # Check that everything is set
@@ -369,12 +270,10 @@ class HoleMLSRPM(HoleMag):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            a HoleMLSRPM object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -412,12 +311,10 @@ class HoleMLSRPM(HoleMag):
         return mag_dict
 
     def comp_mass_magnet(self, *, lam: Lamination) -> float:
-        """Compute the mass of the magnet (if any)
+        """Compute the mass of the magnet (if any).
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
         lam : Lamination
             Lamination holding the hole
 
@@ -431,12 +328,10 @@ class HoleMLSRPM(HoleMag):
         return self.comp_mass_magnets(lam=lam)
 
     def comp_surface_magnet(self, *, lam: Lamination) -> float:
-        """Compute the surface of the Hole
+        """Compute the surface of the Hole.
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
         lam : Lamination
             Lamination holding the hole
 
@@ -473,12 +368,10 @@ class HoleMLSRPM(HoleMag):
         return S_magnet
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
         index : int
             Index of the magnet to compute the surface (the hole has one magnet)
         lam : Lamination
@@ -495,12 +388,10 @@ class HoleMLSRPM(HoleMag):
         return 0
 
     def comp_volume_magnet(self, *, lam: Lamination) -> float:
-        """Compute the volume of the magnet (if any)
+        """Compute the volume of the magnet (if any).
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
         lam : Lamination
             Lamination holding the hole
 
@@ -519,12 +410,7 @@ class HoleMLSRPM(HoleMag):
             return 0
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
-
-        Parameters
-        ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
+        """Return if the Hole has magnets.
 
         Returns
         -------
@@ -548,12 +434,10 @@ class HoleMLSRPM(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -653,14 +537,13 @@ class HoleMLSRPM(HoleMag):
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * np.pi / self.Zh
             Rbo = self.get_Rbo(lam=lam)
             point_dict = self._comp_point_coordinate(lam=lam)
 
             # Adding point label
             if is_add_point_label:
-                for name, Z in point_dict.items():
-                    Z = Z * np.exp(1j * alpha)
+                for name, point in point_dict.items():
+                    Z = point * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -899,16 +782,91 @@ class HoleMLSRPM(HoleMag):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
+        """Remove the magnet (set to None) of the Hole."""
+
+        self.magnet_0 = None
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
-        self : HoleMLSRPM
-            a HoleMLSRPM object
-        """
+        lam : Lamination
+            Lamination holding the hole
 
-        self.magnet_0 = None
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+        Rbo = self.get_Rbo(lam=lam)
+        # Z1
+        delta1 = np.arcsin((self.R1 + self.W2) / (self.R1 + self.R3))
+        alpha1 = self.W1 - delta1
+        Z1 = self.R3 * np.exp(-1j * alpha1)
+
+        # Zc1
+        Zc1 = (self.R3 + self.R1) * np.exp(-1j * alpha1)
+        xc1 = (self.R3 + self.R1) * np.cos(alpha1)
+        yc1 = -(self.R3 + self.R1) * np.sin(alpha1)
+
+        # Z2
+        x2 = (-1 / np.tan(self.W1) * xc1 + yc1 - self.W2 / np.cos(self.W1)) / -(
+            np.tan(self.W1) + 1 / np.tan(self.W1)
+        )
+        y2 = -np.tan(self.W1) * x2 + self.W2 / np.cos(self.W1)
+        Z2 = x2 + 1j * y2
+
+        # Z3
+        a3 = 1 + np.tan(self.W1) ** 2
+        b3 = -2 * np.tan(self.W1) * self.W2 / np.cos(self.W1)
+        c3 = (self.W2 / np.cos(self.W1)) ** 2 - self.R2**2
+
+        x3 = (-b3 + np.sqrt(b3**2 - 4 * a3 * c3)) / (2 * a3)
+        y3 = -np.tan(self.W1) * x3 + self.W2 / np.cos(self.W1)
+        Z3 = x3 + 1j * y3
+        # Z5
+        x5 = Rbo - self.H1
+        y5 = -self.W0 / 2
+        Z5 = x5 + 1j * y5
+        # Zc2
+        xc2 = Rbo - self.H1 - self.R1
+        yc2 = -self.W0 / 2
+        Zc2 = xc2 + 1j * yc2
+        # Z4
+        a4 = (xc2 - x3) ** 2 - self.R1**2
+        b4 = 2 * (xc2 - x3) * (y3 - yc2)
+        c4 = (y3 - yc2) ** 2 - self.R1**2
+        alpha2 = (-b4 - np.sqrt(b4**2 - 4 * a4 * c4)) / (2 * a4)
+        x4 = (xc2 / alpha2 + yc2 + alpha2 * x3 - y3) / (alpha2 + 1 / alpha2)
+        y4 = alpha2 * (x4 - x3) + y3
+        Z4 = x4 + 1j * y4
+        Zw1 = self.R2 * np.exp(1j * self.W1)
+        Zw2 = Zw1 + self.W2 * np.exp(1j * -(np.pi / 2 - self.W1))
+        # symmetry
+        Z6 = Z5.conjugate()
+        Z7 = Z4.conjugate()
+        Z8 = Z3.conjugate()
+        Z9 = Z2.conjugate()
+        Z10 = Z1.conjugate()
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        point_dict["Z7"] = Z7
+        point_dict["Z8"] = Z8
+        point_dict["Z9"] = Z9
+        point_dict["Z10"] = Z10
+        point_dict["Zc1"] = Zc1
+        point_dict["Zc2"] = Zc2
+        point_dict["Zw1"] = Zw1
+        point_dict["Zw2"] = Zw2
+        return point_dict

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import ClassVar, Optional, Union
+from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -27,22 +27,16 @@ class NodeMat(PyleecanModel):
     """Fields whose None (files of v1) is their default"""
 
     coordinate: NDArray = Field(default_factory=lambda: np.array([]))
-    """Nodes coordinates"""
     nb_node: int = 0
-    """Total number of nodes"""
     delta: float = 1e-10
-    """Sensibility for node searching"""
     indice: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
-    """Nodes unique indices"""
 
-    def add_node(self, coordinate: np.typing.ArrayLike) -> Union[None, int]:
+    def add_node(self, coordinate: np.typing.ArrayLike) -> None | int:
         """Add a new node defined by its coordinates to the NodeMat
-        (if a node of this coordinate already exist, do nothing)
+        (if a node of this coordinate already exist, do nothing).
 
         Parameters
         ----------
-        self : NodeMat
-            an NodeMat object
         coordinate : ArrayLike
             The list of coordinates (length must match mesh dimension)
 
@@ -92,15 +86,11 @@ class NodeMat(PyleecanModel):
 
         return self.coordinate[coord_indices]
 
-    def get_indice(
-        self, coordinate: Optional[np.ndarray] = None
-    ) -> Union[np.ndarray, int]:
+    def get_indice(self, coordinate: np.ndarray | None = None) -> np.ndarray | int:
         """Return the coordinates of node(s).
 
         Parameters
         ----------
-        self : NodeMat
-            an NodeMat object
         coordinate : Optional[np.ndarray]
             a node coordinate
 
@@ -125,12 +115,10 @@ class NodeMat(PyleecanModel):
             )
 
     def is_exist(self, coordinate: np.ndarray) -> bool:
-        """Check the existence of a node defined by its coordinates
+        """Check the existence of a node defined by its coordinates.
 
         Parameters
         ----------
-        self : NodeMat
-            an NodeMat object
         coordinate : ndarray
             coordinate of the node
 

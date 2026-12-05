@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from pyleecan.post.post import Post
 
 
 class PostFunction(Post):
-    """Post-processing from a user-defined function
+    """Post-processing from a user-defined function.
 
     Attributes
     ----------
@@ -15,4 +16,3 @@ class PostFunction(Post):
     """
 
     run: Callable[..., Any] | None = None
-    """Post-processing that takes an output in argument"""

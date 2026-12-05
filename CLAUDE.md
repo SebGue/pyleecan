@@ -7,7 +7,7 @@ structure changes; the plan stays in `docs/v2/`.
 
 Pyleecan (Python Library for Electrical Engineering Computational Analysis):
 electrical machine design and simulation (machines, slots, windings, magnetics
-with FEMM, forces, losses, structural, optimization, GUI in PySide6).
+with FEMM, forces, losses, mechanics, optimization, GUI in PySide6).
 
 - Python 3.11 to 3.14 (tests: `uvx --with tox-uv tox -e 3.11`), managed with `uv` (`uv.lock`), build backend `uv_build`.
 - Source in `src/pyleecan/`, tests in `tests/`, tutorials in `tutorials/`.
@@ -21,23 +21,26 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   paths of before the switch; old and new paths: `tools/migration/name_map.csv`.
 - Documentation: Sphinx in `docs/` (`conf.py`, pages in Markdown, API generated from the docstrings by
   `autosummary`; `docs/v2` is not a page), `uv run --group docs sphinx-build -W -j auto docs docs/_build/html`
-  (no warning; CI `docs.yml`, GitHub Pages at a release). A field is described by hand in the docstring below it
-  (the hover of the editors); `tools/docs/write_attributes.py` copies it into the `Attributes` section of the class
-  docstring with the type, unit, default and limits (`attributes_section`, `_core/class_info.py`; checked by
-  `tests/conventions/test_attributes_sections.py`). At run time the descriptions (GUI help texts, `ClassInfo`) are
-  read from this section (`_core/docstring_sections.py`), not from the source. Pages written by hand: `user_guide/`,
+  (no warning; CI `docs.yml`, GitHub Pages at a release). A field is described by hand in the `Attributes` section
+  of the class docstring only (no docstring below the field: Pylance shows the section when hovering the field, a
+  docstring below would show twice), ending with its unit in brackets when it has one (`Slot isthmus width [m]`,
+  `[m or rad]` when a boolean field chooses it; no unit in `json_schema_extra`, read by `description_unit`);
+  `tools/docs/write_attributes.py` writes the line of the field (type, default, limits: `attributes_section`,
+  `_core/class_info.py`) and keeps the descriptions (checked by `tests/conventions/test_attributes_sections.py`).
+  At run time the descriptions (GUI help texts, `ClassInfo`) are read from this section
+  (`_core/docstring_sections.py`), not from the source. Pages written by hand: `user_guide/`,
   `how_to/`, `developer/`; their code runs in `tests/docs/test_pages.py`.
 
 ## Package layout (`src/pyleecan/`)
 
 | Folder | Role |
 |---|---|
-| `electrical/`, `force/`, `geometry/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` (no `utils/` for all: the lowest package which needs the function, or `_core`). Labels: `machine/utils/labels.py`; schematics: `machine/utils/schematics.py`; figures: `scidatatool/plot/figure.py` |
-| `use_case/` | Use cases, three levels: `UseCase` the engine (machines, variants compared as a `VarParamSweep`, `fast` changes, use cases held run first, `save_path`, values asked, `Reference`s; called at a fidelity, `use_case(fidelity="fast")`, a `UseCaseResult`); a kind of study is a child which builds its simulation in its body (`UseCaseLUTdq`, `UseCaseSimu` for the others); a use case is an object of it. Changes (keyword arguments by field): `use_case/utils/changes.py`; paths read in the outputs: `use_case/utils/paths.py` |
-| `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/config/`: paths, configuration and files of the user, loggers, colors and fonts of the plots (public names: `definitions.py`: `DATA_DIR`, `config_dict`, `dict_2D`...); `_core/io/`: load, save, retrocompatibility |
+| `electrical/`, `force/`, `geometry/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mechanics/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` (no `utils/` for all: the lowest package which needs the function, or `_core`). Labels: `machine/utils/labels.py`; schematics: `machine/utils/schematics.py`; figures: `scidatatool/plot/figure.py`, shown by `show_fig(fig)` (its window, or the interactive viewer of a marimo notebook; `tests/conventions/test_show_fig.py`) |
+| `use_case/` | Use cases, three levels: `UseCase` the engine (machines, variants compared as a `VarParamSweep`, `fast` changes, use cases held run first, `save_path`, values asked, `Reference`s; called at a fidelity, `use_case(fidelity="fast")`, a `UseCaseResult`); a kind of study is a child which builds its simulation in its body (`UseCaseLUTdq`, `UseCaseMTPA`, `UseCaseSimu` for the others); a use case is an object of it. Changes (keyword arguments by field): `use_case/utils/changes.py`; paths read in the outputs: `use_case/utils/paths.py` |
+| `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/config/`: paths, configuration and files of the user, loggers, colors and fonts of the plots, VS Code workspace with the user folder (`pyleecan workspace`, `vscode_workspace.py`) (public names: `definitions.py`: `DATA_DIR`, `config_dict`, `dict_2D`...); `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/` (handlers of FEMM 4.2, `femm_handler.py`, and 5.0, `femm5_handler.py`; version: `handlers.py`, variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]`; FEMM 5.0 on Linux: `tools/femm/build_femm5_linux.sh`), `gmsh/`, `pyvista/`; `elmer/`, `motorcad/` (classes too, `CLASS_PACKAGES` of `_core/class_lookup.py`) |
 | `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), limits and help texts from the classes. Widgets in `gui/widgets`, functions in `gui/utils`. Pages on drafts (`widgets/draft_page.py`, `utils/draft.py`, `utils/float_field.py`): slots, magnets, notches, poles, holes (`sw_slot/slot_page.py`, `sm_slot/mag_page.py`, `sw_pole/pole_page.py`, `sm_hole_mag/hole_page.py`), conductors, bars, ventilations, bores, dimensions, lamination; simulation and materials checked before the run or save (`DirectDraft`) |
-| `library/` | Machines and materials, read only (`DATA_DIR`; `load_machine("Toyota_Prius")`, `load_material("Copper1")`, path: `library_path("machine", "Toyota_Prius")`). Subfolders: `machine/<class without Machine>` (`ipmsm`, `scim`...), `material/<kind>` (`lamination`, `magnet`, `conductor`, `steel`, `insulator`); a name is unique in its folder (`tests/src_pyleecan/core/test_library.py`) |
+| `library/` | Machines and materials, read only (`DATA_DIR`; `load_machine("Toyota_Prius")`, `load_material("Copper1")`, path: `library_path("machine", "Toyota_Prius")`). Subfolders: `machine/<class without Machine>` (`ipmsm`, `scim`...), `material/<kind>` (`lamination`, `magnet`, `conductor`, `steel`, `insulator`); a name is unique in its folder (`tests/src_pyleecan/core/test_library.py`); the class expected types and checks the object: `load_machine("Toyota_Prius", MachineIPMSM)`, `load(path, MachineSCIM)` |
 | `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
 
 - Public imports (users, tutorials): `from pyleecan.slot import SlotW11`,
@@ -56,6 +59,15 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - Heavy libraries: `from pyleecan._core.lazy_modules import plt` (`pv`, `pd`, `scipy_optimize`...), loaded when
   they are used (`tests/conventions/test_imports.py`). Another import inside a function says why in a comment.
+- Public API (`docs/developer/api_policy.md`): the `__all__` of the public packages, recorded with their fields and
+  methods in `tests/data/public_api.txt` (`python tools/api/public_api.py`, checked by
+  `tests/conventions/test_public_api.py`); a change of it is said in the CHANGELOG; after 2.0 a removal or rename
+  is deprecated first (`_core/deprecation.py`: `deprecated`, `warn_deprecated`), removed at the next major version.
+  Release: a tag `v<version>` (`.github/workflows/release.yml`, `docs/developer/release.md`, `tools/release/`).
+- Optional dependencies (extras of `pyproject.toml`: `gui`, `femm`, `mesh`, `excel`, `gif`, `motorcad`, `gmsh`,
+  `optimization`, `omp`): `OptionalModule` (`_core/optional_module.py`, also in `lazy_modules`), or `missing_module` /
+  `check_module`; a missing one names its extra. Only the GUI, FEMM and PyVista modules need theirs to be imported
+  (`tests/packaging/test_packaging.py`); a new extra goes in `all`, the README and `docs/index.md`.
 - `if TYPE_CHECKING:` holds only the imports for the types, never a name already imported at run time
   (`tests/conventions/test_type_checking_imports.py`).
 - Checks of the values: `_core/fast_fields.py` without pydantic for the usual ones, same result
@@ -85,8 +97,10 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
   (`from tests.data import REPO_DIR, TEST_DATA_DIR`), shared winding matrices `tests/data/windings.py`, modules
   checked by the conventions `tests/conventions/modules.py`. `tests/conftest.py` stays at the root (it applies to
   every test).
-- Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`
-  (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`).
+- Lint: `uv run ruff check` (the ruff of `uv.lock`, also in pre-commit and the CI) (no warning; the rules in `[tool.ruff.lint]` of `pyproject.toml`, listed in the CHANGELOG, "Code quality": a new rule is added there too), `ruff format` (not the GUI); types: `uv run ty check`
+  (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`). ty is the only type
+  checker (not pyright/Pylance); `possibly-unresolved-reference` is an error, ignored in the packages of
+  `[[tool.ty.overrides]]` not cleaned yet (Step 17).
 
 ## Migration from v1
 
@@ -98,14 +112,21 @@ the v1 imports, `_core/v1_imports.py`; `tests/src_pyleecan/core/test_v1_imports.
 
 ## Conventions
 
-- Class module (`slot_w11.py`: `SlotW11`): the class first (its body, then its methods in alphabetical
-  order), then the internal functions and classes of the module; before the class only what its
-  definition or the values before it use (`tests/conventions/test_class_layout.py`).
+- Class module (`slot_w11.py`: `SlotW11`): the class first (its body, then its methods: the special ones
+  (`__eq__`), the public ones, then the private ones (`_helper`), alphabetical in each group), then the internal
+  functions and classes of the module; before the class only what its definition or the values before it use
+  (`tests/conventions/test_class_layout.py`).
 - Absolute imports (`ruff` TID252, `tests/conventions/test_absolute_imports.py`),
   relative ones only in `_vendor`.
 - Packages and modules in lowercase snake_case, without `_` before a number.
-- Docstrings (numpy style): one line is enough; a section, if any, is complete and matches the signature
-  (`tests/conventions/test_docstrings.py`). An attribute (of a module or class, constants included) has a docstring on the line below (hover text of the editors).
+- Docstrings (numpy style, PEP 257): one line is enough; a summary starts with a capital letter (an identifier
+  kept as written) and ends with a period (ruff D400, D403, D415; capitals of modules and classes:
+  `tests/conventions/test_docstrings.py`); the summary of a class is one line (details in a paragraph after it); a
+  section, if any, follows a blank line, is complete and matches the signature, without `self` or `cls` (numpydoc). A field description (`Attributes` section) is a short phrase: capital letter, no final period, the
+  unit last (`Slot isthmus width [m]`, `tests/conventions/test_attributes_sections.py`). A module without classes
+  has a docstring; a class module has none (its class describes it, no duplicate); a class summary describes the
+  class, not only its name (`SlotW11`: its shape). Another attribute (of a module or class, constants included) has
+  a docstring on the line below (hover text of the editors).
 - A test for each fix or feature; CHANGELOG and `docs/v2` up to date.
 - White space or renames of whole files: commit apart, listed in
   `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).

@@ -1,4 +1,4 @@
-"""Handler of FEMM 4.2 (COM, pyfemm): commands, answers, saved with the results"""
+"""Handler of FEMM 4.2 (COM, pyfemm): commands, answers, saved with the results."""
 
 from unittest import mock
 
@@ -16,7 +16,7 @@ OPENFEMM_42 = _FEMMHandler.openfemm
 
 
 def test_femm42_windows_only(monkeypatch):
-    """FEMM 4.2 (COM) outside Windows: an error giving FEMM 5.0 (FEMM is not started)"""
+    """FEMM 4.2 (COM) outside Windows: an error giving FEMM 5.0 (FEMM is not started)."""
     monkeypatch.setattr(femm_handler, "is_windows_os", False)
     monkeypatch.setattr(_FEMMHandler, "openfemm", OPENFEMM_42)
     with pytest.raises(FEMMError, match="FEMM 4.2 runs on Windows only"):
@@ -24,7 +24,7 @@ def test_femm42_windows_only(monkeypatch):
 
 
 def test_pyfemm_commands():
-    """The commands of pyfemm (official) send through the connection of each handler"""
+    """The commands of pyfemm (official) send through the connection of each handler."""
     first = _FEMMHandler(HandleToFEMM=mock.Mock())
     second = _FEMMHandler(HandleToFEMM=mock.Mock())
     for handler in (first, second):
@@ -41,7 +41,7 @@ def test_pyfemm_commands():
 
 
 def test_femm_noeval():
-    """The command is sent to FEMM 4.2 (COM), its answer is not read (TypeError in v1)"""
+    """The command is sent to FEMM 4.2 (COM), its answer is not read (TypeError in v1)."""
     handler = femm_handler._FEMMHandler(HandleToFEMM=mock.Mock())
     handler.HandleToFEMM.mlab2femm.return_value = "error: not read"
     handler.callfemm_noeval("quit()")
@@ -65,7 +65,7 @@ def test_read_result_femm(text, expected):
 
 
 def test_read_error_femm():
-    with pytest.raises(Exception, match="error: no document 1"):
+    with pytest.raises(FEMMError, match="error: no document 1"):
         femm_handler._read_result("error: no document 1")
 
 
@@ -81,7 +81,7 @@ def test_femm_handler_dump_is_loaded():
     from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 
     assert import_class("_FEMMHandler") is _FEMMHandler
-    OutMagFEMM = import_class("OutMagFEMM")
+    import_class("OutMagFEMM")
     dump = {"__class__": "_FEMMHandler", "HandleToFEMM": None}
     out = load({"__class__": "OutMagFEMM", "handler_list": [dump]})
     assert isinstance(out.handler_list[0], _FEMMHandler)  # Loaded (both backends)

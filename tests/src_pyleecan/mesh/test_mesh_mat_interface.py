@@ -1,15 +1,13 @@
-# -*- coding: utf-8 -*-
 
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-class Test_interface(object):
-    """unittest for elements and nodes getter methods"""
+class Test_interface:
+    """Unittest for elements and nodes getter methods."""
 
     def setup_method(self, method):
         self.mesh = MeshMat()
@@ -23,7 +21,7 @@ class Test_interface(object):
         self.other_mesh.node = self.mesh.node
 
     def test_MeshMat_flat(self):
-        """unittest with a flat interface"""
+        """Unittest with a flat interface."""
 
         self.mesh.add_element([0, 1, 2], "triangle")
         self.mesh.add_element([2, 3, 4], "triangle")
@@ -48,7 +46,7 @@ class Test_interface(object):
             ), f"Wrong result, {res} is not in {solution}"
 
     def test_ElementMat_NodeMat_corner_ext(self):
-        """unittest with an external corner interface"""
+        """Unittest with an external corner interface."""
         self.mesh.add_element([0, 1, 2], "triangle")
         self.mesh.add_element([1, 2, 3], "triangle")
         self.mesh.add_element([1, 5, 4], "triangle")
@@ -76,7 +74,7 @@ class Test_interface(object):
             ), f"Wrong result, {res} is not in {solution}"
 
     def test_ElementMat_NodeMat_corner_int(self):
-        """unittest with an internal corner interface"""
+        """Unittest with an internal corner interface."""
         self.mesh.add_element([0, 1, 2], "triangle")
         self.mesh.add_element([1, 2, 3], "triangle")
         self.mesh.add_element([1, 5, 4], "triangle")
@@ -104,7 +102,7 @@ class Test_interface(object):
             ), f"Wrong result, {res} is not in {solution}"
 
     def test_ElementMat_NodeMat_self(self):
-        """unittest with interface of a mesh on itself"""
+        """Unittest with interface of a mesh on itself."""
         self.mesh.add_element([0, 1, 2], "triangle")
         self.mesh.add_element([0, 2, 3], "triangle")
 

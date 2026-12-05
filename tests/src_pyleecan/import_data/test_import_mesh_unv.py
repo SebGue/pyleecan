@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 # TODO: debug mesh with mix of elements (not handled in pyuff)
 
@@ -9,7 +8,6 @@ import pytest
 from pyleecan.import_data.import_mesh_mat import ImportMeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
 from tests.data import TEST_DIR
-
 
 list_param = [
     {
@@ -47,7 +45,7 @@ list_param = [
     list_param,
 )
 def test_import_mesh_unv(unv_file, tmp_path):
-    """Check that .unv file are correctly imported"""
+    """Check that .unv file are correctly imported."""
 
     test_obj = ImportMeshMat(
         file_path=join(TEST_DIR, unv_file["path"]),

@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from re import compile, search
+from typing import TYPE_CHECKING
 
 from numpy import pi
 from PySide6 import QtGui
@@ -16,18 +15,18 @@ _float_re = compile(r"(([+-]?\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?)")
 
 
 class FloatEdit(QLineEdit):
-    """A Line Edit Widget optimized to input float"""
+    """A Line Edit Widget optimized to input float."""
     if TYPE_CHECKING:
         # Validator of the constructor, for the type checkers (not defined at runtime)
         def validator(self) -> FloatValidator: ...
 
     def __init__(self, *args, unit="", **kwargs):
-        """Same constructor as QLineEdit + config validator"""
+        """Same constructor as QLineEdit + config validator."""
         self.unit = unit
         self.u = gui_option.unit
 
         # Call the Line Edit constructor
-        super(FloatEdit, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
         # Setup the validator
         Validator = FloatValidator(-1e18, 1e18, 10)
@@ -35,12 +34,10 @@ class FloatEdit(QLineEdit):
         self.setValidator(Validator)
 
     def setValue(self, value):
-        """Allow to set the containt of the Widget with a float
+        """Allow to set the containt of the Widget with a float.
 
         Parameters
         ----------
-        self :
-            A FloatEdit object
         value : float, optional
             A float value to set the Text
         """
@@ -59,12 +56,7 @@ class FloatEdit(QLineEdit):
                 self.setText(format(value, ".8g"))
 
     def value(self):
-        """Return the content of the Widget as a float
-
-        Parameters
-        ----------
-        self :
-            A FloatEdit object
+        """Return the content of the Widget as a float.
 
         Returns
         -------
@@ -92,7 +84,7 @@ class FloatEdit(QLineEdit):
 
 
 def valid_float_string(string):
-    """Check if a text is a float
+    """Check if a text is a float.
 
     Parameters
     ----------
@@ -109,10 +101,10 @@ def valid_float_string(string):
 
 
 class FloatValidator(QDoubleValidator):
-    """DoubleValidator with fixup method to correct the input"""
+    """DoubleValidator with fixup method to correct the input."""
 
     def validate(self, string, position):
-        """Check a text being typed (Qt validator)
+        """Check a text being typed (Qt validator).
 
         Parameters
         ----------
@@ -141,12 +133,10 @@ class FloatValidator(QDoubleValidator):
 
     def fixup_txt(self, text, gui_unit, val_unit):
         """When the input text is wrong, fixup is called to correct it in
-        the field
+        the field.
 
         Parameters
         ----------
-        self :
-            A FloatValidator object
         text : str
             The text to correct
         gui_unit : str

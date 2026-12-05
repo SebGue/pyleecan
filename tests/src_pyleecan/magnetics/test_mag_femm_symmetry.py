@@ -1,21 +1,24 @@
 """FEMM with and without the symmetries of the machine (IPMSM_xxx): the same results."""
 
-from numpy import pi, array, linspace
-from os.path import join
-import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
+from os.path import join
+
+import matplotlib.pyplot as plt
 import pytest
+from numpy import array, linspace, pi
 
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.definitions import dict_2D
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.definitions import dict_2D
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+
+
 @pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx(tmp_path):
-    """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry"""
+    """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry."""
     IPMSM_xxx = load_machine("IPMSM_xxx")
     simu = Simu1(name="test_FEMM_compare_IPMSM_xxx", machine=IPMSM_xxx)
 
@@ -47,7 +50,7 @@ def test_FEMM_compare_IPMSM_xxx(tmp_path):
         type_BH_stator=2, type_BH_rotor=2, is_periodicity_a=False, nb_worker=cpu_count()
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     assert IPMSM_xxx.comp_periodicity_spatial() == (4, True)
     # Copy the simu and activate the symmetry
@@ -71,7 +74,7 @@ def test_FEMM_compare_IPMSM_xxx(tmp_path):
     )
 @pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx_lam_sym(tmp_path):
-    """Test compute the Flux in FEMM of machine IPMSM_xxx, with is_fast_draw at True (with lamination symetry) or False (without)"""
+    """Test compute the Flux in FEMM of machine IPMSM_xxx, with is_fast_draw at True (with lamination symetry) or False (without)."""
     IPMSM_xxx = load_machine("IPMSM_xxx")
     simu = Simu1(name="test_FEMM_compare_IPMSM_xxx_lam_sym", machine=IPMSM_xxx)
 
@@ -107,7 +110,7 @@ def test_FEMM_compare_IPMSM_xxx_lam_sym(tmp_path):
         is_fast_draw=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     assert IPMSM_xxx.comp_periodicity_spatial() == (4, True)
     assert IPMSM_xxx.stator.comp_periodicity_geo() == (48, False)

@@ -12,32 +12,27 @@ if TYPE_CHECKING:
 
 
 class Mode(SolutionMat):
-    """Structural module: Mode object
+    """Mechanical model: Mode object.
 
     Attributes
     ----------
-    nat_freq : float or None, unit Hz, default None
-        Natural frequency of the mode
+    nat_freq : float or None, default None
+        Natural frequency of the mode [Hz]
     order_circ : int or None, default None, minimum 0
         Circumferential order
     order_long : int or None, default None, minimum 0
         Longitudinal order
     """
 
-    nat_freq: float | None = Field(default=None, json_schema_extra={"unit": "Hz"})
-    """Natural frequency of the mode"""
+    nat_freq: float | None = None
     order_circ: int | None = Field(default=None, ge=0)
-    """Circumferential order"""
     order_long: int | None = Field(default=None, ge=0)
-    """Longitudinal order"""
 
     def get_shape_pol(self, meshsol: MeshSolution | None = None) -> np.ndarray:
         """Return the mode shape in cartesian coordinates.
 
         Parameters
         ----------
-        self : Mode
-            a Mode object
         meshsol : MeshSolution, optional
             Mesh solution holding the mode
 
@@ -55,8 +50,6 @@ class Mode(SolutionMat):
 
         Parameters
         ----------
-        self : Mode
-            a Mode object
         meshsol : MeshSolution, optional
             Mesh solution holding the mode
 
@@ -74,8 +67,6 @@ class Mode(SolutionMat):
 
         Parameters
         ----------
-        self : Mode
-            a Mode object
         i : int
             index of the mode to plot
         meshsol : MeshSolution
@@ -93,8 +84,6 @@ class Mode(SolutionMat):
 
         Parameters
         ----------
-        self : Mode
-            a Mode object
         i : int
             index of the mode to plot
         meshsol : MeshSolution

@@ -58,7 +58,7 @@ RULE_FUNCTIONS = {
 
 
 def rule_function_module(fct_name):
-    """Module of the functions of a complex rule
+    """Module of the functions of a complex rule.
 
     Parameters
     ----------

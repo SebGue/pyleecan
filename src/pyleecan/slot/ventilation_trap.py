@@ -5,17 +5,16 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     ParentMissingError,
     TrapezeBuildGeometryError,
     VentilationTrapInstanceError,
 )
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.trapeze import Trapeze
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole import Hole
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -26,7 +25,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -36,63 +36,24 @@ if TYPE_CHECKING:
 
 
 class VentilationTrap(Hole):
-    """Trapezoidal axial ventilation ducts
+    """Trapezoidal axial ventilation ducts.
 
     Attributes
     ----------
-    D0 : float, unit m, default 1, minimum 0
-        Hole height
-    H0 : float, unit m, default 1, minimum 0
-        Radius of the hole bottom
-    W1 : float, unit m, default 1, minimum 0
-        Hole small basis
-    W2 : float, unit m, default 1, minimum 0
-        Hole large basis
+    D0 : float, default 1, minimum 0
+        Hole height [m]
+    H0 : float, default 1, minimum 0
+        Radius of the hole bottom [m]
+    W1 : float, default 1, minimum 0
+        Hole small basis [m]
+    W2 : float, default 1, minimum 0
+        Hole large basis [m]
     """
 
-    D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Hole height"""
-    H0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Radius of the hole bottom"""
-    W1: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Hole small basis"""
-    W2: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Hole large basis"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Hole.
-
-        Parameters
-        ----------
-        self : VentilationTrap
-            a VentilationTrap object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-        """
-
-        Z1 = (self.H0 - 1j * self.W1 / 2) * np.exp(1j * self.Alpha0)
-        Z2 = (self.H0 + self.D0 - 1j * self.W2 / 2) * np.exp(1j * self.Alpha0)
-        Z3 = (self.H0 + self.D0 + 1j * self.W2 / 2) * np.exp(1j * self.Alpha0)
-        Z4 = (self.H0 + 1j * self.W1 / 2) * np.exp(1j * self.Alpha0)
-        ZM1 = (Z1 + Z4) / 2
-        ZM2 = (Z2 + Z3) / 2
-        Zc = (self.H0 + (self.D0 / 2)) * np.exp(1j * self.Alpha0)
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Zc"] = Zc
-        point_dict["ZM1"] = ZM1
-        point_dict["ZM2"] = ZM2
-        return point_dict
+    D0: float = Field(default=1, ge=0)
+    H0: float = Field(default=1, ge=0)
+    W1: float = Field(default=1, ge=0)
+    W2: float = Field(default=1, ge=0)
 
     def build_geometry(
         self,
@@ -102,12 +63,10 @@ class VentilationTrap(Hole):
         *,
         lam: Lamination,
     ) -> list:
-        """Compute the curve needed to plot the ventilations
+        """Compute the curve needed to plot the ventilations.
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         alpha : float
             Angle for rotation (Default value = 0) [rad]
         delta : complex
@@ -156,12 +115,10 @@ class VentilationTrap(Hole):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Make sure that the ventialtion parameters are correctly set
+        """Make sure that the ventialtion parameters are correctly set.
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         lam : Lamination
             Lamination holding the hole
         """
@@ -177,12 +134,10 @@ class VentilationTrap(Hole):
 
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
-        ducts
+        ducts.
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         lam : Lamination
             Lamination holding the hole
 
@@ -201,12 +156,10 @@ class VentilationTrap(Hole):
         return (Rmin, Rmax)
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the surface of all the axial ventilation ducts
+        """Compute the surface of all the axial ventilation ducts.
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         lam : Lamination
             Lamination holding the hole
 
@@ -222,11 +175,7 @@ class VentilationTrap(Hole):
         return (self.W1 + self.W2) * 0.5 * self.D0
 
     def get_center(self) -> list:
-        """Return a list of center of the ventilations
-        Parameters
-        ----------
-        self : VentilationTrap
-            A VentilationTrap object
+        """Return a list of center of the ventilations.
 
         Returns
         -------
@@ -261,12 +210,10 @@ class VentilationTrap(Hole):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : VentilationTrap
-            A VentilationTrap object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -444,11 +391,9 @@ class VentilationTrap(Hole):
                 )
 
             # Zooming and cleaning
-            W = abs(point_dict["Z2"].imag) * 1.3
-            Rint = lam.Rint
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(-Rext / 10, Rext * 0.9)
             ax.set_xlim(Rext / 10, Rext)
             manager = plt.get_current_fig_manager()
@@ -465,5 +410,38 @@ class VentilationTrap(Hole):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Hole.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+        """
+
+        Z1 = (self.H0 - 1j * self.W1 / 2) * np.exp(1j * self.Alpha0)
+        Z2 = (self.H0 + self.D0 - 1j * self.W2 / 2) * np.exp(1j * self.Alpha0)
+        Z3 = (self.H0 + self.D0 + 1j * self.W2 / 2) * np.exp(1j * self.Alpha0)
+        Z4 = (self.H0 + 1j * self.W1 / 2) * np.exp(1j * self.Alpha0)
+        ZM1 = (Z1 + Z4) / 2
+        ZM2 = (Z2 + Z3) / 2
+        Zc = (self.H0 + (self.D0 / 2)) * np.exp(1j * self.Alpha0)
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Zc"] = Zc
+        point_dict["ZM1"] = ZM1
+        point_dict["ZM2"] = ZM2
+        return point_dict

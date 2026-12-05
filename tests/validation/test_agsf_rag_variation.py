@@ -1,17 +1,15 @@
-# -*- coding: utf-8 -*-
+from multiprocessing import cpu_count
+from os.path import join
+
 import pytest
 
-from os.path import join
-from multiprocessing import cpu_count
-
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
 from pyleecan.force.force_mt import ForceMT
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
-
-from pyleecan.definitions import dict_2D
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 DELTA = 1e-6
 
@@ -21,8 +19,9 @@ DELTA = 1e-6
 @pytest.mark.very_slow
 @pytest.mark.skip(reason="Parameter study with FEMM, without any check")
 def test_Benchmark_AGSF_Rag(tmp_path):
-    """Comparison of AGSF at different radius for the 12s10p benchmark
-    machine from publication:
+    """Comparison of AGSF at different radius for the 12s10p benchmark machine.
+
+    Machine from publication:
 
     DEVILLERS, Emile, HECQUET, Michel, CIMETIERE,
     Xavier, et al. Experimental benchmark for magnetic noise and vibrations

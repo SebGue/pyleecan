@@ -1,26 +1,30 @@
-from typing import cast
-
 from logging import getLogger
+from typing import cast
 
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.ui_sm_hole_mag import Ui_SMHoleMag
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import WIDGET_LIST, WHoleMag
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.errors import SlotCheckError
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
     HolePage,
     empty_hole,
     first_magnet,
 )
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
-from pyleecan._core.config.loggers import GUI_LOG_NAME
-from pyleecan._core.errors import SlotCheckError
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import (
+    PHoleM50,
+)
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.ui_sm_hole_mag import Ui_SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import (
+    WIDGET_LIST,
+    WHoleMag,
+)
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 
 
 class SMHoleMag(Ui_SMHoleMag, QWidget):
-    """Step to set several Holes"""
+    """Step to set several Holes."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -30,12 +34,10 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the widget according to machine
+        """Initialize the widget according to machine.
 
         Parameters
         ----------
-        self : SMHoleMag
-            A SMHoleMag widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -85,7 +87,7 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         self.b_plot.clicked.connect(self.s_plot)
 
     def add_tab(self, index):
-        """Add the tab of a hole"""
+        """Add the tab of a hole."""
         tab = WHoleMag(
             self, is_mag=self.is_mag(), index=index, material_dict=self.material_dict
         )
@@ -93,13 +95,13 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         self.tab_hole.addTab(tab, "Hole Set " + str(index + 1))
 
     def apply_draft(self):
-        """Put the holes being edited in the lamination, even if they are not finished"""
+        """Put the holes being edited in the lamination, even if they are not finished."""
         for ii in range(self.tab_hole.count()):
             self.get_tab(ii).apply_draft()
 
     @staticmethod
     def check(lamination):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -126,26 +128,26 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
                 return str(error)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def get_tab(self, index) -> WHoleMag:
-        """Tab of a hole"""
+        """Tab of a hole."""
         return cast(WHoleMag, self.tab_hole.widget(index))
 
     def is_mag(self):
-        """False: no magnet in the holes (SyRM)"""
+        """False: no magnet in the holes (SyRM)."""
         return self.machine.type_machine != 5
 
     def new_hole(self, Zh):
-        """Hole to fill, with the magnet of the first one"""
+        """Hole to fill, with the magnet of the first one."""
         magnet = None
         if self.is_mag():
             magnet = first_magnet(self.obj.hole[0] if self.obj.hole else None)
         return empty_hole(PHoleM50, Zh=Zh, magnet=magnet)
 
     def problem(self):
-        """Message of what is wrong in the holes being edited (None if they are valid)"""
+        """Message of what is wrong in the holes being edited (None if they are valid)."""
         problem = None
         count = self.tab_hole.count()
         for ii in range(count):  # All of them: to show their errors
@@ -155,24 +157,12 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         return problem
 
     def s_add(self):
-        """Signal to add a new hole
-
-        Parameters
-        ----------
-        self : SMHoleMag
-            a SMHoleMag object
-        """
+        """Signal to add a new hole."""
         self.obj.hole.append(self.new_hole(self.obj.hole[0].Zh))
         self.add_tab(len(self.obj.hole) - 1)
 
     def s_plot(self):
-        """Try to plot the lamination
-
-        Parameters
-        ----------
-        self : SMHoleMag
-            a SMHoleMag object
-        """
+        """Try to plot the lamination."""
         # Update p
         for hole in self.obj.hole:
             hole.Zh = self.machine.stator.winding.p * 2
@@ -196,12 +186,10 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
                 QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
 
     def s_remove(self, index):
-        """Signal to remove the last hole
+        """Signal to remove the last hole.
 
         Parameters
         ----------
-        self : SMHoleMag
-            a SMHoleMag object
         index : int
             Index of the tab to remove
         """
@@ -221,12 +209,10 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
             return
 
     def set_hole_pitch(self, Zh):
-        """Update out_hole_pitch with the correct value
+        """Update out_hole_pitch with the correct value.
 
         Parameters
         ----------
-        self : SMHoleMag
-            A SMHoleMag object
         Zh : int
             The current value of Zh
         """
@@ -237,7 +223,7 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
             hole_pitch = 360.0 / Zh
             self.out_hole_pitch.setText(
                 Zh_txt
-                + "%.4g" % (hole_pitch)
+                + format(hole_pitch, ".4g")
                 + " [°] = "
                 + "%.4g" % (hole_pitch * pi / 180)
                 + " [rad]"

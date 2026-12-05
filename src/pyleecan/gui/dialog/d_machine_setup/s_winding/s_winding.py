@@ -1,15 +1,14 @@
-
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
+from pyleecan.gui.dialog.d_machine_setup.s_winding.ui_s_winding import Ui_SWinding
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
-from pyleecan.gui.utils.log_error import log_error
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.s_winding.ui_s_winding import Ui_SWinding
-from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 
 IDX_SINGLE_LAYER = 0
 """Index of the single layer winding in the combobox of the layers"""
@@ -20,7 +19,7 @@ IDX_DOUBLE_LAYER_TAN = 2
 
 
 class SWinding(Ui_SWinding, QWidget):
-    """Step to define the winding pattern & circuit"""
+    """Step to define the winding pattern & circuit."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -30,12 +29,10 @@ class SWinding(Ui_SWinding, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -209,7 +206,7 @@ class SWinding(Ui_SWinding, QWidget):
 
     @staticmethod
     def check(lamination):
-        """Check that the lamination have all the needed field set
+        """Check that the lamination have all the needed field set.
 
         Parameters
         ----------
@@ -243,13 +240,7 @@ class SWinding(Ui_SWinding, QWidget):
             return str(e)
 
     def comp_output(self):
-        """Update the shape and period Label to match the current winding setup
-
-        Parameters
-        ----------
-        self : SWinding
-            a SWinding object
-        """
+        """Update the shape and period Label to match the current winding setup."""
 
         wind = self.obj.winding  # For readability
 
@@ -286,12 +277,12 @@ class SWinding(Ui_SWinding, QWidget):
         try:
             Ntspc = str(self.obj.winding.comp_Ntsp(self.obj.slot.Zs, lam=self.obj))
             Ntspc = Ntspc[:-2] if Ntspc[-2:] == ".0" else Ntspc
-        except:
+        except Exception:
             Ntspc = "?"
         try:
             Ncspc = str(self.obj.winding.comp_Ncspc(self.obj.slot.Zs, lam=self.obj))
             Ncspc = Ncspc[:-2] if Ncspc[-2:] == ".0" else Ncspc
-        except:
+        except Exception:
             Ncspc = "?"
         self.out_Ncspc.setText(
             self.tr("Coils in series per parallel circuit: ") + Ncspc
@@ -299,7 +290,7 @@ class SWinding(Ui_SWinding, QWidget):
         self.out_Ntspc.setText(self.tr("Turns in series per phase: ") + Ntspc)
 
     def hide_star_widget(self, is_hide=True):
-        """To display/hide the star of slot widgets"""
+        """To display/hide the star of slot widgets."""
         if is_hide:
             self.in_Ntcoil.hide()
             self.in_coil_pitch.hide()
@@ -326,11 +317,11 @@ class SWinding(Ui_SWinding, QWidget):
             self.b_plot_radial.setEnabled(True)
 
     def refresh_needed(self):
-        """The winding has changed: it can be generated again"""
+        """The winding has changed: it can be generated again."""
         self.b_generate.setEnabled(True)
 
     def s_export_csv(self):
-        """Export the winding matrix to csv"""
+        """Export the winding matrix to csv."""
         if self.machine.name is not None:
             name = self.machine.name + "_Winding.csv"
         else:
@@ -352,7 +343,7 @@ class SWinding(Ui_SWinding, QWidget):
                 return
 
     def s_generate(self):
-        """Signal to generate the winding from the widgets"""
+        """Signal to generate the winding from the widgets."""
         # Update winding object
         self.obj.winding.qs = self.si_qs.value()
         self.obj.winding.Nlayer = (
@@ -398,7 +389,7 @@ class SWinding(Ui_SWinding, QWidget):
                     self.obj.winding.is_change_layer = False
                 self.obj.winding.get_connection_mat(lam=self.obj)
 
-        except Exception as e:
+        except Exception:
             log_error(
                 self,
                 "Error while creating the winding:\nStar of slot algorithm didn't managed to find a solution for the combination Zs="
@@ -426,7 +417,7 @@ class SWinding(Ui_SWinding, QWidget):
         self.saveNeeded.emit()
 
     def s_import_csv(self):
-        """Import the winding matrix to csv"""
+        """Import the winding matrix to csv."""
         load_path = str(
             QFileDialog.getOpenFileName(
                 self, self.tr("Load file"), "", "CSV (*.csv);;All files (*.*)"
@@ -445,13 +436,7 @@ class SWinding(Ui_SWinding, QWidget):
                 return
 
     def s_plot_linear(self):
-        """Plot linear pattern of the winding defined
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        """
+        """Plot linear pattern of the winding defined."""
         try:
             fig, _ = self.obj.winding.plot_linear(
                 is_show_fig=not self.is_test, lam=self.obj, machine=self.machine
@@ -470,7 +455,7 @@ class SWinding(Ui_SWinding, QWidget):
             log_error(self, err_msg)
 
     def s_plot_mmf(self):
-        """Plot the unit mmf of the stator"""
+        """Plot the unit mmf of the stator."""
         if self.machine is not None:
             try:
                 self.fig_mmf = self.machine.stator.plot_mmf_unit(
@@ -484,13 +469,7 @@ class SWinding(Ui_SWinding, QWidget):
                 log_error(self, err_msg)
 
     def s_plot_radial(self):
-        """Plot radial pattern of the winding defined
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        """
+        """Plot radial pattern of the winding defined."""
         try:
             fig, _ = self.obj.plot(
                 is_winding_connection=True,
@@ -513,12 +492,10 @@ class SWinding(Ui_SWinding, QWidget):
 
     def set_is_permute_B_C(self, value):
         """Signal to update the value of is_permute_B_C according to the
-        widget
+        widget.
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding object
         value : int
             New value of is_permute_B_C
         """
@@ -532,12 +509,10 @@ class SWinding(Ui_SWinding, QWidget):
 
     def set_is_reverse_layer(self, value):
         """Signal to update the value of is_reverse_layer according to the
-        widget
+        widget.
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding object
         value : int
             New value of is_reverse_layer
         """
@@ -550,12 +525,10 @@ class SWinding(Ui_SWinding, QWidget):
 
     def set_is_reverse_wind(self, value):
         """Signal to update the value of is_reverse_wind according to the
-        widget
+        widget.
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding object
         value : int
             New value of is_reverse_wind
         """
@@ -568,13 +541,7 @@ class SWinding(Ui_SWinding, QWidget):
         self.saveNeeded.emit()
 
     def set_Npcp(self):
-        """Signal to update the value of Npcp according to the line edit
-
-        Parameters
-        ----------
-        self : SWinding
-            a SWinding object
-        """
+        """Signal to update the value of Npcp according to the line edit."""
         self.obj.winding.Npcp = self.si_Npcp.value()
         self.comp_output()
         # Notify the machine GUI that the machine has changed
@@ -582,12 +549,7 @@ class SWinding(Ui_SWinding, QWidget):
 
     def set_Nslot(self):
         """Signal to update the value of Nslot_shift_wind according to the
-        spinbox
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
+        spinbox.
         """
         self.obj.winding.Nslot_shift_wind = self.si_Nslot.value()
         self.update_graph()
@@ -596,24 +558,17 @@ class SWinding(Ui_SWinding, QWidget):
 
     def set_Ntcoil(self):
         """Signal to update the value of Ntcoil according to the
-        spinbox
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
+        spinbox.
         """
         self.obj.winding.Ntcoil = self.si_Ntcoil.value()
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
     def set_type(self, index):
-        """Signal to update the winding type
+        """Signal to update the winding type.
 
         Parameters
         ----------
-        self : SWinding
-            A SWinding object
         index : int
             Index of selected type
         """
@@ -651,7 +606,7 @@ class SWinding(Ui_SWinding, QWidget):
         self.obj.winding.Npcp = self.si_Npcp.value()
 
     def show_layer_widget(self):
-        """Show the widgets of the layers and of the coil pitch"""
+        """Show the widgets of the layers and of the coil pitch."""
         # Coil pitch (or coil span)
         if self.obj.winding.coil_pitch in [0, None]:
             if self.obj.winding.p is None:  # SRM
@@ -686,7 +641,7 @@ class SWinding(Ui_SWinding, QWidget):
                 self.obj.winding.is_change_layer = False
 
     def update_graph(self, is_lam_only=False):
-        """Plot the lamination with/without the winding"""
+        """Plot the lamination with/without the winding."""
         self.w_viewer.axes.clear()
         # Plot the lamination in the viewer fig
         try:
@@ -708,5 +663,5 @@ class SWinding(Ui_SWinding, QWidget):
 
         # Update the Graph
         self.w_viewer.axes.set_axis_off()
-        self.w_viewer.axes.axis("equal")
+        self.w_viewer.axes.set_aspect("equal", adjustable="box")
         self.w_viewer.draw()

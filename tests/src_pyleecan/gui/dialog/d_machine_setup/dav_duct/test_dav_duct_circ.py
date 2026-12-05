@@ -1,27 +1,28 @@
-# -*- coding: utf-8 -*-
 
-from tests.src_pyleecan.gui import incomplete
 import sys
 
 import pytest
+from numpy import pi
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import (
+    PVentCirc,
+)
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
+from tests.src_pyleecan.gui import incomplete
 from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import VENT_CIRC_INDEX
-from numpy import pi
 
 
-class TestDAVDuctCirc(object):
-    """Test that the widget DAVDuct behave like it should"""
+class TestDAVDuctCirc:
+    """Test that the widget DAVDuct behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         if not QtWidgets.QApplication.instance():
             self.app = QtWidgets.QApplication(sys.argv)
@@ -39,12 +40,12 @@ class TestDAVDuctCirc(object):
         self.app.quit()
 
     def test_init_circ(self, setup):
-        """Check that the Widget initialise for circular ventilations"""
+        """Check that the Widget initialise for circular ventilations."""
         assert setup["widget"].tab_vent.count() == 2
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentCirc
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentCirc
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_CIRC_INDEX
@@ -55,7 +56,7 @@ class TestDAVDuctCirc(object):
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
         # Second set
-        assert type(setup["widget"].tab_vent.widget(1).w_vent) == PVentCirc
+        assert type(setup["widget"].tab_vent.widget(1).w_vent) is PVentCirc
         assert (
             setup["widget"].tab_vent.widget(1).c_vent_type.currentIndex()
             == VENT_CIRC_INDEX
@@ -90,14 +91,14 @@ class TestDAVDuctCirc(object):
         assert setup["widget"].lam.axial_vent[0].Alpha0 == pi / 10
 
     def test_add_circ(self, setup):
-        """Test that you can add circ ventilation"""
+        """Test that you can add circ ventilation."""
         setup["widget"].b_new.clicked.emit()
 
         assert setup["widget"].tab_vent.count() == 3
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentCirc
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentCirc
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_CIRC_INDEX
@@ -108,7 +109,7 @@ class TestDAVDuctCirc(object):
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
         # Second set
-        assert type(setup["widget"].tab_vent.widget(1).w_vent) == PVentCirc
+        assert type(setup["widget"].tab_vent.widget(1).w_vent) is PVentCirc
         assert (
             setup["widget"].tab_vent.widget(1).c_vent_type.currentIndex()
             == VENT_CIRC_INDEX
@@ -119,18 +120,18 @@ class TestDAVDuctCirc(object):
         assert setup["widget"].tab_vent.widget(1).lf_Alpha0.value() == 0
 
         # Third set
-        assert type(setup["widget"].tab_vent.widget(2).w_vent) == PVentCirc
+        assert type(setup["widget"].tab_vent.widget(2).w_vent) is PVentCirc
         assert (
             setup["widget"].tab_vent.widget(2).c_vent_type.currentIndex()
             == VENT_CIRC_INDEX
         )
         assert setup["widget"].tab_vent.widget(2).w_vent.si_Zh.value() == 8
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_H0.value() == None
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_D0.value() == None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_H0.value() is None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_D0.value() is None
         assert setup["widget"].tab_vent.widget(2).lf_Alpha0.value() == 0
 
     def test_remove_circ(self, setup):
-        """Test that you can remove circ ventilation"""
+        """Test that you can remove circ ventilation."""
 
         b_remove = (
             setup["widget"]
@@ -142,7 +143,7 @@ class TestDAVDuctCirc(object):
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentCirc
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentCirc
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_CIRC_INDEX
@@ -153,7 +154,7 @@ class TestDAVDuctCirc(object):
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
     def test_check_PVentCirc(self, setup):
-        """Test that check of PVentCirc"""
+        """Test that check of PVentCirc."""
         lam = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)
         vent = incomplete(VentilationCirc, Zh=8, H0=10e-3, D0=40e-3, Alpha0=None)
         assert PVentCirc(vent=vent, lam=lam).check() is None

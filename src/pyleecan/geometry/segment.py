@@ -16,40 +16,33 @@ from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.schematics import TEXT_BOX
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
-    from pyleecan.geometry.arc import Arc
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
+    from pyleecan.geometry.arc import Arc
     from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
 
 class Segment(Line):
-    """A segment between two points
+    """A segment between two points.
 
     Attributes
     ----------
     begin : complex, default 0j
-        begin point of the line
+        Begin point of the line
     end : complex, default 0j
-        end point of the line
+        End point of the line
     """
 
     begin: Complex = 0j
-    """begin point of the line"""
     end: Complex = 0j
-    """end point of the line"""
 
     def check(self) -> None:
-        """assert that the line is correct (begin != end)
-
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
+        """Assert that the line is correct (begin != end).
 
         Returns
         -------
@@ -69,12 +62,10 @@ class Segment(Line):
             )
 
     def comp_distance(self, Z: complex) -> float:
-        """Compute the distance of a point to the Segment
+        """Compute the distance of a point to the Segment.
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         Z : complex
             Complex coordinate of the point
 
@@ -90,12 +81,7 @@ class Segment(Line):
         return self.distance_numpy(Z1, Z2, Z3)
 
     def comp_length(self) -> float:
-        """Compute the length of the line
-
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
+        """Compute the length of the line.
 
         Returns
         -------
@@ -118,12 +104,10 @@ class Segment(Line):
 
     def discretize(self, nb_point: int = Line.LINE_NPOINT_D) -> np.ndarray:
         """Return the discretize version of the Segment.
-        Begin and end are always returned
+        Begin and end are always returned.
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         nb_point : int
             Number of points to add to discretize the line (Default value = LINE_NPOINT_D)
 
@@ -158,7 +142,7 @@ class Segment(Line):
     @staticmethod
     def distance_numpy(A, B, P):
         # from: https://gist.github.com/nim65s/5e9902cd67f094ce65b0
-        """segment line AB, point P, where each one is an array([x, y])"""
+        """Segment line AB, point P, where each one is an array([x, y])."""
         if all(A == P) or all(B == P):
             return 0
         if (
@@ -190,7 +174,7 @@ class Segment(Line):
         group=None,
         is_draw: bool = True,
     ) -> None:
-        """<   Draw the segment in FEMM and assign the property
+        """<   Draw the segment in FEMM and assign the property.
 
         Parameters
         ----------
@@ -251,12 +235,7 @@ class Segment(Line):
         femm.handler.mi_clearselected()
 
     def get_begin(self) -> complex:
-        """Return the begin point of the segment
-
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
+        """Return the begin point of the segment.
 
         Returns
         -------
@@ -267,12 +246,7 @@ class Segment(Line):
         return self.begin
 
     def get_end(self) -> complex:
-        """Return the end point of the segment
-
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
+        """Return the end point of the segment.
 
         Returns
         -------
@@ -283,12 +257,7 @@ class Segment(Line):
         return self.end
 
     def get_middle(self) -> complex:
-        """Return the point at the middle of the Segment
-
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
+        """Return the point at the middle of the Segment.
 
         Returns
         -------
@@ -307,12 +276,10 @@ class Segment(Line):
 
     def intersect_line(self, Z1, Z2) -> list:
         """Return a list (0, 1 or 2 complex) of coordinates of the
-        intersection of the segment with a line defined by two complex
+        intersection of the segment with a line defined by two complex.
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         Z1 : complex
             First point of the line
         Z2 : complex
@@ -349,12 +316,10 @@ class Segment(Line):
 
     def intersect_obj(self, other: Line, is_on_line: bool = True) -> list:
         """Find the intersection points between this line
-        and another line object
+        and another line object.
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         other : Line
             The other line object to intersect
         is_on_line : bool
@@ -389,12 +354,7 @@ class Segment(Line):
         return Z_list
 
     def is_arc(self) -> bool:
-        """Check if the line is an Arc
-
-        Parameters
-        ----------
-        self : Segment
-            A Segment object
+        """Check if the line is an Arc.
 
         Returns
         -------
@@ -405,12 +365,10 @@ class Segment(Line):
         return False
 
     def is_on_line(self, Z: complex) -> bool:
-        """Check is a point defined by its complex coordinate is on the segment
+        """Check is a point defined by its complex coordinate is on the segment.
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         Z : complex
             Complex coordinate of the point
 
@@ -445,12 +403,10 @@ class Segment(Line):
         offset_label: complex = 0,
         fontsize: int = 12,
     ) -> tuple[Figure, Axes]:
-        """Plot the segment
+        """Plot the segment.
 
         Parameters
         ----------
-        self : Segment
-            A Segment object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -514,26 +470,17 @@ class Segment(Line):
         return fig, ax
 
     def reverse(self) -> None:
-        """Reverse the begin and end point of the Line
-
-        Parameters
-        ----------
-        self : Segment
-            An Segment object
-        """
+        """Reverse the begin and end point of the Line."""
 
         end = self.end
         self.end = self.begin
         self.begin = end
 
     def rotate(self, angle: float) -> None:
-        """Rotation of the Segment of angle
+        """Rotation of the Segment of angle.
 
         Parameters
         ----------
-        self : Segment
-            An Segment Object
-
         angle : float
             the angle of rotation [rad]
 
@@ -553,12 +500,10 @@ class Segment(Line):
         self.end = self.end * np.exp(1j * angle)
 
     def scale(self, scale_factor: float) -> None:
-        """Scale the coordinates of the begin/end
+        """Scale the coordinates of the begin/end.
 
         Parameters
         ----------
-        self : Segment
-            A Segment Object
         scale_factor : float
             the Scale factor [-]
 
@@ -571,12 +516,10 @@ class Segment(Line):
         self.end = self.end * scale_factor
 
     def split_half(self, is_begin: bool = True) -> None:
-        """Cut the line in half (modify the object)
+        """Cut the line in half (modify the object).
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
         is_begin : bool
             True to keep the part begin=>middle, False for the part middle=>end
         """
@@ -596,12 +539,10 @@ class Segment(Line):
         DELTA=1e-09,
     ):
         """Cut the Segment according to a line defined by two complex
-        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis
+        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis.
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
         Z1 : complex
             First point of the cutting Line
         Z2 : complex
@@ -633,7 +574,7 @@ class Segment(Line):
                 # Begin and end on bot
                 return [], [self.model_copy(deep=True)]
             else:
-                raise Exception("Split Segment error (case 0 int)")
+                raise RuntimeError("Split Segment error (case 0 int)")
             # return [self.copy()], []
         elif len(Z_int) == 1:
             # One intersection => Three possible lines
@@ -661,18 +602,16 @@ class Segment(Line):
             elif Ze.imag < -DELTA:  # End on bot
                 return [], [line3]
             else:
-                raise Exception("Split Segment error (case 1 int)")
+                raise RuntimeError("Split Segment error (case 1 int)")
         elif len(Z_int) == 2:
             # The segment is on the line => Copy the line twice
             return [self.model_copy(deep=True)], [self.model_copy(deep=True)]
 
     def split_point(self, Z1: complex, is_begin: bool = True) -> None:
-        """Cut the Segment according to a point on the segment
+        """Cut the Segment according to a point on the segment.
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
         Z1 : complex
             Cutting point on the line
         is_begin : bool
@@ -680,7 +619,7 @@ class Segment(Line):
         """
 
         if not self.is_on_line(Z1):
-            raise Exception("Point is not on the line")
+            raise ValueError("Point is not on the line")
 
         if is_begin:
             self.end = Z1
@@ -688,13 +627,10 @@ class Segment(Line):
             self.begin = Z1
 
     def translate(self, Zt: complex) -> None:
-        """Translate the Segment object
+        """Translate the Segment object.
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
-
         Zt : complex
             Complex value for translation
 

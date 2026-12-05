@@ -3,15 +3,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 import numpy as np
-from pydantic import Field
 
-from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import Complex, NDArray
 from pyleecan.electrical.eec import EEC
-from pyleecan.scidatatool.utils.dqh_transformation import n2abc
 from pyleecan.machine.utils.labels import ROTOR_LAB, STATOR_LAB
+from pyleecan.scidatatool.utils.dqh_transformation import n2abc
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
@@ -20,198 +19,60 @@ if TYPE_CHECKING:
 
 
 class EEC_SCIM(EEC):
-    """Electric module: Electrical Equivalent Circuit for Squirrel Cage Induction Machine
+    """Electric module: Electrical Equivalent Circuit for Squirrel Cage Induction Machine.
 
     Attributes
     ----------
-    Rfe : float or None, unit Ohm, default None
-        Iron loss resistance
-    L1 : float or None, unit H, default None
-        Stator phase inductance
-    R2 : float or None, unit Ohm, default None
-        Rotor phase resistance
-    L2 : float or None, unit H, default None
-        Rotor phase inductance
+    Rfe : float or None, default None
+        Iron loss resistance [Ohm]
+    L1 : float or None, default None
+        Stator phase inductance [H]
+    R2 : float or None, default None
+        Rotor phase resistance [Ohm]
+    L2 : float or None, default None
+        Rotor phase inductance [H]
     K21Z : float or None, default None
-        transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance
+        Transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance
     K21I : float or None, default None
-        transformation ratio from secondary (2, rotor) to primary (1, stator) for current
-    Im_table : ndarray or None, unit Arms, default None
-        Array of magnetizing current
-    Lm_table : ndarray or None, unit H, default None
-        Array of magnetizing inductance function of Im_table
-    I1 : complex or None, unit Arms, default None
-        Stator phase current (after solve)
-    I2 : complex or None, unit Arms, default None
-        Rotor phase current (after solve)
-    U1 : complex or None, unit Vrms, default None
-        Stator phase voltage (after solve)
-    U2 : complex or None, unit Vrms, default None
-        Rotor phase voltage (after solve)
-    If : complex or None, unit Arms, default None
-        Iron loss current (after solve)
-    Lm : float or None, unit H, default None
-        Magnetizing inductance (after solve)
-    Im : complex or None, unit Arms, default None
-        Magnetizing current (after solve)
+        Transformation ratio from secondary (2, rotor) to primary (1, stator) for current
+    Im_table : ndarray or None, default None
+        Array of magnetizing current [Arms]
+    Lm_table : ndarray or None, default None
+        Array of magnetizing inductance function of Im_table [H]
+    I1 : complex or None, default None
+        Stator phase current (after solve) [Arms]
+    I2 : complex or None, default None
+        Rotor phase current (after solve) [Arms]
+    U1 : complex or None, default None
+        Stator phase voltage (after solve) [Vrms]
+    U2 : complex or None, default None
+        Rotor phase voltage (after solve) [Vrms]
+    If : complex or None, default None
+        Iron loss current (after solve) [Arms]
+    Lm : float or None, default None
+        Magnetizing inductance (after solve) [H]
+    Im : complex or None, default None
+        Magnetizing current (after solve) [Arms]
     """
 
-    Rfe: float | None = Field(default=None, json_schema_extra={"unit": "Ohm"})
-    """Iron loss resistance"""
-    L1: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator phase inductance"""
-    R2: float | None = Field(default=None, json_schema_extra={"unit": "Ohm"})
-    """Rotor phase resistance"""
-    L2: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Rotor phase inductance"""
+    Rfe: float | None = None
+    L1: float | None = None
+    R2: float | None = None
+    L2: float | None = None
     K21Z: float | None = None
-    """transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance"""
     K21I: float | None = None
-    """transformation ratio from secondary (2, rotor) to primary (1, stator) for current"""
-    Im_table: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Array of magnetizing current"""
-    Lm_table: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Array of magnetizing inductance function of Im_table"""
-    I1: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Stator phase current (after solve)"""
-    I2: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Rotor phase current (after solve)"""
-    U1: Complex | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """Stator phase voltage (after solve)"""
-    U2: Complex | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """Rotor phase voltage (after solve)"""
-    If: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Iron loss current (after solve)"""
-    Lm: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Magnetizing inductance (after solve)"""
-    Im: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Magnetizing current (after solve)"""
-
-    def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
-        """Calculate magnetizing flux (not used)
-
-        Parameters
-        ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
-        out: Output
-            An Output object
-
-        Returns
-        ------
-        Phi_s : float
-            Stator flux linkage [Wb]
-        Phi_r : float
-            Rotor flux linkage [Wb]
-        """
-
-        # TODO add fix for single time value
-        # TODO add option to calculate RMS instead of mean fluxlinkage
-
-        # some readability
-        logger = get_logger(self)
-        machine = out.simu.machine
-        p = machine.rotor.winding.p
-        qsr = machine.rotor.winding.qs
-        sym, is_anti_per = machine.comp_periodicity_spatial()
-        sym = sym
-
-        # get the fluxlinkages
-        if out.mag.Phi_wind is None:
-            raise FieldMissingError(
-                "OutMag.Phi_wind is None: the simulation stored no winding flux linkage"
-            )
-        if out.simu.mag is None:
-            raise FieldMissingError(
-                "Simulation.mag is None: the simulation has no magnetic model"
-            )
-        Phi = out.mag.Phi_wind[ROTOR_LAB + "-0"].get_along("time", "phase")[
-            "Phi_{wind}"
-        ]
-
-        # reconstruct fluxlinkage in case of (anti) periodicity
-        if out.simu.mag.is_periodicity_a:
-            # reconstruct anti periodicity
-            if is_anti_per:
-                qsr_eff = qsr // (sym * (1 + is_anti_per))
-                for ii in range(qsr_eff):
-                    if not all(np.isnan(Phi[:, ii + qsr_eff]).tolist()):
-                        logger.warning(
-                            f"{type(self).__name__}: "
-                            + f"Rotor fluxlinkage of bar {ii + qsr_eff} will be overridden."
-                        )
-                    Phi[:, ii + qsr_eff] = -Phi[:, ii]
-            # reconstruct periodicity
-            if sym != 1:
-                qsr_eff = qsr // sym
-                if not all(np.isnan(Phi[:, qsr_eff:]).tolist()):
-                    logger.warning(
-                        f"{type(self).__name__}: "
-                        + f"Rotor fluxlinkage of bar "
-                        + "starting with {qsr_eff} will be overridden."
-                    )
-                for ii in range(sym - 1):
-                    id0 = qsr_eff * (ii + 1)
-                    id1 = qsr_eff * (ii + 2)
-                    Phi[:, id0:id1] = Phi[:, :qsr_eff]
-
-            # rescale
-            Phi = Phi / (sym * (1 + is_anti_per))
-
-        # compute mean value of periodic bar flux linkage
-        Phi_ab = np.zeros([Phi.shape[0], 2])
-        if (qsr % p) == 0:
-            qsr_per_pole = qsr // p
-            for ii in range(p):
-                id0 = qsr_per_pole * ii
-                id1 = qsr_per_pole * (ii + 1)
-                Phi_ab += n2abc(Phi[:, id0:id1]) / p
-        else:
-            logger.warning(f"{type(self).__name__}: " + "Not Implemented Yet")
-
-        # compute rotor and stator flux linkage
-        Phi_r = abs(Phi_ab[:, 0] + 1j * Phi_ab[:, 1]).mean() / np.sqrt(2)
-        Phi_ab = n2abc(
-            out.mag.Phi_wind[STATOR_LAB + "-0"].get_along("time", "phase")["Phi_{wind}"]
-        )
-        Phi_s = abs(Phi_ab[:, 0] + 1j * Phi_ab[:, 1]).mean() / np.sqrt(2)
-
-        return Phi_s, Phi_r
-
-    def _comp_Lm_FEA(
-        self, machine: Machine, K21Z: float, Xke_skinS: float
-    ) -> tuple[float, float]:
-        """Calculate magnetizing flux (not used)
-
-        Parameters
-        ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
-        machine: Machine
-            A Machine object
-        K21Z: float
-            Stator to rotor impedance ratio
-        Xke_skinS: float
-            Skin effect on stator inductance
-
-        Returns
-        ------
-        Phi_s : float
-            Stator magnetizing flux [Wb]
-        I_m : float
-            Stator magnetizing current [A]
-        """
-
-        raise NotImplementedError("EEC_SCIM._comp_Lm_FEA is not finished (as in v1)")
+    Im_table: NDArray | None = None
+    Lm_table: NDArray | None = None
+    I1: Complex | None = None
+    I2: Complex | None = None
+    U1: Complex | None = None
+    U2: Complex | None = None
+    If: Complex | None = None
+    Lm: float | None = None
+    Im: Complex | None = None
 
     def clear_parameters(self) -> None:
-        """Clear all the parameters of an EEC_SCIM
-
-        Parameters
-        ----------
-        self : EEC_SCIM
-            An EEC_SCIM object
-        """
+        """Clear all the parameters of an EEC_SCIM."""
 
         self.R1 = None
         self.R2 = None
@@ -225,19 +86,17 @@ class EEC_SCIM(EEC):
         self.Xkr_skinR, self.Xke_skinR = 1, 1
 
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
-        """Compute the electrical Joule losses
+        """Compute the electrical Joule losses.
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         machine : Machine
             a Machine object
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """
@@ -258,16 +117,20 @@ class EEC_SCIM(EEC):
 
         return out_dict
 
-    def comp_K21(self, *, machine: Machine) -> None:
-        """Compute and set winding transformation ratios
+    def comp_K21(self, *, machine: Machine) -> tuple[float, float]:
+        """Compute and set winding transformation ratios.
 
         Parameters
         ----------
-        self : EEC_SCIM
-            An EEC_SCIM objects
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        K21Z : float
+            Transformation ratio from rotor to stator for impedance
+        K21I : float
+            Transformation ratio from rotor to stator for current
         """
 
         Zr = machine.rotor.slot.Zs
@@ -281,24 +144,27 @@ class EEC_SCIM(EEC):
             1 * 0.5
         )  # (xi1[0] * Ntspc1) / (xi2[0] * Ntspc2)  for DFIM
         # transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance in SCIM case
-        self.K21Z = (qs / Zr) * K21**2
+        self.K21Z = K21Z = (qs / Zr) * K21**2
         # transformation ratio from secondary (2, rotor) to primary (1, stator) for current  in SCIM case
-        self.K21I = (qs / Zr) * K21
+        self.K21I = K21I = (qs / Zr) * K21
+        return K21Z, K21I
 
-    def comp_L1(self, L1_ref: float | None = None) -> None:
-        """Compute and set the Stator phase inductance for the equivalent electrical circuit
+    def comp_L1(self, L1_ref: float | None = None) -> float:
+        """Compute and set the Stator phase inductance for the equivalent electrical circuit.
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         L1_ref : float
             reference inductance
 
+        Returns
+        -------
+        L1 : float
+            Stator phase inductance [H]
         """
 
         if L1_ref is None:
-            raise Exception("L1 parameter for EEC_SCIM must be enforced !")
+            raise FieldMissingError("L1 parameter for EEC_SCIM must be enforced !")
             if self.type_comp_Lr == 1:
                 # analytic calculation
                 # L10 = machine.stator.slot.comp_inductance_leakage_ANL() #TODO
@@ -308,22 +174,25 @@ class EEC_SCIM(EEC):
                 # L1 = machine.rotor.slot.comp_inductance_leakage_FEA() #TODO
                 pass
 
-        self.L1 = L1_ref * self.Xke_skinS
+        self.L1 = L1 = L1_ref * self.Xke_skinS
+        return L1
 
-    def comp_L2(self, L2_ref: float | None = None) -> None:
-        """Compute and set the Rotor phase inductance for the equivalent electrical circuit
+    def comp_L2(self, L2_ref: float | None = None) -> float:
+        """Compute and set the Rotor phase inductance for the equivalent electrical circuit.
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         L2_ref : float
             reference inductance
 
+        Returns
+        -------
+        L2 : float
+            Rotor phase inductance [H]
         """
 
         if L2_ref is None:
-            raise Exception("L2 parameter for EEC_SCIM must be enforced !")
+            raise FieldMissingError("L2 parameter for EEC_SCIM must be enforced !")
             if self.type_comp_Lr == 1:
                 # analytic calculation
                 # L2 = machine.rotor.slot.comp_inductance_leakage_ANL() #TODO
@@ -333,16 +202,15 @@ class EEC_SCIM(EEC):
                 # L2 = machine.rotor.slot.comp_inductance_leakage_FEA() #TODO
                 pass
 
-        self.L2 = L2_ref * self.Xke_skinR
+        self.L2 = L2 = L2_ref * self.Xke_skinR
+        return L2
 
     def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the equivalent electrical circuit:
-        resistance, skin effect factors and inductance according to OP/T
+        resistance, skin effect factors and inductance according to OP/T.
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -350,8 +218,6 @@ class EEC_SCIM(EEC):
 
         # Check that OP and temperature are set
         assert self.OP is not None
-        assert self.Tsta is not None
-        assert self.Trot is not None
 
         if self.type_skin_effect:
             # Update skin effect
@@ -383,7 +249,9 @@ class EEC_SCIM(EEC):
 
         # check if inductances have to be calculated
         if self.Lm_table is None or self.Im_table is None:
-            raise Exception("Lm_table and Im_table must be enforced for EEC_SCIM")
+            raise FieldMissingError(
+                "Lm_table and Im_table must be enforced for EEC_SCIM"
+            )
 
     def comp_R2(
         self,
@@ -391,13 +259,11 @@ class EEC_SCIM(EEC):
         T_ref: float | None = None,
         *,
         machine: Machine,
-    ) -> None:
-        """Compute and set the rotor phase resistance for the equivalent electrical circuit
+    ) -> float:
+        """Compute and set the rotor phase resistance for the equivalent electrical circuit.
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         R2_ref : float
             reference resistance
         T_ref : float
@@ -405,19 +271,22 @@ class EEC_SCIM(EEC):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        R2 : float
+            Rotor phase resistance, on the stator side [Ohm]
         """
 
         if R2_ref is None:
             # Compute at correct temperature
             R2_ref = machine.rotor.comp_resistance_wind(T=self.Trot)
             # putting resistance on stator side in EEC
-            if self.K21Z is None:
-                self.comp_K21(machine=machine)
-            if self.K21Z is None:
-                raise FieldMissingError(
-                    f"{type(self).__name__}: K21Z is not computed: call comp_K21 first"
-                )
-            R2_ref = R2_ref * self.K21Z
+            K21Z = (
+                self.K21Z
+                if self.K21Z is not None
+                else self.comp_K21(machine=machine)[0]
+            )
+            R2_ref = R2_ref * K21Z
         elif T_ref is None:
             # Assume that the reference match EEC temperature (should not happend)
             pass
@@ -429,23 +298,20 @@ class EEC_SCIM(EEC):
             Tfact2 = CondR.comp_temperature_effect(T_op=self.Trot, T_ref=T_ref)
             R2_ref = R2_ref * Tfact2
         # Stator resistance
-        self.R2 = R2_ref * self.Xkr_skinR
+        self.R2 = R2 = R2_ref * self.Xkr_skinR
+        return R2
 
     def comp_skin_effect(self, *, machine: Machine) -> None:
-        """Compute and set the skin effect factors (update value in object)
+        """Compute and set the skin effect factors (update value in object).
 
         Parameters
         ----------
-        self : EEC_SCIM
-            An EEC_SCIM objects
         machine : Machine
             Machine of the equivalent circuit
 
         """
 
         assert self.OP is not None
-        assert self.Tsta is not None
-        assert self.Trot is not None
         CondS = machine.stator.winding.conductor
         CondR = machine.rotor.winding.conductor
         felec = self.OP.get_felec()
@@ -489,7 +355,7 @@ class EEC_SCIM(EEC):
             self.Xkr_skinR, self.Xke_skinR = 1, 1
 
     def solve(self) -> dict:
-        """Solve the equivalent electrical circuit of SCIM
+        """Solve the equivalent electrical circuit of SCIM.
 
         Circuit::
 
@@ -503,13 +369,8 @@ class EEC_SCIM(EEC):
                      --->
                       Us
 
-        Parameters
-        ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
-
         Returns
-        ----------
+        -------
         out_dict: dict
             Output dict containing EEC values
         """
@@ -557,13 +418,8 @@ class EEC_SCIM(EEC):
         """Solve the EEC, set the resulting currents and voltages and update the
         magnetizing inductance.
 
-        Parameters
-        ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
-
         Returns
-        ----------
+        -------
         delta_Lm: float
             convergence criterion for magnetizing inductance calculation,
             i.e. relative difference between the recalculated magnetizing inductance
@@ -633,7 +489,9 @@ class EEC_SCIM(EEC):
             E = Zm * Im
             U1 = E + Z1 * I1
         else:
-            raise Exception("Either U0_ref or I0_ref must be set to solve EEC_SCIM")
+            raise FieldMissingError(
+                "Either U0_ref or I0_ref must be set to solve EEC_SCIM"
+            )
 
         If = E / Rfe
         I2 = I1 - (Im + If)
@@ -667,12 +525,10 @@ class EEC_SCIM(EEC):
         return delta_Lm
 
     def update_from_ref(self, LUT_ref: LUTslip, *, machine: Machine) -> None:
-        """Update the equivalent circuit according to the LUT
+        """Update the equivalent circuit according to the LUT.
 
         Parameters
         ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
         LUT_ref : LUTslip
             reference LUTslip object
         machine : Machine
@@ -730,6 +586,119 @@ class EEC_SCIM(EEC):
 
         # Get Im/Lm tables from LUT
         if eec_ref.Lm_table is None or eec_ref.Im_table is None:
-            raise Exception("LUT must contains Lm/Im tables to solve EEC_SCIM")
+            raise FieldMissingError("LUT must contains Lm/Im tables to solve EEC_SCIM")
         self.Lm_table = eec_ref.Lm_table / Xke_skinS_ref * self.Xke_skinS
         self.Im_table = eec_ref.Im_table
+
+    def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
+        """Calculate magnetizing flux (not used).
+
+        Parameters
+        ----------
+        out: Output
+            An Output object
+
+        Returns
+        -------
+        Phi_s : float
+            Stator flux linkage [Wb]
+        Phi_r : float
+            Rotor flux linkage [Wb]
+        """
+
+        # TODO add fix for single time value
+        # TODO add option to calculate RMS instead of mean fluxlinkage
+
+        # some readability
+        logger = get_logger(self)
+        machine = out.simu.machine
+        p = machine.rotor.winding.p
+        qsr = machine.rotor.winding.qs
+        sym, is_anti_per = machine.comp_periodicity_spatial()
+        sym = sym
+
+        # get the fluxlinkages
+        if not out.mag.Phi_wind:
+            raise FieldMissingError(
+                "OutMag.Phi_wind is empty: the simulation stored no winding flux linkage"
+            )
+        if out.simu.mag is None:
+            raise FieldMissingError(
+                "Simulation.mag is None: the simulation has no magnetic model"
+            )
+        Phi = out.mag.Phi_wind[ROTOR_LAB + "-0"].get_along("time", "phase")[
+            "Phi_{wind}"
+        ]
+
+        # reconstruct fluxlinkage in case of (anti) periodicity
+        if out.simu.mag.is_periodicity_a:
+            # reconstruct anti periodicity
+            if is_anti_per:
+                qsr_eff = qsr // (sym * (1 + is_anti_per))
+                for ii in range(qsr_eff):
+                    if not all(np.isnan(Phi[:, ii + qsr_eff]).tolist()):
+                        logger.warning(
+                            f"{type(self).__name__}: "
+                            + f"Rotor fluxlinkage of bar {ii + qsr_eff} will be overridden."
+                        )
+                    Phi[:, ii + qsr_eff] = -Phi[:, ii]
+            # reconstruct periodicity
+            if sym != 1:
+                qsr_eff = qsr // sym
+                if not all(np.isnan(Phi[:, qsr_eff:]).tolist()):
+                    logger.warning(
+                        f"{type(self).__name__}: "
+                        + "Rotor fluxlinkage of bar "
+                        + "starting with {qsr_eff} will be overridden."
+                    )
+                for ii in range(sym - 1):
+                    id0 = qsr_eff * (ii + 1)
+                    id1 = qsr_eff * (ii + 2)
+                    Phi[:, id0:id1] = Phi[:, :qsr_eff]
+
+            # rescale
+            Phi = Phi / (sym * (1 + is_anti_per))
+
+        # compute mean value of periodic bar flux linkage
+        Phi_ab = np.zeros([Phi.shape[0], 2])
+        if (qsr % p) == 0:
+            qsr_per_pole = qsr // p
+            for ii in range(p):
+                id0 = qsr_per_pole * ii
+                id1 = qsr_per_pole * (ii + 1)
+                Phi_ab += n2abc(Phi[:, id0:id1]) / p
+        else:
+            logger.warning(f"{type(self).__name__}: " + "Not Implemented Yet")
+
+        # compute rotor and stator flux linkage
+        Phi_r = abs(Phi_ab[:, 0] + 1j * Phi_ab[:, 1]).mean() / np.sqrt(2)
+        Phi_ab = n2abc(
+            out.mag.Phi_wind[STATOR_LAB + "-0"].get_along("time", "phase")["Phi_{wind}"]
+        )
+        Phi_s = abs(Phi_ab[:, 0] + 1j * Phi_ab[:, 1]).mean() / np.sqrt(2)
+
+        return Phi_s, Phi_r
+
+    def _comp_Lm_FEA(
+        self, machine: Machine, K21Z: float, Xke_skinS: float
+    ) -> tuple[float, float]:
+        """Calculate magnetizing flux (not used).
+
+        Parameters
+        ----------
+        machine: Machine
+            A Machine object
+        K21Z: float
+            Stator to rotor impedance ratio
+        Xke_skinS: float
+            Skin effect on stator inductance
+
+        Returns
+        -------
+        Phi_s : float
+            Stator magnetizing flux [Wb]
+        I_m : float
+            Stator magnetizing current [A]
+        """
+
+        raise NotImplementedError("EEC_SCIM._comp_Lm_FEA is not finished (as in v1)")

@@ -11,8 +11,6 @@ import pytest
 
 import pyleecan.definitions as definitions
 from pyleecan._core.config import paths
-from pyleecan._core.io.load import LIB_KEY, library_path, load_matlib
-from pyleecan.material import Material
 from pyleecan._core.config.config import get_config_dict, save_config_dict
 from pyleecan._core.config.user_files import (
     _digest,
@@ -21,6 +19,8 @@ from pyleecan._core.config.user_files import (
     init_user_dir,
     is_library_file,
 )
+from pyleecan._core.io.load import LIB_KEY, library_path, load_matlib
+from pyleecan.material import Material
 
 LIBRARY = Path(definitions.DATA_DIR)
 
@@ -70,11 +70,11 @@ def test_import_writes_nothing(tmp_path):
     code = "import pyleecan.definitions, pyleecan.machine"
     subprocess.run([sys.executable, "-c", code], env=env, check=True)
     names = {path.name for path in tmp_path.rglob("*")}
-    assert not {"config.json", "Pyleecan.log", "machines", "Machine"} & names
+    assert not {"config.json", "pyleecan.log", "machines", "Machine"} & names
 
 
 def test_import_without_matplotlib():
-    """The folders and the configuration do not need it"""
+    """The folders and the configuration do not need it."""
     code = "import sys, pyleecan.definitions; assert 'matplotlib' not in sys.modules"
     subprocess.run([sys.executable, "-c", code], check=True)
 
@@ -175,7 +175,7 @@ def test_config_holds_the_changed_values_only(user_dir):
 
 
 def test_css(user_dir):
-    """Style of the package, or of the user; path of a file which is not there any more"""
+    """Style of the package, or of the user; path of a file which is not there any more."""
     library = Path(definitions.RES_PATH, "pyleecan.css").as_posix()
     config = get_config_dict()
     assert config["GUI"]["CSS_PATH"] == library and Path(library).is_file()
@@ -205,9 +205,10 @@ def test_unreadable_config(user_dir):
     assert get_config_dict()["GUI"]["UNIT_M"] == 1
 
 
-def test_colors_of_the_user(user_dir):
-    (user_dir / "Plot").mkdir(parents=True)
-    path = user_dir / "Plot" / "pyleecan_color.json"
+@pytest.mark.parametrize("folder", ["plot", "Plot"])  # v2, v1
+def test_colors_of_the_user(user_dir, folder):
+    (user_dir / folder).mkdir(parents=True)
+    path = user_dir / folder / "pyleecan_color.json"
     path.write_text('{"MAGNET_COLOR": "pink"}')
     colors = get_config_dict()["PLOT"]["COLOR_DICT"]
     assert colors["MAGNET_COLOR"] == "pink" and "COLOR_MAP" in colors

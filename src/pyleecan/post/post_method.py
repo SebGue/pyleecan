@@ -4,8 +4,8 @@ from pyleecan.post.post import Post
 
 
 class PostMethod(Post):
-    """Abstract class for post-processing defined in the method run"""
+    """Abstract class for post-processing defined in the method run."""
 
     def run(self, output):
-        """Method to raise an NotImplementedError"""
+        """Method to raise an NotImplementedError."""
         raise NotImplementedError

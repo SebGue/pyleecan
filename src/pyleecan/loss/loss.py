@@ -27,10 +27,10 @@ class Loss(PyleecanModel):
         Name of the logger to use
     model_dict : {LossModel}, default {}
         Dict of loss model whose key is a lamination and value is the associated loss model (alternative to model_index/model_list)
-    Tsta : float, unit deg Celsius, default 20
-        Average stator temperature for Loss calculation
-    Trot : float, unit deg Celsius, default 20
-        Average rotor temperature for Loss calculation
+    Tsta : float, default 20
+        Average stator temperature for Loss calculation [deg Celsius]
+    Trot : float, default 20
+        Average rotor temperature for Loss calculation [deg Celsius]
     is_get_meshsolution : bool, default False
         True to save loss density map as meshsolution
     is_clean_magmesh : bool, default False
@@ -38,17 +38,11 @@ class Loss(PyleecanModel):
     """
 
     logger_name: str = "Pyleecan.Loss"
-    """Name of the logger to use"""
     model_dict: dict[str, LossModel] = Field(default_factory=dict)
-    """Dict of loss model whose key is a lamination and value is the associated loss model (alternative to model_index/model_list)"""
-    Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average stator temperature for Loss calculation"""
-    Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average rotor temperature for Loss calculation"""
+    Tsta: float = 20
+    Trot: float = 20
     is_get_meshsolution: bool = False
-    """True to save loss density map as meshsolution"""
     is_clean_magmesh: bool = False
-    """True to clean meshsolution from OutMag after loss calculation"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("model_dict",)
     """Fields whose None (files of v1) is their default"""
@@ -60,12 +54,10 @@ class Loss(PyleecanModel):
         *,
         output: Output,
     ) -> None:
-        """Compute all the losses models set in model_dict
+        """Compute all the losses models set in model_dict.
 
         Parameters
         ----------
-        self : Loss
-            A Loss object
         axes_dict : dict
             Dict containing axes for loss calculation
         meshsol : MeshSolution
@@ -99,7 +91,7 @@ class Loss(PyleecanModel):
         for key, model in self.model_dict.items():
             # Compute losses for each model
             P_density, f_array = model.comp_loss(
-                meshsol=meshsol, loss=self, output=output
+                meshsol=meshsol, Tsta=self.Tsta, Trot=self.Trot, output=output
             )
             if self.is_get_meshsolution:
                 loss_density = np.zeros((freqs.size, Nelem))
@@ -124,12 +116,10 @@ class Loss(PyleecanModel):
     def comp_axes(
         self, output: Output, meshsol: MeshSolution | None = None
     ) -> dict[str, Data]:
-        """Compute the axes required in Loss module
+        """Compute the axes required in Loss module.
 
         Parameters
         ----------
-        self : Loss
-            a Loss object
         output : Output
             an Output object (to update)
         meshsol : MeshSolution
@@ -169,12 +159,10 @@ class Loss(PyleecanModel):
         return axes_dict
 
     def run(self, *, output: Output) -> None:
-        """Run the Loss module
+        """Run the Loss module.
 
         Parameters
         ----------
-        self : Loss
-            A Loss model
         output : Output
             Output of the simulation
         """

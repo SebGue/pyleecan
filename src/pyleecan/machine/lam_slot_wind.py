@@ -5,10 +5,12 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_lines, mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
-from pyleecan._core.errors import LWC_SlotTooLong
+from pyleecan._core.errors import FieldMissingError, LWC_SlotTooLong
+from pyleecan._core.lazy_modules import mpl_lines, mpl_patches, plt
+from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import config_dict, dict_2D
+from pyleecan.geometry.surface import Surface
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lamination import Lamination
@@ -23,13 +25,19 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     update_RTS_index,
 )
+from pyleecan.machine.utils.phase_legend import phase_legend
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 from pyleecan.scidatatool.utils.dqh_transformation import dqh2n
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.simulation.input import (
@@ -48,7 +56,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotWind(LamSlot):
-    """Lamination with Slot filled with winding
+    """Lamination with Slot filled with winding.
 
     Attributes
     ----------
@@ -62,9 +70,7 @@ class LamSlotWind(LamSlot):
     """Colors of the phases in the plots"""
 
     Ksfill: float | None = Field(default=None, ge=0, le=1)
-    """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""
     winding: Winding = Field(default_factory=lambda: Winding())
-    """Lamination's Winding"""
 
     def build_geometry(
         self,
@@ -74,12 +80,10 @@ class LamSlotWind(LamSlot):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build the geometry of the Lamination with winding in slots
+        """Build the geometry of the Lamination with winding in slots.
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -119,7 +123,10 @@ class LamSlotWind(LamSlot):
             else:
                 try:
                     Nrad, Ntan = self.winding.get_dim_wind(lam=self)
-                except Exception:
+                except Exception:  # noqa: BLE001 (conductors not drawn in their layers)
+                    get_logger(self).debug(
+                        "Conductors not drawn in their layers", exc_info=True
+                    )
                     Nrad, Ntan = 1, 1
 
                 surf_Wind = self.slot.build_geometry_active(
@@ -210,18 +217,14 @@ class LamSlotWind(LamSlot):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
-
-        Parameters
-        ----------
-        self :
-            A LamSlotWind object
+        """Check that the Lamination object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         LWC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)
@@ -250,15 +253,15 @@ class LamSlotWind(LamSlot):
 
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
-        By convention a "Tooth" is centered on the X axis
+        By convention a "Tooth" is centered on the X axis.
+
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         is_plot : bool
             True to plot d axis position regarding unit mmf
         machine : Machine
             Machine holding the lamination
+
         Returns
         -------
         d_angle : float
@@ -311,17 +314,12 @@ class LamSlotWind(LamSlot):
             ax.plot(angle_stator, mmf_waveform, "r")
             ax.plot([d_angle, d_angle], [-magmax, magmax], "--k")
             ax.plot([d_angle0, d_angle0], [-magmax, magmax], "--b")
-            plt.show()
+            show_fig(fig)
 
         return d_angle
 
     def comp_fill_factor(self) -> float:
-        """Compute the fill factor of the winding
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            a LamSlotWind object
+        """Compute the fill factor of the winding.
 
         Returns
         -------
@@ -353,11 +351,8 @@ class LamSlotWind(LamSlot):
         radial ventilation ducts [m].
         - Lewt : total end-winding length [m].
         - Lew : end-winding length on one side for a half-turn
-        - Lwvent : length of lamination winding in the radial ventilation ducts [m]
-        Parameters
-        ----------
-        self: LamSlotWind
-            a LamSlotWind object
+        - Lwvent : length of lamination winding in the radial ventilation ducts [m].
+
         Returns
         -------
         L_dict: dict
@@ -403,12 +398,7 @@ class LamSlotWind(LamSlot):
         }
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
+        """Compute the Lamination masses.
 
         Returns
         -------
@@ -447,12 +437,10 @@ class LamSlotWind(LamSlot):
         *,
         machine: Machine,
     ) -> int:
-        """Compute the rotation direction of the fundamental magnetomotive force induced by the winding
+        """Compute the rotation direction of the fundamental magnetomotive force induced by the winding.
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         current_dir: int
             Stator current rotation direction +/-1
         phase_dir: int
@@ -511,12 +499,10 @@ class LamSlotWind(LamSlot):
         *,
         machine: Machine,
     ) -> tuple[DataTime, DataTime]:
-        """Compute the winding unit magnetomotive force for given inputs
+        """Compute the winding unit magnetomotive force for given inputs.
 
         Parameters
         ----------
-        self : LamSlotWind
-            an LamSlotWind object
         Na : int
             Space discretization for offline computation
         Nt : int
@@ -544,13 +530,15 @@ class LamSlotWind(LamSlot):
 
         # Check that parent machine is not None
         if machine is None:
-            raise Exception("Cannot calculate mmf unit if parent machine is None")
+            raise FieldMissingError(
+                "Cannot calculate mmf unit if parent machine is None"
+            )
         else:
             pass
 
         # Compute the winding function and mmf
         if self.winding is None:
-            raise Exception("Cannot calculate mmf unit if winding is None")
+            raise FieldMissingError("Cannot calculate mmf unit if winding is None")
         else:
             # Get stator winding number of phases
             qs = self.winding.qs
@@ -558,12 +546,12 @@ class LamSlotWind(LamSlot):
         if current_dir is None:
             current_dir = CURRENT_DIR_REF
         elif current_dir not in [-1, 1]:
-            raise Exception("Cannot enforce current_dir other than +1 or -1")
+            raise ValueError("Cannot enforce current_dir other than +1 or -1")
 
         if phase_dir is None:
             phase_dir = PHASE_DIR_REF
         elif phase_dir not in [-1, 1]:
-            raise Exception("Cannot enforce phase_dir other than +1 or -1")
+            raise ValueError("Cannot enforce phase_dir other than +1 or -1")
 
         input = InputVoltage(
             OP=OPdq(felec=felec),
@@ -671,12 +659,7 @@ class LamSlotWind(LamSlot):
         return MMF_U, WF
 
     def comp_number_phase_eq(self) -> float:
-        """Compute the equivalent number of phase
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
+        """Compute the equivalent number of phase.
 
         Returns
         -------
@@ -687,12 +670,7 @@ class LamSlotWind(LamSlot):
         return float(self.winding.qs)
 
     def comp_output_geo(self) -> OutGeoLam:
-        """Compute the main geometry output
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            a LamSlotWind object
+        """Compute the main geometry output.
 
         Returns
         -------
@@ -714,12 +692,7 @@ class LamSlotWind(LamSlot):
         return output
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
+        """Compute the periodicity factor of the lamination.
 
         Returns
         -------
@@ -746,12 +719,10 @@ class LamSlotWind(LamSlot):
         return int(per_a), bool(is_antiper_a)
 
     def comp_resistance_wind(self, T: float = 20) -> float:
-        """Compute the DC winding resistance per phase without skin effect at average temperature T degC
+        """Compute the DC winding resistance per phase without skin effect at average temperature T degC.
 
         Parameters
         ----------
-        self : LamSlotWind
-            a LamSlotWind object
         T : float
             mean winding temperature [°C], default value is 20°C
 
@@ -786,12 +757,7 @@ class LamSlotWind(LamSlot):
         return R
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces (Slam, Svent, Sslot, Swind)
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
+        """Compute the Lamination surfaces (Slam, Svent, Sslot, Swind).
 
         Returns
         -------
@@ -812,12 +778,7 @@ class LamSlotWind(LamSlot):
         return S_dict
 
     def comp_volumes(self) -> dict:
-        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vwind)
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
+        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vwind).
 
         Returns
         -------
@@ -848,12 +809,10 @@ class LamSlotWind(LamSlot):
         per_a: int = 1,
     ) -> np.ndarray:
         """Computation of the winding function for the lamination.
-        By convention a tooth is centered on the X axis
+        By convention a tooth is centered on the X axis.
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         angle : ndarray
             Space discretization to compute the winding functions
         Na : int
@@ -923,12 +882,7 @@ class LamSlotWind(LamSlot):
         return wf
 
     def get_polar_eq(self) -> LamSlotWind:
-        """Returns a polar equivalent of the lamination
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object to convert to polar
+        """Returns a polar equivalent of the lamination.
 
         Returns
         -------
@@ -955,12 +909,7 @@ class LamSlotWind(LamSlot):
         return polar_eq
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
-
-        Parameters
-        ----------
-        self : LamSlotWind
-            A LamSlotWind object
+        """Return the number of pair of pole of the Lamination.
 
         Returns
         -------
@@ -993,12 +942,10 @@ class LamSlotWind(LamSlot):
         is_winding_connection_phase_A: bool = False,
         machine: Machine | None = None,
     ) -> list | tuple[Figure, Axes]:
-        """Plot the Lamination in a matplotlib fig
+        """Plot the Lamination in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -1037,6 +984,7 @@ class LamSlotWind(LamSlot):
             True to display winding connections on phase A only
         machine : Machine, optional
             Machine holding the lamination
+
         Returns
         -------
         patches : list
@@ -1074,7 +1022,7 @@ class LamSlotWind(LamSlot):
                     # Calling swat-em method for the winding if we want to plot the radial pattern
                     if is_winding_connection:
                         # generate a datamodel for the winding
-                        # Local import: heavy (openpyxl), for this method only
+                        # Local import: swat_em loaded by this method only
                         from pyleecan._vendor.swat_em import datamodel
 
                         wdg = datamodel()
@@ -1088,7 +1036,10 @@ class LamSlotWind(LamSlot):
                             w=self.winding.coil_pitch,
                         )
                         head = wdg.get_wdg_overhang(optimize_overhang=False)
-                except:
+                except Exception:  # noqa: BLE001 (summary without the winding matrix)
+                    get_logger(self).debug(
+                        "Summary without the winding matrix", exc_info=True
+                    )
                     wind_mat = None
                     qs = 1
         else:
@@ -1231,7 +1182,7 @@ class LamSlotWind(LamSlot):
 
                     # Making sure that only one surface was selected for each slot
                     if len(start_slot_surf) != 1 or len(end_slot_surf) != 1:
-                        raise Exception(
+                        raise RuntimeError(
                             "Could not find the surface of the starting or ending slot of the winding"
                         )
                     else:
@@ -1276,7 +1227,7 @@ class LamSlotWind(LamSlot):
             )
 
             # Merge patch_leg, label_leg
-            for l, p in zip(label_leg_1, patch_leg_1):
+            for l, p in zip(label_leg_1, patch_leg_1, strict=True):
                 if l not in label_leg:
                     label_leg.append(l)
                     patch_leg.append(p)
@@ -1286,7 +1237,7 @@ class LamSlotWind(LamSlot):
             for patch in patches:
                 add_patch(ax, patch)
             # Axis Setup
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # Window title
             if is_winding_connection:
@@ -1340,32 +1291,24 @@ class LamSlotWind(LamSlot):
 
                 # Add the winding legend only if needed
                 if not is_lam_only and self.winding is not None:
-                    if is_add_sign:
-                        if "Phase +" not in label_leg:
-                            # Adding + and - in the legend as separate patch
-                            patch_leg.append(
-                                mpl_patches.Patch(color="w", hatch=self.PLUS_HATCH)
-                            )
-                            patch_leg[-1].set_edgecolor("k")
-                            label_leg.append("Phase +")
-
-                        if "Phase -" not in label_leg:
-                            # Adding + and - legend
-                            patch_leg.append(
-                                mpl_patches.Patch(color="w", hatch=self.MINUS_HATCH)
-                            )
-                            patch_leg[-1].set_edgecolor("k")
-                            label_leg.append("Phase -")
-
-                    phase_name = [prefix + n for n in gen_name(qs, is_add_phase=True)]
-                    for ii in range(qs):
-                        if not phase_name[ii] in label_leg:
-                            # Avoid adding twice the same label
-                            index = ii % len(self.PHASE_COLORS)
-                            patch_leg.append(
-                                mpl_patches.Patch(color=self.PHASE_COLORS[index])
-                            )
-                            label_leg.append(phase_name[ii])
+                    # Color of each phase, with the motif of each coil direction
+                    hatches = (
+                        {"+": self.PLUS_HATCH, "-": self.MINUS_HATCH}
+                        if is_add_sign
+                        else None
+                    )
+                    for patch, label in zip(
+                        *phase_legend(
+                            [prefix + n for n in gen_name(qs, is_add_phase=True)],
+                            self.PHASE_COLORS,
+                            hatches,
+                            edgecolor=Surface.PATCH_EDGE,
+                        ),
+                        strict=True,
+                    ):
+                        if label not in label_leg:  # Avoid adding twice the same label
+                            patch_leg.append(patch)
+                            label_leg.append(label)
 
                 if is_legend:
                     ax.legend(
@@ -1393,12 +1336,12 @@ class LamSlotWind(LamSlot):
             # Clean figure
             if is_clean_plot:
                 ax.set_axis_off()
-                ax.axis("equal")
+                ax.set_aspect("equal", adjustable="box")
                 remove_legend(ax)
                 ax.set_title("")
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
         else:
             return patches
@@ -1410,12 +1353,10 @@ class LamSlotWind(LamSlot):
         *,
         machine: Machine,
     ) -> Figure:
-        """Plot the winding unit mmf as a function of space
+        """Plot the winding unit mmf as a function of space.
 
         Parameters
         ----------
-        self : LamSlotWind
-            an LamSlotWind object
         save_path : str
             File path to save the figure
         is_show_fig : bool
@@ -1489,12 +1430,10 @@ class LamSlotWind(LamSlot):
         win_title: str | None = None,
         machine: Machine | None = None,
     ):
-        """Plot the Winding in a matplotlib fig
+        """Plot the Winding in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamSlotWind
-            A: LamSlotWind object
         wind_mat : numpy.ndarray
             Winding Matrix, if None will call get_connection_mat (Default value = None)
         all_slot : bool
@@ -1507,6 +1446,7 @@ class LamSlotWind(LamSlot):
             Window title
         machine : Machine, optional
             Machine holding the lamination
+
         Returns
         -------
         None
@@ -1607,7 +1547,7 @@ class LamSlotWind(LamSlot):
         if manager is not None:
             manager.set_window_title(win_title)
 
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         ax.get_yaxis().set_visible(False)
 
         # Legend qs
@@ -1643,7 +1583,7 @@ class LamSlotWind(LamSlot):
         ax.legend(sym_leg, label_leg, ncol=2)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         if save_path is not None:
             fig.savefig(save_path)
@@ -1651,12 +1591,10 @@ class LamSlotWind(LamSlot):
         return fig, ax
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pair of pole of the Lamination
+        """Set the number of pair of pole of the Lamination.
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
         p: int
             Number of pair of pole
 

@@ -1,4 +1,4 @@
-"""Handler of FEMM 5.0 (TCP): answers, errors, commands, program found and started"""
+"""Handler of FEMM 5.0 (TCP): answers, errors, commands, program found and started."""
 
 import copy
 import socket
@@ -34,7 +34,7 @@ class Server:
                 connection.sendall((self.answers.get(command, "") + "\n").encode())
 
     def handler(self):
-        """Handler connected to the program"""
+        """Handler connected to the program."""
         handler = _FEMM5Handler()
         handler.HandleToFEMM = socket.create_connection(("127.0.0.1", self.port))
         handler.file = handler.HandleToFEMM.makefile("rb")
@@ -43,7 +43,7 @@ class Server:
 
 @pytest.fixture
 def femm():
-    """{command: answer} -> handler, commands sent"""
+    """{command: answer} -> handler, commands sent."""
     opened = []
 
     def connect(answers):
@@ -94,7 +94,7 @@ def test_connection_lost():
 
 
 def test_commands(femm):
-    """Paths, None and False of the commands"""
+    """Paths, None and False of the commands."""
     handler, commands = femm({})
     handler.mi_saveas(r"C:\new\a.fem")
     handler.mi_setsegmentprop("bc", None, None, False, None)
@@ -121,7 +121,7 @@ def test_copy():
 
 @pytest.mark.parametrize("is_window", [False, True])
 def test_no_window(monkeypatch, tmp_path, is_window):
-    """openfemm(1): the program without window"""
+    """openfemm(1): the program without window."""
     suffix = ".exe" if femm5_handler.sys.platform == "win32" else ""
     for name in ("femm_gui", "femm_headless"):
         (tmp_path / (name + suffix)).touch()
@@ -133,7 +133,7 @@ def test_no_window(monkeypatch, tmp_path, is_window):
 
 
 def test_user_folder_linux(monkeypatch, tmp_path):
-    """Linux: FEMM 5.0 found in ~/.local/opt/femm-qt without FEMM_DIR nor PATH"""
+    """Linux: FEMM 5.0 found in ~/.local/opt/femm-qt without FEMM_DIR nor PATH."""
     folder = tmp_path / ".local" / "opt" / "femm-qt"
     folder.mkdir(parents=True)
     (folder / "femm_headless").touch()
@@ -150,7 +150,7 @@ def test_user_folder_linux(monkeypatch, tmp_path):
 @pytest.mark.femm
 @pytest.mark.skipif(find_femm5() is None, reason="FEMM 5.0 is needed")
 def test_open_close():
-    """Two programs at the same time, stopped with their handlers"""
+    """Two programs at the same time, stopped with their handlers."""
     opened = [_FEMM5Handler(), _FEMM5Handler()]
     processes = []
     for handler in opened:

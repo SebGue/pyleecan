@@ -1,31 +1,24 @@
 import logging
-
-from pyleecan.output.output import Output
 import pathlib
 
-import pytest
-
-from numpy import exp, sqrt, pi
-
 import matplotlib.pyplot as plt
+import pytest
+from numpy import exp, pi, sqrt
+
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-
-from pyleecan.simulation.simu1 import Simu1
-
-from pyleecan.simulation.input_current import InputCurrent
-
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.force.force_mt import ForceMT
-
-from pyleecan.post.post_plot import PostPlot
-
 from pyleecan.definitions import dict_2D
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.output import Output
+from pyleecan.post.post_plot import PostPlot
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.femm
 def test_PostPlot():
-    """Validation of the PostPlot class to plot airgap flux automatically as postprocessing at the end of the simulation"""
+    """Validation of the PostPlot class to plot airgap flux automatically as postprocessing at the end of the simulation."""
 
     Toyota_Prius = load_machine("Toyota_Prius")
 
@@ -169,7 +162,7 @@ def test_PostPlot():
 
 
 def test_without_method(caplog):
-    """A PostPlot without plot method logs what to give"""
+    """A PostPlot without plot method logs what to give."""
     with caplog.at_level(logging.ERROR):
         PostPlot(name="flux").run(Output())
     assert "PostPlot.method is not set" in caplog.text

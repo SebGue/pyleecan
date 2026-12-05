@@ -5,19 +5,18 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     H54_R1CheckError,
     H54_W0CheckError,
     ParentMissingError,
     S54_NoneError,
 )
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole import Hole
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -28,7 +27,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -39,64 +39,24 @@ if TYPE_CHECKING:
 
 
 class HoleM54(Hole):
-    """Arc Hole for SyRM
+    """Arc Hole for SyRM.
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Hole depth
-    H1 : float, unit m, default 0, minimum 0
-        Hole width
-    W0 : float, unit rad, default 0.013, minimum 0
-        Hole angular width
-    R1 : float, unit m, default 0.02, minimum 0
-        Hole radius
+    H0 : float, default 0.003, minimum 0
+        Hole depth [m]
+    H1 : float, default 0, minimum 0
+        Hole width [m]
+    W0 : float, default 0.013, minimum 0
+        Hole angular width [rad]
+    R1 : float, default 0.02, minimum 0
+        Hole radius [m]
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Hole depth"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Hole width"""
-    W0: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "rad"})
-    """Hole angular width"""
-    R1: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Hole radius"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleM54
-            A HoleM54 object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rext = self.get_Rext(lam=lam)
-
-        # Compute point coordinates
-        Zc0 = Rext - self.H0 + self.R1
-        Z0 = Rext - self.H0
-        Z1 = (self.R1 * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
-        Z2 = (self.R1 * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
-        Z4 = ((self.R1 + self.H1) * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
-        Z3 = ((self.R1 + self.H1) * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
-
-        point_dict = {}
-        point_dict["Z0"] = Z0
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Zc0"] = Zc0
-
-        return point_dict
+    H0: float = Field(default=0.003, ge=0)
+    H1: float = Field(default=0, ge=0)
+    W0: float = Field(default=0.013, ge=0)
+    R1: float = Field(default=0.02, ge=0)
 
     def build_geometry(
         self,
@@ -109,12 +69,10 @@ class HoleM54(Hole):
     ) -> list:
         """Compute the curve (Arc) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in the
-        list
+        list.
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -170,12 +128,10 @@ class HoleM54(Hole):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM54 object is correct
+        """Check that the HoleM54 object is correct.
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         lam : Lamination
             Lamination holding the hole
 
@@ -184,7 +140,7 @@ class HoleM54(Hole):
         None
 
         Raises
-        -------
+        ------
         H54_W0CheckError
             You must have W0 < 2*pi/Zh
         H54_R1CheckError
@@ -209,12 +165,10 @@ class HoleM54(Hole):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
-        self : HoleM54
-            a HoleM54 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -231,12 +185,10 @@ class HoleM54(Hole):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the hole
+        """Compute the radius of the min and max circle that contains the hole.
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         lam : Lamination
             Lamination holding the hole
 
@@ -261,12 +213,10 @@ class HoleM54(Hole):
         return (Rmin, Rmax)
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the complete surface of the Hole
+        """Compute the complete surface of the Hole.
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         lam : Lamination
             Lamination holding the hole
 
@@ -297,12 +247,10 @@ class HoleM54(Hole):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : HoleM54
-            A HoleM54 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -370,14 +318,13 @@ class HoleM54(Hole):
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * np.pi / self.Zh
             Rbo = self.get_Rbo(lam=lam)
             point_dict = self._comp_point_coordinate(lam=lam)
 
             # Adding point label
             if is_add_point_label:
-                for name, Z in point_dict.items():
-                    Z = Z * np.exp(1j * alpha)
+                for name, point in point_dict.items():
+                    Z = point * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -518,7 +465,7 @@ class HoleM54(Hole):
             Rint = point_dict["Z3"].real * 0.9
             Rext = point_dict["Zc0"].real
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -535,5 +482,39 @@ class HoleM54(Hole):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rext = self.get_Rext(lam=lam)
+
+        # Compute point coordinates
+        Zc0 = Rext - self.H0 + self.R1
+        Z0 = Rext - self.H0
+        Z1 = (self.R1 * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
+        Z2 = (self.R1 * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
+        Z4 = ((self.R1 + self.H1) * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
+        Z3 = ((self.R1 + self.H1) * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
+
+        point_dict = {}
+        point_dict["Z0"] = Z0
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Zc0"] = Zc0
+
+        return point_dict

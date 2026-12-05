@@ -1,23 +1,19 @@
 from __future__ import annotations
 
-from typing import Optional, Tuple
-
 import numpy as np
 
 from pyleecan.mesh.ref_element import RefElement
 
 
 class RefTriangle3(RefElement):
-    """Store triangle elements for 2D mesh"""
+    """Store triangle elements for 2D mesh."""
 
     def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the area of the elements.
-        https://en.wikipedia.org/wiki/Shoelace_formula
+        https://en.wikipedia.org/wiki/Shoelace_formula.
 
         Parameters
         ----------
-        self : RefTriangle3
-            a RefTriangle3 object
         element_coordinate : list or array
             the elements coordinates
 
@@ -76,8 +72,6 @@ class RefTriangle3(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-             an RefElement object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -109,18 +103,16 @@ class RefTriangle3(RefElement):
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray:
-        """Return the coordinate of the equivalent point in the ref element
+        """Return the coordinate of the equivalent point in the ref element.
 
         Parameters
         ----------
-        self : RefTriangle3
-            a RefTriangle3 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
             coordinates of a point
 
-            Returns
+        Returns
         -------
         pt1_ref : ndarray
             coordinates of the ref point
@@ -133,7 +125,7 @@ class RefTriangle3(RefElement):
         return point_ref
 
     def grad_shape_function(self, point: np.ndarray) -> np.ndarray:
-        """Return the gradient of linear shape functions in reference triangle for a given point
+        """Return the gradient of linear shape functions in reference triangle for a given point.
 
         Parameters
         ----------
@@ -149,14 +141,12 @@ class RefTriangle3(RefElement):
         return np.array([[-1, 1, 0], [-1, 0, 1]], dtype=np.float64)
 
     def is_inside(
-        self, node: np.ndarray, point: np.ndarray, normal_t: Optional[np.ndarray] = None
-    ) -> Tuple[bool, float, float]:
+        self, node: np.ndarray, point: np.ndarray, normal_t: np.ndarray | None = None
+    ) -> tuple[bool, float, float]:
         """Check if a point is inside the element defined by the nodes.
 
         Parameters
         ----------
-        self : RefTriangle3
-            an RefTriangle3 object
         node : ndarray
             nodes of the element
         point : ndarray
@@ -188,7 +178,7 @@ class RefTriangle3(RefElement):
 
     def jacobian(
         self, point: np.ndarray, element_coordinate: np.ndarray
-    ) -> Tuple[np.ndarray, float]:
+    ) -> tuple[np.ndarray, float]:
         """Compute jacobian, jacobian determinant and jacobian derivatives for linear triangle.
 
         Parameters
@@ -212,8 +202,8 @@ class RefTriangle3(RefElement):
 
         return jacob, det_jacob
 
-    def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
-        """Return the values of linear shape functions in reference triangle for a given point"""
+    def shape_function(self, points: np.ndarray) -> tuple[np.ndarray, int]:
+        """Return the values of linear shape functions in reference triangle for a given point."""
         if points.ndim == 1:
             points = points.reshape(1, -1)
 

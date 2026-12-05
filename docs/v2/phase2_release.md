@@ -38,7 +38,10 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 12. Tests: non-regression apart from validation, short (before the release) | to do |
 | 13. Look-up tables: `LUTdq` on a grid, losses split by model (before the release) | in progress |
 | 14. Use cases: validation and non-regression on the same definitions | in progress (maintainer, 2026-12-02) |
-| 15. Mechanical model: `structural` -> `mechanical` (modal, vibration, noise) (before the release) | to do |
+| 15. Mechanical model: `structural` -> `mechanics` (done), modal, vibration, noise (before the release) | in progress |
+| 16. Unused code: methods, fields, tests never used, deleted or wired (before the release) | to do |
+| 17. Variables possibly unbound: ty `possibly-unresolved-reference` in every package (before the release) | in progress |
+| 18. Conventions and standards: lint rules, public API and its stability, project files (before the release) | in progress |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -182,6 +185,8 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] CI (`.github/workflows/tests.yml`, 2026-11-30): lint and fast tests on each push, Windows
       and Ubuntu, Python 3.11 and 3.14; first runs green the same day. [ ] Long tests (FEMM) on
       demand.
+- [x] Minimum versions (2026-12-05): job `lowest` of the CI (`uv sync --resolution lowest-direct`, fast tests);
+      the floors raised to the first versions working with numpy 2 and Python 3.11.
 - [x] The tests are moved once: the rename-only commits of the switch first
       (Step 4), then the refactoring.
 
@@ -198,6 +203,9 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] Packaging (2026-11-30, backlog): content of the wheel set in `pyproject.toml` and tested
       (44 -> 10 MB), dependencies and extras (`gmsh`, `optimization`, `omp`, `all`), installed
       in a clean environment; default results in the folder of the user.
+- [x] Optional extras (2026-12-05): `gui` (PySide6, openpyxl, xlrd), `femm`, `mesh` (PyVista, meshio, pyuff),
+      `excel`, `gif`, `motorcad` (sympy); `pip install pyleecan` computes and plots with matplotlib. Every module
+      imports without them but the GUI, FEMM and PyVista ones, whose error names the extra (tested).
 - [ ] Executables for Windows, Ubuntu and macOS: to discuss.
 
 ### Step 9: documentation, migration tool, release
@@ -269,7 +277,25 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
         Jupyter notebook like the other tutorials (marimo is not a dependency yet): converted with them.
 - [ ] Release note, first: save the `.pkl` files as `.json` or `.h5` with v1
       before upgrading; `pip install "pyleecan<2"` to stay on v1.
-- [ ] `CONTRIBUTING.md`.
+- [x] `CONTRIBUTING.md` at the root (decided and written 2026-12-05): shown by GitHub to the contributors (new issue, pull
+      request); short, it points to the developer guide (`docs/developer/`: setup with `uv`, tests, conventions,
+      writing a class) and says how to report a bug, propose a change (branch, tests, CHANGELOG entry, CI green)
+      and use an AI agent (`CLAUDE.md`).
+- [x] `CITATION.cff` at the root (decided and written 2026-12-05; authors, ORCID and DOI left: backlog): "Cite this repository" button of GitHub, read by Zenodo for
+      the DOI of each release; title, version and date of the release, license, repository, authors (names and
+      ORCID to ask the maintainer), the reference article of pyleecan as `preferred-citation`. Checked by
+      `cffconvert --validate` (a test or the CI), the version kept equal to the one of `pyproject.toml` (test).
+- [x] Release workflow (tag `v*`, 2026-12-05, `docs/developer/release.md`): sdist and wheel built, wheel installed in a clean environment and imported
+      without the extras, published on PyPI by Trusted Publishing (OIDC), GitHub release with the section of the
+      CHANGELOG, archived by Zenodo (`CITATION.cff`); version of the tag equal to the one of `pyproject.toml`.
+      Left to the maintainer: the trusted publisher on PyPI, the environment `pypi`, Zenodo (once).
+- [x] Metadata of `pyproject.toml` (2026-12-05): `keywords`, URLs `Documentation` and `Changelog`, classifiers
+      `Typing :: Typed` and `Operating System` (Windows, Linux; macOS once its CI ran); tested
+      (`tests/packaging/test_packaging.py`).
+- [x] Dependabot (2026-12-05, `.github/dependabot.yml`): GitHub Actions and `uv.lock` every week (the job `lowest` keeps the minimum versions tested).
+- [x] GitHub files with `CONTRIBUTING.md` (2026-12-05): issue template for the bugs (versions, a reproducing script or file),
+      template of pull request (test, CHANGELOG, CI), `SECURITY.md` (a file loaded can run a function given by its
+      source).
 - [ ] Code comments naming the migration ("PLAN.md Step N", legacy paths)
       cleaned up.
 - [ ] Pull request to upstream from [roadmap.md](roadmap.md): merge commit, no
@@ -311,7 +337,8 @@ Objectives met (2026-12-01, `tools/benchmark/benchmark.py`, median of 5 runs, on
 - [x] Plots: limits of the polygons from their vertices (`add_patch`).
 - [x] FEMM (4.2): air gap read by one Lua script for each time step instead of one call for each point; results
       read without `eval`. The rest of a simulation is FEMM itself (80 %): Step 11.
-- [x] Memory: 451 MB for a simulation (imports included; 1045 MB in v1), 2.4 GB for a full test run.
+- [x] Memory: 451 MB for a simulation (imports included; 1045 MB in v1), 2.4 GB for a full test run. The
+      simulation was not recorded: measured again on named use cases before the release (backlog, Release).
 - [ ] Left, not needed for the objectives: `NodeMat.get_coord` (1.5 s of the FEMM simulation with losses),
       `mo_getb` without sliding band (one call for each point), retrocompatibility of the old files.
 
@@ -433,9 +460,9 @@ by the types only.
       `interp(name, Id, Iq)` replaces the v1 interpolants (`set_interpolant`, `*_interp`, never saved, ignored when a
       v1 file loads). `MagLUT` (`magnetics`): the magnetic outputs of the operating point read in a `LUTdq`
       with its outputs (`is_keep_all_output`), at another speed (time axes and power scaled), mesh solutions
-      for the losses (`type_meshsolution=1`); one table shared by the simulations of a `VarSimu`.
+      for the losses (`type_meshsolution=1`, since replaced by `solution_list`); one table shared by the simulations of a `VarSimu`.
       `Electrical(LUT_enforced=LUTdqGrid)`: `EEC_PMSM.update_from_grid` (flux linkages, secant inductances `Ld`,
-      `Lq`, incremental `Ld_inc`, `Lq_inc`). Migration map: imports and classes. Tests: `output/test_lut_dq_grid`,
+      `Lq`, incremental `Ld_inc`, `Lq_inc`). Migration map: imports and classes (`MagLUT` removed from it on 2026-12-04: a new class of v2). Tests: `output/test_lut_dq_grid`,
       `electrical/test_eec_pmsm_grid` (a linear machine, exact values), `magnetics/test_mag_lut` (FEMM, 3 x 3).
 - [x] (2026-12-03) `LUTdqGrid` merged into `LUTdq` (maintainer: a new class, no file to load, removed from the
       migration map): a `LUTdq` is computed on a rectangular grid of (Id, Iq) and reduced to it (`comp_grid`, when
@@ -463,6 +490,68 @@ by the types only.
       `electrical/test_elec_lut_dq` (same outputs as `Electrical` given the interpolated parameters),
       `electrical/test_elec_lut_slip`, `electrical/test_eec_pmsm_grid` (resistance), `output/test_lut_dq` (MTPA of
       the linear machine: exact point; voltage limit; power).
+- [x] (2026-12-03, written, not tested yet) Magnetic models of the tables (maintainer): `MagLUT` (generic) and
+      `MagLUTdq` (new). The quantities of the table are interpolated, the outputs computed from them as by
+      `Magnetics.run` (`OutMag.store`, `comp_power`): the air gap flux density (`B_{rad}`, `B_{circ}`, `B_{ax}`),
+      the winding flux linkage by lamination and slice (`Phi_wind`), the mesh solutions with `is_get_meshsolution`
+      (frames `_S`, `_R`; the labels of `solution_list`), `Rag` of the table; the torque by Maxwell
+      stress tensor from the interpolated flux density (`comp_torque_MT`), at the points of the table too
+      (2026-12-04, below). `MagLUT.comp_weights`: the simulation of the table at the operating
+      point (`LUT.get_index_OP`), weight 1; `MagLUTdq.comp_weights`: the dq currents of each time step
+      (`OutElec.get_Is(is_dqh=True)`, PWM included); constant currents of an operating point of the table: that
+      simulation, else bilinear weights on the grid (`LUTdq.get_interp_weights`: the at most 4 corners of the cell
+      of each time step, error out of the grid). The weights times the arrays rather than scipy
+      `RegularGridInterpolator` on the 4 points: 0.07 ms against 0.81 ms (60 x 1024), 13 ms against 39 ms
+      (60 x 20000 x 2), and they change with the time step (PWM). Time: the times of the simulation are mapped to
+      the times of the table at the same electrical angles (`angle_elec` normalization, the ratio of the references;
+      errors if the rotor direction or initial angle, or the current direction, differ); the target is the smallest
+      period of the axes of the simulation, the source one period of the table (antiperiodicity rebuilt by
+      SciDataTool, `time[oneperiod]`), interpolated linearly and periodically (`_interp_periodic`; no interpolation
+      on the same samples). Not SciDataTool's `time=axis_data`: it extrapolates linearly between the last sample
+      and the end of the period, and checks the range of the values in SI, not in the normalization asked. Angle:
+      the same, periodic. Other axes (slices, phases, elements) as stored; quantities of different sizes (meshes):
+      error. `OP.is_same_OP(OP, is_speed, rtol, atol)` (new; none in v1 or in the private branch): same class,
+      speed, load (`_get_load`: currents, `If`, slip, or voltages without currents; not the references or results);
+      `LUT.get_index_OP(OP)` and `LUT.is_same_OP(OP)` (speed not compared by default). `angle_elec_deg`
+      normalization of the time axis (from the private branch, for the plots), signed by `current_dir` as
+      `angle_elec`. To do: tests (a synthetic table without FEMM: exact at the nodes and linear between them, torque
+      by MT, mesh; FEMM: between the nodes against `MagFEMM`, gap of the MT torque to the FEMM torque at a node),
+      `test_mag_lut` updated, a convention run (layout, docstrings, ty).
+- [x] (2026-12-04, written, not tested yet) Torque of the magnetic models (maintainer): `Magnetics.type_torque`
+      (`"MST"` default: Maxwell stress tensor in the air gap, `OutMag.comp_torque_MT`; `"model"`: the torque of the
+      solver, FEMM block integral 22, the weighted stress tensor on the rotor, misnamed "energy" in v1; Elmer
+      group torque) replaces `MagFEMM.is_calc_torque_energy` (`Magnetics.run` drops the torque of the solver with
+      `"MST"`). The tables are computed and interpolated with the Maxwell stress tensor only: `MagLUT` recomputes
+      the torque from the interpolated flux density, also at a point of the table (no copy of its torque; error
+      with `type_torque="model"`), so the torque is continuous between the points of the grid. Migration: field
+      removed, behaviour note (True -> `"model"`, False -> `"MST"`); v1 files load without it. The validation tests
+      and tutorials which set it to False lose it; `02_tuto_simulation_femm` sets `type_torque="model"`. To do when
+      the FEMM tests run: the tests with absolute FEMM torques computed with the default of before (magnetics,
+      `test_var_load_current*`, `test_use_case_lut_dq` reference 230.7 N.m...) get `type_torque="model"` or
+      new values (the tests comparing two runs are unchanged); a test of `type_torque`.
+- [x] (2026-12-04, written, not tested yet) Solutions of the mesh (maintainer): `solution_list`
+      (labels kept in the mesh solution, default `["B", "A_z^{element}"]`, the ones of the loss models) replaces
+      `type_meshsolution` (new in v2: not in the migration map). MagFEMM: `SOLUTIONS` (label: name, unit), every
+      quantity FEMM gives at the center of an element (`mo_getelement`, then `mo_getpointvalues`): B, H, `\mu`
+      (relative, x and y: a SolutionVector; before mu_x only, unit H/m by mistake), `w_{mag}` (energy density,
+      new), `A_z^{element}`, and `A_z` at the nodes. The labels are a `Literal` (user, 2026-12-04, as `type_torque`):
+      the field is in each model with its labels and its default list (user, 2026-12-04; not on `Magnetics`):
+      `MagFEMM` `list[FEMMSolutionLabel]` (`mag_femm.py`, keys of `MagFEMM.SOLUTIONS`), `MagElmer`
+      `list[ElmerSolutionLabel]`; checked by pydantic when the field is set. A list default (copied by pydantic for
+      each object; a lambda factory is typed `list[str]` by ty) leaves these two classes without the fast build (`_core/fast_fields._plan`: defaults other than scalars). The FEMM 5.0 call reads
+      the 8 values (`read_mesh_solution`); the Lua script of FEMM 4.2 unchanged (maintainer: removed at the
+      release), its mu_y and energy density NaN. The arrays go by label through the workers (`get_mesh_results`,
+      `solve_timestep`, `solve_worker`, `solve_timesteps`: a dict, only the labels asked kept over the time steps),
+      `build_meshsolution` builds each label in both frames. `MagLUT` has no `solution_list` (user, 2026-12-04): it
+      interpolates all the solutions of the mesh of the table, the ones its model computed. `ForceTensor`: mu_x of the vector, a message naming `solution_list` when B, H or
+      `\mu` is missing. Tests and tutorials using H or `\mu` give their `solution_list`
+      (`test_mag_femm_meshsolution_plots`, `test_mag_femm_parallelization`, `test_force_tensor`,
+      `test_femm_loss_pmsm_prius`: the old full set, `tuto_mesh_solution`, `tuto_magnetostrictive_forces`);
+      `test_mag_femm_parallel` mocks the new returns. `MagElmer` (maintainer): `SOLUTIONS` with its labels "B", "A",
+      "H", "J" (values of the elements, Elmer key in the tuple), `solution_list` default all four (as before), a label
+      missing from the Elmer results: error naming the file. Open:
+      `OutMag.get_demag` needs "H" (not in the default of MagFEMM). To do: tests (a label
+      of each kind, the energy density, an unknown label).
 - [ ] MTPA and power: who calls `LUTdq.comp_MTPA` / `comp_power` (an MTPA use case, the efficiency maps), their
       settings (`Irms_max` from `Jrms_max`), the losses of the table (`_interp_losses`, its names).
 - [ ] Tolerance of `test_LossFEMM_Prius` with FEMM 5.0 (maintainer, 2026-12-02): it fails with the values of
@@ -481,6 +570,16 @@ by the types only.
       currents), magnetic (iron, magnets: the fields of `MagFEMM`, the look-up tables), mechanical (windage,
       bearings: Step 15). `Loss` / `LossFEA` reworked: each model gives its losses, `OutLoss` gathers them with the
       same names (the names of `LossFEA` and of the look-up tables aligned at the same time).
+      Magnetic part done (2026-12-04): `Magnetics.loss_dict` (`LossName`), `comp_losses` run by `Simu1` after the
+      models, `OutLoss.comp_power` without `simu.loss` (`Loss` and `LossFEA` unchanged), `MagLUT.type_loss_interp`
+      ("mesh", "coeff"); the loss models take the temperatures (`Tsta`, `Trot`) in place of the `Loss` object. Left:
+      `Electrical.loss_dict` ("stator joule" by `LossModelJoule`, `OutElec.Pj_losses`, `P_in`, `P_out` removed with
+      an entry of the migration tool), `Mechanics.loss_dict` (windage, bearings later), the names of `LossFEA` and
+      of the look-up tables.
+      The loss models of each physical model (2026-12-05): `get_loss_models` of `Magnetics`, `Electrical` and
+      `Mechanics` (`pyleecan.loss.utils.models`: `get_loss_models_elec`, `_mag`, `_mech`, used by `LossFEA`), the
+      loss axes in `Magnetics.comp_axes` (`time_loss`, `freqs_loss`, as `LossFEA.comp_axes`), `UseCaseMTPA.is_loss`
+      (`MagLUTdq` with the magnetic losses).
 
 ### Step 14: use cases
 
@@ -519,16 +618,28 @@ the same definitions.
         `UseCaseLUTdq` (`UseCaseLUT` renamed): `Simu1`, `InputCurrent`, `VarLoadCurrent` (all outputs kept), the
         grid of currents by values (`Id`) or bounds and number (`Id_min`, `Id_max`, `n_Id`), `N0`, `Nt_tot`,
         `Na_tot`, periodicities, `magnetic_models` (`["MagFEMM", "MagElmer"]`: compared), `Kmesh_fineness`,
-        `nb_worker`, `is_get_meshsolution`, `loss` (losses at each point of the grid, for the efficiency maps);
+        `nb_worker`, `is_get_meshsolution` (the `loss` field removed, 2026-12-05);
         its output a `LUTdq` with its grid, ready for `LUT_enforced`. `UseCaseSimu`: the objects given, for the
         studies without a class.
       - A use case: an object of a kind of study (the validation cases: one definition, `full` and `fast`).
-      Tests: `use_case/test_use_case` (variants, dependencies, files, without FEMM), `use_case/test_use_case_lut_dq`.
+      Tests: `use_case/test_use_case` (variants, dependencies, files, without FEMM), `use_case/test_use_case_lut_dq`,
+      `use_case/test_use_case_mtpa` (a linear table, no FEMM).
+      Names of functions, arguments and variables in lowercase (PEP 8, ruff N802, N803, N806) in the modules new in v2
+      (2026-12-05: `use_case` and its tests, `per-file-ignores` of `pyproject.toml`); the modules of v1 keep theirs
+      in 2.0 (not to differ too much from v1), and so do the fields named after the quantities of v1 (`N0`, `Id`,
+      `n_Id`, `Urms_max`: the names of `OPdq`, `InputCurrent`, `LUTdq.comp_MTPA`).
 - [ ] Children of the studies of the maintainer (2026-12-02): losses at operating points (`MagLUT` and `LossFEA`
       on a table, sine currents), losses with PWM currents (after the port of the PWM model), a look-up table
       compared with a reference table, simulations compared between them (variants of one use case, done), the
-      MTPA (`UseCaseMTPA`: its table a `LUTdq` or a `UseCaseLUTdq` run first).
+      MTPA (`UseCaseMTPA`: its table given by `lut_case`, a `UseCaseLUTdq` run first, `lut_path`, its file, or
+      `lut_dq`, the table).
       Validated locally on the private data first, nothing of it public.
+  - [ ] `UseCaseMTPA` (2026-12-05): MTPA by load rate and speed from the table (`LUTdq.comp_MTPA`, `n_interp`
+        100: 10 misses the limit circle), then `ElecLUTdq` at these points (a `VarLoadCurrent` without magnetic
+        model; the same resistance as the search). Shown in the marimo tutorial `tutorials/tuto_mtpa_pmsm.py`
+        (Toyota Prius, 400 Vrms, 200 Arms; run by the maintainer first). Tests: `use_case/test_use_case_mtpa` (the
+        three forms of the table on a linear table, no FEMM). To do: the v1 validation `test_elec_lut_dq_solve_mtpa.py` as a use case at
+        "full", marimo notebooks in `tests/tutorials`.
 - [ ] Each validation case of `tests/validation` becomes a use case (with its reference); its test runs it at
       `full`; the non-regression test of the same feature runs it at `fast` (one definition instead of two copies).
 - [ ] New physical validations: new use cases.
@@ -541,13 +652,66 @@ the same definitions.
 Proposed by the maintainer (2026-12-02), with the integration of the modal analysis, the vibrations and the noise.
 Before the release (maintainer, 2026-12-02): the names change once.
 
-- [ ] Package `structural` -> `mechanical` (the structural analysis is a part of it): `Mechanical` model holding
-      sub-models: structural (today `Structural`, `StructElmer`), stresses, mechanical losses (windage, bearings:
-      from `loss`, Step 13), modal analysis (`Mode`), vibrations, noise. `Simu1.struct` -> `Simu1.mech`, `OutStruct`
-      -> `OutMech`: a v1 file still loads (retrocompatibility), the migration tool converts the names.
+- [x] (2026-12-04) Package `structural` -> `mechanics` (maintainer, 2026-12-04): `Mechanics` (`mechanics.py`) holds
+      `stress: Stress | None` (`Stress`, the former `Structural`; `StressElmer`, the former `StructElmer`, a child of
+      `Stress`), and its losses (`loss_dict`, Step 13); `Mode` moved to `mechanics`. `Simu1.mech`, `UseCaseSimu.mech`,
+      `Output.mech` (`OutMech`, the fields of `OutStruct`), logger `Pyleecan.Mechanics`. Files renamed in a commit of
+      their own (`.git-blame-ignore-revs`). Old files: `_core/io/retrocompatibility.py` (`Mechanics_VERSION`
+      "2.0.0": a `struct` field of a simulation or an output -> `mech`, `StructElmer` -> `Mechanics(stress=StressElmer)`,
+      the `struct` of a material kept). Migration tool: classes, imports, `struct` -> `mech` in the `renamed` of
+      `Simu1`, `Output`, `XOutput` and the LUTs, applied to the attributes of the known objects (`renamed_fields` of
+      `MigrationMap`; the other `.struct` reported, "unchanged in Material"), a `note` of a class reported at its
+      constructor (`StressElmer` in a `Mechanics`); the `methods` keys are the v2 class names. Tests:
+      `mechanics/test_mechanics`, `core/test_retrocompatibility` (`test_struct_to_mech`, `test_load_struct_to_mech`),
+      `tools/migration/test_migration_tool`.
+- [ ] Modal analysis (`Mode`), vibrations and noise in `Mechanics`, with the bearing losses.
 - [ ] Modal analysis, vibration and noise: models and their validation cases (Step 14), with the references
       (knowledge base, Step 9).
-- [ ] `StructElmer` (skipped tests, see the backlog) finished or replaced in this step.
+- [ ] `StressElmer` (skipped tests, see the backlog) finished or replaced in this step.
+
+### Step 16: unused code
+
+Decided by the maintainer (2026-12-05): the code noticed as unused (methods, fields, tests, parameters never read)
+is gathered in one step, each item deleted, or wired and tested when it is a feature to keep. The list is in the
+backlog (Step 16).
+
+### Step 17: variables possibly unbound
+
+Decided by the maintainer (2026-12-05). ty is the only type checker of the project (CI, zero error); pyright, behind
+Pylance, is not a requirement (its type checking is turned off in the editor: hovers and completion only). Pylance
+found two bugs of a kind ty does not report by default, a variable set in some branches only
+(`LamSquirrelCageMag.build_geometry`, the holes of the last set only; `OutMag.store`): ty's rule
+`possibly-unresolved-reference` reports the same ones (819 against 825 for pyright) and is an error since
+2026-12-05, ignored in the packages not cleaned yet (`[[tool.ty.overrides]]` of `pyproject.toml`). Each package
+leaves the list when it is clean (`else` or a value before the branches, an explicit error for a case not handled,
+a test for each bug found). The counts are in the backlog.
+
+### Step 18: conventions and standards
+
+Suggested after the review of the conventions (2026-12-05; done the same day: ruff rules widened from syntax only to
+`F`, `E7`, `B006`..., listed in the CHANGELOG; minimum versions tested; optional extras; `__version__` read from the
+package; numpydoc without `self`; class summaries on one line). Left, details and counts in the backlog
+(Conventions and standards):
+
+- [x] Lint rules, one commit each (2026-12-05): `B904`, `B007` (a bug: the centers of `VentilationPolar`), `B905`,
+      `PLW2901`, `RUF012`, `T201` (the package writes through its logger), `BLE001` out of the GUI (a test which caught
+      its own assertion), then `I` and `UP` (automatic, commits listed in `.git-blame-ignore-revs`). Not planned:
+      `PTH`, complexity, `E501`, `ERA001` (with the cleanup of Steps 16 and 17); `BLE001` of the GUI in the backlog.
+- [x] pre-commit hooks in step with the dev group (2026-12-05): ruff of `uv.lock` in pre-commit and the CI (tested),
+      `check-toml`, `check-yaml`, `check-merge-conflict`, `end-of-file-fixer` (its fixes in a commit of
+      `.git-blame-ignore-revs`), the convention tests in the manual stage.
+- [x] Coverage floor (2026-12-05): `fail_under = 72` (fast tests: 74 %), checked by the CI on Ubuntu, Python 3.14.
+- [x] Public API recorded by a test (`tests/data/public_api.txt`, `tools/api/public_api.py`), semantic versioning
+      on it, deprecation (`_core/deprecation.py`) for at least one minor version, removal at the next major version;
+      the policy in `docs/developer/api_policy.md` (2026-12-05).
+- [x] Support policy of the Python versions (2026-12-05, README and API policy): until their end of life, against
+      SPEC 0, dropped in a minor version announced one version before.
+- [ ] Summaries of the functions on one line (456), then checked as those of the classes.
+- [ ] Second review (2026-12-05, details in the backlog): before the release, `TRY002` (128 `raise Exception`),
+      `PLW1514` (`open` without encoding), `S307` (`eval` of file contents), hygiene rules (`RUF100`, numpy sections
+      `D4xx`, `D104`, `RUF059`, `W605`); then `ruff format` of the tests and tools, CI permissions and pinned actions,
+      Sphinx `intersphinx` / `nitpicky` / `linkcheck`, type hints of the public API, `pytest-xdist` and
+      `xfail_strict`, the `TODO` comments, spelling.
 
 ### Private material of the maintainer
 
@@ -645,6 +809,7 @@ src/pyleecan/
 | `MANIFEST.in` | deleted | setuptools file, not read by `uv_build`; replaced by `[tool.uv.build-backend]` |
 | `Exe_gen/` | `tools/exe/` | uv-based release script; Windows, Ubuntu and macOS executables (to discuss) |
 | none | `CONTRIBUTING.md` | `CHANGELOG.md` carries the release notes |
+| none | `CITATION.cff` | citation of the release (GitHub, Zenodo) |
 
 Vendored code is installed under the `pyleecan` namespace, not as top-level
 packages: top-level `smoot`, `swat_em` or `scidatatool` packages would clash with

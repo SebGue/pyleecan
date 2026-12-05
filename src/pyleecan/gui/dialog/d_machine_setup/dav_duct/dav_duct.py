@@ -3,24 +3,24 @@ from typing import cast
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.utils.draft import empty_object
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import (
+    PVentCirc,
+)
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.ui_dav_duct import Ui_DAVDuct
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.w_vent import WVent
+from pyleecan.gui.utils.draft import empty_object
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.slot.ventilation_circ import VentilationCirc
 
 
 class DAVDuct(Ui_DAVDuct, QDialog):
-    """Dialog to setup the ventilations"""
+    """Dialog to setup the ventilations."""
 
     def __init__(self, lamination):
-        """Initialize the widget according the current lamination
+        """Initialize the widget according the current lamination.
 
         Parameters
         ----------
-        self : DAVDuct
-            A DAVDuct widget
         lam : Lamination
             current lamination to edit
         """
@@ -52,12 +52,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.b_ok.clicked.connect(self.valid_vent)
 
     def check(self):
-        """Check that all the ventilation are correctly set
-
-        Parameters
-        ----------
-        self : DAVDuct
-            a DAVDuct object
+        """Check that all the ventilation are correctly set.
 
         Returns
         -------
@@ -71,27 +66,21 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         return None
 
     def get_tab(self, index) -> WVent:
-        """Tab of a ventilation"""
+        """Tab of a ventilation."""
         return cast(WVent, self.tab_vent.widget(index))
 
     def keyPressEvent(self, event):
-        """Enter: the dialog is validated, and not closed by Qt"""
+        """Enter: the dialog is validated, and not closed by Qt."""
         if event.text() == "\r":
             self.valid_vent()
         event.accept()
 
     def new_vent(self):
-        """Ventilation to fill"""
+        """Ventilation to fill."""
         return empty_object(VentilationCirc, (*PVentCirc.fields, "Zh"))
 
     def plot(self):
-        """Plot the ventilation ducts according to the table
-
-        Parameters
-        ----------
-        self : DAVDuct
-            a DAVDuct object
-        """
+        """Plot the ventilation ducts according to the table."""
         # We have to make sure the hole is right before trying to plot it
         error = self.check()
 
@@ -102,12 +91,10 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             set_plot_gui_icon()
 
     def s_add(self, vent=False, idx_vent=None):
-        """Signal to add a new hole
+        """Signal to add a new hole.
 
         Parameters
         ----------
-        self : DAVDuct
-            A DAVDuct widget
         vent : Ventilation
             The ventilation to init the GUI with
         idx_vent : int
@@ -125,12 +112,10 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.tab_vent.addTab(tab, "Set " + str(index + 1))
 
     def s_remove(self, index):
-        """Signal to remove the last hole
+        """Signal to remove the last hole.
 
         Parameters
         ----------
-        self : DAVDuct
-            a DAVDuct object
         index : int
             Index of the tab to remove
         """
@@ -147,13 +132,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.tab_vent.setCurrentIndex(0)
 
     def valid_vent(self):
-        """Validate the new ventilation and update the lamination
-
-        Parameters
-        ----------
-        self : DAVDuct
-            a DAVDuct object
-        """
+        """Validate the new ventilation and update the lamination."""
         error = self.check()
 
         if error:  # Error => Display it

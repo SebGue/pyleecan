@@ -15,44 +15,33 @@ if TYPE_CHECKING:
 
 
 class CondType13(Conductor):
-    """parallel stranded conductor consisting of at least a single round wire
+    """Parallel stranded conductor consisting of at least a single round wire.
 
     Attributes
     ----------
-    Wwire : float, unit m, default 0.015, minimum 0
-        cf schematics, single wire diameter without insulation [m]
-    Wins_cond : float, unit m, default 0.015, minimum 0
+    Wwire : float, default 0.015, minimum 0
+        Single wire diameter without insulation (see schematics) [m]
+    Wins_cond : float, default 0.015, minimum 0
         (advanced) cf schematics, winding coil insulation diameter [m]
     Nwppc_rad : int, default 1, minimum 1
-        cf schematics, stator winding number of preformed wires (strands) in parallel per coil along radial (vertical) direction
+        Stator winding number of preformed wires (strands) in parallel per coil along radial (vertical) direction (see schematics)
     Nwppc_tan : int, default 1, minimum 1
-        cf schematics, stator winding number of preformed wires (strands) in parallel per coil along tangential (horizontal) direction
-    Wins_wire : float, unit m, default 0, minimum 0
+        Stator winding number of preformed wires (strands) in parallel per coil along tangential (horizontal) direction (see schematics)
+    Wins_wire : float, default 0, minimum 0
         (advanced) cf schematics, winding strand insulation thickness [m]
     Kwoh : float, default 0.5, minimum 0
-        winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
+        Winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
     """
 
-    Wwire: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    """cf schematics, single wire diameter without insulation [m]"""
-    Wins_cond: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding coil insulation diameter [m]"""
+    Wwire: float = Field(default=0.015, ge=0)
+    Wins_cond: float = Field(default=0.015, ge=0)
     Nwppc_rad: int = Field(default=1, ge=1)
-    """cf schematics, stator winding number of preformed wires (strands) in parallel per coil along radial (vertical) direction"""
     Nwppc_tan: int = Field(default=1, ge=1)
-    """cf schematics, stator winding number of preformed wires (strands) in parallel per coil along tangential (horizontal) direction"""
-    Wins_wire: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding strand insulation thickness [m]"""
+    Wins_wire: float = Field(default=0, ge=0)
     Kwoh: float = Field(default=0.5, ge=0)
-    """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 
     def comp_height(self) -> float:
-        """Compute the height of the conductor
-
-        Parameters
-        ----------
-        self : CondType13
-            A CondType13 object
+        """Compute the height of the conductor.
 
         Returns
         -------
@@ -66,12 +55,10 @@ class CondType13(Conductor):
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire diameter
+        """Return wire diameter.
 
         Parameters
         ----------
-        self : CondType13
-            A CondType13 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -87,12 +74,7 @@ class CondType13(Conductor):
         return self.Wwire
 
     def comp_nb_circumferential_wire(self) -> int:
-        """Return number of adjacent wires in circumferential direction
-
-        Parameters
-        ----------
-        self : CondType13
-            A CondType13 object
+        """Return number of adjacent wires in circumferential direction.
 
         Returns
         -------
@@ -104,12 +86,7 @@ class CondType13(Conductor):
         return self.Nwppc_tan
 
     def comp_nb_radial_wire(self) -> int:
-        """Return number of adjacent wires in radial direction
-
-        Parameters
-        ----------
-        self : CondType13
-            A CondType13 object
+        """Return number of adjacent wires in radial direction.
 
         Returns
         -------
@@ -121,12 +98,7 @@ class CondType13(Conductor):
         return self.Nwppc_rad
 
     def comp_surface(self) -> float:
-        """Compute the surface of the conductor
-
-        Parameters
-        ----------
-        self : CondType13
-            A CondType13 object
+        """Compute the surface of the conductor.
 
         Returns
         -------
@@ -140,12 +112,7 @@ class CondType13(Conductor):
         return S
 
     def comp_surface_active(self) -> float:
-        """Compute the active surface of the conductor
-
-        Parameters
-        ----------
-        self : CondType13
-            A CondType13 object
+        """Compute the active surface of the conductor.
 
         Returns
         -------
@@ -159,12 +126,7 @@ class CondType13(Conductor):
         return Sact
 
     def comp_width(self) -> float:
-        """Compute the width of the conductor
-
-        Parameters
-        ----------
-        self : CondType13
-            A CondType13 object
+        """Compute the width of the conductor.
 
         Returns
         -------
@@ -178,12 +140,10 @@ class CondType13(Conductor):
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire diameter
+        """Return wire diameter.
 
         Parameters
         ----------
-        self : CondType13
-            A CondType13 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -199,12 +159,7 @@ class CondType13(Conductor):
         return self.Wwire
 
     def is_round_wire(self) -> bool:
-        """Return if wire is round
-
-        Parameters
-        ----------
-        self : CondType13
-            A CondType13 object
+        """Return if wire is round.
 
         Returns
         -------
@@ -221,12 +176,10 @@ class CondType13(Conductor):
         fig: Figure | None = None,
         ax: Axes | None = None,
     ):
-        """Plot a Conductor in a matplotlib fig
+        """Plot a Conductor in a matplotlib fig.
 
         Parameters
         ----------
-        self : CondType13
-            A CondType13 object
         is_show_fig : bool
             To call show at the end of the method
         fig : Matplotlib.figure.Figure
@@ -253,12 +206,10 @@ class CondType13(Conductor):
         fig: Figure | None = None,
         ax: Axes | None = None,
     ):
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : CondType13
-            A CondType13 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_add_schematics : bool

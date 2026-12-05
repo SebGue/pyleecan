@@ -1,4 +1,5 @@
-# -*- coding: utf-8 -*-
+"""Tests of the machine setup dialog and its steps."""
+
 import sys
 
 # Disable GUI log

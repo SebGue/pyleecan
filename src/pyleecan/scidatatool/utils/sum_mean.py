@@ -14,7 +14,7 @@ def my_sum(
     is_fft,
     corr_unit="SI",
 ) -> np.ndarray:
-    """Returns the arithmetic sum of values along given axis
+    """Returns the arithmetic sum of values along given axis.
 
     Parameters
     ----------
@@ -76,7 +76,7 @@ def my_mean(
     is_phys: bool,
     is_fft,
 ) -> np.ndarray:
-    """Returns the mean (arithmetic or integral) of values along given axis
+    """Returns the mean (arithmetic or integral) of values along given axis.
 
     Parameters
     ----------
@@ -134,7 +134,7 @@ def root_mean_square(
     is_phys: bool,
     is_fft,
 ) -> np.ndarray:
-    """Returns the root mean square (arithmetic or integral) of values along given axis
+    """Returns the root mean square (arithmetic or integral) of values along given axis.
 
     Parameters
     ----------
@@ -177,7 +177,7 @@ def root_sum_square(
     is_fft,
     corr_unit="SI",
 ) -> np.ndarray:
-    """Returns the root sum square (arithmetic or integral) of values along given axis
+    """Returns the root sum square (arithmetic or integral) of values along given axis.
 
     Parameters
     ----------

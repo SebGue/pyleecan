@@ -1,18 +1,22 @@
-# -*- coding: utf-8 -*-
 
 import sys
-import matplotlib.pyplot as plt
-import pytest
+
 from PySide6 import QtWidgets
 
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import (
+    PVentCirc,
+)
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import (
+    PVentPolar,
+)
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import (
+    PVentTrap,
+)
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import PVentPolar
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import PVentTrap
 from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import (
     VENT_CIRC_INDEX,
     VENT_POLAR_INDEX,
@@ -20,12 +24,12 @@ from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import (
 )
 
 
-class TestDAVDuct(object):
-    """Test that the widget DAVDuct behave like it should"""
+class TestDAVDuct:
+    """Test that the widget DAVDuct behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestDAVDuct")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -34,7 +38,7 @@ class TestDAVDuct(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
@@ -56,7 +60,7 @@ class TestDAVDuct(object):
         self.widget.tab_vent.widget(0).is_test = True
 
     def test_init_all_type(self):
-        """Check that you can combine several kind of ventilations"""
+        """Check that you can combine several kind of ventilations."""
         test_obj = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)
         test_obj.axial_vent.append(VentilationCirc(Zh=8, H0=10e-3, D0=40e-3, Alpha0=0))
         test_obj.axial_vent.append(
@@ -72,21 +76,21 @@ class TestDAVDuct(object):
         assert self.widget.tab_vent.currentIndex() == 0
 
         # First set
-        assert type(self.widget.tab_vent.widget(0).w_vent) == PVentCirc
+        assert type(self.widget.tab_vent.widget(0).w_vent) is PVentCirc
         assert (
             self.widget.tab_vent.widget(0).c_vent_type.currentIndex() == VENT_CIRC_INDEX
         )
         assert self.widget.tab_vent.widget(0).w_vent.si_Zh.value() == 8
 
         # 2nd set
-        assert type(self.widget.tab_vent.widget(1).w_vent) == PVentTrap
+        assert type(self.widget.tab_vent.widget(1).w_vent) is PVentTrap
         assert (
             self.widget.tab_vent.widget(1).c_vent_type.currentIndex() == VENT_TRAP_INDEX
         )
         assert self.widget.tab_vent.widget(1).w_vent.si_Zh.value() == 4
 
         # 3rd set
-        assert type(self.widget.tab_vent.widget(2).w_vent) == PVentPolar
+        assert type(self.widget.tab_vent.widget(2).w_vent) is PVentPolar
         assert (
             self.widget.tab_vent.widget(2).c_vent_type.currentIndex()
             == VENT_POLAR_INDEX

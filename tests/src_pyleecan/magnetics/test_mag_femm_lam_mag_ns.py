@@ -1,24 +1,22 @@
-from os.path import join, isdir
-from os import makedirs
 from multiprocessing import cpu_count
+from os import makedirs
+from os.path import isdir, join
+
 import pytest
 
-
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.definitions import dict_2D
 from pyleecan.machine.lam_slot_mag_ns import LamSlotMagNS
 from pyleecan.magnetics.mag_femm import MagFEMM
-
-from pyleecan.definitions import dict_2D
-
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 # python -m pytest ./Tests/Validation/Magnetics/test_FEMM_LamSlotMagNS.py
 @pytest.mark.femm
 def test_FEMM_LamSlotMagNS(tmp_path):
-    """Validation of LamSlotMagNS in FEMM"""
+    """Validation of LamSlotMagNS in FEMM."""
     res_path = join(tmp_path, "LamSlotMagNS")
     if not isdir(res_path):
         makedirs(res_path)

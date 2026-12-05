@@ -2,13 +2,13 @@
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
 
 
 def test_desc_SCIM():
-    """Check that the description of a SCIM is correct"""
+    """Check that the description of a SCIM is correct."""
     Railway_Traction = load_machine("Railway_Traction")
     desc_dict = Railway_Traction.comp_desc_dict()
     assert len(desc_dict) == 13
@@ -53,7 +53,7 @@ def test_desc_SCIM():
 
 
 def test_desc_IPMSM():
-    """Check that the description of an IPMSM is correct"""
+    """Check that the description of an IPMSM is correct."""
     Toyota_Prius = load_machine("Toyota_Prius")
     desc_dict = Toyota_Prius.comp_desc_dict()
     assert len(desc_dict) == 12
@@ -95,7 +95,7 @@ def test_desc_IPMSM():
 
 
 def test_desc_Outer_Rotor():
-    """Check that the description with External Rotor is correct"""
+    """Check that the description with External Rotor is correct."""
 
     test_obj = MachineIPMSM()
     test_obj.stator = LamSlotWind(is_stator=True, is_internal=True)

@@ -3,10 +3,10 @@ import numpy as np
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
@@ -18,7 +18,7 @@ is_show_fig = False
 @pytest.mark.femm
 @pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Loss_Prius():
-    """Test to calculate losses in Toyota_Prius for different values of input current"""
+    """Test to calculate losses in Toyota_Prius for different values of input current."""
 
     machine = load_machine("Toyota_Prius")
 
@@ -55,7 +55,6 @@ def test_FEMM_Loss_Prius():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
     )
 
     simu.loss = Loss(
@@ -69,7 +68,7 @@ def test_FEMM_Loss_Prius():
 
     xout = simu.run()
 
-    for i, out in enumerate(xout):
+    for out in xout:
         # if not exists(
         #     "C:\Users\LAP10\Documents\Loss\plot_B_mesh\Id={OP_MATRIX[i,1]}, Iq={OP_MATRIX[i,2]}.gif"
         # ):

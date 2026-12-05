@@ -1,24 +1,24 @@
-from os.path import isfile, join
+from os.path import isfile
 
 import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
 from pyleecan.electrical.eec_scim import EEC_SCIM
-from pyleecan.electrical.electrical import Electrical
 from pyleecan.electrical.elec_lut_slip import ElecLUTslip
+from pyleecan.electrical.electrical import Electrical
 from pyleecan.import_data.import_matlab import ImportMatlab
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.lut_slip import LUTslip
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.input_voltage import InputVoltage
-from pyleecan.output.lut_slip import LUTslip
-from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_voltage import VarLoadVoltage
 from tests.data import TEST_DIR
-from pyleecan.definitions import dict_2D
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 is_show_fig = False
 
@@ -27,7 +27,8 @@ is_show_fig = False
 @pytest.mark.femm
 def test_EM_Railway_Traction_maxwell_current_enforced():
     """Validation of pmmf / linear femm for Railway_Traction machine with current enforced and
-    comparison with Maxwell linear transient"""
+    comparison with Maxwell linear transient.
+    """
 
     # Prepare simulation
     Railway_Traction = load_machine("Railway_Traction")
@@ -140,7 +141,8 @@ def test_EM_Railway_Traction_maxwell_current_enforced():
 @pytest.mark.femm
 def test_EM_Railway_Traction_varslip():
     """Validation of pmmf / linear femm for Railway_Traction machine
-    with current calculated with fundamental EEC"""
+    with current calculated with fundamental EEC.
+    """
 
     # Prepare simulation
     Railway_Traction = load_machine("Railway_Traction")

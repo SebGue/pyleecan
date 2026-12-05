@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -16,64 +16,51 @@ if TYPE_CHECKING:
 
 
 class OPMatrix(PyleecanModel):
-    """Define the Operating Point of a variable speed simulation
+    """Define the Operating Point of a variable speed simulation.
 
     Attributes
     ----------
-    N0 : ndarray or None, unit rpm, default None
-        Rotor speed
-    Id_ref : ndarray or None, unit Arms, default None
-        d-axis current rms value
-    Iq_ref : ndarray or None, unit Arms, default None
-        q-axis current rms value
-    Ud_ref : ndarray or None, unit Vrms, default None
-        d-axis voltage rms value
-    Uq_ref : ndarray or None, unit Vrms, default None
-        q-axis voltage rms value
-    Tem_av_ref : ndarray or None, unit N.m, default None
-        Output average electromagnetic torque
-    Pem_av_ref : ndarray or None, unit W, default None
-        Output/Input average Electromagnetic Power
+    N0 : ndarray or None, default None
+        Rotor speed [rpm]
+    Id_ref : ndarray or None, default None
+        D-axis current rms value [Arms]
+    Iq_ref : ndarray or None, default None
+        Q-axis current rms value [Arms]
+    Ud_ref : ndarray or None, default None
+        D-axis voltage rms value [Vrms]
+    Uq_ref : ndarray or None, default None
+        Q-axis voltage rms value [Vrms]
+    Tem_av_ref : ndarray or None, default None
+        Output average electromagnetic torque [N.m]
+    Pem_av_ref : ndarray or None, default None
+        Output/Input average Electromagnetic Power [W]
     slip_ref : ndarray or None, default None
         Rotor mechanical slip
-    is_output_power : bool or None, default True
+    is_output_power : bool, default True
         True if power given in OP_matrix is the output power, False if it is the input power
-    If_ref : ndarray or None, unit Arms, default None
-        DC rotor current
-    col_names : list or None, default None
+    If_ref : ndarray or None, default None
+        DC rotor current [Arms]
+    col_names : list, default []
         Name of the columns from set_OP_matrix
     """
 
-    N0: NDArray | None = Field(default=None, json_schema_extra={"unit": "rpm"})
-    """Rotor speed"""
-    Id_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """d-axis current rms value"""
-    Iq_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """q-axis current rms value"""
-    Ud_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """d-axis voltage rms value"""
-    Uq_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """q-axis voltage rms value"""
-    Tem_av_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Output average electromagnetic torque"""
-    Pem_av_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Output/Input average Electromagnetic Power"""
+    N0: NDArray | None = None
+    Id_ref: NDArray | None = None
+    Iq_ref: NDArray | None = None
+    Ud_ref: NDArray | None = None
+    Uq_ref: NDArray | None = None
+    Tem_av_ref: NDArray | None = None
+    Pem_av_ref: NDArray | None = None
     slip_ref: NDArray | None = None
-    """Rotor mechanical slip"""
-    is_output_power: bool | None = True
-    """True if power given in OP_matrix is the output power, False if it is the input power"""
-    If_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """DC rotor current"""
-    col_names: list[Any] | None = None
-    """Name of the columns from set_OP_matrix"""
+    is_output_power: bool = True
+    If_ref: NDArray | None = None
+    col_names: list[Any] = Field(default_factory=list)
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("is_output_power", "col_names")
+    """Fields whose None (files of v1) is their default"""
 
     def get_N_OP(self) -> int:
-        """return the number of Operating point in the matrix
-
-        Parameters
-        ----------
-        self : OPMatrix
-            An OPMatrix object
+        """Return the number of Operating point in the matrix.
 
         Returns
         -------
@@ -93,12 +80,10 @@ class OPMatrix(PyleecanModel):
             )
 
     def get_OP(self, index: int) -> OP:
-        """Return the OP at the corresponding index
+        """Return the OP at the corresponding index.
 
         Parameters
         ----------
-        self : OPMatrix
-            OPMatrix object to extrat the OP from
         index : int
             Index of the OP to extract
 
@@ -124,7 +109,7 @@ class OPMatrix(PyleecanModel):
         if self.Tem_av_ref is not None:
             OP.Tem_av_ref = self.Tem_av_ref[index]
         if self.Pem_av_ref is not None:
-            if self.is_output_power in [None, True]:
+            if self.is_output_power:
                 OP.Pem_av_ref = self.Pem_av_ref[index]
             else:
                 OP.Pem_av_in = self.Pem_av_ref[index]
@@ -136,14 +121,12 @@ class OPMatrix(PyleecanModel):
         return OP
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
-        """get the OP_matrix by identifying the columns
+        """Get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
-        get_OP_array() calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem")
+        get_OP_array() calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem").
 
         Parameters
         ----------
-        self : OPMatrix
-            OPMatrix object to update
         *arg_list : list of str
             arguments to select the OP_matrix columns name
 
@@ -154,13 +137,13 @@ class OPMatrix(PyleecanModel):
         """
 
         # Extract arg_list it the function called from another script with *arg_list
-        if len(arg_list) == 1 and type(arg_list[0]) == tuple:
+        if len(arg_list) == 1 and type(arg_list[0]) is tuple:
             arg_list = arg_list[0]
         arg_list = list(arg_list)
 
         # "all" returns all the columns set by the latest set_OP_array
         if len(arg_list) == 1 and arg_list[0].lower() in ["all", "al", "a"]:
-            if self.col_names is not None and len(self.col_names) > 0:
+            if self.col_names:
                 arg_list = self.col_names
             else:
                 arg_list = []
@@ -213,8 +196,6 @@ class OPMatrix(PyleecanModel):
                 arg_list_lower.index("u0"),
                 arg_list_lower.index("uphi0"),
             )
-            U0 = OP_matrix[:, U0_index]
-            UPhi0 = OP_matrix[:, UPhi0_index]
             is_convert_U0 = True
             arg_list[U0_index] = "Ud"
             arg_list[UPhi0_index] = "Uq"
@@ -248,12 +229,7 @@ class OPMatrix(PyleecanModel):
         return OP_matrix
 
     def get_OP_list(self) -> list[OP]:
-        """Return the list of Operating Point defined by the matrix
-
-        Parameters
-        ----------
-        self : OPMatrix
-            An OPMatrix object
+        """Return the list of Operating Point defined by the matrix.
 
         Returns
         -------
@@ -270,12 +246,7 @@ class OPMatrix(PyleecanModel):
         return OP_list
 
     def has_Pem(self) -> bool:
-        """Check if the Power column is set
-
-        Parameters
-        ----------
-        self : OPMatrix
-            OPMatrix object
+        """Check if the Power column is set.
 
         Returns
         -------
@@ -286,12 +257,7 @@ class OPMatrix(PyleecanModel):
         return self.Pem_av_ref is not None
 
     def has_slip(self) -> bool:
-        """Check if the slip column is set
-
-        Parameters
-        ----------
-        self : OPMatrix
-            OPMatrix object
+        """Check if the slip column is set.
 
         Returns
         -------
@@ -302,12 +268,7 @@ class OPMatrix(PyleecanModel):
         return self.slip_ref is not None
 
     def has_Tem(self) -> bool:
-        """Check if the Torque column is set
-
-        Parameters
-        ----------
-        self : OPMatrix
-            OPMatrix object
+        """Check if the Torque column is set.
 
         Returns
         -------
@@ -321,12 +282,10 @@ class OPMatrix(PyleecanModel):
         """Set the OP_matrix by identifying the columns
         Ex: set_OP_array(OP_matrix, "N0", "Iq", "Iq", "Tem")
         set_OP_array(OP_matrix) calls set_OP_array(OP_matrix, "N0", "Id", "Iq", "Tem", "Pem")
-        I0/Phi0 are converted to Id, Iq, U0/UPhi0 are converted to Ud, Uq
+        I0/Phi0 are converted to Id, Iq, U0/UPhi0 are converted to Ud, Uq.
 
         Parameters
         ----------
-        self : OPMatrix
-            OPMatrix object to update
         OP_matrix : ndarray
             OP_matrix to set in the object
         *arg_list : list of str
@@ -334,12 +293,12 @@ class OPMatrix(PyleecanModel):
         """
 
         # Clean previous data (keep is_output_power)
-        for name in type(self).model_fields:
+        for name, info in type(self).model_fields.items():
             if name != "is_output_power":
-                setattr(self, name, None)
+                setattr(self, name, info.get_default(call_default_factory=True))
 
         # Extract arg_list it the function called from another script with *arg_list
-        if len(arg_list) == 1 and type(arg_list[0]) == tuple:
+        if len(arg_list) == 1 and type(arg_list[0]) is tuple:
             arg_list = arg_list[0]
         arg_list = list(arg_list)
 

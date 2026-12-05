@@ -1,14 +1,14 @@
 
 import matplotlib.pyplot as plt
-import pytest
 from numpy import pi
+
 from pyleecan import load_machine
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.slot_circ import SlotCirc
 
 
 def test_notch(is_show_fig=False):
-    """Validation of rotor and stator notches"""
+    """Validation of rotor and stator notches."""
 
     # Load machines
     Toyota_Prius = load_machine("Toyota_Prius")

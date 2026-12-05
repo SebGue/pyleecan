@@ -1,13 +1,11 @@
-# -*- coding: utf-8 -*-
-import pytest
-from pyleecan.mesh.mesh_mat import MeshMat
-from pyleecan.mesh.node_mat import NodeMat
-from pyleecan.mesh.element_mat import ElementMat
 import numpy as np
 
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.node_mat import NodeMat
 
-class Test_get_node_coordinate(object):
-    """unittest for nodes getter methods"""
+
+class Test_get_node_coordinate:
+    """Unittest for nodes getter methods."""
 
     @classmethod
     def setup_method(self, method):
@@ -20,7 +18,7 @@ class Test_get_node_coordinate(object):
         self.mesh.node.add_node(np.array([3, 3]))
 
     def test_MeshMat_triangle3(self):
-        """unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined"""
+        """Unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined."""
 
         nodes = self.mesh.get_node_coordinate(indices=[1, 2])
         solution = np.array([[1, 0], [1, 2]])

@@ -4,7 +4,7 @@ Source in `src/pyleecan/`, tests in `tests/`, tutorials in `tutorials/`.
 
 | Folder | Role |
 |---|---|
-| `machine/`, `slot/`, `geometry/`, `material/`, `simulation/`, `electrical/`, `magnetics/`, `force/`, `loss/`, `structural/`, `output/`, `post/`, `mesh/`, `optimization/`, `import_data/`, `scidatatool/` | the classes, one module per class (`slot/slot_w11.py`: `SlotW11`); the functions of a package in its `utils/` |
+| `machine/`, `slot/`, `geometry/`, `material/`, `simulation/`, `electrical/`, `magnetics/`, `force/`, `loss/`, `mechanics/`, `output/`, `post/`, `mesh/`, `optimization/`, `import_data/`, `scidatatool/` | the classes, one module per class (`slot/slot_w11.py`: `SlotW11`); the functions of a package in its `utils/` |
 | `_core/` | base class (`PyleecanModel`), class lookup, errors, checks, equality; `_core/config/`: paths, configuration, loggers, plot styles; `_core/io/`: load, save, files of v1 |
 | `interfaces/` | FEMM (4.2 and 5.0), gmsh, PyVista, Elmer, Motor-CAD |
 | `gui/` | the graphical interface (PySide6) |

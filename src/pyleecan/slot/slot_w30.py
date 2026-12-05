@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     ParentMissingError,
     S30_R1Error,
@@ -13,15 +12,15 @@ from pyleecan._core.errors import (
     S30_W0Error,
     S30_W3Error,
 )
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot import Slot
 from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )
+from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -33,7 +32,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -45,420 +45,38 @@ if TYPE_CHECKING:
 
 
 class SlotW30(Slot):
-    """SlotW30
+    """Semi-closed slot with constant tooth width (W3), flat tooth tips, and rounded top (R1) and bottom (R2) corners.
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.0122, minimum 0
-        Slot isthmus width.
-    W3 : float, unit m, default 0.0122, minimum 0
-        Tooth width
-    H0 : float, unit m, default 0.001, minimum 0
-        Slot isthmus height.
-    H1 : float, unit m, default 0.006, minimum 0
-        Slot active height.
-    R1 : float, unit m, default 0.001, minimum 0
-        Top radius
-    R2 : float, unit m, default 0.001, minimum 0
-        Bottom radius
+    W0 : float, default 0.0122, minimum 0
+        Slot isthmus width [m]
+    W3 : float, default 0.0122, minimum 0
+        Tooth width [m]
+    H0 : float, default 0.001, minimum 0
+        Slot isthmus height [m]
+    H1 : float, default 0.006, minimum 0
+        Slot active height [m]
+    R1 : float, default 0.001, minimum 0
+        Top radius [m]
+    R2 : float, default 0.001, minimum 0
+        Bottom radius [m]
     """
 
-    W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    W3: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
-    H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    H1: float = Field(default=0.006, ge=0, json_schema_extra={"unit": "m"})
-    """Slot active height."""
-    R1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Top radius"""
-    R2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Bottom radius"""
-
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
-
-        Parameters
-        ----------
-        self : SlotW30
-            A SlotW30 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-
-        point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
-        Z2 = point_dict["Z2"]
-        if self.R1 != 0:
-            Z3 = point_dict["Z3"]
-            Z4 = point_dict["Z4"]
-            Z9 = point_dict["Z9"]
-            Z10 = point_dict["Z10"]
-
-        else:
-            Z40 = point_dict["Z40"]
-            Z100 = point_dict["Z100"]
-
-        if self.R2 != 0:
-            Z5 = point_dict["Z5"]
-            Z6 = point_dict["Z6"]
-            Z7 = point_dict["Z7"]
-            Z8 = point_dict["Z8"]
-
-        else:
-            Z60 = point_dict["Z60"]
-            Z80 = point_dict["Z80"]
-
-        Z11 = point_dict["Z11"]
-        Z12 = point_dict["Z12"]
-
-        # Creation of curve
-        line_dict = {}
-
-        # Closing Arc (Rbo)
-        line_dict["12-1"] = Arc1(
-            begin=Z12, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
-        )
-
-        # Closing Active part
-        line_dict["2-11"] = Segment(begin=Z2, end=Z11)
-        line_dict["11-2"] = Segment(begin=Z11, end=Z2)
-
-        if self.H0 > 0:
-            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
-            line_dict["11-12"] = Segment(begin=Z11, end=Z12)
-        else:
-            line_dict["1-2"] = None
-            line_dict["11-12"] = None
-
-        if self.is_outwards(lam=lam):
-            if self.R1 != 0 and self.R2 != 0:
-                line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-                line_dict["3-4"] = Arc1(begin=Z3, end=Z4, radius=self.R1)
-                line_dict["4-5"] = Segment(begin=Z4, end=Z5)
-                line_dict["5-6"] = Arc1(begin=Z5, end=Z6, radius=self.R2)
-                line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-                line_dict["7-8"] = Arc1(begin=Z7, end=Z8, radius=self.R2)
-                line_dict["8-9"] = Segment(begin=Z8, end=Z9)
-                line_dict["9-10"] = Arc1(begin=Z9, end=Z10, radius=self.R1)
-                line_dict["10-11"] = Segment(begin=Z10, end=Z11)
-
-            elif self.R1 == 0 and self.R2 != 0:
-                line_dict["2-40"] = Segment(begin=Z2, end=Z40)
-                line_dict["40-5"] = Segment(begin=Z40, end=Z5)
-                line_dict["5-6"] = Arc1(begin=Z5, end=Z6, radius=self.R2)
-                line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-                line_dict["7-8"] = Arc1(begin=Z7, end=Z8, radius=self.R2)
-                line_dict["8-100"] = Segment(begin=Z8, end=Z100)
-                line_dict["100-11"] = Segment(begin=Z100, end=Z11)
-
-            elif self.R1 != 0 and self.R2 == 0:
-                line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-                line_dict["3-4"] = Arc1(begin=Z3, end=Z4, radius=self.R1)
-                line_dict["4-60"] = Segment(begin=Z4, end=Z60)
-                line_dict["60-80"] = Segment(begin=Z60, end=Z80)
-                line_dict["80-9"] = Segment(begin=Z80, end=Z9)
-                line_dict["9-10"] = Arc1(begin=Z9, end=Z10, radius=self.R1)
-                line_dict["10-11"] = Segment(begin=Z10, end=Z11)
-
-            elif self.R1 == 0 and self.R2 == 0:
-                line_dict["2-40"] = Segment(begin=Z2, end=Z40)
-                line_dict["40-60"] = Segment(begin=Z40, end=Z60)
-                line_dict["60-80"] = Segment(begin=Z60, end=Z80)
-                line_dict["80-100"] = Segment(begin=Z80, end=Z100)
-                line_dict["100-11"] = Segment(begin=Z100, end=Z11)
-
-        else:
-            if self.R1 != 0 and self.R2 != 0:
-                line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-                line_dict["3-4"] = Arc1(
-                    begin=Z3, end=Z4, radius=-self.R1, is_trigo_direction=False
-                )
-                line_dict["4-5"] = Segment(begin=Z4, end=Z5)
-                line_dict["5-6"] = Arc1(
-                    begin=Z5, end=Z6, radius=-self.R2, is_trigo_direction=False
-                )
-                line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-                line_dict["7-8"] = Arc1(
-                    begin=Z7, end=Z8, radius=-self.R2, is_trigo_direction=False
-                )
-                line_dict["8-9"] = Segment(begin=Z8, end=Z9)
-                line_dict["9-10"] = Arc1(
-                    begin=Z9, end=Z10, radius=-self.R1, is_trigo_direction=False
-                )
-                line_dict["10-11"] = Segment(begin=Z10, end=Z11)
-
-            elif self.R1 == 0 and self.R2 != 0:
-                line_dict["2-40"] = Segment(begin=Z2, end=Z40)
-                line_dict["40-5"] = Segment(begin=Z40, end=Z5)
-                line_dict["5-6"] = Arc1(
-                    begin=Z5, end=Z6, radius=-self.R2, is_trigo_direction=False
-                )
-                line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-                line_dict["7-8"] = Arc1(
-                    begin=Z7, end=Z8, radius=-self.R2, is_trigo_direction=False
-                )
-                line_dict["8-100"] = Segment(begin=Z8, end=Z100)
-                line_dict["100-11"] = Segment(begin=Z100, end=Z11)
-
-            elif self.R1 != 0 and self.R2 == 0:
-                line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-                line_dict["3-4"] = Arc1(
-                    begin=Z3, end=Z4, radius=-self.R1, is_trigo_direction=False
-                )
-                line_dict["4-60"] = Segment(begin=Z4, end=Z60)
-                line_dict["60-80"] = Segment(begin=Z60, end=Z80)
-                line_dict["80-9"] = Segment(begin=Z80, end=Z9)
-                line_dict["9-10"] = Arc1(
-                    begin=Z9, end=Z10, radius=-self.R1, is_trigo_direction=False
-                )
-                line_dict["10-11"] = Segment(begin=Z10, end=Z11)
-
-            elif self.R1 == 0 and self.R2 == 0:
-                line_dict["2-40"] = Segment(begin=Z2, end=Z40)
-                line_dict["40-60"] = Segment(begin=Z40, end=Z60)
-                line_dict["60-80"] = Segment(begin=Z60, end=Z80)
-                line_dict["80-100"] = Segment(begin=Z80, end=Z100)
-                line_dict["100-11"] = Segment(begin=Z100, end=Z11)
-
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotW30
-            A SlotW30 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-        """
-        Rbo = self.get_Rbo(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z12|| = W0
-        alpha = np.arcsin(self.W0 / (2 * Rbo))
-        hsp = np.pi / self.Zs  # Half slot pitch
-
-        Z0 = Rbo * np.exp(1j * 0)
-        Z12 = Z0 * np.exp(1j * alpha)
-
-        if self.is_outwards(lam=lam):
-            Z11 = Z12 + self.H0
-
-            Zp1 = Rbo * np.exp(1j * hsp)
-            Zp2 = 2 * Rbo * np.exp(1j * hsp)
-            Zp1 = Zp1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j
-            Zp2 = Zp2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j
-
-            Zp1 = Zp1 * np.exp(1j * hsp)
-            Zp2 = Zp2 * np.exp(1j * hsp)
-
-            Zp3 = Z12.real + self.H0 + self.H1
-            Zp4 = Z12.real + self.H0 + self.H1 + 1j
-
-            if self.R2 == 0:
-                Zc1 = inter_line_line(Zp1, Zp2, Zp3, Zp4)
-                Z80 = Zc1[0]
-
-            else:
-                ZR1 = Rbo * np.exp(1j * hsp)
-                ZR2 = 2 * Rbo * np.exp(1j * hsp)
-                ZR1 = ZR1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R2 * 1j
-                ZR2 = ZR2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R2 * 1j
-
-                ZR1 = ZR1 * np.exp(1j * hsp)
-                ZR2 = ZR2 * np.exp(1j * hsp)
-
-                ZR3 = Z12.real + self.H0 + self.H1 - self.R2
-                ZR4 = Z12.real + self.H0 + self.H1 - self.R2 + 1j
-
-                ZcenterR2 = inter_line_line(ZR2, ZR1, ZR3, ZR4)
-
-                Z8 = inter_line_circle(Zp1, Zp2, self.R2, ZcenterR2[0])
-                Z7 = inter_line_circle(Zp3, Zp4 + 1j, self.R2, ZcenterR2[0])
-
-                # we can have approximation, but we want a line tangent. So we can approximate coordinate center of cercle at 10e-6
-                if len(Z8) == 0:
-                    Z8 = inter_line_circle(Zp1, Zp2, self.R2, ZcenterR2[0] + 1e-6 * 1j)
-
-                if len(Z7) == 0:
-                    Z7 = inter_line_circle(Zp3, Zp4 + 1j, self.R2, ZcenterR2[0] + 1e-6)
-
-                Z8 = Z8[0]
-                Z7 = Z7[0]
-                Zc3 = ZcenterR2[0]
-
-            Zp5 = Z11
-            Zp6 = Z11 + 1j
-
-            if self.R1 == 0:
-                Zc2 = inter_line_line(Zp5, Zp6, Zp1, Zp2)
-                Z100 = Zc2[0]
-
-            else:
-                Zt1 = Rbo * np.exp(1j * hsp)
-                Zt2 = 2 * Rbo * np.exp(1j * hsp)
-                Zt1 = Zt1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R1 * 1j
-                Zt2 = Zt2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R1 * 1j
-
-                Zt1 = Zt1 * np.exp(1j * hsp)
-                Zt2 = Zt2 * np.exp(1j * hsp)
-
-                Zt3 = Z12.real + self.H0 + self.R1
-                Zt4 = Z12.real + self.H0 + self.R1 + 1j
-
-                ZcenterR1 = inter_line_line(Zt2, Zt1, Zt3, Zt4)
-
-                Z9 = inter_line_circle(Zp1, Zp2, self.R1, ZcenterR1[0])
-                Z10 = inter_line_circle(Zp5, Zp6, self.R1, ZcenterR1[0])
-
-                # we can have approximation, but we want a line tangent. So we can approximate coordinate center of cercle at 10e-6
-                if len(Z9) == 0:
-                    Z9 = inter_line_circle(Zp1, Zp2, self.R1, ZcenterR1[0] + 1e-6 * 1j)
-
-                if len(Z10) == 0:
-                    Z10 = inter_line_circle(Zp5, Zp6, self.R1, ZcenterR1[0] - 1e-6)
-
-                Z9 = Z9[0]
-                Z10 = Z10[0]
-                Zc4 = ZcenterR1[0]
-
-        # is internal
-        else:
-            Z11 = Z12 - self.H0
-
-            Zp1 = Rbo * np.exp(1j * hsp)
-            Zp2 = 2 * Rbo * np.exp(1j * hsp)
-            Zp1 = Zp1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j
-            Zp2 = Zp2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j
-
-            Zp1 = Zp1 * np.exp(1j * hsp)
-            Zp2 = Zp2 * np.exp(1j * hsp)
-
-            Zp3 = Z12.real - self.H0 - self.H1
-            Zp4 = Z12.real - self.H0 - self.H1 + 1j
-
-            if self.R2 == 0:
-                Zc1 = inter_line_line(Zp1, Zp2, Zp3, Zp4)
-                Z80 = Zc1[0]
-
-            else:
-                ZR1 = Rbo * np.exp(1j * hsp)
-                ZR2 = 2 * Rbo * np.exp(1j * hsp)
-                ZR1 = ZR1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R2 * 1j
-                ZR2 = ZR2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R2 * 1j
-
-                ZR1 = ZR1 * np.exp(1j * hsp)
-                ZR2 = ZR2 * np.exp(1j * hsp)
-
-                ZR3 = Z12.real - self.H0 - self.H1 + self.R2
-                ZR4 = Z12.real - self.H0 - self.H1 + self.R2 + 1j
-
-                ZcenterR2 = inter_line_line(ZR2, ZR1, ZR3, ZR4)
-
-                Z8 = inter_line_circle(Zp1, Zp2, self.R2, ZcenterR2[0])
-                Z7 = inter_line_circle(Zp3, Zp4 + 1j, self.R2, ZcenterR2[0])
-
-                # we can have approximation, but we want a line tangent. So we can approximate coordinate center of cercle at 10e-6
-                if len(Z8) == 0:
-                    Z8 = inter_line_circle(Zp1, Zp2, self.R2, ZcenterR2[0] + 1e-6 * 1j)
-
-                if len(Z7) == 0:
-                    Z7 = inter_line_circle(Zp3, Zp4 + 1j, self.R2, ZcenterR2[0] - 1e-6)
-
-                Z8 = Z8[0]
-                Z7 = Z7[0]
-                Zc3 = ZcenterR2[0]
-
-            Zp5 = Z11
-            Zp6 = Z11 + 1j
-
-            if self.R1 == 0:
-                Zc2 = inter_line_line(Zp5, Zp6, Zp1, Zp2)
-                Z100 = Zc2[0]
-
-            else:
-                Zt1 = Rbo * np.exp(1j * hsp)
-                Zt2 = 2 * Rbo * np.exp(1j * hsp)
-                Zt1 = Zt1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R1 * 1j
-                Zt2 = Zt2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R1 * 1j
-
-                Zt1 = Zt1 * np.exp(1j * hsp)
-                Zt2 = Zt2 * np.exp(1j * hsp)
-
-                Zt3 = Z12.real - self.H0 - self.R1
-                Zt4 = Z12.real - self.H0 - self.R1 + 1j
-
-                ZcenterR1 = inter_line_line(Zt2, Zt1, Zt3, Zt4)
-
-                Z9 = inter_line_circle(Zp1, Zp2, self.R1, ZcenterR1[0])
-                Z10 = inter_line_circle(Zp5, Zp6, self.R1, ZcenterR1[0])
-
-                # we can have approximation, but we want a line tangent. So we can approximate coordinate center of cercle at 10e-6
-                if len(Z9) == 0:
-                    Z9 = inter_line_circle(Zp1, Zp2, self.R1, ZcenterR1[0] + 1e-6 * 1j)
-
-                if len(Z10) == 0:
-                    Z10 = inter_line_circle(Zp5, Zp6, self.R1, ZcenterR1[0] + 1e-6)
-
-                Z9 = Z9[0]
-                Z10 = Z10[0]
-                Zc4 = ZcenterR1[0]
-
-        point_dict = {}
-        # symetry
-        point_dict["Z12"] = Z12
-        point_dict["Z11"] = Z11
-        point_dict["Z2"] = Z11.conjugate()
-        point_dict["Z1"] = Z12.conjugate()
-
-        if self.R1 != 0:
-            point_dict["Z10"] = Z10
-            point_dict["Z9"] = Z9
-            point_dict["Z4"] = Z9.conjugate()
-            point_dict["Z3"] = Z10.conjugate()
-            point_dict["Zc4"] = Zc4
-            point_dict["Zc1"] = Zc4.conjugate()
-
-        else:
-            point_dict["Z100"] = Z100
-            point_dict["Z40"] = Z100.conjugate()
-
-        if self.R2 != 0:
-            point_dict["Z8"] = Z8
-            point_dict["Z7"] = Z7
-            point_dict["Z6"] = Z7.conjugate()
-            point_dict["Z5"] = Z8.conjugate()
-            point_dict["Zc3"] = Zc3
-            point_dict["Zc2"] = Zc3.conjugate()
-
-        else:
-            point_dict["Z80"] = Z80
-            point_dict["Z60"] = Z80.conjugate()
-
-        return point_dict
+    W0: float = Field(default=0.0122, ge=0)
+    W3: float = Field(default=0.0122, ge=0)
+    H0: float = Field(default=0.001, ge=0)
+    H1: float = Field(default=0.006, ge=0)
+    R1: float = Field(default=0.001, ge=0)
+    R2: float = Field(default=0.001, ge=0)
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW15 object
         lam : Lamination
             Lamination holding the slot
 
@@ -526,12 +144,10 @@ class SlotW30(Slot):
         return [line for line in curve_list if line is not None]
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotW30 object is correct
+        """Check that the SlotW30 object is correct.
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -540,7 +156,7 @@ class SlotW30(Slot):
         None
 
         Raises
-        -------
+        ------
         S30_W0Error
             wrong definition of W0
         S30_W3Error
@@ -598,12 +214,10 @@ class SlotW30(Slot):
                 raise S30_W3Error("W3 is too high")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         lam : Lamination
             Lamination holding the slot
 
@@ -620,12 +234,10 @@ class SlotW30(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -648,8 +260,6 @@ class SlotW30(Slot):
         Rbo = self.get_Rbo(lam=lam)
 
         # The bottom is an arc
-        alpha = self.comp_angle_opening(lam=lam)
-        Harc = float(Rbo * (1 - np.cos(alpha / 2)))
 
         if self.is_outwards(lam=lam):
             return abs(Z7) - Rbo
@@ -658,12 +268,10 @@ class SlotW30(Slot):
             return abs((Z7 + Z6) / 2 - Rbo)
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -679,12 +287,10 @@ class SlotW30(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -702,12 +308,10 @@ class SlotW30(Slot):
 
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -742,12 +346,10 @@ class SlotW30(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
-        self : SlotW30
-            a SlotW30 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -846,12 +448,10 @@ class SlotW30(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
-        self : SlotW30
-            a SlotW30 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -918,12 +518,10 @@ class SlotW30(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : SlotW30
-            A SlotW30 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -996,9 +594,9 @@ class SlotW30(Slot):
             )  # center slot on Ox axis
             point_dict = self._comp_point_coordinate(lam=lam)
             if self.is_outwards(lam=lam):
-                sign = 1
+                pass
             else:
-                sign = -1
+                pass
             Rbo = self.get_Rbo(lam=lam)
             sp = 2 * np.pi / self.Zs
             # Adding point label
@@ -1219,7 +817,7 @@ class SlotW30(Slot):
             Rint = min(point_dict["Z5"].real, point_dict["Z1"].real)
             Rext = max(point_dict["Z5"].real, point_dict["Z1"].real)
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Rint, Rext)
             ax.set_ylim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -1236,5 +834,375 @@ class SlotW30(Slot):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Z1 = point_dict["Z1"]
+        Z2 = point_dict["Z2"]
+        if self.R1 != 0:
+            Z3 = point_dict["Z3"]
+            Z4 = point_dict["Z4"]
+            Z9 = point_dict["Z9"]
+            Z10 = point_dict["Z10"]
+
+        else:
+            Z40 = point_dict["Z40"]
+            Z100 = point_dict["Z100"]
+
+        if self.R2 != 0:
+            Z5 = point_dict["Z5"]
+            Z6 = point_dict["Z6"]
+            Z7 = point_dict["Z7"]
+            Z8 = point_dict["Z8"]
+
+        else:
+            Z60 = point_dict["Z60"]
+            Z80 = point_dict["Z80"]
+
+        Z11 = point_dict["Z11"]
+        Z12 = point_dict["Z12"]
+
+        # Creation of curve
+        line_dict = {}
+
+        # Closing Arc (Rbo)
+        line_dict["12-1"] = Arc1(
+            begin=Z12, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
+        )
+
+        # Closing Active part
+        line_dict["2-11"] = Segment(begin=Z2, end=Z11)
+        line_dict["11-2"] = Segment(begin=Z11, end=Z2)
+
+        if self.H0 > 0:
+            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
+            line_dict["11-12"] = Segment(begin=Z11, end=Z12)
+        else:
+            line_dict["1-2"] = None
+            line_dict["11-12"] = None
+
+        if self.is_outwards(lam=lam):
+            if self.R1 != 0 and self.R2 != 0:
+                line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+                line_dict["3-4"] = Arc1(begin=Z3, end=Z4, radius=self.R1)
+                line_dict["4-5"] = Segment(begin=Z4, end=Z5)
+                line_dict["5-6"] = Arc1(begin=Z5, end=Z6, radius=self.R2)
+                line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+                line_dict["7-8"] = Arc1(begin=Z7, end=Z8, radius=self.R2)
+                line_dict["8-9"] = Segment(begin=Z8, end=Z9)
+                line_dict["9-10"] = Arc1(begin=Z9, end=Z10, radius=self.R1)
+                line_dict["10-11"] = Segment(begin=Z10, end=Z11)
+
+            elif self.R1 == 0 and self.R2 != 0:
+                line_dict["2-40"] = Segment(begin=Z2, end=Z40)
+                line_dict["40-5"] = Segment(begin=Z40, end=Z5)
+                line_dict["5-6"] = Arc1(begin=Z5, end=Z6, radius=self.R2)
+                line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+                line_dict["7-8"] = Arc1(begin=Z7, end=Z8, radius=self.R2)
+                line_dict["8-100"] = Segment(begin=Z8, end=Z100)
+                line_dict["100-11"] = Segment(begin=Z100, end=Z11)
+
+            elif self.R1 != 0 and self.R2 == 0:
+                line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+                line_dict["3-4"] = Arc1(begin=Z3, end=Z4, radius=self.R1)
+                line_dict["4-60"] = Segment(begin=Z4, end=Z60)
+                line_dict["60-80"] = Segment(begin=Z60, end=Z80)
+                line_dict["80-9"] = Segment(begin=Z80, end=Z9)
+                line_dict["9-10"] = Arc1(begin=Z9, end=Z10, radius=self.R1)
+                line_dict["10-11"] = Segment(begin=Z10, end=Z11)
+
+            elif self.R1 == 0 and self.R2 == 0:
+                line_dict["2-40"] = Segment(begin=Z2, end=Z40)
+                line_dict["40-60"] = Segment(begin=Z40, end=Z60)
+                line_dict["60-80"] = Segment(begin=Z60, end=Z80)
+                line_dict["80-100"] = Segment(begin=Z80, end=Z100)
+                line_dict["100-11"] = Segment(begin=Z100, end=Z11)
+
+        else:
+            if self.R1 != 0 and self.R2 != 0:
+                line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+                line_dict["3-4"] = Arc1(
+                    begin=Z3, end=Z4, radius=-self.R1, is_trigo_direction=False
+                )
+                line_dict["4-5"] = Segment(begin=Z4, end=Z5)
+                line_dict["5-6"] = Arc1(
+                    begin=Z5, end=Z6, radius=-self.R2, is_trigo_direction=False
+                )
+                line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+                line_dict["7-8"] = Arc1(
+                    begin=Z7, end=Z8, radius=-self.R2, is_trigo_direction=False
+                )
+                line_dict["8-9"] = Segment(begin=Z8, end=Z9)
+                line_dict["9-10"] = Arc1(
+                    begin=Z9, end=Z10, radius=-self.R1, is_trigo_direction=False
+                )
+                line_dict["10-11"] = Segment(begin=Z10, end=Z11)
+
+            elif self.R1 == 0 and self.R2 != 0:
+                line_dict["2-40"] = Segment(begin=Z2, end=Z40)
+                line_dict["40-5"] = Segment(begin=Z40, end=Z5)
+                line_dict["5-6"] = Arc1(
+                    begin=Z5, end=Z6, radius=-self.R2, is_trigo_direction=False
+                )
+                line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+                line_dict["7-8"] = Arc1(
+                    begin=Z7, end=Z8, radius=-self.R2, is_trigo_direction=False
+                )
+                line_dict["8-100"] = Segment(begin=Z8, end=Z100)
+                line_dict["100-11"] = Segment(begin=Z100, end=Z11)
+
+            elif self.R1 != 0 and self.R2 == 0:
+                line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+                line_dict["3-4"] = Arc1(
+                    begin=Z3, end=Z4, radius=-self.R1, is_trigo_direction=False
+                )
+                line_dict["4-60"] = Segment(begin=Z4, end=Z60)
+                line_dict["60-80"] = Segment(begin=Z60, end=Z80)
+                line_dict["80-9"] = Segment(begin=Z80, end=Z9)
+                line_dict["9-10"] = Arc1(
+                    begin=Z9, end=Z10, radius=-self.R1, is_trigo_direction=False
+                )
+                line_dict["10-11"] = Segment(begin=Z10, end=Z11)
+
+            elif self.R1 == 0 and self.R2 == 0:
+                line_dict["2-40"] = Segment(begin=Z2, end=Z40)
+                line_dict["40-60"] = Segment(begin=Z40, end=Z60)
+                line_dict["60-80"] = Segment(begin=Z60, end=Z80)
+                line_dict["80-100"] = Segment(begin=Z80, end=Z100)
+                line_dict["100-11"] = Segment(begin=Z100, end=Z11)
+
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+        """
+        Rbo = self.get_Rbo(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z12|| = W0
+        alpha = np.arcsin(self.W0 / (2 * Rbo))
+        hsp = np.pi / self.Zs  # Half slot pitch
+
+        Z0 = Rbo * np.exp(1j * 0)
+        Z12 = Z0 * np.exp(1j * alpha)
+
+        if self.is_outwards(lam=lam):
+            Z11 = Z12 + self.H0
+
+            Zp1 = Rbo * np.exp(1j * hsp)
+            Zp2 = 2 * Rbo * np.exp(1j * hsp)
+            Zp1 = Zp1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j
+            Zp2 = Zp2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j
+
+            Zp1 = Zp1 * np.exp(1j * hsp)
+            Zp2 = Zp2 * np.exp(1j * hsp)
+
+            Zp3 = Z12.real + self.H0 + self.H1
+            Zp4 = Z12.real + self.H0 + self.H1 + 1j
+
+            if self.R2 == 0:
+                Zc1 = inter_line_line(Zp1, Zp2, Zp3, Zp4)
+                Z80 = Zc1[0]
+
+            else:
+                ZR1 = Rbo * np.exp(1j * hsp)
+                ZR2 = 2 * Rbo * np.exp(1j * hsp)
+                ZR1 = ZR1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R2 * 1j
+                ZR2 = ZR2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R2 * 1j
+
+                ZR1 = ZR1 * np.exp(1j * hsp)
+                ZR2 = ZR2 * np.exp(1j * hsp)
+
+                ZR3 = Z12.real + self.H0 + self.H1 - self.R2
+                ZR4 = Z12.real + self.H0 + self.H1 - self.R2 + 1j
+
+                ZcenterR2 = inter_line_line(ZR2, ZR1, ZR3, ZR4)
+
+                Z8 = inter_line_circle(Zp1, Zp2, self.R2, ZcenterR2[0])
+                Z7 = inter_line_circle(Zp3, Zp4 + 1j, self.R2, ZcenterR2[0])
+
+                # we can have approximation, but we want a line tangent. So we can approximate coordinate center of cercle at 10e-6
+                if len(Z8) == 0:
+                    Z8 = inter_line_circle(Zp1, Zp2, self.R2, ZcenterR2[0] + 1e-6 * 1j)
+
+                if len(Z7) == 0:
+                    Z7 = inter_line_circle(Zp3, Zp4 + 1j, self.R2, ZcenterR2[0] + 1e-6)
+
+                Z8 = Z8[0]
+                Z7 = Z7[0]
+                Zc3 = ZcenterR2[0]
+
+            Zp5 = Z11
+            Zp6 = Z11 + 1j
+
+            if self.R1 == 0:
+                Zc2 = inter_line_line(Zp5, Zp6, Zp1, Zp2)
+                Z100 = Zc2[0]
+
+            else:
+                Zt1 = Rbo * np.exp(1j * hsp)
+                Zt2 = 2 * Rbo * np.exp(1j * hsp)
+                Zt1 = Zt1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R1 * 1j
+                Zt2 = Zt2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R1 * 1j
+
+                Zt1 = Zt1 * np.exp(1j * hsp)
+                Zt2 = Zt2 * np.exp(1j * hsp)
+
+                Zt3 = Z12.real + self.H0 + self.R1
+                Zt4 = Z12.real + self.H0 + self.R1 + 1j
+
+                ZcenterR1 = inter_line_line(Zt2, Zt1, Zt3, Zt4)
+
+                Z9 = inter_line_circle(Zp1, Zp2, self.R1, ZcenterR1[0])
+                Z10 = inter_line_circle(Zp5, Zp6, self.R1, ZcenterR1[0])
+
+                # we can have approximation, but we want a line tangent. So we can approximate coordinate center of cercle at 10e-6
+                if len(Z9) == 0:
+                    Z9 = inter_line_circle(Zp1, Zp2, self.R1, ZcenterR1[0] + 1e-6 * 1j)
+
+                if len(Z10) == 0:
+                    Z10 = inter_line_circle(Zp5, Zp6, self.R1, ZcenterR1[0] - 1e-6)
+
+                Z9 = Z9[0]
+                Z10 = Z10[0]
+                Zc4 = ZcenterR1[0]
+
+        # is internal
+        else:
+            Z11 = Z12 - self.H0
+
+            Zp1 = Rbo * np.exp(1j * hsp)
+            Zp2 = 2 * Rbo * np.exp(1j * hsp)
+            Zp1 = Zp1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j
+            Zp2 = Zp2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j
+
+            Zp1 = Zp1 * np.exp(1j * hsp)
+            Zp2 = Zp2 * np.exp(1j * hsp)
+
+            Zp3 = Z12.real - self.H0 - self.H1
+            Zp4 = Z12.real - self.H0 - self.H1 + 1j
+
+            if self.R2 == 0:
+                Zc1 = inter_line_line(Zp1, Zp2, Zp3, Zp4)
+                Z80 = Zc1[0]
+
+            else:
+                ZR1 = Rbo * np.exp(1j * hsp)
+                ZR2 = 2 * Rbo * np.exp(1j * hsp)
+                ZR1 = ZR1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R2 * 1j
+                ZR2 = ZR2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R2 * 1j
+
+                ZR1 = ZR1 * np.exp(1j * hsp)
+                ZR2 = ZR2 * np.exp(1j * hsp)
+
+                ZR3 = Z12.real - self.H0 - self.H1 + self.R2
+                ZR4 = Z12.real - self.H0 - self.H1 + self.R2 + 1j
+
+                ZcenterR2 = inter_line_line(ZR2, ZR1, ZR3, ZR4)
+
+                Z8 = inter_line_circle(Zp1, Zp2, self.R2, ZcenterR2[0])
+                Z7 = inter_line_circle(Zp3, Zp4 + 1j, self.R2, ZcenterR2[0])
+
+                # we can have approximation, but we want a line tangent. So we can approximate coordinate center of cercle at 10e-6
+                if len(Z8) == 0:
+                    Z8 = inter_line_circle(Zp1, Zp2, self.R2, ZcenterR2[0] + 1e-6 * 1j)
+
+                if len(Z7) == 0:
+                    Z7 = inter_line_circle(Zp3, Zp4 + 1j, self.R2, ZcenterR2[0] - 1e-6)
+
+                Z8 = Z8[0]
+                Z7 = Z7[0]
+                Zc3 = ZcenterR2[0]
+
+            Zp5 = Z11
+            Zp6 = Z11 + 1j
+
+            if self.R1 == 0:
+                Zc2 = inter_line_line(Zp5, Zp6, Zp1, Zp2)
+                Z100 = Zc2[0]
+
+            else:
+                Zt1 = Rbo * np.exp(1j * hsp)
+                Zt2 = 2 * Rbo * np.exp(1j * hsp)
+                Zt1 = Zt1 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R1 * 1j
+                Zt2 = Zt2 * np.exp(-1j * hsp) - (self.W3 / 2) * 1j - self.R1 * 1j
+
+                Zt1 = Zt1 * np.exp(1j * hsp)
+                Zt2 = Zt2 * np.exp(1j * hsp)
+
+                Zt3 = Z12.real - self.H0 - self.R1
+                Zt4 = Z12.real - self.H0 - self.R1 + 1j
+
+                ZcenterR1 = inter_line_line(Zt2, Zt1, Zt3, Zt4)
+
+                Z9 = inter_line_circle(Zp1, Zp2, self.R1, ZcenterR1[0])
+                Z10 = inter_line_circle(Zp5, Zp6, self.R1, ZcenterR1[0])
+
+                # we can have approximation, but we want a line tangent. So we can approximate coordinate center of cercle at 10e-6
+                if len(Z9) == 0:
+                    Z9 = inter_line_circle(Zp1, Zp2, self.R1, ZcenterR1[0] + 1e-6 * 1j)
+
+                if len(Z10) == 0:
+                    Z10 = inter_line_circle(Zp5, Zp6, self.R1, ZcenterR1[0] + 1e-6)
+
+                Z9 = Z9[0]
+                Z10 = Z10[0]
+                Zc4 = ZcenterR1[0]
+
+        point_dict = {}
+        # symetry
+        point_dict["Z12"] = Z12
+        point_dict["Z11"] = Z11
+        point_dict["Z2"] = Z11.conjugate()
+        point_dict["Z1"] = Z12.conjugate()
+
+        if self.R1 != 0:
+            point_dict["Z10"] = Z10
+            point_dict["Z9"] = Z9
+            point_dict["Z4"] = Z9.conjugate()
+            point_dict["Z3"] = Z10.conjugate()
+            point_dict["Zc4"] = Zc4
+            point_dict["Zc1"] = Zc4.conjugate()
+
+        else:
+            point_dict["Z100"] = Z100
+            point_dict["Z40"] = Z100.conjugate()
+
+        if self.R2 != 0:
+            point_dict["Z8"] = Z8
+            point_dict["Z7"] = Z7
+            point_dict["Z6"] = Z7.conjugate()
+            point_dict["Z5"] = Z8.conjugate()
+            point_dict["Zc3"] = Zc3
+            point_dict["Zc2"] = Zc3.conjugate()
+
+        else:
+            point_dict["Z80"] = Z80
+            point_dict["Z60"] = Z80.conjugate()
+
+        return point_dict

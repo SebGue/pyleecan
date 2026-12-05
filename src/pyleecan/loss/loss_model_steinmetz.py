@@ -3,14 +3,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan.loss.loss_model import LossModel
+from pyleecan.scidatatool.plot.figure import show_fig
 
 if TYPE_CHECKING:
-    from pyleecan.loss.loss import Loss
     from pyleecan.material.material import Material
     from pyleecan.mesh.mesh_solution import MeshSolution
     from pyleecan.output.output import Output
@@ -18,14 +17,14 @@ if TYPE_CHECKING:
 
 
 class LossModelSteinmetz(LossModel):
-    """Steinmetz Loss Model Class
+    """Steinmetz Loss Model Class.
 
     Attributes
     ----------
-    k_hy : float or None, unit W/kg, default None
-        Hysteresis loss coefficient
-    k_ed : float or None, unit W/kg, default None
-        Eddy current loss coefficient
+    k_hy : float or None, default None
+        Hysteresis loss coefficient [W/kg]
+    k_ed : float or None, default None
+        Eddy current loss coefficient [W/kg]
     alpha_f : float or None, default None
         Hysteresis loss power coefficient for the frequency
     alpha_B : float or None, default None
@@ -34,25 +33,18 @@ class LossModelSteinmetz(LossModel):
         True to consider lamination stacking factor when calculating core losses
     """
 
-    k_hy: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Hysteresis loss coefficient"""
-    k_ed: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Eddy current loss coefficient"""
+    k_hy: float | None = None
+    k_ed: float | None = None
     alpha_f: float | None = None
-    """Hysteresis loss power coefficient for the frequency"""
     alpha_B: float | None = None
-    """Hysteresis loss power coefficient for the flux density magnitude"""
     is_stacking_factor: bool = False
-    """True to consider lamination stacking factor when calculating core losses"""
 
     def comp_coeff(self, material: Material) -> tuple[float, float, float, float]:
         """Enables to compute the coefficients of the loss model with a curve fitting
-        on loss data stored in the material (Store result in self.k_hy, self.k_ed, self.alpha_f, self.alpha_B)
+        on loss data stored in the material (Store result in self.k_hy, self.k_ed, self.alpha_f, self.alpha_B).
 
         Parameters
         ----------
-        self : LossModelSteinmetz
-            A LossModelSteinmetz object
         material : Material
             A material object, corresponding to the material used in the electrical machine.
             This material object must contain loss data as an ImportMatrixVal object.
@@ -72,7 +64,7 @@ class LossModelSteinmetz(LossModel):
         ]
 
         def comp_loss(xdata, *free_parameters):
-            """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+            """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density.
 
             Parameters
             ----------
@@ -88,7 +80,7 @@ class LossModelSteinmetz(LossModel):
             """
 
             fitted_parameters = parameters.copy()
-            for index, value in zip(free_indices, free_parameters):
+            for index, value in zip(free_indices, free_parameters, strict=True):
                 fitted_parameters[index] = value
 
             return self.comp_loss_val(xdata, *fitted_parameters)
@@ -108,7 +100,7 @@ class LossModelSteinmetz(LossModel):
                 ),
             )
 
-            for index, value in zip(free_indices, popt):
+            for index, value in zip(free_indices, popt, strict=True):
                 setattr(self, parameter_names[index], value)
 
         k_hy, k_ed, alpha_f, alpha_B = (
@@ -117,21 +109,27 @@ class LossModelSteinmetz(LossModel):
         return k_hy, k_ed, alpha_f, alpha_B
 
     def comp_loss(
-        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
+        self,
+        meshsol: MeshSolution | None = None,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Calculate loss density in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Steinmetz model:
+        """Calculate loss density in iron core given by group "stator core" or "rotor core".
+
+        The power density is given by a Steinmetz model:
 
             Pcore = Ph + Pe = k_hy * f^alpha_f * B^self.alpha_B + k_ed * f^2 * B^2
 
         Parameters
         ----------
-        self: LossModelSteinmetz
-            a LossModelSteinmetz object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -202,8 +200,10 @@ class LossModelSteinmetz(LossModel):
         # Extract solution
         try:
             solution_B = meshsol["B"]
-        except ValueError:
-            raise ValueError("Cannot calculate core losses if B is not in meshsolution")
+        except ValueError as error:
+            raise ValueError(
+                "Cannot calculate core losses if B is not in meshsolution"
+            ) from error
 
         # Get element indices associated to group
         Igrp = meshsol.group[self.group]
@@ -255,19 +255,20 @@ class LossModelSteinmetz(LossModel):
         return Pcore_density, freqs
 
     def comp_loss_freq(
-        self, *, loss: Loss, output: Output
+        self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
-        """Calculate loss density in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Steinmetz model depending on frequency:
+        """Calculate loss density in iron core given by group "stator core" or "rotor core".
+
+        The power density is given by a Steinmetz model depending on frequency:
 
             Pcore = Ph + Pe = k_hy * f^alpha_f * B^alpha_B + k_ed * f^2 * B^2
 
         Parameters
         ----------
-        self: LossModelSteinmetz
-            a LossModelSteinmetz object
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -371,10 +372,16 @@ class LossModelSteinmetz(LossModel):
         return Pcore_density, Pcore_dict, freqs
 
     def comp_loss_time(
-        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate loss density over time in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Steinmetz model
+        assuming power density is given by a Steinmetz model.
 
         The equations are given in :
         A Dynamic Core Loss Model for Soft Ferromagnetic and Power Ferrite Materials in Transient Finite Element Analysis.
@@ -383,14 +390,14 @@ class LossModelSteinmetz(LossModel):
 
         Parameters
         ----------
-        self: LossModelSteinmetz
-            a LossModelSteinmetz object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -527,7 +534,7 @@ class LossModelSteinmetz(LossModel):
     def comp_loss_val(
         xdata: np.ndarray, k_hy: float, k_ed: float, alpha_f: float, alpha_B: float
     ) -> np.ndarray:
-        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density.
 
         Parameters
         ----------
@@ -554,12 +561,10 @@ class LossModelSteinmetz(LossModel):
         return k_hy * f**alpha_f * B**alpha_B + k_ed * (f * B) ** 2
 
     def plot_fitting(self, material: Material, is_show_fig: bool = True) -> None:
-        """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material
+        """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material.
 
         Parameters
         ----------
-        self : LossModelSteinmetz
-            A loss model to compute Steinmetz losses
         material : Material
             A material object, corresponding to the material used in the electrical machine.
             This material object must contain loss data as an ImportMatrixVal object.
@@ -635,4 +640,4 @@ class LossModelSteinmetz(LossModel):
         plt.subplots_adjust(left=0.26)
         plt.legend()
         if is_show_fig:
-            plt.show()
+            show_fig(fig)

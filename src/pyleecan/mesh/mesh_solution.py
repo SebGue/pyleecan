@@ -1,15 +1,15 @@
 from __future__ import annotations
 
 import os
-from collections.abc import ItemsView, KeysView, ValuesView
-from typing import Any, ClassVar, Iterator, Optional, cast
+from collections.abc import ItemsView, Iterator, KeysView, ValuesView
+from typing import Any, ClassVar, cast
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import DimError
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.element_mat import ElementMat
@@ -28,18 +28,18 @@ from pyleecan.scidatatool.utils.conversions import (
 
 
 class MeshSolution(PyleecanModel):
-    """Abstract class to associate a mesh with one or several solutions
+    """Abstract class to associate a mesh with one or several solutions.
 
     Attributes
     ----------
     label : str, default ""
         (Optional) Descriptive name of the mesh
     mesh : Mesh, default Mesh()
-        A Mesh object.
+        A Mesh object
     solution_dict : {Solution}, default {}
         A dictionary of Solution objects
     group : dict, default {}
-        Dict sorted by groups name with list of elements indices.
+        Dict sorted by groups name with list of elements indices
     dimension : int, default 2, minimum 1, maximum 3
         Dimension of the physical problem
     path : str or None, default None
@@ -55,20 +55,14 @@ class MeshSolution(PyleecanModel):
     """Fields whose None (files of v1) is their default"""
 
     label: str = ""
-    """(Optional) Descriptive name of the mesh"""
     mesh: Mesh = Field(default_factory=lambda: Mesh())
-    """A Mesh object."""
     solution_dict: dict[str, Solution] = Field(default_factory=dict)
-    """A dictionary of Solution objects"""
     group: dict[str, Any] = Field(default_factory=dict)
-    """Dict sorted by groups name with list of elements indices."""
     dimension: int = Field(default=2, ge=1, le=3)
-    """Dimension of the physical problem"""
     path: str | None = None
-    """Path where the MeshSolution is stored as a file"""
 
     def __getitem__(self, label: str) -> Solution:
-        """Mimic dict behaviour
+        """Mimic dict behaviour.
 
         Parameters
         ----------
@@ -82,30 +76,30 @@ class MeshSolution(PyleecanModel):
         """
         try:
             return self.solution_dict[label]
-        except KeyError:
+        except KeyError as error:
             keys = list(self.keys())
             if keys:
                 raise KeyError(
                     f'Wrong solution label "{label}", please use one of the following values: {keys}.'
-                )
+                ) from error
             else:
                 raise KeyError(
                     f'Wrong solution label "{label}", the MeshSolution is empty.'
-                )
+                ) from error
 
     def __iter__(self) -> Iterator[str]:  # ty: ignore[invalid-method-override]
-        """Mimic dict behaviour"""
+        """Mimic dict behaviour."""
         return iter(self.solution_dict)
 
     def __setitem__(self, label: str, solution: Solution) -> None:
-        """Mimic dict behaviour self[__key] = __value"""
+        """Mimic dict behaviour self[__key] = __value."""
         if label in self.solution_dict:
             self.replace_solution(solution, label)
         else:
             self.add_solution(solution, label)
 
-    def add_solution(self, solution: Solution, label: Optional[str] = "") -> None:
-        """Add a solution to its solution_dict
+    def add_solution(self, solution: Solution, label: str | None = "") -> None:
+        """Add a solution to its solution_dict.
 
         Parameters
         ----------
@@ -295,7 +289,7 @@ class MeshSolution(PyleecanModel):
 
     @staticmethod
     def del_value_None(mesh_dict: dict):
-        """Delate value set at None in dict
+        """Delate value set at None in dict.
 
         Parameters
         ----------
@@ -330,12 +324,10 @@ class MeshSolution(PyleecanModel):
         return mesh_dict
 
     def export_to_mat(self, save_path: str) -> None:
-        """Save mesh and all solutions to a .mat file
+        """Save mesh and all solutions to a .mat file.
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
 
@@ -346,14 +338,14 @@ class MeshSolution(PyleecanModel):
             save_path = f"{save_path_L[0]}.mat"
         else:
             if save_path_L[-1] != "mat":
-                err_msg = f"Error save path extension is not .mat"
+                err_msg = "Error save path extension is not .mat"
                 get_logger(self.mesh).error(err_msg)
 
         # Check if save_path exist
         save_path_2 = os.path.dirname(save_path)
 
         if not os.path.isdir(save_path_2):
-            raise Exception(
+            raise FileNotFoundError(
                 f"Error while saving mesh solution, save path doesn't exist: {save_path}"
             )
 
@@ -375,12 +367,10 @@ class MeshSolution(PyleecanModel):
     def get_area(
         self, group_names: list[str] | str | None = None, indices: list | None = None
     ) -> float:
-        """Get the surface area of the specified groups of a MeshSolution
+        """Get the surface area of the specified groups of a MeshSolution.
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         group_names : list of str
             list of the groups names or string of a single group
         indices : list
@@ -407,8 +397,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -440,7 +428,10 @@ class MeshSolution(PyleecanModel):
                 field_name=field_name,
                 is_normal=True,
             )
-        except:
+        except Exception:  # noqa: BLE001 (field without normal component: its amplitude)
+            get_logger(self).debug(
+                "Field without normal component: its amplitude", exc_info=True
+            )
             mesh_pv, field_normal_amp, field_name = self.get_mesh_field_pv(
                 *args,
                 label=label,
@@ -490,8 +481,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         *args_list: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -528,7 +517,6 @@ class MeshSolution(PyleecanModel):
         solution = self.get_solution(label=label)
 
         axes_list = solution.get_axes_list(*args_list)
-        ax_names = axes_list[0]
 
         field = solution.get_field(
             *args_list, is_squeeze=False
@@ -548,8 +536,6 @@ class MeshSolution(PyleecanModel):
             indices_normals = indices
 
         # Check dimensions
-        shape = field.shape
-        is_other_dim = False
 
         ## Check the existing axes and put indice and component in first position to ease transformation.
         if axes_list[0] is not None:
@@ -568,7 +554,7 @@ class MeshSolution(PyleecanModel):
                 ind_indices = 0
 
             else:
-                raise Exception(
+                raise ValueError(
                     "ERROR, MeshSolution axes list should contain 'indice' axis"
                 )
 
@@ -706,8 +692,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -763,8 +747,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         group_names : [str]
             list of the name of the group(s) (e.g. ["stator"])
 
@@ -889,8 +871,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         label : str
             label of a MeshSolution solution field
         group_names : list of str
@@ -947,8 +927,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -1013,13 +991,11 @@ class MeshSolution(PyleecanModel):
 
         return mesh_pv, field, field_name
 
-    def get_solution(self, label: Optional[str] = None) -> Solution:
+    def get_solution(self, label: str | None = None) -> Solution:
         """Return the solution corresponding to label or the first solution by default.
 
         Parameters
         ----------
-        self : MeshSolution
-            an MeshSolution object
         label : str
             solution label
 
@@ -1037,13 +1013,13 @@ class MeshSolution(PyleecanModel):
         # Search for the desired solution
         try:
             return self[label]
-        except KeyError:
+        except KeyError as error:
             raise KeyError(
                 f'Wrong solution label "{label}", please use one of the following values: {list(self.keys())}.'
-            )
+            ) from error
 
     def items(self) -> ItemsView:
-        """Return the keys and values of the solution_dict
+        """Return the keys and values of the solution_dict.
 
         Returns
         -------
@@ -1053,7 +1029,7 @@ class MeshSolution(PyleecanModel):
         return self.solution_dict.items()
 
     def keys(self) -> KeysView:
-        """Return the keys of the solution_dict
+        """Return the keys of the solution_dict.
 
         Returns
         -------
@@ -1064,18 +1040,18 @@ class MeshSolution(PyleecanModel):
 
     def perm_coord(
         self,
-        perm_coord_list: list = [0, 1, 2],
+        perm_coord_list: list | None = None,
     ) -> None:
-        """Permute coordinates of Mesh Solution in place
+        """Permute coordinates of Mesh Solution in place.
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         perm_coord_list : list
             list of the coordinates to be permuted
 
         """
+        if perm_coord_list is None:
+            perm_coord_list = [0, 1, 2]
         len_perm_coord_list = len(perm_coord_list)
 
         # swap mesh solution
@@ -1114,8 +1090,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -1297,8 +1271,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args : list
             Axes requested by the user (get_mesh_field_pv)
         label : str
@@ -1497,8 +1469,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         label : str
@@ -1658,8 +1628,6 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
         pv_plotter : a pyvista(qt) object, optional
             a pyvista object which will be used for the plot
         indices : list
@@ -1742,7 +1710,7 @@ class MeshSolution(PyleecanModel):
         return pv_plotter
 
     def pop_solution(self, label: str) -> Solution:
-        """Pop a solution from its solution_dict
+        """Pop a solution from its solution_dict.
 
         Parameters
         ----------
@@ -1762,8 +1730,8 @@ class MeshSolution(PyleecanModel):
 
         return self.solution_dict.pop(label)
 
-    def replace_solution(self, solution: Solution, label: Optional[str] = "") -> None:
-        """Replace the solution in the solution_didct
+    def replace_solution(self, solution: Solution, label: str | None = "") -> None:
+        """Replace the solution in the solution_didct.
 
         Parameters
         ----------
@@ -1778,7 +1746,7 @@ class MeshSolution(PyleecanModel):
         self.solution_dict[label] = solution
 
     def values(self) -> ValuesView:
-        """Return the solutions of the solution_dict
+        """Return the solutions of the solution_dict.
 
         Returns
         -------

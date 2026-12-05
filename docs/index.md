@@ -2,18 +2,22 @@
 
 Python Library for Electrical Engineering Computational Analysis: a simulation framework for the multiphysic
 design and optimization of electrical machines and drives (geometry, windings, magnetics with FEMM, electrical
-equivalent circuits, forces, losses, structural analysis, optimization, graphical interface).
+equivalent circuits, forces, losses, mechanics (stresses), optimization, graphical interface).
 
 Pyleecan is open source (Apache 2.0) and is meant for reproducible research in electrical engineering.
 
 ## Installation
 
 ```
-pip install pyleecan
+pip install pyleecan[all]
 ```
 
-or, in a project managed with [uv](https://docs.astral.sh/uv/): `uv add pyleecan`. The magnetic simulations
-use [FEMM](https://www.femm.info) (FEMM 4.2 or 5.0 on Windows, FEMM 5.0 on Linux).
+or, in a project managed with [uv](https://docs.astral.sh/uv/): `uv add pyleecan --extra all`. `pip install pyleecan`
+alone installs what computes and plots with matplotlib; the other parts are extras: `gui` (PySide6), `femm`
+(pyfemm), `mesh` (PyVista, meshio, pyuff), `excel` (openpyxl, xlrd), `gif` (imageio), `motorcad` (sympy), `gmsh`,
+`optimization` (deap, pymoo, smt), `omp` (scikit-learn). A missing one is named by the error
+(`pip install pyleecan[femm]`). The magnetic simulations use [FEMM](https://www.femm.info) (FEMM 4.2 or 5.0 on
+Windows, FEMM 5.0 on Linux).
 
 ## First steps
 

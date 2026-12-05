@@ -36,7 +36,7 @@ class MDrawing(PyleecanModel):
 
 @pytest.fixture
 def models(monkeypatch):
-    """(Shape, Circle, Drawing), known by the class lookup"""
+    """(Shape, Circle, Drawing), known by the class lookup."""
     lookup = _import.LOOKUP
     shape, circle, drawing = MShape, MCircle, MDrawing
     registry = {cls.__name__: cls for cls in (shape, circle, drawing)}

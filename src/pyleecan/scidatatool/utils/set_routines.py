@@ -14,7 +14,7 @@ def union1d_tol(
     is_abs_tol: bool = False,
     return_indices: bool = False,
 ) -> Any:
-    """Return the intersect1d values of the input array a given tolerance tol
+    """Return the intersect1d values of the input array a given tolerance tol.
 
     Parameters
     ----------
@@ -70,7 +70,7 @@ def unique_tol(
     is_stable: bool = False,
     axis: int = 0,
 ) -> Any:
-    """Return the unique values of the input array a given tolerance tol
+    """Return the unique values of the input array a given tolerance tol.
 
     Parameters
     ----------
@@ -153,7 +153,7 @@ def intersect1d_tol(
     return_indices: bool = False,
     assume_unique: bool = False,
 ) -> Any:
-    """Return the intersect1d values of the input array a given tolerance tol
+    """Return the intersect1d values of the input array a given tolerance tol.
 
     Parameters
     ----------
@@ -199,7 +199,7 @@ def intersect1d_tol(
 
 
 def get_relative_tolerance(a: np.ndarray, atol: float) -> float:
-    """Calculate relative tolerance given an array a and an absolute tolerance
+    """Calculate relative tolerance given an array a and an absolute tolerance.
 
     Parameters
     ----------

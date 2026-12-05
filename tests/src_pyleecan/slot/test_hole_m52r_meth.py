@@ -1,20 +1,17 @@
-# -*- coding: utf-8 -*-
 
 import pytest
+from numpy import angle, pi
 
-from pyleecan._core.incomplete import incomplete_allowed
-from pyleecan.geometry.surf_line import SurfLine
-
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m52r import HoleM52R
-from pyleecan.machine.magnet import Magnet
 from pyleecan._core.errors import (
     S52R_NoneError,
     S52R_R0CheckError,
     S52R_widthCheckError,
 )
-
-from numpy import pi, angle
+from pyleecan._core.incomplete import incomplete_allowed
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.magnet import Magnet
+from pyleecan.slot.hole_m52r import HoleM52R
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -70,12 +67,12 @@ HoleM52R_test_radius.append(
 )
 
 
-class Test_Hole52_meth(object):
-    """pytest for holeB52 methods"""
+class Test_Hole52_meth:
+    """Pytest for holeB52 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         hole = test_obj.hole[0]
         point_dict = hole._comp_point_coordinate(lam=test_obj)
@@ -114,7 +111,7 @@ class Test_Hole52_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -125,7 +122,7 @@ class Test_Hole52_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test_radius)
     def test_comp_surface_radius(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -136,7 +133,7 @@ class Test_Hole52_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test)
     def test_comp_surface_mag(self, test_dict):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface_magnets(lam=test_obj)
 
@@ -147,7 +144,7 @@ class Test_Hole52_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test)
     def test_comp_alpha(self, test_dict):
-        """Check that the computation of the alpha is correct"""
+        """Check that the computation of the alpha is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_alpha(lam=test_obj)
 
@@ -158,7 +155,7 @@ class Test_Hole52_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the radius is correct"""
+        """Check that the computation of the radius is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_radius(lam=test_obj)
 
@@ -174,12 +171,12 @@ class Test_Hole52_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test)
     def test_build_geometry_with_magnet(self, test_dict):
-        """Check that the surf list is correct with magnet"""
+        """Check that the surf list is correct with magnet."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert len(result) == 3
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 4
@@ -192,20 +189,20 @@ class Test_Hole52_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test)
     def test_build_geometry_no_magnet(self, test_dict):
-        """Check that the surf list is correct without magnet"""
+        """Check that the surf list is correct without magnet."""
         test_obj = LamHole.from_object(test_dict["test_obj"])
         test_obj.hole[0].magnet_0 = None
         result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert len(result) == 1
         for surf in result:
-            assert type(surf) == SurfLine
+            assert type(surf) is SurfLine
 
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
         assert len(result[0].line_list) == 8
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test_stator)
     def test_build_geometry_simplified_parallel(self, test_dict):
-        """Check that the build geometry method works"""
+        """Check that the build geometry method works."""
 
         # is_simplified to True and magnetization Parallel
 
@@ -216,35 +213,35 @@ class Test_Hole52_meth(object):
         assert a[1].label == "Stator_HoleMag_R0-T0-S0"
         assert a[1].line_list[0] is not None
         assert a[1].line_list[1] is not None
-        with pytest.raises(IndexError) as context:
+        with pytest.raises(IndexError):
             a[1].line_list[2]
 
     @incomplete_allowed()
     def test_check(self):
-        """Check that the check function can raise error"""
+        """Check that the check function can raise error."""
         test_obj = LamHole(is_internal=True, is_stator=False, hole=list(), Rext=0.1)
         test_obj.hole = [HoleM52R(Zh=8, W0=None, W1=1e-3, H0=12e-3, H1=18e-3, H2=2e-3)]
-        with pytest.raises(S52R_NoneError) as context:
+        with pytest.raises(S52R_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52R(Zh=8, W0=30e-3, W1=None, H0=12e-3, H1=18e-3, H2=2e-3)]
-        with pytest.raises(S52R_NoneError) as context:
+        with pytest.raises(S52R_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52R(Zh=8, W0=30e-3, W1=1e-3, H0=None, H1=18e-3, H2=2e-3)]
-        with pytest.raises(S52R_NoneError) as context:
+        with pytest.raises(S52R_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52R(Zh=8, W0=30e-3, W1=1e-3, H0=12e-3, H1=None, H2=2e-3)]
-        with pytest.raises(S52R_NoneError) as context:
+        with pytest.raises(S52R_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52R(Zh=8, W0=30e-3, W1=1e-3, H0=12e-3, H1=18e-3, H2=None)]
-        with pytest.raises(S52R_NoneError) as context:
+        with pytest.raises(S52R_NoneError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [
             HoleM52R(Zh=8, W0=30e-3, W1=1e-3, H0=12e-3, H1=18e-3, H2=2e-3, R0=2)
         ]
-        with pytest.raises(S52R_R0CheckError) as context:
+        with pytest.raises(S52R_R0CheckError):
             test_obj.hole[0].check(lam=test_obj)
         test_obj.hole = [HoleM52R(Zh=8, W0=99e-3, W1=1e-3, H0=12e-3, H1=18e-3, H2=2e-3)]
-        with pytest.raises(S52R_widthCheckError) as context:
+        with pytest.raises(S52R_widthCheckError):
             test_obj.hole[0].check(lam=test_obj)
 
 

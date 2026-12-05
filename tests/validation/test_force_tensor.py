@@ -5,16 +5,15 @@ import numpy as np
 import pytest
 
 from pyleecan import load_machine
+from pyleecan.force.force_tensor import ForceTensor
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.force.force_tensor import ForceTensor
+from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.mesh.solution_vector import SolutionVector
-from pyleecan.scidatatool.vector_field import VectorField
-from pyleecan.definitions import DATA_DIR
 from tests.data import TEST_DATA_DIR
 
 DELTA = 1e-6
@@ -26,7 +25,7 @@ DELTA = 1e-6
 @pytest.mark.slow
 @pytest.mark.femm
 def test_Benchmark_Tensor(tmp_path):
-    """Validation of the AGSF spectrum calculation for IPMSM machine"""
+    """Validation of the AGSF spectrum calculation for IPMSM machine."""
 
     # Load machine
     Benchmark = load_machine("Benchmark")
@@ -48,6 +47,7 @@ def test_Benchmark_Tensor(tmp_path):
         is_periodicity_a=False,
         is_periodicity_t=False,
         is_get_meshsolution=True,
+        solution_list=["B", "H", "\\mu"],
         is_sliding_band=False,
         # nb_worker=cpu_count(),
         Kmesh_fineness=1,
@@ -65,7 +65,7 @@ def test_Benchmark_Tensor(tmp_path):
 
     # CSV import
     path = join(TEST_DATA_DIR, "Benchmark_model_stator_ms.csv")
-    with open(path, "r") as file:
+    with open(path, encoding="utf-8") as file:
         reader = csv.reader(file, skipinitialspace=True)
         l1 = next(reader)
         l2 = next(reader)

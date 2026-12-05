@@ -10,15 +10,14 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY, DMatLib
+from pyleecan.gui.utils.log_error import log_error
 
 
 class WMatSelectV(QGroupBox):
-    """
-    Material related widget including a Label, a Combobox to select a material
-    and a Button to edit a material libary.
-    WMatSelect is instantiated to empty material data, so it has to be referenced
+    """Selection of a material, vertical: a label, a combobox of the materials and a button to edit the library.
+
+    WMatSelectV is instantiated to empty material data, so it has to be referenced
     to actual material data with the update method prior to its first usage.
     """
 
@@ -34,8 +33,6 @@ class WMatSelectV(QGroupBox):
 
         Parameters
         ----------
-        self :
-            A WMatSelectV object
         parent :
             A reference to the widgets parent
         """
@@ -82,18 +79,13 @@ class WMatSelectV(QGroupBox):
 
     def emit_save(self):
         """
-        Emit saveNeeded if a material has been edited
+        Emit saveNeeded if a material has been edited.
         """
         self.saveNeeded.emit()
 
     def s_open_matlib(self):
         """
-        Open the GUI (DMatLib widget) to Edit the Material library
-
-        Parameters
-        ----------
-        self :
-            A WMatSelectV object
+        Open the GUI (DMatLib widget) to Edit the Material library.
         """
         # Making sure that we do not try to edit a material when is index is -1 => not a actual material
         if self.c_mat_type.currentIndex() == -1:
@@ -123,12 +115,10 @@ class WMatSelectV(QGroupBox):
     def set_mat_type(self, index):
         """
         Signal to set the referenced material from the material libary
-        by the selected Combobox index
+        by the selected Combobox index.
 
         Parameters
         ----------
-        self :
-            A WMatSelectV object
         index : int
             Current index of the combobox
         """
@@ -144,25 +134,17 @@ class WMatSelectV(QGroupBox):
 
     def setText(self, txt):
         """
-        Set the Label's text
+        Set the Label's text.
 
         Parameters
         ----------
-        self :
-            A WMatSelectV object
         txt : str
             A text string
         """
         self.setTitle(txt)
 
     def update_mat_list(self):
-        """Update the combobox with the new materials
-
-        Parameters
-        ----------
-        self :
-            A WMatSelectV object
-        """
+        """Update the combobox with the new materials."""
         # Empty and fill the list to keep the same object (to change it everywhere)
         # del self.matlib[:]
         # self.matlib.extend(self.current_dialog.matlib)
@@ -204,8 +186,6 @@ class WMatSelectV(QGroupBox):
 
         Parameters
         ----------
-        self : WMatSelectV
-            a WMatSelectV object
         obj : FrozenObject
             A pyleecan object that has a material attribute
         mat_attr_name : str

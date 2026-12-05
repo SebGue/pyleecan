@@ -1,3 +1,5 @@
+"""Functions of the data: FFT, conversions, derivation and integration, dqh transformation, parsing."""
+
 axes_dict = {
     "angle": ["wavenumber", "ifft", "rad"],
     "time": ["freqs", "ifft", "s"],

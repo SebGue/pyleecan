@@ -1,10 +1,16 @@
 """Interface of pyleecan with PyVista."""
 
-from typing import Any, Dict, Tuple
+from typing import Any
 
 import numpy as np
-import pyvista as pv
-import pyvista.plotting  # noqa: F401 (loaded on demand)
+
+from pyleecan._core.optional_module import missing_module
+
+try:
+    import pyvista as pv
+    import pyvista.plotting  # Loaded on demand
+except ImportError as error:
+    raise missing_module("pyvista", "mesh") from error
 
 from pyleecan.definitions import config_dict
 
@@ -17,7 +23,7 @@ COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
 
 
 class pv_plotter_pyleecan:
-    """Plots of pyleecan with PyVista: the PyVista functions of pyleecan
+    """Plots of pyleecan with PyVista: the PyVista functions of pyleecan.
 
     Static methods (configure_plot creates the plotter).
     """
@@ -27,7 +33,7 @@ class pv_plotter_pyleecan:
         pv_plotter: Any,
         win_title: str,
         is_show_axes: bool = True,
-    ) -> Tuple[Any, Dict[str, Any]]:
+    ) -> tuple[Any, dict[str, Any]]:
         """Configure a pyvista plot. If the plotter doesn't exist, create one depending on available package: PyVista or PyVistaQt.
 
         Parameters
@@ -146,7 +152,7 @@ class pv_plotter_pyleecan:
         phase: complex = 1,
         colormap: str = COLOR_MAP,
     ) -> None:
-        """Add a mesh colored by a field to a plotter"""
+        """Add a mesh colored by a field to a plotter."""
         mesh_field = mesh_pv
         mesh_field[field_name] = np.real(field * phase)
 

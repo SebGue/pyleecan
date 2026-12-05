@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from ast import literal_eval
 from typing import TYPE_CHECKING
 
 from pyleecan._core.logger_context import get_logger
@@ -19,11 +20,10 @@ class SolutionData(Solution):
     Attributes
     ----------
     field : DataND
-        Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example.
+        Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example
     """
 
     field: DataND
-    """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example."""
 
     @staticmethod
     def build_solution_data(
@@ -83,8 +83,6 @@ class SolutionData(Solution):
 
         Parameters
         ----------
-        self : SolutionData
-            an SolutionData object
         args : list
             list of SciDataTool arguments
 
@@ -122,7 +120,8 @@ class SolutionData(Solution):
                     elif "anti" in arg_split[1]:
                         ax_size.append(axes[ind_ax].get_length(is_antiperiod=True))
                     else:
-                        ax_size.append(len(eval(arg.split(ax_name[-1])[-1])))
+                        # Indices: "angle[0, 1, 2]"
+                        ax_size.append(len(literal_eval(arg.split(ax_name[-1])[-1])))
                 elif "=" in arg:
                     # ignore axis
                     pass
@@ -151,8 +150,6 @@ class SolutionData(Solution):
 
         Parameters
         ----------
-        self : SolutionData
-            an SolutionData object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         is_squeeze : bool
@@ -185,8 +182,6 @@ class SolutionData(Solution):
 
         Parameters
         ----------
-        self : SolutionData
-            a SolutionData object
         indice : list
             list of indice, if list is empty or None all indice are included
 

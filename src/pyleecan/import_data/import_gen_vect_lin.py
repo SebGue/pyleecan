@@ -7,7 +7,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenVectLin(ImportMatrix):
-    """To generate a Linspace vector
+    """To generate a Linspace vector.
 
     Attributes
     ----------
@@ -22,16 +22,12 @@ class ImportGenVectLin(ImportMatrix):
     """
 
     start: float = 0
-    """Begin point of the linspace"""
     stop: float = 1
-    """End point of the linspace"""
     num: float = 100
-    """Number of value in the linspace"""
     endpoint: bool = True
-    """If True, stop is the last sample. Otherwise, it is not included"""
 
     def check(self) -> None:
-        """Check that the object is correctly set"""
+        """Check that the object is correctly set."""
         if self.start is None:
             raise ImportError("Start must not be None")
         if self.stop is None:
@@ -44,19 +40,14 @@ class ImportGenVectLin(ImportMatrix):
             self.endpoint = True
 
     def comp_step(self):
-        """Compute the Step between two points of the linspace"""
+        """Compute the Step between two points of the linspace."""
 
         self.check()
         data = self.get_data()
         return data[1] - data[0]
 
     def get_data(self) -> np.ndarray:
-        """Generate the linspace vector
-
-        Parameters
-        ----------
-        self : ImportGenVectLin
-            An ImportGenVectLin object
+        """Generate the linspace vector.
 
         Returns
         -------

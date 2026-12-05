@@ -81,16 +81,16 @@ if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+    from pyleecan.machine.dxf_import import DXFImport
     from pyleecan.machine.lam_slot_wind import LamSlotWind
     from pyleecan.machine.machine import Machine
     from pyleecan.machine.magnet import Magnet
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data_nd import DataND
-    from pyleecan.machine.dxf_import import DXFImport
 
 
 class femm_pyleecan:
-    """Interface of pyleecan with FEMM: the FEMM handler and the FEMM functions
+    """Interface of pyleecan with FEMM: the FEMM handler and the FEMM functions.
 
     One object per FEMM instance (per parallel worker of MagFEMM, see
     OutMagFEMM.handler_list). The FEMM commands are sent with self.handler.
@@ -111,69 +111,11 @@ class femm_pyleecan:
             handler = new_handler()
         self.handler = handler
 
-    @staticmethod
-    def _get_radius_boundary(
-        sym: int, lam_int: Lamination, lam_ext: Lamination
-    ) -> tuple[float, float]:
-        """Returns the radii of the laminations on the x axis
-
-        Parameters
-        ----------
-        lam_int: LamSlot
-            Lamination on the internal side
-        lam_ext: LamSlot
-            Lamination on the external side
-
-        Returns
-        -------
-        Rint, Rext: float
-            Radii of the laminantions on the x axis
-        """
-        # No bore => is_circular_radius make sure Rbo is Ok even
-        # with notch on Ox
-        if lam_int.bore is None and not lam_int.has_key():
-            Rint = lam_int.get_Rbo()
-        elif lam_int.has_key():
-            Rint = None
-            for notch in lam_int.notch:
-                # get_key_Ox_radius return None if no intersection
-                # Only one set can intersect with Ox
-                if notch.has_key() and Rint is None:
-                    Rint = notch.get_key_Ox_radius(lam=lam_int)
-            # No key on Ox => Rbo (if notches, closing surface is added)
-            if Rint is None:
-                Rint = lam_int.get_Rbo()
-        else:
-            # With bore shape even with notches, we compute the first point coordinate
-            bore_list = lam_int.build_radius_lines(sym=sym, is_bore=True)
-            Rint = abs(bore_list[0].get_begin())
-
-        # Same for external lamination
-        if lam_ext.bore is None and not lam_ext.has_key():
-            Rext = lam_ext.get_Rbo()
-        elif lam_ext.has_key():
-            Rext = None
-            for notch in lam_ext.notch:
-                # get_key_Ox_radius return None if no intersection
-                # Only one set can intersect with Ox
-                if notch.has_key() and Rext is None:
-                    Rext = notch.get_key_Ox_radius(lam=lam_ext)
-            # No key on Ox => Rbo (if notches, closing surface is added)
-            if Rext is None:
-                Rext = lam_ext.get_Rbo()
-        else:
-            bore_list = lam_ext.build_radius_lines(sym=sym, is_bore=True)
-            Rext = abs(bore_list[0].get_begin())
-
-        return Rint, Rext
-
     def add_BH_curve(self, BH: np.ndarray, mat_name: str) -> None:
-        """Add the BH curve of a lamination on femm
+        """Add the BH curve of a lamination on femm.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         BH : ndarray
             BH curve of the material
         mat_name : string
@@ -186,11 +128,10 @@ class femm_pyleecan:
     def assign_surface(
         self, surf: Surface, prop: str, FEMM_dict: dict, machine: Machine
     ) -> None:
-        """Assign the property given in parameter to surface having the label given
+        """Assign the property given in parameter to surface having the label given.
+
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         surf : Surface
             the surface to assign
         prop : str
@@ -328,10 +269,8 @@ class femm_pyleecan:
                 group = group[label_dict["S_id"]]
 
             elif VENT_LAB in label_dict["surf_type"]:
-                vent_obj = get_obj_from_label(machine, label_dict=label_dict)
                 prop = "Air"
             elif HOLEV_LAB in label_dict["surf_type"]:
-                hole_obj = get_obj_from_label(machine, label_dict=label_dict)
                 prop = "Air"
 
             # Set the surface property
@@ -355,7 +294,7 @@ class femm_pyleecan:
         type_calc_leakage: int = 0,
         sym: int = 1,
     ) -> dict:
-        """Compute the parameters needed for FEMM simulations
+        """Compute the parameters needed for FEMM simulations.
 
         Parameters
         ----------
@@ -551,12 +490,10 @@ class femm_pyleecan:
         sym: int,
         is_rescale_flux: bool = True,
     ) -> np.ndarray:
-        """Compute the total flux linkage of the winding phases
+        """Compute the total flux linkage of the winding phases.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         qs : int
             number of phases
         Npcp : int
@@ -596,16 +533,18 @@ class femm_pyleecan:
                     Kphi = 1
                 # flux linkage of phase q in Wb=Vs=HA
                 Phi_wind[0, q] = sym * PropCirc[2] * Kphi / Npcp
-            except Exception:
+            except Exception:  # noqa: BLE001 (flux linkage not available: None)
+                get_logger(self).debug(
+                    "Flux linkage not available: None", exc_info=True
+                )
                 Phi_wind[0, q] = None
         return Phi_wind
 
     def comp_torque(self, rotor_groups: list, sym: int = 1) -> float:
-        """Compute the torque of the current FEMM simulation result
+        """Compute the torque of the current FEMM simulation result.
+
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         rotor_groups : list
             Groups of the rotor surfaces in FEMM
         sym : int
@@ -627,17 +566,15 @@ class femm_pyleecan:
 
         return Tem
 
-    def copy(self) -> "femm_pyleecan":
+    def copy(self) -> femm_pyleecan:
         """New object with a new handler (the FEMM instance is not copied)."""
         return femm_pyleecan(handler=self.handler.copy())
 
     def create_boundary_conditions(self, line_label: str, BC_dict: dict) -> None:
-        """Create the boundary conditions in FEMM
+        """Create the boundary conditions in FEMM.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         line_label : str
             Label of the line
         BC_dict : dict
@@ -763,12 +700,10 @@ class femm_pyleecan:
         j_t0: int,
         materials: list,
     ) -> tuple[str, list, list]:
-        """Set in FEMM circuits property
+        """Set in FEMM circuits property.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         circuits: list
             list the name of all circuits
         label_dict : dict
@@ -849,12 +784,10 @@ class femm_pyleecan:
         mag_obj: Magnet,
         T_mag: float,
     ) -> tuple[str, list]:
-        """Set the material of the magnet in FEMM
+        """Set the material of the magnet in FEMM.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         is_mmf : bool
             1 to compute the lamination magnetomotive force / magnetic field
         is_eddies : bool
@@ -917,12 +850,10 @@ class femm_pyleecan:
         is_eddies: bool,
         j_t0: int,
     ) -> tuple[dict, dict]:
-        """Add materials in FEMM
+        """Add materials in FEMM.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         machine : Machine
             the machine to simulate
         surf_list : list
@@ -1113,8 +1044,6 @@ class femm_pyleecan:
                     materials.append(mat_name)
                 prop_dict[label_dict["full"]] = mat_name
             elif VENT_LAB in label_dict["surf_type"]:  # Ventilation
-                vent = get_obj_from_label(machine, label_dict=label_dict)
-                material = vent.mat_void
                 # Check if the property already exist in FEMM
                 if "Air" not in materials:
                     self.handler.mi_addmaterial(
@@ -1123,8 +1052,6 @@ class femm_pyleecan:
                     materials.append("Air")
                 prop_dict[label_dict["full"]] = "Air"
             elif HOLEV_LAB in label_dict["surf_type"]:  # Hole Void
-                hole = get_obj_from_label(machine, label_dict=label_dict)
-                material = hole.mat_void
                 # Check if the property already exist in FEMM
                 if "Air" not in materials:
                     self.handler.mi_addmaterial(
@@ -1166,7 +1093,7 @@ class femm_pyleecan:
             elif NO_MESH_LAB in label_dict["surf_type"]:
                 prop_dict[label_dict["full"]] = "<No Mesh>"
             else:
-                raise Exception("Unknown label " + label_dict["full"])
+                raise ValueError("Unknown label " + label_dict["full"])
 
         FEMM_dict["materials"] = materials
         FEMM_dict["circuits"] = circuits
@@ -1190,7 +1117,7 @@ class femm_pyleecan:
         is_fast_draw: bool = False,
         lam_machine: Machine | None = None,
     ) -> dict:
-        """Draw a Lamination in FEMM
+        """Draw a Lamination in FEMM.
 
         Parameters
         ----------
@@ -1200,8 +1127,6 @@ class femm_pyleecan:
             Lamination object to draw
         sym : int
             the symmetry applied on the stator and the rotor (take into account antiperiodicity)
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
         transform_list : list
@@ -1227,6 +1152,7 @@ class femm_pyleecan:
         lam_machine: Machine, optional
             Machine holding lam, for its label (default: machine; draw_machine
             draws the laminations of an edited copy of the machine)
+
         Returns
         -------
         FEMM_dict : dict
@@ -1360,22 +1286,20 @@ class femm_pyleecan:
         type_BH_rotor: int = 0,
         kgeo_fineness: float = 1,
         kmesh_fineness: float = 1,
-        user_FEMM_dict: dict = {},
+        user_FEMM_dict: dict | None = None,
         path_save: str | None = "FEMM_model.fem",
         is_sliding_band: bool = True,
-        transform_list: list = [],
+        transform_list: list | None = None,
         rotor_dxf: DXFImport | None = None,
         stator_dxf: DXFImport | None = None,
         is_fast_draw: bool = False,
         T_mag: float = 20,
         is_show_window: bool = False,
     ) -> dict:
-        """Draws and assigns the property of the machine in FEMM
+        """Draws and assigns the property of the machine in FEMM.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         output : Output
             Output object
         is_mmfr : bool
@@ -1431,6 +1355,10 @@ class femm_pyleecan:
             dictionary containing the main parameters of FEMM (including circuits and materials)
         """
 
+        if transform_list is None:
+            transform_list = []
+        if user_FEMM_dict is None:
+            user_FEMM_dict = {}
         if transform_list not in [None, []] and is_fast_draw:
             is_fast_draw = False
             get_logger(output).debug("Removing fast_draw for transform_list in FEMM")
@@ -1464,7 +1392,7 @@ class femm_pyleecan:
             raise FEMMError(
                 "Unable to open FEMM, please check that FEMM is correctly installed\n"
                 + str(e)
-            )
+            ) from e
 
         # We need to create a new Magnetostatics document to work on.
         self.handler.newdocument(0)
@@ -1607,12 +1535,10 @@ class femm_pyleecan:
         type_set_BC: int = 0,
         is_draw: bool = True,
     ) -> dict:
-        """Draw a list of surfaces in FEMM
+        """Draw a list of surfaces in FEMM.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         machine : Machine
             Machine object to draw
         surf_list : list
@@ -1639,6 +1565,7 @@ class femm_pyleecan:
             1 to set BC of the yoke only, 0 to set all
         is_draw : bool
             1 to draw the list of surfaces given
+
         Returns
         -------
         FEMM_dict : dict
@@ -1700,7 +1627,7 @@ class femm_pyleecan:
     def get_airgap_surface(
         lam_int: Lamination, lam_ext: Lamination, sym: int = 1
     ) -> tuple[list, complex]:
-        """Returns a list of surface in the airgap without sliding band surface
+        """Returns a list of surface in the airgap without sliding band surface.
 
         Parameters
         ----------
@@ -1755,12 +1682,10 @@ class femm_pyleecan:
         return surf_list, point_ref
 
     def get_BC_propname(self, line_label: str, BC_dict: dict) -> str:
-        """Get/create the Boundary coundition corresponding the line
+        """Get/create the Boundary coundition corresponding the line.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         line_label : str
             BOUNDARY_PROP_LAB of the line
         BC_dict : dict
@@ -1778,13 +1703,15 @@ class femm_pyleecan:
 
     @staticmethod
     def get_mesh_param(label_dict: dict, FEMM_dict: dict) -> dict:
-        """Returns main mesh parameters corresponding to a surface label
+        """Returns main mesh parameters corresponding to a surface label.
+
         Parameters
         ----------
         label_dict : dict
             Decoded label of the surface to assign (decode_label)
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
+
         Returns
         -------
         mesh_dict : dict
@@ -1902,7 +1829,7 @@ class femm_pyleecan:
             mesh_dict["element_size"] = maxelementsize
             mesh_dict["group"] = FEMM_dict["groups"]["GROUP_RC"]
         else:
-            raise Exception(
+            raise ValueError(
                 "Error while assigning surfaces in FEMM: Unknown label "
                 + label_dict["full"]
             )
@@ -1915,7 +1842,7 @@ class femm_pyleecan:
         lam_ext: Lamination,
         machine: Machine | None = None,
     ) -> list:
-        """Returns  a list of surface in the airgap including the sliding band surface
+        """Returns  a list of surface in the airgap including the sliding band surface.
 
         Parameters
         ----------
@@ -2048,7 +1975,7 @@ class femm_pyleecan:
         return self.handler.model_dump(**kwargs)
 
     def read_airgap_flux(self, name: str, degrees: np.ndarray, base: str) -> np.ndarray:
-        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg]
+        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg].
 
         All the points are read together: FEMM 5.0 by Python commands (blocks of BLOCK_SIZE
         angles), FEMM 4.2 by a Lua script writing in files named after base.
@@ -2098,9 +2025,10 @@ class femm_pyleecan:
         self, base: str
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Mesh and solution of FEMM: nodes (x, y, A), elements (3 nodes, center, area, group),
-        results of the elements (B, H, mu, A)
+        results of the elements at their center (Bx, By, Hx, Hy, mu_x, A, mu_y, energy density).
 
-        FEMM 5.0 by Python commands, FEMM 4.2 by a Lua script writing in files named after base.
+        FEMM 5.0 by Python commands, FEMM 4.2 by a Lua script writing in files named after base (its 6 first
+        columns only: mu_y and the energy density NaN).
 
         Parameters
         ----------
@@ -2124,8 +2052,8 @@ class femm_pyleecan:
             results = handler.call_array(
                 "tuple([p[i] for k in range(1,int(mo_numelements())+1)"
                 " for e in (mo_getelement(k),) for p in (mo_getpointvalues(e[3],e[4]),)"
-                " for i in (1,2,5,6,9,0)])",
-                6,
+                " for i in (1,2,5,6,9,0,10,4)])",
+                8,
             )
             return nodes, elements, results
         base = base.replace("\\", "/")
@@ -2135,17 +2063,17 @@ class femm_pyleecan:
             path = f"{base}_{name}.txt"
             arrays.append(np.loadtxt(path, delimiter=" ", ndmin=2))
             os.remove(path)
-        return arrays[0], arrays[1], arrays[2]
+        results = np.full((arrays[2].shape[0], 8), np.nan)
+        results[:, :6] = arrays[2]
+        return arrays[0], arrays[1], results
 
     def set_circuit_prop(
         self, circuits: list, Clabel: str, I: np.ndarray | None = None
     ) -> list:
-        """Create or update the property of a circuit
+        """Create or update the property of a circuit.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         circuits: list
             list the name of all circuits
         Clabel: str
@@ -2184,12 +2112,10 @@ class femm_pyleecan:
         Cduct: float | None = None,
         dwire: float | None = None,
     ) -> list:
-        """Create or update the property of a winding material
+        """Create or update the property of a winding material.
 
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         materials: list
             list the name of all materials
         cname: str
@@ -2240,11 +2166,10 @@ class femm_pyleecan:
         ii: int,
     ) -> None:
         """Update the simulation by changing the rotor position and
-        updating the currents
+        updating the currents.
+
         Parameters
         ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
         FEMM_dict : dict
             Dictionary containing main FEMM definition / properties
         is_internal_rotor: bool
@@ -2297,3 +2222,59 @@ class femm_pyleecan:
                         label,
                         Ir[:, ii],
                     )
+
+    @staticmethod
+    def _get_radius_boundary(
+        sym: int, lam_int: Lamination, lam_ext: Lamination
+    ) -> tuple[float, float]:
+        """Returns the radii of the laminations on the x axis.
+
+        Parameters
+        ----------
+        lam_int: LamSlot
+            Lamination on the internal side
+        lam_ext: LamSlot
+            Lamination on the external side
+
+        Returns
+        -------
+        Rint, Rext: float
+            Radii of the laminantions on the x axis
+        """
+        # No bore => is_circular_radius make sure Rbo is Ok even
+        # with notch on Ox
+        if lam_int.bore is None and not lam_int.has_key():
+            Rint = lam_int.get_Rbo()
+        elif lam_int.has_key():
+            Rint = None
+            for notch in lam_int.notch:
+                # get_key_Ox_radius return None if no intersection
+                # Only one set can intersect with Ox
+                if notch.has_key() and Rint is None:
+                    Rint = notch.get_key_Ox_radius(lam=lam_int)
+            # No key on Ox => Rbo (if notches, closing surface is added)
+            if Rint is None:
+                Rint = lam_int.get_Rbo()
+        else:
+            # With bore shape even with notches, we compute the first point coordinate
+            bore_list = lam_int.build_radius_lines(sym=sym, is_bore=True)
+            Rint = abs(bore_list[0].get_begin())
+
+        # Same for external lamination
+        if lam_ext.bore is None and not lam_ext.has_key():
+            Rext = lam_ext.get_Rbo()
+        elif lam_ext.has_key():
+            Rext = None
+            for notch in lam_ext.notch:
+                # get_key_Ox_radius return None if no intersection
+                # Only one set can intersect with Ox
+                if notch.has_key() and Rext is None:
+                    Rext = notch.get_key_Ox_radius(lam=lam_ext)
+            # No key on Ox => Rbo (if notches, closing surface is added)
+            if Rext is None:
+                Rext = lam_ext.get_Rbo()
+        else:
+            bore_list = lam_ext.build_radius_lines(sym=sym, is_bore=True)
+            Rext = abs(bore_list[0].get_begin())
+
+        return Rint, Rext

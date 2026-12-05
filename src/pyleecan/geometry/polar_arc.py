@@ -3,36 +3,29 @@ from __future__ import annotations
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import AnglePolarArcError, NbPointPolarArcError
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surface import Surface
 
 
 class PolarArc(Surface):
-    """PolarArc defined by  the center of object(point_ref), the label, the angle and the height
+    """PolarArc defined by  the center of object(point_ref), the label, the angle and the height.
 
     Attributes
     ----------
     angle : float, default 1, minimum 0
         Polar angle
-    height : float, unit m, default 1, minimum 0
-        The Heigth of the PolarAngle
+    height : float, default 1, minimum 0
+        The Heigth of the PolarAngle [m]
     """
 
     angle: float = Field(default=1, ge=0)
-    """Polar angle"""
-    height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """The Heigth of the PolarAngle"""
+    height: float = Field(default=1, ge=0)
 
     def check(self) -> None:
-        """check if the PolarArc object is correct
-
-        Parameters
-        ----------
-        self : PolarArc
-            a PolarArc Object
+        """Check if the PolarArc object is correct.
 
         Returns
         -------
@@ -48,13 +41,7 @@ class PolarArc(Surface):
             raise AnglePolarArcError("The angle of a polar arc must be different to 0")
 
     def comp_length(self) -> float:
-        """Returns the length of the PolarArc
-
-        Parameters
-        ----------
-        self : PolarArc
-            a PolarArc object
-
+        """Returns the length of the PolarArc.
 
         Returns
         -------
@@ -71,12 +58,10 @@ class PolarArc(Surface):
         return length
 
     def comp_point_ref(self, is_set: bool = False) -> complex:
-        """Compute the point ref of the Surface
+        """Compute the point ref of the Surface.
 
         Parameters
         ----------
-        self : PolarArc
-            A PolarArc object
         is_set: bool
             True to update the point_ref property
 
@@ -89,12 +74,7 @@ class PolarArc(Surface):
         return self.point_ref
 
     def comp_surface(self) -> float:
-        """Compute the PolarArc surface
-
-        Parameters
-        ----------
-        self : PolarArc
-            A PolarArc object
+        """Compute the PolarArc surface.
 
         Returns
         -------
@@ -109,7 +89,7 @@ class PolarArc(Surface):
         return (np.pi * Rext**2 - np.pi * Rint**2) * (self.angle / (2 * np.pi))
 
     def discretize(self, nb_point: int | None = None) -> list:
-        """Returns the discretize version of the PolarArc
+        """Returns the discretize version of the PolarArc.
 
         Parameters
         ----------
@@ -141,12 +121,7 @@ class PolarArc(Surface):
         return point_list
 
     def get_lines(self) -> list:
-        """return the list of lines that delimits the PolarArc
-
-        Parameters
-        ----------
-        self : PolarArc
-            a PolarArc object
+        """Return the list of lines that delimits the PolarArc.
 
         Returns
         -------
@@ -181,11 +156,10 @@ class PolarArc(Surface):
         is_edge_only: bool = False,
         linestyle: str | None = None,
     ) -> list[mpl_patches.Polygon]:
-        """Returns the PolarArc Patch to be display in matplotlib
+        """Returns the PolarArc Patch to be display in matplotlib.
+
         Parameters
         ----------
-        self : PolarArc
-            a PolarArc object
         color : str or tuple
             The color of the patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -227,7 +201,7 @@ class PolarArc(Surface):
         for ii in range(len(Z_list)):
             Zr_list.append(Z_list[ii].real)
             Zi_list.append(Z_list[ii].imag)
-        point_list = list(zip(Zr_list, Zi_list))
+        point_list = list(zip(Zr_list, Zi_list, strict=True))
         return [
             mpl_patches.Polygon(
                 point_list, facecolor=color, edgecolor=edgecolor, linestyle=linestyle
@@ -235,12 +209,10 @@ class PolarArc(Surface):
         ]
 
     def rotate(self, angle: float) -> None:
-        """Do the rotation of the PolarArc
+        """Do the rotation of the PolarArc.
 
         Parameters
         ----------
-        self : PolarArc
-            a PolarArc
         angle : float
             the angle for rotation [rad]
 
@@ -255,13 +227,10 @@ class PolarArc(Surface):
         self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
-        """Do the translation of the PolarArc
+        """Do the translation of the PolarArc.
 
         Parameters
         ----------
-        self : PolarArc
-            a PolarArc object
-
         Zt : complex
             Complex value for translation
 

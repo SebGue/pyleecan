@@ -1,26 +1,26 @@
-# coding: utf-8
 
 """
-Test Pyleecan optimization module using Zitzler–Deb–Thiele's function N. 3
+Test Pyleecan optimization module using Zitzler–Deb–Thiele's function N. 3.
 """
 
 from os.path import join
+
+import matplotlib.image as img
+import matplotlib.pyplot as plt
+import numpy as np
 import pytest
+
 from pyleecan import load_machine
-from pyleecan.simulation.op_slip import OPslip
-from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.simu1 import Simu1
+from pyleecan.optimization.opti_bayes_alg_smoot import OptiBayesAlgSmoot
 from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.optimization.opti_problem import OptiProblem
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
-from pyleecan.optimization.opti_bayes_alg_smoot import OptiBayesAlgSmoot
-import matplotlib.pyplot as plt
-import matplotlib.image as img
-import numpy as np
-
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_slip import OPslip
+from pyleecan.simulation.simu1 import Simu1
 from tests.data import TEST_DIR
 
 
@@ -67,7 +67,7 @@ def test_zdt3_Bayes(tmp_path):
     )
     simu.mag.Kmesh_fineness = 0.01
     # simu.mag.Kgeo_fineness=0.02
-    simu.struct = None
+    simu.mech = None
 
     # ### Design variable
     my_vars = []
@@ -81,7 +81,7 @@ def test_zdt3_Bayes(tmp_path):
     for i in range(30):
         my_vars.append(
             OptiDesignVarInterval(
-                name="Ir({})".format(i),
+                name=f"Ir({i})",
                 symbol="var_" + str(i),
                 space=[0, 1],
                 get_value=lambda space: np.random.uniform(*space),

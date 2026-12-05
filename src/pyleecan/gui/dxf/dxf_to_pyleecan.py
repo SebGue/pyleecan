@@ -1,17 +1,19 @@
 """Lines of a DXF file."""
 
-from pyleecan.geometry.segment import Segment
-from pyleecan.geometry.arc1 import Arc1
-from math import cos, sin, pi
 from logging import getLogger
-from pyleecan._core.config.loggers import GUI_LOG_NAME
+from math import cos, pi, sin
+
 from PySide6.QtWidgets import QMessageBox
+
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.segment import Segment
 
 
 def dxf_to_pyleecan_list(entities):
     """
     Create the pyleecan object corresponding to the DXF entities
-    Currently handles Line and Arc
+    Currently handles Line and Arc.
     """
     obj_list = []
     for entity in entities:
@@ -55,7 +57,7 @@ def dxf_to_pyleecan_list(entities):
 def convert_dxf_with_FEMM(self, file_path, tol):
     """Convert a DXF file with FEMM:
     - Merge point according to tolerance
-    - Convert lines to Arc and Segments
+    - Convert lines to Arc and Segments.
 
     Parameters
     ----------

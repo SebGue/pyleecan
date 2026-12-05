@@ -2,8 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pydantic import Field
-
 from pyleecan.import_data.import_vector_field import ImportVectorField
 from pyleecan.simulation.input import Input
 
@@ -13,26 +11,21 @@ if TYPE_CHECKING:
 
 
 class InputForce(Input):
-    """Input to start with the structural one
+    """Input to start with the mechanical one.
 
     Attributes
     ----------
-    P : ImportVectorField or None, unit N.m^2, default None
-        Magnetic air-gap surface force
+    P : ImportVectorField or None, default None
+        Magnetic air-gap surface force [N.m^2]
     """
 
-    P: ImportVectorField | None = Field(
-        default=None, json_schema_extra={"unit": "N.m^2"}
-    )
-    """Magnetic air-gap surface force"""
+    P: ImportVectorField | None = None
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
-        """Generate the input for the structural module (skip force computation)
+        """Generate the input for the mechanical model (skip force computation).
 
         Parameters
         ----------
-        self : InputForce
-            An InputForce object
         simu : Simulation
             Simulation holding the input
         output : Output

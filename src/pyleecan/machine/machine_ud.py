@@ -7,7 +7,7 @@ from pyleecan.machine.machine import Machine
 
 
 class MachineUD(Machine):
-    """User defined Machine with multiple Laminations
+    """User defined Machine with multiple Laminations.
 
     Attributes
     ----------
@@ -18,19 +18,15 @@ class MachineUD(Machine):
     """
 
     lam_list: list[Lamination] = Field(default_factory=list)
-    """List of Lamination"""
     is_sync: bool = True
-    """True if the machine should be handled as a Synchronous machine"""
 
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0
     ) -> list:
-        """Build the geometry of the machine
+        """Build the geometry of the machine.
 
         Parameters
         ----------
-        self : MachineUD
-            MachineUD object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -66,12 +62,7 @@ class MachineUD(Machine):
         return surf_list
 
     def is_synchronous(self) -> bool:
-        """Return if a machine is synchronous or not
-
-        Parameters
-        ----------
-        self : MachineUD
-            A MachineUD
+        """Return if a machine is synchronous or not.
 
         Returns
         -------

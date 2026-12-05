@@ -1,9 +1,11 @@
 """Sections of the NumPy docstrings of the classes, read at run time.
 
 The fields of a class are described in the Attributes section of its docstring: for each field,
-a line with the name, the type, the unit, the default and the limits, then the description on the
-next lines (written by ``tools/docs/write_attributes.py`` from the field and the docstring below
-it, written by hand: ``W0 : float, unit m, minimum 0``). The field descriptions are read from it
+a line with the name, the type, the default and the limits (written by
+``tools/docs/write_attributes.py`` from the field: ``W0 : float, minimum 0``), then the description
+written by hand on the next lines, ending with the unit in brackets when the field has one
+(``Slot isthmus width [m]``; the editors show it when hovering the field). The field descriptions
+are read from it
 (``PyleecanModel``), so they are known without the source of the modules (executables). A class
 of a user without this section: the docstrings below its fields, read from its source.
 """
@@ -11,6 +13,7 @@ of a user without this section: the docstrings below its fields, read from its s
 import ast
 import re
 from inspect import cleandoc, getsource
+from itertools import pairwise
 from textwrap import dedent
 
 DETAILS = re.compile(r"^(Unit|Default|Minimum|Maximum): ")
@@ -18,6 +21,9 @@ DETAILS = re.compile(r"^(Unit|Default|Minimum|Maximum): ")
 
 FIELD = re.compile(r"^(\w+) : ")
 """Line of the name and type of a field"""
+
+UNIT = re.compile(r"(?:^|\s)\[([^\[\]]+)\]$")
+"""Unit at the end of the description of a field: ``Slot isthmus width [m]``"""
 
 
 def section_span(lines, title):
@@ -87,6 +93,43 @@ def attribute_descriptions(doc):
     return {name: " ".join(text) for name, text in parts.items()}
 
 
+def description_unit(description):
+    """Unit of a field, at the end of its description in brackets (``Slot isthmus width [m]``).
+
+    Parameters
+    ----------
+    description : str or None
+        Description of the field
+
+    Returns
+    -------
+    unit : str
+        Unit of the field ("m", "m or rad" for a length or an angle chosen by a boolean field),
+        "" when the field has none
+    """
+    match = UNIT.search((description or "").strip())
+    return match.group(1) if match else ""
+
+
+def description_text(description):
+    """Description of a field without its unit (``Slot isthmus width``), for the GUI which shows the
+    unit apart, in the unit chosen by the user.
+
+    Parameters
+    ----------
+    description : str or None
+        Description of the field
+
+    Returns
+    -------
+    text : str
+        Description without the unit in brackets at its end
+    """
+    text = (description or "").strip()
+    match = UNIT.search(text)
+    return text[: match.start()].rstrip() if match else text
+
+
 def source_attribute_docstrings(cls):
     """{field name: docstring below it} read from the source of a class (classes of the users).
 
@@ -113,7 +156,7 @@ def source_attribute_docstrings(cls):
         else []
     )
     descriptions = {}
-    for node, next_node in zip(body, body[1:]):
+    for node, next_node in pairwise(body):
         if (
             isinstance(node, ast.AnnAssign)
             and isinstance(node.target, ast.Name)

@@ -1,27 +1,24 @@
-from numpy import zeros, array
 from os.path import join
+
 import matplotlib.pyplot as plt
-from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-
-from pyleecan.simulation.simu1 import Simu1
-
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-
-from pyleecan.material.model_bh_langevin import ModelBH_Langevin
-from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
-from pyleecan.definitions import dict_2D
+from numpy import array, zeros
 
-import matplotlib.pyplot as plt
+from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.material.model_bh_langevin import ModelBH_Langevin
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.slow
 @pytest.mark.femm
 def test_EM_BH_Model_001_Toyota_Prius(tmp_path):
     """Validation of the TOYOTA Prius 2004 interior magnet (V shape) with distributed winding
-    50 kW peak, 400 Nm peak at 1500 rpm from publication
+    50 kW peak, 400 Nm peak at 1500 rpm from publication.
 
     from publication
     Z. Yang, M. Krishnamurthy and I. P. Brown,
@@ -57,7 +54,7 @@ def test_EM_BH_Model_001_Toyota_Prius(tmp_path):
         Kgeo_fineness=0.75,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     simu.machine.stator.mat_type.mag.BH_curve = None  # Replace imported BH curve
     simu.machine.stator.mat_type.mag.ModelBH = ModelBH_Langevin(

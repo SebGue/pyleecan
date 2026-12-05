@@ -1,21 +1,22 @@
 """FEMM against published results (Prius, SCIM, SIPMSM, SPMSM with load and open circuit)."""
 
-from numpy import pi, array, zeros
-from os.path import join
-import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
+from os.path import join
+
+import matplotlib.pyplot as plt
 import pytest
+from numpy import array, pi, zeros
 
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.input_flux import InputFlux
-from pyleecan.import_data.import_matlab import ImportMatlab
+from pyleecan.definitions import dict_2D
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matlab import ImportMatlab
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.definitions import dict_2D
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_flux import InputFlux
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 from tests.data import TEST_DATA_DIR
 
 
@@ -23,7 +24,7 @@ from tests.data import TEST_DATA_DIR
 @pytest.mark.femm
 def test_FEMM_compare_Prius(tmp_path):
     """Validation of the TOYOTA Prius 2004 interior magnet (V shape) with distributed winding
-    50 kW peak, 400 Nm peak at 1500 rpm from publication
+    50 kW peak, 400 Nm peak at 1500 rpm from publication.
 
     from publication
     Z. Yang, M. Krishnamurthy and I. P. Brown,
@@ -59,8 +60,8 @@ def test_FEMM_compare_Prius(tmp_path):
         Kgeo_fineness=0.75,
     )
     simu.force = None
-    simu.struct = None
-    # simu.struct.force = ForceMT()
+    simu.mech = None
+    # simu.mech.stress.force = ForceMT()
     # Copy the simu and activate the symmetry
     assert Toyota_Prius.comp_periodicity_spatial() == (4, True)
     simu_sym = Simu1.from_object(simu)
@@ -87,7 +88,7 @@ def test_FEMM_compare_Prius(tmp_path):
 @pytest.mark.femm
 def test_FEMM_compare_SCIM(tmp_path):
     """Validation of the FEMM model of a polar SCIM machine
-    Only one time step
+    Only one time step.
 
     From publication:
     K. Boughrara
@@ -124,7 +125,7 @@ def test_FEMM_compare_SCIM(tmp_path):
         is_periodicity_t=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Copy the simu and activate the symmetry
     assert SCIM_006.comp_periodicity_spatial() == (2, True)
     simu_sym = Simu1.from_object(simu)
@@ -181,7 +182,7 @@ def test_FEMM_compare_SCIM(tmp_path):
 @pytest.mark.femm
 def test_FEMM_compare_SIPMSM(tmp_path):
     """Validation of a polar SIPMSM with inset magnet
-    Armature load (magnet field canceled by is_mmfr=False)
+    Armature load (magnet field canceled by is_mmfr=False).
 
     from publication
     A. Rahideh and T. Korakianitis,
@@ -226,7 +227,7 @@ def test_FEMM_compare_SIPMSM(tmp_path):
         nb_worker=2,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Just load the Output and ends (we could also have directly filled the Output object)
     simu_load = Simu1.from_object(simu)
     simu_load.mag = None
@@ -264,7 +265,7 @@ def test_FEMM_compare_SIPMSM(tmp_path):
 @pytest.mark.femm
 def test_SPMSM_load(tmp_path):
     """Validation of a polar SPMSM with surface magnet
-    Linear lamination material
+    Linear lamination material.
 
     From publication
     Lubin, S. Mezani, and A. Rezzoug,
@@ -305,7 +306,7 @@ def test_SPMSM_load(tmp_path):
         type_BH_stator=2, type_BH_rotor=2, is_periodicity_a=False, nb_worker=cpu_count()
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Copy the simu and activate the symmetry
     assert SPMSM_003.comp_periodicity_spatial() == (1, True)
     simu_sym = Simu1.from_object(simu)
@@ -360,7 +361,7 @@ def test_SPMSM_load(tmp_path):
 @pytest.mark.femm
 def test_SPMSM_noload(tmp_path):
     """Validation of External Rotor SPMSM
-    Open circuit (Null Stator currents)
+    Open circuit (Null Stator currents).
 
     Machine B from Vu Xuan Hung thesis
     "Modeling of exterior rotor permanent magnet machines with concentrated windings"
@@ -397,7 +398,7 @@ def test_SPMSM_noload(tmp_path):
         is_mmfs=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Just load the Output and ends (we could also have directly filled the Output object)
     simu_load = Simu1.from_object(simu)
     simu_load.mag = None

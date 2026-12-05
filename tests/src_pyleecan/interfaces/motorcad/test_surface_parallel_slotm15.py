@@ -2,10 +2,9 @@ import pytest
 from numpy import pi
 
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_m15 import SlotM15
-
 
 slotM15_test = list()
 # Common values
@@ -81,10 +80,10 @@ slotM15_test.append(
 )
 
 
-class TestComplexRuleSlotM15(object):
+class TestComplexRuleSlotM15:
     @pytest.mark.parametrize("test_dict", slotM15_test)
     def test_surface_parallel_slotM15(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

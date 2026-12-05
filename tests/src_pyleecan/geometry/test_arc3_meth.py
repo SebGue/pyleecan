@@ -1,11 +1,15 @@
-# -*- coding: utf-8 -*-
-
-from pyleecan.geometry.arc3 import Arc3
-from pyleecan.geometry.arc2 import Arc2
-from pyleecan._core.errors import AngleRotationArc3Error, NbPointArc3DError, PointTranslateArc3Error, PointArc3Error
-from numpy import pi, exp, sqrt, linspace
 
 import pytest
+from numpy import exp, linspace, pi, sqrt
+
+from pyleecan._core.errors import (
+    AngleRotationArc3Error,
+    NbPointArc3DError,
+    PointArc3Error,
+    PointTranslateArc3Error,
+)
+from pyleecan.geometry.arc2 import Arc2
+from pyleecan.geometry.arc3 import Arc3
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -206,12 +210,12 @@ split_half_test.append(
 )
 
 
-class Test_Arc3_meth(object):
-    """unittest for Arc3 methods"""
+class Test_Arc3_meth:
+    """Unittest for Arc3 methods."""
 
     @pytest.mark.parametrize("test_dict", discretize_test)
     def test_discretize(self, test_dict):
-        """Check that you can discretize an arc3"""
+        """Check that you can discretize an arc3."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -228,7 +232,7 @@ class Test_Arc3_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_length_test)
     def test_comp_length(self, test_dict):
-        """Check that you can compute the lenght of an arc3"""
+        """Check that you can compute the lenght of an arc3."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -239,7 +243,7 @@ class Test_Arc3_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_radius_test)
     def test_comp_radius(self, test_dict):
-        """Check that you can compute the radius of an arc3"""
+        """Check that you can compute the radius of an arc3."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -250,7 +254,7 @@ class Test_Arc3_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_center_test)
     def test_get_center(self, test_dict):
-        """Check that you can compute the center"""
+        """Check that you can compute the center."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -261,7 +265,7 @@ class Test_Arc3_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_mid_test)
     def test_get_middle(self, test_dict):
-        """Check that you can compute the middle"""
+        """Check that you can compute the middle."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -271,7 +275,7 @@ class Test_Arc3_meth(object):
         assert round(abs(abs(result - test_dict["expect"]) - 0), 7) == 0
 
     def test_get_middle_zero(self):
-        """Checking that get_middle() can return 0"""
+        """Checking that get_middle() can return 0."""
         arc = Arc3(
             begin=0,
             end=-0.0000000001j,
@@ -282,7 +286,7 @@ class Test_Arc3_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_rotate_test)
     def test_rotate(self, test_dict):
-        """Check that you can rotate an arc3"""
+        """Check that you can rotate an arc3."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -294,7 +298,7 @@ class Test_Arc3_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_translate_test)
     def test_translate(self, test_dict):
-        """Check that you can translate an arc3"""
+        """Check that you can translate an arc3."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -306,7 +310,7 @@ class Test_Arc3_meth(object):
 
     @pytest.mark.parametrize("test_dict", get_angle_test)
     def test_get_angle(self, test_dict):
-        """Check that the arc3 computed angle is correct"""
+        """Check that the arc3 computed angle is correct."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -317,7 +321,7 @@ class Test_Arc3_meth(object):
 
     @pytest.mark.parametrize("test_dict", split_half_test)
     def test_split_half(self, test_dict):
-        """Check that the arc3 split is correct"""
+        """Check that the arc3 split is correct."""
         arc = Arc3(
             begin=test_dict["begin"],
             end=test_dict["end"],
@@ -331,46 +335,46 @@ class Test_Arc3_meth(object):
         assert round(abs(arc.angle - test_dict["N_angle"]), 7) == 0
 
     def test_arc_rotate_error(self):
-        """Check that the arc3 rotate raise an error"""
+        """Check that the arc3 rotate raise an error."""
         arc = Arc3(
             begin=1 - 5j,
             end=3 + 2j,
             is_trigo_direction=True,
         )
-        with pytest.raises(AngleRotationArc3Error) as context:
+        with pytest.raises(AngleRotationArc3Error):
             arc.rotate("error")
 
     def test_discretize_error(self):
-        """Check that you can't discretize an arc3 when an error occurs"""
+        """Check that you can't discretize an arc3 when an error occurs."""
         arc = Arc3(
             begin=2,
             end=-2,
             is_trigo_direction=False,
         )
 
-        with pytest.raises(NbPointArc3DError) as context:
+        with pytest.raises(NbPointArc3DError):
             arc.discretize(0.12564)
-        with pytest.raises(NbPointArc3DError) as context:
+        with pytest.raises(NbPointArc3DError):
             arc.discretize(-5)
 
     def test_translate_error(self):
-        """Check that you can't translate an arc3 when an error occurs"""
+        """Check that you can't translate an arc3 when an error occurs."""
         arc = Arc3(
             begin=2,
             end=-2,
             is_trigo_direction=False,
         )
 
-        with pytest.raises(PointTranslateArc3Error) as context:
+        with pytest.raises(PointTranslateArc3Error):
             arc.translate("error")
 
     def test_check(self):
-        """Check that you get the correct error on check"""
+        """Check that you get the correct error on check."""
         arc = Arc3(
             begin=2,
             end=2,
             is_trigo_direction=False,
         )
 
-        with pytest.raises(PointArc3Error) as context:
+        with pytest.raises(PointArc3Error):
             arc.check()

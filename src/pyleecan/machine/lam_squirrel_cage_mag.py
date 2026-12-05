@@ -8,29 +8,28 @@ from pydantic import Field
 from pyleecan._core.errors import SquirrelCageCheckError
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.slot.hole import Hole
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import update_RTS_index
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
+from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
-    from pyleecan.slot.hole_mag import HoleMag
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
     from pyleecan.machine.machine import Machine
+    from pyleecan.slot.hole_mag import HoleMag
 
 
 class LamSquirrelCageMag(LamSquirrelCage):
-    """Rotor lamination for LSPM
+    """Rotor lamination for LSPM.
 
     Attributes
     ----------
     hole : [Hole], default []
-        lamination Hole
+        Lamination Hole
     """
 
     hole: list[Hole] = Field(default_factory=list)
-    """lamination Hole"""
 
     def build_geometry(
         self,
@@ -40,12 +39,10 @@ class LamSquirrelCageMag(LamSquirrelCage):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build geometry of the LamSquirrelCage
+        """Build geometry of the LamSquirrelCage.
 
         Parameters
         ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -80,6 +77,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         )
 
         # Holes surface(s)
+        hole_surf_list = []
         for hole in self.get_hole_list():
             Zh = hole.Zh
             assert (Zh % sym) == 0, (
@@ -96,7 +94,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
                 alpha=np.pi / Zh, lam=self, lam_label=self.get_label(machine=machine)
             )
 
-            hole_surf_list = []
             # Copy the hole for Zh / sym
             for ii in range(Zh // sym):
                 for surf in surf_hole:
@@ -114,18 +111,14 @@ class LamSquirrelCageMag(LamSquirrelCage):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
-
-        Parameters
-        ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag object
+        """Check that the Lamination object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         SCC_NotARotor
             A LamSquirrelCage Lamination can't be a stator
@@ -146,12 +139,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
                 )
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces
-
-        Parameters
-        ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag object
+        """Compute the Lamination surfaces.
 
         Returns
         -------
@@ -189,12 +177,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         return S_dict
 
     def get_hole_list(self) -> list[Hole]:
-        """Return the list of all the holes
-
-        Parameters
-        ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag object
+        """Return the list of all the holes.
 
         Returns
         -------
@@ -206,12 +189,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         return self.hole
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
-
-        Parameters
-        ----------
-        self : LamSquirrelCageMag
-            a LamSquirrelCageMag object
+        """Return the number of pair of pole of the Lamination.
 
         Returns
         -------
@@ -242,12 +220,10 @@ class LamSquirrelCageMag(LamSquirrelCage):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the Lamination in a matplotlib fig
+        """Plot the Lamination in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamSquirrelCageMag
-            a LamSquirrelCageMag object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -302,7 +278,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         ax.set_title("Squirrel Cage Rotor with Magnets")
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         Lim = self.Rext * 1.5
         ax.set_xlim(-Lim, Lim)
         if sym == 1:
@@ -313,16 +289,14 @@ class LamSquirrelCageMag(LamSquirrelCage):
         if not is_lam_only:
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pair of pole of the Lamination
+        """Set the number of pair of pole of the Lamination.
 
         Parameters
         ----------
-        self : LamSquirrelCageMag
-            A LamSquirrelCageMag object
         p: int
             Number of pair of pole
 

@@ -127,7 +127,7 @@ def import_simulation(runs):
 
 
 def import_all_classes(runs):
-    """Every class of pyleecan (v2 only)"""
+    """Every class of pyleecan (v2 only)."""
     if IS_V1:
         raise NotImplementedError("v2 only")
     return new_process(
@@ -137,7 +137,7 @@ def import_all_classes(runs):
 
 
 def class_info(runs):
-    """Information on every class (field descriptions: GUI, documentation), v2 only"""
+    """Information on every class (field descriptions: GUI, documentation), v2 only."""
     if IS_V1:
         raise NotImplementedError("v2 only")
     return new_process(
@@ -261,7 +261,7 @@ def simulation(is_force, n_time=256, n_angle=2048):
 
 
 def run_quiet(simu):
-    with open(devnull, "w") as null, redirect_stdout(null):
+    with open(devnull, "w", encoding="utf-8") as null, redirect_stdout(null):
         return simu.run()
 
 
@@ -413,7 +413,7 @@ CASES = {
 
 
 def show(value):
-    for unit, factor in (("s", 1), ("ms", 1e3), ("us", 1e6)):
+    for unit, factor in (("s", 1), ("ms", 1e3), ("us", 1e6)):  # noqa: B007 (unit used after the loop)
         if value * factor >= 1:
             break
     return f"{value * factor:.3g} {unit}"
@@ -421,7 +421,7 @@ def show(value):
 
 def compare(*paths):
     """Table of files of results: times, ratio of the last one to the first one."""
-    results = [json.loads(Path(path).read_text()) for path in paths]
+    results = [json.loads(Path(path).read_text(encoding="utf-8")) for path in paths]
     first, last = results[0], results[-1]
     print("| |", " | ".join(result["version"] for result in results), "| ratio |")
     print("|---" + "|---:" * (len(results) + 1) + "|")
@@ -453,12 +453,12 @@ def main():
         try:
             times[name] = function(args.runs)
             print(f"{name:25} {show(times[name])}", flush=True)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001 (a case which fails is recorded, the others run)
             times[name] = None
             print(f"{name:25} {type(error).__name__}: {str(error)[-300:]}", flush=True)
     if args.json:
         data = {"version": "v1" if IS_V1 else "v2", "times": times}
-        Path(args.json).write_text(json.dumps(data, indent=1))
+        Path(args.json).write_text(json.dumps(data, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

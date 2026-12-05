@@ -5,13 +5,12 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import ParentMissingError
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot import Slot
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -23,7 +22,8 @@ from pyleecan.machine.utils.schematics import (
     TEXT_BOX,
     plot_quote,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -35,75 +35,29 @@ if TYPE_CHECKING:
 
 
 class SlotM19(Slot):
-    """trapezoidal  Slot with trapezoidal magnet with polar top
+    """Trapezoidal  Slot with trapezoidal magnet with polar top.
 
     Attributes
     ----------
-    W0 : float, unit m, default 0, minimum 0
-        Slot/magnet width. (top)
-    W1 : float, unit m, default 0, minimum 0
-        Slot/magnet width. (bottom)
-    H0 : float, unit m, default 0, minimum 0
-        Magnet Height
+    W0 : float, default 0, minimum 0
+        Slot/magnet width. (top) [m]
+    W1 : float, default 0, minimum 0
+        Slot/magnet width. (bottom) [m]
+    H0 : float, default 0, minimum 0
+        Magnet Height [m]
     """
 
-    W0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot/magnet width. (top)"""
-    W1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot/magnet width. (bottom)"""
-    H0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Height"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotM19
-            A SlotM19 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z4|| = W1
-        alpha = float(np.arcsin(self.W1 / (2 * Rbo)))
-
-        Z1 = Rbo * np.exp(-1j * alpha)
-
-        if self.is_outwards(lam=lam):
-            Zmid = Rbo + self.H0
-
-        else:  # inward slot
-            Zmid = Rbo - self.H0
-
-        Z2 = Zmid - 1j * (self.W0 / 2)
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Zmid"] = Zmid
-        # symetry
-        point_dict["Z3"] = Z2.conjugate()
-        point_dict["Z4"] = Z1.conjugate()
-
-        return point_dict
+    W0: float = Field(default=0, ge=0)
+    W1: float = Field(default=0, ge=0)
+    H0: float = Field(default=0, ge=0)
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         lam : Lamination
             Lamination holding the slot
 
@@ -131,24 +85,20 @@ class SlotM19(Slot):
 
     def check(self, *, lam: Lamination):
         """
-        Check that the SlotM19 object is correct
+        Check that the SlotM19 object is correct.
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         lam : Lamination, optional
             Lamination holding the slot
         """
         pass
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         lam : Lamination
             Lamination holding the slot
 
@@ -165,12 +115,10 @@ class SlotM19(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -184,11 +132,7 @@ class SlotM19(Slot):
         """
 
         point_dict = self._comp_point_coordinate(lam=lam)
-        Zmid = point_dict["Zmid"]
-        Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
 
         Rbo = self.get_Rbo(lam=lam)
 
@@ -199,12 +143,10 @@ class SlotM19(Slot):
             return self.H0
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the active area
+        """Compute the height of the active area.
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -220,12 +162,10 @@ class SlotM19(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -255,12 +195,10 @@ class SlotM19(Slot):
             return S1 + Sarc
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot active inner surface (by analytical computation)
+        """Compute the Slot active inner surface (by analytical computation).
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -282,12 +220,10 @@ class SlotM19(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full active surface
+        """Return the full active surface.
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -308,7 +244,6 @@ class SlotM19(Slot):
         st = self.get_name_lam(lam=lam, lam_label=lam_label)
 
         point_dict = self._comp_point_coordinate(lam=lam)
-        Zmid = point_dict["Zmid"]
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
         Z3 = point_dict["Z3"]
@@ -356,12 +291,10 @@ class SlotM19(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : SlotM19
-            A SlotM19 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -475,7 +408,7 @@ class SlotM19(Slot):
                     ax=ax,
                     label="W1",
                 )
-                if lam.is_internal == False and lam.is_stator == True:
+                if not lam.is_internal and lam.is_stator:
                     # Hkey
                     mid = point_dict["Zmid"]
                     line = Segment(begin=mid, end=mid - sign * self.H0)
@@ -551,7 +484,7 @@ class SlotM19(Slot):
             W = self.W0 / 2 * 1.4
             Rint, Rext = self.comp_radius(lam=lam)
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Rint, Rext)
             ax.set_ylim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -568,5 +501,44 @@ class SlotM19(Slot):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z4|| = W1
+        alpha = float(np.arcsin(self.W1 / (2 * Rbo)))
+
+        Z1 = Rbo * np.exp(-1j * alpha)
+
+        if self.is_outwards(lam=lam):
+            Zmid = Rbo + self.H0
+
+        else:  # inward slot
+            Zmid = Rbo - self.H0
+
+        Z2 = Zmid - 1j * (self.W0 / 2)
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Zmid"] = Zmid
+        # symetry
+        point_dict["Z3"] = Z2.conjugate()
+        point_dict["Z4"] = Z1.conjugate()
+
+        return point_dict

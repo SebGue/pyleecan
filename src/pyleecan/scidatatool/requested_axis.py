@@ -12,7 +12,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class RequestedAxis(PyleecanModel):
-    """Class to handle requested axes during get_along methods
+    """Class to handle requested axes during get_along methods.
 
     Attributes
     ----------
@@ -53,63 +53,34 @@ class RequestedAxis(PyleecanModel):
     """
 
     name: str = ""
-    """Name requested in get_along command"""
     corr_name: str = ""
-    """Corresponding axis if a transform is required"""
     unit: str = ""
-    """Unit requested in get_along command"""
     corr_unit: str = ""
-    """Corresponding unit if a transform is required"""
     extension: str = ""
-    """Extension of the requested axis (single or interval)"""
     values: NDArray | None = None
-    """Values of the axis"""
     indices: list[Any] | None = None
-    """Indices of the axis"""
     input_data: NDArray | None = None
-    """Input data to interpolate on"""
     operation: str | None = None
-    """Operation to perform on the axis (coordinate change, etc)"""
     index: int | None = None
-    """Index of the axis in the axes list"""
     transform: str | None = None
-    """Transform to perform on the axis (fft, ifft)"""
     is_pattern: bool = False
-    """To indicate if the axis is a DataPattern"""
     rebuild_indices: NDArray | None = None
-    """Indices to rebuild pattern"""
     is_step: bool = False
-    """To indicate if the pattern axis is step (for interpolation)"""
     noct: int | None = None
-    """To store 1/nth octave band"""
     corr_values: NDArray | None = None
-    """To store original axis values (useful in case of non uniform fft)"""
     is_components: bool = False
-    """To indicate if the values are strings"""
 
     def get_axis(
         self,
         axis,
         is_real,
         *,
-        operation_list=[
-            "max",
-            "min",
-            "sum",
-            "rss",
-            "mean",
-            "rms",
-            "integrate",
-            "integrate_local",
-            "derivate",
-            "antiderivate",
-        ],
+        operation_list=None,
     ) -> None:
         """Computes the vector 'axis' in the unit required, using conversions and symmetries if needed.
+
         Parameters
         ----------
-        self: RequestedAxis
-            a RequestedAxis object
         axis: Axis
             an Axis object
         is_real : bool
@@ -118,9 +89,22 @@ class RequestedAxis(PyleecanModel):
             Operations which can be asked on an axis
         """
 
+        if operation_list is None:
+            operation_list = [
+                "max",
+                "min",
+                "sum",
+                "rss",
+                "mean",
+                "rms",
+                "integrate",
+                "integrate_local",
+                "derivate",
+                "antiderivate",
+            ]
         if self.operation is not None:
             module = import_module("pyleecan.scidatatool.utils.conversions")
-            func = getattr(module, self.operation)  # Conversion function
+            getattr(module, self.operation)  # Conversion function
         if isinstance(axis, DataPattern):
             self.is_pattern = True
             self.rebuild_indices = axis.rebuild_indices

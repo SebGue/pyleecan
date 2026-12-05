@@ -1,10 +1,7 @@
-# -*- coding: utf-8 -*-
 import pytest
+from numpy import pi
 
 from pyleecan.geometry.segment import Segment
-
-from numpy import pi, sqrt, exp
-
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -94,12 +91,12 @@ norm_list.append(
 )
 
 
-class Test_Line_normal(object):
-    """unittest for Line comp_normal method"""
+class Test_Line_normal:
+    """Unittest for Line comp_normal method."""
 
     @pytest.mark.parametrize("test_dict", norm_list)
     def test_comp_normal(self, test_dict):
-        """Check that the normal is computed correctly"""
+        """Check that the normal is computed correctly."""
         test_obj = test_dict["test_obj"]
 
         if "result_2" in test_dict:

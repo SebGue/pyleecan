@@ -1,15 +1,22 @@
 """Docstrings: one for each class, function and method, which matches the signature.
 
 A one-line docstring is enough when it says everything. A section, when there is one, is
-complete: every parameter, and no other one.
+complete: every parameter, and no other one. A module without classes has a docstring
+(``__init__.py`` apart; a class module is described by its class), and the summary of a class
+describes it, not only its name. The fields are described in the Attributes section of their
+class, not below them. A summary starts with a capital letter
+(PEP 257; an identifier kept as written) and ends with a period (ruff D400 and D403 check the
+functions and the periods, this test the capitals of the modules and classes).
 """
 
 import ast
 import re
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
 
+from pyleecan._core.docstring_sections import attribute_descriptions
 from pyleecan.definitions import MAIN_DIR
 from tests.conventions.modules import package_modules
 
@@ -47,7 +54,7 @@ def sections(doc):
 def unknown_sections(doc):
     """Underlined titles which are not sections."""
     lines = doc.split("\n")
-    for title, line in zip(lines, lines[1:]):
+    for title, line in pairwise(lines):
         if re.fullmatch(r"\s*-{3,}\s*", line) and not SECTION.match(title):
             yield title.strip()
 
@@ -79,7 +86,7 @@ def functions(tree):
 
 
 def is_stub(function):
-    """``def name(...): ...`` (type checker)"""
+    """``def name(...): ...`` (type checker)."""
     return all(
         isinstance(item, ast.Expr) and isinstance(item.value, ast.Constant)
         for item in function.body
@@ -108,26 +115,42 @@ def problems(qualified, function, owner):
     names = [x.arg for x in (*arguments.posonlyargs, *arguments.args)]
     names += [x.arg for x in arguments.kwonlyargs]
     names += [x.arg for x in (arguments.vararg, arguments.kwarg) if x is not None]
+    # The instance or class of a method is not listed (numpydoc)
+    bound = names[0] if owner and names and names[0] in ("self", "cls") else None
     documented = []
     for items, line, has_text in entries(parts["Parameters"]):
         documented += items
-        if items == ["self"]:
-            kind = re.match(r"\s*self\s*:\s*(?:an?\s+)?([A-Za-z_]\w*)", line)
-            if kind and kind[1] not in (owner, "Self"):
-                yield f"self is a {owner}, not a {kind[1]}"
+        if bound in items:
+            yield f"{bound} is documented"
             continue
         if not line.partition(":")[2].strip():
             yield f"{items[0]}: no type"
         if not has_text:
             yield f"{items[0]}: no description"
     for name in names:
-        if name not in (*documented, "self", "cls"):
+        if name not in (*documented, bound):
             yield f"{name} is not documented"
     for name in documented:
-        if name not in (*names, "self", "cls"):
+        if name not in names:
             yield f"{name} is not a parameter"
         elif documented.count(name) > 1:
             yield f"{name} is documented twice"
+
+
+IDENTIFIER = re.compile(r"[_\d`.()\[\]=]")
+"""Characters of a first word which is an identifier or code (``var_simu``, ``obj.save``): kept as written"""
+
+
+def starts_lowercase(text):
+    """True when a docstring starts with a lowercase word which is not an identifier (PEP 257: a capital)."""
+    words = (text or "").split()
+    return bool(words) and words[0][:1].islower() and not IDENTIFIER.search(words[0])
+
+
+def class_summary(node):
+    """First paragraph of the docstring of a class, before any section."""
+    head = "\n".join(sections(ast.get_docstring(node) or "")[""]).strip()
+    return head.split("\n\n")[0]
 
 
 @pytest.mark.parametrize(
@@ -139,9 +162,18 @@ def test_docstrings(name, path):
     classes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)]
     if not (classes or ast.get_docstring(tree)) and path.name != "__init__.py":
         found.append("module: no docstring")
+    if starts_lowercase(ast.get_docstring(tree)):
+        found.append("module: summary without a capital letter")
     for node in classes:
-        if not (ast.get_docstring(node) or "").strip():
-            found.append(f"{node.name}: no docstring")
+        summary = class_summary(node)
+        if not summary:
+            found.append(f"{node.name}: no summary")
+        elif summary.rstrip(".").replace(" ", "") == node.name:
+            found.append(f"{node.name}: the summary is the name of the class")
+        elif starts_lowercase(summary):
+            found.append(f"{node.name}: summary without a capital letter")
+        if "\n" in summary:  # PEP 257: the details in a paragraph after it
+            found.append(f"{node.name}: summary over several lines")
     for qualified, function, owner in functions(tree):
         for problem in problems(qualified, function, owner):
             found.append(f"{qualified} (line {function.lineno}): {problem}")
@@ -163,8 +195,13 @@ NOT_CONSTANTS = {"TypeVar", "ContextVar"}
 """Calls whose result is not an attribute to document"""
 
 
-def undocumented_attributes(body, owner=""):
-    """(name, line) of the attributes of a module or class without a docstring below them."""
+def undocumented_attributes(body, owner="", in_section=frozenset()):
+    """(name, line) of the attributes of a module or class without a docstring below them.
+
+    The fields of a class are described in the Attributes section of its docstring
+    (``in_section``), not below them. The ``if TYPE_CHECKING:`` blocks are skipped: they declare for the type
+    checkers the fields of the daughter classes, which describe them.
+    """
     for i, node in enumerate(body):
         if isinstance(node, ast.Assign):
             names = [t.id for t in node.targets if isinstance(t, ast.Name)]
@@ -183,16 +220,26 @@ def undocumented_attributes(body, owner=""):
             and isinstance(following.value.value, str)
         )
         for name in names:
-            if name not in NOT_ATTRIBUTES and is_constant and not is_documented:
+            if (
+                name not in NOT_ATTRIBUTES
+                and name not in in_section
+                and is_constant
+                and not is_documented
+            ):
                 yield owner + name, node.lineno
         if isinstance(node, ast.ClassDef):
-            yield from undocumented_attributes(node.body, node.name + ".")
+            section = frozenset(attribute_descriptions(ast.get_docstring(node)))
+            yield from undocumented_attributes(node.body, node.name + ".", section)
+        elif (
+            isinstance(node, ast.If) and getattr(node.test, "id", "") == "TYPE_CHECKING"
+        ):
+            continue
         elif isinstance(node, (ast.If, ast.Try)):
-            yield from undocumented_attributes(node.body, owner)
+            yield from undocumented_attributes(node.body, owner, in_section)
 
 
 def test_undocumented_attributes():
-    """Attributes of modules and classes; not TypeVar, ContextVar, __all__"""
+    """Attributes of modules and classes; not TypeVar, ContextVar, __all__."""
     code = '''
 SIZE = 1
 """Size"""
@@ -203,16 +250,35 @@ if True:
     _HIDDEN = 4
 
 class A:
+    """A.
+
+    Attributes
+    ----------
+    width : float
+        Width
+    """
+
     COLOR: ClassVar = "r"
     NAME: ClassVar = "a"
     """Name"""
+    width: float = 1.0
+    height: float = 1.0
+
+    if TYPE_CHECKING:
+        depth: float = Field(init=False)
 '''
     found = list(undocumented_attributes(ast.parse(code).body))
-    assert found == [("LIMIT", 4), ("value", 6), ("_HIDDEN", 8), ("A.COLOR", 11)]
+    assert found == [
+        ("LIMIT", 4),
+        ("value", 6),
+        ("_HIDDEN", 8),
+        ("A.COLOR", 19),
+        ("A.height", 23),
+    ]
 
 
 def test_problems():
-    """The check finds what is wrong"""
+    """The check finds what is wrong."""
     code = '''
 class A:
     def method(self, a, b, *, c=1):
@@ -254,7 +320,7 @@ class A:
     assert found["A.unknown"] == ["unknown section 'Paramaters'"]
     assert found["A.method"] == [
         "empty section Returns",
-        "self is a A, not a B",
+        "self is documented",
         "b: no type",
         "b: no description",
         "b: no description",
@@ -266,7 +332,7 @@ class A:
 
 
 def escaped_docstrings(source):
-    """Lines of the docstrings written with a line break escape (a real break in the text)"""
+    """Lines of the docstrings written with a line break escape (a real break in the text)."""
     lines = source.split("\n")
     for node in ast.walk(ast.parse(source)):
         if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
@@ -278,11 +344,11 @@ def escaped_docstrings(source):
 
 @pytest.mark.parametrize("name, path", list(modules()))
 def test_no_escape(name, path):
-    """A docstring is read as text (editors, documentation): no line break escape"""
+    """A docstring is read as text (editors, documentation): no line break escape."""
     assert list(escaped_docstrings(path.read_text(encoding="utf-8"))) == []
 
 
 def test_escaped_docstrings():
-    """A docstring with an escape is found, a raw one is not"""
+    """A docstring with an escape is found, a raw one is not."""
     code = 'def f():\n    """One\\nTwo"""\n\n\ndef g():\n    r"""A \\n"""\n'
     assert list(escaped_docstrings(code)) == [2]

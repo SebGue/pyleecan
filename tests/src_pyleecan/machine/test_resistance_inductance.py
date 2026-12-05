@@ -1,19 +1,17 @@
 
-import pytest
 
 from numpy.testing import assert_almost_equal
 
 from pyleecan import load_machine
-from pyleecan.machine.end_winding_rect import EndWindingRect
 from pyleecan.machine.end_winding_circ import EndWindingCirc
-
-
+from pyleecan.machine.end_winding_rect import EndWindingRect
 
 
 def test_resistance_inductance():
     """Validation of resistance and inductance calculation in comparison with
     "Electromagnetic Analysis and Design Methodology
-    for Permanent Magnet Motors Using MotorAnalysis-PM Software" """
+    for Permanent Magnet Motors Using MotorAnalysis-PM Software".
+    """
 
     # T_ref = 20s
     # T_op = 100
@@ -26,7 +24,7 @@ def test_resistance_inductance():
     assert_almost_equal(Ks, 0.46, decimal=2)
 
     Toyota_Prius.stator.winding.end_winding = EndWindingCirc()
-    Lw_circ = Toyota_Prius.stator.winding.end_winding.comp_inductance(
+    Toyota_Prius.stator.winding.end_winding.comp_inductance(
         lam=Toyota_Prius.stator, winding=Toyota_Prius.stator.winding
     )
     Rs = Toyota_Prius.stator.comp_resistance_wind()
@@ -39,7 +37,7 @@ def test_resistance_inductance():
     Toyota_Prius.stator.winding.end_winding = EndWindingRect(
         lambda_length=lambda_length, lambda_width=lambda_width
     )
-    Lw_rect = Toyota_Prius.stator.winding.end_winding.comp_inductance(
+    Toyota_Prius.stator.winding.end_winding.comp_inductance(
         winding=Toyota_Prius.stator.winding, lam=Toyota_Prius.stator.winding
     )
     Rs = Toyota_Prius.stator.comp_resistance_wind()

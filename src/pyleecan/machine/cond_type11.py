@@ -7,7 +7,6 @@ from pydantic import Field
 from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.conductor import Conductor
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -17,7 +16,12 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -28,52 +32,39 @@ if TYPE_CHECKING:
 
 
 class CondType11(Conductor):
-    """parallel stranded conductor consisting of at least a single rectangular wire
+    """Parallel stranded conductor consisting of at least a single rectangular wire.
 
     Attributes
     ----------
-    Hwire : float, unit m, default 0.01, minimum 0
-        cf schematics, single strand height without insulation
-    Wwire : float, unit m, default 0.01, minimum 0
-        cf schematics, single strand width without insulation
+    Hwire : float, default 0.01, minimum 0
+        Single strand height without insulation (see schematics) [m]
+    Wwire : float, default 0.01, minimum 0
+        Single strand width without insulation (see schematics) [m]
     Nwppc_rad : int, default 1, minimum 1
-        number of form wound strands in parallel per conductor along radial (vertical) direction
+        Number of form wound strands in parallel per conductor along radial (vertical) direction
     Nwppc_tan : int, default 1, minimum 1
-        number of form wound strands in parallel per conductor along tangential (horizontal) direction
-    Wins_wire : float, unit m, default 0, minimum 0
-        (advanced) cf schematics, winding strand insulation thickness
-    Wins_coil : float or None, unit m, default 0, minimum 0
-        (advanced) cf schematics, winding coil insulation thickness
+        Number of form wound strands in parallel per conductor along tangential (horizontal) direction
+    Wins_wire : float, default 0, minimum 0
+        (advanced) cf schematics, winding strand insulation thickness [m]
+    Wins_coil : float or None, default 0, minimum 0
+        (advanced) cf schematics, winding coil insulation thickness [m]
     type_winding_shape : int, default 0, minimum 0, maximum 1
-        type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings
-    alpha_ew : float, unit deg, default 58, minimum 0, maximum 180
-        angle of winding overhang hairpin coils [deg]
+        Type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings
+    alpha_ew : float, default 58, minimum 0, maximum 180
+        Angle of winding overhang hairpin coils [deg]
     """
 
-    Hwire: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """cf schematics, single strand height without insulation"""
-    Wwire: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """cf schematics, single strand width without insulation"""
+    Hwire: float = Field(default=0.01, ge=0)
+    Wwire: float = Field(default=0.01, ge=0)
     Nwppc_rad: int = Field(default=1, ge=1)
-    """number of form wound strands in parallel per conductor along radial (vertical) direction"""
     Nwppc_tan: int = Field(default=1, ge=1)
-    """number of form wound strands in parallel per conductor along tangential (horizontal) direction"""
-    Wins_wire: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding strand insulation thickness"""
-    Wins_coil: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding coil insulation thickness"""
+    Wins_wire: float = Field(default=0, ge=0)
+    Wins_coil: float | None = Field(default=0, ge=0)
     type_winding_shape: int = Field(default=0, ge=0, le=1)
-    """type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings"""
-    alpha_ew: float = Field(default=58, ge=0, le=180, json_schema_extra={"unit": "deg"})
-    """angle of winding overhang hairpin coils [deg]"""
+    alpha_ew: float = Field(default=58, ge=0, le=180)
 
     def comp_height(self) -> float:
-        """Compute the height of the conductor
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
+        """Compute the height of the conductor.
 
         Returns
         -------
@@ -87,12 +78,10 @@ class CondType11(Conductor):
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire height
+        """Return wire height.
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -108,12 +97,7 @@ class CondType11(Conductor):
         return self.Hwire
 
     def comp_nb_circumferential_wire(self) -> int:
-        """Return number of adjacent wires in circumferential direction
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
+        """Return number of adjacent wires in circumferential direction.
 
         Returns
         -------
@@ -125,12 +109,7 @@ class CondType11(Conductor):
         return self.Nwppc_tan
 
     def comp_nb_radial_wire(self) -> int:
-        """Return number of adjacent wires in radial direction
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
+        """Return number of adjacent wires in radial direction.
 
         Returns
         -------
@@ -142,12 +121,7 @@ class CondType11(Conductor):
         return self.Nwppc_rad
 
     def comp_surface(self) -> float:
-        """Compute the surface of the conductor
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
+        """Compute the surface of the conductor.
 
         Returns
         -------
@@ -161,12 +135,7 @@ class CondType11(Conductor):
         return S
 
     def comp_surface_active(self) -> float:
-        """Compute the active surface of the conductor
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
+        """Compute the active surface of the conductor.
 
         Returns
         -------
@@ -180,12 +149,7 @@ class CondType11(Conductor):
         return Sact
 
     def comp_width(self) -> float:
-        """Compute the width of the conductor
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
+        """Compute the width of the conductor.
 
         Returns
         -------
@@ -199,12 +163,10 @@ class CondType11(Conductor):
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire width
+        """Return wire width.
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
         winding : Winding, optional
             Winding holding the object
         lam : Lamination, optional
@@ -220,12 +182,7 @@ class CondType11(Conductor):
         return self.Wwire
 
     def is_round_wire(self) -> bool:
-        """Return if wire is round
-
-        Parameters
-        ----------
-        self : CondType11
-            A CondType11 object
+        """Return if wire is round.
 
         Returns
         -------
@@ -242,12 +199,10 @@ class CondType11(Conductor):
         fig: Figure | None = None,
         ax: Axes | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot a Conductor in a matplotlib fig
+        """Plot a Conductor in a matplotlib fig.
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
         is_show_fig : bool
             To call show at the end of the method
         fig : Matplotlib.figure.Figure
@@ -290,7 +245,7 @@ class CondType11(Conductor):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The conductor is centered
         ax.set_xlim(0 - Wcond / 10, Wcond * 11.0 / 10.0)
@@ -308,7 +263,7 @@ class CondType11(Conductor):
 
         ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def plot_schematics(
@@ -322,12 +277,10 @@ class CondType11(Conductor):
         ax: Axes | None = None,
         is_single: bool = False,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_add_schematics : bool
@@ -536,7 +489,7 @@ class CondType11(Conductor):
             W = self.comp_width() * 1.1
             H = self.comp_height() * 1.1
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(-W * 0.1, W)
             ax.set_ylim(-H * 0.1, H)
             manager = plt.get_current_fig_manager()
@@ -552,5 +505,5 @@ class CondType11(Conductor):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax

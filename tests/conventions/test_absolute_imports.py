@@ -3,8 +3,7 @@
 import ast
 from pathlib import Path
 
-from pyleecan._core.class_lookup import CLASS_PACKAGES
-from pyleecan._core.class_lookup import LOOKUP
+from pyleecan._core.class_lookup import CLASS_PACKAGES, LOOKUP
 from pyleecan.definitions import MAIN_DIR
 from tests.conventions.modules import package_modules
 
@@ -12,7 +11,7 @@ ROOT = Path(MAIN_DIR)
 
 
 def test_absolute_imports():
-    """No relative import, and the library imports a class from its module
+    """No relative import, and the library imports a class from its module.
 
     (the short form ``from pyleecan.slot import SlotW11`` is for
     the users).

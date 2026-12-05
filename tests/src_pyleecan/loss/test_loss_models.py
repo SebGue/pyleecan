@@ -1,14 +1,14 @@
 import numpy as np
 import pytest
 
-from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.scidatatool.data_linspace import DataLinspace
-from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.loss.loss_model_bertotti import LossModelBertotti
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
-from pyleecan.material.material import Material
 from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.material.material import Material
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
 
 BERTOTTI_PARAMETERS = {
@@ -136,7 +136,7 @@ def test_comp_core_loss_freq_time():
 
     time = Time.get_values()
 
-    for f, B, phase in zip(freqs_0, B_amp, B_phase):
+    for f, B in zip(freqs_0, B_amp, strict=True):
         if f == 0:
             coeff = 1
         else:
@@ -182,7 +182,7 @@ def test_comp_core_loss_freq_time():
     freqs = Bfft["freqs"]
 
     # Check input harmonics
-    for f, B, phase in zip(freqs_0, B_amp, B_phase):
+    for f, B, phase in zip(freqs_0, B_amp, B_phase, strict=True):
         Bx_fft_ii = Bfft["comp_x"][freqs == f, 0]
         # B_fft_ii = Bfft["comp_x"][freqs == f, 0]
 
@@ -265,7 +265,7 @@ def test_comp_magnet_loss_freq_time():
 
     time = Time.get_values()
 
-    for f, Az, phase in zip(freqs_0, Az_amp, Az_phase):
+    for f, Az, phase in zip(freqs_0, Az_amp, Az_phase, strict=True):
         if f == 0:
             coeff = 1
         else:
@@ -300,7 +300,7 @@ def test_comp_magnet_loss_freq_time():
     dAz_dt_val = dAz_dt.get_along("time[smallestperiod]", "indice")[dAz_dt.symbol]
 
     # Check input harmonics
-    for f, Az, phase in zip(freqs_0, Az_amp, Az_phase):
+    for f, Az, phase in zip(freqs_0, Az_amp, Az_phase, strict=True):
         Az_fft_ii = Az_fft[freqs == f, 0]
 
         if f == 0:
@@ -336,12 +336,12 @@ def test_comp_magnet_loss_freq_time():
     ],
 )
 def test_comp_coeff_given(model, expected):
-    """All the coefficients given: returned without loss data to fit"""
+    """All the coefficients given: returned without loss data to fit."""
     assert model.comp_coeff(Material()) == expected
 
 
 def test_loss_without_models():
-    """Loss.model_dict is empty by default, and a None of a file loads as empty"""
+    """Loss.model_dict is empty by default, and a None of a file loads as empty."""
     from pyleecan import load
     from pyleecan.loss.loss import Loss
 
@@ -350,7 +350,7 @@ def test_loss_without_models():
 
 
 def test_magnet_kseg_lamination_length():
-    """Magnet.Lmag None: the length of the lamination"""
+    """Magnet.Lmag None: the length of the lamination."""
     from pyleecan import load_machine
     from pyleecan.loss.loss_model_magnet import LossModelMagnet
 

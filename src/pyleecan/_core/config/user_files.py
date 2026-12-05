@@ -30,7 +30,7 @@ def is_in(path, folder):
 
 
 def is_library_file(path) -> bool:
-    """True for a file of the library (in the package: not to be written)
+    """True for a file of the library (in the package: not to be written).
 
     Parameters
     ----------
@@ -46,7 +46,7 @@ def is_library_file(path) -> bool:
 
 
 def init_user_dir() -> None:
-    """Create the folders of the user, with their files of v1 (copied once)"""
+    """Create the folders of the user, with their files of v1 (copied once)."""
     user_dir = paths.USER_DIR
     for name, v1_name in USER_FOLDERS.items():
         folder = join(user_dir, name)
@@ -65,7 +65,7 @@ def init_user_dir() -> None:
 
 
 def copy_user_files(v1_folder, folder) -> int:
-    """Copy the files of a v1 folder, except the ones of the v1 library
+    """Copy the files of a v1 folder, except the ones of the v1 library.
 
     Parameters
     ----------
@@ -94,7 +94,7 @@ def copy_user_files(v1_folder, folder) -> int:
 
 
 def _v1_library():
-    """{file name: digests of its contents in the versions of v1}"""
+    """{file name: digests of its contents in the versions of v1}."""
     path = files("pyleecan._core.config").joinpath("v1_library.json")
     return loads(path.read_text(encoding="utf-8"))
 

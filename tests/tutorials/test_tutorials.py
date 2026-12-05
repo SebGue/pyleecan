@@ -72,7 +72,7 @@ def test_imports(path):
 @pytest.mark.femm
 @pytest.mark.parametrize("path", sorted(TUTORIALS.glob("[0-9]*.ipynb")), ids=name)
 def test_run(path):
-    """Run the numbered tutorials (extra group "notebook")."""
+    """Run the numbered tutorials (group "jupyter")."""
     nbformat = pytest.importorskip("nbformat")
     preprocessors = pytest.importorskip("nbconvert.preprocessors")
     notebook = nbformat.reads(path.read_text(encoding="utf-8"), as_version=4)

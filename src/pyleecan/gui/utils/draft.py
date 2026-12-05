@@ -13,7 +13,7 @@ class Draft:
     """
 
     def __init__(self, obj, fields):
-        """Copy the object
+        """Copy the object.
 
         Parameters
         ----------
@@ -39,21 +39,21 @@ class Draft:
 
     @property
     def error_message(self):
-        """Message of the errors (None if there is none)"""
+        """Message of the errors (None if there is none)."""
         return "\n".join(self.errors.values()) or None
 
     @property
     def missing(self):
-        """Fields to fill, without the ones having an error"""
+        """Fields to fill, without the ones having an error."""
         names = missing_fields(self.obj, self.needed)
         return [name for name in names if name not in self.errors]
 
     def result(self):
-        """Object to put in the machine"""
+        """Object to put in the machine."""
         return self.obj.model_copy()
 
     def set(self, name, value):
-        """Set a field: None empties it, a value refused by the class too (``errors``)"""
+        """Set a field: None empties it, a value refused by the class too (``errors``)."""
         self.is_edited = True
         self.errors.pop(name, None)
         if value is None and name in required_fields(type(self.obj)):
@@ -69,7 +69,7 @@ class Draft:
             self.set_error(name, message)
 
     def set_error(self, name, message):
-        """Empty a field whose text is not a value of the field"""
+        """Empty a field whose text is not a value of the field."""
         self.is_edited = True
         set_empty(self.obj, name)
         self.errors[name] = message.replace(name, self.labels.get(name, name))
@@ -105,11 +105,10 @@ def empty_all(obj):
 
 
 class DirectDraft(Draft):
-    """Draft which is the object itself: a simulation or a copy of a material, used when
-    it is valid only"""
+    """Draft which is the object itself (a simulation, a copy of a material), used when it is valid only."""
 
     def __init__(self, obj, needed=(), links=()):
-        """Edit the object
+        """Edit the object.
 
         Parameters
         ----------
@@ -128,7 +127,7 @@ class DirectDraft(Draft):
         self.is_edited = False
 
     def set(self, name, value):
-        """Set a value of the draft and of its linked fields"""
+        """Set a value of the draft and of its linked fields."""
         super().set(name, value)
         for link in self.links:
             setattr(self.obj, link, getattr(self.obj, name))

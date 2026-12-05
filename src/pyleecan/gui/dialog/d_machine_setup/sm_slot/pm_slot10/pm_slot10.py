@@ -1,10 +1,12 @@
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.mag_page import KeyPage
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.ui_pm_slot10 import Ui_PMSlot10
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.ui_pm_slot10 import (
+    Ui_PMSlot10,
+)
 from pyleecan.slot.slot_m10 import SlotM10
 
 
 class PMSlot10(Ui_PMSlot10, KeyPage):
-    """Page to set the Slot Magnet Type 10"""
+    """Page to set the Slot Magnet Type 10."""
 
     # Information for Slot combobox
     slot_name = "Rectangular Magnet"

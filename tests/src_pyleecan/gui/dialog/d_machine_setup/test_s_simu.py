@@ -1,15 +1,12 @@
-# -*- coding: utf-8 -*-
 
-import sys
 import os
-from os.path import isdir, isfile, join
-from os import makedirs, listdir
-import pytest
-from numpy import pi
-from numpy.testing import assert_almost_equal
-import mock
+import sys
 from multiprocessing import cpu_count
-import numpy as np
+from os import makedirs
+from os.path import join
+from unittest import mock
+
+import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
@@ -18,19 +15,19 @@ from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.loss.loss_fea import LossFEA
 
 
-class TestSSimu(object):
-    """Test that the widget SSimu behave like it should"""
+class TestSSimu:
+    """Test that the widget SSimu behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
         else:
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Create widget before each test"""
+        """Create widget before each test."""
         self.machine = load_machine("Toyota_Prius")
         self.test_config_dict = {"GUI": {}, "MAIN": {}, "PLOT": {}}
         self.widget = SSimu(
@@ -42,11 +39,11 @@ class TestSSimu(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_set_N0(self):
-        """Check that the Widget allow to update N0"""
+        """Check that the Widget allow to update N0."""
         assert self.widget.lf_N0.value() == 1000
         assert self.widget.simu.input.OP.N0 == 1000
 
@@ -58,7 +55,7 @@ class TestSSimu(object):
         assert self.widget.simu.input.OP.N0 == 4000
 
     def test_set_Id(self):
-        """Check that the Widget allow to update Id"""
+        """Check that the Widget allow to update Id."""
         assert self.widget.lf_I1.value() == 0
         assert self.widget.simu.input.OP.Id_ref == 0
 
@@ -70,7 +67,7 @@ class TestSSimu(object):
         assert self.widget.simu.input.OP.Id_ref == 3.14
 
     def test_set_Iq(self):
-        """Check that the Widget allow to update Iq"""
+        """Check that the Widget allow to update Iq."""
         assert self.widget.lf_I2.value() == 0
         assert self.widget.simu.input.OP.Iq_ref == 0
 
@@ -82,7 +79,7 @@ class TestSSimu(object):
         assert self.widget.simu.input.OP.Iq_ref == 2.5
 
     def test_set_T_mag(self):
-        """Check that the Widget allow to update T_mag"""
+        """Check that the Widget allow to update T_mag."""
         assert self.widget.lf_T_mag.value() == 20
         assert self.widget.simu.mag.T_mag == 20
 
@@ -94,7 +91,7 @@ class TestSSimu(object):
         assert self.widget.simu.mag.T_mag == 25
 
     def test_set_si_Na_tot(self):
-        """Check that the Widget allow to update si_Na_tot"""
+        """Check that the Widget allow to update si_Na_tot."""
         assert self.widget.si_Na_tot.value() == 1680
         assert self.widget.simu.input.Na_tot == 1680
 
@@ -106,7 +103,7 @@ class TestSSimu(object):
         assert self.widget.simu.input.Na_tot == 354
 
     def test_set_si_Nt_tot(self):
-        """Check that the Widget allow to update si_Nt_tot"""
+        """Check that the Widget allow to update si_Nt_tot."""
         assert self.widget.si_Nt_tot.value() == 480
         assert self.widget.simu.input.Nt_tot == 480
 
@@ -118,7 +115,7 @@ class TestSSimu(object):
         assert self.widget.simu.input.Nt_tot == 256
 
     def test_set_kmesh(self):
-        """Check that the Widget allow to update si_Nt_tot"""
+        """Check that the Widget allow to update si_Nt_tot."""
         assert self.widget.lf_Kmesh.value() == 1
         assert self.widget.simu.mag.Kmesh_fineness == 1
 
@@ -130,7 +127,7 @@ class TestSSimu(object):
         assert self.widget.simu.mag.Kmesh_fineness == 2
 
     def test_set_nb_worker(self):
-        """Check that the Widget allow to update nb_worker"""
+        """Check that the Widget allow to update nb_worker."""
         assert self.widget.si_nb_worker.value() == cpu_count()
         assert self.widget.simu.mag.nb_worker == cpu_count()
 
@@ -142,18 +139,18 @@ class TestSSimu(object):
         assert self.widget.simu.mag.nb_worker == cpu_count() // 2
 
     def test_set_Tsta(self):
-        """Check that the Widget allow to update lf_Tsta"""
+        """Check that the Widget allow to update lf_Tsta."""
         assert self.widget.simu.loss is None
 
         self.widget.g_losses_model.setChecked(True)
         assert self.widget.g_losses_model.isChecked()
         assert self.widget.is_mesh_sol.isChecked()
         assert isinstance(self.widget.simu.loss, LossFEA)
-        assert self.widget.simu.mag.is_get_meshsolution == True
+        assert self.widget.simu.mag.is_get_meshsolution
 
         self.widget.g_losses_model.setChecked(False)
         assert not self.widget.g_losses_model.isChecked()
-        assert self.widget.simu.loss == None
+        assert self.widget.simu.loss is None
 
         self.widget.g_losses_model.setChecked(True)
 
@@ -165,17 +162,17 @@ class TestSSimu(object):
         assert self.widget.simu.loss.Tsta == 130
 
     def test_set_Trot(self):
-        """Check that the Widget allow to update lf_Trot"""
+        """Check that the Widget allow to update lf_Trot."""
         assert self.widget.simu.loss is None
         self.widget.g_losses_model.setChecked(True)
         assert self.widget.g_losses_model.isChecked()
         assert self.widget.is_mesh_sol.isChecked()
         assert isinstance(self.widget.simu.loss, LossFEA)
-        assert self.widget.simu.mag.is_get_meshsolution == True
+        assert self.widget.simu.mag.is_get_meshsolution
 
         self.widget.g_losses_model.setChecked(False)
         assert not self.widget.g_losses_model.isChecked()
-        assert self.widget.simu.loss == None
+        assert self.widget.simu.loss is None
 
         self.widget.g_losses_model.setChecked(True)
 
@@ -187,20 +184,20 @@ class TestSSimu(object):
         assert self.widget.simu.loss.Trot == 130
 
     def test_set_save_mesh_solution(self):
-        """Check that the Widget allow to update mesh solution"""
-        assert self.widget.simu.mag.is_get_meshsolution == False
+        """Check that the Widget allow to update mesh solution."""
+        assert not self.widget.simu.mag.is_get_meshsolution
 
         self.widget.is_mesh_sol.setChecked(True)
         assert self.widget.is_mesh_sol.isChecked()
-        assert self.widget.simu.mag.is_get_meshsolution == True
+        assert self.widget.simu.mag.is_get_meshsolution
 
         self.widget.is_mesh_sol.setChecked(False)
         assert not self.widget.is_mesh_sol.isChecked()
-        assert self.widget.simu.mag.is_get_meshsolution == False
+        assert not self.widget.simu.mag.is_get_meshsolution
 
     @pytest.mark.femm
     def test_simu(self, tmp_path):
-        """Check the simu"""
+        """Check the simu."""
         self.widget.si_Nt_tot.clear()  # Clear the field before writing
         QTest.keyClicks(self.widget.si_Nt_tot, "4")
         self.widget.si_Nt_tot.editingFinished.emit()  # To trigger the slot

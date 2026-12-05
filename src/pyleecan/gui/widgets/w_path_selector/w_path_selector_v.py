@@ -1,27 +1,26 @@
+from os.path import isdir, isfile
+
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (
-    QPushButton,
-    QLineEdit,
     QFileDialog,
     QGroupBox,
+    QLineEdit,
+    QPushButton,
     QVBoxLayout,
 )
-from os.path import isfile, isdir
-from PySide6.QtCore import Signal
 
 
 class WPathSelectorV(QGroupBox):
-    """Widget to select the path to a file or a folder (Vertical layout)"""
+    """Widget to select the path to a file or a folder (Vertical layout)."""
 
     pathChanged = Signal()
     """Signal: the path changed, and is correct"""
 
     def __init__(self, parent=None):
-        """Create the widget
+        """Create the widget.
 
         Parameters
         ----------
-        self : WPathSelectorV
-            a WPathSelectorV object
         parent : QWidget
             A reference to the widgets parent
         """
@@ -62,11 +61,11 @@ class WPathSelectorV(QGroupBox):
         self.b_path.clicked.connect(self.select_path)
 
     def get_path(self):
-        """Return the current path"""
+        """Return the current path."""
         return self.le_path.text().replace("\\", "/")
 
     def select_path(self):
-        """Open a popup to select the correct path"""
+        """Open a popup to select the correct path."""
         # Initial folder for the Dialog
         default_path = self.get_path()
         if self.is_file:  # Select a file
@@ -91,7 +90,7 @@ class WPathSelectorV(QGroupBox):
             self.set_obj_path()
 
     def set_obj_path(self):
-        """Update the object with the current path (if correct)"""
+        """Update the object with the current path (if correct)."""
         path = self.get_path().replace("\\", "/")
         if (self.is_file and isfile(path)) or (not self.is_file and isdir(path)):
             if self.obj is not None:
@@ -102,19 +101,13 @@ class WPathSelectorV(QGroupBox):
                 self.pathChanged.emit()
 
     def set_path_txt(self, path):
-        """Set the line edit text"""
+        """Set the line edit text."""
         if path is not None:
             path = path.replace("\\", "/")
         self.le_path.setText(path)
 
     def update_widget(self):
-        """Update the widget to match the value of the properties
-
-        Parameters
-        ----------
-        self : WPathSelectorV
-            a WPathSelectorV object
-        """
+        """Update the widget to match the value of the properties."""
         # Set the correct text for the label
         if self.verbose_name in ["", None]:
             self.verbose_name = self.param_name

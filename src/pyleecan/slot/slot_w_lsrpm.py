@@ -5,13 +5,12 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import ParentMissingError, SLSRPMOutterError
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot import Slot
 from pyleecan.machine.utils.labels import WIND_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -23,7 +22,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -35,143 +35,35 @@ if TYPE_CHECKING:
 
 
 class SlotWLSRPM(Slot):
-    """Open Rectangular or trapezoidal slot with wedge
+    """Open Rectangular or trapezoidal slot with wedge.
 
     Attributes
     ----------
-    W1 : float, unit m, default 0.008, minimum 0
-        Slot bottom side width.
-    W3 : float, unit m, default 0.0116, minimum 0
-        Tooth width
-    H2 : float, unit m, default 0.0148, minimum 0
-        Slot height
-    R1 : float, unit m, default 0.00075, minimum 0
-        Top radius
-    H3 : float, unit m, default 0.001, minimum 0
-        damper winding height
+    W1 : float, default 0.008, minimum 0
+        Slot bottom side width [m]
+    W3 : float, default 0.0116, minimum 0
+        Tooth width [m]
+    H2 : float, default 0.0148, minimum 0
+        Slot height [m]
+    R1 : float, default 0.00075, minimum 0
+        Top radius [m]
+    H3 : float, default 0.001, minimum 0
+        Damper winding height [m]
     """
 
-    W1: float = Field(default=0.008, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom side width."""
-    W3: float = Field(default=0.0116, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
-    H2: float = Field(default=0.0148, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height"""
-    R1: float = Field(default=0.00075, ge=0, json_schema_extra={"unit": "m"})
-    """Top radius"""
-    H3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """damper winding height"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        hsp = np.pi / self.Zs  # Half slot pitch
-
-        # ZXt => Complex coordinate in the tooth ref
-        # ZX => Complex coordinate in the slot ref
-        y1t = self.W1 + self.W3 / 2
-        # Point Zch slot midium high point
-        Zch = Rbo + self.H2
-        # Point Zcl slot midium low point
-        Zcl = Rbo
-
-        # relation bewteen the axis tooth and the axis slot
-        Zcht = Zch * np.exp(1j * hsp)
-        xcht = Zch * np.cos(hsp)
-        ycht = Zch * np.sin(hsp)
-
-        Zclt = Zcl * np.exp(1j * hsp)
-        xclt = Zcl * np.cos(hsp)
-        yclt = Zcl * np.sin(hsp)
-
-        # Line Zch Zcl
-        # y=-(xcht-xclt)/(ycht-yclt)*x+ycht+xcht*(xcht-xclt)/(ycht-yclt)
-
-        # Z4
-        x4t = (
-            (self.W1 + self.W3 / 2 - ycht - xcht * (xcht - xclt) / (ycht - yclt))
-            * -(ycht - yclt)
-            / (xcht - xclt)
-        )
-        y4t = (
-            -(xcht - xclt) / (ycht - yclt) * x4t
-            + ycht
-            + xcht * (xcht - xclt) / (ycht - yclt)
-        )
-        Z4t = x4t + 1j * y4t
-        Z4 = Z4t * np.exp(-1j * hsp)
-        # Z3
-        x3t = x4t
-        y3t = y4t - self.W1 + self.R1
-        Z3t = x3t + 1j * y3t
-        Z3 = Z3t * np.exp(-1j * hsp)
-        # Z2
-        x2t = x3t - self.R1
-        y2t = self.W3 / 2
-        Z2t = x2t + 1j * y2t
-        Z2 = Z2t * np.exp(-1j * hsp)
-        # Z1
-        y1t = self.W3 / 2
-        x1t = np.sqrt((Rbo) ** 2 - (y1t) ** 2)
-        Z1t = x1t + 1j * y1t
-        Z1 = Z1t * np.exp(-1j * hsp)
-
-        # Z9 damper winding point
-
-        x9t = x1t + self.H3
-        y9t = self.W3 / 2
-        Z9t = x9t + 1j * y9t
-        Z9 = Z9t * np.exp(-1j * hsp)
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z4.conjugate()
-        point_dict["Z6"] = Z3.conjugate()
-        point_dict["Z7"] = Z2.conjugate()
-        point_dict["Z8"] = Z1.conjugate()
-        point_dict["Z9"] = Z9
-        point_dict["Z10"] = Z9.conjugate()
-        point_dict["Zcl"] = Rbo
-        point_dict["Zcm"] = Rbo + self.H3
-        point_dict["Zch"] = Rbo + self.H2
-        point_dict["Zmid"] = (point_dict["Zcl"] + point_dict["Zch"]) / 2.0
-        # Zc1
-        xc1 = Z2.real
-        yc1 = Z3.imag
-        Zc1 = (xc1 + 1j * yc1).conjugate()
-
-        point_dict["Zc1"] = Zc1
-
-        return point_dict
+    W1: float = Field(default=0.008, ge=0)
+    W3: float = Field(default=0.0116, ge=0)
+    H2: float = Field(default=0.0148, ge=0)
+    R1: float = Field(default=0.00075, ge=0)
+    H3: float = Field(default=0.001, ge=0)
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         lam : Lamination
             Lamination holding the slot
 
@@ -182,8 +74,6 @@ class SlotWLSRPM(Slot):
 
         """
 
-        Rbo = self.get_Rbo(lam=lam)
-
         point_dict = self._comp_point_coordinate(lam=lam)
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
@@ -193,8 +83,6 @@ class SlotWLSRPM(Slot):
         Z6 = point_dict["Z6"]
         Z7 = point_dict["Z7"]
         Z8 = point_dict["Z8"]
-        Z9 = point_dict["Z9"]
-        Z10 = point_dict["Z10"]
 
         # Creation of curve
         curve_list = []
@@ -223,12 +111,10 @@ class SlotWLSRPM(Slot):
         *,
         lam: Lamination,
     ):
-        """Split the slot active area in several zone
+        """Split the slot active area in several zone.
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         Nrad : int
             Number of radial layer
         Ntan : int
@@ -399,34 +285,26 @@ class SlotWLSRPM(Slot):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotW16 object is correct
+        """Check that the SlotW16 object is correct.
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         lam : Lamination, optional
             Lamination holding the slot
 
         Returns
         -------
         None
-
-        Raises
-        -------
-
         """
 
         if not self.is_outwards(lam=lam):
             raise SLSRPMOutterError("Slot Type LSRPM can’t be used on inner lamination")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
-        self : SlotWLSRPM：
-            A SlotWLSRPM： object
         lam : Lamination
             Lamination holding the slot
 
@@ -441,12 +319,10 @@ class SlotWLSRPM(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -462,12 +338,7 @@ class SlotWLSRPM(Slot):
         return self.H2
 
     def comp_height_damper(self) -> float:
-        """Compute the height of the damper winding area
-
-        Parameters
-        ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
+        """Compute the height of the damper winding area.
 
         Returns
         -------
@@ -479,12 +350,7 @@ class SlotWLSRPM(Slot):
         return self.H3
 
     def comp_height_wind(self) -> float:
-        """Compute the height of the winding area
-
-        Parameters
-        ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
+        """Compute the height of the winding area.
 
         Returns
         -------
@@ -503,12 +369,10 @@ class SlotWLSRPM(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -568,12 +432,10 @@ class SlotWLSRPM(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : SlotWLSRPM
-            A SlotWLSRPM object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -647,9 +509,9 @@ class SlotWLSRPM(Slot):
             )  # center slot on Ox axis
             point_dict = self._comp_point_coordinate(lam=lam)
             if self.is_outwards(lam=lam):
-                sign = 1
+                pass
             else:
-                sign = -1
+                pass
             sp = 2 * np.pi / self.Zs  # Slot pitch
             # Adding point label
             if is_add_point_label:
@@ -783,7 +645,7 @@ class SlotWLSRPM(Slot):
             Rint = min(point_dict["Z2"].real, point_dict["Z1"].real)
             Rext = max(point_dict["Z2"].real, point_dict["Z1"].real)
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Rint, Rext)
             ax.set_ylim(-W * 0.9, W * 0.7)
             manager = plt.get_current_fig_manager()
@@ -800,5 +662,102 @@ class SlotWLSRPM(Slot):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        hsp = np.pi / self.Zs  # Half slot pitch
+
+        # ZXt => Complex coordinate in the tooth ref
+        # ZX => Complex coordinate in the slot ref
+        y1t = self.W1 + self.W3 / 2
+        # Point Zch slot midium high point
+        Zch = Rbo + self.H2
+        # Point Zcl slot midium low point
+        Zcl = Rbo
+
+        # relation bewteen the axis tooth and the axis slot
+        xcht = Zch * np.cos(hsp)
+        ycht = Zch * np.sin(hsp)
+
+        xclt = Zcl * np.cos(hsp)
+        yclt = Zcl * np.sin(hsp)
+
+        # Line Zch Zcl
+        # y=-(xcht-xclt)/(ycht-yclt)*x+ycht+xcht*(xcht-xclt)/(ycht-yclt)
+
+        # Z4
+        x4t = (
+            (self.W1 + self.W3 / 2 - ycht - xcht * (xcht - xclt) / (ycht - yclt))
+            * -(ycht - yclt)
+            / (xcht - xclt)
+        )
+        y4t = (
+            -(xcht - xclt) / (ycht - yclt) * x4t
+            + ycht
+            + xcht * (xcht - xclt) / (ycht - yclt)
+        )
+        Z4t = x4t + 1j * y4t
+        Z4 = Z4t * np.exp(-1j * hsp)
+        # Z3
+        x3t = x4t
+        y3t = y4t - self.W1 + self.R1
+        Z3t = x3t + 1j * y3t
+        Z3 = Z3t * np.exp(-1j * hsp)
+        # Z2
+        x2t = x3t - self.R1
+        y2t = self.W3 / 2
+        Z2t = x2t + 1j * y2t
+        Z2 = Z2t * np.exp(-1j * hsp)
+        # Z1
+        y1t = self.W3 / 2
+        x1t = np.sqrt((Rbo) ** 2 - (y1t) ** 2)
+        Z1t = x1t + 1j * y1t
+        Z1 = Z1t * np.exp(-1j * hsp)
+
+        # Z9 damper winding point
+
+        x9t = x1t + self.H3
+        y9t = self.W3 / 2
+        Z9t = x9t + 1j * y9t
+        Z9 = Z9t * np.exp(-1j * hsp)
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z4.conjugate()
+        point_dict["Z6"] = Z3.conjugate()
+        point_dict["Z7"] = Z2.conjugate()
+        point_dict["Z8"] = Z1.conjugate()
+        point_dict["Z9"] = Z9
+        point_dict["Z10"] = Z9.conjugate()
+        point_dict["Zcl"] = Rbo
+        point_dict["Zcm"] = Rbo + self.H3
+        point_dict["Zch"] = Rbo + self.H2
+        point_dict["Zmid"] = (point_dict["Zcl"] + point_dict["Zch"]) / 2.0
+        # Zc1
+        xc1 = Z2.real
+        yc1 = Z3.imag
+        Zc1 = (xc1 + 1j * yc1).conjugate()
+
+        point_dict["Zc1"] = Zc1
+
+        return point_dict

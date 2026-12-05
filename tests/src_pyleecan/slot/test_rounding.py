@@ -13,7 +13,7 @@ from pyleecan.slot.slot_w16 import SlotW16
 
 @pytest.mark.parametrize("Rext", np.linspace(0.1, 0.3, 60))
 def test_slot_w16(Rext):
-    """Fillet tangent to the circle of the isthmus"""
+    """Fillet tangent to the circle of the isthmus."""
     lam = LamSlot(is_internal=True, Rext=Rext)
     R1 = 5e-3
     lam.slot = SlotW16(Zs=24, W0=0.1, W3=10e-3, H0=5e-3, H2=30e-3, R1=R1)
@@ -24,7 +24,7 @@ def test_slot_w16(Rext):
 
 @pytest.mark.parametrize("Rext", np.linspace(0.0802, 0.0806, 60))
 def test_hole_m50_without_H4(Rext):
-    """Same radius for Z1 and Z11"""
+    """Same radius for Z1 and Z11."""
     lam = LamHole(Rint=0.03, Rext=Rext, is_internal=True, is_stator=False)
     lam.hole = [
         HoleM50(

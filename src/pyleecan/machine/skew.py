@@ -1,14 +1,16 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Callable
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.definitions import dict_2D
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -22,7 +24,7 @@ TYPE_SKEW_LIST = ["linear", "vshape", "zig-zag", "user-defined", "function"]
 
 
 class Skew(PyleecanModel):
-    """Class for the skew (rotor or stator)
+    """Class for the skew (rotor or stator).
 
     Attributes
     ----------
@@ -34,44 +36,30 @@ class Skew(PyleecanModel):
         True to define skew as steps
     function : function or None, default None
         Function which describes skew pattern
-    angle_list : list or None, unit rad, default None
-        List of skew angles
-    z_list : list or None, unit m, default None
-        List of z axis positions for which skew angles are given
+    angle_list : list or None, default None
+        List of skew angles [rad]
+    z_list : list or None, default None
+        List of z axis positions for which skew angles are given [m]
     Nstep : int or None, default None, minimum 2
         Number of steps if step skew
-    angle_overall : float or None, unit rad, default None, minimum 0
-        Overall skewing angle
+    angle_overall : float or None, default None, minimum 0
+        Overall skewing angle [rad]
     """
 
     type_skew: str | None = None
-    """Type of skew ("linear", "vshape", "function", "user-defined")"""
     rate: float = 1
-    """Skew rate expressed in terms of slot pitch (stator slot pitch for SCIM, rotor slot pitch for PMSM)"""
     is_step: bool = True
-    """True to define skew as steps"""
     function: Callable[..., Any] | None = None
-    """Function which describes skew pattern"""
-    angle_list: list[Any] | None = Field(
-        default=None, json_schema_extra={"unit": "rad"}
-    )
-    """List of skew angles"""
-    z_list: list[Any] | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """List of z axis positions for which skew angles are given"""
+    angle_list: list[Any] | None = None
+    z_list: list[Any] | None = None
     Nstep: int | None = Field(default=None, ge=2)
-    """Number of steps if step skew"""
-    angle_overall: float | None = Field(
-        default=None, ge=0, json_schema_extra={"unit": "rad"}
-    )
-    """Overall skewing angle"""
+    angle_overall: float | None = Field(default=None, ge=0)
 
     def comp_angle(self, *, lam: Lamination, machine: Machine) -> tuple[list, list]:
-        """Compute skew angles and positions, stored in angle_list and z_list
+        """Compute skew angles and positions, stored in angle_list and z_list.
 
         Parameters
         ----------
-        self : Skew
-            a Skew object
         lam : Lamination
             Lamination holding the skew
         machine : Machine
@@ -118,7 +106,7 @@ class Skew(PyleecanModel):
             rate = angle_overall / sp
 
         elif abs(angle_overall - rate * sp) > 1e-4:
-            raise Exception(
+            raise ValueError(
                 "Input skew rate and angle_overall does not fulfill constraint: angle_overall=rate*slot_pitch"
             )
 
@@ -126,7 +114,7 @@ class Skew(PyleecanModel):
         if is_step:
             if type_skew in TYPE_SKEW_LIST and type_skew != "user-defined":
                 if Nstep is None or Nstep < 2:
-                    raise Exception(
+                    raise ValueError(
                         "Number of steps= "
                         + str(Nstep)
                         + " must be defined and > 1 for stepped skew of type: "
@@ -157,23 +145,23 @@ class Skew(PyleecanModel):
 
                 elif type_skew == "function":
                     if self.function is None:
-                        raise Exception(
+                        raise FieldMissingError(
                             "Function must be defined if type_skew == function"
                         )
                     try:
                         angle_list = self.function(np.array(z_list))
-                    except Exception:
-                        raise Exception("Error in skew function definition")
+                    except Exception as error:
+                        raise ValueError("Error in skew function definition") from error
 
                 else:
-                    raise Exception("Unknown stepped-skew type: " + str(type_skew))
+                    raise ValueError("Unknown stepped-skew type: " + str(type_skew))
 
                 # Put average skew angle to zero
                 angle_list = list(np.array(angle_list) - np.mean(angle_list))
 
             elif type_skew == "user-defined":
                 if angle_list is None:
-                    raise Exception(
+                    raise FieldMissingError(
                         "angle_list not provided for user-defined stepped skew"
                     )
 
@@ -185,22 +173,22 @@ class Skew(PyleecanModel):
 
                 else:
                     if len(angle_list) != len(z_list) - 1:
-                        raise Exception(
+                        raise ValueError(
                             "angle_list must have one element less than z_list for user-defined stepped skew"
                         )
 
                     if z_list[0] != -0.5:
-                        raise Exception(
+                        raise ValueError(
                             "First coordinate in z_list must be -0.5 (x L) for user-defined stepped skew"
                         )
 
                     if 0.5 in z_list:
-                        raise Exception(
+                        raise ValueError(
                             "0.5 (x L) must not be in z_list for user-defined stepped skew"
                         )
 
             else:
-                raise Exception("Unknown stepped-skew type: " + str(self.type_skew))
+                raise ValueError("Unknown stepped-skew type: " + str(self.type_skew))
 
         else:
             if type_skew == "linear":
@@ -209,7 +197,7 @@ class Skew(PyleecanModel):
                 angle_list = [z * angle_overall for z in z_list]
 
             else:
-                raise Exception("Only linear skew is available for continuous skew")
+                raise ValueError("Only linear skew is available for continuous skew")
 
         # Store z_list in absolute value
         z_list = [z * L for z in z_list]
@@ -228,12 +216,10 @@ class Skew(PyleecanModel):
         lam: Lamination | None = None,
         machine: Machine | None = None,
     ) -> tuple[list, list]:
-        """Compute skew pattern by duplicating points in case of stepped skew
+        """Compute skew pattern by duplicating points in case of stepped skew.
 
         Parameters
         ----------
-        self : Skew
-            a Skew object
         is_reverse_z : bool
             True to reverse slice position
         is_reverse_angle : bool
@@ -301,12 +287,10 @@ class Skew(PyleecanModel):
         lam: Lamination | None = None,
         machine: Machine | None = None,
     ) -> None:
-        """Plots skew angle
+        """Plots skew angle.
 
         Parameters
         ----------
-        self : Skew
-            a Skew object
         fig : Figure, optional
             Existing figure to use (None to create a new one)
         ax : Axes, optional

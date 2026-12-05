@@ -1,30 +1,35 @@
 from os.path import join
 
+import matplotlib.pyplot as plt
+import pytest
+from numpy import (
+    abs as np_abs,
+)
+from numpy import (
+    angle as np_angle,
+)
 from numpy import (
     array,
+    cos,
     linspace,
     pi,
     sqrt,
-    cos,
     zeros,
-    abs as np_abs,
-    angle as np_angle,
 )
 from numpy.testing import assert_array_almost_equal
-import matplotlib.pyplot as plt
+
 from pyleecan import load_machine
+from pyleecan._core.errors import InputError
+from pyleecan.definitions import dict_2D
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.output.output import Output
-from pyleecan.simulation.simulation import Simulation
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.definitions import dict_2D
 from pyleecan.simulation.input import CURRENT_DIR_REF, ROT_DIR_REF
-from pyleecan._core.errors import InputError
-import pytest
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simulation import Simulation
 
 Toyota_Prius = load_machine("Toyota_Prius")
 InputCurrent_Error_test = list()
@@ -37,11 +42,11 @@ angle = ImportGenVectLin(start=0, stop=2 * pi, num=1024)
 I_1 = ImportMatrixVal(value=zeros((100, 3)))
 I_2 = ImportMatrixVal(value=zeros((100, 2)))
 I_3 = ImportMatrixVal(value=zeros((2, 100)))
-I_4 = ImportMatrixVal(value=zeros((100)))
+I_4 = ImportMatrixVal(value=zeros(100))
 
 angle_rotor_wrong = ImportMatrixVal(value=zeros((10, 2)))
-angle_rotor_wrong2 = ImportMatrixVal(value=zeros((102)))
-angle_rotor = ImportMatrixVal(value=zeros((100)))
+angle_rotor_wrong2 = ImportMatrixVal(value=zeros(102))
+angle_rotor = ImportMatrixVal(value=zeros(100))
 
 # Quick fix added by Cedric 30/07/20 Nr -> N0
 N0_wrong = 1
@@ -145,12 +150,12 @@ idq_test.append({"Id": 0, "Iq": 2})
 idq_test.append({"Id": sqrt(2), "Iq": sqrt(2)})
 
 
-class Test_InCurrent_meth(object):
-    """unittest for InputCurrent object methods"""
+class Test_InCurrent_meth:
+    """Unittest for InputCurrent object methods."""
 
     @pytest.mark.parametrize("test_dict", InputCurrent_Error_test)
     def test_InputCurrent_Error_test(self, test_dict):
-        """Check that the input current raises the correct errors"""
+        """Check that the input current raises the correct errors."""
         output = Output(simu=test_dict["test_obj"])
         with pytest.raises(InputError) as context:
             output.simu.input.gen_input(output=output, simu=output.simu)
@@ -158,7 +163,7 @@ class Test_InCurrent_meth(object):
 
     @pytest.mark.parametrize("test_dict", idq_test)
     def test_InputCurrent_DQ(self, test_dict, tmp_path):
-        """Enforce Id/Iq, check Is then enforce Is, check Id/Iq"""
+        """Enforce Id/Iq, check Is then enforce Is, check Id/Iq."""
         test_obj = Simulation(machine=Toyota_Prius)
         output = Output(simu=test_obj)
         Nt_tot = 70
@@ -294,7 +299,7 @@ class Test_InCurrent_meth(object):
 
 
 def test_input_without_operating_point():
-    """InputCurrent.OP is optional: the methods needing it say so"""
+    """InputCurrent.OP is optional: the methods needing it say so."""
     import pytest
 
     from pyleecan._core.errors import InputError
@@ -304,3 +309,13 @@ def test_input_without_operating_point():
         InputCurrent().set_Id_Iq(I0=10, Phi0=0)
     with pytest.raises(InputError, match="InputCurrent.OP is not set"):
         InputCurrent().comp_axis_time(p=4)
+
+
+def test_comp_axis_time_one_sample_per_period():
+    """8 time steps on 4 antiperiods (fidelity "fast"): one sample, the full axis rebuilt."""
+    input = InputCurrent(OP=OPdq(N0=1000), Nt_tot=8)
+    Time = input.comp_axis_time(p=4, per_t=4, is_antiper_t=True)
+    assert Time.get_values(is_smallestperiod=True).size == 1
+    full = input.comp_axis_time(p=4).get_values()
+    assert full.size == 8
+    assert_array_almost_equal(Time.get_values(), full)

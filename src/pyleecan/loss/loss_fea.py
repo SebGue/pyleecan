@@ -3,18 +3,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.loss.loss import Loss
-from pyleecan.loss.loss_model_bertotti import LossModelBertotti
-from pyleecan.loss.loss_model_joule import LossModelJoule
-from pyleecan.loss.loss_model_magnet import LossModelMagnet
-from pyleecan.loss.loss_model_proximity import LossModelProximity
-from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
-from pyleecan.loss.loss_model_windage_pyrhonen import (
-    LossModelWindagePyrhonen,
+from pyleecan.loss.utils.axes import comp_loss_axes
+from pyleecan.loss.utils.models import (
+    get_loss_models_elec,
+    get_loss_models_mag,
+    get_loss_models_mech,
 )
 from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.scidatatool.data_1d import Data1D
@@ -27,24 +24,24 @@ if TYPE_CHECKING:
 
 
 class LossFEA(Loss):
-    """Simplified loss module, with predefined loss models for a quick setup
+    """Simplified loss module, with predefined loss models for a quick setup.
 
     Attributes
     ----------
-    k_ed_enforced : float or None, unit W/(m3*T2*Hz2), default None
-        User-defined eddy-current loss coefficient to enforce in Bertotti and Steinmetz iron loss model
-    k_hy_enforced : float or None, unit W/(m3*T2*Hz), default None
-        User-defined hysteresis loss coefficient to enforce in Bertotti and Steinmetz iron loss model
-    k_p_enforced : float or None, unit W/(m3*T2*Hz2), default None
-        User-defined proximity loss coefficient to enforce in proximity loss model
+    k_ed_enforced : float or None, default None
+        User-defined eddy-current loss coefficient to enforce in Bertotti and Steinmetz iron loss model [W/(m3*T2*Hz2)]
+    k_hy_enforced : float or None, default None
+        User-defined hysteresis loss coefficient to enforce in Bertotti and Steinmetz iron loss model [W/(m3*T2*Hz)]
+    k_p_enforced : float or None, default None
+        User-defined proximity loss coefficient to enforce in proximity loss model [W/(m3*T2*Hz2)]
     type_skin_effect : int, default 1
         Skin effect for resistance calculation (0 to ignore skin effect, 1 to consider it)
     type_loss_model_core : str, default "Steinmetz"
         Loss model for iron cores : "Bertotti" or "Steinmetz"
     is_stacking_factor : bool, default True
         True to consider lamination stacking factor when calculating core losses
-    k_ex_enforced : float or None, unit W/(m3*T2*Hz2), default None
-        User-defined hysteresis loss coefficient to enforce in Bertotti iron loss model
+    k_ex_enforced : float or None, default None
+        User-defined hysteresis loss coefficient to enforce in Bertotti iron loss model [W/(m3*T2*Hz2)]
     alpha_B_enforced : float or None, default None
         User-defined hysteresis loss exponent for flux density to enforce for in Bertotti and Steinmetz model
     is_calc_windage_loss : bool, default False
@@ -55,46 +52,25 @@ class LossFEA(Loss):
         False to calculate average losses in frequency domain, True to calculate dynamic losses over time (not validated yet)
     """
 
-    k_ed_enforced: float | None = Field(
-        default=None, json_schema_extra={"unit": "W/(m3*T2*Hz2)"}
-    )
-    """User-defined eddy-current loss coefficient to enforce in Bertotti and Steinmetz iron loss model"""
-    k_hy_enforced: float | None = Field(
-        default=None, json_schema_extra={"unit": "W/(m3*T2*Hz)"}
-    )
-    """User-defined hysteresis loss coefficient to enforce in Bertotti and Steinmetz iron loss model"""
-    k_p_enforced: float | None = Field(
-        default=None, json_schema_extra={"unit": "W/(m3*T2*Hz2)"}
-    )
-    """User-defined proximity loss coefficient to enforce in proximity loss model"""
+    k_ed_enforced: float | None = None
+    k_hy_enforced: float | None = None
+    k_p_enforced: float | None = None
     type_skin_effect: int = 1
-    """Skin effect for resistance calculation (0 to ignore skin effect, 1 to consider it)"""
     type_loss_model_core: str = "Steinmetz"
-    '''Loss model for iron cores : "Bertotti" or "Steinmetz"'''
     is_stacking_factor: bool = True
-    """True to consider lamination stacking factor when calculating core losses"""
-    k_ex_enforced: float | None = Field(
-        default=None, json_schema_extra={"unit": "W/(m3*T2*Hz2)"}
-    )
-    """User-defined hysteresis loss coefficient to enforce in Bertotti iron loss model"""
+    k_ex_enforced: float | None = None
     alpha_B_enforced: float | None = None
-    """User-defined hysteresis loss exponent for flux density to enforce for in Bertotti and Steinmetz model"""
     is_calc_windage_loss: bool = False
-    """True to calculate windage losses in the airgap"""
     alpha_f_enforced: float | None = None
-    """User-defined hysteresis loss exponent for frequency to enforce for in Steinmetz model"""
     is_dynamic: bool = False
-    """False to calculate average losses in frequency domain, True to calculate dynamic losses over time (not validated yet)"""
 
     def comp_axes(  # ty: ignore[invalid-method-override]
         self, output: Output
     ) -> tuple[dict[str, Data], bool]:
-        """Compute the axes required in Loss module
+        """Compute the axes required in Loss module.
 
         Parameters
         ----------
-        self : LossFEA
-            a LossFEA object
         output : Output
             an Output object (to update)
 
@@ -106,80 +82,24 @@ class LossFEA(Loss):
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
         """
 
-        # Load axes dict from Outmag
         axes_dict_mag = output.mag.axes_dict
         if axes_dict_mag is None:
             raise FieldMissingError(
                 "OutMag.axes_dict is None: the magnetic axes are not computed"
             )
-
-        # Load Time axes depending on stator and rotor periodicities
-        # Check if Magnetic mesh data is calculated in rotor and stator frames with different time periodicities
-        if "time_S" in axes_dict_mag and "time_R" in axes_dict_mag:
-            Time_S = axes_dict_mag["time_S"].model_copy(deep=True)
-            Time_R = axes_dict_mag["time_R"].model_copy(deep=True)
-
-            if "antiperiod" in Time_S.symmetries:
-                # There is no anti-periodicity for losses calculation since there is a constant value
-                Time_S.symmetries = {"period": Time_S.symmetries["antiperiod"]}
-
-            assert "antiperiod" not in Time_R.symmetries
-
-            # Compare time period length between stator frame and rotor frame
-            time_val_S = Time_S.get_values(is_oneperiod=True)
-            time_val_R = Time_R.get_values(is_oneperiod=True)
-
-            if time_val_S[-1] == time_val_R[-1]:
-                # Same period value for both stator and rotor frames, no need to mirror any loss values
-                is_mirror = False
-                Time = Time_S  # Time_S and Time_R are the same
-            elif time_val_S[-1] > time_val_R[-1]:
-                # Stator period is longer, rotor loss values has to mirrored
-                if "period" in Time_S.symmetries:
-                    per_t = int(Time_S.symmetries["period"])
-                else:
-                    per_t = 1
-                Time = Time_S.get_axis_periodic(Nper=per_t, is_aper=False)
-                is_mirror = True
-            else:
-                # Rotor period is longer, stator loss values has to mirrored
-                if "period" in Time_R.symmetries:
-                    per_t = int(Time_R.symmetries["period"])
-                else:
-                    per_t = 1
-                Time = Time_R.get_axis_periodic(Nper=per_t, is_aper=False)
-                is_mirror = True
-
-        else:
-            # Same time periodicity for both stator and rotor frames
-            Time = axes_dict_mag["time"].model_copy(deep=True)
-            is_mirror = False
-
-        # Store time axes in axes_dict for time calculation
-        axes_dict = {"time": Time}
-
-        # Store frequency axis in axes_dict for frequency calculation (only average loss value is calculated by frequency model)
-        axes_dict["freqs"] = Data1D(
-            name="freqs",
-            unit="Hz",
-            values=np.array([0.0]),
-            normalizations=dict(Time.normalizations or {}),
-        )
-
-        # Add element indices axis for mesh calculation and plotting
+        # Time and frequency axes, as the losses of the magnetic model (Magnetics.comp_axes)
+        axes_dict, is_mirror = comp_loss_axes(axes_dict_mag)
+        # Element indices axis for mesh calculation and plotting
         axes_dict["indice_element"] = axes_dict_mag["indice_element"].model_copy(
             deep=True
         )
-
         return axes_dict, is_mirror
 
     def run(self, *, output: Output) -> None:
-        """Run the LossFEA module
+        """Run the LossFEA module.
 
         Parameters
         ----------
-        self : LossFEA
-            A LossFEA object
         output : Output
             Output of the simulation
         """
@@ -209,75 +129,49 @@ class LossFEA(Loss):
 
         axes_dict, is_mirror = self.comp_axes(output)
 
-        # Get mesh groups names
-        list_group = list(output.mag.meshsolution.group)
-
         # Define all relevant loss models
-        self.model_dict = {}
-        if "stator core" in list_group:
-            if self.type_loss_model_core == "Bertotti":
-                self.model_dict["stator core"] = LossModelBertotti(
-                    group="stator core",
-                    k_hy=self.k_hy_enforced,
-                    k_ed=self.k_ed_enforced,
-                    k_ex=self.k_ex_enforced,
-                    alpha_B=self.alpha_B_enforced,
-                    is_stacking_factor=self.is_stacking_factor,
-                )
-            elif self.type_loss_model_core == "Steinmetz":
-                self.model_dict["stator core"] = LossModelSteinmetz(
-                    group="stator core",
-                    k_hy=self.k_hy_enforced,
-                    k_ed=self.k_ed_enforced,
-                    alpha_f=self.alpha_f_enforced,
-                    alpha_B=self.alpha_B_enforced,
-                    is_stacking_factor=self.is_stacking_factor,
-                )
-
-        if "stator winding" in list_group:
-            self.model_dict["stator joule"] = LossModelJoule(
-                group="stator winding", type_skin_effect=self.type_skin_effect
-            )
-            self.model_dict["stator proximity"] = LossModelProximity(
-                group="stator winding", k_p=self.k_p_enforced
-            )
-
-        if "rotor core" in list_group:
-            if self.type_loss_model_core == "Bertotti":
-                self.model_dict["rotor core"] = LossModelBertotti(
-                    group="rotor core",
-                    k_hy=self.k_hy_enforced,
-                    k_ed=self.k_ed_enforced,
-                    k_ex=self.k_ex_enforced,
-                    alpha_B=self.alpha_B_enforced,
-                    is_stacking_factor=self.is_stacking_factor,
-                )
-            elif self.type_loss_model_core == "Steinmetz":
-                self.model_dict["rotor core"] = LossModelSteinmetz(
-                    group="rotor core",
-                    k_hy=self.k_hy_enforced,
-                    k_ed=self.k_ed_enforced,
-                    alpha_f=self.alpha_f_enforced,
-                    alpha_B=self.alpha_B_enforced,
-                    is_stacking_factor=self.is_stacking_factor,
-                )
-
-        if "rotor magnets" in list_group:
-            self.model_dict["rotor magnets"] = LossModelMagnet(group="rotor magnets")
-
-        if self.is_calc_windage_loss and "airgap" in list_group:
-            self.model_dict["airgap windage"] = LossModelWindagePyrhonen(group="airgap")
+        # The models of the electrical, magnetic and mechanical models, in the order of the names of the overall
+        # losses ("stator core + stator joule + ..."); the windage losses named "airgap windage"
+        groups = list(output.mag.meshsolution.group)
+        models = get_loss_models_elec(groups, type_skin_effect=self.type_skin_effect)
+        models |= get_loss_models_mag(
+            groups,
+            type_loss_model_core=self.type_loss_model_core,
+            is_stacking_factor=self.is_stacking_factor,
+            k_hy=self.k_hy_enforced,
+            k_ed=self.k_ed_enforced,
+            k_ex=self.k_ex_enforced,
+            alpha_B=self.alpha_B_enforced,
+            alpha_f=self.alpha_f_enforced,
+            k_p=self.k_p_enforced,
+        )
+        if self.is_calc_windage_loss:
+            for model in get_loss_models_mech(groups).values():
+                models["airgap windage"] = model
+        order = [
+            "stator core",
+            "stator joule",
+            "stator proximity",
+            "rotor core",
+            "rotor magnets",
+            "airgap windage",
+        ]
+        self.model_dict = {name: models[name] for name in order if name in models}
 
         loss_dict = {}
         group_all, name_all = "", ""
         for group_name, model in self.model_dict.items():
             if self.is_dynamic:
                 loss_density, loss_val_dict = model.comp_loss_time(
-                    axes_dict, is_mirror=is_mirror, loss=self, output=output
+                    axes_dict,
+                    is_mirror=is_mirror,
+                    Tsta=self.Tsta,
+                    Trot=self.Trot,
+                    output=output,
                 )
             else:
                 loss_density, loss_val_dict, freqs = model.comp_loss_freq(
-                    loss=self, output=output
+                    Tsta=self.Tsta, Trot=self.Trot, output=output
                 )
 
             loss_mean = 0
@@ -325,7 +219,7 @@ class LossFEA(Loss):
                     values=np.hstack(list_loss_val),
                     axes=[Freqs, Ax_losses],
                 )
-            if model.coeff_dict is None:
+            if not model.coeff_dict:
                 raise FieldMissingError(
                     f"The loss model {group_name!r} computed no coefficients (coeff_dict)"
                 )
@@ -364,9 +258,9 @@ class LossFEA(Loss):
         # Add overall OutLossModel by adding all losses sources
         coeff_dict_all = {}
         for group_name, model in loss_dict.items():
-            if model.coeff_dict is None:
+            if not model.coeff_dict:
                 raise FieldMissingError(
-                    f"OutLossModel.coeff_dict is None: the loss model {group_name!r} has no coefficients"
+                    f"OutLossModel.coeff_dict is empty: the loss model {group_name!r} has no coefficients"
                 )
             for key, value in model.coeff_dict.items():
                 if key in coeff_dict_all:

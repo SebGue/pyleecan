@@ -1,17 +1,16 @@
-from pyleecan._core.incomplete import incomplete_object
 import pytest
 
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.slot.slot_w11 import SlotW11
 
 
-class TestComplexRulePolePairNumber(object):
+class TestComplexRulePolePairNumber:
     @staticmethod
     def setup_class(cls):
         # other_dict of Motror-CAD converter
@@ -22,7 +21,7 @@ class TestComplexRulePolePairNumber(object):
         }
 
     def test_set_pole_pair_number_SPMSM(self):
-        """test rule complex"""
+        """Test rule complex."""
 
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
@@ -44,7 +43,7 @@ class TestComplexRulePolePairNumber(object):
         assert pole_number == pytest.approx(expected_value), msg
 
     def test_set_pole_pair_number_IPMSM(self):
-        """test rule complex"""
+        """Test rule complex."""
 
         machine = MachineIPMSM()
         machine.stator = LamSlotWind()

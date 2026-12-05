@@ -3,13 +3,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
-    from pyleecan.loss.loss import Loss
     from pyleecan.mesh.mesh_solution import MeshSolution
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data import Data
@@ -17,26 +15,23 @@ if TYPE_CHECKING:
 
 
 class LossModelProximity(LossModel):
-    """Proximity Loss Model Class
+    """Proximity Loss Model Class.
 
     Attributes
     ----------
-    k_p : float or None, unit W/kg, default None
-        Proximity loss coefficient
+    k_p : float or None, default None
+        Proximity loss coefficient [W/kg]
     """
 
-    k_p: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Proximity loss coefficient"""
+    k_p: float | None = None
 
-    def comp_coeff(self, *, loss: Loss, simu: Simulation) -> float:
-        """Compute the Proximity loss coefficient [W/kg]
+    def comp_coeff(self, *, Tsta: float, simu: Simulation) -> float:
+        """Compute the Proximity loss coefficient [W/kg].
 
         Parameters
         ----------
-        self : LossModelProximity
-            a LossModelProximity object
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
         simu : Simulation
             Simulation of the loss model
 
@@ -45,7 +40,7 @@ class LossModelProximity(LossModel):
         k_p : float
             Proximity loss coefficient [W/kg]
         """
-        T_op = loss.Tsta
+        T_op = Tsta
         winding = simu.machine.stator.winding
         sigma = winding.conductor.cond_mat.elec.get_conductivity(T_op=T_op)
         d = winding.conductor.Wwire
@@ -56,20 +51,27 @@ class LossModelProximity(LossModel):
         return self.k_p
 
     def comp_loss(
-        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
+        self,
+        meshsol: MeshSolution | None = None,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Calculate proximity loss density assuming it is given by:
+        """Calculate proximity loss density.
+
+        The loss density is given by:
 
             P = k_p * f^2 * B^2
 
         Parameters
         ----------
-        self: LossModelProximity
-            a LossModelProximity object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -102,17 +104,17 @@ class LossModelProximity(LossModel):
         # Compute the Proximity loss coefficient (if not enforced)
         k_p = self.k_p
         if k_p is None:
-            k_p = self.comp_coeff(loss=loss, simu=output.simu)
+            k_p = self.comp_coeff(Tsta=Tsta, simu=output.simu)
 
         # Get fundamental frequency
         felec = OP.get_felec()
 
         if output.mag is None:
-            raise Exception("Cannot calculate core losses if OutMag is None")
+            raise FieldMissingError("Cannot calculate core losses if OutMag is None")
 
         if meshsol is None:
             if output.mag.meshsolution is None:
-                raise Exception(
+                raise FieldMissingError(
                     "Cannot calculate core losses if OutMag.meshsolution is None"
                 )
             # Merge stator and rotor frame solutions on the same Time axis
@@ -125,12 +127,14 @@ class LossModelProximity(LossModel):
         group_list = list(meshsol.group.keys())
 
         if self.group not in group_list:
-            raise Exception("Cannot calculate core losses for group=" + self.group)
+            raise ValueError("Cannot calculate core losses for group=" + self.group)
 
         try:
             solution_B = meshsol["B"]
-        except ValueError:
-            raise ValueError("Cannot calculate core losses if B is not in meshsolution")
+        except ValueError as error:
+            raise ValueError(
+                "Cannot calculate core losses if B is not in meshsolution"
+            ) from error
 
         # Get element indices associated to group
         Igrp = meshsol.group[self.group]
@@ -179,18 +183,20 @@ class LossModelProximity(LossModel):
         return Pcore_density, freqs
 
     def comp_loss_freq(
-        self, *, loss: Loss, output: Output
+        self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
-        """Calculate proximity loss density assuming it is given by an eddy-current loss model depending on frequency:
+        """Calculate proximity loss density, depending on frequency.
+
+        The loss density is given by an eddy-current loss model:
 
             P = k_p * f^2 * B^2
 
         Parameters
         ----------
-        self: LossModelProximity
-            a LossModelProximity object
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -224,7 +230,7 @@ class LossModelProximity(LossModel):
         # Compute the Proximity loss coefficient (if not enforced)
         k_p = self.k_p
         if k_p is None:
-            k_p = self.comp_coeff(loss=loss, simu=output.simu)
+            k_p = self.comp_coeff(Tsta=Tsta, simu=output.simu)
 
         # Get fundamental frequency
         felec = OP.get_felec()
@@ -272,22 +278,28 @@ class LossModelProximity(LossModel):
         return Pprox_density, Pprox_dict, freqs
 
     def comp_loss_time(
-        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-        """Calculate proximity loss density over time
+        """Calculate proximity loss density over time.
 
             Pprox_density = k_p * (dB/dt)^2
 
         Parameters
         ----------
-        self: LossModelProximity
-            a LossModelProximity object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -319,7 +331,7 @@ class LossModelProximity(LossModel):
         # Compute the Proximity loss coefficient (if not enforced)
         k_p = self.k_p
         if k_p is None:
-            k_p = self.comp_coeff(loss=loss, simu=output.simu)
+            k_p = self.comp_coeff(Tsta=Tsta, simu=output.simu)
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "proximity losses")

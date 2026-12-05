@@ -6,8 +6,8 @@ from numpy import array
 
 from pyleecan import load_machine
 from pyleecan._core.equality import differences
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
@@ -15,7 +15,7 @@ from pyleecan.simulation.var_load_current import VarLoadCurrent
 
 @pytest.mark.femm
 def test_copy_out():
-    """Test the compare method"""
+    """Test the compare method."""
     # Create reference object
     Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_copy_out", machine=Toyota_Prius)
@@ -46,14 +46,14 @@ def test_copy_out():
         Kgeo_fineness=0.2,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     out = simu.run()
     Nb_copy = 1
 
     # New copy method
     T_new = 0
-    for ii in range(Nb_copy):
+    for _ in range(Nb_copy):
         T1 = time.time()
         out_3 = out.model_copy(deep=True)
         T2 = time.time()
@@ -61,7 +61,7 @@ def test_copy_out():
 
     # Old copy method
     T_old = 0
-    for ii in range(Nb_copy):
+    for _ in range(Nb_copy):
         T1 = time.time()
         out_2 = type(out).model_validate_json(out.model_dump_json())
         T2 = time.time()

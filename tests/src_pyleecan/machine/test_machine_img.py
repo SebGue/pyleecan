@@ -1,9 +1,9 @@
-import pytest
-from pyleecan._core.io.load import library_path, load
-
 from os.path import join
-from pyleecan.scidatatool.plot.figure import init_fig
 
+import pytest
+
+from pyleecan._core.io.load import library_path, load
+from pyleecan.scidatatool.plot.figure import init_fig
 
 mach_test = list()
 mach_test.append(
@@ -23,10 +23,10 @@ mach_test.append(
 )
 
 
-class Test_machine_img(object):
+class Test_machine_img:
     @pytest.mark.parametrize("test_dict", mach_test)
     def test_machine(self, test_dict, tmp_path):
-        """Machine Illustration images (first page of the GUI)"""
+        """Machine Illustration images (first page of the GUI)."""
         file_name = "machine_" + test_dict["machine_name"] + ".png"
         save_path = join(tmp_path, file_name)
         # Save schematics

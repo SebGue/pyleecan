@@ -9,7 +9,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineSRM(MachineSync):
-    """Switched Reluctance Machine
+    """Switched Reluctance Machine.
 
     Attributes
     ----------
@@ -20,17 +20,10 @@ class MachineSRM(MachineSync):
     """
 
     rotor: LamSlot = Field(default_factory=lambda: LamSlot())
-    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
-
-        Parameters
-        ----------
-        self : MachineSRM
-            The machine object to check
+        """Check that the Machine object is correct.
 
         Returns
         -------
@@ -38,6 +31,7 @@ class MachineSRM(MachineSync):
 
 
         Raises
+        ------
         _______
         SRM_WrongRotor
             The Rotor of a MachineSRM must be a LamSlot
@@ -54,12 +48,7 @@ class MachineSRM(MachineSync):
             raise SRM_WrongStator("The Stator of a MachineSRM must be a LamSlotWind")
 
     def get_machine_type(self) -> str:
-        """Return a string with the main information about the machine architecture
-
-        Parameters
-        ----------
-        self : MachineSRM
-            A MachineSRM object
+        """Return a string with the main information about the machine architecture.
 
         Returns
         -------
@@ -96,12 +85,7 @@ class MachineSRM(MachineSync):
         return type_str
 
     def get_pole_pair_number(self) -> int:
-        """Returns the number of pole pairs of the machine
-
-        Parameters
-        ----------
-        self : MachineSRM
-            MachineSRM object
+        """Returns the number of pole pairs of the machine.
 
         Returns
         -------
@@ -112,12 +96,10 @@ class MachineSRM(MachineSync):
         return self.rotor.get_Zs()
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pole pairs of the machine
+        """Set the number of pole pairs of the machine.
 
         Parameters
         ----------
-        self : MachineSRM
-            MachineSRM object
         p: int
             Pole pair number of the machine
         """

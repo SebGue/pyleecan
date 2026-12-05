@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.lazy_modules import sympy
-
 from pyleecan.interfaces.motorcad.rule import Rule
 
 if TYPE_CHECKING:
@@ -11,34 +10,29 @@ if TYPE_CHECKING:
 
 
 class RuleEquation(Rule):
-    """simple rules
+    """Rule of conversion: parameters linked by an equation.
 
     Attributes
     ----------
     param : list
-        dict all parameters
+        Dict all parameters
     equation : str
-        conversion paramter to pyleecan (Y are always on other side
+        Conversion paramter to pyleecan (Y are always on other side
     file_name : str or None, default None
-        use just to debug, give name of file
+        Use just to debug, give name of file
     """
 
     param: list[Any]
-    """dict all parameters"""
     equation: str
-    """conversion paramter to pyleecan (Y are always on other side"""
     file_name: str | None = None
-    """use just to debug, give name of file"""
 
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict
     ):
-        """Selects value in machine and implements it in other_dict
+        """Selects value in machine and implements it in other_dict.
 
         Parameters
         ----------
-        self : RuleEquation
-            A RuleEquation object
         other_dict : dict
             dict created from the machine to be converted
         machine : Machine
@@ -67,12 +61,10 @@ class RuleEquation(Rule):
         return other_dict
 
     def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
-        """Selects value in other_dict and implements it in machine
+        """Selects value in other_dict and implements it in machine.
 
         Parameters
         ----------
-        self : RuleEquation
-            a RuleEquation object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
@@ -97,7 +89,7 @@ class RuleEquation(Rule):
         return machine
 
     def solve_equation(self, other_dict, machine, other_unit_dict, is_P_to_other):
-        """Value of the unknown of the equation (x: pyleecan, y: other software)"""
+        """Value of the unknown of the equation (x: pyleecan, y: other software)."""
         if is_P_to_other:
             name_var = "x"
         else:

@@ -1,4 +1,4 @@
-from os.path import isfile, join
+from os.path import isfile
 
 import numpy as np
 import pytest
@@ -6,11 +6,11 @@ from numpy.testing import assert_almost_equal
 
 from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
-from pyleecan.electrical.electrical import Electrical
 from pyleecan.electrical.elec_lut_slip import ElecLUTslip
+from pyleecan.electrical.electrical import Electrical
 from pyleecan.import_data.import_matlab import ImportMatlab
-from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.output.lut_slip import LUTslip
+from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
 from tests.data import TEST_DIR
@@ -41,7 +41,7 @@ param_list_Audi_eTron = [
 
 
 def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
-    """Validation of the Railway Traction SCIM electrical equivalent circuits"""
+    """Validation of the Railway Traction SCIM electrical equivalent circuits."""
 
     # Load reference results
     matlab_path = TEST_DIR + "/data/ELUT_Railway_Traction.mat"
@@ -150,7 +150,7 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
 
 @pytest.mark.parametrize("param_dict", param_list_Audi_eTron)
 def test_EEC_ELUT_SCIM_Audi_eTron(param_dict, is_run=True, is_linear=False):
-    """Validation of the Audi eTron SCIM electrical equivalent circuits"""
+    """Validation of the Audi eTron SCIM electrical equivalent circuits."""
 
     Audi_eTron = load_machine("AUDI_eTron")
     Audi_eTron.stator.winding.Lewout = 0.05

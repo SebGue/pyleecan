@@ -13,9 +13,11 @@ if TYPE_CHECKING:
 
 
 class ElecLUTslip(Electrical):
-    """Electrical model of a SCIM from a look-up table: the outputs of Electrical, with the parameters of the
-    equivalent circuit taken from the table (magnetizing inductance function of the current, leakage inductances,
-    skin effect; the resistances at the temperatures of the model)
+    """Electrical model of a SCIM from a look-up table.
+
+    The outputs of Electrical, with the parameters of the equivalent circuit taken from the table (magnetizing
+    inductance function of the current, leakage inductances, skin effect; the resistances at the temperatures
+    of the model).
 
     Attributes
     ----------
@@ -24,15 +26,12 @@ class ElecLUTslip(Electrical):
     """
 
     LUT_enforced: LUTslip | None = None
-    """Look-up table of the machine (its equivalent circuit with the magnetizing tables Lm_table, Im_table)"""
 
     def set_eec_parameters(self, eec: EEC, *, machine: Machine) -> None:
-        """Set the parameters of the equivalent circuit at its operating point from the look-up table
+        """Set the parameters of the equivalent circuit at its operating point from the look-up table.
 
         Parameters
         ----------
-        self : ElecLUTslip
-            an ElecLUTslip object
         eec : EEC
             Equivalent circuit of the output (EEC_SCIM), at the operating point and temperatures of the model
         machine : Machine

@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
     OUT_ALPHA,
     OUT_MAGNET,
@@ -11,7 +13,7 @@ from pyleecan.slot.hole_m51 import HoleM51
 
 
 class PHoleM51(Ui_PHoleM51, MagnetsPage):
-    """Page to set the Hole Type 51"""
+    """Page to set the Hole Type 51."""
 
     # Information for WHoleMag
     hole_name = "Hole Type 51"
@@ -22,7 +24,7 @@ class PHoleM51(Ui_PHoleM51, MagnetsPage):
     """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     magnet_fields = ("W2", "W3", "W4", "W5", "W6", "W7")
     """Widths of the magnets (fields of the page)"""
-    mats = {
+    mats: ClassVar[dict[str, str]] = {
         "w_mat_0": "mat_void",
         "w_mat_1": "magnet_0",
         "w_mat_2": "magnet_1",

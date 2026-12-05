@@ -2,21 +2,29 @@
 
 from PySide6 import QtGui
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QLabel, QSplitter, QStatusBar, QTreeView, QWidget
-from PySide6.QtWidgets import QVBoxLayout, QSizePolicy
+from PySide6.QtWidgets import (
+    QLabel,
+    QSizePolicy,
+    QSplitter,
+    QStatusBar,
+    QTreeView,
+    QVBoxLayout,
+    QWidget,
+)
 
 from pyleecan._core.class_info import ClassInfo
+from pyleecan.gui.widgets.w_mesh_solution.w_mesh_solution import WMeshSolution
+from pyleecan.gui.widgets.w_table_data.w_table_data import WTableData
 
 # from ....definitions import config_dict
 # from ....GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
 # from ...Dialog.DMatLib.DMatLib import DMatLib
 # from ...Dialog.DMatLib.MatLib import MatLib
-
-from pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_edit import WTableParameterEdit
-from pyleecan.gui.widgets.w_table_data.w_table_data import WTableData
+from pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_edit import (
+    WTableParameterEdit,
+)
 from pyleecan.gui.widgets.w_tree_edit.tree_edit_context_menu import TreeEditContextMenu
 from pyleecan.gui.widgets.w_tree_edit.tree_edit_model import TreeEditModel
-from pyleecan.gui.widgets.w_mesh_solution.w_mesh_solution import WMeshSolution
 
 # from ....Functions.Save.save_json import JSON_SETTINGS
 
@@ -56,36 +64,36 @@ class WTreeEdit(QWidget):
         self.treeView.resizeColumnToContents(0)
 
     def isDictType(self, typ):
-        """True for a type dict of pyleecan objects"""
+        """True for a type dict of pyleecan objects."""
         if not typ:
             return False
         return typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self.class_dict
 
     def isListType(self, typ):
-        """True for a type list of pyleecan objects"""
+        """True for a type list of pyleecan objects."""
         if not typ:
             return False
         return typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self.class_dict
 
     def onDataChanged(self, first=None, last=None):
-        """Slot for changed data"""
+        """Slot for changed data."""
         self.dataChanged.emit()
         self.onSelectionChanged(self.selectionModel.selection())
 
     def onItemCollapse(self, index):
-        """Slot for item collapsed"""
+        """Slot for item collapsed."""
         # dynamic resize
         for ii in range(3):
             self.treeView.resizeColumnToContents(ii)
 
     def onItemExpand(self, index):
-        """Slot for item expand"""
+        """Slot for item expand."""
         # dynamic resize
         for ii in range(3):
             self.treeView.resizeColumnToContents(ii)
 
     def onSelectionChanged(self, itemSelection):
-        """Slot for changed item selection"""
+        """Slot for changed item selection."""
         # get the index
         if itemSelection.indexes():
             index = itemSelection.indexes()[0]
@@ -126,7 +134,7 @@ class WTreeEdit(QWidget):
             # check if object has plot method
             try:
                 widget = obj.plot(is_create_appli=False)
-            except Exception as e:
+            except Exception:
                 widget = WTableParameterEdit(obj)
                 widget.dataChanged.connect(self.dataChanged.emit)
         # generic editor
@@ -163,12 +171,12 @@ class WTreeEdit(QWidget):
         self.onSelectionChanged(self.selectionModel.selection())
 
     def setSaveNeeded(self, state=True):
-        """Show whether the object has to be saved"""
+        """Show whether the object has to be saved."""
         self.is_save_needed = state
         self.saveLabel.setVisible(state)
 
     def setupUi(self):
-        """Setup the UI"""
+        """Setup the UI."""
         # === Widgets ===
         # TreeView
         self.treeView = QTreeView()

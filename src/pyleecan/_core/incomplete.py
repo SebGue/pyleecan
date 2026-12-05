@@ -58,7 +58,7 @@ def required_fields(cls):
 
 
 def is_incomplete_allowed():
-    """True in an ``incomplete_allowed`` block"""
+    """True in an ``incomplete_allowed`` block."""
     return _ALLOWED.get()
 
 
@@ -100,7 +100,7 @@ def pop_empty(cls, data):
         data = {key: value for key, value in data.items() if key not in names}
         # Replaced by None (set_empty) after the validation
         data.update(
-            (name, _placeholder(cls.model_fields[name].annotation))
+            (name, _placeholder(cls.model_fields[name]))
             for name in names
             if name in without_default
         )
@@ -108,18 +108,29 @@ def pop_empty(cls, data):
 
 
 def _no_function(*args, **kwargs):
-    """Placeholder of a function field during the validation"""
+    """Placeholder of a function field during the validation."""
 
 
-def _placeholder(annotation):
+def _placeholder(info):
     """Value accepted by a field during the validation, replaced by None after it."""
+    return _placeholder_of(info.annotation, info.metadata)
+
+
+def _placeholder_of(annotation, metadata):
+    """Value of the type of an annotation, within the limits of the field (metadata)."""
     origin = get_origin(annotation)
     if origin is Annotated:
-        return _placeholder(get_args(annotation)[0])
+        return _placeholder_of(get_args(annotation)[0], metadata)
+    if origin in (Union, UnionType):
+        # The first type of the union (None excluded: the field is not optional)
+        option = next(arg for arg in get_args(annotation) if arg is not NoneType)
+        return _placeholder_of(option, metadata)
     kind = origin or annotation
     if kind is np.ndarray:
         return np.empty(0)
-    if kind in (list, dict, tuple, str, bool, int, float, complex):
+    if kind in (int, float):
+        return kind(_number_within(metadata))
+    if kind in (list, dict, tuple, str, bool, complex):
         return kind()
     if isinstance(kind, type) and hasattr(kind, "model_construct"):
         # A class of pyleecan, not validated again, without its custom setters (no values)
@@ -131,6 +142,22 @@ def _placeholder(annotation):
     if kind is Callable or str(kind) == "collections.abc.Callable":
         return _no_function
     return 0.0
+
+
+def _number_within(metadata):
+    """A number within the limits of a field (gt, ge, lt, le): 0 if they allow it."""
+    value = 0
+    for limit in metadata:
+        if getattr(limit, "ge", None) is not None:
+            value = max(value, limit.ge)
+        if getattr(limit, "gt", None) is not None and value <= limit.gt:
+            value = limit.gt + 1
+    for limit in metadata:
+        if getattr(limit, "le", None) is not None:
+            value = min(value, limit.le)
+        if getattr(limit, "lt", None) is not None and value >= limit.lt:
+            value = limit.lt - 1
+    return value
 
 
 def _without_default(cls):

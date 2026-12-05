@@ -1,25 +1,21 @@
-from os.path import join, isdir
 from os import makedirs
-
+from os.path import isdir, join
 
 from pyleecan import load_machine
 from pyleecan._core.equality import differences
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.var_param_sweep import VarParamSweep
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.data_keeper import DataKeeper
-from pyleecan.simulation.param_explorer_set import ParamExplorerSet
-
-
 from pyleecan._core.io.load import load
-
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_param_sweep import VarParamSweep
 
 
 def test_VarParamSweep_fct_save_load(tmp_path):
     """Test to check keeper, setter and getter functions defined as path containing
-    global variable <PARAM_DIR>"""
+    global variable <PARAM_DIR>.
+    """
 
     machine = load_machine("Toyota_Prius")
 
@@ -33,15 +29,15 @@ def test_VarParamSweep_fct_save_load(tmp_path):
 
     # Create function files
     keeper_path = join(result_folder, "keeper_fct.py")
-    with open(keeper_path, "w+") as keeper_file:
+    with open(keeper_path, "w+", encoding="utf-8") as keeper_file:
         keeper_file.write("def keeper_fct(out):\n    return 1")
 
     setter_path = join(result_folder, "setter_fct.py")
-    with open(setter_path, "w+") as setter_file:
+    with open(setter_path, "w+", encoding="utf-8") as setter_file:
         setter_file.write("def setter_fct(out, val):\n    return None")
 
     getter_path = join(result_folder, "getter_fct.py")
-    with open(getter_path, "w+") as getter_file:
+    with open(getter_path, "w+", encoding="utf-8") as getter_file:
         getter_file.write("def getter_fct(out):\n    return 2")
 
     # Initialization of the simulation starting point

@@ -4,17 +4,19 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
+from pyleecan.definitions import PACKAGE_NAME
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.ui_s_machine_type import (
+    Ui_SMachineType,
+)
+from pyleecan.gui.utils.draft import empty_all
+from pyleecan.gui.utils.spin_info import set_spin_info
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.machine.winding import Winding
-from pyleecan.definitions import PACKAGE_NAME
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.ui_s_machine_type import Ui_SMachineType
-from pyleecan.gui.utils.draft import empty_all
-from pyleecan.gui.utils.spin_info import set_spin_info
 
 
 class SMachineType(Ui_SMachineType, QWidget):
-    """First Step to setup the Machine Type"""
+    """First Step to setup the Machine Type."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -24,12 +26,10 @@ class SMachineType(Ui_SMachineType, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the widget according to machine
+        """Initialize the widget according to machine.
 
         Parameters
         ----------
-        self : SMachineType
-            A SMachineType widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -109,7 +109,7 @@ class SMachineType(Ui_SMachineType, QWidget):
 
     @staticmethod
     def check(machine):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -134,36 +134,18 @@ class SMachineType(Ui_SMachineType, QWidget):
             return str(e)
 
     def s_set_name(self):
-        """Set the name of the machine
-
-        Parameters
-        ----------
-        self : SMachineType
-            A SMachineType object
-        """
+        """Set the name of the machine."""
         self.machine.name = str(self.le_name.text())
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
     def set_desc(self):
-        """Set the description of the machine
-
-        Parameters
-        ----------
-        self : SMachineType
-            A SMachineType object
-        """
+        """Set the description of the machine."""
         self.machine.desc = self.in_machine_desc.toPlainText()
         self.saveNeeded.emit()
 
     def set_inner_rotor(self):
-        """Signal to update the value of is_internal according to the widget
-
-        Parameters
-        ----------
-        self : SMachineType
-            A SMachineType object
-        """
+        """Signal to update the value of is_internal according to the widget."""
         self.machine.stator.is_internal = (
             not self.c_topology.currentText() == "Internal Rotor"
         )
@@ -174,12 +156,10 @@ class SMachineType(Ui_SMachineType, QWidget):
         self.saveNeeded.emit()
 
     def set_machine_type(self, index):
-        """Change the machine type according to the combobox
+        """Change the machine type according to the combobox.
 
         Parameters
         ----------
-        self : SMachineType
-            A SMachineType object
         index : int
             Selected machine type index
         """
@@ -199,13 +179,7 @@ class SMachineType(Ui_SMachineType, QWidget):
             parent.main_layout.removeWidget(self)
 
     def set_p(self):
-        """Signal to update the value of p according to the spinbox
-
-        Parameters
-        ----------
-        self : SMachineType
-            A SMachineType object
-        """
+        """Signal to update the value of p according to the spinbox."""
         value = self.si_p.value()
         if self.machine.stator.winding is None:
             self.machine.stator.winding = empty_all(Winding())

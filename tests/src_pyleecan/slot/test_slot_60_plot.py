@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -8,13 +7,12 @@ from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w60 import SlotW60
 
-
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_60_plot(object):
+class Test_Slot_60_plot:
     def test_Lam_Wind_60(self, tmp_path):
-        """Test machine plot with Slot 60"""
+        """Test machine plot with Slot 60."""
         print("\nTest plot Slot 60")
         plt.close("all")
         test_obj = MachineDFIM()

@@ -1,12 +1,10 @@
-# -*- coding: utf-8 -*-
 
 import pytest
+from numpy import exp, pi, sqrt
 
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.arc3 import Arc3
-from numpy import pi, array, exp, sqrt
-
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -801,7 +799,7 @@ split_test.append(
 
 @pytest.mark.parametrize("test_dict", split_test)
 def test_split_line(test_dict):
-    """Check that the intersection and the split_line is computed correctly"""
+    """Check that the intersection and the split_line is computed correctly."""
     arc_obj = test_dict["arc"]
 
     # Check center
@@ -854,7 +852,7 @@ def test_split_line(test_dict):
         )
     msg += "]"
     for ii in range(len(top_list)):
-        assert type(top_list[ii]) == type(test_dict["Zs_top"][ii]), (
+        assert type(top_list[ii]) is type(test_dict["Zs_top"][ii]), (
             "Type error for index " + str(ii) + " returned " + str(type(top_list[ii]))
         )
         assert abs(top_list[ii].get_center() - test_dict["center"]) == pytest.approx(
@@ -903,7 +901,7 @@ def test_split_line(test_dict):
         )
     msg += "]"
     for ii in range(len(bot_list)):
-        assert type(bot_list[ii]) == type(test_dict["Zs_bot"][ii]), (
+        assert type(bot_list[ii]) is type(test_dict["Zs_bot"][ii]), (
             "Type error for index " + str(ii) + " returned " + str(type(bot_list[ii]))
         )
         assert abs(bot_list[ii].get_center() - test_dict["center"]) == pytest.approx(
@@ -1033,7 +1031,7 @@ D_test.append(
 
 @pytest.mark.parametrize("test_dict", D_test)
 def test_distance(test_dict):
-    """Check the comp_distance method"""
+    """Check the comp_distance method."""
     arc_obj = test_dict["arc"]
 
     # Check center
@@ -1114,7 +1112,7 @@ is_on_line_list.append(
 
 @pytest.mark.parametrize("test_dict", is_on_line_list)
 def test_is_on_line(test_dict):
-    """Check is_on_line method"""
+    """Check is_on_line method."""
     arc_obj = test_dict["arc"]
 
     result = arc_obj.is_on_line(test_dict["Z"])

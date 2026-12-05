@@ -1,26 +1,24 @@
-from os.path import join, isdir
-from os import makedirs
 from multiprocessing import cpu_count
+from os import makedirs
+from os.path import isdir, join
+
 import matplotlib.pyplot as plt
 import pytest
-
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.definitions import dict_2D
 from pyleecan.machine.lam_hole_ns import LamHoleNS
 from pyleecan.magnetics.mag_femm import MagFEMM
-
-from pyleecan.definitions import dict_2D
-
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 # python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_lam_hole_ns.py
 @pytest.mark.femm
 def test_FEMM_LamHoleNS(tmp_path):
-    """Validation of LamHoleNS in FEMM"""
+    """Validation of LamHoleNS in FEMM."""
     res_path = join(tmp_path, "LamHoleNS")
     if not isdir(res_path):
         makedirs(res_path)
@@ -110,7 +108,6 @@ def test_FEMM_LamHoleNS(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]

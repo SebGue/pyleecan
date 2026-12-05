@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 from numpy.testing import assert_array_almost_equal
 
+from pyleecan._core.errors import NormError
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
@@ -14,7 +15,6 @@ from pyleecan.scidatatool.norm_func import NormFunc as Norm_func
 from pyleecan.scidatatool.norm_indices import NormIndices as Norm_indices
 from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
 from pyleecan.scidatatool.norm_vector import NormVector as Norm_vector
-from pyleecan._core.errors import NormError
 from tests.data import TEST_DATA_DIR
 
 
@@ -55,7 +55,6 @@ def test_units():
 
 
 def test_units_fft():
-    time = np.linspace(0, 10, 10, endpoint=False)
     angle = np.linspace(0, 2 * np.pi, 20, endpoint=False)
     Time = DataLinspace(
         name="time",
@@ -155,7 +154,7 @@ def test_norm():
 
 
 def test_setter_norm():
-    """Check that you can set Normalization with the old format"""
+    """Check that you can set Normalization with the old format."""
     norm_dict = {
         "time": 20.5,
         "fe": 50,

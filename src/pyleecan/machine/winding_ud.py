@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from ast import literal_eval
 from csv import reader
 from typing import TYPE_CHECKING
 
@@ -20,7 +21,7 @@ if TYPE_CHECKING:
 
 
 class WindingUD(Winding):
-    """User defined winding"""
+    """User defined winding."""
 
     def import_from_csv(
         self,
@@ -34,12 +35,10 @@ class WindingUD(Winding):
     ) -> None:
         """Import the winding matrix from a csv file.
         One matrix for each phase
-        Column Slot id, Ntcoil, Rad id, Tan id
+        Column Slot id, Ntcoil, Rad id, Tan id.
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         file_path : str
             Path to the file to load
         lam : Lamination, optional
@@ -60,12 +59,13 @@ class WindingUD(Winding):
         if not os.path.isfile(file_path):
             raise FileNotFoundError(file_path + " is not a csv winding file")
 
-        with open(file_path, "r") as csv_file:
+        with open(file_path, encoding="utf-8") as csv_file:
             line_list = list(reader(csv_file))
             # Get matrix size
             if "(" in line_list[0][0] and ")" in line_list[0][0]:
                 is_header, offset = True, 1
-                wind_shape = eval(line_list[0][0])
+                # (Nrad, Ntan, Zs, qs): a value, never code
+                wind_shape = literal_eval(line_list[0][0])
             else:  # No Header
                 is_header, offset = False, 0
                 Nrad, Ntan, Zs, qs = -1, -1, -1, 0
@@ -119,12 +119,10 @@ class WindingUD(Winding):
     ) -> None:
         """Compute the Winding Matrix (for winding type 2)
         type 2 : TOOTH WINDING, SINGLE LAYER ALTERNATE TEETH WOUND
-        (Nlay_rad=1,Nlay_tan=1)
+        (Nlay_rad=1,Nlay_tan=1).
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
@@ -206,12 +204,10 @@ class WindingUD(Winding):
         self, Zs: int | None = None, lam: Lamination | None = None
     ) -> None:
         """Compute the Winding Matrix (for winding type 5) (Nlay_rad=1,Nlay_tan=1)
-        type 5 : TOOTH WINDING, DOUBLE LAYER ALL TEETH WOUND, RADIAL SUPERPOSITION
+        type 5 : TOOTH WINDING, DOUBLE LAYER ALL TEETH WOUND, RADIAL SUPERPOSITION.
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
@@ -307,12 +303,10 @@ class WindingUD(Winding):
     ) -> None:
         """Compute the Winding Matrix (for winding type 1)
         type 1 : TOOTH WINDING, DOUBLE LAYER ALL TEETH WOUND, ORTHORADIAL
-        SUPERPOSITION  (Nlay_rad=1,Nlay_tan=2)
+        SUPERPOSITION  (Nlay_rad=1,Nlay_tan=2).
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
@@ -405,12 +399,10 @@ class WindingUD(Winding):
         self, Zs: int | None = None, nlay: int = 1, lam: Lamination | None = None
     ) -> None:
         """Compute the Winding Matrix (for winding type 3 or 4) (Nlay_rad=1 or 2,Nlay_tan=1)
-        type 3 or 4 : DISTRIBUTED SHORTED PITCH INTEGRAL WINDING
+        type 3 or 4 : DISTRIBUTED SHORTED PITCH INTEGRAL WINDING.
 
         Parameters
         ----------
-        self : WindingUD
-            A: WindingUD object
         Zs : int
             Number of Slot (Integer >0)
         nlay: int

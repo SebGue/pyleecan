@@ -15,7 +15,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class Data1D(Data):
-    """Class for axes defined as vectors
+    """Class for axes defined as vectors.
 
     Attributes
     ----------
@@ -38,28 +38,17 @@ class Data1D(Data):
     """
 
     values: NDArray
-    """List or ndarray of the axis values"""
     is_components: bool = False
-    """True if the axis values are strings"""
     symmetries: dict[str, Any] = Field(default_factory=dict)
-    """Dictionary of the symmetries along each axis, used to reduce storage"""
     is_overlay: bool = False
-    """True if axis must be used to overlay curves in plots"""
     delimiter: str | None = None
-    """Character used to separate attributes in string case (e.g. "r=0, stator, radial")"""
     sort_indices: list[Any] | None = None
-    """List of indices to use to sort axis"""
     filter: dict[str, Any] | None = None
-    """Dict of filter keys"""
     char_to_rm: list[Any] | None = None
-    """List of characters to remove in filter table"""
 
     def check_filter(self) -> list:
-        """Check if filter is correctly defined
-        Parameters
-        ----------
-        self: Data1D
-            a Data1D object
+        """Check if filter is correctly defined.
+
         Returns
         -------
         keys: list
@@ -88,8 +77,6 @@ class Data1D(Data):
 
         Parameters
         ----------
-        self: Data1D
-            a Data1D object
         Nper: int
             number of periods
         is_aper: bool
@@ -125,6 +112,9 @@ class Data1D(Data):
                 symmetries = {}
             else:
                 symmetries = {sym: Nper}
+                if len(values_per) == 1 and N > 1:
+                    # One sample left: the step of the axis rebuilds the periods
+                    symmetries["delta"] = float(values[1] - values[0])
 
             New_axis = Data1D(
                 values=values_per,
@@ -143,13 +133,13 @@ class Data1D(Data):
         return New_axis
 
     def get_filter(self, filter_dict: dict) -> list:
-        """Get filtering indices
+        """Get filtering indices.
+
         Parameters
         ----------
-        self: Data1D
-            a Data1D object
         filter_dict: dict
             a dict of the values to filter (keep values defined in filter_dict)
+
         Returns
         -------
         indices: list
@@ -180,7 +170,7 @@ class Data1D(Data):
         return indices
 
     def get_filter_dict(self) -> dict[str, Any]:
-        """Filter keys of the axis, which must have some
+        """Filter keys of the axis, which must have some.
 
         Returns
         -------
@@ -203,10 +193,9 @@ class Data1D(Data):
         is_smallestperiod: bool = False,
     ):
         """Returns the length of the axis taking symmetries into account.
+
         Parameters
         ----------
-        self: Data1D
-            a Data1D object
         is_oneperiod: bool
             return values on a single period
         is_antiperiod: bool
@@ -244,10 +233,7 @@ class Data1D(Data):
 
     def get_periodicity(self):
         """Gives periodicity of the axis.
-        Parameters
-        ----------
-        self: Data1D
-            a Data1D object
+
         Returns
         -------
         per, is_antiper
@@ -279,10 +265,9 @@ class Data1D(Data):
         is_full: bool = False,
     ):
         """Returns the vector 'axis' taking symmetries into account.
+
         Parameters
         ----------
-        self: Data1D
-            a Data1D object
         unit: str
             requested unit
         is_oneperiod: bool
@@ -394,10 +379,7 @@ class Data1D(Data):
 
     def has_period(self):
         """Indicates if an axis has symmetries.
-        Parameters
-        ----------
-        self: Data1D
-            a Data1D object
+
         Returns
         -------
         Boolean
@@ -414,11 +396,8 @@ class Data1D(Data):
         return answer
 
     def to_linspace(self):
-        """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible)
-        Parameters
-        ----------
-        self: Data1D
-            a Data1D object
+        """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible).
+
         Returns
         -------
         DataLinspace or Data1D

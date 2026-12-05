@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.errors import (
     ParentMissingError,
     S50_H01CheckError,
@@ -16,12 +15,12 @@ from pyleecan._core.errors import (
     S50_W3CheckError,
     S50_W5CheckError,
 )
+from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.hole_mag import HoleMag
 from pyleecan.machine.utils.labels import HOLEM_LAB, MAGNET_PROP_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -33,7 +32,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole_mag import HoleMag
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -44,158 +44,48 @@ if TYPE_CHECKING:
 
 
 class HoleM50(HoleMag):
-    """V shape slot for buried magnet
+    """V shape slot for buried magnet.
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot depth
-    W0 : float, unit m, default 0.003, minimum 0
-        Slot opening
-    H1 : float, unit m, default 0, minimum 0
-        Distance from the lamination Bore
-    W1 : float, unit m, default 0.013, minimum 0
-        Tooth width (at V bottom)
-    H2 : float, unit m, default 0.02, minimum 0
-        Additional depth for the magnet
-    W2 : float, unit m, default 0.01, minimum 0
-        Distance Magnet to bottom of the V
-    H3 : float, unit m, default 0.01, minimum 0
-        Magnet Height
-    W3 : float, unit m, default 0.01, minimum 0
-        Tooth width (at V top)
-    H4 : float, unit m, default 0, minimum 0
-        Slot top height
-    W4 : float, unit m, default 0.01, minimum 0
-        Magnet Width
+    H0 : float, default 0.003, minimum 0
+        Slot depth [m]
+    W0 : float, default 0.003, minimum 0
+        Slot opening [m]
+    H1 : float, default 0, minimum 0
+        Distance from the lamination Bore [m]
+    W1 : float, default 0.013, minimum 0
+        Tooth width (at V bottom) [m]
+    H2 : float, default 0.02, minimum 0
+        Additional depth for the magnet [m]
+    W2 : float, default 0.01, minimum 0
+        Distance Magnet to bottom of the V [m]
+    H3 : float, default 0.01, minimum 0
+        Magnet Height [m]
+    W3 : float, default 0.01, minimum 0
+        Tooth width (at V top) [m]
+    H4 : float, default 0, minimum 0
+        Slot top height [m]
+    W4 : float, default 0.01, minimum 0
+        Magnet Width [m]
     magnet_0 : Magnet or None, default Magnet()
         First Magnet
     magnet_1 : Magnet or None, default Magnet()
         Second Magnet
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot depth"""
-    W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot opening"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination Bore"""
-    W1: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width (at V bottom)"""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Additional depth for the magnet"""
-    W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Distance Magnet to bottom of the V"""
-    H3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Height"""
-    W3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width (at V top)"""
-    H4: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot top height"""
-    W4: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Width"""
+    H0: float = Field(default=0.003, ge=0)
+    W0: float = Field(default=0.003, ge=0)
+    H1: float = Field(default=0, ge=0)
+    W1: float = Field(default=0.013, ge=0)
+    H2: float = Field(default=0.02, ge=0)
+    W2: float = Field(default=0.01, ge=0)
+    H3: float = Field(default=0.01, ge=0)
+    W3: float = Field(default=0.01, ge=0)
+    H4: float = Field(default=0, ge=0)
+    W4: float = Field(default=0.01, ge=0)
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Second Magnet"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleM50
-            A HoleM50 object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rext = self.get_Rext(lam=lam)
-
-        # magnet pole pitch angle, must be <2*pi/2*p
-        alpham = 2 * np.arcsin(self.W0 / (2 * (Rext - self.H1)))  # angle (Z9,0,Z9')
-
-        Harc = (Rext - self.H1) * (1 - np.cos(alpham / 2))
-        # alpha on schematics
-        gammam = np.arctan((self.H0 - self.H1 - Harc) / (self.W0 / 2.0 - self.W1 / 2.0))
-        #  betam = pi/2-alpham/2-gammam;#40.5
-        hssp = np.pi / self.Zh
-
-        x78 = (self.H3 - self.H2) / np.cos(gammam)  # distance from 7 to 8
-        Z9 = Rext - Harc - self.H1 - 1j * self.W0 / 2
-        Z8 = Rext - self.H0 - 1j * self.W1 / 2
-        Z7 = Rext - self.H0 - x78 - 1j * self.W1 / 2
-        Z1 = (Rext - self.H1) * np.exp(
-            1j * (-hssp + np.arcsin(self.W3 / (2 * (Rext - self.H1))))
-        )
-        Z11 = (Z1 * np.exp(1j * hssp) + self.H4) * np.exp(-1j * hssp)
-        Z10 = (Z9 * np.exp(1j * hssp) + self.H4) * np.exp(-1j * hssp)
-
-        # Magnet coordinate with Z8 as center and x as the top edge of the magnet
-        Z8a = -1j * (self.H3 - self.H2)
-        Z8b = self.W2
-        Z8c = Z8b + self.W4
-        Z5 = Z8b - 1j * self.H3
-        Z4 = Z8c - 1j * self.H3
-        Z6 = Z5 + 1j * self.H2
-        Z3 = Z4 + 1j * self.H2
-
-        Zmag = np.array([Z8a, Z8b, Z6, Z5, Z4, Z3, Z8c])
-        Zmag = Zmag * np.exp(1j * np.angle(Z9 - Z8))
-        Zmag = Zmag + Z8
-
-        # final complex numbers Zmag=[Z8b Z6 Z5 Z4 Z3 Z8c]
-        (Z8a, Z8b, Z6, Z5, Z4, Z3, Z8c) = Zmag
-
-        # Rotation so [Z1,Z2] is parallel to the x axis
-        Z3r, Z1r, Z6r = (
-            Z3 * np.exp(1j * hssp),
-            Z1 * np.exp(1j * hssp),
-            Z6 * np.exp(1j * hssp),
-        )
-        # numerical resolution to find the last point Z2
-        x = scipy_optimize.fsolve(
-            lambda x: np.imag((Z3r - (Z1r - x)) / (Z6r - Z3r)), self.H3 - self.H2
-        )
-        Z2 = (Z1r - x[0]) * np.exp(-1j * hssp)
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        point_dict["Z7"] = Z7
-        point_dict["Z8"] = Z8
-        point_dict["Z9"] = Z9
-        point_dict["Z10"] = Z10
-        point_dict["Z11"] = Z11
-        point_dict["Z8a"] = Z8a
-        point_dict["Z8b"] = Z8b
-        point_dict["Z8c"] = Z8c
-
-        # Symmetry
-        point_dict["Z1s"] = Z1.conjugate()
-        point_dict["Z2s"] = Z2.conjugate()
-        point_dict["Z3s"] = Z3.conjugate()
-        point_dict["Z4s"] = Z4.conjugate()
-        point_dict["Z5s"] = Z5.conjugate()
-        point_dict["Z6s"] = Z6.conjugate()
-        point_dict["Z7s"] = Z7.conjugate()
-        point_dict["Z8s"] = Z8.conjugate()
-        point_dict["Z9s"] = Z9.conjugate()
-        point_dict["Z10s"] = Z10.conjugate()
-        point_dict["Z11s"] = Z11.conjugate()
-        point_dict["Z8as"] = Z8a.conjugate()
-        point_dict["Z8bs"] = Z8b.conjugate()
-        point_dict["Z8cs"] = Z8c.conjugate()
-        return point_dict
 
     def build_geometry(
         self,
@@ -208,12 +98,10 @@ class HoleM50(HoleMag):
     ) -> list:
         """Compute the curve (Segment) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : HoleM50
-            A HoleM50 object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -657,12 +545,10 @@ class HoleM50(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM50 object is correct
+        """Check that the HoleM50 object is correct.
 
         Parameters
         ----------
-        self : HoleM50
-            A HoleM50 object
         lam : Lamination
             Lamination holding the hole
 
@@ -671,6 +557,7 @@ class HoleM50(HoleMag):
         None
 
         Raises
+        ------
         _______
         S50_W01CheckError
             You must have W1 < W0
@@ -739,12 +626,10 @@ class HoleM50(HoleMag):
             )
 
     def comp_alpha(self, *, lam: Lamination) -> float:
-        """Compute the alpha angle of the slot (cf schematics)
+        """Compute the alpha angle of the slot (cf schematics).
 
         Parameters
         ----------
-        self : HoleM50
-            a HoleM50 object
         lam : Lamination
             Lamination holding the hole
 
@@ -762,12 +647,10 @@ class HoleM50(HoleMag):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
-        self : HoleM50
-            a HoleM50 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -799,12 +682,10 @@ class HoleM50(HoleMag):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the slot
+        """Compute the radius of the min and max circle that contains the slot.
 
         Parameters
         ----------
-        self : HoleM50
-            A HoleM50 object
         lam : Lamination
             Lamination holding the hole
 
@@ -822,12 +703,10 @@ class HoleM50(HoleMag):
         return (Rmin, Rmax)
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
-        self : HoleM50
-            A HoleM50 object
         index : int
             Index of the magnet to compute the surface
         lam : Lamination
@@ -846,12 +725,10 @@ class HoleM50(HoleMag):
         return 0
 
     def comp_W5(self, *, lam: Lamination) -> float:
-        """Compute the W5 width of the slot (cf schematics)
+        """Compute the W5 width of the slot (cf schematics).
 
         Parameters
         ----------
-        self : HoleM50
-            a HoleM50 object
         lam : Lamination
             Lamination holding the hole
 
@@ -870,12 +747,7 @@ class HoleM50(HoleMag):
         return L89 - self.W4 - self.W2
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
-
-        Parameters
-        ----------
-        self : HoleM50
-            A HoleM50 object
+        """Return if the Hole has magnets.
 
         Returns
         -------
@@ -899,12 +771,10 @@ class HoleM50(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : HoleM50
-            A HoleM50 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -1011,8 +881,8 @@ class HoleM50(HoleMag):
 
             # Adding point label
             if is_add_point_label:
-                for name, Z in point_dict.items():
-                    Z = Z * rot
+                for name, point in point_dict.items():
+                    Z = point * rot
                     ax.text(Z.real, Z.imag, name, fontsize=P_FONT_SIZE, bbox=TEXT_BOX)
 
             # Adding schematics
@@ -1155,7 +1025,7 @@ class HoleM50(HoleMag):
             Rint = lam.Rint
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -1172,17 +1042,107 @@ class HoleM50(HoleMag):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
-
-        Parameters
-        ----------
-        self : HoleM50
-            a HoleM50 object
-        """
+        """Remove the magnet (set to None) of the Hole."""
 
         self.magnet_0 = None
         self.magnet_1 = None
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rext = self.get_Rext(lam=lam)
+
+        # magnet pole pitch angle, must be <2*pi/2*p
+        alpham = 2 * np.arcsin(self.W0 / (2 * (Rext - self.H1)))  # angle (Z9,0,Z9')
+
+        Harc = (Rext - self.H1) * (1 - np.cos(alpham / 2))
+        # alpha on schematics
+        gammam = np.arctan((self.H0 - self.H1 - Harc) / (self.W0 / 2.0 - self.W1 / 2.0))
+        #  betam = pi/2-alpham/2-gammam;#40.5
+        hssp = np.pi / self.Zh
+
+        x78 = (self.H3 - self.H2) / np.cos(gammam)  # distance from 7 to 8
+        Z9 = Rext - Harc - self.H1 - 1j * self.W0 / 2
+        Z8 = Rext - self.H0 - 1j * self.W1 / 2
+        Z7 = Rext - self.H0 - x78 - 1j * self.W1 / 2
+        Z1 = (Rext - self.H1) * np.exp(
+            1j * (-hssp + np.arcsin(self.W3 / (2 * (Rext - self.H1))))
+        )
+        Z11 = (Z1 * np.exp(1j * hssp) + self.H4) * np.exp(-1j * hssp)
+        Z10 = (Z9 * np.exp(1j * hssp) + self.H4) * np.exp(-1j * hssp)
+
+        # Magnet coordinate with Z8 as center and x as the top edge of the magnet
+        Z8a = -1j * (self.H3 - self.H2)
+        Z8b = self.W2
+        Z8c = Z8b + self.W4
+        Z5 = Z8b - 1j * self.H3
+        Z4 = Z8c - 1j * self.H3
+        Z6 = Z5 + 1j * self.H2
+        Z3 = Z4 + 1j * self.H2
+
+        Zmag = np.array([Z8a, Z8b, Z6, Z5, Z4, Z3, Z8c])
+        Zmag = Zmag * np.exp(1j * np.angle(Z9 - Z8))
+        Zmag = Zmag + Z8
+
+        # final complex numbers Zmag=[Z8b Z6 Z5 Z4 Z3 Z8c]
+        (Z8a, Z8b, Z6, Z5, Z4, Z3, Z8c) = Zmag
+
+        # Rotation so [Z1,Z2] is parallel to the x axis
+        Z3r, Z1r, Z6r = (
+            Z3 * np.exp(1j * hssp),
+            Z1 * np.exp(1j * hssp),
+            Z6 * np.exp(1j * hssp),
+        )
+        # numerical resolution to find the last point Z2
+        x = scipy_optimize.fsolve(
+            lambda x: np.imag((Z3r - (Z1r - x)) / (Z6r - Z3r)), self.H3 - self.H2
+        )
+        Z2 = (Z1r - x[0]) * np.exp(-1j * hssp)
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        point_dict["Z7"] = Z7
+        point_dict["Z8"] = Z8
+        point_dict["Z9"] = Z9
+        point_dict["Z10"] = Z10
+        point_dict["Z11"] = Z11
+        point_dict["Z8a"] = Z8a
+        point_dict["Z8b"] = Z8b
+        point_dict["Z8c"] = Z8c
+
+        # Symmetry
+        point_dict["Z1s"] = Z1.conjugate()
+        point_dict["Z2s"] = Z2.conjugate()
+        point_dict["Z3s"] = Z3.conjugate()
+        point_dict["Z4s"] = Z4.conjugate()
+        point_dict["Z5s"] = Z5.conjugate()
+        point_dict["Z6s"] = Z6.conjugate()
+        point_dict["Z7s"] = Z7.conjugate()
+        point_dict["Z8s"] = Z8.conjugate()
+        point_dict["Z9s"] = Z9.conjugate()
+        point_dict["Z10s"] = Z10.conjugate()
+        point_dict["Z11s"] = Z11.conjugate()
+        point_dict["Z8as"] = Z8a.conjugate()
+        point_dict["Z8bs"] = Z8b.conjugate()
+        point_dict["Z8cs"] = Z8c.conjugate()
+        return point_dict

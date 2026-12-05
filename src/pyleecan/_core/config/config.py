@@ -56,6 +56,10 @@ DEFAULT_CONFIG: dict[str, dict] = {
 COLOR_PATH = join(dirname(__file__), "pyleecan_color.json")
 """Colors of the library"""
 
+GUI_FOLDERS = ("gui", "GUI")
+"""Folders of the user with the style sheet of the GUI: the one of v2, then the one of v1"""
+PLOT_FOLDERS = ("plot", "Plot")
+"""Folders of the user with the colors of the plots: the one of v2, then the one of v1"""
 V1_CONF_NAME = "main_config_dict.json"
 """Configuration file of v1: read when there is none of v2, never written"""
 
@@ -66,13 +70,13 @@ def default_config() -> dict:
     config["MAIN"]["MACHINE_DIR"] = join(paths.USER_DIR, "machines").replace("\\", "/")
     config["MAIN"]["MATLIB_DIR"] = join(paths.USER_DIR, "materials").replace("\\", "/")
     config["GUI"]["CSS_PATH"] = _find_file(
-        ("GUI", "gui"), config["GUI"]["CSS_NAME"], join(paths.RES_PATH, "pyleecan.css")
+        GUI_FOLDERS, config["GUI"]["CSS_NAME"], join(paths.RES_PATH, "pyleecan.css")
     )
     return config
 
 
 def save_config_dict(config_dict: dict) -> None:
-    """Save the values differing from the default ones in the file of the user
+    """Save the values differing from the default ones in the file of the user.
 
     Parameters
     ----------
@@ -88,7 +92,7 @@ def save_config_dict(config_dict: dict) -> None:
     # The file is written only when its content changes, and atomically (temporary file
     # then replace): another process never reads a truncated file
     if isfile(path):
-        with open(path, "r", encoding="utf-8") as config_file:
+        with open(path, encoding="utf-8") as config_file:
             if config_file.read() == content:
                 return
     makedirs(dirname(path), exist_ok=True)
@@ -114,9 +118,9 @@ def _changed_values(config, default):
     values = {}
     for key, value in config.items():
         if isinstance(value, dict) and isinstance(default.get(key), dict):
-            value = _changed_values(value, default[key])
-            if value:
-                values[key] = value
+            changed = _changed_values(value, default[key])
+            if changed:
+                values[key] = changed
         elif key not in default or value != default[key]:
             values[key] = value
     return values
@@ -133,7 +137,7 @@ def _keep_missing_folders(values, saved):
 def _read_config(path):
     """Content of a config file ({} if it is missing or not readable)."""
     try:
-        with open(path, "r", encoding="utf-8") as config_file:
+        with open(path, encoding="utf-8") as config_file:
             values = load(config_file)
     except FileNotFoundError:
         return {}
@@ -159,7 +163,7 @@ def _v1_config():
 
 
 def get_config_dict() -> dict:
-    """Return the config dict (default values, updated by the ones of the user)
+    """Return the config dict (default values, updated by the ones of the user).
 
     Returns
     -------
@@ -180,9 +184,9 @@ def get_config_dict() -> dict:
         config_dict["GUI"]["CSS_PATH"] = default["GUI"]["CSS_PATH"]
 
     # Colors of the library, then of the user
-    with open(COLOR_PATH, "r", encoding="utf-8") as color_file:
+    with open(COLOR_PATH, encoding="utf-8") as color_file:
         config_dict["PLOT"]["COLOR_DICT"] = load(color_file)
-    color_path = _find_file(("Plot", "plot"), config_dict["PLOT"]["COLOR_DICT_NAME"])
+    color_path = _find_file(PLOT_FOLDERS, config_dict["PLOT"]["COLOR_DICT_NAME"])
     if color_path:
         update_dict(
             source=config_dict["PLOT"]["COLOR_DICT"], update=_read_config(color_path)
@@ -208,7 +212,7 @@ def _register_colormap(color_dict):
         return
     except ValueError:
         pass
-    path = "" if "." in name else _find_file(("Plot", "plot"), name + ".npy")
+    path = "" if "." in name else _find_file(PLOT_FOLDERS, name + ".npy")
     if path:
         colormaps.register(cmap=ListedColormap(np_load(path)), name=name)
     else:
@@ -225,7 +229,7 @@ def _find_file(folders, name, library=""):
 
 
 def update_dict(source, update):
-    """Update a dict with the values of another one, level by level"""
+    """Update a dict with the values of another one, level by level."""
     for key, value in update.items():
         if isinstance(value, dict):
             source[key] = update_dict(source.get(key, {}), value)

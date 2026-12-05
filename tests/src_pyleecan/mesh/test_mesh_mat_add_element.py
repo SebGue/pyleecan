@@ -1,13 +1,11 @@
-# -*- coding: utf-8 -*-
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 
 
-class Test_add_element(object):
-    """unittest for add_element method in Mesh classes"""
+class Test_add_element:
+    """Unittest for add_element method in Mesh classes."""
 
     def setup_method(self, method):
         self.mesh = MeshMat()
@@ -16,7 +14,7 @@ class Test_add_element(object):
         self.DELTA = 1e-10
 
     def test_MeshMat_add_1element(self):
-        """unittest with ElementMat, add 1 element"""
+        """Unittest with ElementMat, add 1 element."""
 
         points_test = np.array([0, 1])
         self.mesh.add_element(np.array([0, 1]), "segment2")
@@ -41,7 +39,7 @@ class Test_add_element(object):
         assert abs(self.mesh.element_dict["segment2"].nb_element - 1) < self.DELTA, msg
 
     def test_MeshMat_add_3element(self):
-        """unittest with MeshMat, add 3 different elements"""
+        """Unittest with MeshMat, add 3 different elements."""
 
         points_test = np.array([0, 1])
         self.mesh.add_element(points_test, "segment2")
@@ -88,7 +86,7 @@ class Test_add_element(object):
         assert abs(self.mesh.element_dict["triangle3"].nb_element - 1) < self.DELTA, msg
 
     def test_MeshMat_add_exist(self):
-        """unittest with MeshMat, try to add an already existing element."""
+        """Unittest with MeshMat, try to add an already existing element."""
         points_test = np.array([0, 1])
         self.mesh.add_element(points_test, "segment2")
         points_test = np.array([1, 2])
@@ -108,14 +106,14 @@ class Test_add_element(object):
         assert abs(self.mesh.element_dict["segment2"].nb_element - 2) < self.DELTA, msg
 
     def test_MeshMat_add_stupid(self):
-        """unittest with ElementMat and 2 segment element and 1 triangle, add 1 triangle with a group number."""
+        """Unittest with ElementMat and 2 segment element and 1 triangle, add 1 triangle with a group number."""
 
         self.mesh.add_element(np.array([0, 1]), "segment2")
         test1 = self.mesh.add_element(None, "segment2")
         assert not test1
         test2 = self.mesh.add_element(np.array([0, 1, 2]), "segment2")
         assert not test2
-        test3 = self.mesh.add_element(np.array([1, 1]), "segment2")
+        self.mesh.add_element(np.array([1, 1]), "segment2")
         assert not test2
 
         solution = np.array([0, 1], dtype=int)

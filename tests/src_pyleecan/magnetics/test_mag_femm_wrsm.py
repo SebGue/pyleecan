@@ -1,17 +1,21 @@
-from os.path import join
-import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
+from os.path import join
+
+import matplotlib.pyplot as plt
 import pytest
 from numpy.testing import assert_array_almost_equal
+
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dqf import OPdqf
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.definitions import dict_2D
+
+
 @pytest.mark.femm
 def test_FEMM_compare_Zoe(tmp_path):
-    """Test compute the Flux in FEMM of machine Zoe, with and without symmetry"""
+    """Test compute the Flux in FEMM of machine Zoe, with and without symmetry."""
     Zoe = load_machine("Renault_Zoe")
     simu = Simu1(
         name="test_FEMM_compare_Zoe", machine=Zoe, path_result=tmp_path.as_posix()
@@ -29,7 +33,7 @@ def test_FEMM_compare_Zoe(tmp_path):
         is_periodicity_a=False, is_periodicity_t=False, nb_worker=cpu_count()
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     assert Zoe.comp_periodicity_spatial() == (2, True)
     # Copy the simu and activate the symmetry

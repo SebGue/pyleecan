@@ -5,16 +5,19 @@ from typing import TYPE_CHECKING, ClassVar, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
+from pyleecan._core.lazy_modules import mpl_patches, plt
+from pyleecan._core.logger_context import get_logger
+from pyleecan.geometry.surface import Surface
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_multi import LamSlotMulti
 from pyleecan.machine.machine import Machine
 from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB, decode_label
+from pyleecan.machine.utils.phase_legend import phase_legend
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
@@ -25,7 +28,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotMultiWind(LamSlotMulti):
-    """Lamination with list of Slot filled with winding
+    """Lamination with list of Slot filled with winding.
 
     Attributes
     ----------
@@ -39,9 +42,7 @@ class LamSlotMultiWind(LamSlotMulti):
     """Colors of the phases in the plots"""
 
     Ksfill: float | None = Field(default=None, ge=0, le=1)
-    """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""
     winding: Winding = Field(default_factory=lambda: Winding())
-    """Lamination's Winding"""
 
     def build_geometry(
         self,
@@ -51,12 +52,10 @@ class LamSlotMultiWind(LamSlotMulti):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build the geometry of the LamSlotMulti with winding in slots
+        """Build the geometry of the LamSlotMulti with winding in slots.
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            A LamSlotMultiWind object
         sym : int
             Symmetry factor (1: full machine, 2: half of the machine...)
         alpha : float
@@ -88,10 +87,6 @@ class LamSlotMultiWind(LamSlotMulti):
         # getting the winding surface
         surf_list = []
         if self.slot_list is not None and self.slot_list[0].Zs != 0:
-            if self.is_stator:
-                st = "Stator"
-            else:
-                st = "Rotor"
             # getting angle between Slot
             angle = self.alpha
             # getting Nrad and Ntan
@@ -101,7 +96,10 @@ class LamSlotMultiWind(LamSlotMulti):
             else:
                 try:
                     Nrad, Ntan = self.winding.get_dim_wind(lam=self)
-                except Exception:
+                except Exception:  # noqa: BLE001 (conductors not drawn in their layers)
+                    get_logger(self).debug(
+                        "Conductors not drawn in their layers", exc_info=True
+                    )
                     Nrad, Ntan = 1, 1
 
                 for ii in range(int(len(angle) / sym)):  # for each slot
@@ -129,12 +127,10 @@ class LamSlotMultiWind(LamSlotMulti):
 
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
-        By convention a "Tooth" is centered on the X axis
+        By convention a "Tooth" is centered on the X axis.
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            a LamSlotMultiWind object
         is_plot : bool
             True to plot d axis position regarding unit mmf
         machine : Machine
@@ -163,12 +159,10 @@ class LamSlotMultiWind(LamSlotMulti):
         *,
         machine: Machine,
     ) -> int:
-        """Compute the rotation direction of the fundamental magnetomotive force induced by the winding
+        """Compute the rotation direction of the fundamental magnetomotive force induced by the winding.
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            A LamSlotMultiWind object
         current_dir: int
             Stator current rotation direction +/-1
         phase_dir: int
@@ -203,12 +197,10 @@ class LamSlotMultiWind(LamSlotMulti):
         *,
         machine: Machine,
     ) -> tuple[DataND, DataND]:
-        """Compute the winding Unit magnetomotive force
+        """Compute the winding Unit magnetomotive force.
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            an LamSlotMultiWind object
         Na : int
             Space discretization for offline computation (otherwise use out.elec.angle)
         Nt : int
@@ -254,12 +246,10 @@ class LamSlotMultiWind(LamSlotMulti):
         per_a: int = 1,
     ) -> np.ndarray:
         """Computation of the winding function for the lamination.
-        By convention a tooth is centered on the X axis
+        By convention a tooth is centered on the X axis.
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            A LamSlotMultiWind object
         angle : ndarray
             Space discretization to compute the winding functions
         Na : int
@@ -333,12 +323,7 @@ class LamSlotMultiWind(LamSlotMulti):
         return wf
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
-
-        Parameters
-        ----------
-        self : LamSlotMultiWind
-            A LamSlotMultiWind object
+        """Return the number of pair of pole of the Lamination.
 
         Returns
         -------
@@ -368,12 +353,10 @@ class LamSlotMultiWind(LamSlotMulti):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> list | tuple[Figure, Axes]:
-        """Plot the Lamination with empty Slots in a matplotlib fig
+        """Plot the Lamination with empty Slots in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamSlotMultiWind
-            a LamSlotMultiWind object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -428,7 +411,10 @@ class LamSlotMultiWind(LamSlotMulti):
                 try:
                     wind_mat = self.winding.get_connection_mat(self.get_Zs(), lam=self)
                     qs = self.winding.qs
-                except:
+                except Exception:  # noqa: BLE001 (summary without the winding matrix)
+                    get_logger(self).debug(
+                        "Summary without the winding matrix", exc_info=True
+                    )
                     wind_mat = None
                     qs = 1
         else:
@@ -491,7 +477,7 @@ class LamSlotMultiWind(LamSlotMulti):
                 add_patch(ax, patch)
 
             # Axis Setup
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # Window title
             if self.is_stator:
@@ -524,44 +510,31 @@ class LamSlotMultiWind(LamSlotMulti):
                 # Add the winding legend only if needed
                 if not is_lam_only:
                     if self.winding is not None:
-                        phase_name = [
-                            prefix + n for n in gen_name(qs, is_add_phase=True)
-                        ]
-                        for ii in range(qs):
-                            if not phase_name[ii] in label_leg and not is_add_sign:
-                                # Avoid adding twice the same label
-                                index = ii % len(self.PHASE_COLORS)
-                                patch_leg.append(
-                                    mpl_patches.Patch(color=self.PHASE_COLORS[index])
-                                )
-                                label_leg.append(phase_name[ii])
-                            if not "Phase +" in label_leg and is_add_sign:
-                                # Avoid adding twice the same label
-                                index = ii % len(self.PHASE_COLORS)
-                                patch_leg.append(
-                                    mpl_patches.Patch(
-                                        color=self.PHASE_COLORS[index],
-                                        hatch=self.PLUS_HATCH,
-                                    )
-                                )
-                                label_leg.append(phase_name[ii] + " +")
-                            if not "Phase -" in label_leg and is_add_sign:
-                                # Avoid adding twice the same label
-                                index = ii % len(self.PHASE_COLORS)
-                                patch_leg.append(
-                                    mpl_patches.Patch(
-                                        color=self.PHASE_COLORS[index],
-                                        hatch=self.MINUS_HATCH,
-                                    )
-                                )
-                                label_leg.append(phase_name[ii] + " -")
+                        # Color of each phase, with the motif of each coil direction
+                        hatches = (
+                            {"+": self.PLUS_HATCH, "-": self.MINUS_HATCH}
+                            if is_add_sign
+                            else None
+                        )
+                        for patch, label in zip(
+                            *phase_legend(
+                                [prefix + n for n in gen_name(qs, is_add_phase=True)],
+                                self.PHASE_COLORS,
+                                hatches,
+                                edgecolor=Surface.PATCH_EDGE,
+                            ),
+                            strict=True,
+                        ):
+                            if label not in label_leg:  # Not twice the same label
+                                patch_leg.append(patch)
+                                label_leg.append(label)
                 ax.legend(patch_leg, label_leg)
 
             if save_path is not None:
                 fig.savefig(save_path)
                 plt.close(fig=fig)
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
         else:
             return patches
@@ -575,12 +548,10 @@ class LamSlotMultiWind(LamSlotMulti):
         *,
         machine: Machine,
     ) -> Figure:
-        """Plot the winding unit mmf as a function of space
+        """Plot the winding unit mmf as a function of space.
+
         Parameters
         ----------
-
-        self : LamSlotMultiWind
-            an LamSlotMultiWind object
         r_max : int
             Not used (same arguments for all the laminations)
         fig : Matplotlib.figure.Figure

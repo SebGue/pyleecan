@@ -10,67 +10,43 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class OP(PyleecanModel):
-    """Define the Operating Point of the simulation
+    """Define the Operating Point of the simulation.
 
     Attributes
     ----------
-    N0 : float or None, unit rpm, default None
-        Rotor speed
-    felec : float or None, unit Hz, default None
-        Electrical Frequency
-    Tem_av_ref : float or None, unit N.m, default None
-        Output average electromagnetic torque
-    Pem_av_ref : float or None, unit W, default None
-        Output average Electromagnetic Power
-    Pem_av_in : float or None, unit W, default None
-        Input average power (e.g. for generator mode)
+    N0 : float or None, default None
+        Rotor speed [rpm]
+    felec : float or None, default None
+        Electrical Frequency [Hz]
+    Tem_av_ref : float or None, default None
+        Output average electromagnetic torque [N.m]
+    Pem_av_ref : float or None, default None
+        Output average Electromagnetic Power [W]
+    Pem_av_in : float or None, default None
+        Input average power (e.g. for generator mode) [W]
     efficiency : float or None, default None
         Efficiency
     """
 
-    N0: float | None = Field(default=None, json_schema_extra={"unit": "rpm"})
-    """Rotor speed"""
-    felec: float | None = Field(default=None, json_schema_extra={"unit": "Hz"})
-    """Electrical Frequency"""
-    Tem_av_ref: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Output average electromagnetic torque"""
-    Pem_av_ref: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Output average Electromagnetic Power"""
-    Pem_av_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Input average power (e.g. for generator mode)"""
+    N0: float | None = None
+    felec: float | None = None
+    Tem_av_ref: float | None = None
+    Pem_av_ref: float | None = None
+    Pem_av_in: float | None = None
     efficiency: float | None = None
-    """Efficiency"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
         def get_N0(self, *args: Any, **kwargs: Any) -> float: ...
 
-        @property
-        def Id_ref(self) -> Any: ...
-        @Id_ref.setter
-        def Id_ref(self, value: Any) -> None: ...
-
-        @property
-        def Iq_ref(self) -> Any: ...
-        @Iq_ref.setter
-        def Iq_ref(self, value: Any) -> None: ...
-
-        @property
-        def Ud_ref(self) -> Any: ...
-        @Ud_ref.setter
-        def Ud_ref(self, value: Any) -> None: ...
-
-        @property
-        def Uq_ref(self) -> Any: ...
-        @Uq_ref.setter
-        def Uq_ref(self, value: Any) -> None: ...
-
-        @property
-        def If_ref(self) -> Any: ...
-        @If_ref.setter
-        def If_ref(self, value: Any) -> None: ...
+        Id_ref: Any = Field(init=False)
+        Iq_ref: Any = Field(init=False)
+        Ud_ref: Any = Field(init=False)
+        Uq_ref: Any = Field(init=False)
+        If_ref: Any = Field(init=False)
 
         def get_felec(self, *args: Any, **kwargs: Any) -> float: ...
 
@@ -89,14 +65,12 @@ class OP(PyleecanModel):
         def get_slip(self, *args: Any, **kwargs: Any) -> float: ...
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
-        """get the OP_matrix by identifying the columns
+        """Get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
-        get_OP_array(OP_matrix) calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem")
+        get_OP_array(OP_matrix) calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem").
 
         Parameters
         ----------
-        self : OP
-            Operating Point object to convert to a matrix
         *arg_list : list of str
             arguments to specify the OP_matrix columns name
 
@@ -107,7 +81,7 @@ class OP(PyleecanModel):
         """
 
         # Extract arg_list it the function called from another script with *arg_list
-        if len(arg_list) == 1 and type(arg_list[0]) == tuple:
+        if len(arg_list) == 1 and type(arg_list[0]) is tuple:
             arg_list = arg_list[0]
         arg_list = list(arg_list)
 
@@ -174,3 +148,53 @@ class OP(PyleecanModel):
                 )
 
         return OP_matrix
+
+    def is_same_OP(
+        self,
+        OP: OP,
+        *,
+        is_speed: bool = True,
+        rtol: float = 1e-6,
+        atol: float = 1e-6,
+    ) -> bool:
+        """Whether another operating point is the same: same class, speed, and load (currents, rotor current and slip
+        included, or voltages when the currents are not given); the references of torque and power, and the values
+        computed (efficiency), are not compared.
+
+        Parameters
+        ----------
+        OP : OP
+            Operating point to compare
+        is_speed : bool
+            True to compare the speeds (N0)
+        rtol : float
+            Relative tolerance on the values
+        atol : float
+            Absolute tolerance on the values (A, V, rpm)
+
+        Returns
+        -------
+        is_same : bool
+            True if the operating points are the same
+        """
+        if type(OP) is not type(self):
+            return False
+        values, values_OP = self._get_load(), OP._get_load()
+        if is_speed:
+            values["N0"], values_OP["N0"] = self.N0, OP.N0
+        if values.keys() != values_OP.keys():
+            return False
+        for name, value in values.items():
+            value_OP = values_OP[name]
+            if value is None or value_OP is None:
+                if value is not value_OP:
+                    return False
+            elif not np.isclose(value, value_OP, rtol=rtol, atol=atol):
+                return False
+        return True
+
+    def _get_load(self) -> dict[str, float | None]:
+        """Quantities defining the load of the operating point (currents, or voltages when they are not given), the
+        speed apart.
+        """
+        return {}

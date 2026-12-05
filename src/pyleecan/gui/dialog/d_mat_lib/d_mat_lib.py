@@ -7,13 +7,13 @@ from typing import Any
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan.gui.utils.draft import empty_all
-from pyleecan.material.material import Material
-from pyleecan._core.io.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
-from pyleecan.gui.dialog.d_mat_lib.ui_d_mat_lib import Ui_DMatLib
-from pyleecan.definitions import config_dict
 from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.config.user_files import is_library_file
+from pyleecan._core.io.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
+from pyleecan.definitions import config_dict
+from pyleecan.gui.dialog.d_mat_lib.ui_d_mat_lib import Ui_DMatLib
+from pyleecan.gui.utils.draft import empty_all
+from pyleecan.material.material import Material
 
 
 class DMatLib(Ui_DMatLib, QDialog):
@@ -26,12 +26,10 @@ class DMatLib(Ui_DMatLib, QDialog):
     """Signal: the list of materials changed"""
 
     def __init__(self, material_dict, machine=None, is_lib_mat=True, selected_id=0):
-        """Init the Matlib GUI
+        """Init the Matlib GUI.
 
         Parameters
         ----------
-        self : DMatLib
-            a DMatLib object
         material_dict: dict
             Materials dictionary (library + machine)
         machine : Machine
@@ -61,7 +59,7 @@ class DMatLib(Ui_DMatLib, QDialog):
             elif isinstance(material_dict[key], str):
                 self.material_dict[key] = material_dict[key]
             else:
-                raise Exception("Unknow type in material_dict")
+                raise ValueError("Unknow type in material_dict")
         self.edited_material_list = list()  # Material from library with modifications
 
         # keep machine to edit materials (while closing)
@@ -99,13 +97,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.w_setup.saveNeededChanged.connect(self.update_material_edit_status)
 
     def delete_material(self):
-        """Delete the selected material from the Library
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        """
+        """Delete the selected material from the Library."""
         current_mat, key, index = self.get_current_material()
 
         if self.is_lib_mat and is_library_file(current_mat.path):
@@ -179,7 +171,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.materialListChanged.emit()
 
     def edit_in_machine(self):
-        """Copy the material to be edited in the machine only"""
+        """Copy the material to be edited in the machine only."""
         # Create new material from unmodified version of material
         current_mat, _, _ = self.get_current_material(is_reference=True)
         new_mat = current_mat.model_copy(deep=True)
@@ -223,12 +215,10 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.materialListChanged.emit()
 
     def get_current_material(self, is_reference=False):
-        """Return the current selected material
+        """Return the current selected material.
 
         Parameters
         ----------
-        self : DMatLib
-            A DMatLib object
         is_reference : bool
             False (default): return from edited matlib else from reference
 
@@ -263,12 +253,10 @@ class DMatLib(Ui_DMatLib, QDialog):
     #########################################
     def new_material(self, is_copy=True):
         """Open the setup material GUI to create a new material according to
-        the current material
+        the current material.
 
         Parameters
         ----------
-        self : DMatLib
-            A DMatLib object
         is_copy : bool
             True copy current material, else use empty material
         """
@@ -335,13 +323,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.materialListChanged.emit()
 
     def rename_material(self):
-        """Rename the selected material from the Library/Machine
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        """
+        """Rename the selected material from the Library/Machine."""
 
         # Path have been updated in the widget
         old_path = self.w_setup.init_path
@@ -407,7 +389,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.materialListChanged.emit()
 
     def revert_material(self):
-        """Revert current material"""
+        """Revert current material."""
 
         mat_ref, key, index = self.get_current_material(is_reference=True)
         mat = mat_ref.model_copy(deep=True)
@@ -417,7 +399,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.update_material_edit_status()  # Set Material to no longer edited
 
     def save_material(self):
-        """Material have been saved => Update references"""
+        """Material have been saved => Update references."""
         mat, key, index = self.get_current_material()
 
         # Saving material (if in Library only)
@@ -464,12 +446,10 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.w_setup.set_save_needed(is_save_needed=False)
 
     def select_current_material(self, index=None, is_lib_mat=True):
-        """Change the current selected material
+        """Change the current selected material.
 
         Parameters
         ----------
-        self : DMatLib
-            A DMatLib object
         index : int
             Row indew to select in the treeview (None use current)
         is_lib_mat : bool
@@ -490,7 +470,7 @@ class DMatLib(Ui_DMatLib, QDialog):
 
     def update_material_edit_status(self):
         """Keep track that the current material is different from the reference
-        and not saved yet
+        and not saved yet.
         """
         if self.is_lib_mat:  # Available only for library materials
             mat, _, _ = self.get_current_material()
@@ -509,19 +489,13 @@ class DMatLib(Ui_DMatLib, QDialog):
                     item.setText(item.text()[:-2])
 
     def update_material_wid(self):
-        """Display the current selected material"""
+        """Display the current selected material."""
         material, _, _ = self.get_current_material()
         is_save_needed = material in self.edited_material_list
         self.w_setup.set_material(material=material, is_save_needed=is_save_needed)
 
     def update_treeview_material(self):
-        """Update the list of Material with the current content of MatLib/Machine
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        """
+        """Update the list of Material with the current content of MatLib/Machine."""
         material_dict = self.material_dict
 
         # Filter the material Library
@@ -533,7 +507,7 @@ class DMatLib(Ui_DMatLib, QDialog):
             ):
                 continue  # Skip add if not matching filter
             # Add material name as "005 - M400_50A"
-            mat_text = "%03d" % (ii + 1) + " - " + str(mat.name)
+            mat_text = format(ii + 1, "03d") + " - " + str(mat.name)
             if mat in self.edited_material_list:
                 mat_text += " *"
             self.nav_mat.addItem(mat_text)
@@ -549,7 +523,7 @@ class DMatLib(Ui_DMatLib, QDialog):
                 continue  # Skip add if not matching filter
             # Add material name as "005 - M400_50A"
             mat_text = (
-                "%03d" % (len(material_dict[LIB_KEY]) + ii + 1) + " - " + str(mat.name)
+                format(len(material_dict[LIB_KEY]) + ii + 1, "03d") + " - " + str(mat.name)
             )
             if mat in self.edited_material_list:
                 mat_text += " *"
@@ -565,12 +539,10 @@ class DMatLib(Ui_DMatLib, QDialog):
             self.nav_mat_mach.setVisible(True)
 
     def user_path(self, path):
-        """Path to save a material: the library of pyleecan is not written
+        """Path to save a material: the library of pyleecan is not written.
 
         Parameters
         ----------
-        self : DMatLib
-            A DMatLib object
         path : str
             Path of the material
 
@@ -589,7 +561,7 @@ class DMatLib(Ui_DMatLib, QDialog):
 
 
 def update_text(label, name, value, unit):
-    """Update a Qlabel with the value if not None
+    """Update a Qlabel with the value if not None.
 
     Parameters
     ----------
@@ -607,7 +579,7 @@ def update_text(label, name, value, unit):
     else:
         val = str(value)
         if len(val) > 8:
-            val = "%1.2e" % value  # formating: 1.23e+08
+            val = format(value, "1.2e")  # formating: 1.23e+08
     if val[-2:] == ".0":  # Remove ".0" sufix
         val = val[:-2]
 

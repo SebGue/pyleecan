@@ -1,25 +1,21 @@
-import pytest
+from copy import copy
 from os.path import join
 
-from copy import copy
-
+import pytest
 from numpy import sqrt
-import numpy as np
+
 from pyleecan import load_machine
+from pyleecan.post.post_function import PostFunction
+from pyleecan.post.post_method import PostMethod
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_param_sweep import VarParamSweep
 from pyleecan.slot.hole_m51 import HoleM51
 from pyleecan.slot.hole_m52 import HoleM52
 from pyleecan.slot.hole_m53 import HoleM53
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.post.post_function import PostFunction
-from pyleecan.post.post_method import PostMethod
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.var_param_sweep import VarParamSweep
-from pyleecan.simulation.param_explorer_set import ParamExplorerSet
-from pyleecan.simulation.data_keeper import DataKeeper
-
-from pyleecan.definitions import DATA_DIR
-
 from tests.data import TEST_DATA_DIR
 
 
@@ -36,7 +32,7 @@ class ExamplePostMethod(PostMethod):
 
 
 def test_post_var_simu():
-    """Test the simulation.var_simu.post_list"""
+    """Test the simulation.var_simu.post_list."""
 
     Toyota_Prius = load_machine("Toyota_Prius")
 

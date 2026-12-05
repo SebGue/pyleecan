@@ -35,7 +35,7 @@ def values_equal(left, right):
             return bool(np.array_equal(left, right))
     if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
         return len(left) == len(right) and all(
-            values_equal(a, b) for a, b in zip(left, right)
+            values_equal(a, b) for a, b in zip(left, right, strict=True)
         )
     if isinstance(left, dict) and isinstance(right, dict):
         return left.keys() == right.keys() and all(

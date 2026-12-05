@@ -1,20 +1,20 @@
 """Fourier transforms with non uniform axes."""
 
-from typing import Dict, List
-
 import numpy as np
+
+from pyleecan._core.logger_context import get_logger
 
 
 def matrice_D(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     """
-    Construct discrete Fourier transform matrix
+    Construct discrete Fourier transform matrix.
     """
     return np.exp(-1j * np.outer(f * 2 * np.pi, t))
 
 
-def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
+def nudftn(a: np.ndarray, axes_dict: dict[int, list[np.ndarray]]) -> np.ndarray:
     """
-    Compute the non uniform discrete Fourier Transform
+    Compute the non uniform discrete Fourier Transform.
 
     Parameters
     ----------
@@ -43,7 +43,7 @@ def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
             space = s[1:] - s[:-1]
             if np.nanmax(f) > (1 / (2 * np.mean(space))):
                 # Display warning
-                print(
+                get_logger().warning(
                     f"The maximum frequency ({np.nanmax(f)}) is greater than the 1/(2*mean of each timestep) ({1 / (2 * np.mean(space))}), aliasing may occur."
                 )
 
@@ -71,14 +71,14 @@ def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
 
 
 def matrice_E(t: np.ndarray, f: np.ndarray) -> np.ndarray:
-    """Construct inverse discrete Fourier transform matrix"""
+    """Construct inverse discrete Fourier transform matrix."""
 
     return np.exp(1j * np.outer(t, f * 2 * np.pi))
 
 
-def inudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
+def inudftn(a: np.ndarray, axes_dict: dict[int, list[np.ndarray]]) -> np.ndarray:
     """
-    Compute the non uniform discrete Fourier Transform
+    Compute the non uniform discrete Fourier Transform.
 
     Parameters
     ----------
@@ -118,7 +118,8 @@ def inudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray
 
 def is_uniform(vect_a: np.ndarray, rtol: float = 1e-05, atol: float = 1e-8) -> bool:
     """
-    Tests if the array vect_a is uniform
+    Tests if the array vect_a is uniform.
+
     Parameters
     ----------
     vect_a: array
@@ -127,13 +128,14 @@ def is_uniform(vect_a: np.ndarray, rtol: float = 1e-05, atol: float = 1e-8) -> b
         Relative tolerance parameter
     atol: float
         Absolut tolerance parameter
+
     Returns
     -------
     y: boolean
     boolean True if absolute(a - b) <= (atol + rtol * absolute(b))
     """
 
-    assert type(vect_a) == type(np.ndarray(shape=())), TypeError(
+    assert type(vect_a) is type(np.ndarray(shape=())), TypeError(
         "Time or space vector given must be a ndarray"
     )
     n = len(vect_a)

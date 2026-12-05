@@ -1,15 +1,13 @@
-# -*- coding: utf-8 -*-
 
-import pytest
 from os.path import join
 
+import pytest
 from numpy import array_equal
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot import Slot
-
 from tests.data import TEST_DATA_DIR
 from tests.data.windings import wind_mat
 
@@ -52,7 +50,7 @@ exp_imp_list.append({"test_obj": test_obj, "exp_shape": exp_shape})
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
 def test_export_import_Head_Full(test_dict, tmp_path):
-    """Check that export/import works"""
+    """Check that export/import works."""
 
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
@@ -78,7 +76,7 @@ def test_export_import_Head_Full(test_dict, tmp_path):
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
 def test_export_import_Data_Full(test_dict, tmp_path):
-    """Check that export/import works"""
+    """Check that export/import works."""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=True, Skip=False
@@ -102,7 +100,7 @@ def test_export_import_Data_Full(test_dict, tmp_path):
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
 def test_export_import_Head_Empty(test_dict, tmp_path):
-    """Check that export/import works"""
+    """Check that export/import works."""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=True, Skip=True
@@ -126,7 +124,7 @@ def test_export_import_Head_Empty(test_dict, tmp_path):
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
 def test_export_import_Data_Empty(test_dict, tmp_path):
-    """Check that export/import works"""
+    """Check that export/import works."""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=False, Skip=True
@@ -163,3 +161,11 @@ def test_import_periodicity():
         lam=lam,
     )
     assert array_equal(wind_per, lam.winding.get_connection_mat(lam=lam))
+
+
+def test_import_header_is_a_value(tmp_path):
+    """The header of a winding file is read as a value: code in it is refused, not run."""
+    path = tmp_path / "winding.csv"
+    path.write_text('"(__import__(\'os\').getcwd())"\n0,0,0,1\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="malformed"):
+        WindingUD().import_from_csv(str(path))

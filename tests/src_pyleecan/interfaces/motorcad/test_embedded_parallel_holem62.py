@@ -1,10 +1,10 @@
-from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
 
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.slot.hole_m62 import HoleM62
 
 holeM62_test = list()
@@ -55,10 +55,10 @@ holeM62_test.append(
 )
 
 
-class TestComplexRuleholeM62(object):
+class TestComplexRuleholeM62:
     @pytest.mark.parametrize("test_dict", holeM62_test)
     def test_embedded_parallel_holeM62(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

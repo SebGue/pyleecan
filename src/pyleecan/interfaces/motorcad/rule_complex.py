@@ -12,54 +12,29 @@ if TYPE_CHECKING:
 
 
 class RuleComplex(Rule):
-    """complex rules
+    """Rule of conversion: a function converting several parameters.
 
     Attributes
     ----------
     fct_name : str or None, default None
-        fonction name to convert
+        Fonction name to convert
     folder : str or None, default None
-        name source
+        Name source
     param_dict : dict, default {}
-        dict to pass param
+        Dict to pass param
     """
 
     fct_name: str | None = None
-    """fonction name to convert"""
     folder: str | None = None
-    """name source"""
     param_dict: dict[str, Any] = Field(default_factory=dict)
-    """dict to pass param"""
-
-    def _set_fct_name(self, value: str) -> None:
-        """find the path of a function
-
-        Parameters
-        ----------
-        self : RuleComplex
-            A RuleComplex object
-        value : str
-            name of file for complex rule
-
-        """
-
-        # Check that value is a str
-        check_var("_fct_name", value, "str")
-
-        # The rule functions are found from the name when the rule runs
-        # (convert_to_P / convert_to_other call rule_function_module): the legacy
-        # other_to_P / P_to_other attributes are not set
-        self._fct_name = value
 
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict
     ):
-        """Selects value in machine and implements it in other_dict
+        """Selects value in machine and implements it in other_dict.
 
         Parameters
         ----------
-        self : RuleComplex
-            a RuleComplex object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
@@ -84,12 +59,10 @@ class RuleComplex(Rule):
         return other_dict
 
     def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
-        """Selects value in other_dict and implements it in machine
+        """Selects value in other_dict and implements it in machine.
 
         Parameters
         ----------
-        self : RuleComplex
-            a RuleComplex object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
@@ -112,3 +85,21 @@ class RuleComplex(Rule):
         )
 
         return machine
+
+    def _set_fct_name(self, value: str) -> None:
+        """Find the path of a function.
+
+        Parameters
+        ----------
+        value : str
+            name of file for complex rule
+
+        """
+
+        # Check that value is a str
+        check_var("_fct_name", value, "str")
+
+        # The rule functions are found from the name when the rule runs
+        # (convert_to_P / convert_to_other call rule_function_module): the legacy
+        # other_to_P / P_to_other attributes are not set
+        self._fct_name = value

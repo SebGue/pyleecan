@@ -17,118 +17,44 @@ if TYPE_CHECKING:
 
 
 class SlotDC(Slot):
-    """Slot with two rods (for double squirrel cage)
+    """Slot with two rods (for double squirrel cage).
 
     Attributes
     ----------
-    W1 : float, unit m, default 0.0122, minimum 0
-        Slot isthmus width.
-    H1 : float, unit m, default 0.0122, minimum 0
-        Distance upper rod center to bore
-    D1 : float, unit m, default 0.001, minimum 0
-        Diameter upper rod
-    W2 : float, unit m, default 0.0122, minimum 0
-        Middle connection width
-    H2 : float, unit m, default 0.001, minimum 0
-        Height between the first and second center
-    D2 : float, unit m, default 0.001, minimum 0
-        Diameter upper section lower rod
-    H3 : float, unit m, default 0.001, minimum 0
-        Length of lower rod
-    R3 : float, unit m, default 0.001, minimum 0
-        Radius lower section lower rod
+    W1 : float, default 0.0122, minimum 0
+        Slot isthmus width [m]
+    H1 : float, default 0.0122, minimum 0
+        Distance upper rod center to bore [m]
+    D1 : float, default 0.001, minimum 0
+        Diameter upper rod [m]
+    W2 : float, default 0.0122, minimum 0
+        Middle connection width [m]
+    H2 : float, default 0.001, minimum 0
+        Height between the first and second center [m]
+    D2 : float, default 0.001, minimum 0
+        Diameter upper section lower rod [m]
+    H3 : float, default 0.001, minimum 0
+        Length of lower rod [m]
+    R3 : float, default 0.001, minimum 0
+        Radius lower section lower rod [m]
     """
 
-    W1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Distance upper rod center to bore"""
-    D1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Diameter upper rod"""
-    W2: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Middle connection width"""
-    H2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Height between the first and second center"""
-    D2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Diameter upper section lower rod"""
-    H3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Length of lower rod"""
-    R3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Radius lower section lower rod"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> list:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotDC
-            A SlotDC object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_list: list
-            A list of 15 Point
-
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z12|| = W1
-        # alpha = self.comp_angle_opening()
-        alpha = 2 * float(np.arcsin(self.W1 / (2 * Rbo)))
-
-        # Compute all points coordinates
-        Z0 = Rbo * np.exp(1j * 0)
-        Z1 = Rbo * np.exp(-1j * alpha / 2)
-        if self.is_outwards(lam=lam):
-            sign = +1
-        else:
-            sign = -1
-
-        Zc1 = Z1.real + sign * self.H1
-        Zc2 = Zc1 + sign * self.H2
-        Zc3 = Zc2 + sign * self.H3
-
-        Z2 = (
-            Zc1
-            - sign * np.sqrt((self.D1 / 2) ** 2 - (self.W1 / 2) ** 2)
-            - 1j * (self.W1 / 2)
-        )
-        Z3 = (
-            Zc1
-            + sign * np.sqrt((self.D1 / 2) ** 2 - (self.W2 / 2) ** 2)
-            - 1j * (self.W2 / 2)
-        )
-        Z4 = (
-            Zc2
-            - sign * np.sqrt((self.D2 / 2) ** 2 - (self.W2 / 2) ** 2)
-            - 1j * (self.W2 / 2)
-        )
-
-        Z5 = Zc2.real - 1j * self.D2 / 2
-        Z6 = Zc3.real - 1j * self.R3
-
-        # Symmetries
-        Z7 = Z6.conjugate()
-        Z8 = Z5.conjugate()
-        Z9 = Z4.conjugate()
-        Z10 = Z3.conjugate()
-        Z11 = Z2.conjugate()
-        Z12 = Z1.conjugate()
-
-        return [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10, Z11, Z12, Zc1, Zc2, Zc3]
+    W1: float = Field(default=0.0122, ge=0)
+    H1: float = Field(default=0.0122, ge=0)
+    D1: float = Field(default=0.001, ge=0)
+    W2: float = Field(default=0.0122, ge=0)
+    H2: float = Field(default=0.001, ge=0)
+    D2: float = Field(default=0.001, ge=0)
+    H3: float = Field(default=0.001, ge=0)
+    R3: float = Field(default=0.001, ge=0)
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         lam : Lamination
             Lamination holding the slot
 
@@ -196,12 +122,10 @@ class SlotDC(Slot):
         return curve_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotDC object is correct
+        """Check that the SlotDC object is correct.
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         lam : Lamination, optional
             Lamination holding the slot
 
@@ -219,12 +143,10 @@ class SlotDC(Slot):
             raise SlotCheckError("Slot 17 must have D1/2 + D2/2 < H2")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         lam : Lamination
             Lamination holding the slot
 
@@ -241,12 +163,10 @@ class SlotDC(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the top of the Slot is an Arc
+        Caution, the top of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -272,12 +192,10 @@ class SlotDC(Slot):
             return H + Harc
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -299,12 +217,10 @@ class SlotDC(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the top of the Slot is an Arc
+        Caution, the top of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -350,12 +266,10 @@ class SlotDC(Slot):
             return Swind + S6 + Sarc
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner surface for winding (by analytical computation)
+        """Compute the Slot inner surface for winding (by analytical computation).
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -416,12 +330,10 @@ class SlotDC(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
-        self : SlotDC
-            A SlotDC object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -461,3 +373,64 @@ class SlotDC(Slot):
         surface.translate(delta)
 
         return surface
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> list:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_list: list
+            A list of 15 Point
+
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z12|| = W1
+        # alpha = self.comp_angle_opening()
+        alpha = 2 * float(np.arcsin(self.W1 / (2 * Rbo)))
+
+        # Compute all points coordinates
+        Z1 = Rbo * np.exp(-1j * alpha / 2)
+        if self.is_outwards(lam=lam):
+            sign = +1
+        else:
+            sign = -1
+
+        Zc1 = Z1.real + sign * self.H1
+        Zc2 = Zc1 + sign * self.H2
+        Zc3 = Zc2 + sign * self.H3
+
+        Z2 = (
+            Zc1
+            - sign * np.sqrt((self.D1 / 2) ** 2 - (self.W1 / 2) ** 2)
+            - 1j * (self.W1 / 2)
+        )
+        Z3 = (
+            Zc1
+            + sign * np.sqrt((self.D1 / 2) ** 2 - (self.W2 / 2) ** 2)
+            - 1j * (self.W2 / 2)
+        )
+        Z4 = (
+            Zc2
+            - sign * np.sqrt((self.D2 / 2) ** 2 - (self.W2 / 2) ** 2)
+            - 1j * (self.W2 / 2)
+        )
+
+        Z5 = Zc2.real - 1j * self.D2 / 2
+        Z6 = Zc3.real - 1j * self.R3
+
+        # Symmetries
+        Z7 = Z6.conjugate()
+        Z8 = Z5.conjugate()
+        Z9 = Z4.conjugate()
+        Z10 = Z3.conjugate()
+        Z11 = Z2.conjugate()
+        Z12 = Z1.conjugate()
+
+        return [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10, Z11, Z12, Zc1, Zc2, Zc3]

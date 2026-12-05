@@ -1,23 +1,22 @@
 #!/usr/bin/env python
-# coding: utf-8
 """
-Test Pyleecan optimization module using Binh and Korn Function
- 
-Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems. 
-In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997 
+Test Pyleecan optimization module using Binh and Korn Function.
+
+Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems.
+In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997
 """
 # Imports
-import pytest
-from pyleecan import load_machine
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
-from pyleecan.optimization.opti_objective import OptiObjective
-from pyleecan.optimization.opti_problem import OptiProblem
-from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+import random
 from itertools import repeat
 
-import random
+import pytest
 
+from pyleecan import load_machine
+from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
+from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+from pyleecan.optimization.opti_objective import OptiObjective
+from pyleecan.optimization.opti_problem import OptiProblem
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.femm
@@ -59,11 +58,11 @@ def test_opti_preprocessing():
 
     # Feature to test
     def preprocessing(simu):
-        """Change rotor slot width"""
+        """Change rotor slot width."""
         simu.machine.rotor.slot.W0 = 40
 
     def evaluate(output):
-        """Skip calculations"""
+        """Skip calculations."""
         pass
 
     # Defining the problem

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from os.path import join
 
@@ -12,16 +11,14 @@ from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_w24 import SlotW24
-
 from tests.data.windings import wind_mat
-
 
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_24_plot(object):
+class Test_Slot_24_plot:
     def test_Lam_Wind_24_wind_22(self, tmp_path):
-        """Test machine plot with Slot 24 and winding rad=2, tan=2"""
+        """Test machine plot with Slot 24 and winding rad=2, tan=2."""
         print("\nTest plot Slot 24")
         plt.close("all")
         test_obj = MachineDFIM()

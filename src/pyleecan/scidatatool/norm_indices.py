@@ -6,19 +6,19 @@ from pyleecan.scidatatool.normalization import Normalization
 
 
 class NormIndices(Normalization):
-    """Return indices instead of axis values"""
+    """Return indices instead of axis values."""
 
     def normalize(
         self,
         values: np.ndarray,
     ):
-        """Normalizes axis values
+        """Normalizes axis values.
+
         Parameters
         ----------
-        self: NormIndices
-            a NormIndices object
         values: ndarray
             axis values
+
         Returns
         -------
         Vector of axis values

@@ -1,17 +1,14 @@
-# -*- coding: utf-8 -*-
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
-from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.node_mat import NodeMat
 
 DELTA = 1e-10
 
 
 def test_MeshMat():
-    """Test for 1 group"""
+    """Test for 1 group."""
 
     mesh = MeshMat()
     mesh.element_dict["triangle"] = ElementMat(nb_node_per_element=3)

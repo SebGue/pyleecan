@@ -5,9 +5,9 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import ParentMissingError
+from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.logger_context import get_logger
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
@@ -21,7 +21,7 @@ from pyleecan.machine.utils.schematics import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -29,94 +29,33 @@ if TYPE_CHECKING:
 
 
 class BoreSinePole(Bore):
-    """Class for Sine Field Pole Bore shape adapted from 'Muller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008.'
+    """Class for Sine Field Pole Bore shape adapted from 'Muller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008.'.
 
     Attributes
     ----------
     N : int, default 8, minimum 0
         Number of Poles
     k : float, default 1, minimum 0
-        pole width modifier
-    delta_d : float, unit m, default 0.001, minimum 0
-        d-axis air gap width
-    delta_q : float, unit m, minimum 0
-        q-axis air gap width
-    W0 : float or None, unit m, default None, minimum 0
-        Width of the pole
+        Pole width modifier
+    delta_d : float, default 0.001, minimum 0
+        D-axis air gap width [m]
+    delta_q : float, minimum 0
+        Q-axis air gap width [m]
+    W0 : float or None, default None, minimum 0
+        Width of the pole [m]
     """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
     """Color of the magnets in the plots"""
 
     N: int = Field(default=8, ge=0)
-    """Number of Poles"""
     k: float = Field(default=1, ge=0)
-    """pole width modifier"""
-    delta_d: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """d-axis air gap width"""
-    delta_q: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """q-axis air gap width"""
-    W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
-    """Width of the pole"""
-
-    @staticmethod
-    def _get_phi(obj: BoreSinePole, w, *, lam: Lamination) -> float:
-        """Return the angle of the pole width
-
-        Parameters
-        ----------
-        obj : BoreSinePole
-            a BoreSinePole object
-
-        Returns
-        -------
-        phi : float
-            angle of the pole width [rad]
-        """
-        phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
-        phi = scipy_optimize.fmin(
-            lambda x: (
-                abs(obj.get_pole_shape(x, lam=lam).imag - w / 2) + max(x - phi_max, 0)
-            ),
-            0,
-            disp=False,
-        )[0]
-        return phi
-
-    @staticmethod
-    def _get_phi_max(obj, *, lam):
-        """ "Internal method to get max. pole angle."""
-        phi_max = scipy_optimize.fmin(
-            lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False
-        )[0]
-        return min(np.pi / 2, phi_max)
-
-    @staticmethod
-    def _get_pole_width_max(obj: BoreSinePole, *, lam: Lamination) -> float:
-        """Return the max. pole width and the angle of the max. pole width
-
-        Parameters
-        ----------
-        obj : BoreSinePole
-            a BoreSinePole object
-
-        Returns
-        -------
-        w_max : float
-            max. pole width [m]
-        """
-        phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
-        w_max = 2 * obj.get_pole_shape(phi_max, lam=lam).imag
-
-        return w_max
+    delta_d: float = Field(default=0.001, ge=0)
+    delta_q: float = Field(ge=0)
+    W0: float | None = Field(default=None, ge=0)
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the Bore
-
-        Parameters
-        ----------
-        self : BoreSinePole
-            A BoreSinePole object
+        """Compute the periodicity factor of the Bore.
 
         Returns
         -------
@@ -134,12 +73,10 @@ class BoreSinePole(Bore):
         """Return the bore line description
         adapted sine field pole geometry from the text book:
         "Müller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008."
-        ("Calculation of electric machines")
+        ("Calculation of electric machines").
 
         Parameters
         ----------
-        self : BoreSinePole
-            A BoreSinePole object
         prop_dict : dict
             Property dictionary to apply on the lines
         lam : Lamination
@@ -227,12 +164,10 @@ class BoreSinePole(Bore):
         return bore_list
 
     def get_pole_shape(self, phi: float, *, lam: Lamination) -> complex:
-        """Return the complex coordinates of the point at phi
+        """Return the complex coordinates of the point at phi.
 
         Parameters
         ----------
-        self : BoreSinePole
-            A BoreSinePole object
         phi : float
             Angle where to compute the point [rad]
         lam : Lamination
@@ -270,12 +205,10 @@ class BoreSinePole(Bore):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : BoreSinePole
-            A BoreSinePole object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_add_schematics : bool
@@ -426,7 +359,7 @@ class BoreSinePole(Bore):
 
             # Zooming and cleaning
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(0, Rbo)
             ax.set_ylim(-Rbo / 10, Rbo * 1.1)
             manager = plt.get_current_fig_manager()
@@ -442,5 +375,56 @@ class BoreSinePole(Bore):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    @staticmethod
+    def _get_phi(obj: BoreSinePole, w, *, lam: Lamination) -> float:
+        """Return the angle of the pole width.
+
+        Parameters
+        ----------
+        obj : BoreSinePole
+            a BoreSinePole object
+
+        Returns
+        -------
+        phi : float
+            angle of the pole width [rad]
+        """
+        phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
+        phi = scipy_optimize.fmin(
+            lambda x: (
+                abs(obj.get_pole_shape(x, lam=lam).imag - w / 2) + max(x - phi_max, 0)
+            ),
+            0,
+            disp=False,
+        )[0]
+        return phi
+
+    @staticmethod
+    def _get_phi_max(obj, *, lam):
+        """ "Internal method to get max. pole angle."""
+        phi_max = scipy_optimize.fmin(
+            lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False
+        )[0]
+        return min(np.pi / 2, phi_max)
+
+    @staticmethod
+    def _get_pole_width_max(obj: BoreSinePole, *, lam: Lamination) -> float:
+        """Return the max. pole width and the angle of the max. pole width.
+
+        Parameters
+        ----------
+        obj : BoreSinePole
+            a BoreSinePole object
+
+        Returns
+        -------
+        w_max : float
+            max. pole width [m]
+        """
+        phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
+        w_max = 2 * obj.get_pole_shape(phi_max, lam=lam).imag
+
+        return w_max

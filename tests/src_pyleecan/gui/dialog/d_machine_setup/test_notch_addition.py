@@ -1,29 +1,28 @@
-from PySide6 import QtWidgets
-from PySide6.QtWidgets import QTabBar
-from os.path import join, isfile
-from os import remove
-import mock
-import pytest
-import sys
 import logging
+import sys
+from os.path import isfile, join
+from unittest import mock
+
 from numpy import pi
 from numpy.testing import assert_almost_equal
-import matplotlib.pyplot as plt
-from pyleecan.slot.slot_m10 import SlotM10
-from pyleecan.slot.slot_m11 import SlotM11
-from pyleecan.slot.slot_circ import SlotCirc
-from pyleecan.definitions import DATA_DIR
+from PySide6 import QtWidgets
+from PySide6.QtWidgets import QTabBar
+
 from pyleecan import library_path
-from pyleecan._core.io.load import load_matlib, load
+from pyleecan._core.io.load import load_matlib
+from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTab
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import (
     WSlotCirc,
 )
-from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from pyleecan.slot.slot_circ import SlotCirc
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_m11 import SlotM11
 
 matlib_path = join(DATA_DIR, "material")
 machine_name = "Toyota_Prius"
@@ -32,12 +31,12 @@ mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
 
 
-class TestNotcheAddition(object):
-    """Test that the widget DMachineSetup behave like it should"""
+class TestNotcheAddition:
+    """Test that the widget DMachineSetup behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test DMachineSetup Notch addition")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -45,7 +44,7 @@ class TestNotcheAddition(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -65,10 +64,10 @@ class TestNotcheAddition(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
     def test_notch_addition(self, tmp_path):
-        """Checking that the UI allow the definition and the addition to a machine"""
+        """Checking that the UI allow the definition and the addition to a machine."""
 
         assert self.widget.machine.name == "Toyota_Prius"
 
@@ -156,9 +155,9 @@ class TestNotcheAddition(object):
 
         # Checking plot/preview function
         notche_wid.b_plot.clicked.emit()
-        assert notche_wid.err_msg == None
+        assert notche_wid.err_msg is None
         self.widget.w_step.notches_win.b_plot.clicked.emit()
-        assert self.widget.w_step.notches_win.err_msg == None
+        assert self.widget.w_step.notches_win.err_msg is None
 
         # Step 1-3 : Adding third notch with dimensions equal to 0
         self.widget.w_step.notches_win.b_add.clicked.emit()
@@ -273,9 +272,9 @@ class TestNotcheAddition(object):
         notche_wid.w_notch.lf_W0.editingFinished.emit()
         # Checking plot/preview function
         notche_wid.b_plot.clicked.emit()
-        assert notche_wid.err_msg == None
+        assert notche_wid.err_msg is None
         self.widget.w_step.notches_win.b_plot.clicked.emit()
-        assert self.widget.w_step.notches_win.err_msg == None
+        assert self.widget.w_step.notches_win.err_msg is None
 
         # Clicking on OK button
         self.widget.w_step.notches_win.b_ok.clicked.emit()
@@ -321,7 +320,7 @@ class TestNotcheAddition(object):
         assert isfile(file_path)
 
     def test_cancel_button(self):
-        """Checking that when clicking on cancel button, the machine is not update (no new notches added)"""
+        """Checking that when clicking on cancel button, the machine is not update (no new notches added)."""
 
         assert self.widget.machine.name == "Toyota_Prius"
         assert self.widget.machine.stator.notch in [list(), None]
@@ -374,7 +373,7 @@ class TestNotcheAddition(object):
             self.widget.close()
 
     def test_notch_addition_without_input(self):
-        """Checking that if the UI is not completely defined, then we can not add a notch and a error message is shown"""
+        """Checking that if the UI is not completely defined, then we can not add a notch and a error message is shown."""
         assert self.widget.machine.name == "Toyota_Prius"
 
         # Step 1 : Checking notch groupBox and recovering dialog
@@ -399,8 +398,8 @@ class TestNotcheAddition(object):
         assert notche_wid.c_notch_type.currentIndex() == 0
 
         assert notche_wid.si_Zn.value() == 48
-        assert notche_wid.w_notch.lf_H0.value() == None
-        assert notche_wid.w_notch.lf_W0.value() == None
+        assert notche_wid.w_notch.lf_H0.value() is None
+        assert notche_wid.w_notch.lf_W0.value() is None
 
         # Detecting that an error is raised after clicking on preview of DNotchTab
         with mock.patch(
@@ -446,7 +445,7 @@ class TestNotcheAddition(object):
             self.widget.close()
 
     def test_notch_addition_wrong_input(self):
-        """Checking that if the UI is wrongly defined, then we can not add a notch and a error message is shown"""
+        """Checking that if the UI is wrongly defined, then we can not add a notch and a error message is shown."""
         assert self.widget.machine.name == "Toyota_Prius"
 
         # Step 1 : Checking notch groupBox and recovering dialog
@@ -514,7 +513,7 @@ class TestNotcheAddition(object):
             self.widget.close()
 
     def test_set_empty_floatedit(self):
-        """Test that if we set "" in one of the floatEdit then the value returned is None"""
+        """Test that if we set "" in one of the floatEdit then the value returned is None."""
         assert self.widget.machine.name == "Toyota_Prius"
 
         # Step 1 : Checking notch groupBox and recovering dialog
@@ -541,9 +540,9 @@ class TestNotcheAddition(object):
         assert isinstance(notche_wid.w_notch, PMSlot10)
         notche_wid.w_notch.lf_H0.setValue(H0)
         notche_wid.w_notch.lf_W0.setValue(W0)
-        assert notche_wid.w_notch.lf_H0.value() == None
+        assert notche_wid.w_notch.lf_H0.value() is None
         notche_wid.w_notch.lf_H0.editingFinished.emit()
-        assert notche_wid.w_notch.lf_W0.value() == None
+        assert notche_wid.w_notch.lf_W0.value() is None
         notche_wid.w_notch.lf_W0.editingFinished.emit()
 
         self.widget.w_step.notches_win.b_cancel.clicked.emit()

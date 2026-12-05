@@ -1,26 +1,28 @@
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QTableView,
-    QLabel,
-    QWidget,
-    QVBoxLayout,
     QAbstractItemView,
+    QLabel,
+    QTableView,
+    QVBoxLayout,
+    QWidget,
 )
-from PySide6.QtCore import Signal, Qt
 
-from pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_model import WTableParameterModel
+from pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_model import (
+    WTableParameterModel,
+)
 
 # TODO change to QTableWidget to enable Excel like editing ???
 #      see. https://pohlondrej.com/qtableview-excel-like-editing/
 
 
 class WTableParameterEdit(QWidget):
-    """Table to edit the fields of an object"""
+    """Table to edit the fields of an object."""
 
     dataChanged = Signal()
     """Signal: the data changed"""
 
     def __init__(self, obj):
-        super(WTableParameterEdit, self).__init__()
+        super().__init__()
         self._obj = obj
 
         self._model = WTableParameterModel(self._obj)
@@ -38,7 +40,6 @@ class WTableParameterEdit(QWidget):
         """
         Resize all the columns (but the last) to fit the content or the minimum size.
         """
-        rootIndex = self._view.rootIndex()
         for colId in range(self._model.columnCount() - 1):
             self._view.resizeColumnToContents(colId)
 
@@ -55,7 +56,7 @@ class WTableParameterEdit(QWidget):
             self._view.setRowHidden(rowId, not isEditableRow and hidden)
 
     def setupUi(self):
-        """Setup of the widgets"""
+        """Setup of the widgets."""
         header = QLabel(f"{type(self._obj).__name__}")
         font = header.font()
         font.setBold(True)

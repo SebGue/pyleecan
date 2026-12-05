@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 class Conductor(PyleecanModel):
-    """abstact class for conductors
+    """Abstract class for conductors.
 
     Attributes
     ----------
@@ -31,9 +31,7 @@ class Conductor(PyleecanModel):
     """Color of the insulation in the plots"""
 
     cond_mat: Material = Field(default_factory=lambda: Material())
-    """Material of the conductor"""
     ins_mat: Material | None = Field(default_factory=lambda: Material())
-    """Material of the insulation"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -42,8 +40,6 @@ class Conductor(PyleecanModel):
         def comp_surface_active(self, *args: Any, **kwargs: Any) -> float: ...
 
         def comp_surface(self, *args: Any, **kwargs: Any) -> float: ...
-
-        def comp_surface_active(self, *args: Any, **kwargs: Any) -> float: ...
 
         def comp_width_wire(self, *args: Any, **kwargs: Any) -> float: ...
 
@@ -56,12 +52,7 @@ class Conductor(PyleecanModel):
         def comp_nb_radial_wire(self, *args: Any, **kwargs: Any) -> int: ...
 
     def check(self):
-        """Check that the Conductor object is correct
-
-        Parameters
-        ----------
-        self : Conductor
-            A Conductor object
+        """Check that the Conductor object is correct.
 
         Returns
         -------
@@ -75,7 +66,7 @@ class Conductor(PyleecanModel):
         W0: float | np.ndarray,
         alpha_rad: np.ndarray,
     ) -> np.ndarray:
-        """Single conductor winding function for magnetomotive force calculation
+        """Single conductor winding function for magnetomotive force calculation.
 
         Parameters
         ----------
@@ -131,12 +122,10 @@ class Conductor(PyleecanModel):
         lam: Lamination | None = None,
     ) -> float:
         """Compute the skin effect factor on inductance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
-        All parameters bc, h4, z4, are defined in Fig(4.14) p.249
+        All parameters bc, h4, z4, are defined in Fig(4.14) p.249.
 
         Parameters
         ----------
-        self : Conductor
-            an Conductor object
         freq: float or ndarray
             electrical frequency [Hz]
         T_op: float
@@ -155,7 +144,7 @@ class Conductor(PyleecanModel):
             Lamination of the winding
 
         Returns
-        ----------
+        -------
         kl_skin : float
             skin effect coeff for inductance at given frequency and temperature
         """
@@ -228,12 +217,10 @@ class Conductor(PyleecanModel):
         lam: Lamination | None = None,
     ) -> float:
         """Compute the skin effect factor on resistance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
-        All parameters are defined p.270 / 271
+        All parameters are defined p.270 / 271.
 
         Parameters
         ----------
-        self : Conductor
-            an Conductor object
         b: float
             Slot width [m]
         zt: int
@@ -250,7 +237,7 @@ class Conductor(PyleecanModel):
             Lamination of the winding
 
         Returns
-        ----------
+        -------
         kr_skin : float
             skin effect coeff for resistance at given frequency and temperature
         """
@@ -322,19 +309,17 @@ class Conductor(PyleecanModel):
         return kr_skin
 
     def comp_temperature_effect(self, T_op: float, T_ref: float = 20) -> float:
-        """Compute the temperature effect factor for the conductor
+        """Compute the temperature effect factor for the conductor.
 
         Parameters
         ----------
-        self : Conductor
-            an Conductor object
         T_op: float
             Conductor operational temperature [degC]
         T_ref: float
             Conductor reference temperature [degC]
 
         Returns
-        ----------
+        -------
         Tfact : float
             temperature effect coeff for resistance at T_op
         """

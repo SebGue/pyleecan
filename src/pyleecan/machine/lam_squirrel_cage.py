@@ -5,9 +5,10 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import SCC_NotARotor, SCC_WrongCond
+from pyleecan._core.lazy_modules import mpl_patches, plt
+from pyleecan._core.logger_context import get_logger
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.cond_type21 import CondType21
 from pyleecan.machine.cond_type22 import CondType22
@@ -24,7 +25,12 @@ from pyleecan.machine.utils.schematics import (
     plot_quote,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 from pyleecan.slot.slot_w22 import SlotW22
 
 if TYPE_CHECKING:
@@ -35,14 +41,14 @@ if TYPE_CHECKING:
 
 
 class LamSquirrelCage(LamSlotWind):
-    """squirrel cages lamination
+    """Squirrel cages lamination.
 
     Attributes
     ----------
-    Hscr : float, unit m, default 0.03, minimum 0
-        short circuit ring section radial height [m]
-    Lscr : float, unit m, default 0.015, minimum 0
-        short circuit ring section axial length
+    Hscr : float, default 0.03, minimum 0
+        Short circuit ring section radial height [m]
+    Lscr : float, default 0.015, minimum 0
+        Short circuit ring section axial length [m]
     ring_mat : Material, default Material()
         Material of the Rotor short circuit ring
     """
@@ -54,12 +60,9 @@ class LamSquirrelCage(LamSlotWind):
     BAR_COLOR: ClassVar = PlotValue("COLOR_DICT", "BAR_COLOR")
     """Color of the bars in the plots"""
 
-    Hscr: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
-    """short circuit ring section radial height [m]"""
-    Lscr: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    """short circuit ring section axial length"""
+    Hscr: float = Field(default=0.03, ge=0)
+    Lscr: float = Field(default=0.015, ge=0)
     ring_mat: Material = Field(default_factory=lambda: Material())
-    """Material of the Rotor short circuit ring"""
 
     def build_geometry(
         self,
@@ -69,12 +72,10 @@ class LamSquirrelCage(LamSlotWind):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build geometry of the LamSquirrelCage
+        """Build geometry of the LamSquirrelCage.
 
         Parameters
         ----------
-        self :
-            LamSquirrelCage Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -109,18 +110,14 @@ class LamSquirrelCage(LamSlotWind):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
+        """Check that the Lamination object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         SCC_NotARotor
             A LamSquirrelCage Lamination can't be a stator
@@ -140,12 +137,10 @@ class LamSquirrelCage(LamSlotWind):
 
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
-        By convention a "Tooth" is centered on the X axis
+        By convention a "Tooth" is centered on the X axis.
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         is_plot : bool
             Not used (same arguments for all the laminations)
         machine : Machine
@@ -160,12 +155,7 @@ class LamSquirrelCage(LamSlotWind):
         return 0
 
     def comp_length_ring(self) -> float:
-        """Computation of the squirrel cage end-ring average perimeter (circumferential length)
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
+        """Computation of the squirrel cage end-ring average perimeter (circumferential length).
 
         Returns
         -------
@@ -180,12 +170,7 @@ class LamSquirrelCage(LamSlotWind):
         return 2 * np.pi * Rmw
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
+        """Compute the Lamination masses.
 
         Returns
         -------
@@ -218,12 +203,7 @@ class LamSquirrelCage(LamSlotWind):
         return M_dict
 
     def comp_number_phase_eq(self) -> float:
-        """Compute the equivalent number of phase
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
+        """Compute the equivalent number of phase.
 
         Returns
         -------
@@ -234,12 +214,7 @@ class LamSquirrelCage(LamSlotWind):
         return self.slot.Zs / float(self.winding.p)
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
+        """Compute the periodicity factor of the lamination.
 
         Returns
         -------
@@ -257,12 +232,10 @@ class LamSquirrelCage(LamSlotWind):
         return per_a, is_antiper_a
 
     def comp_resistance_wind(self, T: float = 20) -> float:
-        """Computation of the equivalent rotor resistance per phase of a cage winding with 'qs' number of phases
+        """Computation of the equivalent rotor resistance per phase of a cage winding with 'qs' number of phases.
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         T : float
             mean winding temperature [°C], default value is 20°C
 
@@ -297,12 +270,7 @@ class LamSquirrelCage(LamSlotWind):
         return Rtot
 
     def comp_surface_ring(self) -> float:
-        """Computation of the ring cross-section surface area
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
+        """Computation of the ring cross-section surface area.
 
         Returns
         -------
@@ -316,12 +284,7 @@ class LamSquirrelCage(LamSlotWind):
         return Lscr * Hscr
 
     def get_name_phase(self) -> list:
-        """Return the name of the winding phases
-
-        Parameters
-        ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
+        """Return the name of the winding phases.
 
         Returns
         -------
@@ -353,12 +316,10 @@ class LamSquirrelCage(LamSlotWind):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the Lamination in a matplotlib fig
+        """Plot the Lamination in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -427,8 +388,8 @@ class LamSquirrelCage(LamSlotWind):
                         color=self.SCR_COLOR,
                     )
                 )  # Full ring
-            except:
-                pass
+            except Exception:  # noqa: BLE001 (the plot without the ring)
+                get_logger(self).debug("The plot without the ring", exc_info=True)
 
         # Display the result
         ax.set_xlabel("(m)")
@@ -436,7 +397,7 @@ class LamSquirrelCage(LamSlotWind):
         ax.set_title("Squirrel Cage Rotor")
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         Lim = self.Rext * 1.5
         ax.set_xlim(-Lim, Lim)
         if sym == 1:
@@ -454,7 +415,7 @@ class LamSquirrelCage(LamSlotWind):
 
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def plot_schematics_scr(
@@ -467,12 +428,10 @@ class LamSquirrelCage(LamSlotWind):
         fig: Figure | None = None,
         ax: Axes | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the short circuit ring
+        """Plot the schematics of the short circuit ring.
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         is_default : bool
             True: plot default schematics, else use current lamination values
         is_add_schematics : bool
@@ -524,7 +483,6 @@ class LamSquirrelCage(LamSlotWind):
             Lt = self.comp_length()
             Hs = self.slot.comp_height(lam=self)
             Ha = self.slot.comp_height_active(lam=self)
-            Ho = Hs - Ha
             Le = self.winding.Lewout
             Lscr = self.Lscr
             Hscr = self.Hscr
@@ -618,7 +576,7 @@ class LamSquirrelCage(LamSlotWind):
                     linewidth=MAIN_LINE_WIDTH,
                 )
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(Lt / 4, (Lt / 2 + Le + Lscr) * 1.1)
             # ax.set_ylim(-self.Rext, self.Rext)
             manager = plt.get_current_fig_manager()
@@ -634,7 +592,7 @@ class LamSquirrelCage(LamSlotWind):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
 
     def plot_side(
@@ -645,12 +603,10 @@ class LamSquirrelCage(LamSlotWind):
         save_path: str | None = None,
     ) -> tuple[Figure, Axes]:
         """Plot the side view of the Lamination in a matplotlib fig
-        (Z axis left to right)
+        (Z axis left to right).
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -786,7 +742,7 @@ class LamSquirrelCage(LamSlotWind):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         ax.set_title("Squirrel Cage Rotor side view")
         # Set legend
         if self.is_stator:
@@ -801,7 +757,7 @@ class LamSquirrelCage(LamSlotWind):
         label_leg.append("Short Circuit Ring")
         ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         if save_path is not None:
             fig.savefig(save_path)
             plt.close(fig=fig)

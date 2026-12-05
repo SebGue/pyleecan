@@ -11,7 +11,7 @@ The conversion of a dict into an object is done by the validation.
 
 from collections.abc import Callable
 from types import NoneType, UnionType
-from typing import Annotated, Any, Union, get_args, get_origin
+from typing import Annotated, Any, Literal, Union, get_args, get_origin
 
 import numpy as np
 from pydantic_core import PydanticCustomError
@@ -45,6 +45,8 @@ def holds_pyleecan_objects(annotation):
     """
     from typing import ForwardRef
 
+    if get_origin(annotation) is Literal:
+        return False  # Its arguments are values, not annotations
     if isinstance(annotation, (str, ForwardRef)):
         return True  # Not resolved
     if isinstance(annotation, type):

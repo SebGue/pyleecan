@@ -1,15 +1,15 @@
-# -*- coding: utf-8 -*-
 
 from os.path import join
 
 import matplotlib.pyplot as plt
 from numpy import pi
-from pyleecan.machine.lamination import Lamination
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.hole_ud import HoleUD
+
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.utils.labels import HOLEV_LAB
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.slot.ventilation_circ import VentilationCirc
 
 
 def test_HoleUD_vent_plot(tmp_path):

@@ -1,18 +1,17 @@
 from __future__ import annotations
 
-from inspect import signature
-
 import os
+from inspect import signature
 from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import scipy_io
-from pyleecan._core.memory import size_of
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import GetOutError
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.memory import size_of
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import RESULT_DIR
 from pyleecan.output.out_elec import OutElec
@@ -21,8 +20,8 @@ from pyleecan.output.out_geo import OutGeo
 from pyleecan.output.out_geo_lam import OutGeoLam
 from pyleecan.output.out_loss import OutLoss
 from pyleecan.output.out_mag import OutMag
+from pyleecan.output.out_mech import OutMech
 from pyleecan.output.out_post import OutPost
-from pyleecan.output.out_struct import OutStruct
 from pyleecan.scidatatool.norm_affine import NormAffine
 from pyleecan.scidatatool.norm_vector import NormVector
 from pyleecan.scidatatool.plot import fft_dict
@@ -35,7 +34,7 @@ if TYPE_CHECKING:
 
 
 class Output(PyleecanModel):
-    """Main Output object: gather all the outputs of all the modules
+    """Main Output object: gather all the outputs of all the modules.
 
     Attributes
     ----------
@@ -49,8 +48,8 @@ class Output(PyleecanModel):
         Electrical module output
     mag : OutMag, default OutMag()
         Magnetic module output
-    struct : OutStruct, default OutStruct()
-        Structural module output
+    mech : OutMech, default OutMech()
+        Output of the mechanical model
     post : OutPost, default OutPost()
         Post-Processing settings
     logger_name : str, default "Pyleecan.Output"
@@ -67,34 +66,22 @@ class Output(PyleecanModel):
     """Font of the PyVista plots"""
 
     simu: Simulation = Field(default_factory=lambda: Simulation())
-    """Simulation object that generated the Output"""
     path_result: str = ""
-    """Path to the folder to same the results"""
     geo: OutGeo = Field(default_factory=lambda: OutGeo())
-    """Geometry output"""
     elec: OutElec = Field(default_factory=lambda: OutElec())
-    """Electrical module output"""
     mag: OutMag = Field(default_factory=lambda: OutMag())
-    """Magnetic module output"""
-    struct: OutStruct = Field(default_factory=lambda: OutStruct())
-    """Structural module output"""
+    mech: OutMech = Field(default_factory=lambda: OutMech())
     post: OutPost = Field(default_factory=lambda: OutPost())
-    """Post-Processing settings"""
     logger_name: str = "Pyleecan.Output"
-    """Name of the logger to use"""
     force: OutForce = Field(default_factory=lambda: OutForce())
-    """Force module output"""
     loss: OutLoss = Field(default_factory=lambda: OutLoss())
-    """Loss module output"""
 
     def comp_angle_rotor(self, Time: Data) -> np.ndarray:
         """Computes the angular position of the rotor as a function of time and set it as normalization
-        (should not happen since angle_rotor is already added in Time normalizations in Input.comp_axis_time)
+        (should not happen since angle_rotor is already added in Time normalizations in Input.comp_axis_time).
 
         Parameters
         ----------
-        self : Output
-            an Output object
         Time : Data
             a time axis (SciDataTool Data object)
 
@@ -144,7 +131,7 @@ class Output(PyleecanModel):
 
     @staticmethod
     def detail_prop(self, prop_name, tab_level=1):
-        """Detail the content of the property"""
+        """Detail the content of the property."""
 
         tab = ""
         for _ in range(tab_level):
@@ -161,13 +148,11 @@ class Output(PyleecanModel):
         return mem_str
 
     def export_to_mat(self, file_path: str) -> None:
-        """Export the main outputs to a .mat file
+        """Export the main outputs to a .mat file.
 
 
         Parameters
         ----------
-        self : Output
-            An Output object
         file_path : str
             Path to save the generated mat file
         """
@@ -225,12 +210,10 @@ class Output(PyleecanModel):
 
     def get_angle_rotor(self, Time: Data | None = None) -> np.ndarray:
         """Return the angular position of the rotor as a function of time from Time normalizations
-        and or calculate angle_rotor and add it to Time normalization
+        and or calculate angle_rotor and add it to Time normalization.
 
         Parameters
         ----------
-        self : Output
-            an Output object
         Time: Data
             a time axis (SciDataTool Data object)
 
@@ -248,7 +231,7 @@ class Output(PyleecanModel):
             elif self.mag.axes_dict is not None and "time" in self.mag.axes_dict:
                 Time = self.mag.axes_dict["time"]
             else:
-                raise Exception("No time axis given, cannot compute rotor angle")
+                raise ValueError("No time axis given, cannot compute rotor angle")
 
         if "angle_rotor" in (Time.normalizations or {}):
             # angle rotor is stored in degrees as normalization of Time axis
@@ -263,12 +246,7 @@ class Output(PyleecanModel):
         return angle_rotor
 
     def get_angle_rotor_initial(self) -> float:
-        """Return the difference between the d axis angle of the stator and the rotor
-
-        Parameters
-        ----------
-        self : Output
-            an Output object
+        """Return the difference between the d axis angle of the stator and the rotor.
 
         Returns
         -------
@@ -285,12 +263,7 @@ class Output(PyleecanModel):
             return self.geo.angle_rotor_initial
 
     def get_BH_rotor(self) -> np.ndarray | None:
-        """Return the B(H) curve of the rotor material
-
-        Parameters
-        ----------
-        self : Output
-            an Output object
+        """Return the B(H) curve of the rotor material.
 
         Returns
         -------
@@ -330,12 +303,7 @@ class Output(PyleecanModel):
         return BH
 
     def get_BH_stator(self) -> np.ndarray | None:
-        """Return the B(H) curve of the stator material
-
-        Parameters
-        ----------
-        self : Output
-            an Output object
+        """Return the B(H) curve of the stator material.
 
         Returns
         -------
@@ -375,12 +343,10 @@ class Output(PyleecanModel):
         return BH
 
     def get_data_from_str(self, data_str: str) -> Data:
-        """Return the data object corresponding to the data str
+        """Return the data object corresponding to the data str.
 
         Parameters
         ----------
-        self : Output
-            an Output object
         data_str : string
             a string corresponding to a data object
 
@@ -392,7 +358,7 @@ class Output(PyleecanModel):
         """
 
         def call(method):
-            """Value of a get method; the output given if it needs it (no parent link)"""
+            """Value of a get method; the output given if it needs it (no parent link)."""
             if "output" in signature(method).parameters:
                 return method(output=self)
             return method()
@@ -430,8 +396,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object containing a magnetic meshsolution
         group : str
             name of the mesh group (e.g. "stator core", "rotor magnets")
         loss_name : str
@@ -463,12 +427,10 @@ class Output(PyleecanModel):
         return meshsol, suffix
 
     def get_fund_harm(self, data: DataND) -> dict | None:
-        """Return the fundamental harmonic of the physical quantity in the data object
+        """Return the fundamental harmonic of the physical quantity in the data object.
 
         Parameters
         ----------
-        self : Output
-            an Output object
         data : DataND
             a DataND object (field with axes)
 
@@ -541,12 +503,10 @@ class Output(PyleecanModel):
     def get_machine_periodicity(
         self, is_rotor_ref: bool = False
     ) -> tuple[int, bool, int, bool]:
-        """Return / Compute the (anti)-periodicities of the machine in time and space domain
+        """Return / Compute the (anti)-periodicities of the machine in time and space domain.
 
         Parameters
         ----------
-        self : Output
-            An Output object
         is_rotor_ref : bool
             True for the periodicities in the rotor referential
 
@@ -608,11 +568,6 @@ class Output(PyleecanModel):
         """Return the path to the result folder. If there is a name for the simulation, the path leads to a sub-folder of
         'Results' folder which has the same name. If this sub-folder does not exist, it creates it.
 
-        Parameters
-        ----------
-        self : Output
-            an Output object
-
         Returns
         -------
         res_path: str
@@ -654,8 +609,6 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         indices : list
@@ -761,7 +714,7 @@ class Output(PyleecanModel):
 
         if is_contour:
             if MS_B_plot["A_z"].type_element != "node":
-                raise Exception(
+                raise ValueError(
                     "Cannot field lines if A_z calculated on nodes is not in meshsolution"
                 )
             mesh_pv_Az, field_A, field_name_A = MS_B_plot.get_mesh_field_pv(
@@ -865,12 +818,10 @@ class Output(PyleecanModel):
     def print_memory(
         self, tab_level: int = 0, detail_level: int = 1, is_print: bool = True
     ) -> str | None:
-        """Print an estimation of the memory usage for each property of the object
+        """Print an estimation of the memory usage for each property of the object.
 
         Parameters
         ----------
-        self : Output
-            An Output object
         tab_level : int
             Number of tab ("    ") to add before each line
         detail_level : int
@@ -899,7 +850,7 @@ class Output(PyleecanModel):
                 + " o\n"
             )
         if detail_level == 0:
-            print(mem_str)
+            print(mem_str)  # noqa: T201 (asked by is_print)
             return
         mem_str += tab + "path_result: " + str(size_of(self.path_result)) + " o\n"
         mem_str += tab + "logger_name: " + str(size_of(self.logger_name)) + " o\n"
@@ -924,13 +875,13 @@ class Output(PyleecanModel):
         if detail_level > 1:
             mem_str += self.detail_prop(self, "force", tab_level=tab_level + 1)
 
-        mem_str += tab + "struct: " + str(size_of(self.struct)) + " o\n"
+        mem_str += tab + "mech: " + str(size_of(self.mech)) + " o\n"
         if detail_level > 1:
-            mem_str += self.detail_prop(self, "struct", tab_level=tab_level + 1)
+            mem_str += self.detail_prop(self, "mech", tab_level=tab_level + 1)
 
         mem_str += tab + "post: " + str(size_of(self.post)) + " o\n"
 
         if is_print:
-            print(mem_str)
+            print(mem_str)  # noqa: T201 (asked by is_print)
         else:
             return mem_str

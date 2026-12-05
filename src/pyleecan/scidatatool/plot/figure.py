@@ -4,15 +4,23 @@ from __future__ import annotations
 
 import io
 import pickle
+import sys
+from collections.abc import Callable
+from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.lazy_modules import mpl_patches, plt
-
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
     from matplotlib.patches import Patch
+
+
+_IN_INTERACTIVE: ContextVar[bool] = ContextVar("_IN_INTERACTIVE", default=False)
+"""True while the interactive viewer of marimo renders a figure"""
+_MARIMO_STATIC_MIME: list[Callable[[Any], tuple[str, str]]] = []
+"""Static renderer of the artists set by marimo, replaced by the interactive one"""
 
 
 def init_fig(
@@ -22,7 +30,7 @@ def init_fig(
     is_3d: bool = False,
 ):
     """Get all the handle and legend of a figure or initialize them
-    (for matplotlib)
+    (for matplotlib).
 
     Parameters
     ----------
@@ -86,7 +94,7 @@ def init_fig(
 
 
 def copy_fig(fig: Figure):
-    """Copy the figure to avoid reference passing
+    """Copy the figure to avoid reference passing.
 
     Returns
     -------
@@ -103,7 +111,7 @@ def copy_fig(fig: Figure):
 
 
 def add_patch(ax: Axes, patch: Patch) -> None:
-    """Add a patch to an axis, as ``ax.add_patch``
+    """Add a patch to an axis, as ``ax.add_patch``.
 
     The limits of a polygon are the ones of its vertices: ``ax.add_patch`` looks for them on
     each edge, most of the time of the plot of a machine.
@@ -119,7 +127,7 @@ def add_patch(ax: Axes, patch: Patch) -> None:
 
 
 def remove_legend(ax: Axes) -> None:
-    """Remove the legend of an axis, if there is one"""
+    """Remove the legend of an axis, if there is one."""
     legend = ax.get_legend()
     if legend is not None:
         legend.remove()
@@ -130,3 +138,58 @@ def axis_range(low: Any, high: Any) -> tuple[Any, Any]:
     if low is not None and high is not None and low == high:
         return None, None
     return low, high
+
+
+def set_marimo_interactive() -> None:
+    """Figures and axes ending a cell of a marimo notebook shown in its interactive viewer.
+
+    Called by ``show_fig`` and by the import of pyleecan in a marimo notebook; nothing out of one.
+    """
+    marimo = sys.modules.get("marimo")  # Imported by the notebook, never by pyleecan
+    if marimo is None or not marimo.running_in_notebook():
+        return
+    # In a marimo notebook only; marimo sets its _mime_ (a static image) on the artists when
+    # matplotlib is imported, and shows an artist by it
+    from matplotlib.artist import Artist
+
+    static = getattr(Artist, "_mime_", None)
+    if static is not None and static is not _mime_interactive:
+        _MARIMO_STATIC_MIME[:] = [static]
+        setattr(Artist, "_mime_", _mime_interactive)  # Not declared by matplotlib
+
+
+def show_fig(fig: Figure) -> None:
+    """Show a figure: in its window, or in the interactive viewer of marimo in a marimo notebook.
+
+    In a marimo notebook the figure is added to the output of the cell, in the viewer of
+    ``mo.mpl.interactive`` (pan, zoom, coordinates); a figure, axes or ``(fig, ax)`` ending the cell
+    (``machine.plot()``) is shown in it too, in place of the static image of marimo.
+
+    Parameters
+    ----------
+    fig : Figure
+        Figure to show
+    """
+    marimo = sys.modules.get("marimo")  # Imported by the notebook, never by pyleecan
+    if marimo is not None and marimo.running_in_notebook():
+        set_marimo_interactive()
+        marimo.output.append(_marimo_interactive(fig))
+    else:
+        fig.show()
+
+
+def _marimo_interactive(fig: Any) -> Any:
+    """Figure in the interactive viewer of marimo (its Html)."""
+    token = _IN_INTERACTIVE.set(True)
+    try:
+        return sys.modules["marimo"].mpl.interactive(fig)
+    finally:
+        _IN_INTERACTIVE.reset(token)
+
+
+def _mime_interactive(artist: Any) -> tuple[str, str]:
+    """Output of an artist in marimo: its figure in the interactive viewer."""
+    if _IN_INTERACTIVE.get():
+        # The viewer without server (export) renders the figure by its static _mime_
+        return _MARIMO_STATIC_MIME[0](artist)
+    return _marimo_interactive(artist.figure)._mime_()

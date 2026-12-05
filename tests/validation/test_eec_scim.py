@@ -7,15 +7,15 @@ from numpy.testing import assert_almost_equal
 from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
+from pyleecan.simulation.op_dq import OPdq
 
 is_show_fig = False
 
 
 @pytest.mark.skip(reason="EEC: outdated, improved in another branch")
 def test_EEC_SCIM():
-    """Calculate magnetizing flux"""
+    """Calculate magnetizing flux."""
 
     # Prepare simulation
     machine = load_machine("AUDI_eTron")

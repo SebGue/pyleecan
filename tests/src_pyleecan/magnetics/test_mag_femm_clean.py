@@ -2,15 +2,15 @@
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.femm
 def test_FEMM_clean():
-    """test clean of MagFEMM"""
+    """Test clean of MagFEMM."""
 
     Toyota_Prius = load_machine("Toyota_Prius")
 

@@ -4,13 +4,12 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import ParentMissingError, SlotCheckError
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot import Slot
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -19,7 +18,8 @@ from pyleecan.machine.utils.schematics import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -31,17 +31,15 @@ if TYPE_CHECKING:
 
 
 class SlotM17(Slot):
-    """Full rotor magnet"""
+    """Full rotor magnet."""
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         lam : Lamination
             Lamination holding the slot
 
@@ -55,12 +53,10 @@ class SlotM17(Slot):
         return []
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotM17 object is correct
+        """Check that the SlotM17 object is correct.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         lam : Lamination
             Lamination of the slot
 
@@ -74,12 +70,10 @@ class SlotM17(Slot):
             raise SlotCheckError("SlotM17 must be inside an internal lamination")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         lam : Lamination
             Lamination holding the slot
 
@@ -94,12 +88,10 @@ class SlotM17(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -115,12 +107,10 @@ class SlotM17(Slot):
         return lam.Rext - lam.Rint
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the active area
+        """Compute the height of the active area.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -137,12 +127,10 @@ class SlotM17(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -158,12 +146,10 @@ class SlotM17(Slot):
         return np.pi / 2 * (lam.Rext**2 - lam.Rint**2)
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner active surface (by analytical computation)
+        """Compute the Slot inner active surface (by analytical computation).
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         Ndisc : int
             Not used (analytical computation)
         lam : Lamination
@@ -186,12 +172,10 @@ class SlotM17(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full active surface
+        """Return the full active surface.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -248,12 +232,10 @@ class SlotM17(Slot):
         return surface
 
     def is_airgap_active(self, *, lam: Lamination) -> bool:
-        """Return True if a part or the full active surface is in the airgap
+        """Return True if a part or the full active surface is in the airgap.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         lam : Lamination
             Lamination holding the slot
 
@@ -268,12 +250,7 @@ class SlotM17(Slot):
     def is_full_pitch_active(self) -> bool:
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
-        (used to set Boundary conditions in FEMM airgap)
-
-        Parameters
-        ----------
-        self : SlotM17
-            A SlotM17 object
+        (used to set Boundary conditions in FEMM airgap).
 
         Returns
         -------
@@ -297,12 +274,10 @@ class SlotM17(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : SlotM17
-            A SlotM17 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -425,7 +400,7 @@ class SlotM17(Slot):
             # Zooming and cleaning
             W = lam.Rext * 1.1
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(-W, W)
             ax.set_ylim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -442,5 +417,5 @@ class SlotM17(Slot):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax

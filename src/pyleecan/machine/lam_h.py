@@ -7,18 +7,23 @@ import numpy as np
 from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 from pyleecan.slot.hole import Hole
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
-from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
-    from pyleecan.slot.hole_mag import HoleMag
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
+    from pyleecan.slot.hole_mag import HoleMag
+
 
 class LamH(Lamination):
-    """Lamination with Hole (Abstract class)"""
+    """Lamination with Hole (Abstract class)."""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -26,19 +31,13 @@ class LamH(Lamination):
 
         def _plot_arrow_mag(self, *args: Any, **kwargs: Any) -> None: ...
 
-    def _comp_vent_radius(self) -> tuple[float, float]:
-        """The ducts can be air cavities between the holes"""
-        return self.Rint, self.Rext
-
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
-        By convention the first magnet is +
+        By convention the first magnet is +.
 
         Parameters
         ----------
-        self : LamH
-            A LamH object
         machine : Machine
             Machine holding the lamination
 
@@ -55,12 +54,7 @@ class LamH(Lamination):
             return 0
 
     def comp_height_yoke(self) -> float:
-        """Compute the yoke height
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
+        """Compute the yoke height.
 
         Returns
         -------
@@ -88,12 +82,7 @@ class LamH(Lamination):
             return self.Rext - R
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
+        """Compute the Lamination masses.
 
         Returns
         -------
@@ -115,12 +104,7 @@ class LamH(Lamination):
         return M_dict
 
     def comp_radius_mid_yoke(self) -> float:
-        """Compute the Lamination middle of the yoke radius
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
+        """Compute the Lamination middle of the yoke radius.
 
         Returns
         -------
@@ -142,12 +126,7 @@ class LamH(Lamination):
             return (self.Rext + Rmax) / 2
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
+        """Compute the Lamination surfaces.
 
         Returns
         -------
@@ -185,12 +164,7 @@ class LamH(Lamination):
         return S_dict
 
     def comp_volumes(self) -> dict:
-        """Compute the Lamination volumes
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
+        """Compute the Lamination volumes.
 
         Returns
         -------
@@ -215,12 +189,7 @@ class LamH(Lamination):
         return V_dict
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
+        """Return the number of pair of pole of the Lamination.
 
         Returns
         -------
@@ -237,12 +206,7 @@ class LamH(Lamination):
         return hole_list[0].Zh // 2
 
     def get_Zs(self) -> int:
-        """Return the number of holes in the lamination
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
+        """Return the number of holes in the lamination.
 
         Returns
         -------
@@ -254,12 +218,7 @@ class LamH(Lamination):
         return self.get_pole_pair_number() * 2
 
     def has_magnet(self) -> bool:
-        """Return if any of the Holes have magnets
-
-        Parameters
-        ----------
-        self : LamH
-            A LamH object
+        """Return if any of the Holes have magnets.
 
         Returns
         -------
@@ -288,12 +247,10 @@ class LamH(Lamination):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot a Lamination with Buried Magnets in a matplotlib fig
+        """Plot a Lamination with Buried Magnets in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamH
-            A LamH object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -374,7 +331,7 @@ class LamH(Lamination):
             self._plot_arrow_mag(ax=ax, sym=sym, alpha=alpha, delta=delta)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The Lamination is centered in the figure
         Lim = self.Rext * 1.5
@@ -398,24 +355,22 @@ class LamH(Lamination):
         # Clean figure
         if is_clean_plot:
             ax.set_axis_off()
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             remove_legend(ax)
             ax.set_title("")
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         if save_path is not None:
             fig.savefig(save_path)
             plt.close(fig=fig)
         return fig, ax
 
     def set_Lmag(self, value: float) -> None:
-        """Set the Length of the magnet
+        """Set the Length of the magnet.
 
         Parameters
         ----------
-        self : LamH
-            A LamH object
         value : float
             Value to set [m]
         """
@@ -427,12 +382,10 @@ class LamH(Lamination):
                     mag.Lmag = value
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pair of pole of the Lamination
+        """Set the number of pair of pole of the Lamination.
 
         Parameters
         ----------
-        self : LamH
-            A LamH object
         p: int
             Number of pair of pole
 
@@ -440,3 +393,7 @@ class LamH(Lamination):
 
         for hole in self.get_hole_list():
             hole.Zh = 2 * p
+
+    def _comp_vent_radius(self) -> tuple[float, float]:
+        """The ducts can be air cavities between the holes."""
+        return self.Rint, self.Rext

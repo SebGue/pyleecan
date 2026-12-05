@@ -1,13 +1,13 @@
 from os.path import join
+
 from numpy import linspace, pi
 
 from pyleecan import load_machine
 from pyleecan.machine.lam_slot_multi_wind import LamSlotMultiWind
-from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan.slot.slot_w11 import SlotW11
-from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.machine.notch_even_dist import NotchEvenDist
-
+from pyleecan.slot.slot_circ import SlotCirc
+from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.slot.slot_w22 import SlotW22
 
 
 def test_LamSlotMultiWind(tmp_path, is_show_fig=False):
@@ -38,7 +38,7 @@ def test_LamSlotMultiWind(tmp_path, is_show_fig=False):
 
     # Slots are duplicated to get 6 of each in alternance
     slot_list = list()
-    for ii in range(6):
+    for _ in range(6):
         slot_list.append(SlotW22.from_object(Slot1))
         slot_list.append(SlotW22.from_object(Slot2))
 

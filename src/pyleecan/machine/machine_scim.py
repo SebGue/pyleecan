@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from pyleecan.machine.machine import Machine
 from pyleecan._core.errors import (
     M1C_RingTooLarge,
     M1C_SquirrelCagePError,
@@ -9,25 +8,22 @@ from pyleecan._core.errors import (
 )
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.machine import Machine
 from pyleecan.machine.machine_dfim import MachineDFIM
 
 
 class MachineSCIM(MachineDFIM):
-    """Squirrel Cage Induction Machine"""
+    """Squirrel Cage Induction Machine."""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
-
-        Parameters
-        ----------
-        self : MachineSCIM
-            A MachineSCIM object
+        """Check that the Machine object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         M1C_WrongRotor
             The Rotor of a MachineSCIM must be a LamSquirrelCage
@@ -57,12 +53,7 @@ class MachineSCIM(MachineDFIM):
             raise M1C_RingTooLarge("The Ring is larger than the stator internal radius")
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
-
-        Parameters
-        ----------
-        self : MachineSCIM
-            A MachineSCIM object
+        """Return a string with the may information about the machine architecture.
 
         Returns
         -------

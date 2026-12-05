@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -6,11 +5,11 @@ import matplotlib.pyplot as plt
 from pyleecan import load_machine
 
 
-class Test_get_polar_eq(object):
-    """unittest to convert machine to polar and plot them"""
+class Test_get_polar_eq:
+    """Unittest to convert machine to polar and plot them."""
 
     def test_get_polar_eq_SCIM(self, tmp_path):
-        """Test that you can create polar equivalent of SCIM machine"""
+        """Test that you can create polar equivalent of SCIM machine."""
         SCIM_001 = load_machine("Railway_Traction")
         polar_eq = SCIM_001.get_polar_eq()
 

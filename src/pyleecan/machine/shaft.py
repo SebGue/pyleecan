@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.config.plot_value import PlotValue
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.circle import Circle
@@ -21,7 +21,7 @@ from pyleecan.machine.utils.labels import (
     SHAFTSR_LAB,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -29,37 +29,32 @@ if TYPE_CHECKING:
 
 
 class Shaft(PyleecanModel):
-    """machine shaft
+    """Shaft of the rotor.
 
     Attributes
     ----------
-    Lshaft : float or None, unit m, default 0.442, minimum 0
-        length of the rotor shaft [m] (used for weight & cost estimation only)
+    Lshaft : float or None, default 0.442, minimum 0
+        Length of the rotor shaft (used for weight & cost estimation only) [m]
     mat_type : Material, default Material()
         Shaft's Material
-    Drsh : float, unit m, default 0.045, minimum 0
-        diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses
+    Drsh : float, default 0.045, minimum 0
+        Diameter of the rotor shaft, used to estimate bearing diameter for friction losses [m]
     """
 
     SHAFT_COLOR: ClassVar = PlotValue("COLOR_DICT", "SHAFT_COLOR")
     """Color of the shaft in the plots"""
 
-    Lshaft: float | None = Field(default=0.442, ge=0, json_schema_extra={"unit": "m"})
-    """length of the rotor shaft [m] (used for weight & cost estimation only)"""
+    Lshaft: float | None = Field(default=0.442, ge=0)
     mat_type: Material = Field(default_factory=lambda: Material())
-    """Shaft's Material"""
-    Drsh: float = Field(default=0.045, ge=0, json_schema_extra={"unit": "m"})
-    """diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses"""
+    Drsh: float = Field(default=0.045, ge=0)
 
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0
     ) -> list:
-        """Build the geometry of the shaft
+        """Build the geometry of the shaft.
 
         Parameters
         ----------
-        self : Shaft
-            Shaft Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -113,12 +108,8 @@ class Shaft(PyleecanModel):
         return surf_list
 
     def comp_mass(self) -> float:
-        """Computation of the Shaft mass
+        """Computation of the Shaft mass.
 
-        Parameters
-        ----------
-        self: Shaft
-            A Shaft object
         Returns
         -------
         M_shaft: float
@@ -141,12 +132,10 @@ class Shaft(PyleecanModel):
         edgecolor: str | None = None,
         is_show_fig: bool = True,
     ) -> tuple[Figure, Axes]:
-        """Plot the Shaft in a matplotlib fig
+        """Plot the Shaft in a matplotlib fig.
 
         Parameters
         ----------
-        self : Shaft
-            A Shaft object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -189,7 +178,7 @@ class Shaft(PyleecanModel):
         ax.set_title("Shaft")
         for patch in patches:
             add_patch(ax, patch)
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The Lamination is centered in the figure
         Lim = self.Drsh * 0.6
@@ -203,5 +192,5 @@ class Shaft(PyleecanModel):
 
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax

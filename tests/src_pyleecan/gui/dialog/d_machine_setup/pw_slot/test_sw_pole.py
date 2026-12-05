@@ -1,25 +1,23 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
-import pytest
 from PySide6 import QtWidgets
-import matplotlib.pyplot as plt
+
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.slot.slot_w60 import SlotW60
 from pyleecan.slot.slot_w61 import SlotW61
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
 
 
-class TestSWPole(object):
-    """Test that the widget SWPole behave like it should"""
+class TestSWPole:
+    """Test that the widget SWPole behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSWPole")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -28,11 +26,11 @@ class TestSWPole(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         self.test_obj = MachineWRSM()
         self.test_obj.rotor = LamSlotWind(Rint=0.1, Rext=0.2)
@@ -45,13 +43,13 @@ class TestSWPole(object):
         self.widget.is_test = True
 
     def test_init(self):
-        """Check that the Widget initialize to the correct slot"""
+        """Check that the Widget initialize to the correct slot."""
         assert self.widget.in_Zs.text() == "Zs: 2*p = 8"
         assert self.widget.c_slot_type.currentIndex() == 0
-        assert type(self.widget.w_slot) == PWSlot60
+        assert type(self.widget.w_slot) is PWSlot60
 
     def test_init_61(self):
-        """Check that the Widget initialize to the correct slot"""
+        """Check that the Widget initialize to the correct slot."""
         self.test_obj.rotor.slot = SlotW61(
             Zs=0,
             H0=0.10,
@@ -70,20 +68,20 @@ class TestSWPole(object):
 
         assert self.widget.in_Zs.text() == "Zs: 2*p = 16"
         assert self.widget.c_slot_type.currentIndex() == 1
-        assert type(self.widget.w_slot) == PWSlot61
+        assert type(self.widget.w_slot) is PWSlot61
 
     def test_c_slot_type(self):
-        """Check that the combobox allow to update the slot type"""
+        """Check that the combobox allow to update the slot type."""
 
         self.widget.c_slot_type.setCurrentIndex(1)
-        assert type(self.test_obj.rotor.slot) == SlotW61
+        assert type(self.test_obj.rotor.slot) is SlotW61
         assert self.test_obj.rotor.slot.Zs == 8
-        assert type(self.widget.w_slot) == PWSlot61
+        assert type(self.widget.w_slot) is PWSlot61
 
         self.widget.c_slot_type.setCurrentIndex(0)
-        assert type(self.test_obj.rotor.slot) == SlotW60
+        assert type(self.test_obj.rotor.slot) is SlotW60
         assert self.test_obj.rotor.slot.Zs == 8
-        assert type(self.widget.w_slot) == PWSlot60
+        assert type(self.widget.w_slot) is PWSlot60
 
 
 if __name__ == "__main__":

@@ -5,9 +5,9 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import ParentMissingError
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.utils.plane_geometry import comp_flower_arc
@@ -21,7 +21,7 @@ from pyleecan.machine.utils.schematics import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -29,31 +29,24 @@ if TYPE_CHECKING:
 
 
 class BoreFlower(Bore):
-    """Class for Bore flower shape
+    """Class for Bore flower shape.
 
     Attributes
     ----------
     N : int, default 8, minimum 0
         Number of flower arc
-    Rarc : float, unit m, default 0.01, minimum 0
-        Radius of the flower arc
+    Rarc : float, default 0.01, minimum 0
+        Radius of the flower arc [m]
     """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
     """Color of the magnets in the plots"""
 
     N: int = Field(default=8, ge=0)
-    """Number of flower arc"""
-    Rarc: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Radius of the flower arc"""
+    Rarc: float = Field(default=0.01, ge=0)
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the Bore
-
-        Parameters
-        ----------
-        self : BoreFlower
-            A BoreFlower object
+        """Compute the periodicity factor of the Bore.
 
         Returns
         -------
@@ -66,12 +59,10 @@ class BoreFlower(Bore):
         return self.N, False
 
     def get_bore_line(self, prop_dict: dict | None = None, *, lam: Lamination) -> list:
-        """Return the bore line description
+        """Return the bore line description.
 
         Parameters
         ----------
-        self : BoreFlower
-            A BoreFlower object
         prop_dict : dict
             Property dictionary to apply on the lines
         lam : Lamination
@@ -112,12 +103,10 @@ class BoreFlower(Bore):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : BoreFlower
-            A BoreFlower object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_add_schematics : bool
@@ -171,7 +160,6 @@ class BoreFlower(Bore):
             Z1 = lines[1].get_begin()
             Z2 = lines[1].get_end()
             Zm0 = lines[1].get_middle()
-            Zm1 = lines[2].get_middle()
             Rbo = lam.get_Rbo()
             H = self.Rarc / 8  # Small distance for label placement
 
@@ -272,7 +260,7 @@ class BoreFlower(Bore):
 
             # Zooming and cleaning
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_xlim(0, Rbo)
             ax.set_ylim(-Rbo / 10, Rbo * 1.1)
             manager = plt.get_current_fig_manager()
@@ -288,5 +276,5 @@ class BoreFlower(Bore):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax

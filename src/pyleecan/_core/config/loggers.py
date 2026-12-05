@@ -1,22 +1,37 @@
-"""Default loggers: console, and log file of the user."""
+"""Loggers of pyleecan: console, and log file of the user.
 
-from logging import CRITICAL, DEBUG, INFO, FileHandler
-from logging.config import dictConfig
+Pyleecan sets up its own loggers only (``Pyleecan``, and the logger of each simulation), never the root logger nor
+the handlers of the application: no ``logging.config.dictConfig``, which closes every handler of the process. The
+messages go to the log file, and to the console while the application has not configured logging; once it has (a
+handler on the root logger: ``logging.basicConfig``, pytest...), they go to its handlers instead, at the level of its
+root logger.
+"""
+
+import sys
+from logging import (
+    CRITICAL,
+    DEBUG,
+    INFO,
+    Formatter,
+    Handler,
+    Logger,
+    LogRecord,
+    StreamHandler,
+    getLogger,
+)
+from logging.handlers import RotatingFileHandler
 from os import makedirs
 from os.path import dirname
 
 from pyleecan._core.config.paths import USER_DIR
 
-# Default level in every loggers
 DEFAULT_LOG_NAME = "Pyleecan"
 """Name of the main logger of pyleecan (parent of the others)"""
 GUI_LOG_NAME = DEFAULT_LOG_NAME + ".GUI"
 """Name of the logger of the GUI"""
-SUB_LOG_LIST = ["Machine", "Electrical", "Magnetics", "Force", "Structural", "Loss"]
-"""Loggers of the modules, children of the main logger (Pyleecan.Machine...)"""
 
 CONSOLE_LEVEL = INFO
-"""Lowest level of the messages printed in the console"""
+"""Lowest level of the messages printed in the console (or given to the handlers of the application)"""
 CONSOLE_FORMAT = "[%(asctime)s] %(message)s"
 """Format of the messages printed in the console"""
 CONSOLE_DATE_FORMAT = "%H:%M:%S"
@@ -28,10 +43,46 @@ FILE_FORMAT = "%(asctime)s-%(levelname)7s: %(message)s [%(name)s]"
 """Format of the messages written in the log file"""
 FILE_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 """Format of the date of the messages written in the log file"""
+LOG_FILE_NAME = "pyleecan.log"
+"""Log file in the folder of the user"""
+LOG_MAX_BYTES = 10 * 1024**2
+"""Size of the log file [B] beyond which it becomes pyleecan.log.1 (the previous one deleted) and a new one starts"""
 
 
-class UserFileHandler(FileHandler):
-    """Log file whose folder is created by the first message.
+class ConsoleHandler(StreamHandler):
+    """Console of pyleecan (the current ``sys.stdout``), or the handlers of the application when it has some.
+
+    The logger of pyleecan does not propagate: without handler on the root logger, the messages are printed; with
+    some, they are given to the root logger (its level and filters), so the application sees them once, and not the
+    debug messages of the log file.
+    """
+
+    def __init__(self, level: int = CONSOLE_LEVEL):
+        super().__init__()
+        self.setLevel(level)
+        self.setFormatter(Formatter(CONSOLE_FORMAT, CONSOLE_DATE_FORMAT))
+
+    @property
+    def stream(self):
+        """Current standard output (replaced by notebooks and tests)."""
+        return sys.stdout
+
+    @stream.setter
+    def stream(self, value):
+        pass  # Always the current sys.stdout
+
+    def emit(self, record: LogRecord) -> None:
+        """Print the record, or give it to the root logger of the application."""
+        root = getLogger()
+        if root.handlers:
+            if record.levelno >= root.getEffectiveLevel():
+                root.handle(record)
+        else:
+            super().emit(record)
+
+
+class UserFileHandler(RotatingFileHandler):
+    """Log file whose folder is created by the first message, limited in size (``LOG_MAX_BYTES``).
 
     Without access to the folder, the messages only go to the console.
     """
@@ -41,73 +92,88 @@ class UserFileHandler(FileHandler):
         return super()._open()
 
     def emit(self, record):
-        """Write a record; a file which can't be written is not used any more"""
+        """Write a record; a file which can't be written is not used any more."""
         try:
             super().emit(record)
         except OSError:
             self.setLevel(CRITICAL + 1)
 
 
-def gen_logger_config_dict(logger_name):
-    """Configuration of a logger: console (INFO) and file of the user (DEBUG)"""
-    log_config_dict = {
-        "version": 1,
-        # Define loggers
-        "loggers": {
-            logger_name: {  # Default logger
-                "level": "DEBUG",
-                "propagate": False,
-                "handlers": [
-                    "console_handler",
-                    "file_handler",
-                ],  # Different handler enable to use differents formats, and to handle different stream (stdout, stderr,...)
-            },
-        },
-        # Handlers definition
-        "handlers": {
-            "console_handler": {
-                "level": CONSOLE_LEVEL,
-                "formatter": "console_formatter",
-                "class": "logging.StreamHandler",
-                "stream": "ext://sys.stdout",
-            },
-            "file_handler": {  # <------- FileHandler
-                "level": FILE_LEVEL,
-                "formatter": "file_formatter",
-                "class": "pyleecan._core.config.loggers.UserFileHandler",
-                "filename": USER_DIR + "/Pyleecan.log",  # log file
-                "mode": "a",
-                "delay": True,  # Opened by the first message
-            },
-        },
-        # Define formatters
-        "formatters": {
-            "console_formatter": {
-                "format": CONSOLE_FORMAT,
-                "datefmt": CONSOLE_DATE_FORMAT,
-            },
-            "file_formatter": {"format": FILE_FORMAT, "datefmt": FILE_DATE_FORMAT},
-        },
-        "disable_existing_loggers": False,
-    }
+def get_log_file(logger: Logger) -> str:
+    """Log file of a logger set up by pyleecan.
 
-    for log in SUB_LOG_LIST:
-        log_config_dict["loggers"][logger_name + "." + log] = {
-            "level": "DEBUG",
-            "propagate": True,
-            "handlers": [],
-        }
-    return log_config_dict
+    Parameters
+    ----------
+    logger : Logger
+        Logger of pyleecan or of a simulation
+
+    Returns
+    -------
+    path : str
+        Path of its log file; "" if it has none
+    """
+    for handler in logger.handlers:
+        if isinstance(handler, UserFileHandler):
+            return handler.baseFilename
+    return ""
 
 
-def init_default_log():
-    """Configuration of the loggers when pyleecan is imported"""
-    # Init default loggers
-    log_dict = gen_logger_config_dict(DEFAULT_LOG_NAME)
-    log_dict["loggers"][""] = {"level": "NOTSET", "handlers": []}  # root logger
-    log_dict["loggers"][GUI_LOG_NAME] = {
-        "level": "DEBUG",
-        "propagate": True,
-        "handlers": [],
-    }
-    dictConfig(log_dict)
+def init_default_log() -> None:
+    """Set up the logger of pyleecan when it is imported: console and log file in the folder of the user."""
+    set_logger(DEFAULT_LOG_NAME, USER_DIR + "/" + LOG_FILE_NAME)
+
+
+def set_console_level(logger: Logger, level: int) -> None:
+    """Lowest level of the messages of a logger printed in the console (WARNING for the nested simulations).
+
+    Parameters
+    ----------
+    logger : Logger
+        Logger set up by pyleecan
+    level : int
+        Level of the console handler
+    """
+    for handler in logger.handlers:
+        if isinstance(handler, ConsoleHandler):
+            handler.setLevel(level)
+
+
+def set_logger(name: str, log_path: str) -> Logger:
+    """Set up a logger of pyleecan: console and log file, in place of the ones it had (closed).
+
+    Parameters
+    ----------
+    name : str
+        Name of the logger (its children, ``<name>.Machine``..., use its handlers)
+    log_path : str
+        Log file
+
+    Returns
+    -------
+    logger : Logger
+        The logger
+    """
+    logger = getLogger(name)
+    for handler in list(logger.handlers):
+        if isinstance(handler, _HANDLERS):
+            logger.removeHandler(handler)
+            handler.close()
+    logger.setLevel(DEBUG)
+    logger.propagate = (
+        False  # The console handler gives the messages to the application
+    )
+    logger.addHandler(ConsoleHandler())
+    file_handler = UserFileHandler(
+        log_path,
+        maxBytes=LOG_MAX_BYTES,
+        backupCount=1,  # pyleecan.log.1: at most twice LOG_MAX_BYTES (without it, no rollover)
+        delay=True,  # Opened by the first message
+    )
+    file_handler.setLevel(FILE_LEVEL)
+    file_handler.setFormatter(Formatter(FILE_FORMAT, FILE_DATE_FORMAT))
+    logger.addHandler(file_handler)
+    return logger
+
+
+_HANDLERS: tuple[type[Handler], ...] = (ConsoleHandler, UserFileHandler)
+"""Handlers set by pyleecan, replaced when a logger is set up again"""

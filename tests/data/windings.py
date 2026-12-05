@@ -1,6 +1,6 @@
 """User defined winding matrices of the plot tests (Nrad, Ntan, Zs, qs)."""
 
-from numpy import zeros, array
+from numpy import array, zeros
 
 # User defined winding matrix for plot test (Nrad=2, Ntan=2)
 wind_mat = zeros((2, 2, 6, 4))  # Nrad, Ntan, Zs, qs

@@ -17,7 +17,7 @@ imported from their package: `from pyleecan.slot import SlotW11`.
    pyleecan.magnetics
    pyleecan.force
    pyleecan.loss
-   pyleecan.structural
+   pyleecan.mechanics
    pyleecan.use_case
    pyleecan.output
    pyleecan.post

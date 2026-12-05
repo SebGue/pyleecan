@@ -1,22 +1,18 @@
 from __future__ import annotations
 
-from typing import Optional, Tuple
-
 import numpy as np
 
 from pyleecan.mesh.ref_element import RefElement
 
 
 class RefSegmentP1(RefElement):
-    """Store segment elements for 2D mesh"""
+    """Store segment elements for 2D mesh."""
 
     def get_normal(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the normal vector.
 
         Parameters
         ----------
-        self : RefSegmentP1
-            a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
 
@@ -39,8 +35,6 @@ class RefSegmentP1(RefElement):
 
         Parameters
         ----------
-        self : RefSegmentP1
-             a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -74,18 +68,16 @@ class RefSegmentP1(RefElement):
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray:
-        """Return the coordinate of the equivalent point in the ref element (-1,0) -- (1,0)
+        """Return the coordinate of the equivalent point in the ref element (-1,0) -- (1,0).
 
         Parameters
         ----------
-        self : RefSegmentP1
-            a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
             coordinates of a point
 
-            Returns
+        Returns
         -------
         pt1_ref : ndarray
             coordinates of the ref point
@@ -118,7 +110,7 @@ class RefSegmentP1(RefElement):
         return point_in_ref_elem
 
     def grad_shape_function(self, points: np.ndarray):
-        """Return the values of linear shape functions in reference triangle for a given point"""
+        """Return the values of linear shape functions in reference triangle for a given point."""
 
         values = np.zeros([2, 2], dtype=float)
         [x, y] = points
@@ -132,14 +124,12 @@ class RefSegmentP1(RefElement):
         self,
         element_coordinate: np.ndarray,
         point: np.ndarray,
-        normal_t: Optional[np.ndarray] = None,
-    ) -> Tuple[bool, float, float]:
+        normal_t: np.ndarray | None = None,
+    ) -> tuple[bool, float, float]:
         """Check if a point is inside the element.
 
         Parameters
         ----------
-        self : RefSegmentP1
-            a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -147,7 +137,7 @@ class RefSegmentP1(RefElement):
         normal_t : ndarray
             normal of another element. Additional facultative criterion.
 
-            Returns
+        Returns
         -------
         is_inside : bool
             true if the point is inside the element
@@ -181,7 +171,7 @@ class RefSegmentP1(RefElement):
 
     def jacobian(
         self, point: np.ndarray, element_coordinate: np.ndarray
-    ) -> Tuple[np.ndarray, float]:
+    ) -> tuple[np.ndarray, float]:
         """Compute jacobian, jacobian determinant and jacobian derivatives for linear triangle.
 
         Parameters
@@ -211,13 +201,11 @@ class RefSegmentP1(RefElement):
 
         return jacob, det_jacob
 
-    def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
-        """Return the values of linear shape functions in reference 2 node segment for a given point
+    def shape_function(self, points: np.ndarray) -> tuple[np.ndarray, int]:
+        """Return the values of linear shape functions in reference 2 node segment for a given point.
 
         Parameters
         ----------
-        self : RefSegmentP1
-             an RefElement object
         points : ndarray
             ref points
 
@@ -235,7 +223,7 @@ class RefSegmentP1(RefElement):
         values = np.zeros([points.shape[0], 1, nb_func], dtype=float)
         # the "1" dimension is important for scalar product calculations
 
-        for i, (x, y) in enumerate(points[:, :2]):
+        for i, x in enumerate(points[:, 0]):
             if (x >= -1) and (x <= 1):
                 values[i, 0, 0] = (1 - 1 * x) / 2
                 values[i, 0, 1] = (x + 1) / 2

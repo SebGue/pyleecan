@@ -11,7 +11,7 @@ from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class ElmerResults(Elmer):
-    """Class to get 'SaveScalars' and 'SaveLine' data
+    """Class to get 'SaveScalars' and 'SaveLine' data.
 
     Attributes
     ----------
@@ -20,7 +20,7 @@ class ElmerResults(Elmer):
     file : str, default ""
         Filename of the results data file
     usecols : list, default []
-        List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded.
+        List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded
     columns : list, default []
         List of columns data names
     is_scalars : bool, default False
@@ -28,23 +28,13 @@ class ElmerResults(Elmer):
     """
 
     data: dict[str, Any] = Field(default_factory=dict)
-    """Dict with simulation results"""
     file: str = ""
-    """Filename of the results data file"""
     usecols: list[Any] = Field(default_factory=list)
-    """List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded."""
     columns: list[Any] = Field(default_factory=list)
-    """List of columns data names"""
     is_scalars: bool = False
-    """Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed"""
 
     def get_data(self) -> None:
-        """Method to return the Elmer simulation results
-
-        Parameters
-        ----------
-        self : ElmerResults
-            An ElmerResults object
+        """Method to return the Elmer simulation results.
 
         Returns
         -------
@@ -57,23 +47,11 @@ class ElmerResults(Elmer):
             self.load_data()
 
     def load_columns(self):
-        """Method to load the names of the columns data of the Elmer simulation results
-
-        Parameters
-        ----------
-        self : ElmerResults
-            An ElmerResults object
-
-        """
+        """Method to load the names of the columns data of the Elmer simulation results."""
         pass
 
     def load_data(self) -> bool:
-        """Method to load the Elmer simulation results (as an alternative for direct input)
-
-        Parameters
-        ----------
-        self : ElmerResults
-            An ElmerResults object
+        """Method to load the Elmer simulation results (as an alternative for direct input).
 
         Returns
         -------
@@ -101,7 +79,7 @@ class ElmerResults(Elmer):
         # check if columns names are avialable and get names in case
         if not self.columns:
             # TODO try to load names first
-            logger.warning(f"Columns names not defined. Setting integers as names.")
+            logger.warning("Columns names not defined. Setting integers as names.")
             if not self.usecols:
                 self.columns = [x + 1 for x in range(data_size)]
                 self.usecols = self.columns
@@ -159,6 +137,6 @@ class ElmerResults(Elmer):
             Bt_list.append(cs_t(theta_fine))
             theta_list.append(theta_fine)
 
-    
+
         """
         return True

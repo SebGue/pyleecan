@@ -11,7 +11,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineIPMSM(MachineSync):
-    """Interior Permanent Magnet Synchronous Machine
+    """Interior Permanent Magnet Synchronous Machine.
 
     Attributes
     ----------
@@ -22,17 +22,10 @@ class MachineIPMSM(MachineSync):
     """
 
     rotor: LamH = Field(default_factory=lambda: LamH())
-    """Machine's Rotor"""
     stator: Lamination = Field(default_factory=lambda: Lamination())
-    """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
-
-        Parameters
-        ----------
-        self : MachineIPMSM
-            A MachineIPMSM object
+        """Check that the Machine object is correct.
 
         Returns
         -------
@@ -40,6 +33,7 @@ class MachineIPMSM(MachineSync):
 
 
         Raises
+        ------
         _______
         M3C_WrongRotor
             The Rotor of a Machine_Type_3 must be a LamHole
@@ -63,12 +57,7 @@ class MachineIPMSM(MachineSync):
             raise M3C_PError("The stator and the rotor must have the same value for p")
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
-
-        Parameters
-        ----------
-        self : MachineIPMSM
-            A MachineIPMSM object
+        """Return a string with the may information about the machine architecture.
 
         Returns
         -------

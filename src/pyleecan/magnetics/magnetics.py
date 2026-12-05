@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, Literal, cast
 
 import numpy as np
 from pydantic import Field
@@ -8,10 +8,15 @@ from pydantic import Field
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
+from pyleecan.loss.loss_model import LossModel
+from pyleecan.loss.utils.axes import comp_loss_axes
+from pyleecan.loss.utils.models import get_loss_models_mag
 from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.output.out_loss import LossName
 from pyleecan.simulation.slice_model import SliceModel
 
 if TYPE_CHECKING:
+    from pyleecan.machine.machine import Machine
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data import Data
     from pyleecan.scidatatool.data_pattern import DataPattern
@@ -19,7 +24,7 @@ if TYPE_CHECKING:
 
 
 class Magnetics(PyleecanModel):
-    """Magnetic module abstract object
+    """Magnetic module abstract object.
 
     Attributes
     ----------
@@ -43,10 +48,10 @@ class Magnetics(PyleecanModel):
         True to compute only on one time periodicity (use periodicities defined in axes_dict[time])
     is_periodicity_a : bool, default False
         True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle])
-    angle_stator_shift : float, unit rad, default 0
-        Shift angle to appy to the stator in magnetic model
-    angle_rotor_shift : float, unit rad, default 0
-        Shift angle to appy to the rotor in magnetic model
+    angle_stator_shift : float, default 0
+        Shift angle to appy to the stator in magnetic model [rad]
+    angle_rotor_shift : float, default 0
+        Shift angle to appy to the rotor in magnetic model [rad]
     logger_name : str, default "Pyleecan.Magnetics"
         Name of the logger to use
     Slice_enforced : SliceModel or None, default None
@@ -57,58 +62,40 @@ class Magnetics(PyleecanModel):
         To enforce type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")
     is_current_harm : bool, default True
         False To compute only the airgap flux from fundamental current harmonics
-    T_mag : float, unit deg Celsius, default 20
-        Permanent magnet temperature to adapt magnet remanent flux density
+    T_mag : float, default 20
+        Permanent magnet temperature to adapt magnet remanent flux density [deg Celsius]
     is_periodicity_rotor : bool, default False
         True to consider rotor periodicity over time instead of stator
     is_get_meshsolution : bool, default False
         To save FEA and mesh for latter post-procesing
-    type_meshsolution : int, default 0, minimum 0, maximum 1
-        0 to save all magnetic quantities in meshsolution, 1 to save only B and Az_elem for loss calculation to optimize memory
+    type_torque : {'MST', 'model'}, default "MST"
+        Torque: "MST" the Maxwell stress tensor in the air gap, from the air gap flux density (``OutMag.comp_torque_MT``, every model), "model" the one of the solver (FEMM: weighted stress tensor on the rotor; Elmer: torque of the rotor group)
+    loss_dict : {LossModel}, default {}
+        Loss models of the losses computed from the magnetic fields ("stator core", "rotor core", "rotor magnets", "stator proximity") by name, after the models of the simulation (``comp_losses``, in ``OutLoss.loss_dict``); they need the mesh solution: computed, kept with ``is_get_meshsolution``
     """
 
     is_remove_slotS: bool = False
-    """True to artificially remove stator slotting effects in permeance mmf calculations"""
     is_remove_slotR: bool = False
-    """True to artificially remove rotor slotting effects in permeance mmf calculations"""
     is_remove_ventS: bool = False
-    """True to artificially remove the ventilations duct of the stator"""
     is_remove_ventR: bool = False
-    """True to artificially remove the ventilations duct of the rotor"""
     is_mmfs: bool = True
-    """True to compute the stator magnetomotive force / stator armature magnetic field"""
     is_mmfr: bool = True
-    """True to compute the rotor magnetomotive force / rotor magnetic field"""
     type_BH_stator: int = Field(default=0, ge=0, le=2)
-    """0 to use the B(H) curve, 1 to use linear B(H) curve according to mur_lin, 2 to enforce infinite permeability (mur_lin =100000)"""
     type_BH_rotor: int = Field(default=0, ge=0, le=2)
-    """0 to use the B(H) curve, 1 to use linear B(H) curve according to mur_lin, 2 to enforce infinite permeability (mur_lin =100000)"""
     is_periodicity_t: bool = False
-    """True to compute only on one time periodicity (use periodicities defined in axes_dict[time])"""
     is_periodicity_a: bool = False
-    """True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle])"""
-    angle_stator_shift: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """Shift angle to appy to the stator in magnetic model"""
-    angle_rotor_shift: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """Shift angle to appy to the rotor in magnetic model"""
+    angle_stator_shift: float = 0
+    angle_rotor_shift: float = 0
     logger_name: str = "Pyleecan.Magnetics"
-    """Name of the logger to use"""
     Slice_enforced: SliceModel | None = None
-    """Enforce slice model to account for skew"""
     Nslices_enforced: int | None = None
-    """To enforce number of slices in slice model"""
     type_distribution_enforced: str | None = None
-    """To enforce type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")"""
     is_current_harm: bool = True
-    """False To compute only the airgap flux from fundamental current harmonics"""
-    T_mag: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Permanent magnet temperature to adapt magnet remanent flux density"""
+    T_mag: float = 20
     is_periodicity_rotor: bool = False
-    """True to consider rotor periodicity over time instead of stator"""
     is_get_meshsolution: bool = False
-    """To save FEA and mesh for latter post-procesing"""
-    type_meshsolution: int = Field(default=0, ge=0, le=1)
-    """0 to save all magnetic quantities in meshsolution, 1 to save only B and Az_elem for loss calculation to optimize memory"""
+    type_torque: Literal["MST", "model"] = "MST"
+    loss_dict: dict[LossName, LossModel] = Field(default_factory=dict)
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -119,12 +106,10 @@ class Magnetics(PyleecanModel):
         def build_MS_sliced(self, *args: Any, **kwargs: Any) -> Any: ...
 
     def comp_axes(self, output: Output) -> dict[str, Data]:
-        """Compute the axes required in any Magnetics module
+        """Compute the axes required in any Magnetics module.
 
         Parameters
         ----------
-        self : Magnetics
-            a Magnetics object
         output : Output
             an Output object (to update)
 
@@ -177,7 +162,7 @@ class Magnetics(PyleecanModel):
 
         # Change Time periodicity in case meshsolution is requested
         # and rotor time periodicity is not the same as stator time periodicity
-        if self.is_get_meshsolution:
+        if self._is_mesh_needed():
             Time = axes_dict["time"]
 
             # Adjust time periodicity if it is requested but stator and rotor time periodicities don't match
@@ -198,7 +183,7 @@ class Magnetics(PyleecanModel):
                     Time_R = Time_S.get_axis_periodic(Nper=pert_R, is_aper=False)
                     Time = Time_R.model_copy(deep=True)
                     get_logger(self).debug(
-                        f"""In {self.__class__.__name__}, calculating magnetic mesh quantities in stator and rotor frames (is_get_meshsolution=True) : 
+                        f"""In {self.__class__.__name__}, calculating magnetic mesh quantities in stator and rotor frames (is_get_meshsolution=True) :
                 setting time periodicity from stator frame (period={pert_S}, is_antiper={str(is_apert_S)}) to rotor frame (period={pert_R}, is_antiper=False)"""
                     )
 
@@ -237,7 +222,7 @@ class Magnetics(PyleecanModel):
         axes_dict["z"] = Slice
 
         # Add Time axis on which to calculate torque
-        if self.is_get_meshsolution and self.is_periodicity_t:
+        if self._is_mesh_needed() and self.is_periodicity_t:
             # Copy from stator referential Time axis
             Time_Tem = axes_dict["time_S"].model_copy(deep=True)
         else:
@@ -251,6 +236,13 @@ class Magnetics(PyleecanModel):
         # Store in axis dict
         axes_dict["time_Tem"] = Time_Tem
 
+        if self.loss_dict:
+            # Axes of the losses: the time axis differs (longer period of the stator and rotor frames, without
+            # anti-periodicity), the frequency axis of their mean values
+            loss_axes, _ = comp_loss_axes(axes_dict)
+            axes_dict["time_loss"] = loss_axes["time"]
+            axes_dict["freqs_loss"] = loss_axes["freqs"]
+
         return axes_dict
 
     def comp_I_mag(
@@ -258,12 +250,10 @@ class Magnetics(PyleecanModel):
     ) -> tuple[np.ndarray | None, np.ndarray | None]:
         """Compute the currents on both stator and rotor laminations for given Magnetics time axis
         Phase currents are divided by the number of parallel circuits per pole and per phase to account
-        for actual current in slot conductors
+        for actual current in slot conductors.
 
         Parameters
         ----------
-        self : Magnetics
-            an Magnetics object
         output: Output
             An Output object
         Time : Data
@@ -356,13 +346,95 @@ class Magnetics(PyleecanModel):
 
         return Is_val, Ir_val
 
-    def get_slice_model(self, *, simu: Simulation) -> SliceModel:
-        """Compute the slice axis required in any Magnetics module
+    def comp_losses(self, *, output: Output) -> None:
+        """Compute the losses of ``loss_dict`` on the magnetic mesh solution (``LossModel.comp_out_loss``), stored in
+        ``output.loss.loss_dict``; the mesh solution removed then unless asked (``is_get_meshsolution``).
+
+        The temperatures: of the magnets (``T_mag``) for the rotor, of the windings of the electrical model for the
+        stator (20 degrees Celsius without electrical model).
 
         Parameters
         ----------
-        self : Magnetics
-            a Magnetics object
+        output : Output
+            Output of the simulation
+        """
+        if not self.loss_dict:
+            return
+        if output.mag.meshsolution is None:
+            raise FieldMissingError(
+                "OutMag.meshsolution is None: the magnetic losses need the mesh solution (run the magnetic model)"
+            )
+        elec = output.simu.elec
+        Tsta = elec.Tsta if elec is not None else 20
+        for name, model in self.loss_dict.items():
+            get_logger(self).info(f"Computing the {name} losses")
+            output.loss.loss_dict[name] = model.comp_out_loss(
+                name, Tsta=Tsta, Trot=self.T_mag, output=output
+            )
+        axes_mag = output.mag.axes_dict
+        if axes_mag is not None:
+            # Axes of the losses (OutLoss.get_meshsolution), as LossFEA.comp_axes
+            if "time_loss" in axes_mag and "freqs_loss" in axes_mag:
+                loss_axes = {
+                    "time": axes_mag["time_loss"],
+                    "freqs": axes_mag["freqs_loss"],
+                }
+            else:  # Magnetic axes computed by another model (input flux...)
+                loss_axes, _ = comp_loss_axes(axes_mag)
+            if "indice_element" in axes_mag:
+                loss_axes["indice_element"] = axes_mag["indice_element"]
+            output.loss.axes_dict = {
+                key: axis.model_copy(deep=True) for key, axis in loss_axes.items()
+            }
+        if not self.is_get_meshsolution:
+            output.mag.meshsolution = None
+
+    def get_loss_models(
+        self,
+        *,
+        machine: Machine,
+        type_loss_model_core: str = "Steinmetz",
+        is_stacking_factor: bool = True,
+    ) -> dict[LossName, LossModel]:
+        """Loss models of the magnetic losses of a machine, as the ones of ``LossFEA``, for ``loss_dict``.
+
+        The cores of the stator and rotor, the proximity losses of the stator winding (if any) and the magnets of the
+        rotor (if any), with the coefficients fitted on the loss curves of their materials
+        (``pyleecan.loss.utils.models.get_loss_models_mag``); the Joule losses are the ones of the electrical model
+        (``Electrical.get_loss_models``), the windage losses of the mechanical model (``Mechanics.get_loss_models``).
+
+        Parameters
+        ----------
+        machine : Machine
+            Machine of the simulation (its windings and magnets)
+        type_loss_model_core : {"Bertotti", "Steinmetz"}
+            Loss model of the cores
+        is_stacking_factor : bool
+            True to account for the stacking factor of the laminations in the core losses
+
+        Returns
+        -------
+        loss_dict : dict
+            Loss models by name of the losses ("stator core", "stator proximity", "rotor core", "rotor magnets")
+        """
+        groups = ["stator core", "rotor core"]
+        if getattr(machine.stator, "winding", None) is not None:
+            groups.append("stator winding")
+        has_magnet = getattr(machine.rotor, "has_magnet", None)
+        if has_magnet is not None and has_magnet():
+            groups.append("rotor magnets")
+        models = get_loss_models_mag(
+            groups,
+            type_loss_model_core=type_loss_model_core,
+            is_stacking_factor=is_stacking_factor,
+        )
+        return cast("dict[LossName, LossModel]", models)
+
+    def get_slice_model(self, *, simu: Simulation) -> SliceModel:
+        """Compute the slice axis required in any Magnetics module.
+
+        Parameters
+        ----------
         simu : Simulation
             Simulation holding the model
 
@@ -386,14 +458,14 @@ class Magnetics(PyleecanModel):
             # Enforce slice model depending on rotor skew
             slice_model = SliceModel(L=L)
 
-            if not is_rotor_skew:
+            if rotor_skew is None:
                 # Single slice model
                 Nslices = 2
                 z_list = [-0.5 * L, 0.5 * L]
                 is_step = True
                 angle_rotor = np.zeros(Nslices)
 
-            elif is_rotor_skew:
+            else:
                 # Slice model is given by skew slices
                 if rotor_skew.type_skew == "linear" and not rotor_skew.is_step:
                     if self.Nslices_enforced is None:
@@ -449,7 +521,7 @@ class Magnetics(PyleecanModel):
         return self.Slice_enforced
 
     def run(self, *, output: Output) -> None:
-        """Run the Magnetics module
+        """Run the Magnetics module.
 
         Parameters
         ----------
@@ -588,13 +660,21 @@ class Magnetics(PyleecanModel):
                         # TODO store other outputs in lists
                         out_dict[key] = out_dict_index[key]
 
-        if self.is_get_meshsolution and self.is_periodicity_t and "time_S" in axes_dict:
+        if self._is_mesh_needed() and self.is_periodicity_t and "time_S" in axes_dict:
             # Revert time axis to stator referential
             axes_dict["time"] = axes_dict["time_S"].model_copy(deep=True)
+
+        if self.type_torque == "MST":
+            # Torque by the Maxwell stress tensor from the air gap flux density (OutMag.store)
+            out_dict.pop("Tem", None)
 
         # Store magnetic quantities contained in out_dict in OutMag, as Data object if necessary
         output.mag.store(out_dict, axes_dict, output=output)
         output.mag.comp_power(output=output)
+
+        # Calculate magnetic losses
+        if self.loss_dict is not None:
+            self.comp_losses(output=output)
 
     def solve_slices(
         self,
@@ -606,7 +686,7 @@ class Magnetics(PyleecanModel):
         shifts: list[tuple[float, float]],
         Nt: int,
     ) -> list[dict]:
-        """Air gap flux of the slices after the first one, one after the other
+        """Air gap flux of the slices after the first one, one after the other.
 
         Parameters
         ----------
@@ -637,3 +717,7 @@ class Magnetics(PyleecanModel):
                 self.solve_slice(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
             )
         return out_dict_list
+
+    def _is_mesh_needed(self) -> bool:
+        """True if the mesh solution is computed: asked (``is_get_meshsolution``) or needed by the losses."""
+        return self.is_get_meshsolution or bool(self.loss_dict)

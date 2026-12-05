@@ -6,7 +6,6 @@ import json
 import subprocess
 import sys
 from importlib.util import find_spec, module_from_spec, spec_from_file_location
-from pathlib import Path
 
 import pytest
 
@@ -65,7 +64,7 @@ MAP = json.loads(
 )
 def test_message(statement, expected):
     with pytest.raises(V1ImportError) as error:
-        exec(statement, {})  # noqa: S102
+        exec(statement, {})
     message = str(error.value)
     assert expected in message
     assert "pyleecan-migrate" in message
@@ -152,8 +151,8 @@ def test_targets_exist():
 def test_method_arguments_exist():
     """The containers that the tool adds are arguments of the v2 methods."""
     missing = []
-    for class_name, methods in MAP["methods"].items():
-        cls = LOOKUP.import_class(MAP["classes"][class_name]["class"])
+    for class_name, methods in MAP["methods"].items():  # Keys: the v2 class names
+        cls = LOOKUP.import_class(class_name)
         for method, change in methods.items():
             function = getattr(cls, method, None)
             if function is None:

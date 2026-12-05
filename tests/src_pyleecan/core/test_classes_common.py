@@ -3,18 +3,19 @@
 from importlib import import_module
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from pyleecan._core import class_lookup
+from pyleecan._core import class_lookup as _import
 from pyleecan._core.base import PyleecanBase, is_pyleecan_class
+from pyleecan._core.class_info import PYLEECAN_BASES, ClassInfo
 from pyleecan._core.class_lookup import (
     ClassLookup,
     class_module_name,
     find_module_paths,
 )
 from pyleecan._core.errors import CheckTypeError, InitUnKnowClassError
-from pyleecan._core import class_lookup as _import
-from pyleecan._core.class_info import PYLEECAN_BASES, ClassInfo
 
 CLASS_DIR = Path(import_module(_import.LOOKUP.package).__file__).parent
 COMMON_DIR = Path(class_lookup.__file__).parent
@@ -50,13 +51,13 @@ def test_is_pyleecan_class():
 
 
 def test_class_bases():
-    """The package holds only classes of its own base"""
+    """The package holds only classes of its own base."""
     for name in ("Segment", "SurfLine", "LamSlotWind", "Simu1", "MagFEMM"):
         assert issubclass(_import.LOOKUP.import_class(name), PYLEECAN_BASES), name
 
 
 def test_lookup_bound_to_package():
-    """The lookup is bound to the package of the classes"""
+    """The lookup is bound to the package of the classes."""
     assert isinstance(_import.LOOKUP, ClassLookup)
     assert _import.LOOKUP.package == "pyleecan"
     assert _import.LOOKUP.module_paths() == find_module_paths(CLASS_DIR)
@@ -72,7 +73,7 @@ def test_lookup_legacy_and_unknown_names():
     with pytest.raises(InitUnKnowClassError):
         _import.import_class("_private")
     with pytest.raises(AttributeError):
-        _import.NotAPyleecanClass
+        _import.NotAPyleecanClass  # noqa: B018 (the access raises)
 
 
 def test_lookup_rejects_duplicate_module(tmp_path):
@@ -85,7 +86,7 @@ def test_lookup_rejects_duplicate_module(tmp_path):
 
 
 def test_lookup_nested_package():
-    """A package of classes can be in a folder (interfaces)"""
+    """A package of classes can be in a folder (interfaces)."""
     assert find_module_paths(CLASS_DIR)["solver_input_file"] == (
         "interfaces.elmer.solver_input_file"
     )
@@ -102,11 +103,20 @@ def test_class_info_bound_to_package():
 
 
 def test_shared_errors():
-    """The legacy checks raise the shared errors"""
+    """The legacy checks raise the shared errors."""
     from pyleecan._core import check
 
     with pytest.raises(CheckTypeError):
         check.check_var("x", "a", "float")
+
+
+def test_check_imported_type():
+    """A type given with its module ("numpy.ndarray") is imported and checked."""
+    from pyleecan._core import check
+
+    check.check_var("x", np.zeros(2), "numpy.ndarray")
+    with pytest.raises(CheckTypeError):
+        check.check_var("x", [0.0, 0.0], "numpy.ndarray")
 
 
 def test_support_moved_out_of_the_classes():
@@ -117,7 +127,7 @@ def test_support_moved_out_of_the_classes():
 
 
 def test_method_errors_are_shared():
-    """The methods raise the shared error class (errors.py)"""
+    """The methods raise the shared error class (errors.py)."""
     from pyleecan._core.errors import PointSegmentError
 
     with pytest.raises(PointSegmentError):

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from os.path import join
 
@@ -9,22 +8,20 @@ from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.shaft import Shaft
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_trap import VentilationTrap
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_w21 import SlotW21
-
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_trap import VentilationTrap
 from tests.data.windings import wind_mat
-
 
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_21_plot(object):
+class Test_Slot_21_plot:
     def test_Lam_Wind_21_wind_22(self, tmp_path):
-        """Test machine plot with Slot 21 and winding rad=2, tan=2"""
+        """Test machine plot with Slot 21 and winding rad=2, tan=2."""
         print("\nTest plot Slot 21")
         plt.close("all")
         test_obj = MachineDFIM()

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
+
 import numpy as np
 from pydantic import Field
 
@@ -8,7 +9,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class RefElement(PyleecanModel):
-    """Store shape functions definition in the reference element
+    """Store shape functions definition in the reference element.
 
     Attributes
     ----------
@@ -17,7 +18,6 @@ class RefElement(PyleecanModel):
     """
 
     epsilon: float = Field(default=0.05, ge=0.0)
-    """Precision criterion"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -36,7 +36,6 @@ class RefElement(PyleecanModel):
 
         Parameters
         ----------
-        self : RefElement
         element_coordinate : list or array
             the elements coordinates
 
@@ -53,12 +52,10 @@ class RefElement(PyleecanModel):
     def interpolation(
         self, point: np.ndarray, node_coord: np.ndarray, field: np.ndarray
     ) -> np.ndarray:
-        """Return interpolated value of the field in a element
+        """Return interpolated value of the field in a element.
 
         Parameters
         ----------
-        self : RefElement
-             a RefElement object
         point : ndarray
             evaluation point
         node_coord : ndarray

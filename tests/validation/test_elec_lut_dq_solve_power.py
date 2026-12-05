@@ -4,23 +4,23 @@ import pytest
 
 from pyleecan import load_machine
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.loss.loss_fea import LossFEA
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.post.post_lut import PostLUT
+from pyleecan.scidatatool.plot.plot_3d import plot_3D
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan._core.io.load import load
-from pyleecan.scidatatool.plot.plot_3d import plot_3D
 
 
 @pytest.mark.skip(reason="MTPA: to be handled by its own use case (docs/v2, Step 14)")
 def test_ElecLUTdq_solve_power():
     """Test to calculate Id/Iq in Toyota_Prius using solve_power
-    to get requested power while minimizing losses"""
+    to get requested power while minimizing losses.
+    """
 
     machine = load_machine("Toyota_Prius_loss")
 

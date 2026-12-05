@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 def inter_line_circle(Z1: complex, Z2: complex, R: float, Zc: complex = 0) -> list:
     """INTER_LINE_CIRCLE find the intersection between a circle of center Zc
-    and radius r with a line defined by two points
+    and radius r with a line defined by two points.
 
     Parameters
     ----------
@@ -68,7 +68,7 @@ def inter_line_circle(Z1: complex, Z2: complex, R: float, Zc: complex = 0) -> li
 
 def inter_line_line(Z1: complex, Z2: complex, Z3: complex, Z4: complex) -> list:
     """INTER_LINE_LINE find the intersection between two lines defined by two
-    complex
+    complex.
 
     Parameters
     ----------
@@ -114,7 +114,7 @@ def inter_line_line(Z1: complex, Z2: complex, Z3: complex, Z4: complex) -> list:
 
 
 def find_line_eq(Z1: complex, Z2: complex):
-    """Find the line equation (Ax+By=C)
+    """Find the line equation (Ax+By=C).
 
     Parameters
     ----------
@@ -136,7 +136,7 @@ def find_line_eq(Z1: complex, Z2: complex):
 
 def inter_circle_circle(Zc1: complex, R1: float, Zc2: complex, R2: float) -> list:
     """INTER_CIRCLE_CIRCLE find the intersection between two circles
-    defined by center and radius
+    defined by center and radius.
 
     Parameters
     ----------
@@ -169,7 +169,6 @@ def inter_circle_circle(Zc1: complex, R1: float, Zc2: complex, R2: float) -> lis
     # plt.show()
 
     # Set the coordinate system center Zc1, Zc2 on Ox+
-    Zc1p = 0
     Zc2p = (Zc2 - Zc1) * np.exp(-1j * np.angle(Zc2 - Zc1))
 
     if D > R1 + R2:
@@ -201,10 +200,10 @@ def inter_circle_circle(Zc1: complex, R1: float, Zc2: complex, R2: float) -> lis
 
 
 def circle_from_3_points(Z1, Z2, Z3):
-    """Return the center and radius of a circle defined by 3 points
+    """Return the center and radius of a circle defined by 3 points.
 
-    Parameters:
-    -----------
+    Parameters
+    ----------
     Z1 : complex
         First point coordinates
     Z2 : complex
@@ -212,8 +211,8 @@ def circle_from_3_points(Z1, Z2, Z3):
     Z3 : complex
         Third point coordinates
 
-    Returns:
-    --------
+    Returns
+    -------
     R : float
         Radius of the circle [m]
     Zc : complex
@@ -221,9 +220,9 @@ def circle_from_3_points(Z1, Z2, Z3):
     """
 
     if Z1.imag == Z2.imag and Z1.imag == Z3.imag:
-        raise Exception("Error: The 3 points are aligned !")
+        raise ValueError("Error: The 3 points are aligned !")
     if Z1.real == Z2.real and Z1.real == Z3.real:
-        raise Exception("Error: The 3 points are aligned !")
+        raise ValueError("Error: The 3 points are aligned !")
 
     # Avoid div by 0
     if Z3.imag == Z1.imag:
@@ -321,7 +320,7 @@ def cut_lines_between_angles(
 ) -> list[Line]:
     """Cut a list of lines between two angles
     Assume that the lines draw a closed surface centered on O
-    Constraint: end_angle - begin_angle < pi (first cut remove half the lines)
+    Constraint: end_angle - begin_angle < pi (first cut remove half the lines).
 
     Parameters
     ----------
@@ -359,7 +358,7 @@ def cut_lines_between_angles(
 
 
 def comp_surface_num(point_list: list) -> float:
-    """Compute the surface of the Polygon defined by the points
+    """Compute the surface of the Polygon defined by the points.
 
     Parameters
     ----------

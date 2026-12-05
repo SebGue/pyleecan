@@ -1,26 +1,23 @@
-# -*- coding: utf-8 -*-
 
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
+import pytest
 from numpy import pi
 
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
-
 
 """unittest for Lamination with Hole LSRPM plot"""
 
 
 @pytest.fixture
 def machine():
-    """Run at the begining of every test to setup the machine"""
+    """Run at the begining of every test to setup the machine."""
     plt.close("all")
     test_obj = MachineIPMSM()
     test_obj.rotor = LamHole(
@@ -48,7 +45,7 @@ def machine():
 
 
 def test_Lam_Hole_LSRPM(machine, tmp_path):
-    """Test machine plot hole LSRPM with magnet"""
+    """Test machine plot hole LSRPM with magnet."""
 
     machine.rotor.plot(is_show_fig=False, machine=machine)
     fig = plt.gcf()
@@ -58,7 +55,7 @@ def test_Lam_Hole_LSRPM(machine, tmp_path):
 
 
 def test_Lam_Hole_LSRPM_no_mag(machine, tmp_path):
-    """Test machine plot hole LSRPM without magnet"""
+    """Test machine plot hole LSRPM without magnet."""
     machine.rotor.hole[0].magnet_0 = None
     machine.rotor.plot(is_show_fig=False, machine=machine)
     fig = plt.gcf()
@@ -68,15 +65,15 @@ def test_Lam_Hole_LSRPM_no_mag(machine, tmp_path):
 
 
 def test_Lam_Hole_LSRPM_mag_mass(machine):
-    """Test calculate the magnet mass"""
+    """Test calculate the magnet mass."""
     machine.rotor.hole[0].comp_mass_magnet(lam=machine.rotor)
 
 
 def test_Lam_Hole_LSRPM_mag_surface(machine):
-    """Test calculate the magnet mass"""
+    """Test calculate the magnet mass."""
     machine.rotor.hole[0].comp_surface_magnet(lam=machine.rotor)
 
 
 def test_Lam_Hole_LSRPM_mag_volume(machine):
-    """Test calculate the magnet mass"""
+    """Test calculate the magnet mass."""
     machine.rotor.hole[0].comp_volume_magnet(lam=machine.rotor)

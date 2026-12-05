@@ -6,7 +6,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan.geometry.surface import Surface
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 class SurfRing(Surface):
-    """SurfRing is a surface between two closed surfaces (lamination surfaces for instance)
+    """SurfRing is a surface between two closed surfaces (lamination surfaces for instance).
 
     Attributes
     ----------
@@ -26,17 +26,10 @@ class SurfRing(Surface):
     """
 
     out_surf: Surface = Field(default_factory=lambda: Surface())
-    """Outter surface"""
     in_surf: Surface = Field(default_factory=lambda: Surface())
-    """Inner surface"""
 
     def check(self) -> None:
-        """assert the Surface is correct
-
-        Parameters
-        ----------
-        self : SurfRing
-            A SurfRing object
+        """Assert the Surface is correct.
 
         Returns
         -------
@@ -46,12 +39,7 @@ class SurfRing(Surface):
         self.in_surf.check()
 
     def comp_length(self) -> float:
-        """Compute the length of the SurfRing object (length of both surfaces)
-
-        Parameters
-        ----------
-        self : SurfRing
-            A SurfRing object
+        """Compute the length of the SurfRing object (length of both surfaces).
 
         Returns
         -------
@@ -63,12 +51,10 @@ class SurfRing(Surface):
         return self.out_surf.comp_length() + self.in_surf.comp_length()
 
     def comp_point_ref(self, is_set: bool = False) -> complex:
-        """Compute the point ref of the Surface
+        """Compute the point ref of the Surface.
 
         Parameters
         ----------
-        self : SurfRing
-            A SurfRing object
         is_set: bool
             True to update the point_ref property
 
@@ -93,12 +79,7 @@ class SurfRing(Surface):
         return point_ref
 
     def comp_surface(self) -> float:
-        """Compute the SurfRing surface
-
-        Parameters
-        ----------
-        self : SurfRing
-            A SurfRing object
+        """Compute the SurfRing surface.
 
         Returns
         -------
@@ -115,12 +96,10 @@ class SurfRing(Surface):
         return Sout - Sin
 
     def discretize(self, Npoint: int = -1) -> list:
-        """Returns the discretize version of the SurfRing
+        """Returns the discretize version of the SurfRing.
 
         Parameters
         ----------
-        self: SurfRing
-            A SurfRing object
         Npoint : int
             Number of point on each line (Default value = -1 => use the line default discretization)
 
@@ -137,13 +116,7 @@ class SurfRing(Surface):
         return point_list
 
     def get_lines(self) -> list:
-        """The list returned contains all the Line of the SurRing
-
-        Parameters
-        ----------
-        self : SurfRing
-            A SurfRing object
-
+        """The list returned contains all the Line of the SurRing.
 
         Returns
         -------
@@ -163,12 +136,10 @@ class SurfRing(Surface):
         is_edge_only: bool = False,
         linestyle: str | None = None,
     ) -> list[Polygon]:
-        """Returns the PolarArc Patch to be display in matplotlib
+        """Returns the PolarArc Patch to be display in matplotlib.
 
         Parameters
         ----------
-        self : SurfRing
-            a SurfRing object
         color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -202,12 +173,10 @@ class SurfRing(Surface):
         self, fig: Figure | None = None, ax: Axes | None = None
     ) -> tuple[Figure, Axes]:
         """Plot the SurfRing-Contour in a matplotlib fig
-        (For plotting unclosed contour, for Polygon use plot method from Surface object)
+        (For plotting unclosed contour, for Polygon use plot method from Surface object).
 
         Parameters
         ----------
-        self : SurfRing
-            A SurfRing object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -246,19 +215,16 @@ class SurfRing(Surface):
             ax.plot([x1, x2], [y1, y2], "k")
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
-        fig.show()
+        show_fig(fig)
         return fig, ax
 
     def rotate(self, angle: float) -> None:
-        """Rotate the surface
+        """Rotate the surface.
 
         Parameters
         ----------
-        self : SurfRing
-            A SurfRing object
-
         angle : float
             the angle of rotation [rad]
 
@@ -277,13 +243,10 @@ class SurfRing(Surface):
             self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
-        """Translate the surface
+        """Translate the surface.
 
         Parameters
         ----------
-        self : SurfRing
-            A SurfRing object
-
         Zt : complex
             Complex value for translation
 

@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import (
     LC_RadiusError,
@@ -15,6 +14,8 @@ from pyleecan._core.errors import (
     NotchError,
     NotImplementedYetError,
 )
+from pyleecan._core.lazy_modules import mpl_patches, plt
+from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
@@ -43,7 +44,7 @@ from pyleecan.machine.utils.labels import (
 )
 from pyleecan.material.material import Material
 from pyleecan.output.out_geo_lam import OutGeoLam
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.slot.hole import Hole
 
@@ -55,26 +56,26 @@ if TYPE_CHECKING:
 
 
 class Lamination(PyleecanModel):
-    """abstract class for lamination
+    """Abstract class for lamination.
 
     Attributes
     ----------
-    L1 : float, unit m, default 0.35, minimum 0
-        Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets
+    L1 : float, default 0.35, minimum 0
+        Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets [m]
     mat_type : Material, default Material()
         Lamination's material
     Nrvd : int or None, default 0, minimum 0
-        number of radial air ventilation ducts in lamination
-    Wrvd : float or None, unit m, default 0, minimum 0
-        axial width of ventilation ducts in lamination
+        Number of radial air ventilation ducts in lamination
+    Wrvd : float or None, default 0, minimum 0
+        Axial width of ventilation ducts in lamination [m]
     Kf1 : float, default 0.95, minimum 0, maximum 1
-        lamination stacking / packing factor
+        Lamination stacking / packing factor
     is_internal : bool, default True
         True for internal lamination topology, False for external lamination
-    Rint : float, unit m, default 0, minimum 0
-        To fill
-    Rext : float, unit m, default 1, minimum 0
-        To fill
+    Rint : float, default 0, minimum 0
+        To fill [m]
+    Rext : float, default 1, minimum 0
+        To fill [m]
     is_stator : bool, default True
         To fill
     axial_vent : [Hole], default []
@@ -100,51 +101,31 @@ class Lamination(PyleecanModel):
     PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
     """Face color with transparency (RGBA) of the patch of the notches in the legend"""
 
-    L1: float = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
-    """Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets"""
+    L1: float = Field(default=0.35, ge=0)
     mat_type: Material = Field(default_factory=lambda: Material())
-    """Lamination's material"""
     Nrvd: int | None = Field(default=0, ge=0)
-    """number of radial air ventilation ducts in lamination"""
-    Wrvd: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """axial width of ventilation ducts in lamination"""
+    Wrvd: float | None = Field(default=0, ge=0)
     Kf1: float = Field(default=0.95, ge=0, le=1)
-    """lamination stacking / packing factor"""
     is_internal: bool = True
-    """True for internal lamination topology, False for external lamination"""
-    Rint: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """To fill"""
-    Rext: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """To fill"""
+    Rint: float = Field(default=0, ge=0)
+    Rext: float = Field(default=1, ge=0)
     is_stator: bool = True
-    """To fill"""
     axial_vent: list[Hole] = Field(default_factory=list)
-    """Axial ventilation ducts"""
     notch: list[Notch] = Field(default_factory=list)
-    """Lamination bore notches"""
     skew: Skew | None = None
-    """Skew object"""
     bore: Bore | None = None
-    """Bore Shape"""
     yoke: Bore | None = None
-    """Yoke Shape"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
         from pyleecan.machine.winding import Winding
         from pyleecan.slot.hole import Hole
         from pyleecan.slot.slot import Slot
 
-        @property
-        def winding(self) -> Any: ...
-        @winding.setter
-        def winding(self, value: Any) -> None: ...
-
-        @property
-        def slot(self) -> Any: ...
-        @slot.setter
-        def slot(self, value: Any) -> None: ...
+        winding: Any = Field(init=False)
+        slot: Any = Field(init=False)
 
         def comp_angle_d_axis(self, *args: Any, **kwargs: Any) -> float: ...
 
@@ -164,24 +145,9 @@ class Lamination(PyleecanModel):
 
         def comp_fill_factor(self, *args: Any, **kwargs: Any) -> float: ...
 
-        @property
-        def hole(self) -> Any: ...
-        @hole.setter
-        def hole(self, value: Any) -> None: ...
+        hole: Any = Field(init=False)
 
         def set_pole_pair_number(self, *args: Any, **kwargs: Any) -> None: ...
-
-    def _comp_vent_radius(self) -> tuple[float, float]:
-        """Radius between which the ventilation ducts must be (the yoke)
-
-        Returns
-        -------
-        Rin, Rout : float
-            Minimum and maximum radius [m]
-        """
-        if self.is_internal:
-            return self.Rint, self.Rint + self.comp_height_yoke()
-        return self.Rint + self.comp_height_yoke(), self.Rext
 
     def build_geometry(
         self,
@@ -191,12 +157,10 @@ class Lamination(PyleecanModel):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ):
-        """Build the geometry of the Lamination
+        """Build the geometry of the Lamination.
 
         Parameters
         ----------
-        self : Lamination
-            Lamination Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -209,6 +173,7 @@ class Lamination(PyleecanModel):
             Machine holding the lamination
 
         Returns
+        -------
         surf_list : list
             list of surfaces needed to draw the lamination
         machine : Machine, optional
@@ -361,12 +326,10 @@ class Lamination(PyleecanModel):
     def build_radius_desc(self, is_bore: bool, sym: int = 1) -> list:
         """This method returns an ordered description of the slot/notch
         that defines the bore/yoke radius of the lamination
-        (Bore/Yoke shape not taken into account by this method, cf build_radius_lines)
+        (Bore/Yoke shape not taken into account by this method, cf build_radius_lines).
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         is_bore : bool
             True generate description of bore, else yoke
         sym : int
@@ -551,12 +514,10 @@ class Lamination(PyleecanModel):
         is_reversed: bool = False,
         prop_dict: dict | None = None,
     ) -> list:
-        """Create the lines need to draw the selected radius of the Lamination
+        """Create the lines need to draw the selected radius of the Lamination.
 
         Parameters
         ----------
-        self : Lamination
-            a Lamination object
         is_bore : bool
             True generate lines of bore, else yoke
         is_reversed : bool
@@ -575,10 +536,8 @@ class Lamination(PyleecanModel):
         is_notch = self.has_notch(is_bore=is_bore)
         is_slot = self.has_slot(is_bore=is_bore)
         if is_bore:
-            R = self.get_Rbo()
             shape_obj = self.bore
         else:
-            R = self.get_Ryoke()
             shape_obj = self.yoke
 
         if shape_obj is None:  # Arc or Slot/Notch only
@@ -661,12 +620,10 @@ class Lamination(PyleecanModel):
         *,
         DELTA=1e-06,
     ):
-        """Define the Yoke Side lines of a Lamination by taking into account sym and vent
+        """Define the Yoke Side lines of a Lamination by taking into account sym and vent.
 
         Parameters
         ----------
-        self: Lamination
-            a Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         vent_surf_list : list
@@ -732,18 +689,14 @@ class Lamination(PyleecanModel):
         return right_list, left_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
-
-        Parameters
-        ----------
-        self :
-            A Lamination object
+        """Check that the Lamination object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         LC_VentYokeIn
             The ventilation ducts cross the yoke internal radius
@@ -778,12 +731,10 @@ class Lamination(PyleecanModel):
     def comp_angle_q_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first q+ axis
         By convention a "Tooth" is centered on the X axis
-        By convention the first magnet is +
+        By convention the first magnet is +.
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         machine : Machine
             Machine holding the lamination
 
@@ -798,12 +749,7 @@ class Lamination(PyleecanModel):
         return q_angle + np.pi / p / 2
 
     def comp_height_yoke(self) -> float:
-        """Compute the yoke height
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Compute the yoke height.
 
         Returns
         -------
@@ -815,12 +761,7 @@ class Lamination(PyleecanModel):
 
     def comp_length(self) -> float:
         """Compute the total length of the Lamination (including radial
-        ventilations duct)
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        ventilations duct).
 
         Returns
         -------
@@ -834,12 +775,7 @@ class Lamination(PyleecanModel):
             return self.L1 + self.Nrvd * self.Wrvd
 
     def comp_masses(self) -> dict:
-        """Compute the masses of the Lamination
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Compute the masses of the Lamination.
 
         Returns
         -------
@@ -859,12 +795,7 @@ class Lamination(PyleecanModel):
         return M_dict
 
     def comp_output_geo(self) -> OutGeoLam:
-        """Compute the main geometry output
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Compute the main geometry output.
 
         Returns
         -------
@@ -882,12 +813,10 @@ class Lamination(PyleecanModel):
     def comp_periodicity_duct_spatial(
         self, per_a: int, is_antiper_a: bool
     ) -> tuple[int, bool]:
-        """Compute the periodity of the axial cooling ducts
+        """Compute the periodity of the axial cooling ducts.
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         per_a : int
             Number of spatial periodicities of the lamination
         is_antiper_a : bool
@@ -941,12 +870,7 @@ class Lamination(PyleecanModel):
         return per_a, is_antiper_a
 
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
-        """Compute the geometric periodicity factor of the lamination
-
-        Parameters
-        ----------
-        self : Lamination
-            a Lamination object
+        """Compute the geometric periodicity factor of the lamination.
 
         Returns
         -------
@@ -994,12 +918,7 @@ class Lamination(PyleecanModel):
         return per_a, is_antiper_a
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
-
-        Parameters
-        ----------
-        self : Lamination
-            a Lamination object
+        """Compute the periodicity factor of the lamination.
 
         Returns
         -------
@@ -1047,16 +966,15 @@ class Lamination(PyleecanModel):
     def comp_point_ref(self, sym: int = 1):
         """Compute coordinates of a point in the lamination
         to assign property in FEA software
-        Account for slot, notches and ventilations (TODO)
+        Account for slot, notches and ventilations (TODO).
 
         Parameters
         ----------
-        self : Lamination
-            Lamination Object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
 
         Returns
+        -------
         point_ref : complex
             Reference point of the lamination
 
@@ -1097,12 +1015,7 @@ class Lamination(PyleecanModel):
         return Rref * np.exp(1j * angle)
 
     def comp_radius_mec(self) -> float:
-        """Compute the mechanical radius of the Lamination [m]
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Compute the mechanical radius of the Lamination [m].
 
         Returns
         -------
@@ -1117,12 +1030,7 @@ class Lamination(PyleecanModel):
             return self.Rint
 
     def comp_radius_mid_yoke(self) -> float:
-        """Compute the Lamination middle of the yoke radius
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Compute the Lamination middle of the yoke radius.
 
         Returns
         -------
@@ -1138,12 +1046,7 @@ class Lamination(PyleecanModel):
             return self.Rext - Hyoke / 2
 
     def comp_surface_axial_vent(self) -> float:
-        """Compute the Lamination axial vent
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Compute the Lamination axial vent.
 
         Returns
         -------
@@ -1161,11 +1064,6 @@ class Lamination(PyleecanModel):
 
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surface (Total, Vent).
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
 
         Returns
         -------
@@ -1213,12 +1111,7 @@ class Lamination(PyleecanModel):
         }
 
     def comp_volumes(self) -> dict:
-        """Compute the volumes of the Lamination
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Compute the volumes of the Lamination.
 
         Returns
         -------
@@ -1238,12 +1131,10 @@ class Lamination(PyleecanModel):
         return {"Vlam": Vlam, "Vvent": Vvent, "Vyoke": Vyoke, "Vteeth": Vteeth}
 
     def get_label(self, is_add_id: bool = True, machine: Machine | None = None) -> str:
-        """Return the label of the lamination (Stator-0 for instance)
+        """Return the label of the lamination (Stator-0 for instance).
 
         Parameters
         ----------
-        self : Lamination
-            a Lamination object
         is_add_id : bool
             True to add the "-X" part
         machine : Machine, optional
@@ -1266,20 +1157,15 @@ class Lamination(PyleecanModel):
                 try:
                     lam_list = machine.get_lam_list(is_int_to_ext=True, key=label)
                     label += "-" + str(lam_list.index(self))
-                except:
-                    pass
+                except Exception:  # noqa: BLE001 (the label without index)
+                    get_logger(self).debug("The label without index", exc_info=True)
             # else:
             #     raise ParentMissingError("Error: The slot is not inside a Lamination")
 
         return label
 
     def get_name_phase(self) -> list:
-        """Return the name of the winding phases
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Return the name of the winding phases.
 
         Returns
         -------
@@ -1295,12 +1181,10 @@ class Lamination(PyleecanModel):
         return gen_name(self.winding.qs)
 
     def get_notches_surf(self, sym: int, machine: Machine | None = None):
-        """Return the list of surfaces for notches
+        """Return the list of surfaces for notches.
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
@@ -1357,12 +1241,7 @@ class Lamination(PyleecanModel):
         return surf_list
 
     def get_polar_eq(self) -> Lamination:
-        """Returns a polar equivalent of the lamination
-
-        Parameters
-        ----------
-        self : Lamination
-            Lamination object
+        """Returns a polar equivalent of the lamination.
 
         Returns
         -------
@@ -1375,12 +1254,7 @@ class Lamination(PyleecanModel):
         )
 
     def get_Rbo(self) -> float:
-        """Return the bore lamination radius
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Return the bore lamination radius.
 
         Returns
         -------
@@ -1395,12 +1269,7 @@ class Lamination(PyleecanModel):
             return self.Rint
 
     def get_Ryoke(self) -> float:
-        """Return the yoke lamination radius
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Return the yoke lamination radius.
 
         Returns
         -------
@@ -1417,12 +1286,10 @@ class Lamination(PyleecanModel):
     def get_surfaces_closing(
         self, sym: int = 1, machine: Machine | None = None
     ) -> list:
-        """Return the surfaces needed to close the radii of the Lamination
+        """Return the surfaces needed to close the radii of the Lamination.
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
@@ -1441,12 +1308,7 @@ class Lamination(PyleecanModel):
             return []
 
     def has_key(self) -> bool:
-        """Check if a there is key in the Lamination
-
-        Parameters
-        ----------
-        self : Lamination
-            A Lamination object
+        """Check if a there is key in the Lamination.
 
         Returns
         -------
@@ -1459,12 +1321,10 @@ class Lamination(PyleecanModel):
         return any([notch.has_key() for notch in self.notch])
 
     def has_notch(self, is_bore: bool) -> bool:
-        """Check if notches are set on the requested radius
+        """Check if notches are set on the requested radius.
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         is_bore : bool
             True check notch on bore radius, else on yoke
 
@@ -1483,16 +1343,14 @@ class Lamination(PyleecanModel):
                 [notch.notch_shape.is_bore in [True, None] for notch in self.notch]
             )
         else:
-            return any([notch.notch_shape.is_bore == False for notch in self.notch])
+            return any([not notch.notch_shape.is_bore for notch in self.notch])
 
     def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
-        (notches not taken into account, cf has_notch)
+        (notches not taken into account, cf has_notch).
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         is_bore : bool
             True check if there are slots on the bore, else yoke
 
@@ -1506,12 +1364,7 @@ class Lamination(PyleecanModel):
 
     def is_outwards(self) -> bool:
         """Return if the slot is outwards (on an external lamination) or inwards
-        (on an internal lamination)
-
-        Parameters
-        ----------
-        self : Lamination
-            a Lamination object
+        (on an internal lamination).
 
         Returns
         -------
@@ -1522,7 +1375,7 @@ class Lamination(PyleecanModel):
 
     @staticmethod
     def merge_line_list(Z1, Z2, label, inter_list):
-        """Merge the ventilation lines and the yoke side line"""
+        """Merge the ventilation lines and the yoke side line."""
         is_int_to_ext = abs(Z1) < abs(Z2)
         #  Always number the lines from int to out (to match both sides)
         if not is_int_to_ext:
@@ -1565,7 +1418,7 @@ class Lamination(PyleecanModel):
 
     @staticmethod
     def merge_notch_list(notch_list_1: list, notch_list_2: list) -> list:
-        """Merge two notches list
+        """Merge two notches list.
 
         Parameters
         ----------
@@ -1622,12 +1475,10 @@ class Lamination(PyleecanModel):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the Lamination in a matplotlib fig
+        """Plot the Lamination in a matplotlib fig.
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -1693,7 +1544,7 @@ class Lamination(PyleecanModel):
             add_patch(ax, patch)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The Lamination is centered in the figure
         Lim = self.Rext * 1.5
@@ -1711,7 +1562,7 @@ class Lamination(PyleecanModel):
             ax.set_title(title)
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         if save_path is not None:
             fig.savefig(save_path)
             plt.close(fig=fig)
@@ -1720,12 +1571,10 @@ class Lamination(PyleecanModel):
     def plot_preview_notch(
         self, index: int, fig: Figure | None = None, ax: Axes | None = None
     ) -> tuple[Figure, Axes]:
-        """Preview the position/shape of a notch on the lamination
+        """Preview the position/shape of a notch on the lamination.
 
         Parameters
         ----------
-        self : Lamination
-            Lamination object
         index : int
             Index of the notch to preview
         fig : Matplotlib.figure.Figure
@@ -1745,9 +1594,9 @@ class Lamination(PyleecanModel):
         from pyleecan.machine.lam_slot import LamSlot
 
         if self.notch is None:
-            raise Exception("No notch set")
+            raise ValueError("No notch set")
         if index > len(self.notch) - 1:
-            raise Exception(
+            raise ValueError(
                 "Requested notch index "
                 + str(index)
                 + ", "
@@ -1797,3 +1646,15 @@ class Lamination(PyleecanModel):
         ax.legend(patch_leg, label_leg)
 
         return fig, ax
+
+    def _comp_vent_radius(self) -> tuple[float, float]:
+        """Radius between which the ventilation ducts must be (the yoke).
+
+        Returns
+        -------
+        Rin, Rout : float
+            Minimum and maximum radius [m]
+        """
+        if self.is_internal:
+            return self.Rint, self.Rint + self.comp_height_yoke()
+        return self.Rint + self.comp_height_yoke(), self.Rext

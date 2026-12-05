@@ -1,20 +1,19 @@
 from unittest import TestCase
 
-import pytest
 from numpy import abs as np_abs
 from numpy import array, zeros
 
-from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.scidatatool.data_linspace import DataLinspace
-from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_mat import SolutionMat
 from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
 
 
 class Test_get_solution(TestCase):
-    """Tests for get_solution method from Solution classes"""
+    """Tests for get_solution method from Solution classes."""
 
     def test_SolutionMat(self):
         DELTA = 1e-10

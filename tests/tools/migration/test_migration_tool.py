@@ -3,7 +3,6 @@
 import ast
 import json
 import sys
-from pathlib import Path
 
 import pytest
 
@@ -153,6 +152,13 @@ def convert(source):
             "from pyleecan._core.check import check_var\n"
             "def f(lam):\n    return lam.slot\n",
         ),
+        # Structural model renamed mechanics: the field of a known simulation
+        (
+            "from pyleecan.Classes.Simu1 import Simu1\n"
+            "simu = Simu1(name='a', struct=None)\nsimu.struct = None\n",
+            "from pyleecan.simulation import Simu1\n"
+            "simu = Simu1(name='a', mech=None)\nsimu.mech = None\n",
+        ),
         # Nothing to do
         (
             "import numpy as np\nx = np.array([1])\n",
@@ -189,6 +195,9 @@ def test_convert(source, expected):
         ("from pyleecan.Classes.Arc1 import Arc1\na = Arc1(*args)\n", "constructor"),
         ("import pyleecan\nload('old.pkl')\n", "file"),
         ("import pyleecan.Classes.Arc1\n", "import"),
+        # Structural model: StressElmer in a Mechanics; struct of an unknown object
+        ("from pyleecan.Classes.StructElmer import StructElmer\ns = StructElmer()\n", "constructor"),
+        ("import pyleecan\nprint(out.struct.meshsolution)\n", "attribute"),
     ],
 )
 def test_reported(source, kind):
@@ -198,7 +207,7 @@ def test_reported(source, kind):
 
 
 def test_reported_file():
-    """What to do with a .pkl or .h5 file named in the code"""
+    """What to do with a .pkl or .h5 file named in the code."""
     report = convert("import pyleecan\nload('a.pkl')\nload('b.h5')\n")[1]
     messages = [item["message"] for item in report.todo]
     assert messages[0] == "a.pkl: does not load in v2: save it again as .json with v1"
@@ -274,7 +283,7 @@ def test_h5_file(tmp_path, capsys):
 
 
 def test_diff_crlf(tmp_path, capsys):
-    """A file with Windows line ends: one line of the diff per line"""
+    """A file with Windows line ends: one line of the diff per line."""
     source = b"from pyleecan.Functions.load import load\r\nx = 1\r\n"
     (tmp_path / "script.py").write_bytes(source)
     assert command.main([str(tmp_path), "--diff"]) == 0

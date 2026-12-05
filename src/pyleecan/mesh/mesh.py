@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -9,7 +9,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Mesh(PyleecanModel):
-    """Abstract Class for mesh related classes
+    """Abstract Class for mesh related classes.
 
     Attributes
     ----------
@@ -18,31 +18,16 @@ class Mesh(PyleecanModel):
     """
 
     dimension: int = Field(default=2, ge=1, le=3)
-    """Dimension of the physical problem"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def node(self) -> Any: ...
-        @node.setter
-        def node(self, value: Any) -> None: ...
-
-        @property
-        def sym(self) -> Any: ...
-        @sym.setter
-        def sym(self, value: Any) -> None: ...
-
-        @property
-        def is_antiper_a(self) -> Any: ...
-        @is_antiper_a.setter
-        def is_antiper_a(self, value: Any) -> None: ...
-
-        @property
-        def element_dict(self) -> Any: ...
-        @element_dict.setter
-        def element_dict(self, value: Any) -> None: ...
+        node: Any = Field(init=False)
+        sym: Any = Field(init=False)
+        is_antiper_a: Any = Field(init=False)
+        element_dict: Any = Field(init=False)
 
         def get_mesh_pv(self, *args: Any, **kwargs: Any) -> Any: ...
 
@@ -59,10 +44,10 @@ class Mesh(PyleecanModel):
         def convert(self, *args: Any, **kwargs: Any) -> Any: ...
 
     def get_node_coordinate(
-        self, indices: Optional[np.typing.ArrayLike] = None
+        self, indices: np.typing.ArrayLike | None = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
-        If indices is not specified, returns every node coordinates
+        If indices is not specified, returns every node coordinates.
 
         Parameters
         ----------

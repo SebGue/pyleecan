@@ -1,6 +1,5 @@
 """Exact round trip of the files, for every kind of value."""
 
-from pyleecan._core.incomplete import incomplete_object
 import gzip
 import json
 import math
@@ -12,10 +11,10 @@ import pytest
 
 from pyleecan._core.errors import FormatError, LoadMissingFileError
 from pyleecan._core.functions import SourceFunction
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan._core.io.encoding import MAX_LIST, decode, encode
 from pyleecan._core.io.load import library_path, load, load_dict, load_list
 from pyleecan._core.io.saver import save
-from pyleecan.definitions import DATA_DIR
 from pyleecan.import_data import ImportMatrixVal
 from pyleecan.machine import LamSlotWind
 from pyleecan.post import PostFunction

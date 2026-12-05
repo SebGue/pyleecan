@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
 from os.path import isfile, join
+
+import matplotlib.pyplot as plt
 import pytest
 
-from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.geometry.surf_line import SurfLine
 from pyleecan import library_path
 from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
-from pyleecan.simulation.simu1 import Simu1
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.magnet import Magnet
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.machine.magnet import Magnet
-import matplotlib.pyplot as plt
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.hole_ud import HoleUD
 
 # For AlmostEqual
 DELTA = 1e-4
@@ -52,23 +52,23 @@ if isfile(mach_path):
     IPMSM_C.rotor.is_stator = True
 
 
-class Test_HoleUD_meth(object):
+class Test_HoleUD_meth:
     def test_comp_magnet_surface(self):
-        """Check that the computation of the magnet surface"""
+        """Check that the computation of the magnet surface."""
         exp = Toyota_Prius.rotor.hole[0].comp_surface_magnets(lam=Toyota_Prius.rotor)
         result = IPMSM_B.rotor.hole[0].comp_surface_magnets(lam=IPMSM_B.rotor)
 
         assert exp == pytest.approx(result, rel=0.01)
 
     def test_comp_surface(self):
-        """Check that the computation of the slot surface is correct"""
+        """Check that the computation of the slot surface is correct."""
         exp = Toyota_Prius.rotor.hole[0].comp_surface(lam=Toyota_Prius.rotor)
         result = IPMSM_B.rotor.hole[0].comp_surface(lam=IPMSM_B.rotor)
 
         assert exp == pytest.approx(result, rel=0.01)
 
     def test_build_geometry_mag(self):
-        """check that curve_list is correct and Parallel"""
+        """Check that curve_list is correct and Parallel."""
         assert IPMSM_C.rotor.hole[0].magnet_dict["magnet_0"].type_magnetization == 0
         assert IPMSM_C.rotor.hole[0].magnet_dict["magnet_1"].type_magnetization == 0
         IPMSM_C.rotor.hole[0].magnet_dict["magnet_0"].type_magnetization = 1
@@ -89,7 +89,7 @@ class Test_HoleUD_meth(object):
         IPMSM_C.rotor.hole[0].magnet_dict["magnet_1"].type_magnetization = 0
 
     def test_build_geometry_no_mag(self):
-        """check that curve_list is correct (Remove magnet)"""
+        """Check that curve_list is correct (Remove magnet)."""
         assert IPMSM_B.rotor.hole[0].magnet_dict["magnet_0"] is not None
         assert IPMSM_B.rotor.hole[0].magnet_dict["magnet_1"] is not None
         IPMSM_B.rotor.hole[0].remove_magnet()
@@ -116,7 +116,7 @@ class Test_HoleUD_meth(object):
         assert surf_list[4].label == "Stator-0_HoleVoid_R0-T2-S0"
 
     def test_comp_surface_magnet_id(self):
-        """check that ids are correct (Remove magnet)"""
+        """Check that ids are correct (Remove magnet)."""
         assert IPMSM_B.rotor.hole[0].comp_surface_magnet_id(0, lam=IPMSM_B.rotor) == 0
         surf_list = IPMSM_C.rotor.hole[0].surf_list
         for surf in surf_list:
@@ -125,7 +125,7 @@ class Test_HoleUD_meth(object):
 
     @pytest.mark.femm
     def test_convert_UD(self, tmp_path):
-        """Check that the simulation is the same with the usual hole and the UD equivalent"""
+        """Check that the simulation is the same with the usual hole and the UD equivalent."""
         Toyota_Prius = load(mach_path)
         simu = Simu1(name="Simu_Hole_normal", machine=Toyota_Prius)
 
@@ -150,7 +150,7 @@ class Test_HoleUD_meth(object):
             Kgeo_fineness=0.75,
         )
         simu.force = None
-        simu.struct = None
+        simu.mech = None
 
         simu_UD = simu.model_copy(deep=True)
         hole = Toyota_Prius.rotor.hole[0].convert_to_UD(

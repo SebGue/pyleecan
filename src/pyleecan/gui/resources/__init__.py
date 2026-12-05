@@ -1,3 +1,5 @@
+"""Resources of the GUI: images, style sheet and the compiled Qt resource file."""
+
 pixmap_dict = {
     "End_Random": ":/images/images/MachineSetup/WindParam/End_Random.PNG",
     "End_Preform": ":/images/images/MachineSetup/WindParam/End_Preform.PNG",

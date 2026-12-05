@@ -1,20 +1,16 @@
 from os.path import join
 
-
 from numpy import pi
-from numpy.testing import assert_array_almost_equal, assert_almost_equal
+from numpy.testing import assert_almost_equal, assert_array_almost_equal
 
 from pyleecan import load_machine
 from pyleecan.machine.skew import Skew
-
-
-
 
 is_show_fig = False
 
 
 def test_skew_pattern(tmp_path):
-    """Validation of the structural module for IPMSM machine"""
+    """Validation of the structural module for IPMSM machine."""
 
     # Load machines
     Toyota_Prius = load_machine("Toyota_Prius")

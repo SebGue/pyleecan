@@ -8,7 +8,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Line(PyleecanModel):
-    """Abstract geometry class (A line between two points)
+    """Abstract geometry class (A line between two points).
 
     Attributes
     ----------
@@ -20,7 +20,6 @@ class Line(PyleecanModel):
     """Default number of points added inside a line in discretize"""
 
     prop_dict: dict[str, Any] | None = None
-    """Property dictionary"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -64,12 +63,7 @@ class Line(PyleecanModel):
 
     def comp_normal(self) -> float:
         """Compute the normal direction of the Line
-        Normal point is "on top" (begin=O and end on Ox)
-
-        Parameters
-        ----------
-        self : Line
-            a Line object
+        Normal point is "on top" (begin=O and end on Ox).
 
         Returns
         -------

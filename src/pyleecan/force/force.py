@@ -17,16 +17,16 @@ if TYPE_CHECKING:
 
 
 class Force(PyleecanModel):
-    """Forces module abstract object
+    """Forces module abstract object.
 
     Attributes
     ----------
     is_periodicity_t : bool or None, default None
-        True to compute only on one time periodicity (use periodicities defined in axes_dict[time]). If None, automatically calculated based on Magnetics periodicities.
+        True to compute only on one time periodicity (use periodicities defined in axes_dict[time]). If None, automatically calculated based on Magnetics periodicities
     is_periodicity_a : bool or None, default None
-        True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle]). If None, automatically calculated based on Magnetics periodicities.
+        True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle]). If None, automatically calculated based on Magnetics periodicities
     is_agsf_transfer : bool, default False
-        True to compute the AGSF transfer from air-gap to stator bore radius.
+        True to compute the AGSF transfer from air-gap to stator bore radius
     max_wavenumber_transfer : int or None, default None
         Maximum value to apply agsf transfer (to be used with FEA to avoid numerical noise amplification)
     Rsbo_enforced_transfer : float or None, default None
@@ -36,17 +36,11 @@ class Force(PyleecanModel):
     """
 
     is_periodicity_t: bool | None = None
-    """True to compute only on one time periodicity (use periodicities defined in axes_dict[time]). If None, automatically calculated based on Magnetics periodicities."""
     is_periodicity_a: bool | None = None
-    """True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle]). If None, automatically calculated based on Magnetics periodicities."""
     is_agsf_transfer: bool = False
-    """True to compute the AGSF transfer from air-gap to stator bore radius."""
     max_wavenumber_transfer: int | None = None
-    """Maximum value to apply agsf transfer (to be used with FEA to avoid numerical noise amplification)"""
     Rsbo_enforced_transfer: float | None = None
-    """To enforce the value of the radius for AGSF transfer"""
     logger_name: str = "Pyleecan.Force"
-    """Name of the logger to use"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -66,8 +60,6 @@ class Force(PyleecanModel):
 
         Parameters
         ----------
-        self: Force
-            a Force object
         output : Output
             an Output object
         rnoise : int, optional
@@ -160,12 +152,10 @@ class Force(PyleecanModel):
         output.force.Rag = Rsbo
 
     def comp_axes(self, output: Output) -> dict[str, Data]:
-        """Compute the axes required in any Force module
+        """Compute the axes required in any Force module.
 
         Parameters
         ----------
-        self : Force
-            a Force object
         output : Output
             an Output object (to update)
 
@@ -240,7 +230,7 @@ class Force(PyleecanModel):
         return axes_dict
 
     def run(self, *, output: Output) -> None:
-        """Run the Force module
+        """Run the Force module.
 
         Parameters
         ----------

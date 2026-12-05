@@ -1,6 +1,6 @@
 [project]
 name = "pyleecan"
-version = "1.5.2"
+version = "2.0.0a1"
 description = "Python Library for Electrical Engineering Computational Analysis"
 readme = "README.md"
 authors = [
@@ -9,50 +9,90 @@ authors = [
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
+keywords = [
+    "electrical machine",
+    "electric motor",
+    "design",
+    "simulation",
+    "finite element",
+    "FEMM",
+    "magnetics",
+    "optimization",
+]
 classifiers = [
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
 ]
 dependencies = [
     "ezdxf>=1.4.4",
-    "imageio>=2.38.1",
     "matplotlib>=3.10.7",
-    "meshio>=5",
     "numpy>=2",
-    "openpyxl>=3.1.5",
     "orjson>=3.11",
-    "pandas>=1.0.3",
-    "pydantic>=2.12",
-    "pyfemm>=0.1.3",
-    "pyside6>=6.12.0",
-    "pyuff>=2.4",
-    "pyvista>=0.49.1",
-    "scipy>=1.6.0",
-    "sympy>=1.14.0",
-    "xlrd>=1.2.0",
+    "packaging>=24",
+    "pandas>=2.2.2",
+    "pydantic>=2.13",
+    "scipy>=1.13",
 ]
 
 [project.optional-dependencies]
+# What the extras install: README.md and docs/index.md
 all = [
-    "deap>=1.3.1",
+    "deap>=1.4.1",
     "gmsh>=4.15.2",
+    "imageio>=2.38.1",
+    "meshio>=5.3.5",
+    "openpyxl>=3.1.5",
+    "pyfemm>=0.1.3",
     "pymoo>=0.6.2",
+    "pyside6>=6.12.0",
+    "pyuff>=2.4",
+    "pyvista>=0.49.1",
     "scikit-learn>=1.9.1",
     "smt>=2.15.0",
+    "sympy>=1.14.0",
+    "xlrd>=2.0.1",
+]
+excel = [
+    "openpyxl>=3.1.5",
+    "xlrd>=2.0.1",
+]
+femm = [
+    "pyfemm>=0.1.3",
+]
+gif = [
+    "imageio>=2.38.1",
 ]
 gmsh = [
     "gmsh>=4.15.2",
+]
+gui = [
+    "openpyxl>=3.1.5",
+    "pyside6>=6.12.0",
+    "xlrd>=2.0.1",
+]
+mesh = [
+    "meshio>=5.3.5",
+    "pyuff>=2.4",
+    "pyvista>=0.49.1",
+]
+motorcad = [
+    "sympy>=1.14.0",
 ]
 omp = [
     "scikit-learn>=1.9.1",
 ]
 optimization = [
-    "deap>=1.3.1",
+    "deap>=1.4.1",
     "pymoo>=0.6.2",
     "smt>=2.15.0",
 ]
@@ -63,6 +103,8 @@ pyleecan = "pyleecan:main"
 [project.urls]
 Repository = "https://github.com/Eomys/pyleecan"
 Issues = "https://github.com/Eomys/pyleecan/issues"
+Documentation = "https://eomys.github.io/pyleecan/"
+Changelog = "https://github.com/Eomys/pyleecan/blob/master/CHANGELOG.md"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
@@ -79,14 +121,13 @@ wheel-exclude = [
 [dependency-groups]
 dev = [
     "debugpy>=1.8.22",
-    "h5py>=3.2.1",
+    "h5py>=3.11",
     "hypothesis>=6.170.0",
-    "mock>=4.0.2",
     "pytest>=8.4",
     "pytest-cov>=6",
-    "pytest-qt>=3.3.0",
+    "pytest-qt>=4.4",
     "pytest-timeout>=2.3",
-    "ruff>=0.17.1",
+    "ruff>=0.17.6",
     "ty>=0.0.88",
 ]
 docs = [
@@ -94,13 +135,21 @@ docs = [
     "pydata-sphinx-theme>=0.24.0",
     "sphinx>=9.0.4",
 ]
-notebook = [
+# Notebooks of the tutorials (marimo): uv run --group notebook marimo edit tutorials/<name>.py
+notebook = ["marimo>=0.26.1"]
+# Old tutorials (.ipynb), until they are converted to marimo: uv run --group jupyter ...
+jupyter = [
     "ipykernel>=7.4.0",
     "ipympl>=0.10.0",
     "ipython>=9.17.1",
     "nbconvert>=7.17.2",
     "pyvista[jupyter]>=0.49.1",
 ]
+
+[tool.marimo.runtime]
+# Changed modules reloaded, the cells using them marked stale (rerun by hand: no simulation started on save);
+# restart the kernel after a change of the fields or classes
+auto_reload = "lazy"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -129,6 +178,10 @@ markers = [
 [tool.coverage.run]
 source = ["pyleecan"]
 omit = ["*/gui/resources/*", "*/ui_*.py"]
+
+[tool.coverage.report]
+# Floor of the fast tests (74 % on 2026-12-05), checked by the CI (Ubuntu, Python 3.14); raised with the coverage
+fail_under = 72
 
 [tool.tox]
 requires = ["tox>=4.21", "tox-uv>=1.11"]
@@ -164,21 +217,100 @@ exclude = [
     "src/pyleecan/gui/**/ui_*.py",  # Compiled from the .ui files (tools/gui/compile_ui.py)
 ]
 
+[tool.ty.rules]
+# A variable set in some branches only (an if / elif without else...): off by default in ty
+possibly-unresolved-reference = "error"
+
+[[tool.ty.overrides]]
+# Packages not cleaned yet (Step 17 of docs/v2/phase2_release.md): each one leaves the list when it is clean
+include = [
+    "src/pyleecan/electrical/**",
+    "src/pyleecan/force/**",
+    "src/pyleecan/gui/**",
+    "src/pyleecan/import_data/**",
+    "src/pyleecan/interfaces/**",
+    "src/pyleecan/loss/**",
+    "src/pyleecan/machine/**",
+    "src/pyleecan/magnetics/**",
+    "src/pyleecan/material/**",
+    "src/pyleecan/mesh/**",
+    "src/pyleecan/optimization/**",
+    "src/pyleecan/output/**",
+    "src/pyleecan/scidatatool/**",
+    "src/pyleecan/simulation/**",
+    "src/pyleecan/slot/**",
+]
+
+[tool.ty.overrides.rules]
+possibly-unresolved-reference = "ignore"
+
 [tool.ruff]
 exclude = ["*.ipynb"]
+
+[tool.ruff.format]
+# Not formatted: the GUI (modules compiled from the .ui files, hand-written ones close to them) and the vendored code
+exclude = ["src/pyleecan/gui/**", "src/pyleecan/_vendor/**"]
 
 [tool.ruff.lint]
 select = [
     "E9",  # Syntax
-    "F63",
-    "F7",
-    "F82",  # Undefined names
     "N999",  # Module names in lowercase
     "TID252",  # Absolute imports
+    "D400",  # Docstring summary ending with a period (PEP 257)
+    "D403",  # Docstring summary starting with a capital letter
+    "D415",  # Docstring summary ending with a punctuation mark
+    "D104",  # Docstring of each package (__init__.py): its role
+    # numpy sections of the docstrings, read by napoleon (Sphinx): dashed underline of the section length, blank lines
+    # around them, no empty section, indentation
+    "D208",
+    "D209",
+    "D214",
+    "D406",
+    "D407",
+    "D409",
+    "D410",
+    "D411",
+    "D412",
+    "D414",
+    "W",  # Invalid escape sequences (an error in a future Python), trailing white space
+    # Names of functions, arguments and variables in lowercase (PEP 8), in the modules new in v2 only (per-file-ignores):
+    # the modules of v1 keep their names (Id, OP, LUT...), not to differ too much from v1 in 2.0
+    "N802",
+    "N803",
+    "N806",
+    "F",  # Pyflakes: unused imports and variables, redefinitions, format arguments, repeated keys...
+    "E722",  # Bare except (catches KeyboardInterrupt and SystemExit)
+    "B006",  # Mutable default arguments (shared by the calls)
+    "B011",  # assert False (removed by python -O): raise AssertionError
+    "B015",  # Comparison without effect (an assert forgotten)
+    "B017",  # pytest.raises(Exception): the error expected named
+    "B018",  # Expression without effect
+    "B020",  # Loop variable overriding the iterable
+    "B007",  # Loop variable not used (a bug when it should be: VentilationPolar.get_center)
+    "B905",  # zip() with strict=: sequences of different lengths raise instead of being truncated silently
+    "PLW2901",  # Loop variable overwritten in its loop (the value of the next turn is not the one assigned)
+    "RUF012",  # Mutable class attribute: ClassVar if shared on purpose (a pydantic field: Field(default=...))
+    "T201",  # print in the package: its logger (pyleecan.log, the console, the handlers of an application)
+    "BLE001",  # except Exception: the error expected named, or the catch-all kept with its reason (noqa)
+    "UP",  # pyupgrade: the syntax of Python 3.11 (list[int], X | None, f-strings, no (object))
+    "I",  # Imports sorted: standard library, third party, pyleecan (isort)
+    "B904",  # raise ... from error in an except block (the cause kept in the traceback)
+    "TRY002",  # No raise Exception(...): the class of the error, which a caller can catch
+    "E402",  # Imports at the top of the module (after its docstring and constants of the imports only with a reason)
+    "RUF100",  # No noqa without effect
+    "E711",  # Comparison to None with == (is None)
+    "E712",  # Comparison to True or False with ==
+    "E721",  # Comparison of types with == (is)
 ]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"
 
 [tool.ruff.lint.per-file-ignores]
-"src/pyleecan/_vendor/**" = ["TID252"]  # Vendored code: self-contained
+"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B", "PLW2901", "RUF012", "T201", "BLE001", "I", "UP", "TRY002"]  # Vendored code: self-contained, edited as little as possible
+"**/ui_*.py" = ["D", "F811", "F841", "E7", "I", "UP"]  # Compiled from the .ui files
+"src/pyleecan/gui/**" = ["BLE001"]  # The GUI shows the error of any computation (dialog, "?") instead of stopping
+"tutorials/**" = ["B018", "T201"]  # marimo: the expression ending a cell is shown; prints for the reader
+"{tests,tools}/**" = ["T201"]  # Prints of the tests and of the command line tools
+"tests/validation/**" = ["F841"]  # Expected values never compared: to compare (backlog), not deleted
+"!{src/pyleecan/use_case,tests/src_pyleecan/use_case}/**" = ["N802", "N803", "N806"]  # Lowercase names: new modules

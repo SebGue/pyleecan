@@ -3,16 +3,13 @@
 import numpy as np
 import pytest
 
-from pyleecan._core.incomplete import incomplete_object
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.ref_triangle3 import RefTriangle3
 from pyleecan.mesh.solution_mat import SolutionMat
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.input_force import InputForce
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.slice_model import SliceModel
 
 
@@ -50,7 +47,7 @@ def test_scale(mesh):
 
 
 def test_replace_solution(mesh):
-    """Infinite recursion before"""
+    """Infinite recursion before."""
     first = SolutionMat(label="B", field=np.zeros(4))
     second = SolutionMat(label="B", field=np.ones(4))
     meshsol = MeshSolution(mesh=mesh, solution_dict={"B": first})
@@ -61,7 +58,7 @@ def test_replace_solution(mesh):
 
 
 def test_plot_slice_model():
-    """SliceModel.comp_pattern does not exist"""
+    """SliceModel.comp_pattern does not exist."""
     model = SliceModel(z_list=[0, 1], angle_rotor=np.array([0, 0.1]))
     model.plot(is_show_fig=False)
 

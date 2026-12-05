@@ -53,7 +53,7 @@ def test_refused():
 
 
 def test_unfinished_object():
-    """Fields the page does not show: default value"""
+    """Fields the page does not show: default value."""
     slot = SlotW10()
     for name in ("W0", "W2", "is_bore", "Zs"):
         set_empty(slot, name)

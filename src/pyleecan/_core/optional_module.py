@@ -1,4 +1,4 @@
-"""Modules imported when they are used."""
+"""Modules imported when they are used, and the error naming the extra of an optional dependency."""
 
 from importlib import import_module
 
@@ -54,7 +54,43 @@ class OptionalModule(LazyModule):
         try:
             return super()._load()
         except ImportError as error:
-            raise ImportError(
-                f"{self._name} is needed: pip install pyleecan[{self._extra}]",
-                name=self._name,
-            ) from error
+            raise missing_module(self._name, self._extra) from error
+
+
+def check_module(name: str, extra: str) -> None:
+    """Import a module, or raise the error of :func:`missing_module` if it is not installed.
+
+    Parameters
+    ----------
+    name : str
+        Name of the module
+    extra : str
+        Extra of pyleecan which installs it
+
+    Raises
+    ------
+    ImportError
+        The module is not installed
+    """
+    try:
+        import_module(name)
+    except ImportError as error:
+        raise missing_module(name, extra) from error
+
+
+def missing_module(name: str, extra: str) -> ImportError:
+    """Error of a module not installed, naming the extra of pyleecan which installs it.
+
+    Parameters
+    ----------
+    name : str
+        Name of the module
+    extra : str
+        Extra of pyleecan which installs it
+
+    Returns
+    -------
+    error : ImportError
+        Error to raise
+    """
+    return ImportError(f"{name} is needed: pip install pyleecan[{extra}]", name=name)

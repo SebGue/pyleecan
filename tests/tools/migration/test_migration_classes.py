@@ -1,10 +1,9 @@
 """Converter of the user classes v1 -> v2 (pyleecan_migration.classes)."""
 
 import ast
-from inspect import cleandoc
 import json
 import sys
-from pathlib import Path
+from inspect import cleandoc
 
 import pytest
 
@@ -14,7 +13,6 @@ ROOT = REPO_DIR
 sys.path.insert(0, str(ROOT / "tools" / "migration"))
 
 from pyleecan_migration import __main__ as command  # noqa: E402
-from pyleecan_migration.convert import MigrationMap  # noqa: E402
 from pyleecan_migration.classes import (  # noqa: E402
     V1_PATH,
     absolute_imports,
@@ -23,6 +21,7 @@ from pyleecan_migration.classes import (  # noqa: E402
     module_name,
     read_class,
 )
+from pyleecan_migration.convert import MigrationMap  # noqa: E402
 
 HEADER = (
     "Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,"
@@ -111,7 +110,8 @@ def test_fields(user):
     source = convert(user)[0]["slot_mine.py"]
     for line in (
         "class SlotMine(Slot):",
-        "W0: float = Field(default=0.01, ge=0, json_schema_extra={'unit': 'm'})",
+        "W0: float = Field(default=0.01, ge=0)",
+        "    W0 : float, default 0.01, minimum 0\n        Slot opening [m]\n",  # Unit last
         'name: str = "mine"',
         "is_open: bool = True",
         'code: int = Field(default=2, alias="_code", ge=0, le=5)',
@@ -128,25 +128,24 @@ def test_fields(user):
 
 
 def test_fields_described(user):
-    """Attributes section as pyleecan writes it, docstrings below the fields; the descriptions read without the
-    source"""
+    """Attributes section as pyleecan writes it, no docstring below the fields; read without the source."""
     from pyleecan._core.class_info import attributes_section
     from pyleecan._core.docstring_sections import section_span
 
     source = convert(user)[0]["my_bore.py"]
-    assert "    D : float or None, unit m, default None\n        Size\n" in source
-    assert '"""Size"""' in source  # Docstring below the field (hover of the editors)
+    assert "    D : float or None, default None\n        Size [m]\n" in source
+    assert '"""Size [m]"""' not in source  # In the section only (hover of the editors)
     namespace = {"__name__": "my_package.my_bore"}
     exec(compile(source, "<no source>", "exec"), namespace)  # inspect finds no source
     cls = namespace["MyBore"]
-    assert cls.model_fields["D"].description == "Size"
+    assert cls.model_fields["D"].description == "Size [m]"
     lines = cleandoc(cls.__doc__).splitlines()
     start, end = section_span(lines, "Attributes")
     assert lines[start:end] == attributes_section(cls)
 
 
 def test_methods(user):
-    """Containers as arguments, names of the modules kept apart"""
+    """Containers as arguments, names of the modules kept apart."""
     source = convert(user)[0]["slot_mine.py"]
     for line in (
         "def comp_surface(self, lam=None):",
@@ -180,7 +179,7 @@ def test_missing_method(user):
 
 
 def test_modified_class(tmp_path):
-    """A pyleecan class: subclass with the changes only, nothing if unchanged"""
+    """A pyleecan class: subclass with the changes only, nothing if unchanged."""
     v1 = json.loads(V1_PATH.read_text(encoding="utf-8"))
     shaft = v1["Shaft"]
     rows = [
@@ -223,7 +222,7 @@ def test_modified_class(tmp_path):
 
 
 def test_side_by_side_csv(tmp_path):
-    """First layout of the CSV files: the two tables side by side"""
+    """First layout of the CSV files: the two tables side by side."""
     path = tmp_path / "Mine.csv"
     path.write_text(
         HEADER.strip()
@@ -255,7 +254,7 @@ def test_relative_imports():
 
 
 def test_indent():
-    """The text of a string on several lines is kept, not the one of a docstring"""
+    """The text of a string on several lines is kept, not the one of a docstring."""
     source = 'def f(self):\n    """Doc\n    string"""\n    return """a\nb"""'
     assert indent(source) == (
         '    def f(self):\n        """Doc\n        string"""\n        return """a\nb"""'
@@ -276,7 +275,7 @@ def test_command(user, capsys):
 
 
 def test_command_code(user, capsys):
-    """The code using the user classes imports them from their package"""
+    """The code using the user classes imports them from their package."""
     script = user / "scripts" / "script.py"
     script.parent.mkdir()
     script.write_text("from pyleecan.Classes.SlotMine import SlotMine\n")
@@ -302,12 +301,12 @@ def test_command_code(user, capsys):
     ],
 )
 def test_module_name(name, expected):
-    """Module of a user class: the module of the v2 class its name starts with"""
+    """Module of a user class: the module of the v2 class its name starts with."""
     assert module_name(name, MigrationMap().classes) == expected
 
 
 def test_module_name_file(tmp_path):
-    """The file written is the module imported by __init__.py"""
+    """The file written is the module imported by __init__.py."""
     csv = HEADER + ",,,,,,,,\nPackage,Inherit,Methods,Constant Name,Constant Value,"
     csv += "Class description,,,\nOutput,LUTdq,,VERSION,1,My table,,,\n"
     (tmp_path / "LUTdqGrid.csv").write_text(csv, encoding="utf-8")

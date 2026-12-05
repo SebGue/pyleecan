@@ -1,14 +1,12 @@
-# -*- coding: utf-8 -*-
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-class Test_get_node2element(object):
-    """unittest to get element containing specific node"""
+class Test_get_node2element:
+    """Unittest to get element containing specific node."""
 
     def setup_method(self, method):
         self.mesh = MeshMat()
@@ -27,7 +25,7 @@ class Test_get_node2element(object):
         self.DELTA = 1e-10
 
     def test_ElementMat_get_node2element(self):
-        """unittest for an existing node"""
+        """Unittest for an existing node."""
         ind_elem = self.mesh.element_dict["triangle"].get_node2element(1)
         solution = np.array([0, 1])
         testA = np.sum(abs(solution - ind_elem))
@@ -35,7 +33,7 @@ class Test_get_node2element(object):
         assert abs(testA - 0) < self.DELTA, msg
 
     def test_MeshMat_get_node2element(self):
-        """unittest for an existing node"""
+        """Unittest for an existing node."""
         ind_elem = self.mesh.get_node2element(1)
         solution = np.array([0, 1])
         testA = np.sum(abs(solution - ind_elem))
@@ -43,7 +41,7 @@ class Test_get_node2element(object):
         assert abs(testA - 0) < self.DELTA, msg
 
     def test_MeshMat_fakenode(self):
-        """unittest for one non-existing node"""
+        """Unittest for one non-existing node."""
         ind_elem = self.mesh.element_dict["triangle"].get_node2element(-99)
         solution = None
         testA = np.sum(abs(solution - ind_elem))

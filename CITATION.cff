@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use pyleecan in your work, please cite it with the article below."
+title: "Pyleecan: Python Library for Electrical Engineering Computational Analysis"
+type: software
+authors:
+  - name: "Pyleecan Developers"
+    email: pyleecan@framalistes.org
+version: "2.0.0a1"
+license: Apache-2.0
+repository-code: "https://github.com/Eomys/pyleecan"
+url: "https://eomys.github.io/pyleecan/"
+abstract: >-
+  Simulation framework for the multiphysic design and optimization of electrical machines and drives: geometry,
+  windings, magnetics with FEMM, electrical equivalent circuits, forces, losses, mechanics, optimization and a
+  graphical interface.
+keywords:
+  - electrical machine
+  - electric motor
+  - design optimization
+  - finite element
+  - magnetics
+preferred-citation:
+  type: conference-paper
+  title: "Design Optimization of Innovative Electrical Machines Topologies Based on Pyleecan Opensource Object-Oriented Software"
+  authors:
+    - family-names: Bonneel
+      given-names: P.
+    - family-names: Le Besnerais
+      given-names: J.
+    - family-names: Devillers
+      given-names: E.
+    - family-names: Marinel
+      given-names: C.
+    - family-names: Pile
+      given-names: R.
+  conference:
+    name: "24th International Conference on Electrical Machines (ICEM)"
+  year: 2020

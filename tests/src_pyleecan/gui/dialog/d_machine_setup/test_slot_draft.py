@@ -1,10 +1,9 @@
 """Draft of the slot in the machine setup: steps, save, slot type, Zs."""
 
 from os.path import join
+from unittest import mock
 
-import mock
 import pytest
-from PySide6 import QtWidgets
 
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.definitions import DATA_DIR
@@ -106,7 +105,7 @@ def test_save_unfinished(widget, tmp_path):
 
 
 def test_load_other_machine(widget):
-    """The draft of the machine before is not in the way"""
+    """The draft of the machine before is not in the way."""
     type_text(widget, "W0", "")
     path = join(TEST_DATA_DIR, "load_gui", "DFIM_001.json")
     with mock.patch(
@@ -120,7 +119,7 @@ def test_load_other_machine(widget):
 
 
 def test_slot_type(widget):
-    """The draft comes back with its slot type"""
+    """The draft comes back with its slot type."""
     step = widget.w_step
     type_text(widget, "W0", "")
     type_text(widget, "W1", "0.0045")
@@ -132,7 +131,7 @@ def test_slot_type(widget):
 
 
 def test_new_slot(widget):
-    """A new slot is empty, but for the fields the page does not show"""
+    """A new slot is empty, but for the fields the page does not show."""
     step = widget.w_step
     Zs = widget.machine.stator.slot.Zs
     step.c_slot_type.setCurrentIndex(2)
@@ -171,7 +170,7 @@ def test_plot(widget):
 
 
 def test_poles(qapp):
-    """Each pole has its draft"""
+    """Each pole has its draft."""
     machine = load(join(TEST_DATA_DIR, "load_gui", "SIPMSM_008.json"))
     machine.rotor.slot = SlotM11(Zs=8, W0=0.4, W1=0.4, H0=1e-3, H1=5e-3)
     step = SMSlot(machine, load_matlib(join(DATA_DIR, "material")), is_stator=False)
@@ -204,7 +203,7 @@ def test_poles(qapp):
 
 
 def test_notches(qapp):
-    """Each notch has its draft, kept when another one is removed"""
+    """Each notch has its draft, kept when another one is removed."""
     machine = load(join(TEST_DATA_DIR, "load_gui", "SCIM_001.json"))
     dialog = DNotchTab(
         machine, is_stator=True, material_dict=load_matlib(join(DATA_DIR, "material"))

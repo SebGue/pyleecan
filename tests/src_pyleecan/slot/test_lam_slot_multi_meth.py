@@ -1,20 +1,17 @@
-# -*- coding: utf-8 -*-
 
-import sys
 
-from numpy import pi, array
+from numpy import array, pi
+
 from pyleecan.machine.lam_slot_multi import LamSlotMulti
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w22 import SlotW22
 
-import pytest
 
-
-class TestLamSlotMulti(object):
-    """Test that the methods of LamSlotMulti behave like it should"""
+class TestLamSlotMulti:
+    """Test that the methods of LamSlotMulti behave like it should."""
 
     def test_build_geometry(self):
-        """Check that the build_geometry works"""
+        """Check that the build_geometry works."""
 
         rotor = LamSlotMulti(Rint=0.2, Rext=0.7, is_internal=True, is_stator=False)
 
@@ -26,7 +23,7 @@ class TestLamSlotMulti(object):
 
         # Reference slot are duplicated to get 5 of each in alternance
         slot_list = list()
-        for ii in range(5):
+        for _ in range(5):
             slot_list.append(SlotW10.from_object(Slot1))
             slot_list.append(SlotW22.from_object(Slot2))
 

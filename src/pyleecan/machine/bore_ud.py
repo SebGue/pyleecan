@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class BoreUD(Bore):
-    """User Defined Bore shape
+    """User Defined Bore shape.
 
     Attributes
     ----------
@@ -25,19 +25,11 @@ class BoreUD(Bore):
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """List of line to draw the full bore"""
     sym: int = Field(default=1, ge=1)
-    """Symmetry factor (1= full machine, 2= half of the machine...)"""
     name: str = ""
-    """Name of the bore (for save)"""
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the Bore
-
-        Parameters
-        ----------
-        self : BoreUD
-            A BoreUD object
+        """Compute the periodicity factor of the Bore.
 
         Returns
         -------
@@ -50,12 +42,10 @@ class BoreUD(Bore):
         return self.sym, False
 
     def get_bore_line(self, label=None, *, lam: Lamination) -> list:
-        """Return the bore line description
+        """Return the bore line description.
 
         Parameters
         ----------
-        self : BoreUD
-            A BoreUD object
         label : str, optional
             Label to set on the lines
         lam : Lamination

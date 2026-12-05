@@ -8,14 +8,13 @@ from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
-    from pyleecan.loss.loss import Loss
     from pyleecan.mesh.mesh_solution import MeshSolution
     from pyleecan.output.output import Output
     from pyleecan.simulation.simulation import Simulation
 
 
 class LossModelWinding(LossModel):
-    """Winding loss model
+    """Winding loss model.
 
     Attributes
     ----------
@@ -24,7 +23,6 @@ class LossModelWinding(LossModel):
     """
 
     type_skin_effect: int = 1
-    """0 to ignore skin effect, 1 to consider it"""
 
     def comp_coeff(
         self, T_op: float = 20, T_ref: float = 20, *, simu: Simulation
@@ -32,12 +30,10 @@ class LossModelWinding(LossModel):
         """Compute the skin effect factor on resistance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
         All parameters are defined p.270 / 271
         In this method, the returned value is the one from the reference divided by the frequency, as the effect of
-        frequency will be taken into account in the coeff_dict
+        frequency will be taken into account in the coeff_dict.
 
         Parameters
         ----------
-        self : LossModelWinding
-            a LossModelWinding object
         T_op: float
             Conductor operational temperature [degC]
         T_ref: float
@@ -46,7 +42,7 @@ class LossModelWinding(LossModel):
             Simulation of the loss model
 
         Returns
-        ----------
+        -------
         kr_skin : float
             skin effect coeff for resistance at given frequency and temperature
         """
@@ -105,18 +101,23 @@ class LossModelWinding(LossModel):
         return k
 
     def comp_loss(
-        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
+        self,
+        meshsol: MeshSolution | None = None,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Calculate joule losses in stator windings
+        """Calculate joule losses in stator windings.
 
         Parameters
         ----------
-        self: LossModelWinding
-            a LossModelWinding object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -136,15 +137,12 @@ class LossModelWinding(LossModel):
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
 
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate joule losses if OutMag is None")
-
         machine = output.simu.machine
 
         felec = OP.get_felec()
 
         lam = machine.stator
-        T_op = loss.Tsta
+        T_op = Tsta
 
         Rs = lam.comp_resistance_wind(T=T_op)
         qs = lam.winding.qs

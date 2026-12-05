@@ -1,1 +1,1 @@
-# -*- coding: utf-8 -*-
+"""Machines of the tests."""

@@ -1,9 +1,9 @@
-import pytest
-from pyleecan.machine.cond_type11 import CondType11
-from pyleecan.machine.cond_type12 import CondType12
-
 from os.path import join
 
+import pytest
+
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.cond_type12 import CondType12
 
 cond_test = list()
 cond_test.append(
@@ -18,10 +18,10 @@ cond_test.append(
 )
 
 
-class Test_cond_schematics(object):
+class Test_cond_schematics:
     @pytest.mark.parametrize("test_dict", cond_test)
     def test_cond(self, test_dict, tmp_path):
-        """Conductor Schematics"""
+        """Conductor Schematics."""
         file_name = type(test_dict["test_obj"]).__name__ + ".png"
         file_path = join(tmp_path, file_name)
         # Plot / Save schematics

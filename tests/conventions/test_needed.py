@@ -1,5 +1,6 @@
 """No `needed(value, name)` and no `needed_*` methods: the types say which fields are always set, a method checks
-the others explicitly and says what to do (docs/v2/needed.md)."""
+the others explicitly and says what to do (docs/v2/needed.md).
+"""
 
 import ast
 
@@ -13,7 +14,7 @@ ALLOWED = {"needed_fields", "needed_insulation"}
 
 
 def uses(tree):
-    """(line, name) of the calls of needed and of the needed_* functions and methods"""
+    """(line, name) of the calls of needed and of the needed_* functions and methods."""
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             name = node.name

@@ -1,20 +1,15 @@
-import pytest
+from multiprocessing import cpu_count
 
+import pytest
 from numpy import pi
 from numpy.testing import assert_allclose, assert_almost_equal
 
-
-from multiprocessing import cpu_count
-
 from pyleecan import load_machine
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input import CURRENT_DIR_REF
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-
-from pyleecan.simulation.input import CURRENT_DIR_REF
-
-
 
 param_list = [
     {
@@ -39,7 +34,7 @@ is_show_fig = False
 @pytest.mark.femm
 @pytest.mark.parametrize("param_dict", param_list)
 def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
-    """test calculation of stator mmf rotating direction according to winding pattern and rotor direction"""
+    """Test calculation of stator mmf rotating direction according to winding pattern and rotor direction."""
 
     machine = load_machine(param_dict["name"])
 

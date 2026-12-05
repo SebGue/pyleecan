@@ -4,13 +4,13 @@ import os
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.errors import MatFileError
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportMatlab(ImportMatrix):
-    """Import the data from a mat file
+    """Import the data from a mat file.
 
     Attributes
     ----------
@@ -21,17 +21,10 @@ class ImportMatlab(ImportMatrix):
     """
 
     file_path: str = ""
-    """Path of the file to load"""
     var_name: str = ""
-    """Name of the variable to load"""
 
     def get_data(self):
-        """Return the value from the .mat file
-
-        Parameters
-        ----------
-        self : ImportMatlab
-            An ImportMatlab object
+        """Return the value from the .mat file.
 
         Returns
         -------

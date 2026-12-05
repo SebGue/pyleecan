@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
 
-from tests.src_pyleecan.gui import incomplete
 import sys
 from random import uniform
 
@@ -9,22 +7,25 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
 from pyleecan._core.io.load import load
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
+    SMachineDimension,
+)
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_scim import MachineSCIM
-from pyleecan.material.material import Material
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
 from pyleecan.machine.shaft import Shaft
-from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
+from pyleecan.material.material import Material
+from tests.src_pyleecan.gui import incomplete
 
 
-class TestSMachineDimension(object):
-    """Test that the widget SMachineDimension behave like it should"""
+class TestSMachineDimension:
+    """Test that the widget SMachineDimension behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         if not QtWidgets.QApplication.instance():
             self.app = QtWidgets.QApplication(sys.argv)
@@ -57,7 +58,7 @@ class TestSMachineDimension(object):
         self.app.quit()
 
     def test_init(self, setup):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert setup["widget"].lf_SRint.value() == 0.21
         assert setup["widget"].lf_SRext.value() == 0.22
@@ -65,12 +66,12 @@ class TestSMachineDimension(object):
         assert setup["widget"].lf_RRext.value() == 0.12
         assert round(abs(setup["widget"].lf_Wfra.value() - 0.02), 7) == 0
         assert setup["widget"].lf_Lfra.value() == 0.25
-        assert setup["widget"].g_frame.isChecked() == True
-        assert setup["widget"].g_shaft.isChecked() == True
+        assert setup["widget"].g_frame.isChecked()
+        assert setup["widget"].g_shaft.isChecked()
         assert setup["widget"].out_Drsh.text() == "Drsh = 0.22 [m]"
 
     def test_init_no_shaft(self, setup):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         setup["test_obj"].shaft = None
         setup["widget"] = SMachineDimension(
@@ -78,24 +79,24 @@ class TestSMachineDimension(object):
             material_dict=setup["material_dict"],
             is_stator=False,
         )
-        assert setup["widget"].g_shaft.isChecked() == False
+        assert not setup["widget"].g_shaft.isChecked()
         setup["test_obj"].shaft = incomplete(Shaft, Drsh=None)
         setup["widget"] = SMachineDimension(
             machine=setup["test_obj"],
             material_dict=setup["material_dict"],
             is_stator=False,
         )
-        assert setup["widget"].g_shaft.isChecked() == False
+        assert not setup["widget"].g_shaft.isChecked()
         setup["test_obj"].shaft = Shaft(Drsh=0)
         setup["widget"] = SMachineDimension(
             machine=setup["test_obj"],
             material_dict=setup["material_dict"],
             is_stator=False,
         )
-        assert setup["widget"].g_shaft.isChecked() == False
+        assert not setup["widget"].g_shaft.isChecked()
 
     def test_set_SRint(self, setup):
-        """Check that the Widget allow to update SRint"""
+        """Check that the Widget allow to update SRint."""
         # Clear the field before writing the new value
         setup["widget"].lf_SRint.clear()
         value = round(uniform(0, 1), 4)
@@ -106,7 +107,7 @@ class TestSMachineDimension(object):
         assert setup["test_obj"].stator.Rint == value
 
     def test_set_SRext(self, setup):
-        """Check that the Widget allow to update SRext"""
+        """Check that the Widget allow to update SRext."""
         # Clear the field before writing the new value
         setup["widget"].lf_SRext.clear()
         value = round(uniform(0, 1), 4)
@@ -117,7 +118,7 @@ class TestSMachineDimension(object):
         assert setup["test_obj"].stator.Rext == value
 
     def test_set_RRint(self, setup):
-        """Check that the Widget allow to update RRint"""
+        """Check that the Widget allow to update RRint."""
         # Clear the field before writing the new value
         setup["widget"].lf_RRint.clear()
         value = round(uniform(0, 1), 4)
@@ -128,7 +129,7 @@ class TestSMachineDimension(object):
         assert setup["test_obj"].rotor.Rint == value
 
     def test_set_RRext(self, setup):
-        """Check that the Widget allow to update RRext"""
+        """Check that the Widget allow to update RRext."""
         # Clear the field before writing the new value
         setup["widget"].lf_RRext.clear()
         value = round(uniform(0, 1), 4)
@@ -139,7 +140,7 @@ class TestSMachineDimension(object):
         assert setup["test_obj"].rotor.Rext == value
 
     def test_set_Wfra(self, setup):
-        """Check that the Widget allow to update Wfra"""
+        """Check that the Widget allow to update Wfra."""
         # Clear the field before writing the new value
         setup["widget"].lf_Wfra.clear()
         value = round(uniform(0, 1), 4)
@@ -150,7 +151,7 @@ class TestSMachineDimension(object):
         assert setup["test_obj"].frame.Rext == setup["test_obj"].stator.Rext + value
 
     def test_set_Lfra(self, setup):
-        """Check that the Widget allow to update Lfra"""
+        """Check that the Widget allow to update Lfra."""
         # Clear the field before writing the new value
         setup["widget"].lf_Lfra.clear()
         value = round(uniform(0, 1), 4)
@@ -172,7 +173,7 @@ def machine():
 
 @pytest.fixture
 def make_page(qapp):
-    """Page, without empty fields accepted everywhere"""
+    """Page, without empty fields accepted everywhere."""
     names = ("M400-50A", "Steel")
     materials = {LIB_KEY: [Material(name=name) for name in names], MACH_KEY: []}
     pages = []
@@ -233,7 +234,7 @@ def test_rules(make_page, machine):
 
 
 def test_radii_followed(make_page, machine):
-    """Shaft: rotor; frame: stator"""
+    """Shaft: rotor; frame: stator."""
     page = make_page(machine)
     type_text(page, "RRint", "0.11")
     assert machine.shaft.Drsh == 0.22

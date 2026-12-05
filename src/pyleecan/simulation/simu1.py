@@ -7,15 +7,15 @@ from pyleecan.electrical.electrical import Electrical
 from pyleecan.force.force import Force
 from pyleecan.loss.loss import Loss
 from pyleecan.magnetics.magnetics import Magnetics
+from pyleecan.mechanics.mechanics import Mechanics
 from pyleecan.simulation.simulation import Simulation
-from pyleecan.structural.structural import Structural
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output
 
 
 class Simu1(Simulation):
-    """Five sequential weak coupling multi physics simulation
+    """Five sequential weak coupling multi physics simulation.
 
     Attributes
     ----------
@@ -23,8 +23,8 @@ class Simu1(Simulation):
         Electrical module
     mag : Magnetics or None, default None
         Magnetic module
-    struct : Structural or None, default None
-        Structural module
+    mech : Mechanics or None, default None
+        Mechanical model
     force : Force or None, default None
         Force moduale
     loss : Loss or None, default None
@@ -32,23 +32,16 @@ class Simu1(Simulation):
     """
 
     elec: Electrical | None = None
-    """Electrical module"""
     mag: Magnetics | None = None
-    """Magnetic module"""
-    struct: Structural | None = None
-    """Structural module"""
+    mech: Mechanics | None = None
     force: Force | None = None
-    """Force moduale"""
     loss: Loss | None = None
-    """Loss moduale"""
 
     def run_single(self, *, output: Output) -> None:
-        """Run the simulation
+        """Run the simulation.
 
         Parameters
         ----------
-        self : Simu1
-            A Simu1 object
         output : Output
             Output of the simulation
 
@@ -68,17 +61,20 @@ class Simu1(Simulation):
 
         if self.force is not None:
             self.force.run(output=output)
-        # if self.HT is not None:
-        #     self.HT.run()
-        if self.struct is not None:
-            self.struct.run(output=output)
+        if self.mech is not None:
+            self.mech.run(output=output)
         # if self.ac is not None:
         #     self.ac.run()
-
         if self.loss is not None:
+            # Run the overall loss model and the power balance
             self.loss.run(output=output)
-        # Running postprocessings
+        elif output.loss.loss_dict:
+            # Calculate the power balance from the loss calculated within each models
+            output.loss.comp_power(output=output)
+        # if self.HT is not None:
+        #     self.HT.run()
 
+        # Running postprocessings
         if self.postproc_list:
             logger.info("Running simulation postprocessings...")
             for postproc in self.postproc_list:

@@ -107,7 +107,7 @@ def cls(request):
 
 
 def test_checks(cls):
-    """Each field, with every kind of value"""
+    """Each field, with every kind of value."""
     values = dict(new(cls).__dict__)
     for name, check in fast_fields(cls, PyleecanModel).checks.items():
         for value in VALUES:
@@ -121,7 +121,7 @@ def test_checks(cls):
 
 
 def test_new_object(cls, monkeypatch):
-    """Objects built with and without pydantic"""
+    """Objects built with and without pydantic."""
     fast = fast_fields(cls, PyleecanModel)
     given = [{}]
     given += [
@@ -133,7 +133,7 @@ def test_new_object(cls, monkeypatch):
     monkeypatch.setitem(pyleecan_model._FAST, cls, fast)
     quick = [new(cls, **values) for values in given]
     monkeypatch.setitem(pyleecan_model._FAST, cls, NOTHING)
-    for obj, values in zip(quick, given):
+    for obj, values in zip(quick, given, strict=True):
         expected = new(cls, **values)
         assert list(obj.__dict__) == list(expected.__dict__)
         assert obj.__pydantic_fields_set__ == expected.__pydantic_fields_set__
@@ -146,7 +146,7 @@ def test_new_object(cls, monkeypatch):
 
 
 def test_covered():
-    """Most of the fields do not need pydantic"""
+    """Most of the fields do not need pydantic."""
     names = ("Segment", "SurfLine", "SlotW10", "LamSlotWind", "Magnet")
     for name in names:
         cls = LOOKUP.import_class(name)
@@ -162,7 +162,7 @@ def test_defaults_not_shared():
 
 
 def test_equal_nan():
-    """As the NaN of the arrays: an object equals its copy"""
+    """As the NaN of the arrays: an object equals its copy."""
     nan = float("nan")
     first, second = Segment(begin=complex(nan, 1)), Segment(begin=complex(nan, 1))
     assert first == second == first.model_copy(deep=True)
@@ -205,7 +205,7 @@ def test_user_class():
     assert fast_fields(WithValidator, PyleecanModel) is NOTHING
     assert WithValidator(size=2.0).size == 4.0
     assert fast_fields(WithConfig, PyleecanModel) is NOTHING
-    with pytest.raises(Exception):
+    with pytest.raises(AttributeError, match=r"WithConfig.size can't be changed \(frozen\)"):
         WithConfig().size = 2.0
     assert WithInit().size == 3.0
     assert WithInit(size=1.0).size == 1.0

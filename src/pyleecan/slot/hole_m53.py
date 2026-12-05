@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     ParentMissingError,
     S53_NoneError,
@@ -15,13 +14,13 @@ from pyleecan._core.errors import (
     S53_W5CheckError,
     Slot53InterError,
 )
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.geometry.utils.plane_geometry import inter_line_circle
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.hole_mag import HoleMag
-from pyleecan.geometry.utils.plane_geometry import inter_line_circle
 from pyleecan.machine.utils.labels import HOLEM_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -33,7 +32,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole_mag import HoleMag
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -44,125 +44,42 @@ if TYPE_CHECKING:
 
 
 class HoleM53(HoleMag):
-    """V shape slot for buried magnet
+    """V shape slot for buried magnet.
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot depth
-    H1 : float, unit m, default 0, minimum 0
-        Distance from the lamination Bore
-    W1 : float, unit m, default 0.013, minimum 0
-        Tooth width (at V bottom)
-    H2 : float, unit m, default 0.02, minimum 0
-        Magnet Height
-    W2 : float, unit m, default 0.01, minimum 0
-        Distance Magnet to bottom of the V
-    H3 : float, unit m, default 0.01, minimum 0
-        Additional depth for the magnet
-    W3 : float, unit m, default 0.01, minimum 0
-        Magnet Width
-    W4 : float, unit rad, default 0.01, minimum 0
-        Slot angle
+    H0 : float, default 0.003, minimum 0
+        Slot depth [m]
+    H1 : float, default 0, minimum 0
+        Distance from the lamination Bore [m]
+    W1 : float, default 0.013, minimum 0
+        Tooth width (at V bottom) [m]
+    H2 : float, default 0.02, minimum 0
+        Magnet Height [m]
+    W2 : float, default 0.01, minimum 0
+        Distance Magnet to bottom of the V [m]
+    H3 : float, default 0.01, minimum 0
+        Additional depth for the magnet [m]
+    W3 : float, default 0.01, minimum 0
+        Magnet Width [m]
+    W4 : float, default 0.01, minimum 0
+        Slot angle [rad]
     magnet_0 : Magnet or None, default Magnet()
         First Magnet
     magnet_1 : Magnet or None, default Magnet()
         Second Magnet
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot depth"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination Bore"""
-    W1: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width (at V bottom)"""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Height"""
-    W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Distance Magnet to bottom of the V"""
-    H3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Additional depth for the magnet"""
-    W3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Width"""
-    W4: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "rad"})
-    """Slot angle"""
+    H0: float = Field(default=0.003, ge=0)
+    H1: float = Field(default=0, ge=0)
+    W1: float = Field(default=0.013, ge=0)
+    H2: float = Field(default=0.02, ge=0)
+    W2: float = Field(default=0.01, ge=0)
+    H3: float = Field(default=0.01, ge=0)
+    W3: float = Field(default=0.01, ge=0)
+    W4: float = Field(default=0.01, ge=0)
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Second Magnet"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleM53
-            A HoleM53 object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-        Rext = self.get_Rext(lam=lam)
-
-        Z7 = Rext - self.H0 - 1j * self.W1 / 2
-        Z6 = Z7 - 1j * (self.H2 - self.H3) * np.cos(self.W4)
-        Z8 = Z7 + (self.H2 - self.H3) * np.sin(self.W4)
-
-        # Compute the coordinate in the ref of Z6 with rotation -W4
-        Z5 = self.W2 * np.exp(-1j * self.W4) + Z6
-        Z4 = (self.W2 - 1j * self.H3) * np.exp(-1j * self.W4) + Z6
-        Z3 = (self.W2 + self.W3 - 1j * self.H3) * np.exp(-1j * self.W4) + Z6
-        Z2 = (self.W2 + self.W3) * np.exp(-1j * self.W4) + Z6
-        Z9 = (self.W2 + 1j * (self.H2 - self.H3)) * np.exp(-1j * self.W4) + Z6
-        Z10 = (self.W2 + self.W3 + 1j * (self.H2 - self.H3)) * np.exp(
-            -1j * self.W4
-        ) + Z6
-
-        # Z1 and Z11 are defined as intersection between line and circle
-        Zlist = inter_line_circle(Z8, Z10, Rext - self.H1)
-        if len(Zlist) == 2 and Zlist[0].imag < 0 and Zlist[0].real > 0:
-            Z11 = Zlist[0]
-        elif len(Zlist) == 2 and Zlist[1].imag < 0 and Zlist[1].real > 0:
-            Z11 = Zlist[1]
-        else:
-            raise Slot53InterError("ERROR: Slot 53, Can't find Z11 coordinates")
-
-        Zlist = inter_line_circle(Z2, Z6, Rext - self.H1)
-        if len(Zlist) == 2 and Zlist[0].imag < 0 and Zlist[0].real > 0:
-            Z1 = Zlist[0]
-        elif len(Zlist) == 2 and Zlist[1].imag < 0 and Zlist[1].real > 0:
-            Z1 = Zlist[1]
-        else:
-            raise Slot53InterError("ERROR: Slot 53, Can't find Z1 coordinates")
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        point_dict["Z7"] = Z7
-        point_dict["Z8"] = Z8
-        point_dict["Z9"] = Z9
-        point_dict["Z10"] = Z10
-        point_dict["Z11"] = Z11
-        point_dict["Z1s"] = Z1.conjugate()
-        point_dict["Z2s"] = Z2.conjugate()
-        point_dict["Z3s"] = Z3.conjugate()
-        point_dict["Z4s"] = Z4.conjugate()
-        point_dict["Z5s"] = Z5.conjugate()
-        point_dict["Z6s"] = Z6.conjugate()
-        point_dict["Z7s"] = Z7.conjugate()
-        point_dict["Z8s"] = Z8.conjugate()
-        point_dict["Z9s"] = Z9.conjugate()
-        point_dict["Z10s"] = Z10.conjugate()
-        point_dict["Z11s"] = Z11.conjugate()
-        return point_dict
 
     def build_geometry(
         self,
@@ -175,12 +92,10 @@ class HoleM53(HoleMag):
     ) -> list:
         """Compute the curve (Segment) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in the
-        list
+        list.
 
         Parameters
         ----------
-        self : HoleM53
-            A HoleM53 object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -492,12 +407,10 @@ class HoleM53(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM53 object is correct
+        """Check that the HoleM53 object is correct.
 
         Parameters
         ----------
-        self : HoleM53
-            A HoleM53 object
         lam : Lamination
             Lamination holding the hole
 
@@ -506,7 +419,7 @@ class HoleM53(HoleMag):
         None
 
         Raises
-        -------
+        ------
         S53_Rext0CheckError
             You must have H0 < Rext
         S53_Rext1CheckError
@@ -553,12 +466,10 @@ class HoleM53(HoleMag):
             raise S53_W5CheckError("You must have H3 < H2")
 
     def comp_alpha(self, *, lam: Lamination) -> float:
-        """Compute the magnets angle of the slot type 53
+        """Compute the magnets angle of the slot type 53.
 
         Parameters
         ----------
-        self : HoleM53
-            a HoleM53 object
         lam : Lamination
             Lamination holding the hole
 
@@ -571,12 +482,10 @@ class HoleM53(HoleMag):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
-        self : HoleM53
-            a HoleM53 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -608,12 +517,10 @@ class HoleM53(HoleMag):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the hole
+        """Compute the radius of the min and max circle that contains the hole.
 
         Parameters
         ----------
-        self : HoleM53
-            A HoleM53 object
         lam : Lamination
             Lamination holding the hole
 
@@ -635,12 +542,10 @@ class HoleM53(HoleMag):
         return (Rmin, Rmax)
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
-        self : HoleM53
-            A HoleM53 object
         index : int
             Index of the magnet to compute the surface
         lam : Lamination
@@ -659,12 +564,10 @@ class HoleM53(HoleMag):
         return 0
 
     def comp_W5(self, *, lam: Lamination) -> float:
-        """Compute the W5 width of the hole (cf schematics)
+        """Compute the W5 width of the hole (cf schematics).
 
         Parameters
         ----------
-        self : HoleM53
-            a HoleM53 object
         lam : Lamination
             Lamination holding the hole
 
@@ -672,8 +575,9 @@ class HoleM53(HoleMag):
         -------
         W5: float
             Cf schematics [m]
+
         Raises
-        --------
+        ------
         Slot53InterError
             ERROR: Slot 53, Can't find Z11 coordinates
 
@@ -697,12 +601,7 @@ class HoleM53(HoleMag):
         return abs(Z11 - Z8) - self.W2 - self.W3
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
-
-        Parameters
-        ----------
-        self : HoleM53
-            A HoleM53 object
+        """Return if the Hole has magnets.
 
         Returns
         -------
@@ -726,12 +625,10 @@ class HoleM53(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : HoleM53
-            A HoleM53 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -825,14 +722,13 @@ class HoleM53(HoleMag):
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * np.pi / self.Zh
             Rbo = self.get_Rbo(lam=lam)
             point_dict = self._comp_point_coordinate(lam=lam)
 
             # Adding point label
             if is_add_point_label:
-                for name, Z in point_dict.items():
-                    Z = Z * np.exp(1j * alpha)
+                for name, point in point_dict.items():
+                    Z = point * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -1059,7 +955,7 @@ class HoleM53(HoleMag):
             Rint = point_dict["Z7"].real * 0.9
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -1076,17 +972,82 @@ class HoleM53(HoleMag):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
-
-        Parameters
-        ----------
-        self : HoleM53
-            a HoleM53 object
-        """
+        """Remove the magnet (set to None) of the Hole."""
 
         self.magnet_0 = None
         self.magnet_1 = None
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+        Rext = self.get_Rext(lam=lam)
+
+        Z7 = Rext - self.H0 - 1j * self.W1 / 2
+        Z6 = Z7 - 1j * (self.H2 - self.H3) * np.cos(self.W4)
+        Z8 = Z7 + (self.H2 - self.H3) * np.sin(self.W4)
+
+        # Compute the coordinate in the ref of Z6 with rotation -W4
+        Z5 = self.W2 * np.exp(-1j * self.W4) + Z6
+        Z4 = (self.W2 - 1j * self.H3) * np.exp(-1j * self.W4) + Z6
+        Z3 = (self.W2 + self.W3 - 1j * self.H3) * np.exp(-1j * self.W4) + Z6
+        Z2 = (self.W2 + self.W3) * np.exp(-1j * self.W4) + Z6
+        Z9 = (self.W2 + 1j * (self.H2 - self.H3)) * np.exp(-1j * self.W4) + Z6
+        Z10 = (self.W2 + self.W3 + 1j * (self.H2 - self.H3)) * np.exp(
+            -1j * self.W4
+        ) + Z6
+
+        # Z1 and Z11 are defined as intersection between line and circle
+        Zlist = inter_line_circle(Z8, Z10, Rext - self.H1)
+        if len(Zlist) == 2 and Zlist[0].imag < 0 and Zlist[0].real > 0:
+            Z11 = Zlist[0]
+        elif len(Zlist) == 2 and Zlist[1].imag < 0 and Zlist[1].real > 0:
+            Z11 = Zlist[1]
+        else:
+            raise Slot53InterError("ERROR: Slot 53, Can't find Z11 coordinates")
+
+        Zlist = inter_line_circle(Z2, Z6, Rext - self.H1)
+        if len(Zlist) == 2 and Zlist[0].imag < 0 and Zlist[0].real > 0:
+            Z1 = Zlist[0]
+        elif len(Zlist) == 2 and Zlist[1].imag < 0 and Zlist[1].real > 0:
+            Z1 = Zlist[1]
+        else:
+            raise Slot53InterError("ERROR: Slot 53, Can't find Z1 coordinates")
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        point_dict["Z7"] = Z7
+        point_dict["Z8"] = Z8
+        point_dict["Z9"] = Z9
+        point_dict["Z10"] = Z10
+        point_dict["Z11"] = Z11
+        point_dict["Z1s"] = Z1.conjugate()
+        point_dict["Z2s"] = Z2.conjugate()
+        point_dict["Z3s"] = Z3.conjugate()
+        point_dict["Z4s"] = Z4.conjugate()
+        point_dict["Z5s"] = Z5.conjugate()
+        point_dict["Z6s"] = Z6.conjugate()
+        point_dict["Z7s"] = Z7.conjugate()
+        point_dict["Z8s"] = Z8.conjugate()
+        point_dict["Z9s"] = Z9.conjugate()
+        point_dict["Z10s"] = Z10.conjugate()
+        point_dict["Z11s"] = Z11.conjugate()
+        return point_dict

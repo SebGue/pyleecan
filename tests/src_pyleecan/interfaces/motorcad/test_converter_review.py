@@ -4,19 +4,18 @@ import pytest
 
 from pyleecan import load_machine
 from pyleecan._core.errors import CheckTypeError, ConvertionError
-from pyleecan._core.incomplete import incomplete_object
+from pyleecan._core.incomplete import incomplete_object, set_empty
 from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
+from pyleecan.machine.frame import Frame
 from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m62 import HoleM62
 from pyleecan.slot.slot_m19 import SlotM19
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan._core.incomplete import set_empty
 from pyleecan.slot.slot_w21 import SlotW21
+from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.machine.frame import Frame
-from pyleecan.machine.shaft import Shaft
 
 
 @pytest.fixture
@@ -61,21 +60,21 @@ def test_notch(converter):
 
 
 def test_winding_layer():
-    """The dict of the other rules was lost (None)"""
+    """The dict of the other rules was lost (None)."""
     rule = RuleComplex(fct_name="winding_layer", folder="MotorCAD")
     other_dict = {"[Dimensions]": {"a": 1}}
     assert rule.convert_to_other(other_dict, None, {}) is other_dict
 
 
 def test_rule_without_path():
-    """The keys and the path of a rule are required"""
+    """The keys and the path of a rule are required."""
     with pytest.raises(CheckTypeError, match="other_key_list, P_obj_path"):
         RuleSimple()
 
 
 @pytest.mark.parametrize("name", ["SPMSM_015", "SCIM_5kw_Zaheer"])
 def test_machine_to_other(name):
-    """Whole conversion; the materials are not converted"""
+    """Whole conversion; the materials are not converted."""
     machine = load_machine(name)
     machine.stator.slot = SlotW21(
         Zs=machine.stator.slot.Zs,
@@ -95,7 +94,7 @@ def test_machine_to_other(name):
 
 
 def test_notch_to_P():
-    """Notch in a machine without notch"""
+    """Notch in a machine without notch."""
     machine = load_machine("SPMSM_015")
     set_empty(machine.rotor, "notch")  # Older files
     converter = ConvertMC(machine=machine, is_P_to_other=False)

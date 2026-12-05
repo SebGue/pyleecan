@@ -1,14 +1,19 @@
-# -*- coding: utf-8 -*-
 
 
-from os.path import isfile, join
+from os.path import join
 
 import pytest
 from numpy import array_equal
-from pyleecan._core.equality import differences
+
 from pyleecan import library_path
+from pyleecan._core.equality import differences
 from pyleecan._core.io.load import load
-from pyleecan._core.io.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
+from pyleecan._core.io.retrocompatibility import (
+    convert_init_dict,
+    convert_Wmag_Hmag,
+    is_before_version,
+    is_Wmag_Hmag,
+)
 from tests.data import TEST_DATA_DIR
 
 
@@ -146,7 +151,7 @@ Hmag_Wmag_list.append(  # WindingCW1L
 
 
 def test_save_OPM_None_retro():
-    """Check that the OP_matrix convertion works with None"""
+    """Check that the OP_matrix convertion works with None."""
     simu = load(
         join(
             TEST_DATA_DIR,
@@ -160,7 +165,7 @@ def test_save_OPM_None_retro():
 
 @pytest.mark.parametrize("file_dict", OPM_list)
 def test_save_OPM_retro(file_dict):
-    """Check that the OP_matrix convertion works"""
+    """Check that the OP_matrix convertion works."""
     ref = load(file_dict["ref"])
     old = load(file_dict["old"])
 
@@ -182,7 +187,7 @@ def test_save_OPM_retro(file_dict):
 
 @pytest.mark.parametrize("file_dict", hole_list)
 def test_save_load_hole_retro(file_dict):
-    """Check that the HoleUD convertion works"""
+    """Check that the HoleUD convertion works."""
     ref = load(file_dict["ref"])
     old = load(file_dict["old"])
 
@@ -196,7 +201,7 @@ def test_save_load_hole_retro(file_dict):
 
 @pytest.mark.parametrize("file_dict", wind_list)
 def test_save_load_wind_retro(file_dict):
-    """Check that the winding convertion works (convert to WindingUD instead of Winding)"""
+    """Check that the winding convertion works (convert to WindingUD instead of Winding)."""
     ref = load(file_dict["ref"])
     old = load(file_dict["old"])
 
@@ -225,7 +230,7 @@ def test_save_load_wind_retro(file_dict):
 
 @pytest.mark.parametrize("file_dict", varparam_list)
 def test_load_varparam(file_dict):
-    """Check that the VarParam into VarParamSweep convertion works"""
+    """Check that the VarParam into VarParamSweep convertion works."""
     ref = load(file_dict["ref"])
     old = load(file_dict["old"])
 
@@ -236,7 +241,7 @@ def test_load_varparam(file_dict):
 
 @pytest.mark.parametrize("file_dict", opti_list)
 def test_load_opti(file_dict):
-    """Check that the OptiConstraint & OptiDesignVar convertion works"""
+    """Check that the OptiConstraint & OptiDesignVar convertion works."""
     ref = load(file_dict["ref"])
     old = load(file_dict["old"])
 
@@ -248,7 +253,7 @@ def test_load_opti(file_dict):
                 == ref.problem.constraint[ii].keeper.source
             )
         else:
-            assert False, msg
+            raise AssertionError(msg)
 
     msg = "Error for OptiDesignVar, not converted into OptiDesignVarInterval"
     for ii, designvar in enumerate(old.problem.design_var):
@@ -257,7 +262,7 @@ def test_load_opti(file_dict):
 
 @pytest.mark.parametrize("file_dict", Hmag_Wmag_list)
 def test_load_Hmag_Wmag(file_dict):
-    """Check that the Hmag_Wmag into Hmag_Wmag convertion works"""
+    """Check that the Hmag_Wmag into Hmag_Wmag convertion works."""
     ref = load(file_dict["ref"])
     old = load(file_dict["old"])
 
@@ -267,7 +272,7 @@ def test_load_Hmag_Wmag(file_dict):
 
 
 def test_fct_Hmag_Wmag():
-    """Check that Hmag/Wmag update works for all slots"""
+    """Check that Hmag/Wmag update works for all slots."""
 
     for ii in range(7):
         test_dict = {
@@ -316,8 +321,46 @@ def test_fct_Hmag_Wmag():
     assert updated_dict["H0"] == 0.2
 
 
+def test_struct_to_mech():
+    """Structural model of the old files: simu.struct -> simu.mech (Mechanics holding the stress model),
+    output.struct -> output.mech; the struct of a material (its mechanical properties) kept.
+    """
+    data = {
+        "__class__": "Simu1",
+        "__version__": "pyleecan_1.5.2",
+        "struct": {"__class__": "StructElmer", "logger_name": "Pyleecan.Structural", "Kmesh_fineness": 2},
+        "machine": {"__class__": "Material", "struct": {"__class__": "MatStructural", "rho": 7650}},
+    }
+    convert_init_dict(data)
+    assert "struct" not in data
+    assert data["mech"] == {
+        "__class__": "Mechanics",
+        "stress": {"__class__": "StressElmer", "Kmesh_fineness": 2},
+    }
+    assert data["machine"]["struct"] == {"__class__": "MatStructural", "rho": 7650}
+
+    output = {"__class__": "Output", "struct": {"__class__": "OutStruct"}, "elec": None}
+    convert_init_dict(output)
+    assert output["mech"] == {"__class__": "OutMech"} and "struct" not in output
+
+    simu = {"__class__": "Simu1", "struct": None}
+    convert_init_dict(simu)
+    assert simu == {"__class__": "Simu1", "mech": None}
+
+    alone = {"__class__": "StructElmer", "include_magnets": False}
+    convert_init_dict(alone)
+    assert alone["__class__"] == "StressElmer"
+
+
+def test_load_struct_to_mech():
+    """A simulation file of v1 with struct loaded: mech."""
+    simu = load(join(TEST_DATA_DIR, "retrocompatibility", "op_matrix", "old", "test_varload.json"))
+    assert simu.mech is None
+    assert simu.machine.stator.mat_type.struct.rho is not None
+
+
 def test_before_version():
-    """Check that we can detect previous version"""
+    """Check that we can detect previous version."""
     assert is_before_version("1.2.3", "1.2.1")
     assert is_before_version("1.2.3", "1.1.3")
     assert is_before_version("1.2.3", "0.2.3")
@@ -327,6 +370,21 @@ def test_before_version():
     assert not is_before_version("1.2.3", "1.2.3")
     assert not is_before_version("1.2.3", "1.2.3.2")
     assert is_before_version("1.2.3.2", "1.2.3")
+    # Pre-releases of v2 (PEP 440): after v1, before their release
+    assert not is_before_version("1.5.2", "2.0.0a1")
+    assert is_before_version("2.0.0", "2.0.0a1")
+    assert is_before_version("2.0.0rc1", "2.0.0b2")
+
+
+def test_load_file_of_this_version(tmp_path):
+    """A file saved by this version (a pre-release included) loads again."""
+    from pyleecan import __version__, load
+    from pyleecan.slot.slot_w11 import SlotW11
+
+    slot = SlotW11(Zs=12, W0=0.01, W1=0.02, W2=0.02, H0=0.001, H1=0.001, H2=0.02, R1=0.001)
+    slot.save(tmp_path / "slot.json")
+    assert __version__ in (tmp_path / "slot.json").read_text()
+    assert load(tmp_path / "slot.json") == slot
 
 
 if __name__ == "__main__":

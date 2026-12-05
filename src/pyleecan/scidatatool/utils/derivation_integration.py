@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import scipy_integrate
 from pyleecan._core.errors import AxisError
+from pyleecan._core.lazy_modules import scipy_integrate
 
 
 def antiderivate(
@@ -16,7 +16,7 @@ def antiderivate(
     is_freqs: bool,
 ) -> np.ndarray:
     """Returns the anti-derivate of values along given axis
-    values is assumed to be periodic and axis is assumed to be a linspace
+    values is assumed to be periodic and axis is assumed to be a linspace.
 
     Parameters
     ----------
@@ -95,7 +95,7 @@ def antiderivate(
             values = np.swapaxes(values, 0, index)
 
         else:
-            raise Exception("Cannot anti-derivate along axis if axis size is 1")
+            raise ValueError("Cannot anti-derivate along axis if axis size is 1")
 
     else:
         raise AxisError("Derivation only available for time/angle/z/freqs")
@@ -112,7 +112,7 @@ def integrate_local(
     is_phys: bool,
     is_freqs: bool,
 ) -> np.ndarray:
-    """Returns the local integral of values along given axis (does not change the axis)
+    """Returns the local integral of values along given axis (does not change the axis).
 
     Parameters
     ----------
@@ -153,7 +153,7 @@ def integrate_local(
         values_integ = np.swapaxes(values_integ, index, 0)
 
     else:
-        raise Exception("Cannot anti-derivate along axis if axis size is 1")
+        raise ValueError("Cannot anti-derivate along axis if axis size is 1")
 
     return values_integ
 
@@ -161,7 +161,7 @@ def integrate_local(
 def integrate_local_pattern(
     values: np.ndarray, ax_val: np.ndarray, index: int
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Returns the local integral of values along given axis (does not change the axis)
+    """Returns the local integral of values along given axis (does not change the axis).
 
     Parameters
     ----------
@@ -203,7 +203,7 @@ def integrate_local_pattern(
         values_int = np.swapaxes(values_int, index, 0)
 
     else:
-        raise Exception("Cannot locally integrate along axis if axis size is 1")
+        raise ValueError("Cannot locally integrate along axis if axis size is 1")
 
     return values_int, ax_int
 
@@ -217,7 +217,7 @@ def integrate(
     is_phys: bool,
     is_mean: bool = False,
 ) -> np.ndarray:
-    """Returns the integral of values along given axis
+    """Returns the integral of values along given axis.
 
     Parameters
     ----------
@@ -277,13 +277,7 @@ def integrate(
                 # in case of periodicity (respectively anti-periodicity)
                 values_full[-1, ...] = values[0, ...]
             # Integrate along axis
-            try:
-                values = Nper * getattr(np, "trapz")(values_full, x=ax_full, axis=0)
-            except AttributeError:
-                # trapz was deprecated in numpy 2.0
-                values = Nper * np.trapezoid(values_full, x=ax_full, axis=0)
-            except Exception as e:
-                raise e
+            values = Nper * np.trapezoid(values_full, x=ax_full, axis=0)
             # Readd first dim and swap axes back to origin
             values = np.swapaxes(values[None, ...], 0, index)
 
@@ -293,7 +287,7 @@ def integrate(
                 values /= interval
 
     else:
-        raise Exception("Cannot anti-derivate along axis if axis size is 1")
+        raise ValueError("Cannot anti-derivate along axis if axis size is 1")
 
     return values
 
@@ -308,7 +302,7 @@ def derivate(
     is_freqs: bool,
 ) -> np.ndarray:
     """Returns the first derivate of values along given axis
-    values is assumed to be periodic and axis is assumed to be a linspace
+    values is assumed to be periodic and axis is assumed to be a linspace.
 
     Parameters
     ----------
@@ -372,7 +366,7 @@ def derivate(
             values = np.swapaxes(values[1:-1, ...], 0, index)
 
         else:
-            raise Exception("Cannot derivate along axis if axis size is 1")
+            raise ValueError("Cannot derivate along axis if axis size is 1")
     else:
         raise AxisError("Derivation only available for time/angle/z/freqs")
 

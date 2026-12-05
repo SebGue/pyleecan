@@ -1,18 +1,10 @@
 # <img alt="Pyleecan" src="src/pyleecan/gui/resources/images/icon/pyleecan_64.png" height="24"> PYLEECAN
 
-[![PyPI version](https://badge.fury.io/py/pyleecan.svg)](https://badge.fury.io/py/pyleecan)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-<a href="https://github.com/psf/black"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-000000.svg"></a>
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-## ⚠️ Maintenance Notice ⚠️
-
-**Pyleecan is undergoing some maintenance.**
-
-The ~~[pyleecan.org](https://pyleecan.org)~~ website is currently unavailable. We are in the process of migrating and reorganizing the project documentation, which will be made available at a new location in the near future.
-
-**This is not the end of the Pyleecan project.** Once the migration is complete, Pyleecan will continue to be actively maintained and further developed. We are using this transition as an opportunity to improve the project infrastructure, documentation, and long-term maintainability.
-
-We appreciate your patience and understanding during this transition. Further information about the new documentation location and the next steps for the project will be announced here soon.
+**Version 2.0.0 (pre-release, 2.0.0a1).** Pyleecan 2 is not released yet: its changes compared with v1.5.2 are in
+the [CHANGELOG](CHANGELOG.md), and v1 code can be migrated with the tool of [tools/migration](tools/migration).
 
 ## Presentation
 PYLEECAN project provides a **user-friendly, unified, flexible simulation framework for the multiphysic design and optimization of electrical machines and drives**.
@@ -28,45 +20,190 @@ For example, PhD students should start with PYLEECAN:
 To achieve all of that, Pyleecan is **open source** with a very permissive license (Apache V2 license).
 
 ## Getting Started
-The procedure to install and use Pyleecan is detailed on ~~[pyleecan website](https://www.pyleecan.org/get.pyleecan.html)~~
-Warning: Pyleecan is not yet compatible with Python 3.11 due to PySide2. We plan to update pyleecan to 3.11 when we will have the time to do so. 
 
-## Origin and Current Status of the Project
-[EOMYS ENGINEERING](https://eomys.com/?lang=en) initiated this open-source project in 2018 for the study of electric motors. The project is now backed by [Green Forge Coop](https://www.linkedin.com/company/greenforgecoop/) non profit organization, who also supports the development of [Mosqito](https://github.com/Eomys/MoSQITo) for sound quality and [SciDataTool](https://github.com/Eomys/SciDataTool) for efficient scientific data exploitation. 
+Pyleecan runs on Python 3.11 to 3.14, on Windows, Linux and macOS (tested by the CI on Windows and Ubuntu at each
+change, on macOS every week). The project is managed with [uv](https://docs.astral.sh/uv/), which installs Python,
+the packages and the tools. Three steps: the tools of your system, pyleecan, then VS Code (optional).
 
-**Main Models and Couplings:**
+### 1. Install the tools
 
-- PYLEECAN is fully coupled to [FEMM](http://www.femm.info) to carry **non-linear magnetostatic** analysis including sliding band and symmetries. For now this coupling is available only on Windows OS. 
-- PYLEECAN includes several losses model (based on FEMM coupling output).
-- PYLEECAN includes an electrical model to solve the equivalent circuit of PMSM and SCIM machines.
-- PYLEECAN is coupled to [GMSH](http://gmsh.info/) **2D/3D finite element mesh generator** to run third-party multiphysic solvers. 
-- PYLEECAN is coupled to two different **multiobjective optimization** libraries to carry design optimization of electrical machines.
-- PYLEECAN enables to define **Parameter Sweep** of variable speed simulations.
+#### Windows 11
 
-**Main Topologies Features:**
+In a terminal (PowerShell):
 
-- PYLEECAN includes a **Graphical User Interface** to define main 2D radial flux topologies parametrized geometries (**SPMSM, IPMSM, SCIM, DFIM, WRSM, SRM, SynRM**) including material library and automatic single speed current driven Magnetic FEMM simulations.
-- Possibility to import Slot or Hole from DXF files
-- Star of Slot Winding (with [swat-em](https://swat-em.readthedocs.io/en/latest/)) and User Defined Winding
-- Generic Geometry modeler to draw complex machines in the software coupled with PYLEECAN
-- Notches (Yoke and Bore) / Uneven Bore or Yoke shape (compatible with slot/notches) / Machine with more than 2 laminations
-Examples can be found in the ~~[gallery](https://pyleecan.org/gallery.html)~~.
+```
+winget install --id=astral-sh.uv -e                 # uv
+winget install --id=Git.Git -e                      # Git (to develop pyleecan or install it from the repository)
+winget install --id=Microsoft.VisualStudioCode -e   # VS Code (optional)
+```
 
-If you are interested by a topology or a specific model, you can [open an issue](https://github.com/Eomys/pyleecan/issues) or a [discussion](https://github.com/Eomys/pyleecan/discussions) on this Github repository to talk about it. We will gladly explain how to develop it yourself or we will add it to the development list. We are always looking for experimental data and model validation based on the last scientific research work. 
-Even if you don't have time to work on pyleecan, sharing your expertise will be valued by the community. 
+Open a new terminal (to get the new `PATH`), then:
 
-## RoadMap
-The mid/long term roadmap of the project is detailed [here](https://github.com/Eomys/pyleecan/issues/214)
+```
+uv --version
+uv python install 3.13                              # Optional: uv downloads Python when it needs it
+```
+
+FEMM (for the magnetic model `MagFEMM`): FEMM 5.0 from its [releases](https://github.com/dcm3c/femm-qt/releases)
+(installer), or FEMM 4.2 from [femm.info](https://www.femm.info); see [docs/how_to/femm.md](docs/how_to/femm.md).
+
+#### Linux: Ubuntu, Debian and their derivatives
+
+Ubuntu 22.04 or later, Debian 12 or later:
+
+```
+sudo apt update
+sudo apt install -y curl git
+curl -LsSf https://astral.sh/uv/install.sh | sh     # uv, in ~/.local/bin
+```
+
+Libraries of Qt (graphical interface, plots) and of gmsh, as in the CI:
+
+```
+sudo apt install -y libegl1 libgl1 libglu1-mesa libxkbcommon0 libdbus-1-3 libxcb-cursor0 libxft2 libxcursor1 libxinerama1
+```
+
+Open a new terminal, then `uv --version` and, optionally, `uv python install 3.13`.
+
+VS Code (optional): download the `.deb` package from [code.visualstudio.com](https://code.visualstudio.com/download),
+then `sudo apt install ./code_*.deb` (it adds the repository of Microsoft for the updates); on Ubuntu,
+`sudo snap install code --classic` also works.
+
+FEMM: FEMM 5.0 has no Linux package yet; build it from its sources with the script of the repository (step 2,
+"Develop pyleecan", for the clone): `bash tools/femm/build_femm5_linux.sh --deps` (the programs go to
+`~/.local/opt/femm-qt`, where pyleecan finds them). FEMM 4.2 is Windows only.
+
+#### macOS
+
+In the Terminal:
+
+```
+xcode-select --install                              # Git (Command Line Tools of Apple)
+curl -LsSf https://astral.sh/uv/install.sh | sh     # uv (or: brew install uv)
+```
+
+Open a new terminal, then `uv --version` and, optionally, `uv python install 3.13`.
+
+VS Code (optional): from [code.visualstudio.com](https://code.visualstudio.com/download), or
+`brew install --cask visual-studio-code`.
+
+FEMM: FEMM 5.0 from its [releases](https://github.com/dcm3c/femm-qt/releases); see
+[docs/how_to/femm.md](docs/how_to/femm.md). FEMM 4.2 is Windows only.
+
+### 2. Set up pyleecan
+
+The commands are the same on the three systems.
+
+#### Use pyleecan in a project
+
+Until its release, pyleecan 2 is installed from its repository; `<repository>` is its URL, to be defined.
+
+```
+uv init my_study
+cd my_study
+uv add "git+<repository>"                # pyleecan 2, for scripts
+uv add "git+<repository>" --extra all    # or: with all the optional parts (GUI, FEMM...)
+```
+
+The plain install computes and plots (matplotlib); the other parts are extras (`--extra`, several allowed;
+a missing one is named by the error):
+
+| Extra | Installs | For |
+|---|---|---|
+| `gui` | PySide6, openpyxl, xlrd | the graphical interface (`pyleecan` command) |
+| `femm` | pyfemm | the magnetic simulations with FEMM (`MagFEMM`) |
+| `mesh` | PyVista (VTK), meshio, pyuff | the plots of the meshes and fields, VTK and UNV files, Elmer |
+| `excel` | openpyxl, xlrd | the Excel inputs (`ImportMatrixXls`) |
+| `gif` | imageio | the animated plots saved as GIF |
+| `motorcad` | sympy | the conversion of Motor-CAD files |
+| `gmsh` | gmsh | the meshes made with GMSH |
+| `optimization` | deap, pymoo, smt | the optimizations |
+| `omp` | scikit-learn | the orthogonal matching pursuit of the data |
+| `all` | all of them | |
+
+Versions: semantic versioning from 2.0.0 on the public API (the classes and functions imported from the packages:
+`from pyleecan.slot import SlotW11`). A minor version adds and deprecates (the old names keep working and warn), a
+major version removes; the files saved by a version load in the later ones. Details: `docs/developer/api_policy.md`.
+
+Python: 3.11 to 3.14, each tested on Windows and Linux. A Python version is supported until its end of life
+(3.11: October 2027), longer than the scientific Python ecosystem does ([SPEC 0](https://scientific-python.org/specs/spec-0000/):
+three years after its release), for the industrial computers which upgrade late. It is dropped in a minor version,
+announced in the CHANGELOG one version before; a new Python version is added once the dependencies support it.
+
+uv creates the environment of the project in `my_study/.venv`. A first script, `my_study/main.py`:
+
+```python
+from pyleecan import load_machine
+
+machine = load_machine("Toyota_Prius")
+machine.plot()
+```
+
+Run it with `uv run python main.py`; the graphical interface with `uv run pyleecan` (extra `gui`).
+
+#### Develop pyleecan
+
+```
+git clone <repository>                                                       # URL to be defined (see above)
+cd pyleecan
+uv sync --all-extras                                                         # Environment in .venv, with the test tools
+uv run pytest -m "not slow and not very_slow and not femm and not elmer"    # Fast tests, as the CI
+uv run ruff check                                                            # Lint
+uv run ruff format                                                           # Format (GUI and vendored code excluded)
+uv run ty check                                                              # Types
+```
+
+The rules are in `pyproject.toml` and checked by the CI, whatever the editor. More:
+[docs/developer/setup.md](docs/developer/setup.md); the changes of pyleecan 2 in the [CHANGELOG](CHANGELOG.md); to
+migrate v1 code, the `pyleecan-migrate` tool of [tools/migration](tools/migration) and
+[docs/migration.md](docs/migration.md).
+
+### 3. Set up VS Code
+
+1. **Open the folder** of your project or of the clone: `code .` in the terminal, or File > Open Folder. Or, to see
+   the folder of the user of pyleecan as well (results, configuration, log; `pyleecan.USER_DIR`), its workspace:
+
+   ```
+   uv run pyleecan workspace                # Writes <folder name>.code-workspace: the folder and the user folder
+   code my_study.code-workspace             # (or File > Open Workspace from File)
+   ```
+
+   In your project, the folder is the one of your study (pyleecan is in its `.venv`); in the clone, the one of the
+   repository. The path of the user folder depends on the system and on the user (`%APPDATA%/pyleecan` on Windows,
+   `~/.local/share/pyleecan` on Linux, `~/Library/Application Support/pyleecan` on macOS), and VS Code expands no
+   variable in the folders of a workspace: the file is written on each computer and not committed (`*.code-workspace`
+   is ignored by Git in the repository). `--force` replaces it.
+2. **Install the extensions**: VS Code proposes the ones recommended by the repository (`.vscode/extensions.json`:
+   Ruff, ty, Python, and marimo for the notebooks of the tutorials, opened as notebooks in the editor); otherwise type
+   `@recommended` in the Extensions view. For your own project, install them by name.
+3. **Select the Python of the project**: Ctrl+Shift+P (Cmd+Shift+P on macOS) > "Python: Select Interpreter" > the one
+   of `.venv` (created by `uv sync` or `uv add`).
+4. **Settings** (yours, not committed: Ctrl+Shift+P > "Preferences: Open User Settings (JSON)", or
+   `.vscode/settings.json` of the folder, which Git ignores in the repository):
+
+   ```jsonc
+   {
+       "[python]": {
+           "editor.formatOnSave": true,
+           "editor.defaultFormatter": "charliermarsh.ruff",
+           "editor.codeActionsOnSave": {
+               "source.fixAll.ruff": "explicit",
+               "source.organizeImports.ruff": "explicit"
+           }
+       },
+       // Types checked by ty, as the CI; Pylance for the hovers, completion and navigation
+       "python.analysis.typeCheckingMode": "off",
+       // Testing view: the tests of pytest (configured in pyproject.toml)
+       "python.testing.pytestEnabled": true
+   }
+   ```
 
 ## Documentation / Website
-All the information on the project are available at ~~[www.pyleecan.org](http://www.pyleecan.org)~~. In particular, the ~~[media page](https://pyleecan.org/media.html)~~ gathers the publications, video and screenshots of the project.
+Website and documentation: to be defined. Meanwhile the documentation can be built from [docs](docs) (see
+[docs/developer/setup.md](docs/developer/setup.md)), and the [tutorials](tutorials) show the main features.
 
 ## Contact
 You can contact us:
-* By opening an [issue](https://github.com/Eomys/pyleecan/issues) on Github (to request a feature, ask a question or report a bug) or starting a [discussion](https://github.com/Eomys/pyleecan/discussions)
+* By opening an [issue](https://github.com/Eomys/pyleecan/issues) on Github (to request a feature, ask a question or report a bug) 
+* By starting a [discussion](https://github.com/Eomys/pyleecan/discussions)
 * By sending an email at pyleecan(at)framalistes.org that redirect to all the maintainers.
-
-You can follow us:
-* On our ~~[newsletter](https://pyleecan.org/)~~
-* On [GFC youtube channel](https://www.youtube.com/channel/UCfp83IQbz9znqsU28keMjZw) (with webinars and tutorials video)
-* On [GFC Linkedin page](https://www.linkedin.com/company/greenforgecoop/)

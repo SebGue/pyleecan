@@ -1,6 +1,6 @@
-# -*- coding: utf-8 -*-
 
 from os.path import join
+
 import matplotlib.pyplot as plt
 from numpy import pi
 
@@ -12,16 +12,14 @@ from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_w22 import SlotW22
-
 from tests.data.windings import wind_mat
-
 
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_22_plot(object):
+class Test_Slot_22_plot:
     def test_Lam_Wind_22_wind_22(self, tmp_path):
-        """Test machine plot with Slot 22 and winding rad=2, tan=2"""
+        """Test machine plot with Slot 22 and winding rad=2, tan=2."""
         print("\nTest plot Slot 22")
         plt.close("all")
         test_obj = MachineDFIM()

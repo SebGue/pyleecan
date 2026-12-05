@@ -3,14 +3,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan.loss.loss_model import LossModel
+from pyleecan.scidatatool.plot.figure import show_fig
 
 if TYPE_CHECKING:
-    from pyleecan.loss.loss import Loss
     from pyleecan.material.material import Material
     from pyleecan.mesh.mesh_solution import MeshSolution
     from pyleecan.output.output import Output
@@ -18,41 +17,34 @@ if TYPE_CHECKING:
 
 
 class LossModelBertotti(LossModel):
-    """Bertotti Loss Model Class
+    """Bertotti Loss Model Class.
 
     Attributes
     ----------
-    k_hy : float or None, unit W/kg, default None
-        Hysteresis loss coefficient
-    k_ed : float or None, unit W/kg, default None
-        Eddy current loss coefficient
-    k_ex : float or None, unit W/kg, default None
-        Excess loss coefficient
+    k_hy : float or None, default None
+        Hysteresis loss coefficient [W/kg]
+    k_ed : float or None, default None
+        Eddy current loss coefficient [W/kg]
+    k_ex : float or None, default None
+        Excess loss coefficient [W/kg]
     is_stacking_factor : bool, default False
         True to consider lamination stacking factor when calculating core losses
     alpha_B : float or None, default None
         Hysteresis loss exponent
     """
 
-    k_hy: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Hysteresis loss coefficient"""
-    k_ed: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Eddy current loss coefficient"""
-    k_ex: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
-    """Excess loss coefficient"""
+    k_hy: float | None = None
+    k_ed: float | None = None
+    k_ex: float | None = None
     is_stacking_factor: bool = False
-    """True to consider lamination stacking factor when calculating core losses"""
     alpha_B: float | None = None
-    """Hysteresis loss exponent"""
 
     def comp_coeff(self, material: Material) -> tuple[float, float, float, float]:
         """Enables to compute the coefficients of the loss model with a curve fitting
-        on loss data stored in the material (stored in self.k_hy, self.k_ed, self.k_ex)
+        on loss data stored in the material (stored in self.k_hy, self.k_ed, self.k_ex).
 
         Parameters
         ----------
-        self : LossModelBertotti
-            A loss model to compute Bertotti losses
         material : Material
             A material object, corresponding to the material used in the electrical machine.
             This material object must contain loss data as an ImportMatrixVal object.
@@ -72,7 +64,7 @@ class LossModelBertotti(LossModel):
         ]
 
         def comp_loss(xdata, *free_parameters):
-            """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+            """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density.
 
             Parameters
             ----------
@@ -88,7 +80,7 @@ class LossModelBertotti(LossModel):
             """
 
             fitted_parameters = parameters.copy()
-            for index, value in zip(free_indices, free_parameters):
+            for index, value in zip(free_indices, free_parameters, strict=True):
                 fitted_parameters[index] = value
 
             return self.comp_loss_val(xdata, *fitted_parameters)
@@ -108,7 +100,7 @@ class LossModelBertotti(LossModel):
                 ),
             )
 
-            for index, value in zip(free_indices, popt):
+            for index, value in zip(free_indices, popt, strict=True):
                 setattr(self, parameter_names[index], value)
 
         k_hy, k_ed, k_ex, alpha_B = (
@@ -117,21 +109,26 @@ class LossModelBertotti(LossModel):
         return k_hy, k_ed, k_ex, alpha_B
 
     def comp_loss(
-        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
+        self,
+        meshsol: MeshSolution | None = None,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate loss density in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Bertotti model
+        assuming power density is given by a Bertotti model.
 
             Pcore = k_hy * f * B^2 + k_ed * (f B)^2 + k_ex * (f B)^1.5
 
         Parameters
         ----------
-        self: LossModelBertotti
-            a LossModelBertotti object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -202,8 +199,10 @@ class LossModelBertotti(LossModel):
 
         try:
             solution_B = meshsol["B"]
-        except KeyError:
-            raise KeyError("Cannot calculate core losses if B is not in meshsolution")
+        except KeyError as error:
+            raise KeyError(
+                "Cannot calculate core losses if B is not in meshsolution"
+            ) from error
 
         # Get element indices associated to group
         Igrp = meshsol.group[self.group]
@@ -281,19 +280,20 @@ class LossModelBertotti(LossModel):
         return Pcore_density, freqs
 
     def comp_loss_freq(
-        self, *, loss: Loss, output: Output
+        self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
-        """Calculate loss density in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Bertotti model depending on frequency:
+        """Calculate loss density in iron core given by group "stator core" or "rotor core".
+
+        The power density is given by a Bertotti model depending on frequency:
 
             Pcore = k_hy * f * B^(alpha_B) + k_ed * (f B)^2 + k_ex * (f B)^1.5
 
         Parameters
         ----------
-        self: LossModelBertotti
-            a LossModelBertotti object
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -404,10 +404,16 @@ class LossModelBertotti(LossModel):
         return Pcore_density, Pcore_dict, freqs
 
     def comp_loss_time(
-        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate loss density over time in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Bertotti model
+        assuming power density is given by a Bertotti model.
 
         The equations are given in :
         A Dynamic Core Loss Model for Soft Ferromagnetic and Power Ferrite Materials in Transient Finite Element Analysis.
@@ -416,14 +422,14 @@ class LossModelBertotti(LossModel):
 
         Parameters
         ----------
-        self: LossModelBertotti
-            a LossModelBertotti object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -576,7 +582,7 @@ class LossModelBertotti(LossModel):
     def comp_loss_val(
         xdata: np.ndarray, k_hy: float, k_ed: float, k_ex: float, alpha_B: float
     ) -> np.ndarray:
-        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density.
 
         Parameters
         ----------
@@ -603,12 +609,10 @@ class LossModelBertotti(LossModel):
         return k_hy * f * B**alpha_B + k_ed * (f * B) ** 2 + k_ex * (f * B) ** 1.5
 
     def plot_fitting(self, material: Material, is_show_fig: bool = True) -> None:
-        """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material
+        """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material.
 
         Parameters
         ----------
-        self : LossModelBertotti
-            A loss model to compute Bertotti losses
         material : Material
             A material object, corresponding to the material used in the electrical machine.
             This material object must contain loss data as an ImportMatrixVal object.
@@ -697,4 +701,4 @@ class LossModelBertotti(LossModel):
         plt.subplots_adjust(left=0.26)
         plt.legend()
         if is_show_fig:
-            plt.show()
+            show_fig(fig)

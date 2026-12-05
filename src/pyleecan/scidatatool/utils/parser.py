@@ -7,19 +7,22 @@ from pyleecan.scidatatool.requested_axis import RequestedAxis
 
 
 def read_input_strings(args: list | tuple, axis_data: dict | None):
-    """Reads the string input into the "get_along" methods to define the axes
+    """Reads the string input into the "get_along" methods to define the axes.
+
     Parameters
     ----------
     args: list
         list of string describing the requested axes
     axis_data: ndarray
         user-input values for the axes
+
     Returns
     -------
     list of axes data (axes_list)
     """
     axes_list = []
-    for axis_str in args:
+    for arg in args:
+        axis_str = arg  # Its parts are removed as they are read
         unit = "SI"
         values = None
         indices = None

@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from pyleecan._core.errors import GMSHInputError as InputError
+from pyleecan._core.optional_module import OptionalModule
 from pyleecan.geometry.arc import Arc
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.circle import Circle
@@ -53,7 +54,6 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     short_label,
 )
-from pyleecan._core.optional_module import OptionalModule
 
 if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
@@ -71,291 +71,21 @@ tol = 1e-6
 
 
 class gmsh_pyleecan:
-    """Interface of pyleecan with gmsh: the gmsh functions of pyleecan
+    """Interface of pyleecan with gmsh: the gmsh functions of pyleecan.
 
     Static methods for now (the gmsh API is a module): the object gathers the
     functions.
     """
 
     @staticmethod
-    def _add_agline_to_dict(
-        gmodel: Any,
-        line: Line,
-        d: dict = {},
-        idx: int = 0,
-        mesh_size: float = 0.01,
-        n_elements: int = 0,
-        bc: str | None = None,
-    ) -> None:
-        """Draw a new Air Gap line and add it to GMSH dictionary if it does not exist
-
-        Parameters
-        ----------
-        gmodel : Object
-            GMSH Model object
-        line : Object
-            Line Object
-        d : Dictionary
-            GMSH dictionary
-        idx : int
-            Surface index it belongs to
-        mesh_size : float
-            Points mesh size
-        n_elements : int
-            Number of elements on the line for meshing control
-        bc : String
-            Boundary condition name
-
-        Returns
-        -------
-        None
-        """
-
-        # TO-DO: Allow repeated points for the rotor and stator sliding bands
-        dlines = []
-        ltag = None
-        btag, bx, by = gmsh_pyleecan._find_point_tag(d, line.get_begin())
-        etag, ex, ey = gmsh_pyleecan._find_point_tag(d, line.get_end())
-        if btag is None:
-            btag = gmodel.occ.addPoint(bx, by, 0, meshSize=mesh_size, tag=-1)
-        else:
-            dlines.extend(gmsh_pyleecan._find_lines_from_point(d, btag))
-        if etag is None:
-            etag = gmodel.occ.addPoint(ex, ey, 0, meshSize=mesh_size, tag=-1)
-        else:
-            dlines.extend(gmsh_pyleecan._find_lines_from_point(d, etag))
-
-        if line.prop_dict and BOUNDARY_PROP_LAB in line.prop_dict:
-            line_label = line.prop_dict[BOUNDARY_PROP_LAB]
-        else:
-            line_label = None
-        if isinstance(line, Arc):
-            ctag, cx, cy = gmsh_pyleecan._find_point_tag(d, line.get_center())
-            if ctag is None:
-                ctag = gmodel.occ.addPoint(cx, cy, 0, meshSize=mesh_size, tag=-1)
-            else:
-                dlines.extend(gmsh_pyleecan._find_lines_from_point(d, ctag))
-            if len(dlines) > 0:
-                for iline in dlines:
-                    p = gmsh_pyleecan._find_points_from_line(d, iline)
-                    if p[0] == btag and p[1] == etag and p[2] == ctag:
-                        ltag = iline
-                        break
-                    elif p[0] == etag and p[1] == btag and p[2] == ctag:
-                        ltag = -iline
-                        break
-                    else:
-                        pass
-                if ltag is None:
-                    ltag = gmodel.occ.addCircleArc(btag, ctag, etag, tag=-1)
-                    if n_elements > 0:
-                        gmodel.occ.synchronize()
-                        gmodel.mesh.setTransfiniteCurve(
-                            ltag, n_elements + 1, "Progression"
-                        )
-            else:
-                ltag = gmodel.occ.addCircleArc(btag, ctag, etag, tag=-1)
-                if n_elements > 0:
-                    gmodel.occ.synchronize()
-                    gmodel.mesh.setTransfiniteCurve(ltag, n_elements + 1, "Progression")
-
-            # To avoid fill the dictionary with repeated lines
-            repeated = False
-            for lvalues in d[idx].values():
-                if type(lvalues) is not dict:
-                    continue
-                else:
-                    if lvalues["tag"] == ltag:
-                        repeated = True
-
-            if not repeated:
-                nline = len(d[idx]) - 2
-                arc_angle = cmath.phase(complex(ex, ey)) - cmath.phase(complex(bx, by))
-                d[idx].update(
-                    {
-                        nline: {
-                            "tag": ltag,
-                            "label": line_label,
-                            "n_elements": n_elements,
-                            "bc_name": bc,
-                            "begin": {"tag": btag, "coord": complex(bx, by)},
-                            "end": {"tag": etag, "coord": complex(ex, ey)},
-                            "cent": {"tag": ctag, "coord": complex(cx, cy)},
-                            "arc_angle": arc_angle,
-                            "line_angle": None,
-                        }
-                    }
-                )
-
-        else:
-            if len(dlines) > 0:
-                for iline in dlines:
-                    p = gmsh_pyleecan._find_points_from_line(d, iline)
-                    if p[0] == btag and p[1] == etag:
-                        ltag = iline
-                        break
-                    elif p[0] == etag and p[1] == btag:
-                        ltag = -iline
-                        break
-                    else:
-                        pass
-                if ltag is None:
-                    ltag = gmodel.occ.addLine(btag, etag, tag=-1)
-                    if n_elements > 0:
-                        gmodel.occ.synchronize()
-                        gmodel.mesh.setTransfiniteCurve(
-                            ltag, n_elements + 1, "Progression"
-                        )
-            else:
-                ltag = gmodel.occ.addLine(btag, etag, tag=-1)
-                if n_elements > 0:
-                    gmodel.occ.synchronize()
-                    gmodel.mesh.setTransfiniteCurve(ltag, n_elements + 1, "Progression")
-
-            # To avoid fill the dictionary with repeated lines
-            repeated = False
-            for lvalues in d[idx].values():
-                if type(lvalues) is not dict:
-                    continue
-                else:
-                    if lvalues["tag"] == ltag:
-                        repeated = True
-
-            if not repeated:
-                nline = len(d[idx]) - 2
-                line_angle = 0.5 * (
-                    cmath.phase(complex(ex, ey)) + cmath.phase(complex(bx, by))
-                )
-                d[idx].update(
-                    {
-                        nline: {
-                            "tag": ltag,
-                            "label": line_label,
-                            "n_elements": n_elements,
-                            "bc_name": bc,
-                            "begin": {"tag": btag, "coord": complex(bx, by)},
-                            "end": {"tag": etag, "coord": complex(ex, ey)},
-                            "arc_angle": None,
-                            "line_angle": line_angle,
-                        }
-                    }
-                )
-
-        return None
-
-    @staticmethod
-    def _find_lines_from_point(d: dict = {}, ptag: int = -1) -> list:
-        """Find lines that have the given point tag
-
-        Parameters
-        ----------
-        d : Dictionary
-            GMSH dictionary
-        ptag : int
-            point tag
-
-        Returns
-        -------
-        ltag : int
-            List of line tags
-        """
-        lines = []
-        for s_data in d.values():
-            for lvalues in s_data.values():
-                if type(lvalues) is not dict:
-                    continue
-                for pvalues in lvalues.values():
-                    if type(pvalues) is not dict:
-                        continue
-                    if pvalues["tag"] == ptag:
-                        lines.append(lvalues["tag"])
-        return lines
-
-    @staticmethod
-    def _find_point_tag(
-        d: dict = {}, p: complex = complex(0.0, 0.0)
-    ) -> tuple[int | None, float, float]:
-        """Find a point in the GMSH dictionary
-
-        Parameters
-        ----------
-        d : Dictionary
-            GMSH dictionary
-        p : Complex
-            Point coordinates
-
-        Returns
-        -------
-        tag : int
-            Existing tag number or new one if it does not exist
-        real : float
-            Real coordinates of point
-        imag : float
-            Imaginary coordinates of point
-        """
-        tol = 1e-6
-        for s_data in d.values():
-            for lvalues in s_data.values():
-                if type(lvalues) is not dict:
-                    continue
-                for pvalues in lvalues.values():
-                    if type(pvalues) is not dict:
-                        continue
-                    if pvalues["tag"] is not None:
-                        b = pvalues["coord"]
-                        if abs(p.real - b.real) < tol and abs(p.imag - b.imag) < tol:
-                            return pvalues["tag"], b.real, b.imag
-        return None, p.real, p.imag
-
-    @staticmethod
-    def _find_points_from_line(d: dict = {}, ltag: int = -1) -> list:
-        """Find points tag from existing lines
-
-        Parameters
-        ----------
-        d : Dictionary
-            GMSH dictionary
-        ltag : int
-            line tag
-
-        Returns
-        -------
-        coord : float
-            Coordinates of point if found
-        """
-        btag = None
-        etag = None
-        ctag = None
-        for s_data in d.values():
-            for lvalues in s_data.values():
-                if type(lvalues) is not dict:
-                    continue
-                if lvalues["tag"] != ltag:
-                    continue
-                else:
-                    for pid, pvalues in lvalues.items():
-                        if type(pvalues) is not dict:
-                            continue
-                        if pid == "begin":
-                            btag = pvalues["tag"]
-                        elif pid == "end":
-                            etag = pvalues["tag"]
-                        elif pid == "cent":
-                            ctag = pvalues["tag"]
-                    break
-        return [btag, etag, ctag]
-
-    @staticmethod
     def comp_gmsh_mesh_dict(
-        surface: Surface, element_size: float, user_mesh_dict: dict = {}
+        surface: Surface, element_size: float, user_mesh_dict: dict | None = None
     ) -> dict:
         """Returns the number of mesh elements on each line of the surface
         to match the element_size.
 
         Parameters
         ----------
-        self : gmsh_pyleecan
-            a gmsh_pyleecan object
         surface : Surface
             Surface to mesh
 
@@ -372,6 +102,8 @@ class gmsh_pyleecan:
             Dictionary containing the number of element of each line of the surface
         """
 
+        if user_mesh_dict is None:
+            user_mesh_dict = {}
         mesh_dict = {}
         # TO-DO: Airgap surfaces are special cases due to the boolean operations
         if "Airgap" in short_label(surface.label):
@@ -409,14 +141,14 @@ class gmsh_pyleecan:
         boundary_prop: dict,
         is_lam_only_S: bool = False,
         is_lam_only_R: bool = False,
-        user_mesh_dict: dict = {},
+        user_mesh_dict: dict | None = None,
         path_save: str = "GMSH_model.msh",
         is_sliding_band: bool = False,
         is_airbox: bool = False,
         is_set_labels: bool = False,
         is_run: bool = False,
     ) -> dict:
-        """Draws a machine mesh in GMSH format
+        """Draws a machine mesh in GMSH format.
 
         Parameters
         ----------
@@ -449,6 +181,8 @@ class gmsh_pyleecan:
             dictionary containing the main parameters of GMSH File
         """
         # check some input parameter
+        if user_mesh_dict is None:
+            user_mesh_dict = {}
         if is_lam_only_S and is_lam_only_R:
             raise InputError(
                 "is_lam_only_S and is_lam_only_R can't be True at the same time"
@@ -457,7 +191,6 @@ class gmsh_pyleecan:
         # get machine
         machine = output.simu.machine
         mesh_dict = {}
-        tol = 1e-6
 
         # Default stator mesh element size
         mesh_size_S = machine.stator.Rext / 100.0  # Stator
@@ -658,7 +391,6 @@ class gmsh_pyleecan:
 
         # nsurf = 0
         if not is_lam_only_R:
-            stator_cloops = []
             for surf in stator_list:
                 nsurf += 1
                 gmsh_dict.update(
@@ -972,7 +704,7 @@ class gmsh_pyleecan:
                         )
 
             else:
-                for s_key, s_data in gmsh_dict.items():
+                for s_data in gmsh_dict.values():
                     lloop = []
                     label_dict = decode_label(s_data["label"])
 
@@ -1006,10 +738,8 @@ class gmsh_pyleecan:
                         model.setPhysicalName(2, pg, s_data["label"])
                         if AIRGAP_LAB in s_data["label"] and BOT_LAB in s_data["label"]:
                             rotor_ag_before = (2, s_data["tag"])
-                            rotor_ag_key_before = s_key
                         if AIRGAP_LAB in s_data["label"] and TOP_LAB in s_data["label"]:
                             stator_ag_before = (2, s_data["tag"])
-                            stator_ag_key_before = s_key
 
                 if is_sliding_band and (not is_lam_only_R) and (not is_lam_only_S):
                     rotor_surf_gmsh_list = []
@@ -1290,7 +1020,7 @@ class gmsh_pyleecan:
         nsurf: int,
         mesh_size: float,
     ) -> None:
-        """Draw the lines of a surface and handles the Arc>180deg
+        """Draw the lines of a surface and handles the Arc>180deg.
 
         Parameters
         ----------
@@ -1374,7 +1104,7 @@ class gmsh_pyleecan:
         display: bool = True,
         options: dict[str, float] | None = None,
     ) -> None:
-        """Draw 3D mesh of the lamination
+        """Draw 3D mesh of the lamination.
 
         Parameters
         ----------
@@ -1470,7 +1200,7 @@ class gmsh_pyleecan:
             # Overwrite basic mesh dict with user one
             mesh_dict.update(user_mesh_dict)
             # Apply the number of element on each line of the surface
-            for ii, line in enumerate(tooth_surf.get_lines()):
+            for ii in range(len(tooth_surf.get_lines())):
                 factory.mesh.setTransfiniteCurve(
                     ii + 1, mesh_dict[str(ii)] + 1, "Progression"
                 )
@@ -1486,7 +1216,7 @@ class gmsh_pyleecan:
 
         # Extrude the lamination
         for surf in surf_list:
-            if is_rect == True:
+            if is_rect:
                 ov = factory.extrude(
                     [(2, surf)], 0, 0, L, numElements=[Nlayer], recombine=True
                 )
@@ -1517,7 +1247,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def get_air_box(sym: int, machine: Machine) -> list:
-        """Returns  an outer surface surrounding the external lamination
+        """Returns  an outer surface surrounding the external lamination.
 
         Parameters
         ----------
@@ -1532,7 +1262,6 @@ class gmsh_pyleecan:
             Outer surface (Air Box)
         """
         lam_list = machine.get_lam_list()
-        lam_int = lam_list[0]
         lam_ext = lam_list[1]
 
         R_ext = lam_ext.get_Ryoke()
@@ -1594,7 +1323,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def get_boundary_condition(line: Line, boundary_prop: dict) -> str:
-        """Returns the boundary name on a line that is used in FEA coupling
+        """Returns the boundary name on a line that is used in FEA coupling.
 
         Parameters
         ----------
@@ -1609,7 +1338,7 @@ class gmsh_pyleecan:
             boundary name
         """
         # The id index at the end of lamination label is removed because
-        # MagElemer and StructElmer dictionaries don't support it
+        # MagElemer and StressElmer dictionaries don't support it
         if line.prop_dict and BOUNDARY_PROP_LAB in line.prop_dict:
             label_with_id = line.prop_dict[BOUNDARY_PROP_LAB]
             if "-0" in label_with_id[-2:] or "-1" in label_with_id[-2:]:
@@ -1622,7 +1351,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def get_sliding_band(sym: int, machine: Machine) -> list:
-        """Returns  a list of surface in the airgap including the sliding band surface
+        """Returns  a list of surface in the airgap including the sliding band surface.
 
         Parameters
         ----------
@@ -1855,3 +1584,279 @@ class gmsh_pyleecan:
                 )
             )
         return surf_list
+
+    @staticmethod
+    def _add_agline_to_dict(
+        gmodel: Any,
+        line: Line,
+        d: dict | None = None,
+        idx: int = 0,
+        mesh_size: float = 0.01,
+        n_elements: int = 0,
+        bc: str | None = None,
+    ) -> None:
+        """Draw a new Air Gap line and add it to GMSH dictionary if it does not exist.
+
+        Parameters
+        ----------
+        gmodel : Object
+            GMSH Model object
+        line : Object
+            Line Object
+        d : Dictionary
+            GMSH dictionary
+        idx : int
+            Surface index it belongs to
+        mesh_size : float
+            Points mesh size
+        n_elements : int
+            Number of elements on the line for meshing control
+        bc : String
+            Boundary condition name
+
+        Returns
+        -------
+        None
+        """
+
+        # TO-DO: Allow repeated points for the rotor and stator sliding bands
+        if d is None:
+            d = {}
+        dlines = []
+        ltag = None
+        btag, bx, by = gmsh_pyleecan._find_point_tag(d, line.get_begin())
+        etag, ex, ey = gmsh_pyleecan._find_point_tag(d, line.get_end())
+        if btag is None:
+            btag = gmodel.occ.addPoint(bx, by, 0, meshSize=mesh_size, tag=-1)
+        else:
+            dlines.extend(gmsh_pyleecan._find_lines_from_point(d, btag))
+        if etag is None:
+            etag = gmodel.occ.addPoint(ex, ey, 0, meshSize=mesh_size, tag=-1)
+        else:
+            dlines.extend(gmsh_pyleecan._find_lines_from_point(d, etag))
+
+        if line.prop_dict and BOUNDARY_PROP_LAB in line.prop_dict:
+            line_label = line.prop_dict[BOUNDARY_PROP_LAB]
+        else:
+            line_label = None
+        if isinstance(line, Arc):
+            ctag, cx, cy = gmsh_pyleecan._find_point_tag(d, line.get_center())
+            if ctag is None:
+                ctag = gmodel.occ.addPoint(cx, cy, 0, meshSize=mesh_size, tag=-1)
+            else:
+                dlines.extend(gmsh_pyleecan._find_lines_from_point(d, ctag))
+            if len(dlines) > 0:
+                for iline in dlines:
+                    p = gmsh_pyleecan._find_points_from_line(d, iline)
+                    if p[0] == btag and p[1] == etag and p[2] == ctag:
+                        ltag = iline
+                        break
+                    elif p[0] == etag and p[1] == btag and p[2] == ctag:
+                        ltag = -iline
+                        break
+                    else:
+                        pass
+                if ltag is None:
+                    ltag = gmodel.occ.addCircleArc(btag, ctag, etag, tag=-1)
+                    if n_elements > 0:
+                        gmodel.occ.synchronize()
+                        gmodel.mesh.setTransfiniteCurve(
+                            ltag, n_elements + 1, "Progression"
+                        )
+            else:
+                ltag = gmodel.occ.addCircleArc(btag, ctag, etag, tag=-1)
+                if n_elements > 0:
+                    gmodel.occ.synchronize()
+                    gmodel.mesh.setTransfiniteCurve(ltag, n_elements + 1, "Progression")
+
+            # To avoid fill the dictionary with repeated lines
+            repeated = False
+            for lvalues in d[idx].values():
+                if type(lvalues) is not dict:
+                    continue
+                else:
+                    if lvalues["tag"] == ltag:
+                        repeated = True
+
+            if not repeated:
+                nline = len(d[idx]) - 2
+                arc_angle = cmath.phase(complex(ex, ey)) - cmath.phase(complex(bx, by))
+                d[idx].update(
+                    {
+                        nline: {
+                            "tag": ltag,
+                            "label": line_label,
+                            "n_elements": n_elements,
+                            "bc_name": bc,
+                            "begin": {"tag": btag, "coord": complex(bx, by)},
+                            "end": {"tag": etag, "coord": complex(ex, ey)},
+                            "cent": {"tag": ctag, "coord": complex(cx, cy)},
+                            "arc_angle": arc_angle,
+                            "line_angle": None,
+                        }
+                    }
+                )
+
+        else:
+            if len(dlines) > 0:
+                for iline in dlines:
+                    p = gmsh_pyleecan._find_points_from_line(d, iline)
+                    if p[0] == btag and p[1] == etag:
+                        ltag = iline
+                        break
+                    elif p[0] == etag and p[1] == btag:
+                        ltag = -iline
+                        break
+                    else:
+                        pass
+                if ltag is None:
+                    ltag = gmodel.occ.addLine(btag, etag, tag=-1)
+                    if n_elements > 0:
+                        gmodel.occ.synchronize()
+                        gmodel.mesh.setTransfiniteCurve(
+                            ltag, n_elements + 1, "Progression"
+                        )
+            else:
+                ltag = gmodel.occ.addLine(btag, etag, tag=-1)
+                if n_elements > 0:
+                    gmodel.occ.synchronize()
+                    gmodel.mesh.setTransfiniteCurve(ltag, n_elements + 1, "Progression")
+
+            # To avoid fill the dictionary with repeated lines
+            repeated = False
+            for lvalues in d[idx].values():
+                if type(lvalues) is not dict:
+                    continue
+                else:
+                    if lvalues["tag"] == ltag:
+                        repeated = True
+
+            if not repeated:
+                nline = len(d[idx]) - 2
+                line_angle = 0.5 * (
+                    cmath.phase(complex(ex, ey)) + cmath.phase(complex(bx, by))
+                )
+                d[idx].update(
+                    {
+                        nline: {
+                            "tag": ltag,
+                            "label": line_label,
+                            "n_elements": n_elements,
+                            "bc_name": bc,
+                            "begin": {"tag": btag, "coord": complex(bx, by)},
+                            "end": {"tag": etag, "coord": complex(ex, ey)},
+                            "arc_angle": None,
+                            "line_angle": line_angle,
+                        }
+                    }
+                )
+
+        return None
+
+    @staticmethod
+    def _find_lines_from_point(d: dict | None = None, ptag: int = -1) -> list:
+        """Find lines that have the given point tag.
+
+        Parameters
+        ----------
+        d : Dictionary
+            GMSH dictionary
+        ptag : int
+            point tag
+
+        Returns
+        -------
+        ltag : int
+            List of line tags
+        """
+        if d is None:
+            d = {}
+        lines = []
+        for s_data in d.values():
+            for lvalues in s_data.values():
+                if type(lvalues) is not dict:
+                    continue
+                for pvalues in lvalues.values():
+                    if type(pvalues) is not dict:
+                        continue
+                    if pvalues["tag"] == ptag:
+                        lines.append(lvalues["tag"])
+        return lines
+
+    @staticmethod
+    def _find_point_tag(
+        d: dict | None = None, p: complex = complex(0.0, 0.0)
+    ) -> tuple[int | None, float, float]:
+        """Find a point in the GMSH dictionary.
+
+        Parameters
+        ----------
+        d : Dictionary
+            GMSH dictionary
+        p : Complex
+            Point coordinates
+
+        Returns
+        -------
+        tag : int
+            Existing tag number or new one if it does not exist
+        real : float
+            Real coordinates of point
+        imag : float
+            Imaginary coordinates of point
+        """
+        if d is None:
+            d = {}
+        tol = 1e-6
+        for s_data in d.values():
+            for lvalues in s_data.values():
+                if type(lvalues) is not dict:
+                    continue
+                for pvalues in lvalues.values():
+                    if type(pvalues) is not dict:
+                        continue
+                    if pvalues["tag"] is not None:
+                        b = pvalues["coord"]
+                        if abs(p.real - b.real) < tol and abs(p.imag - b.imag) < tol:
+                            return pvalues["tag"], b.real, b.imag
+        return None, p.real, p.imag
+
+    @staticmethod
+    def _find_points_from_line(d: dict | None = None, ltag: int = -1) -> list:
+        """Find points tag from existing lines.
+
+        Parameters
+        ----------
+        d : Dictionary
+            GMSH dictionary
+        ltag : int
+            line tag
+
+        Returns
+        -------
+        coord : float
+            Coordinates of point if found
+        """
+        if d is None:
+            d = {}
+        btag = None
+        etag = None
+        ctag = None
+        for s_data in d.values():
+            for lvalues in s_data.values():
+                if type(lvalues) is not dict:
+                    continue
+                if lvalues["tag"] != ltag:
+                    continue
+                else:
+                    for pid, pvalues in lvalues.items():
+                        if type(pvalues) is not dict:
+                            continue
+                        if pid == "begin":
+                            btag = pvalues["tag"]
+                        elif pid == "end":
+                            etag = pvalues["tag"]
+                        elif pid == "cent":
+                            ctag = pvalues["tag"]
+                    break
+        return [btag, etag, ctag]

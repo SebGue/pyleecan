@@ -1,16 +1,14 @@
-# -*- coding: utf-8 -*-
 
-from os.path import join
-import sys
 import logging
-import mock
+import sys
+from os.path import join
+from unittest import mock
 
-from PySide6.QtGui import *
 from PySide6 import QtWidgets
 
 from pyleecan._core.io.load import load_matlib
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.definitions import DATA_DIR
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 
 matlib_path = join(DATA_DIR, "material")
 
@@ -20,12 +18,12 @@ mpl_logger.setLevel(logging.WARNING)
 # python -m pytest .\Tests\GUI\Dialog\DMachineSetup\test_SaveEmit.py
 
 
-class TestSaveEmit(object):
-    """Test that the save_needed behave like it should"""
+class TestSaveEmit:
+    """Test that the save_needed behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSaveEmit")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -34,11 +32,11 @@ class TestSaveEmit(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
             material_dict=material_dict,
@@ -46,9 +44,9 @@ class TestSaveEmit(object):
         )
 
     def test_save_emit(self):
-        """Check that the Widget allow send the save_needed signal"""
+        """Check that the Widget allow send the save_needed signal."""
         self.widget.save_needed()
-        assert self.widget.is_save_needed == True
+        assert self.widget.is_save_needed
 
         with mock.patch(
             "PySide6.QtWidgets.QMessageBox.question",

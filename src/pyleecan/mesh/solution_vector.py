@@ -22,11 +22,10 @@ class SolutionVector(Solution):
     Attributes
     ----------
     field : VectorField
-        Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example.
+        Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example
     """
 
     field: VectorField
-    """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example."""
 
     @staticmethod
     def build_solution_vector(
@@ -38,7 +37,7 @@ class SolutionVector(Solution):
         is_real: bool = True,
         type_element: str = "triangle",
     ) -> SolutionVector:
-        """Build a SolutionVector object
+        """Build a SolutionVector object.
 
         Parameters
         ----------
@@ -116,8 +115,6 @@ class SolutionVector(Solution):
 
         Parameters
         ----------
-        self : SolutionVector
-            an SolutionVector object
         *args : list
             Axes requested by the user, their units and values (optional)
 
@@ -135,11 +132,11 @@ class SolutionVector(Solution):
         axes = self.field.get_axes(*args)
 
         if "comp_x" in self.field.components:
-            comp = self.field.components["comp_x"]
+            pass
         elif "radial" in self.field.components:
-            comp = self.field.components["radial"]
+            pass
         else:
-            raise Exception(
+            raise ValueError(
                 "self.field.components shall have either comp_x or radial key"
             )
 
@@ -159,8 +156,6 @@ class SolutionVector(Solution):
 
         Parameters
         ----------
-        self : SolutionVector
-            an SolutionVector object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         is_squeeze : bool
@@ -222,8 +217,6 @@ class SolutionVector(Solution):
 
         Parameters
         ----------
-        self : SolutionVector
-            a SolutionVector object
         indice : list
             list of indices, if list is empty or None all indices are included
 

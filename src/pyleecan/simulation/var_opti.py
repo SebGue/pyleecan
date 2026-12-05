@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 
 class VarOpti(VarParam):
-    """Handle Optimization multisimulation by varying parameters
+    """Handle Optimization multisimulation by varying parameters.
 
     Attributes
     ----------
@@ -41,19 +41,14 @@ class VarOpti(VarParam):
     """Name of the multi-simulation in the messages and outputs"""
 
     objective_list: list[OptiObjective] = Field(default_factory=list)
-    """List containing OptiObjective objects"""
     constraint_list: list[OptiConstraint] = Field(default_factory=list)
-    """List containing OptiConstraint objects"""
     solver: OptiSolver | None = None
-    """Object that solve an OptiProblem"""
 
     def check(self, *, simu: Simulation) -> None:
-        """Check VarOpti parameters validity
+        """Check VarOpti parameters validity.
 
         Parameters
         ----------
-        self : VarOpti
-            A VarOpti object
         simu : Simulation
             Simulation holding the object
         """
@@ -168,12 +163,10 @@ class VarOpti(VarParam):
         solver.check_optimization_input()
 
     def get_full_solver(self, *, simu: Simulation):
-        """Method to return a fully setted solver
+        """Method to return a fully setted solver.
 
         Parameters
         ----------
-        self : VarOpti
-            A VarOpti object
         simu : Simulation
             Simulation holding the object
 
@@ -207,12 +200,10 @@ class VarOpti(VarParam):
         return solver
 
     def run(self, *, simu: Simulation, xoutput: XOutput):
-        """Run method for VarOpti to solve the problem
+        """Run method for VarOpti to solve the problem.
 
         Parameters
         ----------
-        self : VarOpti
-            A VarOpti object
         simu : Simulation
             Simulation holding the object
         xoutput : XOutput

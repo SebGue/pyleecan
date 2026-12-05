@@ -23,30 +23,30 @@ if TYPE_CHECKING:
 
 
 class OutElec(PyleecanModel):
-    """Gather the electric module outputs
+    """Gather the electric module outputs.
 
     Attributes
     ----------
     axes_dict : {Data} or None, default None
         Dict containing axes data used for Electrical
-    Is : DataND or None, unit A, default None
-        Stator currents DataTime object
-    Ir : DataND or None, unit A, default None
-        Rotor currents as a function of time (each column correspond to one phase)
+    Is : DataND or None, default None
+        Stator currents DataTime object [A]
+    Ir : DataND or None, default None
+        Rotor currents as a function of time (each column correspond to one phase) [A]
     logger_name : str, default "pyleecan.Electrical"
         Name of the logger to use
-    Pj_losses : float or None, unit W, default None
-        Electrical Joule losses
-    Us : DataND or None, unit V, default None
-        Stator voltage as a function of time (each column correspond to one phase)
+    Pj_losses : float or None, default None
+        Electrical Joule losses [W]
+    Us : DataND or None, default None
+        Stator voltage as a function of time (each column correspond to one phase) [V]
     internal : OutInternal or None, default None
         OutInternal object containg outputs related to a specific model
     OP : OP or None, default None
         Operating Point
-    Pem_av : float or None, unit W, default None
-        Average Electromagnetic power
-    Tem_av : float or None, unit N.m, default None
-        Average Electromagnetic torque
+    Pem_av : float or None, default None
+        Average Electromagnetic power [W]
+    Tem_av : float or None, default None
+        Average Electromagnetic torque [N.m]
     phase_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
     current_dir : int or None, default None, minimum -1, maximum 1
@@ -55,68 +55,47 @@ class OutElec(PyleecanModel):
         Object to generate PWM signal
     eec : EEC or None, default None
         Electric Equivalent Circuit used for OP resolution
-    P_out : float or None, unit W, default None
-        Output power
-    Jrms : float or None, unit A/m2, default None, minimum 0
-        RMS current density in slots
-    P_in : float or None, unit W, default None
-        Input power
-    Arms : float or None, unit A/m, default None
-        RMS linear current density along airgap
-    Erms : float or None, unit V, default None
-        RMS back-emf
+    P_out : float or None, default None
+        Output power [W]
+    Jrms : float or None, default None, minimum 0
+        RMS current density in slots [A/m2]
+    P_in : float or None, default None
+        Input power [W]
+    Arms : float or None, default None
+        RMS linear current density along airgap [A/m]
+    Erms : float or None, default None
+        RMS back-emf [V]
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Electrical"""
-    Is: DataND | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Stator currents DataTime object"""
-    Ir: DataND | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Rotor currents as a function of time (each column correspond to one phase)"""
+    Is: DataND | None = None
+    Ir: DataND | None = None
     logger_name: str = "pyleecan.Electrical"
-    """Name of the logger to use"""
-    Pj_losses: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Electrical Joule losses"""
-    Us: DataND | None = Field(default=None, json_schema_extra={"unit": "V"})
-    """Stator voltage as a function of time (each column correspond to one phase)"""
+    Pj_losses: float | None = None
+    Us: DataND | None = None
     internal: OutInternal | None = None
-    """OutInternal object containg outputs related to a specific model"""
     OP: _field_type_OP | None = None
-    """Operating Point"""
-    Pem_av: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Average Electromagnetic power"""
-    Tem_av: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Average Electromagnetic torque"""
+    Pem_av: float | None = None
+    Tem_av: float | None = None
     phase_dir: int | None = Field(default=None, ge=-1, le=1)
-    """Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
     current_dir: int | None = Field(default=None, ge=-1, le=1)
-    """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     PWM: ImportGenPWM | None = None
-    """Object to generate PWM signal"""
     eec: EEC | None = None
-    """Electric Equivalent Circuit used for OP resolution"""
-    P_out: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Output power"""
-    Jrms: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "A/m2"})
-    """RMS current density in slots"""
-    P_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Input power"""
-    Arms: float | None = Field(default=None, json_schema_extra={"unit": "A/m"})
-    """RMS linear current density along airgap"""
-    Erms: float | None = Field(default=None, json_schema_extra={"unit": "V"})
-    """RMS back-emf"""
+    P_out: float | None = None
+    Jrms: float | None = Field(default=None, ge=0)
+    P_in: float | None = None
+    Arms: float | None = None
+    Erms: float | None = None
 
     def comp_PWM_theoretical_frequencies(
         self, freq_max: float = 50e3
     ) -> tuple[np.ndarray, list[tuple[int, int]]]:
         """Theoretical frequencies of a continuous PWM (SPWM, SVPWM): the fundamental, and the sidebands
         n * fswi + k * felec around each multiple n of the switching frequency (k odd and not a multiple of 3 for
-        n even, k even for n odd)
+        n even, k even for n odd).
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         freq_max : float
             Maximum frequency [Hz]
 
@@ -168,12 +147,10 @@ class OutElec(PyleecanModel):
         is_freq: bool | None = None,
         output: Output | None = None,
     ) -> DataND:
-        """Generic getter to return voltage/current as DataND object
+        """Generic getter to return voltage/current as DataND object.
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         data_dict: dict
             Requested quantity (name, unit, symbol 'U_s' / 'I_s', lam_label, Ad, Aq)
         Time : Data
@@ -196,7 +173,7 @@ class OutElec(PyleecanModel):
         """
 
         if is_fund_only and is_harm_only:
-            raise Exception("is_fund_only and is_harm_only cannot be both True")
+            raise ValueError("is_fund_only and is_harm_only cannot be both True")
 
         # Get object from OutElec
         quantity = data_dict["symbol"].replace("_", "")
@@ -220,6 +197,7 @@ class OutElec(PyleecanModel):
             phase_label = "phase_" + data_dict["lam_label"]
             Phase = axes_dict[phase_label].model_copy(deep=True)
 
+            is_aper = False  # Anti-periodic time axis
             if is_freq:
                 N = 1
                 Freqs = Data1D(
@@ -235,7 +213,6 @@ class OutElec(PyleecanModel):
             else:
                 N = Time.get_length(is_smallestperiod=True)
                 Time_bis = Time.model_copy(deep=True)
-                is_aper = False
                 if "antiperiod" in Time_bis.symmetries:
                     is_aper = True
                     Time_bis.symmetries["period"] = Time_bis.symmetries.pop(
@@ -382,12 +359,10 @@ class OutElec(PyleecanModel):
         *,
         output: Output,
     ) -> DataND:
-        """Return the stator current DataND object
+        """Return the stator current DataND object.
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         Time : Data
             Time axis
         is_dqh : bool
@@ -437,12 +412,10 @@ class OutElec(PyleecanModel):
         return Is
 
     def get_Jrms(self, output: Output | None = None) -> float:
-        """Return the stator current density rms value
+        """Return the stator current density rms value.
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         output : Output, optional
             Output of the simulation holding the object
 
@@ -469,19 +442,17 @@ class OutElec(PyleecanModel):
 
             Idq_dict = OP.get_Id_Iq()
 
-            self.Jrms = np.sqrt(Idq_dict["Id"] ** 2 + Idq_dict["Iq"] ** 2) / (
-                Swire * Npcp
-            )
+            Jrms = np.sqrt(Idq_dict["Id"] ** 2 + Idq_dict["Iq"] ** 2) / (Swire * Npcp)
+            self.Jrms = Jrms
+            return Jrms
 
         return self.Jrms
 
     def get_Nr(self, Time: Data | None = None) -> np.ndarray:
-        """Create speed in function of time vector Nr
+        """Create speed in function of time vector Nr.
 
         Parameters
         ----------
-        self : OutElec
-            An OutElec object
         Time : Data
             a time axis (SciDataTool Data object)
 
@@ -495,11 +466,13 @@ class OutElec(PyleecanModel):
             if self.axes_dict is not None and "time" in self.axes_dict:
                 Time = self.axes_dict["time"]
             else:
-                raise Exception('You must define "time" property before calling get_Nr')
+                raise FieldMissingError(
+                    'You must define "time" property before calling get_Nr'
+                )
 
         N0 = None if self.OP is None else self.OP.get_N0()
         if N0 is None:
-            raise Exception('You must define "N0" before calling get_Nr')
+            raise FieldMissingError('You must define "N0" before calling get_Nr')
 
         # Same speed for every timestep
         Nr = N0 * np.ones(Time.get_length(is_smallestperiod=True))
@@ -516,12 +489,10 @@ class OutElec(PyleecanModel):
         *,
         output: Output,
     ) -> DataND:
-        """Return the fundamental stator voltage as DataND object
+        """Return the fundamental stator voltage as DataND object.
 
         Parameters
         ----------
-        self : OutElec
-            an OutElec object
         Time : Data
             Time axis
         is_dqh : bool
@@ -571,12 +542,10 @@ class OutElec(PyleecanModel):
         return Us
 
     def store(self, out_dict: dict, *, output: Output) -> None:
-        """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object
+        """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object.
 
         Parameters
         ----------
-        self : OutElec
-            the OutElec object to update
         out_dict : dict
             Dict containing all electrical quantities that have been calculated in EEC
         output : Output

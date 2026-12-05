@@ -7,10 +7,10 @@ from pyleecan.gui import gui_option
 
 
 class WWSlotOut(QGroupBox):
-    """Setup of QGroupBox for output for Winding Slot"""
+    """Setup of QGroupBox for output for Winding Slot."""
 
     def __init__(self, parent=None):
-        """Initialize the widget"""
+        """Initialize the widget."""
 
         QGroupBox.__init__(self, parent)
         # Set main widget
@@ -47,13 +47,7 @@ class WWSlotOut(QGroupBox):
         # self.main_layout.addWidget(self)
 
     def comp_output(self):
-        """Update the Output with the computed values
-
-        Parameters
-        ----------
-        self : WWSlotOut
-            A WWSlotOut object
-        """
+        """Update the Output with the computed values."""
 
         # Page of the slot: the first parent with a lamination
         parent: Any = self.parent()
@@ -98,7 +92,7 @@ class WWSlotOut(QGroupBox):
             parent.check(lam)
             if parent.check(lam) is None:
                 check = True
-        except:
+        except Exception:
             check = False
         if check:
             # Compute all the needed output as string
@@ -106,7 +100,7 @@ class WWSlotOut(QGroupBox):
                 gui_option.unit.get_m2(lam.slot.comp_surface_active(lam=lam)), ".4g"
             )
             tot_surf = format(gui_option.unit.get_m2(lam.slot.comp_surface(lam=lam)), ".4g")
-            op_angle = "%.4g" % lam.slot.comp_angle_opening(lam=lam)
+            op_angle = format(lam.slot.comp_angle_opening(lam=lam), ".4g")
             slot_height = format(gui_option.unit.get_m(lam.slot.comp_height(lam=lam)), ".4g")
             yoke_height = format(gui_option.unit.get_m(lam.comp_height_yoke()), ".4g")
 

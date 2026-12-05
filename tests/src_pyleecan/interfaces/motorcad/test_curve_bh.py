@@ -1,9 +1,8 @@
 import pytest
 
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-
 
 material_l = list()
 
@@ -289,10 +288,10 @@ material_l.append(
 )
 
 
-class TestComplexRulecurve_B_H(object):
+class TestComplexRulecurve_B_H:
     @pytest.mark.parametrize("test_dict", material_l)
     def test_curve_B_H(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]
@@ -329,14 +328,14 @@ class TestComplexRulecurve_B_H(object):
         tab_curve_expected = curve_B_H
 
         # if file_mot haven't curve B(H), class of mag isn't change and value doesn't exist
-        if curve_B_H == None:
-            if isinstance(machine.stator.mat_type.mag.BH_curve, ImportMatrixVal):
-                raise Exception("BH_curve.value should not be defined")
-            try:
-                tab_curve = machine.stator.mat_type.mag.BH_curve.value
-                raise Exception("BH_curve.value should not be defined")
-            except:
-                pass
+        if curve_B_H is None:
+            assert not isinstance(
+                machine.stator.mat_type.mag.BH_curve, ImportMatrixVal
+            ), "BH_curve.value should not be defined"
+            # The exception raised here was caught by a catch-all: the check never failed
+            assert not hasattr(machine.stator.mat_type.mag.BH_curve, "value"), (
+                "BH_curve.value should not be defined"
+            )
 
         else:
             msg = f"{machine.stator.mat_type.mag.BH_curve.__class__.__name__} exepected {ImportMatrixVal}"

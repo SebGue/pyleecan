@@ -1,4 +1,5 @@
 import pytest
+
 from pyleecan import load_machine
 from pyleecan.slot.slot_ud2 import SlotUD2
 
@@ -6,8 +7,8 @@ from pyleecan.slot.slot_ud2 import SlotUD2
 DELTA = 1e-6
 
 
-class TestSlotUD_meth(object):
-    """pytest for SlotUD methods"""
+class TestSlotUD_meth:
+    """Pytest for SlotUD methods."""
 
     def setup_method(self):
         self.Prius_Dxf = load_machine("Toyota_Prius_DXF")
@@ -16,7 +17,7 @@ class TestSlotUD_meth(object):
         self.slot = self.Prius.stator.slot
 
     def test_get_surface_X(self):
-        """Check that the get_surface_X works when stator = false"""
+        """Check that the get_surface_X works when stator = false."""
 
         # 7 lines, one before active, one after
         assert len(self.slot_dxf.line_list) == 7
@@ -57,7 +58,7 @@ class TestSlotUD_meth(object):
         )
 
     def test_to_UD2(self):
-        """Check that the slot can be converted to UD2"""
+        """Check that the slot can be converted to UD2."""
         slot_2 = self.slot_dxf.convert_to_SlotUD2(lam=self.Prius_Dxf.stator)
         assert isinstance(slot_2, SlotUD2)
         assert len(slot_2.line_list) == 7

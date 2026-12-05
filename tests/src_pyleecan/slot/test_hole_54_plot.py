@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
 
 
 from os.path import join
+
 import matplotlib.pyplot as plt
 from numpy import pi
 
@@ -10,11 +10,11 @@ from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.slot.hole_m54 import HoleM54
 
 
-class Test_Hole_54_plot(object):
-    """pytest for Lamination with Hole plot"""
+class Test_Hole_54_plot:
+    """Pytest for Lamination with Hole plot."""
 
     def test_Lam_Hole_54_plot(self, tmp_path):
-        """Test machine plot hole 54"""
+        """Test machine plot hole 54."""
 
         plt.close("all")
         test_obj = MachineIPMSM()

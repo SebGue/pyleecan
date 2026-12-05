@@ -1,12 +1,9 @@
-# -*- coding: utf-8 -*-
 import pytest
 
-
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot_w61 import SlotW61
-from pyleecan.slot.slot import Slot
 from pyleecan._core.errors import S61_InnerCheckError, S61_WindError, S61_WindWError
-
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w61 import SlotW61
 
 # For AlmostEqual
 DELTA = 1e-5
@@ -64,12 +61,12 @@ slotW61_test.append(
 )
 
 
-class Test_SlotW61_meth(object):
-    """pytest for SlotW61 methods"""
+class Test_SlotW61_meth:
+    """Pytest for SlotW61 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -84,7 +81,7 @@ class Test_SlotW61_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -95,7 +92,7 @@ class Test_SlotW61_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -110,7 +107,7 @@ class Test_SlotW61_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
 
@@ -124,7 +121,7 @@ class Test_SlotW61_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
@@ -135,7 +132,7 @@ class Test_SlotW61_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_build_geometry_active_is_stator_true(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2, lam=test_obj)
         a = result
@@ -143,26 +140,26 @@ class Test_SlotW61_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_build_geometry_active_error(self, test_dict):
-        """Check that the ERROR is raised"""
+        """Check that the ERROR is raised."""
 
         test_obj = test_dict["test_obj"]
 
-        with pytest.raises(S61_WindError) as context:
+        with pytest.raises(S61_WindError):
             test_obj.slot.build_geometry_active(Nrad=0, Ntan=0, lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_check_Inner_error(self, test_dict):
-        """Check that the ERROR is raised"""
+        """Check that the ERROR is raised."""
 
         test_obj = test_dict["test_obj"].model_copy(deep=True)
 
         test_obj.is_internal = False
-        with pytest.raises(S61_InnerCheckError) as context:
+        with pytest.raises(S61_InnerCheckError):
             test_obj.slot.check(lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_get_surfaces(self, test_dict):
-        """Checks that the surfaces are correct"""
+        """Checks that the surfaces are correct."""
         test_obj = test_dict["test_obj"]
         Sact = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2, lam=test_obj)
         Sfull = test_obj.slot.get_surface(lam=test_obj)
@@ -179,13 +176,13 @@ class Test_SlotW61_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW61_test)
     def test_check_Wind_error(self, test_dict):
-        """Check that the ERROR is raised"""
+        """Check that the ERROR is raised."""
 
         test_obj = test_dict["test_obj"].model_copy(deep=True)
 
         test_obj.slot.W3 = 50
         test_obj.is_internal = True
-        with pytest.raises(S61_WindWError) as context:
+        with pytest.raises(S61_WindWError):
             test_obj.slot.check(lam=test_obj)
 
 

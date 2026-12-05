@@ -8,7 +8,6 @@ from numpy import array, linspace, pi, zeros
 from pyleecan import load_machine
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.frame import Frame
-from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_multi import LamSlotMulti
@@ -16,10 +15,12 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_ud import MachineUD
-from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.machine.shaft import Shaft
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w11 import SlotW11
@@ -29,7 +30,6 @@ from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.machine.winding_ud import WindingUD
 
 try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
@@ -38,18 +38,18 @@ except ImportError as error:
 
 import numpy as np
 
+from pyleecan._core.io.load import load
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
 from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.optimization.opti_problem import OptiProblem
 from pyleecan.output.output import Output
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan._core.io.load import load
 from tests.data.windings import wind_mat
 
 # Gather results in the same folder
@@ -66,7 +66,7 @@ on Pyleecan open-source object-oriented software"
 @pytest.mark.femm
 def test_FEMM_sym(tmp_path):
     """Figure 9: Check that the FEMM can handle symmetry
-    From pyleecan/Tests/Validation/Simulation/test_EM_SCIM_NL_006.py
+    From pyleecan/Tests/Validation/Simulation/test_EM_SCIM_NL_006.py.
     """
     SCIM_006 = load_machine("SCIM_006")
     simu = Simu1(name="test_ICEM_2020", machine=SCIM_006)
@@ -94,7 +94,7 @@ def test_FEMM_sym(tmp_path):
     )
     # Stop after magnetic computation
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Run simulation
     out = Output(simu=simu)
     simu.run(output=out)
@@ -113,7 +113,7 @@ def test_FEMM_sym(tmp_path):
 @pytest.mark.gmsh
 def test_gmsh_mesh_dict(tmp_path):
     """Figure 10: Generate a 3D mesh with Gmsh by setting the
-    number of element on each lines
+    number of element on each lines.
     """
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import gen_3D_mesh (gmsh package missing)")
@@ -174,7 +174,7 @@ def test_gmsh_mesh_dict(tmp_path):
 def test_SlotMulti_sym(tmp_path):
     """Figure 11: Genera
     te a 3D mesh with GMSH for a lamination
-    with several slot types and notches
+    with several slot types and notches.
     """
 
     if isinstance(gmsh_pyleecan, ImportError):
@@ -195,7 +195,7 @@ def test_SlotMulti_sym(tmp_path):
 
     # Reference slot are duplicated to get 4 of each in alternance
     slot_list = list()
-    for ii in range(Zs // 2):
+    for _ in range(Zs // 2):
         slot_list.append(SlotW10.from_object(Slot1))
         slot_list.append(SlotW22.from_object(Slot2))
     rotor.slot_list = slot_list
@@ -228,7 +228,7 @@ def test_SlotMulti_sym(tmp_path):
 
 
 def test_MachineUD(tmp_path):
-    """Figure 12: Check that you can plot a machine with 4 laminations"""
+    """Figure 12: Check that you can plot a machine with 4 laminations."""
     machine = MachineUD()
     machine.name = "Machine with 4 laminations"
 
@@ -285,7 +285,7 @@ def test_MachineUD(tmp_path):
 
 
 def test_SlotMulti_rotor(tmp_path):
-    """Figure 13: Check that you can plot a LamSlotMulti rotor (two slots kind + notches)"""
+    """Figure 13: Check that you can plot a LamSlotMulti rotor (two slots kind + notches)."""
     plt.close("all")
     # Lamination main dimensions definition
     rotor = LamSlotMulti(Rint=0.2, Rext=0.7, is_internal=True, is_stator=False)
@@ -298,7 +298,7 @@ def test_SlotMulti_rotor(tmp_path):
 
     # Reference slot are duplicated to get 5 of each in alternance
     slot_list = list()
-    for ii in range(5):
+    for _ in range(5):
         slot_list.append(SlotW10.from_object(Slot1))
         slot_list.append(SlotW22.from_object(Slot2))
 
@@ -323,7 +323,7 @@ def test_SlotMulti_rotor(tmp_path):
 
 
 def test_SlotMulti_stator(tmp_path):
-    """Figure 13: Check that you can plot a LamSlotMulti stator (two slots kind + notches)"""
+    """Figure 13: Check that you can plot a LamSlotMulti stator (two slots kind + notches)."""
     plt.close("all")
     # Lamination main dimensions definition
     stator = LamSlotMulti(Rint=0.2, Rext=0.7, is_internal=False, is_stator=True)
@@ -336,7 +336,7 @@ def test_SlotMulti_stator(tmp_path):
 
     # Reference slot are duplicated to get 5 of each in alternance
     slot_list = list()
-    for ii in range(5):
+    for _ in range(5):
         slot_list.append(SlotW10.from_object(Slot1))
         slot_list.append(SlotW22.from_object(Slot2))
 
@@ -361,7 +361,7 @@ def test_SlotMulti_stator(tmp_path):
 
 
 def test_SlotUD(tmp_path):
-    """Figure 14: User Defined slot "snowflake" """
+    """Figure 14: User Defined slot "snowflake". """
 
     plt.close("all")
     # Enfore first point on rotor bore
@@ -417,7 +417,7 @@ def test_SlotUD(tmp_path):
 
 def test_WindingUD(tmp_path):
     """Figure 16: User-defined Winding
-    From pyleecan/tests/slot/test_slot_12_plot.py
+    From pyleecan/tests/slot/test_slot_12_plot.py.
     """
     plt.close("all")
     machine = MachineDFIM()
@@ -462,7 +462,7 @@ def test_WindingUD(tmp_path):
 
 
 def test_WindingUD_layer(tmp_path):
-    """Figure 17: User-defined Winding with uneven winding layer"""
+    """Figure 17: User-defined Winding with uneven winding layer."""
     plt.close("all")
     # Rotor definition
     rotor = LamSlotWind(
@@ -501,7 +501,7 @@ def test_WindingUD_layer(tmp_path):
 
 def test_BoreFlower(tmp_path, is_show_fig=False):
     """Figure 18: LamHole with uneven bore shape
-    From pyleecan/tests/slot/test_hole_50_plot.py
+    From pyleecan/tests/slot/test_hole_50_plot.py.
     """
     # Rotor definition
     rotor = LamHole(is_internal=True, Rint=0.021, Rext=0.075, is_stator=False, L1=0.7)
@@ -547,7 +547,7 @@ def test_BoreFlower(tmp_path, is_show_fig=False):
 @pytest.mark.femm
 @pytest.mark.slow
 def test_ecc_FEMM(tmp_path):
-    """Figure 19: transfrom_list in FEMM for eccentricities"""
+    """Figure 19: transfrom_list in FEMM for eccentricities."""
     SPMSM_015 = load_machine("SPMSM_015")
     simu = Simu1(name="test_ICEM_2020_ecc", machine=SPMSM_015)
     simu.machine.name = "fig_19_Transform_list"
@@ -581,7 +581,7 @@ def test_ecc_FEMM(tmp_path):
         is_fast_draw=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     # Set two transformations
     # First rotate 3rd Magnet
@@ -620,7 +620,7 @@ def test_Optimization_problem(tmp_path):
     Figure20: Individuals in the fitness space
     Figure21: Pareto Front in the fitness space
     Figure22: Topology to maximize first torque harmonic
-    Figure22: Topology to minimize second torque harmonic
+    Figure22: Topology to minimize second torque harmonic.
 
     WARNING: The computation takes 6 hours on a single 3GHz CPU core.
     The algorithm uses randomization at different steps so
@@ -703,7 +703,7 @@ def test_Optimization_problem(tmp_path):
         is_periodicity_a=True,
     )
 
-    simu.struct = None
+    simu.mech = None
 
     # Default Output
     output = Output(simu=simu)
@@ -817,13 +817,9 @@ def test_Optimization_problem(tmp_path):
     simu2 = res.get_simu(idx_2)
 
     # Rename machine to modify the title
-    name1 = "Machine that maximizes the average torque ({:.3f} Nm)".format(
-        abs(Tem_av[idx_1])
-    )
+    name1 = f"Machine that maximizes the average torque ({abs(Tem_av[idx_1]):.3f} Nm)"
     simu1.machine.name = name1
-    name2 = "Machine that minimizes the torque ripple ({:.4f}Nm)".format(
-        abs(Tem_rip_pp[idx_2])
-    )
+    name2 = f"Machine that minimizes the torque ripple ({abs(Tem_rip_pp[idx_2]):.4f}Nm)"
     simu2.machine.name = name2
 
     # plot the machine

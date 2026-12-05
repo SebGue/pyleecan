@@ -5,7 +5,8 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import InputError
+from pyleecan._core.errors import FieldMissingError, InputError
+from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.scidatatool.data_1d import Data1D
@@ -32,14 +33,14 @@ PHASE_DIR_REF = -1
 
 
 class Input(PyleecanModel):
-    """Starting data of the simulation
+    """Starting data of the simulation.
 
     Attributes
     ----------
-    time : ImportMatrix or None, unit s, default None
-        Electrical time vector (no symmetry) to import
-    angle : ImportMatrix or None, unit rad, default None
-        Electrical position vector (no symmetry) to import
+    time : ImportMatrix or None, default None
+        Electrical time vector (no symmetry) to import [s]
+    angle : ImportMatrix or None, default None
+        Electrical position vector (no symmetry) to import [rad]
     Nt_tot : int, default 2048, minimum 1
         Time discretization
     Nrev : float or None, default None, minimum 0
@@ -52,39 +53,22 @@ class Input(PyleecanModel):
         To enforce final time
     """
 
-    time: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "s"})
-    """Electrical time vector (no symmetry) to import"""
-    angle: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Electrical position vector (no symmetry) to import"""
+    time: ImportMatrix | None = None
+    angle: ImportMatrix | None = None
     Nt_tot: int = Field(default=2048, ge=1)
-    """Time discretization"""
     Nrev: float | None = Field(default=None, ge=0)
-    """Number of rotor revolution (to compute the final time)"""
     Na_tot: int = Field(default=2048, ge=1)
-    """Angular discretization"""
     OP: _field_type_OP | None = None
-    """Operating Point"""
     t_final: float | None = None
-    """To enforce final time"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def angle_rotor_initial(self) -> Any: ...
-        @angle_rotor_initial.setter
-        def angle_rotor_initial(self, value: Any) -> None: ...
-
-        @property
-        def current_dir(self) -> Any: ...
-        @current_dir.setter
-        def current_dir(self, value: Any) -> None: ...
-
-        @property
-        def rot_dir(self) -> Any: ...
-        @rot_dir.setter
-        def rot_dir(self, value: Any) -> None: ...
+        angle_rotor_initial: Any = Field(init=False)
+        current_dir: Any = Field(init=False)
+        rot_dir: Any = Field(init=False)
 
         def gen_input(self, *args: Any, **kwargs: Any) -> None: ...
 
@@ -104,12 +88,10 @@ class Input(PyleecanModel):
         output: Output | None = None,
     ) -> dict[str, Data]:
         """Compute simulation axes such as time / angle / phase axes, with or without periodicities
-        and including normalizations
+        and including normalizations.
 
         Parameters
         ----------
-        self : Input
-            an Input object
         machine : Machine
             a Machine object
         axes_list: list
@@ -142,12 +124,12 @@ class Input(PyleecanModel):
 
         """
         if len(axes_list) == 0:
-            raise Exception("axes_list should not be empty")
+            raise ValueError("axes_list should not be empty")
 
         if (axes_list is None or len(axes_list) == 0) and (
             axes_dict_in is None or len(axes_dict_in) == 0
         ):
-            raise Exception(
+            raise ValueError(
                 "Cannot calculate axes if both axes list and axes dict are None"
             )
 
@@ -156,7 +138,7 @@ class Input(PyleecanModel):
             if hasattr(simu, "machine") and simu.machine is not None:
                 machine = simu.machine
             else:
-                raise Exception("Cannot calculate axes if simu.machine is None")
+                raise FieldMissingError("Cannot calculate axes if simu.machine is None")
 
         # Get machine pole pair number
         p = machine.get_pole_pair_number()
@@ -230,7 +212,11 @@ class Input(PyleecanModel):
             # Airgap radius
             try:
                 Rag = machine.comp_Rgap_mec()
-            except Exception:  # Case where rotor is not defined yet (Rag is only used for angle axis normalization)
+            except Exception:  # noqa: BLE001 (machine incomplete: angle axis normalized with Rag = 1; Case where rotor is not defined yet (Rag is only used for angle axis normalization))
+                get_logger(self).debug(
+                    "Machine incomplete: angle axis normalized with Rag = 1",
+                    exc_info=True,
+                )
                 Rag = 1
 
             # Check if Angle is already in input dict of axes
@@ -285,12 +271,10 @@ class Input(PyleecanModel):
         is_antiper_a: bool | None = None,
         Angle_in: Data | None = None,
     ) -> Data:
-        """Compute angle axis with or without periodicities and including normalizations
+        """Compute angle axis with or without periodicities and including normalizations.
 
         Parameters
         ----------
-        self : Input
-            an Input object
         p : int
             Machine pole pair number
         Rag: float
@@ -367,12 +351,10 @@ class Input(PyleecanModel):
         is_apera=None,
         Phase_in: Data | None = None,
     ) -> Data | None:
-        """Compute phase axes for given lamination
+        """Compute phase axes for given lamination.
 
         Parameters
         ----------
-        self : Input
-            an Input object
         lamination: Lamination
             a Lamination object
         per_a : int
@@ -451,12 +433,10 @@ class Input(PyleecanModel):
         is_antiper_t: bool | None = None,
         Time_in: Data | None = None,
     ) -> Data:
-        """Compute time axis, with or without periodicities and including normalizations
+        """Compute time axis, with or without periodicities and including normalizations.
 
         Parameters
         ----------
-        self : Input
-            an Input object
         p: int
             Number of pole pairs
         per_t : int
@@ -485,6 +465,9 @@ class Input(PyleecanModel):
             "elec_order": NormRef(ref=f_elec),
             "mech_order": NormRef(ref=N0 / 60),
             "angle_elec": NormRef(ref=self.current_dir / (2 * np.pi * f_elec)),
+            "angle_elec_deg": NormRef(
+                ref=self.current_dir * np.pi / 180 / (2 * np.pi * f_elec)
+            ),
             "angle_rotor": NormAffine(
                 slope=self.rot_dir * N0 * 360 / 60, offset=A0 * 180 / np.pi
             ),

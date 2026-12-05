@@ -1,9 +1,8 @@
+from matplotlib.backends.backend_qtagg import NavigationToolbar2QT
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
-
-from matplotlib.backends.backend_qtagg import NavigationToolbar2QT
 
 """
 class NavigationToolbar(NavigationToolbar2QT):
@@ -14,23 +13,23 @@ class NavigationToolbar(NavigationToolbar2QT):
 
 
 class MPLWidget(QWidget):
-    """Matplotlib figure with its toolbar"""
+    """Matplotlib figure with its toolbar."""
 
     def __init__(self, *args, is_toolbar=True, is_horizontal=True, **kwargs):
         QWidget.__init__(self, *args, **kwargs)
         self.setupUi(is_toolbar=is_toolbar, is_horizontal=is_horizontal)
 
     def draw(self):
-        """Draw the canvas"""
+        """Draw the canvas."""
         self.canvas.draw()
 
     def get_figure(self):
-        """Figure of the canvas"""
+        """Figure of the canvas."""
         fig = self.canvas.fig
         return fig
 
     def setupUi(self, is_toolbar=True, is_horizontal=False):
-        """Setup of the canvas and of its toolbar"""
+        """Setup of the canvas and of its toolbar."""
         # toolbar; only use 'vertical' with coordinates 'False' due to size issue
         coords = False
         orient = Qt.Orientation.Vertical

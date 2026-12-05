@@ -1,14 +1,16 @@
-import pytest
 from os.path import join
-from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
 
 import matplotlib.pyplot as plt
+import pytest
 from numpy.testing import assert_array_almost_equal
+
+from pyleecan import load_machine
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+
+
 @pytest.mark.femm
 def test_FEMM_airgap_winding(tmp_path, show_fig=False):
     """Test to compute the Flux in FEMM with winding in the airgap and make sure that the simulation is running."""

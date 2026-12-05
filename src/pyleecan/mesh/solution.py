@@ -26,31 +26,23 @@ class Solution(PyleecanModel):
     """Fields whose None (files of v1) is their default"""
 
     type_element: str = "triangle"
-    """Type of element (Point, Segment2, Triangle3, etc.)"""
     label: str = ""
-    """Label to identify the solution"""
     dimension: int = Field(default=2, ge=1, le=3)
-    """Dimension of the physical problem"""
     unit: str = ""
-    """Unit of the solution"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def field(self) -> Any: ...
-        @field.setter
-        def field(self, value: Any) -> None: ...
+        field: Any = Field(init=False)
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def field(self) -> Any: ...
-        @field.setter
-        def field(self, value: Any) -> None: ...
+        field: Any = Field(init=False)
 
         def get_axes_list(self, *args: Any, **kwargs: Any) -> Any: ...
 

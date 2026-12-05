@@ -5,17 +5,16 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     ParentMissingError,
     PolarArcBuildGeometryError,
     VentilationPolarInstanceError,
 )
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.polar_arc import PolarArc
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole import Hole
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -26,7 +25,8 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -36,55 +36,21 @@ if TYPE_CHECKING:
 
 
 class VentilationPolar(Hole):
-    """Polar axial ventilation duct
+    """Polar axial ventilation duct.
 
     Attributes
     ----------
-    D0 : float, unit m, default 1, minimum 0
-        Height of the hole
-    H0 : float, unit m, default 1, minimum 0
-        Radius of the bottom of Hole
-    W1 : float, unit rad, default 1, minimum 0, maximum 6.29
-        Hole angular width
+    D0 : float, default 1, minimum 0
+        Height of the hole [m]
+    H0 : float, default 1, minimum 0
+        Radius of the bottom of Hole [m]
+    W1 : float, default 1, minimum 0, maximum 6.29
+        Hole angular width [rad]
     """
 
-    D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Height of the hole"""
-    H0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Radius of the bottom of Hole"""
-    W1: float = Field(default=1, ge=0, le=6.29, json_schema_extra={"unit": "rad"})
-    """Hole angular width"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Hole.
-
-        Parameters
-        ----------
-        self : VentilationPolar
-            A VentilationPolar object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-        """
-
-        Z1 = (self.H0) * np.exp(1j * (self.Alpha0 - self.W1 / 2))
-        Z2 = (self.H0 + self.D0) * np.exp(1j * (self.Alpha0 - self.W1 / 2))
-        Z3 = (self.H0 + self.D0) * np.exp(1j * (self.Alpha0 + self.W1 / 2))
-        Z4 = (self.H0) * np.exp(1j * (self.Alpha0 + self.W1 / 2))
-        Zc = (self.H0 + (self.D0 / 2)) * np.exp(1j * self.Alpha0)
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Zc"] = Zc
-        return point_dict
+    D0: float = Field(default=1, ge=0)
+    H0: float = Field(default=1, ge=0)
+    W1: float = Field(default=1, ge=0, le=6.29)
 
     def build_geometry(
         self,
@@ -94,12 +60,10 @@ class VentilationPolar(Hole):
         *,
         lam: Lamination,
     ) -> list:
-        """Compute the curve needed to plot the ventilations
+        """Compute the curve needed to plot the ventilations.
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         alpha : float
             Angle for rotation (Default value = 0) [rad]
         delta : complex
@@ -116,6 +80,7 @@ class VentilationPolar(Hole):
             A list of PolarArc
 
         Raises
+        ------
         _______
         PolarArcBuildGeometryError
             The parameter 'sym' must be an integer > 0
@@ -155,12 +120,10 @@ class VentilationPolar(Hole):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Make sure that the ventilation parameters are correctly set
+        """Make sure that the ventilation parameters are correctly set.
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         lam : Lamination
             Lamination holding the hole
 
@@ -169,6 +132,7 @@ class VentilationPolar(Hole):
         None
 
         Raises
+        ------
         _______
         VentilationPolarInstanceError
             Zh must be a integer
@@ -188,12 +152,10 @@ class VentilationPolar(Hole):
 
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
-        ducts
+        ducts.
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         lam : Lamination
             Lamination holding the hole
 
@@ -212,12 +174,10 @@ class VentilationPolar(Hole):
         return (Rmin, Rmax)
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the surface of all the axial ventilation ducts
+        """Compute the surface of all the axial ventilation ducts.
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         lam : Lamination
             Lamination holding the hole
 
@@ -233,12 +193,7 @@ class VentilationPolar(Hole):
         return np.pi * ((self.H0 + self.D0) ** 2 - self.H0**2) / (2 * np.pi / self.W1)
 
     def get_center(self) -> list:
-        """Return a list of the center of the ventilations
-
-        Parameters
-        ----------
-        self : VentilationPolar
-            A VentilationPolar object
+        """Return a list of the center of the ventilations.
 
         Returns
         -------
@@ -247,15 +202,12 @@ class VentilationPolar(Hole):
 
         """
 
-        Zc_list = []
-
-        for ii in range(self.Zh):
-            Zc = self.H0 + (self.D0 / 2.0) * np.exp(1j * self.Alpha0) * np.exp(
-                1j * 2 * np.pi / self.Zh
-            )
-            Zc_list.append(Zc)
-
-        return Zc_list
+        # The middle of each duct, as build_geometry places them: radius H0 + D0 / 2, one every 2*pi/Zh
+        radius = self.H0 + self.D0 / 2.0
+        return [
+            radius * np.exp(1j * (self.Alpha0 + 2 * np.pi * ii / self.Zh))
+            for ii in range(self.Zh)
+        ]
 
     def plot_schematics(
         self,
@@ -271,12 +223,10 @@ class VentilationPolar(Hole):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -500,11 +450,9 @@ class VentilationPolar(Hole):
                 )
 
             # Zooming and cleaning
-            W = abs(point_dict["Z2"].imag) * 1.3
-            Rint = lam.Rint
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(-Rext / 10, Rext * 0.9)
             ax.set_xlim(Rext / 10, Rext)
             manager = plt.get_current_fig_manager()
@@ -521,5 +469,34 @@ class VentilationPolar(Hole):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Hole.
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+        """
+
+        Z1 = (self.H0) * np.exp(1j * (self.Alpha0 - self.W1 / 2))
+        Z2 = (self.H0 + self.D0) * np.exp(1j * (self.Alpha0 - self.W1 / 2))
+        Z3 = (self.H0 + self.D0) * np.exp(1j * (self.Alpha0 + self.W1 / 2))
+        Z4 = (self.H0) * np.exp(1j * (self.Alpha0 + self.W1 / 2))
+        Zc = (self.H0 + (self.D0 / 2)) * np.exp(1j * self.Alpha0)
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Zc"] = Zc
+        return point_dict

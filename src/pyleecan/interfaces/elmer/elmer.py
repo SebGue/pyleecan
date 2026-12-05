@@ -6,7 +6,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Elmer(PyleecanModel):
-    """Abstract parent class for all Elmer related convienence classes
+    """Abstract parent class for all Elmer related convienence classes.
 
     Attributes
     ----------
@@ -26,4 +26,3 @@ class Elmer(PyleecanModel):
     """Keyword closing a section"""
 
     logger_name: str = "Pyleecan.Elmer"
-    """Name of the logger to use"""

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from pydantic import Field
+
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 if TYPE_CHECKING:
@@ -9,38 +11,26 @@ if TYPE_CHECKING:
 
 
 class Rule(PyleecanModel):
-    """abstract class for rules
+    """Rule of conversion of a machine parameter (abstract).
 
     Attributes
     ----------
     unit_type : str, default "m"
-        unit
+        Unit
     """
 
     unit_type: str = "m"
-    """unit"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
-        @property
-        def fct_name(self) -> Any: ...
-        @fct_name.setter
-        def fct_name(self, value: Any) -> None: ...
-
-        @property
-        def file_name(self) -> Any: ...
-        @file_name.setter
-        def file_name(self, value: Any) -> None: ...
+        fct_name: Any = Field(init=False)
+        file_name: Any = Field(init=False)
 
     def get_name(self):
-        """Return the name of file or function
-
-        Parameters
-        ----------
-        self : Rule
-            A Rule object
+        """Return the name of file or function.
 
         Returns
         -------
@@ -53,12 +43,10 @@ class Rule(PyleecanModel):
             return self.file_name
 
     def get_other(self, other_dict: dict, other_path_list: list, other_unit_dict: dict):
-        """Select value in other_dict and change the value to be in SI
+        """Select value in other_dict and change the value to be in SI.
 
         Parameters
         ----------
-        self : Rule
-            A Rule object
         other_dict : dict
             dict with all other param
         other_path_list : list
@@ -77,22 +65,20 @@ class Rule(PyleecanModel):
             # selection correct value in other_dict
             for temp in other_path_list:
                 other_dict = other_dict[temp]
-        except AttributeError:
+        except AttributeError as error:
             raise ValueError(
                 f"Value equivalent at {other_path_list} isn't found in other_dict"
-            )
+            ) from error
 
         other_value = other_dict * unit
 
         return other_value  # return in SI
 
     def get_P(self, path_machine: str, machine: Machine):
-        """Select value in machine
+        """Select value in machine.
 
         Parameters
         ----------
-        self : Rule
-            A Rule object
         machine : Machine
             A obj machine
         path_machine : str
@@ -114,22 +100,20 @@ class Rule(PyleecanModel):
                 eval(path),
                 value_split[-1],
             )
-        except AttributeError:
+        except AttributeError as error:
             raise ValueError(
                 f"Value equivalent at {path_machine} isn't found in obj machine"
-            )
+            ) from error
 
         return P_value
 
     def set_other(
         self, other_dict: dict, P_value, other_unit_dict: dict, path_list: list
     ):
-        """Set P_value value in other_dict
+        """Set P_value value in other_dict.
 
         Parameters
         ----------
-        self : Rule
-            A Rule object
         other_dict : dict
             dict created from the file to be converted
         P_value : float
@@ -162,12 +146,10 @@ class Rule(PyleecanModel):
         return other_dict
 
     def set_P(self, machine: Machine, other_value, path: str):
-        """Set value in machine
+        """Set value in machine.
 
         Parameters
         ----------
-        self : Rule
-            A Rule object
         machine : Machine
             A pyleecan machine
         other_value : float

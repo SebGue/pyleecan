@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import meshio
 from pyleecan._core.errors import ElmerResultsVTUError
+from pyleecan._core.lazy_modules import meshio
 from pyleecan._core.logger_context import get_logger
 from pyleecan.interfaces.elmer.elmer import Elmer
 from pyleecan.mesh.mesh_solution import MeshSolution
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 
 
 class ElmerResultsVTU(Elmer):
-    """Class to get Elmer simulation results from a VTU file
+    """Class to get Elmer simulation results from a VTU file.
 
     Attributes
     ----------
@@ -37,19 +37,11 @@ class ElmerResultsVTU(Elmer):
     """
 
     label: str = "ElmerResults"
-    """Label of the resulting meshsolution"""
     file_path: str = ""
-    """Filename of the results VTU data file"""
     store_dict: dict[str, Any] = Field(default_factory=dict)
-    """Dict containing the data names to store"""
 
     def build_meshsolution(self) -> MeshSolution:
-        """Get the mesh and solution data from an Elmer VTU results file
-
-        Parameters
-        ----------
-        self : ElmerResultsVTU
-            a ElmerResultsVTU object
+        """Get the mesh and solution data from an Elmer VTU results file.
 
         Returns
         -------

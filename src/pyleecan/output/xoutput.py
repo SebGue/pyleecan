@@ -5,14 +5,14 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_colors, plt
-from pyleecan._core.memory import size_of
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import PlotError, XOutputError
+from pyleecan._core.lazy_modules import mpl_colors, plt
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.memory import size_of
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.output import Output
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer import ParamExplorer
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 
 class XOutput(Output):
-    """XOutput object: gather all the outputs of all the modules for multiple simulations
+    """XOutput object: gather all the outputs of all the modules for multiple simulations.
 
     Attributes
     ----------
@@ -35,7 +35,7 @@ class XOutput(Output):
     output_list : [Output], default []
         List containing Output (or Xoutput) for each simulation
     xoutput_dict : {DataKeeper}, default {}
-        dictionary containing DataKeeper
+        Dictionary containing DataKeeper
     nb_simu : int, default 0, minimum 0
         Number of simulations excluding reference simulation
     xoutput_ref : Output or None, default None
@@ -58,42 +58,36 @@ class XOutput(Output):
     """Font size of the legends"""
 
     paramexplorer_list: list[ParamExplorer] = Field(default_factory=list)
-    """List containing ParamExplorer"""
     output_list: list[Output | None] = Field(default_factory=list)
-    """List containing Output (or Xoutput) for each simulation"""
     xoutput_dict: dict[str, DataKeeper] = Field(default_factory=dict)
-    """dictionary containing DataKeeper"""
     nb_simu: int = Field(default=0, ge=0)
-    """Number of simulations excluding reference simulation"""
     xoutput_ref: Output | None = None
-    """Xoutput (or Output) of the reference simulation (only if is_keep_all_output is True and not included in output_list)"""
     xoutput_ref_index: int | None = None
-    """Index of the Xoutput (or Output) of the reference simulation in the output_list (only if is_keep_all_output is True)"""
 
     def __delitem__(self, key):
         """Called to implement deletion of self[key]."""
         return self.xoutput_dict.__delitem__(key)
 
     def __getitem__(self, idx):
-        """Method to behave like a list or a dict and iterate in the object"""
+        """Method to behave like a list or a dict and iterate in the object."""
         if isinstance(idx, int) or isinstance(idx, slice):
             return self.output_list.__getitem__(idx)
         else:
             return self.xoutput_dict.__getitem__(idx)
 
     def __iter__(self):
-        """Method to behave like a list and iterate in the object"""
+        """Method to behave like a list and iterate in the object."""
         return iter(self.output_list)
 
     def __len__(self) -> int:
-        """Method to behave like a list and iterate in the object"""
-        if self.nb_simu != None:
+        """Method to behave like a list and iterate in the object."""
+        if self.nb_simu is not None:
             return self.nb_simu
         else:
             return len(self.output_list)
 
     def __reversed__(self):
-        """Built-in to implement reverse iteration"""
+        """Built-in to implement reverse iteration."""
         return reversed(self.output_list)
 
     def __setitem__(self, key, value):
@@ -103,30 +97,8 @@ class XOutput(Output):
         else:
             return self.xoutput_dict.__setitem__(key, value)
 
-    def _get_symbol_data_(self, symbol, index):
-        """Helper function to get data and label by symbol to avoid duplicate code."""
-        if symbol in self.keys():
-            data = self[symbol]
-            values = np.array(data.result)[index]
-        elif symbol in [pe.symbol for pe in self.paramexplorer_list]:
-            data = self.get_paramexplorer(symbol)
-            values = np.array(data.value)[index]
-        else:
-            symbol_ = next(iter(self.keys()))
-            get_logger(self).warning(
-                f"XOutput.plot_pareto(): Symbol '{symbol}' not found. "
-                + f"Using symbol '{symbol_}' instead."
-            )
-            symbol = symbol_
-            data = self[symbol]
-            values = np.array(data.result)[index]
-        label = symbol
-        if data.unit not in ["", None]:
-            label += " [{}]".format(data.unit)
-        return (values, label)
-
     def append(self, elem):
-        """Method to behave like a list and access quickly to output_list"""
+        """Method to behave like a list and access quickly to output_list."""
         return self.output_list.append(elem)
 
     def count(self, x):
@@ -137,7 +109,7 @@ class XOutput(Output):
         return self.output_list.count(x)
 
     def get_output(self, index: int) -> Output:
-        """Output of a simulation of the list (kept with is_keep_all_output)
+        """Output of a simulation of the list (kept with is_keep_all_output).
 
         Parameters
         ----------
@@ -158,7 +130,7 @@ class XOutput(Output):
 
     def get_param_simu(self, idx):
         """
-        Return the list of parameter values for a specific simulation
+        Return the list of parameter values for a specific simulation.
         """
         # Create a list to store values
         param_value = []
@@ -168,7 +140,8 @@ class XOutput(Output):
         return param_value
 
     def get_paramexplorer(self, symbol: str):
-        """Get the ParamExplorer with symbol
+        """Get the ParamExplorer with symbol.
+
         Parameters
         ----------
         symbol: str
@@ -183,14 +156,10 @@ class XOutput(Output):
             if paramexplorer.symbol == symbol:
                 return paramexplorer
 
-        raise XOutputError("Unknown symbol {}".format(symbol))
+        raise XOutputError(f"Unknown symbol {symbol}")
 
     def get_pareto_index(self) -> list:
-        """Return index of individuals in the pareto
-
-        Parameters
-        ----------
-        self: XOutput
+        """Return index of individuals in the pareto.
 
         Returns
         -------
@@ -229,7 +198,7 @@ class XOutput(Output):
 
     def get_simu(self, index: int) -> Simulation:
         """
-        Generate a simulation according to index
+        Generate a simulation according to index.
 
         Parameters
         ----------
@@ -262,7 +231,7 @@ class XOutput(Output):
 
     def get_symbol_list(self):
         """
-        Return the list of the symobl of the DataKeeper and ParamExplorer
+        Return the list of the symobl of the DataKeeper and ParamExplorer.
         """
         symbol_list = list(self.keys())  # DataKeeper or OptiObjective
         symbol_list.extend([pe.symbol for pe in self.paramexplorer_list])
@@ -270,12 +239,8 @@ class XOutput(Output):
         return symbol_list
 
     def get_xoutput_ref(self) -> Output | None:
-        """Return the reference XOutput (or Output) either from xoutput_ref or output_list
+        """Return the reference XOutput (or Output) either from xoutput_ref or output_list.
 
-        Parameters
-        ----------
-        self : XOutput
-            A XOutput object
         Returns
         -------
         xoutput_ref: XOutput
@@ -296,23 +261,22 @@ class XOutput(Output):
         return self.output_list.insert(i, x)
 
     def items(self):
-        """Returns self.xoutput_dict.items to behave like a dict"""
+        """Returns self.xoutput_dict.items to behave like a dict."""
 
         return self.xoutput_dict.items()
 
     def keys(self):
-        """Return xoutput_dict keys to behave like a dict"""
+        """Return xoutput_dict keys to behave like a dict."""
         if self.xoutput_dict is None:
             return []
         else:
             return self.xoutput_dict.keys()
 
     def plot_generation(self, x_symbol, y_symbol, ax: Axes | None = None):
-        """Plot every fitness values according to the two fitness
+        """Plot every fitness values according to the two fitness.
 
         Parameters
         ----------
-        self : XOutput
         x_symbol : str
             symbol of the ParamExplorer, the OptiObjective or the DataKeeper
         y_symbol : str
@@ -366,7 +330,7 @@ class XOutput(Output):
             ax.set_xlabel(x_label)
             ax.set_ylabel(y_label)
             ax.set_title("Fitness values for each individual")
-            fig.show()
+            show_fig(fig)
 
         else:
             # Plot fitness values
@@ -404,12 +368,10 @@ class XOutput(Output):
         win_title: str | None = None,
     ) -> tuple[Figure, Axes]:
         """2D Plot from a DataKeeper / OptiObjective / ParamExplorer as a function of another
-        DataKeeper / OptiObjective / ParamExplorer
+        DataKeeper / OptiObjective / ParamExplorer.
 
         Parameters
         ----------
-        self : XOutput
-            XOutput object
         x_symbol: str
             ParamExplorer or DataKeeper symbol
         y_symbol: str
@@ -511,11 +473,10 @@ class XOutput(Output):
         *,
         solver: OptiSolver,
     ):
-        """Plot the pareto front for 2 objective functions (computed by the solver)
+        """Plot the pareto front for 2 objective functions (computed by the solver).
 
         Parameters
         ----------
-        self : XOutput
         x_symbol : str
             symbol of the first objective function
         y_symbol: str
@@ -566,12 +527,10 @@ class XOutput(Output):
     def print_memory(
         self, tab_level: int = 0, detail_level: int = 1, is_print: bool = True
     ) -> str | None:
-        """Print an estimation of the memory usage for each property of the object
+        """Print an estimation of the memory usage for each property of the object.
 
         Parameters
         ----------
-        self : XOutput
-            An XOutput object
         tab_level : int
             Number of tab ("    ") to add before each line
         detail_level : int
@@ -591,7 +550,7 @@ class XOutput(Output):
 
         mem_str = tab + "Total XOutput size: " + str(size_of(self)) + " o\n"
         if detail_level == 0:
-            print(mem_str)
+            print(mem_str)  # noqa: T201 (asked by is_print)
             return
 
         mem_str += tab + "Reference simulation:\n"
@@ -635,7 +594,7 @@ class XOutput(Output):
         mem_str += tab + "    nb_simu: " + str(size_of(self.nb_simu)) + " o\n"
 
         if is_print:
-            print(mem_str)
+            print(mem_str)  # noqa: T201 (asked by is_print)
         else:
             return mem_str
 
@@ -645,3 +604,25 @@ class XOutput(Output):
         It raises a ValueError if there is no such item.
         """
         return self.output_list.remove(x)
+
+    def _get_symbol_data_(self, symbol, index):
+        """Helper function to get data and label by symbol to avoid duplicate code."""
+        if symbol in self.keys():
+            data = self[symbol]
+            values = np.array(data.result)[index]
+        elif symbol in [pe.symbol for pe in self.paramexplorer_list]:
+            data = self.get_paramexplorer(symbol)
+            values = np.array(data.value)[index]
+        else:
+            symbol_ = next(iter(self.keys()))
+            get_logger(self).warning(
+                f"XOutput.plot_pareto(): Symbol '{symbol}' not found. "
+                + f"Using symbol '{symbol_}' instead."
+            )
+            symbol = symbol_
+            data = self[symbol]
+            values = np.array(data.result)[index]
+        label = symbol
+        if data.unit not in ["", None]:
+            label += f" [{data.unit}]"
+        return (values, label)

@@ -5,13 +5,13 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import LSC_SlotTooLong
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
-from pyleecan.slot.slot import Slot
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.machine.utils.labels import update_RTS_index
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -19,30 +19,25 @@ if TYPE_CHECKING:
 
 
 class LamSlot(Lamination):
-    """Lamination with empty Slot
+    """Lamination with empty Slot.
 
     Attributes
     ----------
     slot : Slot, default Slot()
-        lamination Slot
+        Lamination Slot
     """
 
     slot: Slot = Field(default_factory=lambda: Slot())
-    """lamination Slot"""
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
-
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
+        """Check that the Lamination object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         LSC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)
@@ -69,12 +64,10 @@ class LamSlot(Lamination):
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
-        By convention the first magnet is +
+        By convention the first magnet is +.
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         machine : Machine
             Machine holding the lamination
 
@@ -87,12 +80,7 @@ class LamSlot(Lamination):
         return 0
 
     def comp_height_yoke(self) -> float:
-        """Compute the yoke height
-
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
+        """Compute the yoke height.
 
         Returns
         -------
@@ -106,12 +94,7 @@ class LamSlot(Lamination):
             return self.Rext - self.Rint
 
     def comp_radius_mec(self) -> float:
-        """Compute the mechanical radius of the Lamination [m]
-
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
+        """Compute the mechanical radius of the Lamination [m].
 
         Returns
         -------
@@ -144,11 +127,6 @@ class LamSlot(Lamination):
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Lamination, Ventilation, Slot).
 
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
-
         Returns
         -------
         S_dict: dict
@@ -179,12 +157,7 @@ class LamSlot(Lamination):
         return S_dict
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
-
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
+        """Return the number of pair of pole of the Lamination.
 
         Returns
         -------
@@ -196,12 +169,10 @@ class LamSlot(Lamination):
         return self.slot.Zs // 2
 
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
-        """Returns an ordered description of the slot
+        """Returns an ordered description of the slot.
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         sym: int
             Number of symmetry
         is_bore : bool
@@ -242,12 +213,10 @@ class LamSlot(Lamination):
     def get_surfaces_closing(
         self, sym: int = 1, machine: Machine | None = None
     ) -> list:
-        """Return the surfaces needed to close the radii of the Lamination
+        """Return the surfaces needed to close the radii of the Lamination.
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
@@ -284,12 +253,7 @@ class LamSlot(Lamination):
             return close_list
 
     def get_Zs(self) -> int:
-        """Return the number of Slot of the Lamination
-
-        Parameters
-        ----------
-        self : LamSlot
-            a LamSlot object
+        """Return the number of Slot of the Lamination.
 
         Returns
         -------
@@ -303,12 +267,7 @@ class LamSlot(Lamination):
             return self.slot.Zs
 
     def has_magnet(self) -> bool:
-        """Return if LamSlot has magnets
-
-        Parameters
-        ----------
-        self : LamSlot
-            A LamSlot object
+        """Return if LamSlot has magnets.
 
         Returns
         -------
@@ -324,12 +283,10 @@ class LamSlot(Lamination):
 
     def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
-        (notches not taken into account, cf has_notch)
+        (notches not taken into account, cf has_notch).
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         is_bore : bool
             True check if there are slots on the bore, else yoke
 
@@ -361,12 +318,10 @@ class LamSlot(Lamination):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> list | tuple[Figure, Axes]:
-        """Plot the Lamination with empty Slots in a matplotlib fig
+        """Plot the Lamination with empty Slots in a matplotlib fig.
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -436,7 +391,7 @@ class LamSlot(Lamination):
                 add_patch(ax, patch)
 
             # Axis Setup
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
             # The Lamination is centered in the figure
             Lim = self.Rext * 1.5
@@ -452,18 +407,16 @@ class LamSlot(Lamination):
 
                 ax.legend(patch_leg, label_leg)
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
         else:
             return patches
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pair of pole of the Lamination
+        """Set the number of pair of pole of the Lamination.
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
         p: int
             Number of pair of pole
 

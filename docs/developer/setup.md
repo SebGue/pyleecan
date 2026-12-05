@@ -13,7 +13,8 @@ uv run pytest tests/src_pyleecan/slot
 |---|---|
 | fast tests (as the CI) | `uv run pytest -m "not slow and not very_slow and not femm and not elmer"` |
 | one Python version | `uvx --with tox-uv tox -e 3.11` |
-| lint, format | `uvx ruff check`, `uvx ruff format` (not the GUI) |
+| lint, format | `uv run ruff check`, `uv run ruff format` (not the GUI; the ruff of `uv.lock`) |
+| checks before each commit | `uvx pre-commit install` (ruff, TOML, YAML, end of files); convention tests: `uvx pre-commit run --hook-stage manual` |
 | types | `uv run ty check` |
 | documentation | `uv run --group docs sphinx-build -W -j auto docs docs/_build/html` |
 | GUI | `uv run pyleecan` |

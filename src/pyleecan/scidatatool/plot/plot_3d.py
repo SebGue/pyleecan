@@ -8,7 +8,7 @@ import numpy as np
 
 from pyleecan._core.lazy_modules import mpl_art3d, mpl_colors, mpl_image, mplot3d, plt
 from pyleecan.scidatatool.plot import COLORS
-from pyleecan.scidatatool.plot.figure import axis_range, init_fig
+from pyleecan.scidatatool.plot.figure import axis_range, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -56,7 +56,7 @@ def plot_3D(
     gamma: int | float = 1,
     n_ticks: int = 7,
 ) -> None:
-    """Plots a 3D graph ("stem", "surf" or "pcolor")
+    """Plots a 3D graph ("stem", "surf" or "pcolor").
 
     Parameters
     ----------
@@ -199,9 +199,9 @@ def plot_3D(
         if not isinstance(ax, mplot3d.Axes3D):
             raise TypeError("3D plots need 3D axes (projection=3d)")
         cmap = plt.get_cmap(colormap)
-        for xi, yi, zi in zip(Xdata, Ydata, Zdata):
+        for xi, yi, zi in zip(Xdata, Ydata, Zdata, strict=True):
             line = mpl_art3d.Line3D(
-                *zip((xi, yi, 0), (xi, yi, zi)),
+                *zip((xi, yi, 0), (xi, yi, zi), strict=True),
                 linewidth=2.0,
                 marker="o",
                 markersize=3.0,
@@ -445,7 +445,7 @@ def plot_3D(
         plt.close()
 
     if is_show_fig:
-        fig.show()
+        show_fig(fig)
 
     if win_title:
         manager = plt.get_current_fig_manager()

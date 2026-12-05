@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-
-from pydantic import Field
-
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.scidatatool.data import Data
@@ -11,14 +8,14 @@ from pyleecan.scidatatool.vector_field import VectorField
 
 
 class OutForce(PyleecanModel):
-    """Gather the structural module outputs
+    """Gather the structural module outputs.
 
     Attributes
     ----------
     axes_dict : {Data} or None, default None
         Dict containing axes data used for Force
-    AGSF : VectorField or None, unit N.m^2, default None
-        Air Gap Surface Force (mainly computed with Maxwell stress tensor)
+    AGSF : VectorField or None, default None
+        Air Gap Surface Force (mainly computed with Maxwell stress tensor) [N.m^2]
     logger_name : str, default "Pyleecan.Force"
         Name of the logger to use
     Rag : float or None, default None
@@ -28,23 +25,16 @@ class OutForce(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Force"""
-    AGSF: VectorField | None = Field(default=None, json_schema_extra={"unit": "N.m^2"})
-    """Air Gap Surface Force (mainly computed with Maxwell stress tensor)"""
+    AGSF: VectorField | None = None
     logger_name: str = "Pyleecan.Force"
-    """Name of the logger to use"""
     Rag: float | None = None
-    """Radius value for air-gap computation"""
     meshsolution: MeshSolution | None = None
-    """Force computed on a mesh"""
 
     def store(self, out_dict: dict, axes_dict: dict[str, Data]) -> None:
-        """Store the standard outputs of Force that are temporarily in out_dict as arrays into OutForce as Data object
+        """Store the standard outputs of Force that are temporarily in out_dict as arrays into OutForce as Data object.
 
         Parameters
         ----------
-        self: OutForce
-            the OutForce object to update
         out_dict : dict
             Dict containing all force quantities
         axes_dict: {Data}

@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
@@ -8,7 +6,7 @@ from pyleecan.mesh.node_mat import NodeMat
 
 
 def test_MeshMat():
-    """unittest with Meshmat object"""
+    """Unittest with Meshmat object."""
     mesh = MeshMat()
     mesh.element_dict["triangle"] = ElementMat(nb_node_per_element=3)
     mesh.element_dict["segment"] = ElementMat(nb_node_per_element=2)

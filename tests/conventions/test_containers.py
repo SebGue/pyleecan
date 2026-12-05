@@ -36,7 +36,7 @@ def trees():
 
 
 def required_containers(trees):
-    """{method: containers required by every class having it}"""
+    """{method: containers required by every class having it}."""
     found = defaultdict(list)
     for _, tree in trees:
         for node in ast.walk(tree):

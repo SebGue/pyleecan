@@ -1,9 +1,8 @@
 import os
-from os.path import abspath, dirname, join, isdir, isfile
-from shutil import rmtree, copy
 import re
 from datetime import datetime
-import click
+from os.path import dirname, isdir, isfile, join
+from shutil import copy, rmtree
 
 TAB = "    "
 TAB7 = TAB + TAB + TAB + TAB + TAB + TAB + TAB
@@ -24,7 +23,7 @@ def generate_executable(
     Step 3: Update software version (if needed)
     Step 4: Create virtual env with requirements
     Step 5: Generate GUI exe
-    Step 6: Generate installer
+    Step 6: Generate installer.
 
     Parameters
     ----------
@@ -102,7 +101,7 @@ def generate_executable(
         print("Removing " + join(PRJ_PATH, "Tutorials"))
         rmtree(join(PRJ_PATH, "Tutorials"))
         # Delete all .ui files
-        for root, dirs, files in os.walk(join(PRJ_PATH, "pyleecan", "GUI")):
+        for root, _, files in os.walk(join(PRJ_PATH, "pyleecan", "GUI")):
             for name in files:
                 if name[-3:] == ".ui":
                     print("Deleting " + join(root, name))
@@ -114,7 +113,7 @@ def generate_executable(
     # Get version
     ##############
     os.chdir(PRJ_PATH)
-    version_file = open(version_path, "r")
+    version_file = open(version_path, encoding="utf-8")
     version = None
     for line in version_file:
         if re.match("^__version__", line):
@@ -194,7 +193,7 @@ def generate_executable(
         )
         # Add direct import of the classes
         import_txt = "             hiddenimports=[\n"
-        for root, dirs, files in os.walk(class_path):
+        for root, _, files in os.walk(class_path):
             for name in files:
                 if name[-3:] == ".py" and "__init__" not in name:
                     path = join(root, name).replace("\\", "/")
@@ -260,8 +259,8 @@ def generate_executable(
         try:
             cmd = '"' + iscc_path + '" ' + install_path_2
             if os.system(cmd) != 0:
-                raise ("Error while running " + cmd + "\nPlease install Inno Setup")
-        except Exception as e:
+                raise RuntimeError("Error while running " + cmd)
+        except (OSError, RuntimeError) as e:
             print("Please install Inno Setup\n" + str(e))
         # Rename exe
         exe_name = "Pyleecan v" + version + " installer.exe"
@@ -285,7 +284,7 @@ def edit_line_in_file(file_path, pattern, substring):
     """Edit every line that matches the pattern to substring
     @param[in] file_path Path to the file to edit
     @param[in] pattern A regex to find the lines to edit
-    @param[in] substring String to replace the old one
+    @param[in] substring String to replace the old one.
     """
 
     Modif = 0  # To be sure that we edit something
@@ -297,10 +296,10 @@ def edit_line_in_file(file_path, pattern, substring):
     # Create a new file (file_name.tmp) for the new version (avoid to change
     # the original file)
     out_file_path = file_path + ".tmp"
-    out_file = open(out_file_path, "w")
+    out_file = open(out_file_path, "w", encoding="utf-8")
 
     # Generation of the edited version of the file
-    with open(file_path) as edit_file:
+    with open(file_path, encoding="utf-8") as edit_file:
         for line in edit_file:
             # Try to modify every line then add it to the tmp file
             # We count the number of changes we make

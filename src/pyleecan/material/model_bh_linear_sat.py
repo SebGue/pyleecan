@@ -1,18 +1,17 @@
 from __future__ import annotations
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan.material.model_bh import ModelBH
 
 
 class ModelBH_linear_sat(ModelBH):
-    """Abstract class for BH curve model
+    """Abstract class for BH curve model.
 
     Attributes
     ----------
-    Bs : float or None, unit T, default None
-        Saturation flux density
+    Bs : float or None, default None
+        Saturation flux density [T]
     mu_a : float or None, default None
         Linear permeability
     param1 : float, default 1.89
@@ -21,14 +20,10 @@ class ModelBH_linear_sat(ModelBH):
         Init value for mu_a for fitting algorithm
     """
 
-    Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})
-    """Saturation flux density"""
+    Bs: float | None = None
     mu_a: float | None = None
-    """Linear permeability"""
     param1: float = 1.89
-    """Init value for Bs for fitting algorithm"""
     param2: float = 240
-    """Init value for mu_a for fitting algorithm"""
 
     def BH_func(
         self, H: float | np.ndarray, Bs: float, mu_a: float
@@ -38,8 +33,6 @@ class ModelBH_linear_sat(ModelBH):
 
         Parameters
         ----------
-        self : ModelBH_linear_sat
-            a ModelBH_linear_sat object
         H : float or ndarray
             Magnetic field [A/m]
         Bs : float
@@ -65,11 +58,6 @@ class ModelBH_linear_sat(ModelBH):
     def get_BH(self) -> np.ndarray | None:
         """
         Return the B(H) curve of the material according to Langevin model.
-
-        Parameters
-        ----------
-        self : ModelBH_linear_sat
-            a ModelBH_linear_sat object
 
         Returns
         -------

@@ -1,28 +1,22 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from numpy import pi
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
-from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_w11_2 import SlotW11_2
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
-from pyleecan.machine.notch import Notch
-from pyleecan.material.material import Material
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
 
-import pytest
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.material.material import Material
+from pyleecan.slot.slot_w11_2 import SlotW11_2
 
 
 class TestPWSlot11_2:
-    """Test that the widget PWSlot11 behave like it should when using SlotW11_2"""
+    """Test that the widget PWSlot11 behave like it should when using SlotW11_2."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPMSlot11")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -31,7 +25,7 @@ class TestPWSlot11_2:
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):

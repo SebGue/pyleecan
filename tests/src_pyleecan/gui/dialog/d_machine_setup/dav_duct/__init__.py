@@ -1,3 +1,5 @@
+"""Tests of the cooling ducts dialog and its pages."""
+
 # Index of vent type
 VENT_CIRC_INDEX = 0
 VENT_TRAP_INDEX = 1

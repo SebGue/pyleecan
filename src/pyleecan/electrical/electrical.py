@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
@@ -11,20 +10,26 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.electrical.eec import EEC
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.eec_scim import EEC_SCIM
+from pyleecan.loss.utils.models import get_loss_models_elec
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
+    from pyleecan.loss.loss_model import LossModel
     from pyleecan.machine.machine import Machine
+    from pyleecan.output.out_loss import LossName
     from pyleecan.output.output import Output
 
 
 class Electrical(PyleecanModel):
-    """Electric module object for electrical equivalent circuit simulation: the parameters of the equivalent
-    circuit given or computed (``comp_parameters``); ElecLUTdq and ElecLUTslip interpolate them in a look-up table
+    """Electrical model: the equivalent circuit of the machine at the operating point.
+
+    The parameters of the equivalent circuit are given or computed (``comp_parameters``); ElecLUTdq and
+    ElecLUTslip interpolate them in a look-up table.
 
     Attributes
     ----------
@@ -32,12 +37,12 @@ class Electrical(PyleecanModel):
         Electrical Equivalent Circuit
     logger_name : str, default "Pyleecan.Electrical"
         Name of the logger to use
-    freq_max : float, unit Hz, default 40000
-        Maximum frequency to calculate voltage and current harmonics
-    Tsta : float, unit deg Celsius, default 20
-        Average stator temperature for Electrical calculation
-    Trot : float, unit deg Celsius, default 20
-        Average rotor temperature for Electrical calculation
+    freq_max : float, default 40000
+        Maximum frequency to calculate voltage and current harmonics [Hz]
+    Tsta : float, default 20
+        Average stator temperature for Electrical calculation [deg Celsius]
+    Trot : float, default 20
+        Average rotor temperature for Electrical calculation [deg Celsius]
     type_skin_effect : int, default 1
         Skin effect for resistance and inductance
     is_skin_effect_inductance : bool, default True
@@ -45,27 +50,18 @@ class Electrical(PyleecanModel):
     """
 
     eec: EEC | None = None
-    """Electrical Equivalent Circuit"""
     logger_name: str = "Pyleecan.Electrical"
-    """Name of the logger to use"""
-    freq_max: float = Field(default=40000, json_schema_extra={"unit": "Hz"})
-    """Maximum frequency to calculate voltage and current harmonics"""
-    Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average stator temperature for Electrical calculation"""
-    Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average rotor temperature for Electrical calculation"""
+    freq_max: float = 40000
+    Tsta: float = 20
+    Trot: float = 20
     type_skin_effect: int = 1
-    """Skin effect for resistance and inductance"""
     is_skin_effect_inductance: bool = True
-    """True to include skin effect on inductance if type_skin_effect != False"""
 
     def comp_power(self, out_dict: dict, machine):
-        """Compute the electrical average power
+        """Compute the electrical average power.
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         machine : Machine
@@ -89,12 +85,10 @@ class Electrical(PyleecanModel):
         return out_dict
 
     def comp_torque(self, out_dict: dict, N0):
-        """Compute the electrical average torque
+        """Compute the electrical average torque.
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         N0 : float
@@ -117,15 +111,13 @@ class Electrical(PyleecanModel):
         return out_dict
 
     def gen_drive(self, output: Output) -> dict:
-        """Generate the drive for the equivalent electrical circuit (only PWM drive for now)
+        """Generate the drive for the equivalent electrical circuit (only PWM drive for now).
 
         The PWM signal is computed on its own fine time axis (``PWM.fs``), its spectrum filtered, then the voltage
         is given on the time axis of the simulation (with the filtered spectrum).
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
         output : Output
             an Output object
 
@@ -149,7 +141,9 @@ class Electrical(PyleecanModel):
             )
 
         if PWM.U0 in [0, None]:
-            raise Exception("Cannot calculate PWM voltage if PWM.U0 is None or 0")
+            raise FieldMissingError(
+                "Cannot calculate PWM voltage if PWM.U0 is None or 0"
+            )
 
         # Get operating point
         OP = output.elec.OP
@@ -198,7 +192,9 @@ class Electrical(PyleecanModel):
             Us_df = Us_dt.filter_spectral_leakage(freqs_th)
         else:
             # Get DataFreq object and frequency axis by taking FFT
-            Us_df = Us_dt.get_data_along("freqs<" + str(self.freq_max), "phase")
+            Us_df = cast(  # Along frequency
+                DataFreq, Us_dt.get_data_along("freqs<" + str(self.freq_max), "phase")
+            )
         Freqs = Us_df.axes[0]
         freqs = Freqs.get_values()
 
@@ -217,15 +213,46 @@ class Electrical(PyleecanModel):
         Us_df.values = Us_df.values[Iamp_n, :]
 
         # Voltage on the time axis of the simulation, with the filtered spectrum
-        Us_dt_simu = Us_dt.get_data_along(
-            "time=axis_data",
-            "phase[]",
-            axis_data={"time": output.elec.axes_dict["time"].get_values()},
+        Us_dt_simu = cast(
+            "DataTime",  # Along time
+            Us_dt.get_data_along(
+                "time=axis_data",
+                "phase[]",
+                axis_data={"time": output.elec.axes_dict["time"].get_values()},
+            ),
         )
         return {"Us": Us_dt_simu.to_datadual(datafreq=Us_df)}
 
+    def get_loss_models(
+        self, *, machine: Machine, type_skin_effect: int = 1
+    ) -> dict[LossName, LossModel]:
+        """Loss models of the losses of the electrical model: the Joule losses of the stator winding, if any.
+
+        As the ones of ``LossFEA`` (``pyleecan.loss.utils.models.get_loss_models_elec``); the magnetic losses are
+        the ones of the magnetic model (``Magnetics.get_loss_models``).
+
+        Parameters
+        ----------
+        machine : Machine
+            Machine of the simulation (its stator winding)
+        type_skin_effect : int
+            Skin effect of the resistance (0 to ignore it, 1 to consider it)
+
+        Returns
+        -------
+        loss_dict : dict
+            Loss models by name of the losses ("stator joule")
+        """
+        groups = (
+            ["stator winding"]
+            if getattr(machine.stator, "winding", None) is not None
+            else []
+        )
+        models = get_loss_models_elec(groups, type_skin_effect=type_skin_effect)
+        return cast("dict[LossName, LossModel]", models)
+
     def run(self, *, output: Output) -> None:
-        """Run the Electrical module
+        """Run the Electrical module.
 
         Parameters
         ----------
@@ -311,12 +338,10 @@ class Electrical(PyleecanModel):
 
     def set_eec_parameters(self, eec: EEC, *, machine: Machine) -> None:
         """Set the parameters of the equivalent circuit at its operating point: the ones given, the others computed
-        (``comp_parameters``); the models of a look-up table interpolate them in it
+        (``comp_parameters``); the models of a look-up table interpolate them in it.
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
         eec : EEC
             Equivalent circuit of the output, at the operating point and temperatures of the model
         machine : Machine

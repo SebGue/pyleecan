@@ -15,7 +15,7 @@ def other_to_P(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ):
-    """Conversion H1 in m to slotW11
+    """Conversion H1 in m to slotW11.
 
     Parameters
     ----------
@@ -54,7 +54,7 @@ def P_to_other(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> dict:
-    """conversion obj machine in dict
+    """Conversion obj machine in dict.
 
     Parameters
     ----------
@@ -68,7 +68,7 @@ def P_to_other(
         dict with unit to make conversion (key: unit family, value: factor)
 
     Returns
-    ---------
+    -------
     other_dict : dict
         A dict with the conversion obj machine
     """

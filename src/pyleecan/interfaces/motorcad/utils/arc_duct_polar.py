@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 def other_to_P(
     rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
 ) -> Machine:
-    """Conversion of the slot arc duct (motor-cad) into polar duct (pyleecan)
+    """Conversion of the slot arc duct (motor-cad) into polar duct (pyleecan).
 
     Parameters
     ----------
@@ -28,7 +28,7 @@ def other_to_P(
         dict with unit to make conversion (key: unit family, value: factor)
 
     Returns
-    ---------
+    -------
     machine : Machine
         A pyleecan machine
     """
@@ -77,7 +77,7 @@ def P_to_other(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> dict:
-    """conversion obj machine in dict
+    """Conversion obj machine in dict.
 
     Parameters
     ----------
@@ -91,7 +91,7 @@ def P_to_other(
         dict with unit to make conversion (key: unit family, value: factor)
 
     Returns
-    ---------
+    -------
     other_dict : dict
         A dict with the conversion obj machine
     """

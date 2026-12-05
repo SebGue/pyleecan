@@ -5,9 +5,9 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import WindingError
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.definitions import config_dict
@@ -15,7 +15,7 @@ from pyleecan.geometry.utils.plane_geometry import inter_line_line
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.end_winding import EndWinding
 from pyleecan.machine.utils.labels import decode_label
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 
 class Winding(PyleecanModel):
-    """Winding class generating connection matrix using Star of slots method (coupling with SWAT-EM)
+    """Winding class generating connection matrix using Star of slots method (coupling with SWAT-EM).
 
     Attributes
     ----------
@@ -36,17 +36,17 @@ class Winding(PyleecanModel):
     Nslot_shift_wind : int, default 0
         Number of slots to shift the coils obtained with pyleecan winding algorithm (a, b, c becomes b, c, a with Nslot_shift_wind=1)
     qs : int, default 3, minimum 0
-        number of phases
+        Number of phases
     Ntcoil : int, default 7, minimum 1
-        number of turns per coil
+        Number of turns per coil
     Npcp : int, default 2, minimum 1
-        number of parallel circuits per phase
+        Number of parallel circuits per phase
     type_connection : int, default 0, minimum -1, maximum 1
         Winding connection : 0 star (Y), 1 triangle (delta), -1 no connection
     p : int, default 3, minimum 1
-        pole pairs number
-    Lewout : float, unit m, default 0.015, minimum 0
-        straight length of the conductors outside the lamination before the curved part of winding overhang [m] - can be negative to tune the average turn length (only used in voltage driven simulations)
+        Pole pairs number
+    Lewout : float, default 0.015, minimum 0
+        Straight length of the conductors outside the lamination before the curved part of winding overhang - can be negative to tune the average turn length (only used in voltage driven simulations) [m]
     conductor : Conductor, default Conductor()
         Winding's conductor
     coil_pitch : int or None, default 1
@@ -67,8 +67,8 @@ class Winding(PyleecanModel):
         True to change the layer from radial to tangential or tangential to radial
     is_permute_B_C : bool, default False
         True to permute phase B and phase C
-    dual_tri_phase_shift : float or None, unit rad, default None
-        Phase shift between both tri-phase systems in dual-tri-phase case
+    dual_tri_phase_shift : float or None, default None
+        Phase shift between both tri-phase systems in dual-tri-phase case [rad]
     is_wye : bool, default True
         True if the alimentation is wye (else delta)
     """
@@ -81,126 +81,29 @@ class Winding(PyleecanModel):
     """Color of a stator in the plots"""
 
     is_reverse_wind: bool = False
-    """True to reverse the default winding algorithm along the airgap (c, b, a instead of a, b, c along the trigonometric direction)"""
     Nslot_shift_wind: int = 0
-    """Number of slots to shift the coils obtained with pyleecan winding algorithm (a, b, c becomes b, c, a with Nslot_shift_wind=1)"""
     qs: int = Field(default=3, ge=0)
-    """number of phases"""
     Ntcoil: int = Field(default=7, ge=1)
-    """number of turns per coil"""
     Npcp: int = Field(default=2, ge=1)
-    """number of parallel circuits per phase"""
     type_connection: int = Field(default=0, ge=-1, le=1)
-    """Winding connection : 0 star (Y), 1 triangle (delta), -1 no connection"""
     p: int = Field(default=3, ge=1)
-    """pole pairs number"""
-    Lewout: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    """straight length of the conductors outside the lamination before the curved part of winding overhang [m] - can be negative to tune the average turn length (only used in voltage driven simulations)"""
+    Lewout: float = Field(default=0.015, ge=0)
     conductor: Conductor = Field(default_factory=lambda: Conductor())
-    """Winding's conductor"""
     coil_pitch: int | None = 1
-    """Distance (in slot) between a conductor of a certain phase and the corresponding return conductor"""
     wind_mat: NDArray | None = None
-    """Winding matrix calculated with Star of slots (from SWAT_EM package)"""
     Nlayer: int = Field(default=1, ge=1)
-    """Number of different coils in a slot"""
     per_a: int | None = Field(default=None, ge=1)
-    """Number of spatial periods of the winding"""
     is_aper_a: bool | None = None
-    """True if the winding is anti-periodic over space"""
     end_winding: EndWinding | None = Field(default_factory=lambda: EndWinding())
-    """End Winding's definition"""
     is_reverse_layer: bool = False
-    """True to reverse the layers (rad from False to Nrad-True => Nrad-True to False)"""
     is_change_layer: bool = False
-    """True to change the layer from radial to tangential or tangential to radial"""
     is_permute_B_C: bool = False
-    """True to permute phase B and phase C"""
-    dual_tri_phase_shift: float | None = Field(
-        default=None, json_schema_extra={"unit": "rad"}
-    )
-    """Phase shift between both tri-phase systems in dual-tri-phase case"""
+    dual_tri_phase_shift: float | None = None
     is_wye: bool = True
-    """True if the alimentation is wye (else delta)"""
-
-    @staticmethod
-    def _find_wind_phase_color(
-        label: str, wind_mat: np.ndarray | None
-    ) -> tuple[str | list, str | None]:
-        """Returns Color phase of the Winding surface (first phase color without
-        winding matrix: no winding, WindingSC)
-
-        Parameters
-        ----------
-        label : str
-            the label of the surface
-
-        wind_mat : numpy.ndarray
-            A matrix [Nrad,Ntan,Zs,qs] representing the winding
-
-        Returns
-        -------
-        color: str
-            Color of the zone
-
-        """
-
-        label_dict = decode_label(label)
-        Nrad = label_dict["R_id"]
-        Ntan = label_dict["T_id"]
-        Zs_id = label_dict["S_id"]
-        if wind_mat is not None:
-            q_id = Winding._get_phase_id(wind_mat, Nrad, Ntan, Zs_id)
-            if q_id is None:  # No phase => White
-                color = "w"
-                sign = None
-            else:
-                # Looping colors when there are more than 8 phases
-                color = Winding.PHASE_COLORS[q_id % len(Winding.PHASE_COLORS)]
-                if wind_mat[Nrad, Ntan, Zs_id, q_id] > 0:
-                    sign = "+"
-                elif wind_mat[Nrad, Ntan, Zs_id, q_id] < 0:
-                    sign = "-"
-                else:
-                    sign = None
-        else:
-            color = Winding.PHASE_COLORS[0]
-            sign = None
-
-        return color, sign
-
-    @staticmethod
-    def _get_phase_id(
-        wind_mat: np.ndarray, Nrad: int, Ntan: int, Zs: int
-    ) -> int | None:
-        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
-
-        Parameters
-        ----------
-        wind_mat : numpy.ndarray
-            A matrix [Nrad,Ntan,Zs,qs] representing the winding
-        Nrad : int
-            Zone radial coordinate
-        Ntan : int
-            Zone tagential coordinate
-        Zs : int
-            Zone slot number coordinate
-
-        Returns
-        -------
-        q_id: int
-            Id of the phase
-
-        """
-        A = wind_mat[Nrad, Ntan, Zs, :]
-        for zz in range(len(A)):
-            if A[zz] != 0:
-                return zz
-        return None  # If all the phase are at 0 : the zone is empty
 
     @staticmethod
     def change_layer(wind_mat: np.ndarray) -> np.ndarray:
-        """Change the Winding Matrix along the layer
+        """Change the Winding Matrix along the layer.
 
         Parameters
         ----------
@@ -233,13 +136,7 @@ class Winding(PyleecanModel):
             return wind_mat
 
     def clean(self) -> None:
-        """Clean the internal properties (wind_mat and periodicity)
-
-        Parameters
-        ----------
-        self : Winding
-            A Winding object
-        """
+        """Clean the internal properties (wind_mat and periodicity)."""
         self.wind_mat = None
         self.per_a = None
         self.is_aper_a = None
@@ -247,12 +144,10 @@ class Winding(PyleecanModel):
     def comp_connection_mat(
         self, Zs: int | None = None, p: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
-        """Compute the Winding Matrix for
+        """Compute the Winding Matrix for.
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         Zs : int
             Number of Slot (Integer >0)
         p : int
@@ -271,7 +166,7 @@ class Winding(PyleecanModel):
             Zs/qs/2 must be an integer
 
         """
-        # Local import: heavy (openpyxl), for this method only
+        # Local import: swat_em loaded by this method only
         from pyleecan._vendor.swat_em import datamodel
 
         if Zs is None:
@@ -401,12 +296,10 @@ class Winding(PyleecanModel):
         return wind_mat
 
     def comp_length_endwinding(self, *, lam: Lamination) -> float:
-        """Compute the Winding overhang length on one side for a half-turn[m]
+        """Compute the Winding overhang length on one side for a half-turn[m].
 
         Parameters
         ----------
-        self: Winding
-            A Winding object
         lam : Lamination
             Lamination holding the winding
 
@@ -422,12 +315,10 @@ class Winding(PyleecanModel):
             return self.Lewout + self.end_winding.comp_length(winding=self, lam=lam)
 
     def comp_Ncps(self, lam: Lamination | None = None) -> float:
-        """Compute the number of conductors per slot
+        """Compute the number of conductors per slot.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         lam : Lamination, optional
             Lamination holding the winding
 
@@ -451,12 +342,10 @@ class Winding(PyleecanModel):
         return Ncps
 
     def comp_Ncspc(self, Zs: int | None = None, lam: Lamination | None = None) -> float:
-        """Compute the number of coils in series per parallel circuit
+        """Compute the number of coils in series per parallel circuit.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         Zs : int
             number of slot
         lam : Lamination, optional
@@ -487,12 +376,10 @@ class Winding(PyleecanModel):
         return Ncspc
 
     def comp_Ntsp(self, Zs: int | None = None, lam: Lamination | None = None) -> float:
-        """Compute the number of turns in series per phase
+        """Compute the number of turns in series per phase.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         Zs : int
             Number of slot
         lam : Lamination, optional
@@ -537,12 +424,10 @@ class Winding(PyleecanModel):
     def comp_periodicity(
         self, wind_mat: np.ndarray | None = None, lam: Lamination | None = None
     ) -> tuple[int, bool]:
-        """Computes the winding matrix (anti-)periodicity
+        """Computes the winding matrix (anti-)periodicity.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         wind_mat : ndarray
             Winding connection matrix
         lam : Lamination, optional
@@ -618,12 +503,10 @@ class Winding(PyleecanModel):
     def comp_phasor_angle(
         self, Zs: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
-        """Compute the phasor angle of the winding phases related to the first slot
+        """Compute the phasor angle of the winding phases related to the first slot.
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
@@ -633,10 +516,6 @@ class Winding(PyleecanModel):
         -------
         angle_vec: numpy.ndarray
             Phasor Angle Vector (qs)
-
-        Raises
-        ------
-
         """
         if Zs is None:
             if lam is None:
@@ -673,14 +552,12 @@ class Winding(PyleecanModel):
         return angle_vec
 
     def comp_winding_factor(
-        self, Harmonics: list[float] = [1], *, lam: Lamination
+        self, Harmonics: list[float] | None = None, *, lam: Lamination
     ) -> np.ndarray:
-        """Compute the winding factor of phase 1 (asuming symmetry)
+        """Compute the winding factor of phase 1 (asuming symmetry).
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         Harmonics : list of floats
             list of harmonics to calculate the winding factor
         lam : Lamination
@@ -690,12 +567,10 @@ class Winding(PyleecanModel):
         -------
         xi: numpy.ndarray
             winding factor
-
-        Raises
-        ------
-
         """
 
+        if Harmonics is None:
+            Harmonics = [1]
         if lam.slot is None:
             raise WindingError(
                 "ERROR: The Winding object must be in a Lamination object with Slot."
@@ -741,12 +616,10 @@ class Winding(PyleecanModel):
         SEP=",",
     ) -> None:
         """Export the winding matrix to a csv file. One matrix for each phase
-        Column Slot id, Ntcoil, Rad id, Tan id
+        Column Slot id, Ntcoil, Rad id, Tan id.
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         file_path : str
             Path to the file to save
         is_add_header : bool
@@ -817,7 +690,7 @@ class Winding(PyleecanModel):
             csv_txt += "\n"
 
         # Write the csv file
-        with open(file_path, "w") as csv_file:
+        with open(file_path, "w", encoding="utf-8") as csv_file:
             csv_file.write(csv_txt)
 
     def find_wind_phase_color(
@@ -826,12 +699,10 @@ class Winding(PyleecanModel):
         wind_mat: np.ndarray | None = None,
         lam: Lamination | None = None,
     ) -> tuple[str | list, str | None]:
-        """Returns Color phase of the Winding surface
+        """Returns Color phase of the Winding surface.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         label : str
             the label of the surface
         wind_mat : numpy.ndarray
@@ -854,12 +725,10 @@ class Winding(PyleecanModel):
     def get_connection_mat(
         self, Zs: int | None = None, p: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
-        """Get the Winding Matrix
+        """Get the Winding Matrix.
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
         Zs : int
             Number of Slot (Integer >0)
         p : int
@@ -897,12 +766,10 @@ class Winding(PyleecanModel):
         return wind_mat
 
     def get_dim_wind(self, lam: Lamination | None = None):
-        """Get the two first dimension of the winding matrix
+        """Get the two first dimension of the winding matrix.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         lam : Lamination, optional
             Lamination holding the winding
 
@@ -918,12 +785,10 @@ class Winding(PyleecanModel):
         return wind_mat.shape[0:2]
 
     def get_periodicity(self, lam: Lamination | None = None) -> tuple[int, bool]:
-        """Computes the winding matrix (anti-)periodicity
+        """Computes the winding matrix (anti-)periodicity.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         lam : Lamination, optional
             Lamination holding the winding
 
@@ -949,12 +814,10 @@ class Winding(PyleecanModel):
         wind_mat: np.ndarray | None = None,
         lam: Lamination | None = None,
     ) -> int | None:
-        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
+        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs).
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         wind_mat : numpy.ndarray
             A matrix [Nrad,Ntan,Zs,qs] representing the winding
             (default: self.get_connection_mat())
@@ -978,7 +841,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def permute_B_C(wind_mat: np.ndarray) -> np.ndarray:
-        """Permute B & C phases
+        """Permute B & C phases.
 
         Parameters
         ----------
@@ -1014,12 +877,10 @@ class Winding(PyleecanModel):
         *,
         lam: Lamination,
     ):
-        """Plots the winding linear pattern. Method based on plot_overhang method of swat-em module
+        """Plots the winding linear pattern. Method based on plot_overhang method of swat-em module.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -1046,7 +907,7 @@ class Winding(PyleecanModel):
         ax : Axes
             Axes of the plot
         """
-        # Local import: heavy (openpyxl), for this method only
+        # Local import: swat_em loaded by this method only
         from pyleecan._vendor.swat_em import datamodel
         from pyleecan._vendor.swat_em.config import config
 
@@ -1056,11 +917,7 @@ class Winding(PyleecanModel):
             and len(config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][0]) == 4
         ):  # convert rgba to hex
             config["plt"]["phase_colors"] = [
-                "#{:02x}{:02x}{:02x}".format(
-                    int(color[0] * 255 * (1 - color[3]) + 255 * color[3]),
-                    int(color[1] * 255 * (1 - color[3]) + 255 * color[3]),
-                    int(color[2] * 255 * (1 - color[3]) + 255 * color[3]),
-                )
+                f"#{int(color[0] * 255 * (1 - color[3]) + 255 * color[3]):02x}{int(color[1] * 255 * (1 - color[3]) + 255 * color[3]):02x}{int(color[2] * 255 * (1 - color[3]) + 255 * color[3]):02x}"
                 for color in config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
             ]
         else:
@@ -1407,24 +1264,22 @@ class Winding(PyleecanModel):
 
         # Displaying the figure if necessary
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         return fig, ax
 
     def plot_radial(self, is_show_fig: bool = True, *, lam: Lamination) -> None:
-        """Plots the winding radial pattern
+        """Plots the winding radial pattern.
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
         is_show_fig : bool
             True to call fig.show
         lam : Lamination
             Lamination holding the winding
 
         """
-        # Local import: heavy (openpyxl), for this method only
+        # Local import: swat_em loaded by this method only
         from pyleecan._vendor.swat_em import datamodel
         from pyleecan._vendor.swat_em.config import config
 
@@ -1449,11 +1304,7 @@ class Winding(PyleecanModel):
             and len(config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][0]) == 4
         ):  # rgba to hex
             config["plt"]["phase_colors"] = [
-                "#{:02x}{:02x}{:02x}".format(
-                    int(color[0] * 255 * (1 - color[3]) + 255 * color[3]),
-                    int(color[1] * 255 * (1 - color[3]) + 255 * color[3]),
-                    int(color[2] * 255 * (1 - color[3]) + 255 * color[3]),
-                )
+                f"#{int(color[0] * 255 * (1 - color[3]) + 255 * color[3]):02x}{int(color[1] * 255 * (1 - color[3]) + 255 * color[3]):02x}{int(color[2] * 255 * (1 - color[3]) + 255 * color[3]):02x}"
                 for color in config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
             ]
         else:
@@ -1469,7 +1320,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def reverse_layer(wind_mat: np.ndarray) -> np.ndarray:
-        """reverse the Winding Matrix along the layer
+        """Reverse the Winding Matrix along the layer.
 
         Parameters
         ----------
@@ -1492,7 +1343,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def reverse_wind_mat(wind_mat: np.ndarray) -> np.ndarray:
-        """reverse a Winding Matrix along the slot
+        """Reverse a Winding Matrix along the slot.
 
         Parameters
         ----------
@@ -1516,7 +1367,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def shift_wind_mat(wind_mat: np.ndarray, Nshift: int) -> np.ndarray:
-        """Shift the Winding Matrix of Nshift number of Slot
+        """Shift the Winding Matrix of Nshift number of Slot.
 
         Parameters
         ----------
@@ -1536,3 +1387,78 @@ class Winding(PyleecanModel):
         assert Nshift % 1 == 0, "Nshift must be an integer"
 
         return np.roll(wind_mat, shift=Nshift, axis=2)
+
+    @staticmethod
+    def _find_wind_phase_color(
+        label: str, wind_mat: np.ndarray | None
+    ) -> tuple[str | list, str | None]:
+        """Returns Color phase of the Winding surface (first phase color without
+        winding matrix: no winding, WindingSC).
+
+        Parameters
+        ----------
+        label : str
+            the label of the surface
+
+        wind_mat : numpy.ndarray
+            A matrix [Nrad,Ntan,Zs,qs] representing the winding
+
+        Returns
+        -------
+        color: str
+            Color of the zone
+
+        """
+
+        label_dict = decode_label(label)
+        Nrad = label_dict["R_id"]
+        Ntan = label_dict["T_id"]
+        Zs_id = label_dict["S_id"]
+        if wind_mat is not None:
+            q_id = Winding._get_phase_id(wind_mat, Nrad, Ntan, Zs_id)
+            if q_id is None:  # No phase => White
+                color = "w"
+                sign = None
+            else:
+                # Looping colors when there are more than 8 phases
+                color = Winding.PHASE_COLORS[q_id % len(Winding.PHASE_COLORS)]
+                if wind_mat[Nrad, Ntan, Zs_id, q_id] > 0:
+                    sign = "+"
+                elif wind_mat[Nrad, Ntan, Zs_id, q_id] < 0:
+                    sign = "-"
+                else:
+                    sign = None
+        else:
+            color = Winding.PHASE_COLORS[0]
+            sign = None
+
+        return color, sign
+
+    @staticmethod
+    def _get_phase_id(
+        wind_mat: np.ndarray, Nrad: int, Ntan: int, Zs: int
+    ) -> int | None:
+        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs).
+
+        Parameters
+        ----------
+        wind_mat : numpy.ndarray
+            A matrix [Nrad,Ntan,Zs,qs] representing the winding
+        Nrad : int
+            Zone radial coordinate
+        Ntan : int
+            Zone tagential coordinate
+        Zs : int
+            Zone slot number coordinate
+
+        Returns
+        -------
+        q_id: int
+            Id of the phase
+
+        """
+        A = wind_mat[Nrad, Ntan, Zs, :]
+        for zz in range(len(A)):
+            if A[zz] != 0:
+                return zz
+        return None  # If all the phase are at 0 : the zone is empty

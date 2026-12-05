@@ -9,7 +9,9 @@ from pyleecan._core.io.loader import Loader
 from pyleecan._core.loading import is_loading, loading
 from pyleecan.geometry import Segment
 from pyleecan.machine import LamHole, LamSlotWind
+from pyleecan.magnetics import MagFEMM
 from pyleecan.slot import HoleM50, SlotW10
+from pyleecan.use_case import UseCaseSimu
 
 
 def test_context():
@@ -68,3 +70,14 @@ def test_machine_files_load_outside_the_context(tmp_path):
     LamSlotWind(L1=0.1).save(path)
     assert load(path).L1 == 0.1
     assert not is_loading()
+
+
+def test_strings_kept(tmp_path):
+    """Strings of fields accepting them are values, not names of files."""
+    case = UseCaseSimu(name="case", machines=["Toyota_Prius"])
+    case.save(tmp_path / "case.json")
+    assert load(tmp_path / "case.json").machines == ["Toyota_Prius"]  # Library name
+    mag = MagFEMM(solution_list=["B", "A_z^{element}"])
+    mag.save(tmp_path / "mag.json")
+    loaded = load(tmp_path / "mag.json")
+    assert loaded.solution_list == ["B", "A_z^{element}"]  # Literal

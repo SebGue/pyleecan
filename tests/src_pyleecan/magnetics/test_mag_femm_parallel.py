@@ -10,10 +10,10 @@ import pytest
 from pyleecan import load_machine
 from pyleecan.interfaces.femm.femm5_handler import find_femm5
 from pyleecan.interfaces.femm.handlers import has_femm42
+from pyleecan.machine import Skew
 from pyleecan.magnetics import MagFEMM
 from pyleecan.magnetics.mag_femm import _TimeSteps
-from pyleecan.output import Output, OutMagFEMM
-from pyleecan.machine import Skew
+from pyleecan.output import OutMagFEMM, Output
 from pyleecan.simulation import InputCurrent, OPdq, Simu1
 
 VERSIONS = [
@@ -41,7 +41,7 @@ def simulation(path, nb_worker, **kwargs):
 
 
 def values(out):
-    """Arrays of the results"""
+    """Arrays of the results."""
     arrays = [out.mag.Tem.values, out.mag.Phi_wind["Stator-0"].values]
     arrays += [x.values for x in out.mag.B.components.values()]
     if out.mag.meshsolution is not None:
@@ -76,7 +76,7 @@ def test_same_results(monkeypatch, tmp_path, version, is_sliding_band):
 @pytest.mark.parametrize("version", VERSIONS)
 @pytest.mark.parametrize("nb_worker", [1, 2])
 def test_import_file(monkeypatch, tmp_path, version, nb_worker):
-    """Without sliding band, the file given by the user is not changed"""
+    """Without sliding band, the file given by the user is not changed."""
     monkeypatch.setenv("PYLEECAN_FEMM", version)
     first = simulation(tmp_path / "a", 1, is_sliding_band=False).run()
     path = tmp_path / "user.fem"
@@ -95,7 +95,7 @@ def test_import_file(monkeypatch, tmp_path, version, nb_worker):
 
 
 def run_parallel(mag, output, tmp_path, Nt, solve):
-    """solve_timesteps with solve_worker replaced, FEMM not started"""
+    """solve_timesteps with solve_worker replaced, FEMM not started."""
     path = tmp_path / "model.fem"
     path.touch()
     opened = []
@@ -130,18 +130,21 @@ def run_parallel(mag, output, tmp_path, Nt, solve):
 def test_steps(tmp_path, nb_worker, Nt):
     """Each time step is solved once, the fields are in the order of the steps; worker 0 is
     the open FEMM, the others new ones; each on its copy of the drawn file (not changed); the
-    worker of the last step moves its results next to the drawn file"""
+    worker of the last step moves its results next to the drawn file.
+    """
     workers = {}
 
     def solve(self, femm, file, indices, steps, id_worker, result_ans):
         workers[id_worker] = (femm, Path(file).name, result_ans)
         Path(file).with_suffix(".ans").write_text("results")
         values = indices.astype(float)[:, None]
-        return values, values, values, values, f"mesh {indices[0]}", {}, values
+        return {"B": values, "A_z^{element}": values}, f"mesh {indices[0]}", {}
 
     mag = MagFEMM(nb_worker=nb_worker, is_get_meshsolution=True)
-    main, (B, *_, mesh, groups, A) = run_parallel(mag, Output(), tmp_path, Nt, solve)
-    assert B[:, 0].tolist() == A[:, 0].tolist() == list(range(Nt))
+    main, (fields, mesh, groups) = run_parallel(mag, Output(), tmp_path, Nt, solve)
+    assert list(fields) == ["B", "A_z^{element}"]
+    assert fields["B"][:, 0].tolist() == fields["A_z^{element}"][:, 0].tolist()
+    assert fields["B"][:, 0].tolist() == list(range(Nt))
     assert mesh == "mesh 0" and groups == {}
     used = min(nb_worker, Nt)
     assert sorted(workers) == list(range(used))
@@ -156,13 +159,12 @@ def test_steps(tmp_path, nb_worker, Nt):
 
 @pytest.mark.parametrize("is_show_window, argument", [(False, 1), (True, 0)])
 def test_show_window(tmp_path, is_show_window, argument):
-    """The workers start FEMM with its window (openfemm(0)) or without (openfemm(1))"""
+    """The workers start FEMM with its window (openfemm(0)) or without (openfemm(1))."""
     workers = []
 
     def solve(self, femm, file, indices, steps, id_worker, result_ans):
         workers.append(femm)
-        values = indices.astype(float)[:, None]
-        return values, values, values, values, None, {}, values
+        return None, None, None  # No mesh solution
 
     mag = MagFEMM(nb_worker=2, is_show_window=is_show_window)
     main, _ = run_parallel(mag, Output(), tmp_path, 4, solve)
@@ -173,7 +175,7 @@ def test_show_window(tmp_path, is_show_window, argument):
 
 @pytest.mark.parametrize("failing", [0, 1])
 def test_error(tmp_path, failing):
-    """An error in a worker: raised, the programs are stopped and the files removed"""
+    """An error in a worker: raised, the programs are stopped and the files removed."""
 
     def solve(self, femm, file, indices, steps, id_worker, result_ans):
         if id_worker == failing:
@@ -184,7 +186,7 @@ def test_error(tmp_path, failing):
 
 
 def run_slices(tmp_path, nb_worker, Nt, shifts):
-    """solve_slices with solve_slice replaced: (copy of MagFEMM, its angles) by slice"""
+    """solve_slices with solve_slice replaced: (copy of MagFEMM, its angles) by slice."""
     path = tmp_path / "model.fem"
     path.write_text("drawn")
     seen = []
@@ -204,7 +206,7 @@ def run_slices(tmp_path, nb_worker, Nt, shifts):
 
 @pytest.mark.parametrize("nb_worker, Nt", [(4, 1), (3, 2), (8, 3)])
 def test_slices_together(tmp_path, nb_worker, Nt):
-    """More workers than time steps: slices solved together, each on a copy of the file"""
+    """More workers than time steps: slices solved together, each on a copy of the file."""
     shifts = [(0.0, 0.1), (0.0, 0.2), (0.0, 0.3), (0.0, 0.4)]
     mag, out_dicts, seen = run_slices(tmp_path, nb_worker, Nt, shifts)
     assert [x["angles"] for x in out_dicts] == shifts  # In the order of the slices
@@ -218,7 +220,7 @@ def test_slices_together(tmp_path, nb_worker, Nt):
 
 @pytest.mark.parametrize("nb_worker, Nt", [(1, 1), (2, 2), (4, 10)])
 def test_slices_one_after_the_other(tmp_path, nb_worker, Nt):
-    """As many workers as time steps or fewer: the slices one after the other, on the workers"""
+    """As many workers as time steps or fewer: the slices one after the other, on the workers."""
     shifts = [(0.0, 0.1), (0.0, 0.2)]
     mag, out_dicts, seen = run_slices(tmp_path, nb_worker, Nt, shifts)
     assert [x["angles"] for x in out_dicts] == shifts
@@ -228,7 +230,7 @@ def test_slices_one_after_the_other(tmp_path, nb_worker, Nt):
 @pytest.mark.femm
 @pytest.mark.parametrize("version", VERSIONS)
 def test_slices_same_results(monkeypatch, tmp_path, version):
-    """Skew, 3 slices and 2 time steps: the same results with the slices solved together"""
+    """Skew, 3 slices and 2 time steps: the same results with the slices solved together."""
     monkeypatch.setenv("PYLEECAN_FEMM", version)
     machine = load_machine("SPMSM_skew")
     machine.rotor.skew = Skew(type_skew="linear", is_step=True, rate=0.5, Nstep=3)
@@ -254,7 +256,8 @@ def test_slices_same_results(monkeypatch, tmp_path, version):
 @pytest.mark.parametrize("version", VERSIONS)
 def test_drawn_file_reused(monkeypatch, tmp_path, version):
     """Without sliding band, the drawn file is not replaced by the last time step (rotor
-    turned): reused, it gives the same results"""
+    turned): reused, it gives the same results.
+    """
     monkeypatch.setenv("PYLEECAN_FEMM", version)
     first = simulation(tmp_path / "a", 1, is_sliding_band=False).run()
     path = tmp_path / "drawn.fem"

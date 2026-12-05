@@ -1,10 +1,10 @@
-"""Objects of every class, with a value in the fields which have no default"""
+"""Objects of every class, with a value in the fields which have no default."""
 
+import types
 from collections.abc import Callable
-from typing import Annotated, get_args, get_origin
+from typing import Annotated, Union, get_args, get_origin
 
 import numpy as np
-
 
 SAMPLES = {
     np.ndarray: lambda: np.array([1.5]),
@@ -17,7 +17,7 @@ SAMPLES = {
 
 
 def model_samples():
-    """Value of a required field typed by a model (abstract ones: a child)"""
+    """Value of a required field typed by a model (abstract ones: a child)."""
     # Imported when used: tests/data is imported by every test
     from pyleecan.import_data import ImportMatrixVal
     from pyleecan.scidatatool import Data1D, DataTime, VectorField
@@ -36,22 +36,28 @@ def model_samples():
 
 
 def sample(annotation):
-    """Value accepted by a field without default"""
+    """Value accepted by a field without default."""
     name = getattr(annotation, "__name__", "")
     models = model_samples()
     if name in models:
         return models[name]()
     origin = get_origin(annotation)
-    if origin is Annotated:
-        return sample(get_args(annotation)[0])
+    if origin is Annotated or origin in (Union, types.UnionType):
+        return sample(get_args(annotation)[0])  # A union: its first type
     kind = origin or annotation
+    from pyleecan._core.pyleecan_model import (
+        PyleecanModel,  # Imported when used, as model_samples
+    )
+
+    if isinstance(kind, type) and issubclass(kind, PyleecanModel):
+        return new(kind)
     if str(kind) == "collections.abc.Callable":
         kind = Callable
     return SAMPLES.get(kind, lambda: 1.5)()
 
 
 def new(cls, **values):
-    """Object with the default values, and a value in the fields without default"""
+    """Object with the default values, and a value in the fields without default."""
     required = {
         name: sample(info.annotation)
         for name, info in cls.model_fields.items()

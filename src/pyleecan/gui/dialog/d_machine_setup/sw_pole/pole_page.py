@@ -9,7 +9,7 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 
 
 class PolePage(SlotPage):
-    """Page to set the slot of a salient pole (outputs in the .ui file)"""
+    """Page to set the slot of a salient pole (outputs in the .ui file)."""
 
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
@@ -31,7 +31,7 @@ class PolePage(SlotPage):
         """Output label of the .ui file"""
 
     def comp_output(self):
-        """Update the output with the computed values ("?" if the slot is not valid)"""
+        """Update the output with the computed values ("?" if the slot is not valid)."""
         unit = gui_option.unit
         lam = self.lamination
         self.out_tooth_width.hide()
@@ -55,5 +55,5 @@ class PolePage(SlotPage):
         self.out_yoke_height.setText(self.tr("Yoke height: ") + texts["yoke"])
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         return self.g_output

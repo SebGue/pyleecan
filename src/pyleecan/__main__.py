@@ -1,8 +1,6 @@
-"""``python -m pyleecan``: start the GUI."""
+"""``python -m pyleecan``: start the GUI, or ``python -m pyleecan workspace``: the VS Code workspace."""
 
-from sys import argv
-
-from pyleecan.gui.run_gui import run_GUI
+from pyleecan import main
 
 if __name__ == "__main__":
-    run_GUI(argv)
+    main()

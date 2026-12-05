@@ -1,18 +1,19 @@
-# -*- coding: utf-8 -*-
 
 import sys
-import mock
-import matplotlib.pyplot as plt
+from unittest import mock
 
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
 from pyleecan._core.incomplete import incomplete_object
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_syrm import MachineSyRM
 from pyleecan.machine.magnet import Magnet
+from pyleecan.material.material import Material
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.hole_m51 import HoleM51
 from pyleecan.slot.hole_m52 import HoleM52
@@ -26,22 +27,14 @@ from pyleecan.slot.hole_m61 import HoleM61
 from pyleecan.slot.hole_m62 import HoleM62
 from pyleecan.slot.hole_m63 import HoleM63
 from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
-from pyleecan.material.material import Material
-
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 
 
-import pytest
-
-
-class TestSMHoleMag(object):
-    """Test that the widget SMHoleMag behave like it should"""
+class TestSMHoleMag:
+    """Test that the widget SMHoleMag behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test SMHoleMag")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -50,11 +43,11 @@ class TestSMHoleMag(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         self.test_obj = MachineIPMSM(type_machine=8)
         self.test_obj.stator = LamSlotWind()
         self.test_obj.stator.winding.p = 4
@@ -87,7 +80,7 @@ class TestSMHoleMag(object):
         self.widget2.is_test = True
 
     def test_init(self):
-        """Check that the Widget initialize to the correct hole"""
+        """Check that the Widget initialize to the correct hole."""
 
         assert (
             self.widget.out_hole_pitch.text()
@@ -130,7 +123,7 @@ class TestSMHoleMag(object):
         assert self.widget.out_hole_pitch.text() == "Slot pitch: 360 / 2p = ?"
 
     def test_init_SyRM(self):
-        """Check that the Widget initialize to the correct hole"""
+        """Check that the Widget initialize to the correct hole."""
 
         assert (
             self.widget2.out_hole_pitch.text()
@@ -144,7 +137,7 @@ class TestSMHoleMag(object):
         assert self.widget2.tab_hole.widget(0).c_hole_type.count() == 13
 
     def test_init_SyRM_51(self):
-        """Check that the Widget initialize to the correct hole"""
+        """Check that the Widget initialize to the correct hole."""
 
         self.test_obj2.rotor.hole = list()
         self.test_obj2.rotor.hole.append(
@@ -193,7 +186,7 @@ class TestSMHoleMag(object):
         assert self.widget2.tab_hole.widget(0).w_hole.lf_H2.text() == "0.21"
 
     def test_init_51(self):
-        """Check that you can edit a hole 51"""
+        """Check that you can edit a hole 51."""
         self.test_obj.rotor.hole[0] = HoleM51(Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -211,7 +204,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_52(self):
-        """Check that you can edit a hole 52"""
+        """Check that you can edit a hole 52."""
         self.test_obj.rotor.hole[0] = HoleM52(Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -229,7 +222,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_52R(self):
-        """Check that you can edit a hole 52R"""
+        """Check that you can edit a hole 52R."""
         self.test_obj.rotor.hole[0] = HoleM52R(Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -247,7 +240,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_53(self):
-        """Check that you can edit a hole 53"""
+        """Check that you can edit a hole 53."""
         self.test_obj.rotor.hole[0] = HoleM53(Zh=11)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -265,7 +258,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_57(self):
-        """Check that you can edit a hole 57"""
+        """Check that you can edit a hole 57."""
         self.test_obj.rotor.hole[0] = HoleM57(Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -283,7 +276,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_58(self):
-        """Check that you can edit a hole 58"""
+        """Check that you can edit a hole 58."""
         self.test_obj.rotor.hole[0] = HoleM58(Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -301,7 +294,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_60(self):
-        """Check that you can edit a hole 60"""
+        """Check that you can edit a hole 60."""
         self.test_obj.rotor.hole[0] = incomplete_object(HoleM60, Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -319,7 +312,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_61(self):
-        """Check that you can edit a hole 61"""
+        """Check that you can edit a hole 61."""
         self.test_obj.rotor.hole[0] = incomplete_object(HoleM61, Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -337,7 +330,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_62(self):
-        """Check that you can edit a hole 62"""
+        """Check that you can edit a hole 62."""
         self.test_obj.rotor.hole[0] = incomplete_object(HoleM62, Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -355,7 +348,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_63(self):
-        """Check that you can edit a hole 63"""
+        """Check that you can edit a hole 63."""
         self.test_obj.rotor.hole[0] = incomplete_object(HoleM63, Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
@@ -373,7 +366,7 @@ class TestSMHoleMag(object):
         )
 
     def test_init_UD(self):
-        """Check that you can edit a hole UD"""
+        """Check that you can edit a hole UD."""
         self.test_obj.rotor.hole[0] = HoleUD(Zh=20)
         self.test_obj.rotor.hole[0].magnet_dict["magnet_0"] = Magnet()
         self.test_obj.rotor.hole[0].magnet_dict["magnet_0"].mat_type.name = "Magnet1"
@@ -396,7 +389,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(1)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM51
+        assert type(self.test_obj.rotor.hole[0]) is HoleM51
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -410,7 +403,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(2)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM52
+        assert type(self.test_obj.rotor.hole[0]) is HoleM52
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -424,7 +417,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(3)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM52R
+        assert type(self.test_obj.rotor.hole[0]) is HoleM52R
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -438,7 +431,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(4)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM53
+        assert type(self.test_obj.rotor.hole[0]) is HoleM53
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -452,7 +445,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(5)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM57
+        assert type(self.test_obj.rotor.hole[0]) is HoleM57
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -466,7 +459,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(6)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM58
+        assert type(self.test_obj.rotor.hole[0]) is HoleM58
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -480,7 +473,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(7)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM60
+        assert type(self.test_obj.rotor.hole[0]) is HoleM60
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -494,7 +487,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(8)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM61
+        assert type(self.test_obj.rotor.hole[0]) is HoleM61
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -508,7 +501,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(9)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM62
+        assert type(self.test_obj.rotor.hole[0]) is HoleM62
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -522,7 +515,7 @@ class TestSMHoleMag(object):
         """ """
         self.widget.tab_hole.widget(0).c_hole_type.setCurrentIndex(10)
 
-        assert type(self.test_obj.rotor.hole[0]) == HoleM63
+        assert type(self.test_obj.rotor.hole[0]) is HoleM63
         assert (
             self.widget.out_hole_pitch.text()
             == "Slot pitch: 360 / 2p = 45 [°] = 0.7854 [rad]"
@@ -533,7 +526,7 @@ class TestSMHoleMag(object):
         )
 
     def test_SyRM_set_type_54_51_54(self):
-        """Set a type 54 for a SyRM then set a 51 to check how the magnets are handled"""
+        """Set a type 54 for a SyRM then set a 51 to check how the magnets are handled."""
         # Init a HoleM54
         assert self.widget2.tab_hole.widget(0).c_hole_type.currentIndex() == 5
         assert (
@@ -547,8 +540,8 @@ class TestSMHoleMag(object):
         assert (
             self.widget2.tab_hole.widget(0).c_hole_type.currentText() == "Hole Type 51"
         )
-        assert type(self.test_obj2.rotor.hole[0]) == HoleM51
-        assert self.test_obj2.rotor.hole[0].magnet_0 == None
+        assert type(self.test_obj2.rotor.hole[0]) is HoleM51
+        assert self.test_obj2.rotor.hole[0].magnet_0 is None
         assert self.test_obj2.rotor.hole[0].Zh == 16
 
         # Set type 54
@@ -557,7 +550,7 @@ class TestSMHoleMag(object):
         assert (
             self.widget2.tab_hole.widget(0).c_hole_type.currentText() == "Hole Type 54"
         )
-        assert type(self.test_obj2.rotor.hole[0]) == HoleM54
+        assert type(self.test_obj2.rotor.hole[0]) is HoleM54
         assert self.test_obj2.rotor.hole[0].Zh == 16
 
     def test_add_remove_hole(self):
@@ -567,14 +560,14 @@ class TestSMHoleMag(object):
         self.widget.b_add.clicked.emit()
 
         assert len(self.test_obj.rotor.hole) == 2
-        assert type(self.test_obj.rotor.hole[1]) == HoleM50
+        assert type(self.test_obj.rotor.hole[1]) is HoleM50
         assert self.test_obj.rotor.hole[1].Zh == 8
         assert self.widget.tab_hole.count() == 2
 
         self.widget.b_add.clicked.emit()
 
         assert len(self.test_obj.rotor.hole) == 3
-        assert type(self.test_obj.rotor.hole[2]) == HoleM50
+        assert type(self.test_obj.rotor.hole[2]) is HoleM50
         assert self.test_obj.rotor.hole[2].Zh == 8
         assert self.widget.tab_hole.count() == 3
         assert self.widget.tab_hole.tabText(0) == "Hole Set 1"
@@ -586,7 +579,7 @@ class TestSMHoleMag(object):
         )
         b_remove.clicked.emit()
         assert len(self.test_obj.rotor.hole) == 2
-        assert type(self.test_obj.rotor.hole[1]) == HoleM50
+        assert type(self.test_obj.rotor.hole[1]) is HoleM50
         assert self.widget.tab_hole.count() == 2
 
         b_remove = self.widget.tab_hole.tabBar().tabButton(
@@ -615,7 +608,7 @@ class TestSMHoleMag(object):
         self.widget2.b_add.clicked.emit()
 
         assert len(self.test_obj2.rotor.hole) == 2
-        assert type(self.test_obj2.rotor.hole[1]) == HoleM50
+        assert type(self.test_obj2.rotor.hole[1]) is HoleM50
         assert self.test_obj2.rotor.hole[1].Zh == 16
         assert self.widget2.tab_hole.count() == 2
 

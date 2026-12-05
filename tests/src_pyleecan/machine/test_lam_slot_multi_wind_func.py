@@ -1,8 +1,9 @@
 
 from numpy import linspace, pi
+from numpy.testing import assert_array_almost_equal
+
 from pyleecan import load_machine
 from pyleecan.machine.lam_slot_multi_wind import LamSlotMultiWind
-from numpy.testing import assert_array_almost_equal
 
 
 def test_wind_func():
@@ -19,7 +20,7 @@ def test_wind_func():
 
     # Slots are duplicated to get 6 of each in alternance
     slot_list = list()
-    for ii in range(12):
+    for _ in range(12):
         slot_list.append(Slot1.model_copy(deep=True))
 
     # Assign slots to stator and set positions

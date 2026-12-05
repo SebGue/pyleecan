@@ -1,38 +1,38 @@
 import sys
-from os.path import isdir, isfile, join
-from shutil import copytree, rmtree
+from os.path import isfile, join
+from shutil import copytree
+from unittest import mock
+
 import pytest
-import mock
 from PySide6 import QtWidgets
+
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, load, load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
     SMachineDimension,
 )
-from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
-from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
-
 from tests.data import TEST_DATA_DIR
 
 Ref_path = join(TEST_DATA_DIR, "material", "workflow")
 
 
-class TestDMatlibWF(object):
+class TestDMatlibWF:
     """Check that the GUI enables to set/modified/add/delete material from the
     Material library and the machine.
     The test machine / library has the following characteristics:
     - stator.mat_type, rotor.mat_type, shaft.mat_type == M400-50A same as matlib
     - rotor.hole[0] = Air missing from Reference library
     - rotor.hole[0].magnet_0.mat_type is an altered version of MagnetPrius
-    - rotor.hole[0].magnet_1.mat_type matches MagnetPrius from Library
+    - rotor.hole[0].magnet_1.mat_type matches MagnetPrius from Library.
     """
 
     @pytest.fixture(autouse=True)
     def setup(self, tmp_path):
-        """Setup the workspace and the GUI"""
+        """Setup the workspace and the GUI."""
 
         # Setup workspace with machine and material copy
         self.WS_path = WS_path = join(tmp_path, "workspace")
@@ -49,7 +49,7 @@ class TestDMatlibWF(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestDMatlibWF")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -58,11 +58,11 @@ class TestDMatlibWF(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after all the test"""
+        """Exit the app after all the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Test that Machine GUI and WMatSelect are correctly loaded"""
+        """Test that Machine GUI and WMatSelect are correctly loaded."""
         # Check content of MatLib
         assert self.widget.material_dict is not None
         mat_dict = self.widget.material_dict
@@ -133,7 +133,7 @@ class TestDMatlibWF(object):
         assert [combo.itemText(i) for i in range(combo.count())] == exp_items
 
     def test_edit_matlib(self):
-        """Edit a material in the Library and check changes in machine"""
+        """Edit a material in the Library and check changes in machine."""
         # Check initial state
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1
@@ -167,7 +167,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_edit_machine_material(self):
-        """Edit a material from the machine"""
+        """Edit a material from the machine."""
         # Check initial state
         assert self.widget.machine.rotor.hole[0].mat_void.struct.rho == 1.2044
         # Open DMatlib
@@ -194,7 +194,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_edit_machine_material_several(self):
-        """Edit a material from the machine with several "old" material"""
+        """Edit a material from the machine with several "old" material."""
         # Change M400-50A as old material
         machine = self.widget.machine.model_copy(deep=True)
         machine.stator.mat_type.elec.rho = 12
@@ -236,7 +236,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_new_matlib(self):
-        """Create a new material in the Library and check changes in the GUI"""
+        """Create a new material in the Library and check changes in the GUI."""
         # Check initial state
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1
@@ -291,7 +291,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_new_machine_material(self):
-        """Create a new material for the machine and check changes in the GUI"""
+        """Create a new material for the machine and check changes in the GUI."""
         # Check initial state
         assert self.widget.machine.rotor.hole[0].magnet_0.mat_type.struct.rho == 7500
         assert not isfile(join(self.WS_path, "MagnetPrius_old.json"))
@@ -338,7 +338,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_copy_machine_material(self):
-        """Copy a material for the machine and check changes in the GUI"""
+        """Copy a material for the machine and check changes in the GUI."""
         # Check initial state
         assert self.widget.machine.rotor.hole[0].magnet_0.mat_type.struct.rho == 7500
         assert not isfile(join(self.WS_path, "MagnetPrius_old.json"))
@@ -370,7 +370,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_rename_matlib(self):
-        """rename a material in the Library and check changes in machine"""
+        """Rename a material in the Library and check changes in machine."""
         # Check initial state
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1
@@ -427,7 +427,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_rename_machine_material(self):
-        """rename a material in the machine and check changes in machine"""
+        """Rename a material in the machine and check changes in machine."""
         # Check initial state
         assert self.widget.machine.rotor.hole[0].mat_void.struct.rho == 1.2044
         assert self.widget.machine.rotor.hole[0].mat_void.name == "Air"
@@ -478,7 +478,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_delete_matlib(self):
-        """Check that you can delete a material from the material library"""
+        """Check that you can delete a material from the material library."""
         # Check initial state
         assert isfile(join(self.WS_path, "M400-50A.json"))
         # Open DMatlib
@@ -520,7 +520,7 @@ class TestDMatlibWF(object):
         dialog.close()
 
     def test_edit_matlib_to_machine(self):
-        """Edit a material in the Library and save it in the machine"""
+        """Edit a material in the Library and save it in the machine."""
         # Check initial state
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1

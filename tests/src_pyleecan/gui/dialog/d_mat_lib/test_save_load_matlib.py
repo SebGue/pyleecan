@@ -1,27 +1,24 @@
-# -*- coding: utf-8 -*-
 
 import sys
-from os import listdir, mkdir, remove
-from os.path import abspath, basename, isdir, isfile, join
-from shutil import copyfile, rmtree
+from os import listdir, mkdir
+from os.path import isfile, join
+from shutil import copyfile
 
+import pytest
 from PySide6 import QtWidgets
 
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY
 from tests.data import TEST_DATA_DIR
 
 
-import pytest
-
-
-class Testsave_load_matlib(object):
-    """Test that the widget DMachineSetup and DMatLib can save/load the MatLib (old and new)"""
+class Testsave_load_matlib:
+    """Test that the widget DMachineSetup and DMatLib can save/load the MatLib (old and new)."""
 
     @pytest.fixture
     def setup(self, tmp_path):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         if not QtWidgets.QApplication.instance():
             self.app = QtWidgets.QApplication(sys.argv)
@@ -36,7 +33,7 @@ class Testsave_load_matlib(object):
         self.app.quit()
 
     def test_load_save_several_file(self, setup):
-        """Check that you can load/save several machine files"""
+        """Check that you can load/save several machine files."""
         # Copy the matlib
         mkdir(join(setup["work_path"], "Lamination"))
         mkdir(join(setup["work_path"], "Magnet"))
@@ -103,8 +100,8 @@ def compare_file(file_path1, file_path2):
     # name2 = basename(file_path2)
     # if name1 != name2:
     #     return "Different file name: (" + name1 + ", " + name2 + ")"
-    with open(file_path1) as file1:
-        with open(file_path2) as file2:
+    with open(file_path1, encoding="utf-8") as file1:
+        with open(file_path2, encoding="utf-8") as file2:
             lines1 = file1.readlines()
             lines2 = file2.readlines()
             if len(lines1) != len(lines2):

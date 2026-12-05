@@ -1,16 +1,17 @@
-import pytest
 import json
-
 from os.path import join
+
+import pytest
+
 from pyleecan import load_machine
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.output.output import Output
-from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.magnetics.mag_elmer import MagElmer
+from pyleecan.output.output import Output
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.slot_m10 import SlotM10
 
 try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
-except:
+except ImportError:
     gmsh_pyleecan = ImportError
 
 MagElmer_BP_dict = MagElmer._get_BP_dict()
@@ -34,9 +35,11 @@ mesh_dict = {
     "airbox_line_2": 10,
     "airbox_arc": 20,
 }
+
+
 @pytest.mark.gmsh
 def test_gmsh_ipm(tmp_path):
-    """Check generation of the 2D mesh with gmsh"""
+    """Check generation of the 2D mesh with gmsh."""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
@@ -62,13 +65,15 @@ def test_gmsh_ipm(tmp_path):
         path_save=join(tmp_path, "GSMH_model_ipm.msh"),
     )
 
-    with open("test_gmsh_ipm.json", "w") as fw:
+    with open(join(tmp_path, "test_gmsh_ipm.json"), "w", encoding="utf-8") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
-    return gmsh_dict
+    assert gmsh_dict  # The surfaces of the model
+
+
 @pytest.mark.gmsh
 def test_gmsh_spm(tmp_path):
-    """Check generation of the 2D mesh with gmsh"""
+    """Check generation of the 2D mesh with gmsh."""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
@@ -95,14 +100,16 @@ def test_gmsh_spm(tmp_path):
         path_save=join(tmp_path, "GSMH_model_spm.msh"),
     )
 
-    with open("test_gmsh_spm.json", "w") as fw:
+    with open(join(tmp_path, "test_gmsh_spm.json"), "w", encoding="utf-8") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
-    return gmsh_dict
+    assert gmsh_dict  # The surfaces of the model
+
+
 @pytest.mark.gmsh
 # @pytest.mark.SPMSM
 def test_gmsh_benchmark(tmp_path):
-    """Check generation of the 2D mesh with gmsh"""
+    """Check generation of the 2D mesh with gmsh."""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
@@ -128,10 +135,10 @@ def test_gmsh_benchmark(tmp_path):
         path_save=join(tmp_path, "GSMH_model_benchmark.geo"),
     )
 
-    with open("test_gmsh_ipm.json", "w") as fw:
+    with open(join(tmp_path, "test_gmsh_ipm.json"), "w", encoding="utf-8") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
-    return gmsh_dict
+    assert gmsh_dict  # The surfaces of the model
 
 
 def encode_complex(z):

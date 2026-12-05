@@ -1,9 +1,8 @@
-from PySide6.QtCore import QModelIndex, QSize, Qt, QAbstractTableModel, Signal
+from PySide6.QtCore import QAbstractTableModel, QModelIndex, QSize, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
 
-from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan._core.class_info import ClassInfo
-
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 NAME_KEY = "name"
 """Key of the name of a parameter"""
@@ -35,13 +34,13 @@ HEADER_HEIGHT_HINT = 20
 
 
 class WTableParameterModel(QAbstractTableModel):
-    """Qt model of the fields of an object"""
+    """Qt model of the fields of an object."""
 
     dataChanged = Signal()
     """Signal: the data changed"""
 
     def __init__(self, obj):
-        super(WTableParameterModel, self).__init__()
+        super().__init__()
         self._class_dict = ClassInfo().get_dict()
         self._obj = obj
         self._propList = []
@@ -50,11 +49,11 @@ class WTableParameterModel(QAbstractTableModel):
         self.generatePropList(obj)
 
     def columnCount(self, parent=QModelIndex()):
-        """Number of columns (Qt model)"""
+        """Number of columns (Qt model)."""
         return len(self._items)
 
     def data(self, index, role=Qt.ItemDataRole.UserRole):
-        """Value of an item (Qt model)"""
+        """Value of an item (Qt model)."""
         propDict = self._propList[index.row()]
         item = self._items[index.column()]
 
@@ -103,14 +102,14 @@ class WTableParameterModel(QAbstractTableModel):
             return propDict[item]
 
     def editable(self, row):
-        """True if the value of a row can be edited"""
+        """True if the value of a row can be edited."""
         propDict = self._propList[row]
         if propDict["_editable_"]:
             return True
         return False
 
     def flags(self, index):
-        """What can be done with an item (Qt model)"""
+        """What can be done with an item (Qt model)."""
         if self._items[index.column()] == VALUE_KEY:
             if self.editable(index.row()):
                 return Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsEditable  # | Qt.ItemIsSelectable
@@ -118,7 +117,7 @@ class WTableParameterModel(QAbstractTableModel):
         return Qt.ItemFlag.ItemIsEnabled  # Qt.NoItemFlags
 
     def generatePropList(self, obj):
-        """Fields of an object, and what can be edited"""
+        """Fields of an object, and what can be edited."""
         if self.isPyleecanType(obj):
             props = self._class_dict[type(obj).__name__]["properties"]
             for _propDict in props:
@@ -152,7 +151,7 @@ class WTableParameterModel(QAbstractTableModel):
                     self._propList.append(propDict)
 
     def headerData(self, column, orientation, role=Qt.ItemDataRole.DisplayRole):
-        """Header of a row or of a column (Qt model)"""
+        """Header of a row or of a column (Qt model)."""
         if orientation == Qt.Orientation.Horizontal:
             if role == Qt.ItemDataRole.DisplayRole:
                 return self._items[column]
@@ -173,15 +172,15 @@ class WTableParameterModel(QAbstractTableModel):
                 return font
 
     def isPyleecanType(self, obj):
-        """True for an object of a pyleecan class"""
+        """True for an object of a pyleecan class."""
         return type(obj).__name__ in self._class_dict.keys()
 
     def rowCount(self, parent=QModelIndex()):
-        """Number of rows (Qt model)"""
+        """Number of rows (Qt model)."""
         return len(self._propList)
 
     def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
-        """Change the value of an item, False if it is refused (Qt model)"""
+        """Change the value of an item, False if it is refused (Qt model)."""
         if role == Qt.ItemDataRole.EditRole:
             # get the class of the objects property that is edited
             propDict = self._propList[index.row()]
@@ -196,7 +195,7 @@ class WTableParameterModel(QAbstractTableModel):
 
             try:
                 new_value = cls(value)
-            except:
+            except Exception:
                 return False
 
             if self.data(index, role=Qt.ItemDataRole.EditRole) != new_value:

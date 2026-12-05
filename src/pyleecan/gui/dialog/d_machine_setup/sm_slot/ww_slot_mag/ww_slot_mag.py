@@ -12,14 +12,14 @@ from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelect
 
 
 class WWSlotMag(QGroupBox):
-    """Setup of QGroupBox for output for Winding Slot"""
+    """Setup of QGroupBox for output for Winding Slot."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
     """Signal: the machine changed (to save)"""
 
     def __init__(self, parent=None):
-        """Initialize the widget"""
+        """Initialize the widget."""
 
         QGroupBox.__init__(self, parent)
 
@@ -55,14 +55,14 @@ class WWSlotMag(QGroupBox):
         )
 
     def set_type_magnetization(self, index):
-        """Signal to update the type of magnetization"""
+        """Signal to update the type of magnetization."""
         self.lamination.magnet.type_magnetization = index
 
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
     def update_widget(self, lamination, material_dict, machine=None):
-        """Show the magnet of a lamination"""
+        """Show the magnet of a lamination."""
         self.lamination = lamination
         self.material_dict = material_dict
         self.machine = machine

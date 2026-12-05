@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from os.path import join
 
@@ -7,16 +6,14 @@ import matplotlib.pyplot as plt
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w15 import SlotW15
-
 from tests.data.windings import wind_mat
-
 
 """pytesy for Lamination with winding plot"""
 
 
-class Test_Slot_15_plot(object):
+class Test_Slot_15_plot:
     def test_Lam_Wind_15_wind_22(self, tmp_path):
-        """Test machine plot with Slot 15 and winding rad=2, tan=2"""
+        """Test machine plot with Slot 15 and winding rad=2, tan=2."""
         print("\nTest plot Slot 15 rad=2, tan=2")
         plt.close("all")
         test_obj = LamSlotWind(

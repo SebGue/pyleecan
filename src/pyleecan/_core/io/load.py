@@ -3,15 +3,22 @@
 from __future__ import annotations
 
 import os
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, TypeVar, overload
 
 from pyleecan._core.equality import differences
-from pyleecan._core.errors import LoadMissingFolderError
+from pyleecan._core.errors import LoadMissingFolderError, LoadWrongTypeError
 from pyleecan._core.io.loader import Loader
+from pyleecan._core.logger_context import get_logger
+from pyleecan.machine.machine import Machine
+from pyleecan.material.material import Material
 
 if TYPE_CHECKING:
-    from pyleecan.machine.machine import Machine
-    from pyleecan.material.material import Material
+    from pyleecan._core.pyleecan_model import PyleecanModel
+
+T = TypeVar("T", bound="PyleecanModel")
+"""Class of a loaded object, given to ``load``"""
+M = TypeVar("M", bound=Machine)
+"""Class of a loaded machine, given to ``load_machine``"""
 
 # Matlib Keys
 LIB_KEY = "RefMatLib"
@@ -22,25 +29,38 @@ PATH_KEY = "MATLIB_PATH"
 """Key of the folder of the material library in the dict of load_machine_materials"""
 
 
-def load(source: str | dict):
-    """Load a pyleecan object
+@overload
+def load(source: str | dict) -> PyleecanModel: ...
+@overload
+def load(source: str | dict, kind: type[T]) -> T: ...
+def load(source: str | dict, kind: type | None = None):
+    """Load a pyleecan object.
 
     Parameters
     ----------
-    source: str or dict
+    source : str or dict
         Path of a .json file (of a folder, for an object saved in folder mode), or the data
         of an object (content of a file)
+    kind : type or None
+        Class expected (its daughters too), which also types the object for the editors and ty
+        (``load(path, MachineIPMSM)``); None: not checked
 
     Returns
     -------
-    obj : object
+    obj : PyleecanModel
         Loaded object
     """
-    return Loader.load(source)
+    obj = Loader.load(source)
+    if kind is not None and not isinstance(obj, kind):
+        where = source if isinstance(source, str) else "data"
+        raise LoadWrongTypeError(
+            f"{where}: a {type(obj).__name__} is loaded, a {kind.__name__} expected"
+        )
+    return obj
 
 
 def library_files(folder: str) -> dict[str, str]:
-    """Files of the library of pyleecan, in all the subfolders
+    """Files of the library of pyleecan, in all the subfolders.
 
     Parameters
     ----------
@@ -66,7 +86,7 @@ def library_files(folder: str) -> dict[str, str]:
 
 
 def library_path(folder: str, name: str) -> str:
-    """Path of a file of the library of pyleecan, whatever its subfolder
+    """Path of a file of the library of pyleecan, whatever its subfolder.
 
     Parameters
     ----------
@@ -89,29 +109,31 @@ def library_path(folder: str, name: str) -> str:
     return paths[name]
 
 
-def _load_from_library(folder: str, name: str):
-    """Load an object of the library of pyleecan"""
-    return load(library_path(folder, name))
-
-
-def load_machine(name: str) -> Machine:
-    """Load a machine of the library of pyleecan
+@overload
+def load_machine(name: str) -> Machine: ...
+@overload
+def load_machine(name: str, kind: type[M]) -> M: ...
+def load_machine(name: str, kind: type[Machine] | None = None):
+    """Load a machine of the library of pyleecan.
 
     Parameters
     ----------
     name : str
         Name of the machine ("Toyota_Prius"); another machine: ``load(path)``
+    kind : type or None
+        Class of machine expected, which also types the machine for the editors and ty
+        (``load_machine("Toyota_Prius", MachineIPMSM)``); None: a Machine
 
     Returns
     -------
     machine : Machine
         Loaded machine
     """
-    return _load_from_library("machine", name)
+    return load(library_path("machine", name), kind or Machine)
 
 
 def load_material(name: str) -> Material:
-    """Load a material of the library of pyleecan
+    """Load a material of the library of pyleecan.
 
     Parameters
     ----------
@@ -123,21 +145,21 @@ def load_material(name: str) -> Material:
     material : Material
         Loaded material
     """
-    return _load_from_library("material", name)
+    return load(library_path("material", name), Material)
 
 
 def load_list(file_path: str) -> list:
-    """Load a list of pyleecan objects"""
+    """Load a list of pyleecan objects."""
     return Loader.load_collection(file_path, list)
 
 
 def load_dict(file_path: str) -> dict:
-    """Load a dict of pyleecan objects"""
+    """Load a dict of pyleecan objects."""
     return Loader.load_collection(file_path, dict)
 
 
 def load_matlib_folder(matlib_path: str) -> list:
-    """Load all the Material json file from a folder and subfolder
+    """Load all the Material json file from a folder and subfolder.
 
     Parameters
     ----------
@@ -176,13 +198,15 @@ def load_matlib_folder(matlib_path: str) -> list:
                     # Keep only the materials
                     if isinstance(mat, Material):
                         material_list.append(mat)
-                except Exception:
-                    print("When loading matlib, unable to load file: " + file_path)
+                except Exception as error:  # noqa: BLE001 (a material file which does not load is skipped, logged)
+                    get_logger().warning(
+                        f"When loading matlib, unable to load file {file_path}: {error}"
+                    )
     return material_list
 
 
 def load_machine_materials(material_dict: dict, machine: Machine) -> None:
-    """Add the material from a machine that are different from the library one
+    """Add the material from a machine that are different from the library one.
 
     Parameters
     ----------
@@ -220,7 +244,7 @@ def load_matlib(
     machine: Machine | None = None,
     is_library: bool = False,
 ) -> dict:
-    """Load the Material library and the machine materials
+    """Load the Material library and the machine materials.
 
     Parameters
     ----------

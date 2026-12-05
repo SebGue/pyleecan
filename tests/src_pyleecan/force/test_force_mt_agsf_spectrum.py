@@ -1,31 +1,27 @@
-# -*- coding: utf-8 -*-
 import pytest
-
-from os.path import join
 from numpy import (
-    zeros,
     exp,
+    mean,
+    meshgrid,
     pi,
     real,
-    meshgrid,
-    mean,
+    zeros,
 )
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan import load_machine
 from pyleecan.force.force_mt import ForceMT
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
-
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 DELTA = 1e-6
 
 
 @pytest.mark.femm
 def test_IPMSM_AGSF_spectrum_no_sym():
-    """Validation of the AGSF spectrum calculation for IPMSM machine"""
+    """Validation of the AGSF spectrum calculation for IPMSM machine."""
 
     # Load machine
     Toyota_Prius = load_machine("Toyota_Prius")
@@ -114,7 +110,7 @@ def test_IPMSM_AGSF_spectrum_no_sym():
 
 @pytest.mark.femm
 def test_IPMSM_AGSF_spectrum_sym():
-    """Validation of the AGSF spectrum calculation for IPMSM machine with symmetries"""
+    """Validation of the AGSF spectrum calculation for IPMSM machine with symmetries."""
     # Test 2 : With sym
 
     # Load machine

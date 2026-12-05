@@ -1,3 +1,5 @@
+"""Plots of the data (1D to 4D, GIF animations) and the figures of pyleecan."""
+
 unit_dict = {
     "time": "s",
     "angle": "°",
@@ -50,7 +52,6 @@ norm_dict = {
     "distance": "Distance [m]",
     "angle_rotor": "Rotor mechanical angle [°]",
     "tooth_id": "Stator tooth number []",
-    "speed": "Speed [rpm]",
     "Hz": "Frequency [Hz]",
     "Bark": "Critical band rate [Bark]",
     "time": "Time [s]",

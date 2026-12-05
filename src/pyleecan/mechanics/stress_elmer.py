@@ -9,10 +9,10 @@ from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.optional_module import OptionalModule
 from pyleecan.interfaces.elmer.elmer_results_vtu import ElmerResultsVTU
 from pyleecan.interfaces.elmer.section import MATC, File, Section, Variable
 from pyleecan.interfaces.elmer.solver_input_file import SolverInputFile
-from pyleecan.structural.structural import Structural
 from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
@@ -46,7 +46,7 @@ from pyleecan.machine.utils.labels import (
     YSR_LAB,
     decode_label,
 )
-from pyleecan._core.optional_module import OptionalModule
+from pyleecan.mechanics.stress import Stress
 
 gmsh = OptionalModule("gmsh", "gmsh")
 """GMSH, imported when it is used (extra gmsh)"""
@@ -57,13 +57,13 @@ if TYPE_CHECKING:
     from pyleecan.simulation.simulation import Simulation
 
 
-class StructElmer(Structural):
-    """Structural module: FEA model with Elmer
+class StressElmer(Stress):
+    """Stress model: FEA model with Elmer.
 
     Attributes
     ----------
     Kmesh_fineness : float, default 1
-        global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
+        Global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
     path_name : str, default ""
         Name of the path to save the FEA model
     FEA_dict_enforced : dict, default {}
@@ -79,191 +79,17 @@ class StructElmer(Structural):
     """
 
     Kmesh_fineness: float = 1
-    """global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     path_name: str = ""
-    """Name of the path to save the FEA model"""
     FEA_dict_enforced: dict[str, Any] = Field(default_factory=dict)
-    """To enforce user-defined values for FEA main parameters"""
     is_get_mesh: bool = False
-    """To save FEA mesh for latter post-procesing (only possible with is_save_FEA set to True)"""
     is_save_FEA: bool = True
-    """To save FEA mesh and solution in .vtu file"""
     transform_list: list[Any] = Field(default_factory=list)
-    """List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)"""
     include_magnets: bool = True
-    """Switch to include magents in the structural simulation"""
-
-    @staticmethod
-    def _execute(binary_name, cwd, logger, parameter=None):
-        """Function to execute Elmer Binaries in the current working directory 'cwd'"""
-        binary = find_binary(binary_name)
-        cmd = ['"' + binary + '"']
-        logger.info(f"Calling {binary_name}: " + " ".join(map(str, cmd)))
-        if parameter:
-            cmd.extend(parameter)
-        popen = subprocess.Popen(
-            " ".join(cmd),
-            stdout=subprocess.PIPE,
-            universal_newlines=True,
-            shell=True,
-            cwd=cwd,
-        )
-        stdout = popen.stdout
-        assert stdout is not None
-        for stdout_line in iter(stdout.readline, ""):
-            yield stdout_line
-        stdout.close()
-        return_code = popen.wait()
-        if return_code:
-            raise RuntimeError(
-                f"Elmer Process Error while executing {' '.join(cmd)}: Return Code [{return_code}]"
-            )
-
-    @staticmethod
-    def _gen_mesh(execute, cwd, out_name, lam_name, mag_name=None, logger=None):
-        """Convert the mesh from GMSH format to ElmerGrid format
-
-        Parameters
-        ----------
-        execute : callable
-            Function executing an Elmer binary (StructElmer._execute)
-
-        Returns
-        -------
-        True when the mesh is converted
-        """
-        # command line parameter to ElmerGrid
-        parameter = []
-        parameter.append("14 2")
-        parameter.append(lam_name)
-        if mag_name is not None:
-            parameter.append("-in")
-            parameter.append(mag_name)
-            parameter.append("-unite")
-
-        parameter.append("-out")
-        parameter.append(out_name)
-        parameter.append("-2d")
-        parameter.append("-autoclean")
-        parameter.append("-names")
-
-        # execute ElmerGrid
-        for info in execute("ElmerGrid", cwd, logger, parameter=parameter):
-            print(info, end="")
-
-        return True
-
-    @staticmethod
-    def _get_BP_dict():
-        """Build the mapping of Pyleecan labels to structural Elmer boundaries."""
-        rotor_label = ROTOR_LAB + "-0_"
-        stator_label = STATOR_LAB + "-0_"
-        return {
-            AS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
-            AS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            SBS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
-            SBS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            SBR_B_LAB: "SB_ROTOR_BOUNDARY",
-            rotor_label + LAM_LAB + BORE_LAB: "ROTOR_BORE_CURVE",
-            rotor_label + YSR_LAB: "MASTER_ROTOR_BOUNDARY",
-            rotor_label + YSL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            stator_label + YSR_LAB: "MASTER_STATOR_BOUNDARY",
-            stator_label + YSL_LAB: "SLAVE_STATOR_BOUNDARY",
-            SHAFTSR_LAB: "MASTER_ROTOR_BOUNDARY",
-            SHAFTSL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            AIRBOX_R_LAB: "VP0_BOUNDARY",
-            AIRBOX_SR_LAB: "MASTER_STATOR_BOUNDARY",
-            AIRBOX_SL_LAB: "SLAVE_STATOR_BOUNDARY",
-            AS_TR_LAB: "MASTER_STATOR_BOUNDARY",
-            AS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
-            AR_T_LAB: "AIRGAP_ARC_BOUNDARY",
-            SBS_TR_LAB: "MASTER_STATOR_BOUNDARY",
-            SBS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
-            SBR_T_LAB: "SB_STATOR_BOUNDARY",
-        }
-
-    @staticmethod
-    def _get_names_physical(gmsh, dimtag):
-        """Names of the physical groups of an entity"""
-        grp_tags = gmsh.model.getPhysicalGroupsForEntity(*dimtag)
-        names = [gmsh.model.getPhysicalName(1, tag) for tag in grp_tags]
-
-        return names
-
-    @staticmethod
-    def _remove_entities(gmsh, labels: list) -> None:
-        """
-        Remove model entities that have one of the given labels in their physical
-        groups names.
-
-        Parameters
-        ----------
-
-        gmsh :
-            gmsh object
-
-        labels : list
-            list of labels
-
-        """
-        # TODO add test that entities are not in surf or part of other 'keeper'entities
-        # get all group names
-        grps = gmsh.model.getPhysicalGroups(-1)
-        grp_names = [gmsh.model.getPhysicalName(*grp) for grp in grps]
-
-        # get entities that will be removed
-        pt_list = []
-        line_list = []
-        surf_list = []
-        for grp, name in zip(grps, grp_names):
-            if any([label in name.lower() for label in labels]):
-                dim = grp[0]
-                entities = gmsh.model.getEntitiesForPhysicalGroup(dim, grp[1])
-                if dim == 0:
-                    pt_list.extend(entities.tolist())
-                elif dim == 1:
-                    line_list.extend(entities.tolist())
-                elif dim == 2:
-                    surf_list.extend(entities.tolist())
-
-        # get lines of surfaces
-        for surf in surf_list:
-            lines = gmsh.model.getBoundary(
-                [(2, surf)]
-            )  # TODO check if holes are included
-            for line in lines:
-                line_list.append(line[1])
-
-        # get points of lines
-        for line in line_list:
-            pts = gmsh.model.getBoundary([(1, line)])
-            for pt in pts:
-                pt_list.append(pt[1])
-
-        # get unique list of entities to remove
-        line_list = list(set(line_list))
-        pt_list = list(set(pt_list))
-
-        # delete unused entities
-        for surf in surf_list:
-            # gmsh.model.removeEntities((2, surf), recursive=False)
-            gmsh.model.geo.remove([(2, surf)], recursive=False)
-
-        for line in line_list:
-            # gmsh.model.removeEntities((1, line), recursive=False)
-            gmsh.model.geo.remove([(1, line)], recursive=False)
-
-        for pt in pt_list:
-            # gmsh.model.removeEntities((0, pt), recursive=False)
-            gmsh.model.geo.remove([(0, pt)], recursive=False)
-
-        # synchronize to apply changes to model
-        gmsh.model.geo.synchronize()
 
     def gen_case(
         self, output, mesh_names, *, simu: Simulation, ID_LAM=1, ID_MAG=2
     ) -> None:
-        """Setup the Elmer Case file (.sif file)
+        """Setup the Elmer Case file (.sif file).
 
         Parameters
         ----------
@@ -287,7 +113,7 @@ class StructElmer(Structural):
         # save solver start info
         start_file = os.path.join(save_dir, "ELMERSOLVER_STARTINFO")
 
-        with open(start_file, "wt") as fout:
+        with open(start_file, "w", encoding="locale") as fout:
             fout.write(os.path.split(sif_file)[1])
 
         # generate list of mesh names
@@ -583,18 +409,16 @@ class StructElmer(Structural):
         sif = SolverInputFile(sections=sect_list)
 
         # save the sif file
-        with open(sif_file, "wt") as f:
+        with open(sif_file, "w", encoding="locale") as f:
             sif.write(f)
 
     def gen_mesh(self, output: Output):
-        """Initialize the FEA simulation model
+        """Initialize the FEA simulation model.
 
         Parameters
         ----------
-        self : StructElmer object
-
         output : Output
-            Output object that contains the StructElmer simulation
+            Output object that contains the StressElmer simulation
 
         Returns
         -------
@@ -662,8 +486,6 @@ class StructElmer(Structural):
 
         Parameters
         ----------
-        self : StructElmer
-            a StructElmer object
         output : Output
             Output of the simulation
 
@@ -680,8 +502,8 @@ class StructElmer(Structural):
 
         # if meshsoltion is not requested set meshsolution to None
         if not self.is_get_mesh or not self.is_save_FEA:
-            logger.info("StructElmer: MeshSolution is not stored by request.")
-            output.struct.meshsolution = None
+            logger.info("StressElmer: MeshSolution is not stored by request.")
+            output.mech.meshsolution = None
             return False
 
         # setup Elmer result helper class
@@ -702,24 +524,22 @@ class StructElmer(Structural):
             },
         }
 
-        ElmerVtu.label = "Elmer Structural"
+        ElmerVtu.label = "Elmer Stress"
         ElmerVtu.file_path = os.path.join(fea_path, "Results", "case_t0001.vtu")
 
-        output.struct.meshsolution = ElmerVtu.build_meshsolution()
+        output.mech.meshsolution = ElmerVtu.build_meshsolution()
 
         return True
 
     def get_path_save_fea(self, output: Output) -> str:
-        """Return the path to save the FEA simulation
+        """Return the path to save the FEA simulation.
 
         Parameters
         ----------
-        self : StructElmer
-            a StructElmer object
         output : Output
             an Output object
 
-            Returns
+        Returns
         -------
         save_path: str
             Path to save the .fem file
@@ -759,7 +579,7 @@ class StructElmer(Structural):
 
         # get lists of some surfaces by name
         magnet_list = []
-        for grp, name in zip(grps, grp_names):
+        for grp, name in zip(grps, grp_names, strict=True):
             label_dict = decode_label(name)
             if HOLEM_LAB_S in label_dict["surf_type"]:
                 entities = gmsh.model.getEntitiesForPhysicalGroup(*grp)
@@ -768,7 +588,7 @@ class StructElmer(Structural):
 
         if True:  # is_get_lam:
             lam_list = []
-            for grp, name in zip(grps, grp_names):
+            for grp, name in zip(grps, grp_names, strict=True):
                 label_dict = decode_label(name)
                 if (
                     ROTOR_LAB_S in label_dict["lam_type"]
@@ -818,7 +638,9 @@ class StructElmer(Structural):
                     ],
                 )
                 if not names:
-                    print(f"Warning: Found magnet line without label - line {line[1]}")
+                    get_logger(self).warning(
+                        f"Magnet line without label: line {line[1]}"
+                    )
 
                 if is_get_magnet or (is_get_lam and line[1] in lam_lines):
                     for name in names:
@@ -918,7 +740,7 @@ class StructElmer(Structural):
             rot_lam = (RL + LAM_LAB_S).lower()  # Rotor Lamination
             del_list.append(rot_lam)
 
-        for grp, name in zip(grps, grp_names):
+        for grp, name in zip(grps, grp_names, strict=True):
             if any([n in name.lower() for n in del_list]):
                 entities = gmsh.model.getEntitiesForPhysicalGroup(*grp).tolist()
                 for entity in entities:
@@ -935,14 +757,14 @@ class StructElmer(Structural):
             tags = [abs(dimtag[1]) for dimtag in values if dimtag[0] == 1]
             tags = list(set(tags))
             if tags:
-                print(f"Add physical group {key} with lines {tags}")
+                get_logger(self).debug(f"Add physical group {key} with lines {tags}")
                 pg = gmsh.model.addPhysicalGroup(1, tags, tag=-1)
                 gmsh.model.setPhysicalName(1, pg, key)
             # surfaces
             tags = [abs(dimtag[1]) for dimtag in values if dimtag[0] == 2]
             tags = list(set(tags))
             if tags:
-                print(f"Add physical group {key} with surface {tags}")
+                get_logger(self).debug(f"Add physical group {key} with surface {tags}")
                 pg = gmsh.model.addPhysicalGroup(2, tags, tag=-1)
                 gmsh.model.setPhysicalName(2, pg, key)
 
@@ -951,7 +773,7 @@ class StructElmer(Structural):
         gmsh.model.geo.synchronize()
         entities_all = gmsh.model.getEntities(dim=-1)
         surf_list = gmsh.model.getEntities(dim=2)
-        print(surf_list)
+        get_logger(self).debug(f"Surfaces: {surf_list}")
 
         # get lines of surfaces
         line_list = []
@@ -1006,7 +828,7 @@ class StructElmer(Structural):
         return gmsh, grps, grp_names
 
     def run(self, *, output: Output) -> None:
-        """Run the Structural module
+        """Run the stress model.
 
         Parameters
         ----------
@@ -1029,7 +851,7 @@ class StructElmer(Structural):
         self.get_meshsolution(output)
 
     def solve_FEA(self, output) -> None:
-        """Solve the FEA simulation
+        """Solve the FEA simulation.
 
         Parameters
         ----------
@@ -1041,4 +863,169 @@ class StructElmer(Structural):
         logger = get_logger(self)
 
         for info in self._execute("ElmerSolver", cwd, logger):
-            print(info, end="")
+            logger.info(info.rstrip())
+
+    @staticmethod
+    def _execute(binary_name, cwd, logger, parameter=None):
+        """Function to execute Elmer Binaries in the current working directory 'cwd'."""
+        binary = find_binary(binary_name)
+        cmd = ['"' + binary + '"']
+        logger.info(f"Calling {binary_name}: " + " ".join(map(str, cmd)))
+        if parameter:
+            cmd.extend(parameter)
+        popen = subprocess.Popen(
+            " ".join(cmd),
+            stdout=subprocess.PIPE,
+            universal_newlines=True,
+            shell=True,
+            cwd=cwd,
+        )
+        stdout = popen.stdout
+        assert stdout is not None
+        yield from iter(stdout.readline, "")
+        stdout.close()
+        return_code = popen.wait()
+        if return_code:
+            raise RuntimeError(
+                f"Elmer Process Error while executing {' '.join(cmd)}: Return Code [{return_code}]"
+            )
+
+    @staticmethod
+    def _gen_mesh(execute, cwd, out_name, lam_name, mag_name=None, logger=None):
+        """Convert the mesh from GMSH format to ElmerGrid format.
+
+        Parameters
+        ----------
+        execute : callable
+            Function executing an Elmer binary (StressElmer._execute)
+
+        Returns
+        -------
+        True when the mesh is converted
+        """
+        # command line parameter to ElmerGrid
+        parameter = []
+        parameter.append("14 2")
+        parameter.append(lam_name)
+        if mag_name is not None:
+            parameter.append("-in")
+            parameter.append(mag_name)
+            parameter.append("-unite")
+
+        parameter.append("-out")
+        parameter.append(out_name)
+        parameter.append("-2d")
+        parameter.append("-autoclean")
+        parameter.append("-names")
+
+        # execute ElmerGrid
+        for info in execute("ElmerGrid", cwd, logger, parameter=parameter):
+            (logger or get_logger()).info(info.rstrip())
+
+        return True
+
+    @staticmethod
+    def _get_BP_dict():
+        """Build the mapping of Pyleecan labels to mechanical Elmer boundaries."""
+        rotor_label = ROTOR_LAB + "-0_"
+        stator_label = STATOR_LAB + "-0_"
+        return {
+            AS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
+            AS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            SBS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
+            SBS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            SBR_B_LAB: "SB_ROTOR_BOUNDARY",
+            rotor_label + LAM_LAB + BORE_LAB: "ROTOR_BORE_CURVE",
+            rotor_label + YSR_LAB: "MASTER_ROTOR_BOUNDARY",
+            rotor_label + YSL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            stator_label + YSR_LAB: "MASTER_STATOR_BOUNDARY",
+            stator_label + YSL_LAB: "SLAVE_STATOR_BOUNDARY",
+            SHAFTSR_LAB: "MASTER_ROTOR_BOUNDARY",
+            SHAFTSL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            AIRBOX_R_LAB: "VP0_BOUNDARY",
+            AIRBOX_SR_LAB: "MASTER_STATOR_BOUNDARY",
+            AIRBOX_SL_LAB: "SLAVE_STATOR_BOUNDARY",
+            AS_TR_LAB: "MASTER_STATOR_BOUNDARY",
+            AS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
+            AR_T_LAB: "AIRGAP_ARC_BOUNDARY",
+            SBS_TR_LAB: "MASTER_STATOR_BOUNDARY",
+            SBS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
+            SBR_T_LAB: "SB_STATOR_BOUNDARY",
+        }
+
+    @staticmethod
+    def _get_names_physical(gmsh, dimtag):
+        """Names of the physical groups of an entity."""
+        grp_tags = gmsh.model.getPhysicalGroupsForEntity(*dimtag)
+        names = [gmsh.model.getPhysicalName(1, tag) for tag in grp_tags]
+
+        return names
+
+    @staticmethod
+    def _remove_entities(gmsh, labels: list) -> None:
+        """
+        Remove model entities that have one of the given labels in their physical
+        groups names.
+
+        Parameters
+        ----------
+        gmsh :
+            gmsh object
+
+        labels : list
+            list of labels
+
+        """
+        # TODO add test that entities are not in surf or part of other 'keeper'entities
+        # get all group names
+        grps = gmsh.model.getPhysicalGroups(-1)
+        grp_names = [gmsh.model.getPhysicalName(*grp) for grp in grps]
+
+        # get entities that will be removed
+        pt_list = []
+        line_list = []
+        surf_list = []
+        for grp, name in zip(grps, grp_names, strict=True):
+            if any([label in name.lower() for label in labels]):
+                dim = grp[0]
+                entities = gmsh.model.getEntitiesForPhysicalGroup(dim, grp[1])
+                if dim == 0:
+                    pt_list.extend(entities.tolist())
+                elif dim == 1:
+                    line_list.extend(entities.tolist())
+                elif dim == 2:
+                    surf_list.extend(entities.tolist())
+
+        # get lines of surfaces
+        for surf in surf_list:
+            lines = gmsh.model.getBoundary(
+                [(2, surf)]
+            )  # TODO check if holes are included
+            for line in lines:
+                line_list.append(line[1])
+
+        # get points of lines
+        for line in line_list:
+            pts = gmsh.model.getBoundary([(1, line)])
+            for pt in pts:
+                pt_list.append(pt[1])
+
+        # get unique list of entities to remove
+        line_list = list(set(line_list))
+        pt_list = list(set(pt_list))
+
+        # delete unused entities
+        for surf in surf_list:
+            # gmsh.model.removeEntities((2, surf), recursive=False)
+            gmsh.model.geo.remove([(2, surf)], recursive=False)
+
+        for line in line_list:
+            # gmsh.model.removeEntities((1, line), recursive=False)
+            gmsh.model.geo.remove([(1, line)], recursive=False)
+
+        for pt in pt_list:
+            # gmsh.model.removeEntities((0, pt), recursive=False)
+            gmsh.model.geo.remove([(0, pt)], recursive=False)
+
+        # synchronize to apply changes to model
+        gmsh.model.geo.synchronize()

@@ -1,10 +1,11 @@
-# -*- coding: utf-8 -*
 from os.path import join
+
 import pytest
+
+from pyleecan._core.io.load import load
 from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan._core.io.load import load
 from tests.data import TEST_DATA_DIR
 
 # Configuring the test of is_inside
@@ -55,7 +56,7 @@ inside_test.append(
 
 @pytest.mark.parametrize("test_dict", inside_test)
 def test_is_inside(test_dict):
-    "Check if the method is_inside is working correctly"
+    "Check if the method is_inside is working correctly."
     surf = test_dict["surf"]
     Z = test_dict["Z"]
     result = test_dict["result"]

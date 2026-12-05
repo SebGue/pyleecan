@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -8,21 +7,19 @@ from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.shaft import Shaft
-from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_w28 import SlotW28
-
+from pyleecan.slot.ventilation_circ import VentilationCirc
 from tests.data.windings import wind_mat
-
 
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_28_plot(object):
+class Test_Slot_28_plot:
     def test_Lam_Wind_28_wind_rad_tan(self, tmp_path):
-        """Test machine plot with Slot 28 and winding rad=1, tan=2 and rad=2 and tan=1"""
+        """Test machine plot with Slot 28 and winding rad=1, tan=2 and rad=2 and tan=1."""
         print("\nTest plot Slot 28")
         plt.close("all")
         test_obj = MachineDFIM()
@@ -81,7 +78,7 @@ class Test_Slot_28_plot(object):
         assert len(fig.axes[0].patches) == 133
 
     def test_Lam_Wind_28_wind_22(self, tmp_path):
-        """Test machine plot with Slot 28 and winding rad=2, tan=2"""
+        """Test machine plot with Slot 28 and winding rad=2, tan=2."""
         plt.close("all")
         test_obj = MachineDFIM()
         test_obj.rotor = LamSlotWind(

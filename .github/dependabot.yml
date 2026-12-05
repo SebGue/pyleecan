@@ -1,0 +1,21 @@
+# Updates proposed every week as pull requests, tested by the CI (the job "lowest" keeps the minimum versions of
+# pyproject.toml tested while uv.lock moves up). One pull request per ecosystem: the minor and patch versions
+# together, a major version apart.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

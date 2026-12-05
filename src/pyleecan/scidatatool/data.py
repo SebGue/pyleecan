@@ -7,9 +7,9 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import imageio, plt
 from pyleecan._core.check import check_var
 from pyleecan._core.class_lookup import import_class
+from pyleecan._core.lazy_modules import imageio, plt
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.normalization import Normalization
 
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class Data(PyleecanModel):
-    """Abstract class for all kinds of data
+    """Abstract class for all kinds of data.
 
     Attributes
     ----------
@@ -33,13 +33,9 @@ class Data(PyleecanModel):
     """
 
     symbol: str = ""
-    """Symbol of the variable (in latex syntax)"""
     name: str = ""
-    """Name of the physical quantity (to be used in plots)"""
     unit: str = ""
-    """Unit of the physical quantity (to be used in plots)"""
     normalizations: dict[str, Normalization] = Field(default_factory=dict)
-    """Normalizations available for the field and its axes"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("normalizations",)
     """Fields set by a custom setter (_set_<field>)"""
@@ -48,7 +44,8 @@ class Data(PyleecanModel):
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
 
         def get_values(self, *args: Any, **kwargs: Any) -> np.ndarray: ...
 
@@ -58,53 +55,12 @@ class Data(PyleecanModel):
 
         def get_axis_periodic(self, *args: Any, **kwargs: Any) -> Data: ...
 
-        @property
-        def symmetries(self) -> dict[str, Any]: ...
-        @symmetries.setter
-        def symmetries(self, value: dict[str, Any]) -> None: ...
-
-        @property
-        def is_components(self) -> bool: ...
-        @is_components.setter
-        def is_components(self, value: bool) -> None: ...
-
-        @property
-        def values(self) -> Any: ...
-        @values.setter
-        def values(self, value: Any) -> None: ...
-
-        @property
-        def sort_indices(self) -> Any: ...
-        @sort_indices.setter
-        def sort_indices(self, value: Any) -> None: ...
+        symmetries: dict[str, Any] = Field(init=False)
+        is_components: bool = Field(init=False)
+        values: Any = Field(init=False)
+        sort_indices: Any = Field(init=False)
 
         def get_axes(self, *args: Any, **kwargs: Any) -> Any: ...
-
-    def _set_normalizations(self, value) -> None:
-        """setter of normalizations (None: no normalization)"""
-        if value is None:
-            value = {}
-        if type(value) is dict:
-            for key, obj in value.items():
-                if type(obj) is dict:
-                    class_obj = import_class(obj.get("__class__"), "normalizations")
-                    value[key] = class_obj.model_validate(obj)
-                elif isinstance(
-                    obj, (float, int, np.int32, np.int64, np.float32, np.float64)
-                ):
-                    # Local import: avoids circular imports
-                    from pyleecan.scidatatool.norm_ref import NormRef
-
-                    value[key] = NormRef(ref=obj)
-                elif isinstance(obj, (np.ndarray, list)):
-                    # Local import: avoids circular imports
-                    from pyleecan.scidatatool.norm_vector import (
-                        NormVector,
-                    )
-
-                    value[key] = NormVector(vector=np.asarray(obj))
-        check_var("normalizations", value, "{Normalization}")
-        self.normalizations = value
 
     @staticmethod
     def animate_as_gif(
@@ -118,7 +74,7 @@ class Data(PyleecanModel):
         component_list: list | None = None,
         **kwargs,
     ) -> None:
-        """Animate an existing plot command as a gif: animate
+        """Animate an existing plot command as a gif: animate.
 
         Parameters
         ----------
@@ -149,7 +105,7 @@ class Data(PyleecanModel):
         open_writer: Any = imageio.get_writer
         with open_writer(os.path.join(save_path, file_name), mode="I") as writer:
             if isinstance(data_list, list):
-                for i, data in enumerate(data_list):
+                for data in data_list:
                     if isinstance(data, VectorField):
                         if component_list is None:  # default: extract all components
                             component_list = list(data.components)
@@ -210,3 +166,29 @@ class Data(PyleecanModel):
 
         for file in glob(save_path + "\\temp_*"):
             os.remove(file)
+
+    def _set_normalizations(self, value) -> None:
+        """Setter of normalizations (None: no normalization)."""
+        if value is None:
+            value = {}
+        if type(value) is dict:
+            for key, obj in value.items():
+                if type(obj) is dict:
+                    class_obj = import_class(obj.get("__class__"), "normalizations")
+                    value[key] = class_obj.model_validate(obj)
+                elif isinstance(
+                    obj, (float, int, np.int32, np.int64, np.float32, np.float64)
+                ):
+                    # Local import: avoids circular imports
+                    from pyleecan.scidatatool.norm_ref import NormRef
+
+                    value[key] = NormRef(ref=obj)
+                elif isinstance(obj, (np.ndarray, list)):
+                    # Local import: avoids circular imports
+                    from pyleecan.scidatatool.norm_vector import (
+                        NormVector,
+                    )
+
+                    value[key] = NormVector(vector=np.asarray(obj))
+        check_var("normalizations", value, "{Normalization}")
+        self.normalizations = value

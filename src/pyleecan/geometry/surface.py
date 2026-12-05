@@ -19,7 +19,7 @@ from pyleecan.machine.utils.labels import (
     YOKE_LAB,
     decode_label,
 )
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
 
 class Surface(PyleecanModel):
-    """SurfLine define by list of lines that delimit it
+    """SurfLine define by list of lines that delimit it.
 
     Attributes
     ----------
@@ -50,9 +50,7 @@ class Surface(PyleecanModel):
     """Edge color with transparency (RGBA) of the patches of a surface"""
 
     point_ref: Complex = 0j
-    """Center of symmetry"""
     label: str = ""
-    """Label of the surface"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -85,9 +83,6 @@ class Surface(PyleecanModel):
 
         Parameters
         ----------
-        self : Surface
-            a Surface object
-
         element_size : float
             The size of each element on the mesh [m]
         prefix: str
@@ -121,7 +116,7 @@ class Surface(PyleecanModel):
         is_draw: bool = True,
         type_set_BC=0,
     ) -> None:
-        """draw the Surface in FEMM
+        """Draw the Surface in FEMM.
 
         Parameters
         ----------
@@ -171,7 +166,7 @@ class Surface(PyleecanModel):
                     elif BORE_LAB in line.prop_dict[RADIUS_PROP_LAB]:
                         label_dict["surf_type"] = LAM_LAB + BORE_LAB
                     else:
-                        raise Exception(
+                        raise ValueError(
                             "Unknown prop_dict for line of surface " + self.label
                         )
                 if (
@@ -228,12 +223,10 @@ class Surface(PyleecanModel):
                 )
 
     def intersect_line(self, Z1: complex, Z2: complex) -> list[complex]:
-        """Return all the intersection of a line with the surfaces
+        """Return all the intersection of a line with the surfaces.
 
         Parameters
         ----------
-        self : Surface
-            A Surface object
         Z1 : complex
             First point to define the intersecting line
         Z2 : complex
@@ -254,12 +247,10 @@ class Surface(PyleecanModel):
 
     def is_inside(self, Z: complex, if_online: bool = False):
         """Determine if a given point is inside the surface.
-           If the point is on the line defining the surface, by default it will be considered as outside
+           If the point is on the line defining the surface, by default it will be considered as outside.
 
         Parameters
         ----------
-        self : Surface
-            A Surface object
         Z : complex
             Point that we want to check if it is in the surface
         if_online : bool
@@ -325,7 +316,7 @@ class Surface(PyleecanModel):
 
     @staticmethod
     def join_surf_line(split_list, prop_dict_join):
-        """Join the surface to make sur the the surface is closed"""
+        """Join the surface to make sur the the surface is closed."""
         final_list = []
         for ii in range(len(split_list) - 1):
             final_list.append(split_list[ii])
@@ -361,12 +352,10 @@ class Surface(PyleecanModel):
         is_disp_line_index: bool = False,
         is_show_fig: bool = True,
     ) -> tuple[Figure, Axes]:
-        """Plot the Surface patch in a matplotlib fig
+        """Plot the Surface patch in a matplotlib fig.
 
         Parameters
         ----------
-        self : Surface
-            A Surface object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the
             current one (Default value = None)
@@ -417,10 +406,10 @@ class Surface(PyleecanModel):
                 mid = line.get_middle()
                 ax.text(mid.real, mid.imag, str(ii))
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def split_line(
@@ -431,12 +420,10 @@ class Surface(PyleecanModel):
         prop_dict_join: dict | None = None,
     ):
         """Cut the Surface in two part according to a line defined by two complex
-        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis
+        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis.
 
         Parameters
         ----------
-        self : Surface
-            An Surface object
         Z1 : complex
             First point of the cutting Line
         Z2 : complex

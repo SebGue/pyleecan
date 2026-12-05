@@ -1,6 +1,7 @@
+import pytest
+
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-import pytest
 
 line_list = list()
 line_list.append(Segment(begin=-1j, end=1j))

@@ -8,7 +8,7 @@ from pyleecan.scidatatool.data_time import DataTime
 
 
 def test_export_2D(tmp_path):
-    """Test export"""
+    """Test export."""
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)
     Y = DataLinspace(name="angle", unit="rad", initial=0, final=2 * np.pi, number=21)
     y, x = np.meshgrid(Y.get_values(), X.get_values())
@@ -29,7 +29,7 @@ def test_export_2D(tmp_path):
 
 
 def test_export_3D(tmp_path):
-    """Test export"""
+    """Test export."""
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)
     Y = DataLinspace(name="angle", unit="rad", initial=0, final=2 * np.pi, number=21)
     Z = DataLinspace(name="z", unit="m", initial=-1, final=1, number=3)
@@ -76,7 +76,7 @@ def test_export_3D(tmp_path):
 
 
 def test_export_latex(tmp_path):
-    """Test export"""
+    """Test export."""
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)
     Y = Data1D(
         name="order",

@@ -1,4 +1,3 @@
-
 from PySide6 import QtGui
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
@@ -19,10 +18,7 @@ ICON = pixmap_dict["soft_icon"]
 
 
 class ClassTreeWidget(QDialog):
-    """
-    TreeView widget to show pyleecan classes structured by their inheritance together
-    with the selected class description.
-    """
+    """Tree of the pyleecan classes by inheritance, with the description of the selected class."""
 
     def __init__(self, keys=None, expand=True):
         super().__init__()
@@ -105,7 +101,7 @@ class ClassTreeWidget(QDialog):
             self.accept()
 
     def onSelectionChanged(self, itSelection):
-        """Show the description of the selected class"""
+        """Show the description of the selected class."""
         index = itSelection.indexes()[0]
         desc = self.model.itemFromIndex(index).data()
         self.text.setText(desc)

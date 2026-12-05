@@ -1,23 +1,28 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 
+from pyleecan._core.errors import (
+    S50_H01CheckError,
+    S50_H23CheckError,
+    S50_NoneError,
+    S50_W01CheckError,
+    S50_W3CheckError,
+)
 from pyleecan._core.incomplete import incomplete_allowed
-from pyleecan.slot.hole_m50 import HoleM50
-from pyleecan.machine.lam_hole import LamHole
 from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
-from pyleecan._core.errors import S50_NoneError, S50_W01CheckError, S50_H23CheckError, S50_H01CheckError, S50_W5CheckError, S50_W3CheckError, S50_SpCheckError
+from pyleecan.slot.hole_m50 import HoleM50
 
 # For AlmostEqual
 DELTA = 1e-4
 
 
-class Test_HoleM50_meth(object):
-    """pytest for HoleM50 methods"""
+class Test_HoleM50_meth:
+    """Pytest for HoleM50 methods."""
 
     def test_comp_alpha(self):
-        """Check that the computation of the alpha is correct"""
+        """Check that the computation of the alpha is correct."""
         test_obj = LamHole(is_internal=True, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -41,7 +46,7 @@ class Test_HoleM50_meth(object):
         assert abs((a - b) / a - 0) < DELTA
 
     def test_comp_magnet_surface(self):
-        """Check that the computation of the magnet surface"""
+        """Check that the computation of the magnet surface."""
         test_obj = LamHole(is_internal=True, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -65,7 +70,7 @@ class Test_HoleM50_meth(object):
         assert abs((a - b) / a - 0) < DELTA
 
     def test_comp_surface(self):
-        """Check that the computation of the slot surface is correct"""
+        """Check that the computation of the slot surface is correct."""
         test_obj = LamHole(is_internal=True, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -88,7 +93,7 @@ class Test_HoleM50_meth(object):
         assert abs((a - b) / a - 0) < DELTA
 
     def test_comp_W5(self):
-        """Check that the computation of W5 is correct"""
+        """Check that the computation of W5 is correct."""
         test_obj = LamHole(is_internal=True, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -112,7 +117,7 @@ class Test_HoleM50_meth(object):
         assert abs((a - b) / a - 0) < DELTA
 
     def test_build_geometry_two_hole_no_mag(self):
-        """check that curve_list is correct (two holes no magnet)"""
+        """Check that curve_list is correct (two holes no magnet)."""
         test_obj = LamHole(is_internal=True, is_stator=False, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -145,7 +150,7 @@ class Test_HoleM50_meth(object):
         assert len(result[1].line_list) == 11
 
     def test_build_geometry_one_hole_no_mag(self):
-        """check that curve_list is correct (one hole no mag)"""
+        """Check that curve_list is correct (one hole no mag)."""
         test_obj = LamHole(is_internal=True, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -175,7 +180,7 @@ class Test_HoleM50_meth(object):
         assert len(result[0].line_list) == 16
 
     def test_build_geometry_one_hole_with_magnet(self):
-        """check that curve_list is correct (one hole)"""
+        """Check that curve_list is correct (one hole)."""
         test_obj = LamHole(is_internal=True, is_stator=True, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -216,7 +221,7 @@ class Test_HoleM50_meth(object):
         assert len(result[4].line_list) == 5
 
     def test_build_geometry_two_hole_with_magnet(self):
-        """check that curve_list is correct (one hole)"""
+        """Check that curve_list is correct (one hole)."""
         test_obj = LamHole(is_internal=True, is_stator=False, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -259,7 +264,7 @@ class Test_HoleM50_meth(object):
         assert len(result[5].line_list) == 7
 
     def test_build_geometry_two_hole_with_magnet_is_simplified(self):
-        """check that curve_list is correct (one hole)"""
+        """Check that curve_list is correct (one hole)."""
         test_obj = LamHole(is_internal=True, is_stator=False, Rext=0.075)
         test_obj.hole = list()
         test_obj.hole.append(
@@ -342,7 +347,7 @@ class Test_HoleM50_meth(object):
         assert test_obj.comp_radius_mid_yoke() == 0.324375
 
     def test_comp_surface_magnet_id(self):
-        """check that id is 0"""
+        """Check that id is 0."""
         hole = HoleM50(
             Zh=8,
             W0=50e-3,
@@ -359,7 +364,7 @@ class Test_HoleM50_meth(object):
 
     @incomplete_allowed()
     def test_check(self):
-        """Check that the check method can detect incorrect definitions"""
+        """Check that the check method can detect incorrect definitions."""
         # Prius config
         lam = LamHole(is_internal=True, Rext=80.2e-3, Rint=55.32e-3)
         lam.hole = list()
@@ -382,60 +387,60 @@ class Test_HoleM50_meth(object):
         # Hole is correctly defined by default
         lam.hole[0].check(lam=lam)
         # Check all None parameters
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W0 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W1 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W2 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W3 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W4 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H0 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H1 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H2 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H3 = None
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_NoneError) as context:
+        with pytest.raises(S50_NoneError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H4 = None
             test_obj.hole[0].check(lam=test_obj)
         # Wrong definition
-        with pytest.raises(S50_W01CheckError) as context:
+        with pytest.raises(S50_W01CheckError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W0 = test_obj.hole[0].W1 * 0.8
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_H23CheckError) as context:
+        with pytest.raises(S50_H23CheckError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H3 = test_obj.hole[0].H2 * 0.8
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_H01CheckError) as context:
+        with pytest.raises(S50_H01CheckError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H0 = test_obj.hole[0].H1 * 0.8
             test_obj.hole[0].check(lam=test_obj)
-        with pytest.raises(S50_W3CheckError) as context:
+        with pytest.raises(S50_W3CheckError):
             test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W3 = 0.1 * 1e-3
             test_obj.hole[0].check(lam=test_obj)

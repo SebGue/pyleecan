@@ -5,14 +5,13 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import ParentMissingError, S62_NoneError
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.hole_mag import HoleMag
 from pyleecan.machine.utils.labels import HOLEM_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -25,7 +24,8 @@ from pyleecan.machine.utils.schematics import (
     TEXT_BOX,
     plot_quote,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole_mag import HoleMag
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -36,76 +36,27 @@ if TYPE_CHECKING:
 
 
 class HoleM62(HoleMag):
-    """Hole M62
+    """Hole under the bore with one magnet, polar (arc-shaped) or with parallel sides.
 
     Attributes
     ----------
-    W0 : float, unit m/rad, minimum 0
-        Length or Angle Opening
-    H0 : float, unit m, minimum 0
-        Distance from the lamination bore
-    H1 : float, unit m, minimum 0
-        Magnet height
+    W0 : float, minimum 0
+        Length or Angle Opening [m or rad]
+    H0 : float, minimum 0
+        Distance from the lamination bore [m]
+    H1 : float, minimum 0
+        Magnet height [m]
     W0_is_rad : bool, default False
         W0 unit, False for m, True for rad
     magnet_0 : Magnet or None, default Magnet()
         First Magnet
     """
 
-    W0: float = Field(ge=0, json_schema_extra={"unit": "m/rad"})
-    """Length or Angle Opening"""
-    H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination bore"""
-    H1: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Magnet height"""
+    W0: float = Field(ge=0)
+    H0: float = Field(ge=0)
+    H1: float = Field(ge=0)
     W0_is_rad: bool = False
-    """W0 unit, False for m, True for rad"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """First Magnet"""
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleM62
-            A HoleM62 object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-        point_dict = {}
-        # comp point coordinate (in complex)
-        if self.W0_is_rad:
-            Z1 = (Rbo - self.H1 - self.H0) * np.exp(-1j * self.W0 / 2)
-            Z2 = (Rbo - self.H1) * np.exp(-1j * self.W0 / 2)
-            Z3 = (Rbo - self.H1) * np.exp(1j * self.W0 / 2)
-            Z4 = (Rbo - self.H1 - self.H0) * np.exp(1j * self.W0 / 2)
-            point_dict["Z1"] = Z1
-            point_dict["Z2"] = Z2
-            point_dict["Z3"] = Z3
-            point_dict["Z4"] = Z4
-
-        else:
-            Zc1 = ((Rbo - self.H1) ** 2) - ((self.W0 / 2) ** 2)
-            Zc = np.sqrt(Zc1)
-
-            Z7 = Zc + 1j * self.W0 / 2
-            Z6 = Zc - 1j * self.W0 / 2
-            Z8 = Z7 - self.H0
-            Z5 = Z6 - self.H0
-            point_dict["Z1"] = Z5
-            point_dict["Z2"] = Z6
-            point_dict["Z3"] = Z7
-            point_dict["Z4"] = Z8
-
-        return point_dict
 
     def build_geometry(
         self,
@@ -118,12 +69,10 @@ class HoleM62(HoleMag):
     ) -> list:
         """Compute the curve (Segment) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
-        self : HoleM62
-            A HoleM62 object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -200,12 +149,10 @@ class HoleM62(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM62 object is correct
+        """Check that the HoleM62 object is correct.
 
         Parameters
         ----------
-        self : HoleM62
-            A HoleM62 object
         lam : Lamination
             Lamination holding the hole
 
@@ -214,6 +161,7 @@ class HoleM62(HoleMag):
         None
 
         Raises
+        ------
         _______
         S62_WCheckError
         """
@@ -228,12 +176,10 @@ class HoleM62(HoleMag):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
-        self : HoleM62
-            a HoleM62 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -269,12 +215,10 @@ class HoleM62(HoleMag):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the slot
+        """Compute the radius of the min and max circle that contains the slot.
 
         Parameters
         ----------
-        self : HoleM62
-            A HoleM62 object
         lam : Lamination
             Lamination holding the hole
 
@@ -297,12 +241,10 @@ class HoleM62(HoleMag):
         return (Rmin, Rmax)
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the surface of the Hole
+        """Compute the surface of the Hole.
 
         Parameters
         ----------
-        self : HoleM62
-            A HoleM62 object
         lam : Lamination
             Lamination holding the hole
 
@@ -335,12 +277,10 @@ class HoleM62(HoleMag):
             return self.H0 * self.W0 + Stop - Sbot
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
-        self : HoleM62
-            A HoleM62 object
         index : int
             Index of the magnet to compute the surface
         lam : Lamination
@@ -353,18 +293,13 @@ class HoleM62(HoleMag):
         """
 
         if index != 0:
-            raise Exception("Only one magnet for HoleM62")
+            raise ValueError("Only one magnet for HoleM62")
         if self.magnet_0 is not None:
             return self.comp_surface(lam=lam)  # Full magnet, no air
         return 0
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
-
-        Parameters
-        ----------
-        self : HoleM62
-            A HoleM62 object
+        """Return if the Hole has magnets.
 
         Returns
         -------
@@ -388,12 +323,10 @@ class HoleM62(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : HoleM62
-            A HoleM62 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -489,8 +422,8 @@ class HoleM62(HoleMag):
 
             # Adding point label
             if is_add_point_label:
-                for name, Z in point_dict.items():
-                    Z = Z * np.exp(1j * alpha)
+                for name, point in point_dict.items():
+                    Z = point * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -608,7 +541,7 @@ class HoleM62(HoleMag):
             Rint = lam.Rint
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -625,7 +558,7 @@ class HoleM62(HoleMag):
             fig.tight_layout()
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
 
     def plot_schematics_radial(
@@ -642,12 +575,10 @@ class HoleM62(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
-        self : HoleM62
-            A HoleM62 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -743,8 +674,8 @@ class HoleM62(HoleMag):
 
             # Adding point label
             if is_add_point_label:
-                for name, Z in point_dict.items():
-                    Z = Z * np.exp(1j * alpha)
+                for name, point in point_dict.items():
+                    Z = point * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -868,7 +799,7 @@ class HoleM62(HoleMag):
             Rint = lam.Rint
             Rext = lam.Rext
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             ax.set_ylim(Rint, Rext)
             ax.set_xlim(-W, W)
             manager = plt.get_current_fig_manager()
@@ -885,16 +816,52 @@ class HoleM62(HoleMag):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
+        """Remove the magnet (set to None) of the Hole."""
+
+        self.magnet_0 = None
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
-        self : HoleM62
-            a HoleM62 object
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
         """
 
-        self.magnet_0 = None
+        Rbo = self.get_Rbo(lam=lam)
+        point_dict = {}
+        # comp point coordinate (in complex)
+        if self.W0_is_rad:
+            Z1 = (Rbo - self.H1 - self.H0) * np.exp(-1j * self.W0 / 2)
+            Z2 = (Rbo - self.H1) * np.exp(-1j * self.W0 / 2)
+            Z3 = (Rbo - self.H1) * np.exp(1j * self.W0 / 2)
+            Z4 = (Rbo - self.H1 - self.H0) * np.exp(1j * self.W0 / 2)
+            point_dict["Z1"] = Z1
+            point_dict["Z2"] = Z2
+            point_dict["Z3"] = Z3
+            point_dict["Z4"] = Z4
+
+        else:
+            Zc1 = ((Rbo - self.H1) ** 2) - ((self.W0 / 2) ** 2)
+            Zc = np.sqrt(Zc1)
+
+            Z7 = Zc + 1j * self.W0 / 2
+            Z6 = Zc - 1j * self.W0 / 2
+            Z8 = Z7 - self.H0
+            Z5 = Z6 - self.H0
+            point_dict["Z1"] = Z5
+            point_dict["Z2"] = Z6
+            point_dict["Z3"] = Z7
+            point_dict["Z4"] = Z8
+
+        return point_dict

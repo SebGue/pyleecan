@@ -1,21 +1,18 @@
-# -*- coding: utf-8 -*-
 
-import sys
-
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.winding import Winding
-from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan.machine.lam_slot import LamSlot
 
 import pytest
 
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.winding import Winding
 
-class TestLamSlotWind(object):
-    """Test that the methods of LamSlotWind behave like it should"""
+
+class TestLamSlotWind:
+    """Test that the methods of LamSlotWind behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         return LamSlotWind(
             Rint=0.2,
@@ -28,7 +25,7 @@ class TestLamSlotWind(object):
         )
 
     def test_get_name_phase(self, setup):
-        """Check that the get_name_phase function can raise an error"""
+        """Check that the get_name_phase function can raise an error."""
         assert LamSlot.from_object(setup).get_name_phase() == []  # No winding
 
         setup.winding = Winding(Npcp=10, Ntcoil=11)

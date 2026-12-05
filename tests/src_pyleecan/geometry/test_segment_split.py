@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
 import pytest
 
 from pyleecan.geometry.segment import Segment
-
-from pyleecan._core.errors import PointSegmentError, NbPointSegmentDError
-from numpy import pi, array, exp
-
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -111,12 +106,12 @@ split_list.append(
 )
 
 
-class Test_Segment_Split(object):
-    """unittest for Segment split methods"""
+class Test_Segment_Split:
+    """Unittest for Segment split methods."""
 
     @pytest.mark.parametrize("test_dict", split_list)
     def test_intersect(self, test_dict):
-        """Check that the intersection is computed correctly"""
+        """Check that the intersection is computed correctly."""
         seg = Segment(begin=test_dict["begin"], end=test_dict["end"])
 
         # Check intersection
@@ -133,8 +128,8 @@ class Test_Segment_Split(object):
 
         # Check split_line
         seg_top, seg_bot = seg.split_line(test_dict["Z1"], test_dict["Z2"])
-        assert type(seg_top) == list
-        assert type(seg_bot) == list
+        assert type(seg_top) is list
+        assert type(seg_bot) is list
         # Check top return
         if len(seg_top) > 0:
             assert len(seg_top) == 1

@@ -9,10 +9,12 @@ from contextvars import ContextVar
 from logging import getLogger
 
 import numpy as np
+from packaging.version import Version
 
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.errors import RetroCompatibilityError
 from pyleecan._core.io.encoding import object_data
-from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.logger_context import get_logger
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
 
 _IMPORT_CLASS: ContextVar[Callable[[str], type] | None] = ContextVar(
@@ -55,7 +57,7 @@ def convert_normalization(init_dict):
 
 def convert_init_dict(init_dict, import_class=None):
     """Convert an init_dict from an old version of pyleecan to the current one
-    (modification in place)
+    (modification in place).
 
     Parameters
     ----------
@@ -87,7 +89,7 @@ def convert_init_dict(init_dict, import_class=None):
 
 def _search_and_update(obj_dict, parent, parent_index, update_dict):
     """Scan a dict and its sub dict to update the content
-    (update in place)
+    (update in place).
 
     Parameters
     ----------
@@ -104,6 +106,10 @@ def _search_and_update(obj_dict, parent, parent_index, update_dict):
     # add to list for later conversion
     if update_dict["Normalization"]:
         convert_normalization(obj_dict)
+    if update_dict["Mechanics"]:
+        if is_struct_dict(obj_dict):
+            convert_struct(obj_dict)
+        convert_mechanics_class(obj_dict)
     if update_dict["HoleUD"] and is_HoleUD_dict(obj_dict):
         _converted = convert_HoleUD(obj_dict)
         if not isinstance(_converted, dict):
@@ -194,7 +200,7 @@ Yoke_Notch_VERSION = "1.4.0"
 
 
 def is_yoke_notch(obj_dict):
-    """Check if the object need to be updated for yoke_notch"""
+    """Check if the object need to be updated for yoke_notch."""
     return (
         "__class__" in obj_dict.keys()
         and "yoke_notch" in obj_dict.keys()
@@ -204,7 +210,7 @@ def is_yoke_notch(obj_dict):
 
 
 def move_yoke_notch(obj_dict):
-    """Move all yoke notches to notch property and set notch.is_yoke property to True"""
+    """Move all yoke notches to notch property and set notch.is_yoke property to True."""
     # create notch list if not existent
     if obj_dict["notch"] is None:
         obj_dict["notch"] = []
@@ -227,7 +233,7 @@ OP_MAT_VERSION = "1.4.0"
 
 
 def is_OP_matrix_dict(obj_dict):
-    """Check if the object need to be updated for OP_matrix"""
+    """Check if the object need to be updated for OP_matrix."""
     return (
         "__class__" in obj_dict.keys()
         and "VarLoad" in obj_dict["__class__"]
@@ -236,7 +242,7 @@ def is_OP_matrix_dict(obj_dict):
 
 
 def convert_OP_matrix(obj_dict):
-    """VarLoad data with an OPMatrix, from type_OP_matrix and OP_matrix"""
+    """VarLoad data with an OPMatrix, from type_OP_matrix and OP_matrix."""
     OPMatrix = _import_class("OPMatrix")
 
     OP_mat_obj = OPMatrix()
@@ -251,7 +257,7 @@ def convert_OP_matrix(obj_dict):
     elif type_OP_matrix == 2:
         arg_list = ["N0", "U0", "slip"]
     else:
-        raise Exception(
+        raise ValueError(
             "Error in retrocompatibility: type_OP_matrix=="
             + str(type_OP_matrix)
             + " doesn't exist"
@@ -279,7 +285,7 @@ OP_VERSION = "1.3.8"
 
 
 def is_OP_dict(obj_dict):
-    """Check if the object need to be updated for OP"""
+    """Check if the object need to be updated for OP."""
     return (
         "__class__" in obj_dict.keys()
         and ("Input" in obj_dict["__class__"] or obj_dict["__class__"] == "OutElec")
@@ -288,7 +294,7 @@ def is_OP_dict(obj_dict):
 
 
 def convert_OP(obj_dict):
-    """Input data with an OPdq, from N0, Id_ref, Iq_ref and Tem_av_ref"""
+    """Input data with an OPdq, from N0, Id_ref, Iq_ref and Tem_av_ref."""
     OPdq = _import_class("OPdq")
 
     obj_dict_new = obj_dict.copy()
@@ -312,7 +318,7 @@ HoleUD_VERSION = "1.3.3"
 
 
 def is_HoleUD_dict(obj_dict):
-    """Check if the object need to be updated for HoleUD"""
+    """Check if the object need to be updated for HoleUD."""
     if "__class__" in obj_dict.keys() and obj_dict["__class__"] == "HoleUD":
         # Old label : Hole_Rotor_R0_T0_S0
         # Old label : HoleMagnet_Rotor_Parallel_N_R0_T0_S0
@@ -325,7 +331,7 @@ def is_HoleUD_dict(obj_dict):
 
 
 def convert_HoleUD(hole_dict):
-    """Update the content of the dict and instantiate object"""
+    """Update the content of the dict and instantiate object."""
     getLogger(GUI_LOG_NAME).info(
         "Old machine version detected, Updating the HoleUD object"
     )
@@ -349,7 +355,7 @@ WIND_VERSION = "1.2.2"
 
 
 def is_Winding_dict(obj_dict):
-    """Check if the object need to be updated for Winding"""
+    """Check if the object need to be updated for Winding."""
     return (
         "__class__" in obj_dict.keys()
         and obj_dict["__class__"]
@@ -372,7 +378,7 @@ def is_Winding_dict(obj_dict):
 
 
 def convert_Winding(wind_dict):
-    """Update the old Winding classes to WindingUD"""
+    """Update the old Winding classes to WindingUD."""
     getLogger(GUI_LOG_NAME).info(
         "Old machine version detected, Updating the Winding object"
     )
@@ -440,8 +446,11 @@ def convert_Winding(wind_dict):
                 elif old_class == "WindingDW2L":
                     new_wind.init_as_DWL(Zs=wind_dict["Zs"], nlay=2)
                 return new_wind
-            except Exception:
+            except Exception:  # noqa: BLE001 (v1 winding without its matrix: star of slots)
                 # Not able to generate winding matrix => Star of Slot
+                get_logger().debug(
+                    "V1 winding without its matrix: star of slots", exc_info=True
+                )
                 return {**wind_dict_new, "__class__": "Winding"}
 
     else:
@@ -457,14 +466,14 @@ VARPARAM_VERSION = "1.4.2"
 
 
 def is_VarParam_dict(obj_dict):
-    """Check if the object need to be updated for Winding"""
+    """Check if the object need to be updated for Winding."""
     return "__class__" in obj_dict.keys() and obj_dict["__class__"] in [
         "VarParam",
     ]
 
 
 def rename_varparam(varparam_dict):
-    """Update the old VarParam class to VarParamSweep"""
+    """Update the old VarParam class to VarParamSweep."""
     getLogger(GUI_LOG_NAME).info(
         "Old machine version detected, Updating the VarParam object"
     )
@@ -483,7 +492,7 @@ OptiConstraint_VERSION = "1.4.2"
 
 
 def is_OptiConstraint_dict(obj_dict):
-    """Check if the object need to be updated for OptiConstraint"""
+    """Check if the object need to be updated for OptiConstraint."""
     return (
         "__class__" in obj_dict.keys()
         and obj_dict["__class__"]
@@ -495,7 +504,7 @@ def is_OptiConstraint_dict(obj_dict):
 
 
 def convert_opticonstraint(opticonstraint_dict):
-    """Update the old OptiConstraint to the new one inherited from DataKeeper without get_variable"""
+    """Update the old OptiConstraint to the new one inherited from DataKeeper without get_variable."""
     getLogger(GUI_LOG_NAME).info(
         "Old machine version detected, Updating the OptiConstraint object"
     )
@@ -516,14 +525,14 @@ OptiDesignVar_VERSION = "1.4.2"
 
 
 def is_OptiDesignVar_dict(obj_dict):
-    """Check if the object need to be updated for OptiDesignVar"""
+    """Check if the object need to be updated for OptiDesignVar."""
     return "__class__" in obj_dict.keys() and obj_dict["__class__"] in [
         "OptiDesignVar",
     ]
 
 
 def convert_optidesignvar(optidesignvar_dict):
-    """Update the old OptiDesignVar to the new ones OptiDesignVarSet & OptiDesignVarInterval"""
+    """Update the old OptiDesignVar to the new ones OptiDesignVarSet & OptiDesignVarInterval."""
     getLogger(GUI_LOG_NAME).info(
         "Old machine version detected, Updating the OptiDesignVar object"
     )
@@ -547,14 +556,14 @@ WmagRenaming_VERSION = "1.5.2"
 
 
 def is_Wmag_Hmag(obj_dict):
-    """Check if the object need to be updated for Hmag/Wmag"""
+    """Check if the object need to be updated for Hmag/Wmag."""
     return "__class__" in obj_dict.keys() and (
         "Hmag" in obj_dict.keys() or "Wmag" in obj_dict.keys()
     )
 
 
 def convert_Wmag_Hmag(Wmag_Hmag_dict):
-    """Update the old Wmag_Hmag_dict to the new W1_H1_dict"""
+    """Update the old Wmag_Hmag_dict to the new W1_H1_dict."""
     getLogger(GUI_LOG_NAME).info("Old machine version detected, Updating Wmag_Hmag")
     # Copy dict to keep original version
     Wmag_Hmag_dict_news = Wmag_Hmag_dict.copy()
@@ -585,14 +594,14 @@ MeshSolution_VERSION = "1.5.1"
 
 
 def is_MeshSolution_dict(obj_dict):
-    """Check if the object need to be updated for MeshSolution"""
+    """Check if the object need to be updated for MeshSolution."""
     return "__class__" in obj_dict.keys() and obj_dict["__class__"] in [
         "MeshSolution",
     ]
 
 
 def convert_meshsolution_mesh(meshsolution_dict):
-    """Update MeshSolution with a single mesh"""
+    """Update MeshSolution with a single mesh."""
     getLogger(GUI_LOG_NAME).info(
         "Old simulation version detected, Updating the MeshSolution object"
     )
@@ -633,37 +642,75 @@ def convert_meshsolution_mesh(meshsolution_dict):
     return {**meshsolution_dict_new, "__class__": "MeshSolution"}
 
 
+############################################
+# v2: structural model renamed mechanics
+############################################
+Mechanics_VERSION = "2.0.0"
+"""Version of pyleecan which renamed the structural model mechanics: older files are converted"""
+
+MECHANICS_CLASS_NAMES = {
+    "OutStruct": "OutMech",
+    "StructElmer": "StressElmer",
+    "Structural": "Stress",
+}
+"""{class name of the structural model in the old files: class name today}"""
+
+
+def is_struct_dict(obj_dict):
+    """Check if the object is a simulation or an output with the field struct of the structural model
+    (not the struct of a material: its mechanical properties).
+    """
+    if "struct" not in obj_dict or obj_dict.get("__class__") == "Material":
+        return False
+    value = obj_dict["struct"]
+    if isinstance(value, dict):
+        return value.get("__class__") in MECHANICS_CLASS_NAMES
+    return value is None
+
+
+def convert_struct(obj_dict):
+    """Field struct renamed mech (in place): OutStruct -> OutMech, a structural model ->
+    Mechanics(stress=StressElmer(...)) (Structural: Mechanics()).
+    """
+    value = obj_dict.pop("struct")
+    if isinstance(value, dict):
+        class_name = value["__class__"]
+        value.pop(
+            "logger_name", None
+        )  # Logger of the structural model: the default one
+        if class_name == "OutStruct":
+            value["__class__"] = "OutMech"
+        elif class_name == "StructElmer":
+            value["__class__"] = "StressElmer"
+            value = {"__class__": "Mechanics", "stress": value}
+        else:  # Structural (abstract)
+            value = {"__class__": "Mechanics"}
+    obj_dict["mech"] = value
+
+
+def convert_mechanics_class(obj_dict):
+    """Update a class name of the structural model in place (objects saved alone)."""
+    class_name = obj_dict.get("__class__")
+    if class_name in MECHANICS_CLASS_NAMES:
+        obj_dict["__class__"] = MECHANICS_CLASS_NAMES[class_name]
+
+
 def is_before_version(ref_version: str, check_version: str) -> bool:
-    """Check if a version str is before another version str
+    """Check if a version str is before another version str.
 
     Parameters
     ----------
     ref_version : str
         Reference version to compare with ("1.2.3" for instance)
     check_version : str
-        Version to check if before reference ("1.3.4" for instance)
+        Version to check if before reference ("1.3.4", "2.0.0a1" for instance)
 
     Returns
     -------
     is_before : bool
-        True if check_version is before ref_version
+        True if check_version is before ref_version (PEP 440: a pre-release is before its release)
     """
-    if ref_version == check_version:
-        return False
-
-    ref_list = [int(val) for val in ref_version.split(".")]
-    check_list = [int(val) for val in check_version.split(".")]
-
-    for ii in range(len(check_list)):
-        if len(ref_list) < ii + 1:
-            return False
-        if ref_list[ii] > check_list[ii]:
-            return True
-        elif ref_list[ii] < check_list[ii]:
-            return False
-
-    # Case 2.1.14.2 vs 2.1.14
-    return len(ref_list) > len(check_list)
+    return Version(check_version) < Version(ref_version)
 
 
 # Match object type with compatibility change version
@@ -679,12 +726,13 @@ OBJECT_VERSION_DICT = {
     "WmagHmag": WmagRenaming_VERSION,
     "MeshSolution": MeshSolution_VERSION,
     "Normalization": Normalization_VERSION,
+    "Mechanics": Mechanics_VERSION,
 }
 """{object to convert: version of pyleecan of its last change}"""
 
 
 def create_update_dict(file_version):
-    """Create a dict to know which parameter to update
+    """Create a dict to know which parameter to update.
 
     Parameters
     ----------

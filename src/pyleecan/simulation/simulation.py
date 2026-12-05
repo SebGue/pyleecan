@@ -1,15 +1,14 @@
 from __future__ import annotations
 
 import os
-from logging.config import dictConfig
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
+from pyleecan._core.config.loggers import DEFAULT_LOG_NAME, set_logger
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger, logger_context
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan._core.config.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
 from pyleecan.machine.machine import Machine
 from pyleecan.post.post import Post
 from pyleecan.simulation.input import Input
@@ -24,7 +23,7 @@ if TYPE_CHECKING:
 
 
 class Simulation(PyleecanModel):
-    """Abstract class for the simulation
+    """Abstract class for the simulation.
 
     Attributes
     ----------
@@ -53,75 +52,44 @@ class Simulation(PyleecanModel):
     """
 
     name: str = ""
-    """Name of the simulation"""
     desc: str = ""
-    """Simulation description"""
     machine: Machine = Field(default_factory=lambda: Machine())
-    """Machine to simulate"""
     input: Input = Field(default_factory=lambda: Input())
-    """Input of the simulation"""
     logger_name: str = "Pyleecan.Simulation"
-    """Name of the logger to use"""
     var_simu: VarSimu | None = None
-    """Multi-simulation definition"""
     postproc_list: list[Post] = Field(default_factory=list)
-    """List of postprocessings to run on Output after the simulation"""
     index: int | None = Field(default=None, ge=0)
-    """Index of the simulation (if part of a multi-simulation)"""
     path_result: str | None = None
-    """Path to the Result folder to use (None to use default one)"""
     layer: int = Field(default=0, ge=0)
-    """Layer of the simulation in a multi-simulation (0 is top simulation)"""
     layer_log_warn: int | None = Field(default=None, ge=0)
-    """Enable to set the log console_handler to warning starting from a particular layer. layer_log_warn=2 => layer 0 and 1 info, layer 2 warning"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("layer",)
     """Fields whose None (files of v1) is their default"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
-        # (not defined at runtime: no field, no method)
+        # (not defined at runtime: no field, no method; the attributes with init=False,
+        # so that a checker does not take them for parameters of the constructor)
         from pyleecan.electrical.electrical import Electrical
         from pyleecan.force.force import Force
         from pyleecan.loss.loss import Loss
         from pyleecan.magnetics.magnetics import Magnetics
-        from pyleecan.structural.structural import Structural
+        from pyleecan.mechanics.mechanics import Mechanics
 
-        @property
-        def elec(self) -> Electrical | None: ...
-        @elec.setter
-        def elec(self, value: Electrical | None) -> None: ...
-
-        @property
-        def mag(self) -> Magnetics | None: ...
-        @mag.setter
-        def mag(self, value: Magnetics | None) -> None: ...
-
-        @property
-        def force(self) -> Force | None: ...
-        @force.setter
-        def force(self, value: Force | None) -> None: ...
-
-        @property
-        def struct(self) -> Structural | None: ...
-        @struct.setter
-        def struct(self, value: Structural | None) -> None: ...
-
-        @property
-        def loss(self) -> Loss | None: ...
-        @loss.setter
-        def loss(self, value: Loss | None) -> None: ...
+        elec: Electrical | None = Field(init=False)
+        mag: Magnetics | None = Field(init=False)
+        force: Force | None = Field(init=False)
+        mech: Mechanics | None = Field(init=False)
+        loss: Loss | None = Field(init=False)
 
         def run_single(self, *args: Any, **kwargs: Any) -> None: ...
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Return the OP matrix of the simulation
-        Single speed simulation return a single line matrix
+        Single speed simulation return a single line matrix.
 
         Parameters
         ----------
-        self : Simulation
-            A Simulation object
         *arg_list : list of str
             arguments to select the OP_matrix columns name (N0, Id, Id, Tem...)
 
@@ -142,12 +110,7 @@ class Simulation(PyleecanModel):
             return var_load.get_OP_array(arg_list)
 
     def get_var_load(self):
-        """Return the VarLoad object from var_simu or var_simu.var_simu
-
-        Parameters
-        ----------
-        self : Simulation
-            A Simulation object
+        """Return the VarLoad object from var_simu or var_simu.var_simu.
 
         Returns
         -------
@@ -164,12 +127,10 @@ class Simulation(PyleecanModel):
         return None
 
     def init_logger(self, output: Output) -> None:
-        """Create all the logger for the simulation
+        """Create all the logger for the simulation.
 
         Parameters
         ----------
-        self : Simulation
-            A Simulation object
         output : XOuput
             XOutput or Output object
         """
@@ -180,13 +141,9 @@ class Simulation(PyleecanModel):
             log_name = self.name
 
         if self.layer == 0:  # Create logger only once for top simulation
-            log_dict = gen_logger_config_dict(log_name)
-
-            # Update log file
+            # Console and log file of the simulation, in its result folder
             log_path = os.path.join(output.get_path_result(), log_name + ".log")
-            log_dict["handlers"]["file_handler"]["filename"] = log_path
-            # Create the loggers
-            dictConfig(log_dict)
+            set_logger(log_name, log_path)
 
         # Set the logger in the simulation
         self.logger_name = log_name
@@ -197,14 +154,16 @@ class Simulation(PyleecanModel):
             self.mag.logger_name = log_name + ".Magnetics"
         if self.force is not None:
             self.force.logger_name = log_name + ".Force"
-        if self.struct is not None:
-            self.struct.logger_name = log_name + ".Structural"
+        if self.mech is not None:
+            self.mech.logger_name = log_name + ".Mechanics"
+            if self.mech.stress is not None:
+                self.mech.stress.logger_name = log_name + ".Mechanics"
         # Set the logger in the Output
         output.logger_name = log_name
         output.elec.logger_name = log_name + ".Electrical"
         output.mag.logger_name = log_name + ".Magnetics"
         output.force.logger_name = log_name + ".Force"
-        output.struct.logger_name = log_name + ".Structural"
+        output.mech.logger_name = log_name + ".Mechanics"
 
         if self.layer == 0:
             # Display start of top simulation
@@ -217,12 +176,10 @@ class Simulation(PyleecanModel):
             get_logger(self).info(msg)
 
     def run(self, output: Output | XOutput | None = None) -> Output:
-        """Run the simulation and optionnaly its multisimulation
+        """Run the simulation and optionnaly its multisimulation.
 
         Parameters
         ----------
-        self : Simulation
-            A Simulation object
         output : Output or XOutput, optional
             Output to fill (default: a new one)
 

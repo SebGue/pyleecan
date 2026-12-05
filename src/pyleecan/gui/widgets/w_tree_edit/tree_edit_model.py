@@ -1,20 +1,25 @@
+from logging import getLogger
 from typing import Any
 
+from PySide6.QtCore import QAbstractItemModel, QModelIndex, Qt, Signal
+from PySide6.QtGui import QBrush, QColor, QFont
+
 from pyleecan._core.class_info import ClassInfo
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items import ObjectItem, UnknownItem
+from pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items import (
+    ObjectItem,
+    UnknownItem,
+)
 
-from PySide6.QtCore import Qt, QAbstractItemModel, QModelIndex, Signal
-from PySide6.QtGui import QColor, QBrush, QFont
-
-""" from QAbstractItemModel doc: 
-When subclassing QAbstractItemModel, at the very least you must implement index(), 
+""" from QAbstractItemModel doc:
+When subclassing QAbstractItemModel, at the very least you must implement index(),
 parent(), rowCount(), columnCount(), and data(). ... in all read-only models ...
 """
 
 
 class TreeEditModel(QAbstractItemModel):
-    """Qt model of the tree of an object"""
+    """Qt model of the tree of an object."""
 
     objChanged = Signal(object)
     """Signal: an object of the tree changed (the object)"""
@@ -22,7 +27,7 @@ class TreeEditModel(QAbstractItemModel):
     """Signal: the data changed"""
 
     def __init__(self, obj, parent=None):
-        super(TreeEditModel, self).__init__(parent)
+        super().__init__(parent)
         self._obj = obj
         self._class_dict = ClassInfo().get_dict()
         self._header = ["Object", "Size"]
@@ -33,21 +38,6 @@ class TreeEditModel(QAbstractItemModel):
         self.setupModelData(obj)
 
         self.objChanged.connect(self.updateItem)
-
-    def _get_object(self, item):
-        """
-        Get the object that is referenced by the 'item' indirecly, i.e. from its parent.
-        """
-        parent = item.parent().object()
-
-        if item.parent().name() == "root":
-            ref_obj = self._obj
-        elif isinstance(parent, (list, dict)):
-            ref_obj = parent[item.index()]
-        else:
-            ref_obj = getattr(parent, item.name())
-
-        return ref_obj
 
     def columnCount(self, parent=QModelIndex()):
         """Get the number of columns of the model."""
@@ -143,7 +133,7 @@ class TreeEditModel(QAbstractItemModel):
         return QModelIndex()
 
     def is_not_tree_type(self, prop, prop_type):
-        """True for a value which is not shown in the tree"""
+        """True for a value which is not shown in the tree."""
         if prop_type in ["float", "bool", "int", "str"]:
             return True
         if isinstance(prop, (float, bool, int, str)):
@@ -151,13 +141,13 @@ class TreeEditModel(QAbstractItemModel):
         return False
 
     def isDictType(self, typ):
-        """True for a type dict of pyleecan objects"""
+        """True for a type dict of pyleecan objects."""
         return (
             typ and typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self._class_dict
         )
 
     def isListType(self, typ):
-        """True for a type list of pyleecan objects"""
+        """True for a type list of pyleecan objects."""
         return (
             typ and typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self._class_dict
         )
@@ -168,7 +158,7 @@ class TreeEditModel(QAbstractItemModel):
         if isinstance(ref_obj, (list, dict)):
             nb_not_tree = 0
             iter = enumerate(ref_obj) if isinstance(ref_obj, list) else ref_obj.items()
-            for ii, iter_item in iter:
+            for _, iter_item in iter:
                 if self.is_not_tree_type(iter_item, type(iter_item).__name__):
                     nb_not_tree += 1
             return True if len(ref_obj) - nb_not_tree == item.childCount() else False
@@ -183,7 +173,7 @@ class TreeEditModel(QAbstractItemModel):
         if isinstance(item, ObjectItem):
             return item
         else:
-            print("TreeEditModel: Invalid index")
+            getLogger(GUI_LOG_NAME).debug("TreeEditModel: Invalid index")
 
     # TODO add check to 'index' and 'parent' method / test rowcount etc.
     def parent(self, index):  # ty: ignore[invalid-method-override]
@@ -215,7 +205,7 @@ class TreeEditModel(QAbstractItemModel):
         children = item.children()
         for ii in reversed(range(row, row + count)):
             child = children.pop(ii)
-            print(f"Cached removed child '{child.name()}'")
+            getLogger(GUI_LOG_NAME).debug(f"Cached removed child '{child.name()}'")
             # the object is cached for some time to avoid a crash when the views
             # try to get the object via the model index's internalPointer method
             self._cache.append(child)
@@ -231,15 +221,15 @@ class TreeEditModel(QAbstractItemModel):
         return item.childCount() if item is not None else 0
 
     def setRoot(self):
-        """New root of the tree"""
+        """New root of the tree."""
         self.rootItem = ObjectItem(None, "root", parent=None)
 
     def setupModelData(self, obj, name=None, index=None, parent=None, viewItem=None):
         """
-        obj : an object (that should be modeled and shown)
+        Obj : an object (that should be modeled and shown)
         parent : a model item
         name : name of the property (or the parent that contains the object)
-        id : list index or dict key if parent object is a list or a dict
+        id : list index or dict key if parent object is a list or a dict.
         """
         if viewItem is None:
             if parent is None:
@@ -309,8 +299,8 @@ class TreeEditModel(QAbstractItemModel):
                 child = UnknownItem(prop, name=prop_name, index=index, parent=viewItem)
 
     def updateItem(self, index):
-        """Update the items of an object of the tree"""
-        print("TreeEditModel: Updating.")
+        """Update the items of an object of the tree."""
+        getLogger(GUI_LOG_NAME).debug("TreeEditModel: Updating.")
         self.layoutAboutToBeChanged.emit()
         item = self.item(index)
         new_obj = self._get_object(item)
@@ -324,3 +314,18 @@ class TreeEditModel(QAbstractItemModel):
 
         self.layoutChanged.emit()
         self.dataChanged.emit(QModelIndex(), QModelIndex())
+
+    def _get_object(self, item):
+        """
+        Get the object that is referenced by the 'item' indirecly, i.e. from its parent.
+        """
+        parent = item.parent().object()
+
+        if item.parent().name() == "root":
+            ref_obj = self._obj
+        elif isinstance(parent, (list, dict)):
+            ref_obj = parent[item.index()]
+        else:
+            ref_obj = getattr(parent, item.name())
+
+        return ref_obj

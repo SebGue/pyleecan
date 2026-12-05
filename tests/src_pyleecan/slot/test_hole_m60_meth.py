@@ -1,11 +1,11 @@
-# -*- coding: utf-8 -*-
 
-from numpy import pi, angle
 import pytest
-from pyleecan.slot.hole import Hole
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m60 import HoleM60
+from numpy import angle, pi
+
 from pyleecan.geometry.utils.plane_geometry import inter_line_line
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole import Hole
+from pyleecan.slot.hole_m60 import HoleM60
 
 HoleM60_test = list()
 # Tests without magnet
@@ -124,12 +124,12 @@ HoleM60_test.append(
 DELTA = 1e-4
 
 
-class Test_HoleM60_meth(object):
-    """Test machine plot hole 60"""
+class Test_HoleM60_meth:
+    """Test machine plot hole 60."""
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.hole[0]._comp_point_coordinate(lam=test_obj)
         # test_obj.plot()
@@ -218,7 +218,7 @@ class Test_HoleM60_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         Rmin, Rmax = test_obj.hole[0].comp_radius(lam=test_obj)
 
@@ -234,7 +234,7 @@ class Test_HoleM60_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -250,7 +250,7 @@ class Test_HoleM60_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_comp_surface_mag(self, test_dict):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface_magnets(lam=test_obj)
         a = result
@@ -263,7 +263,7 @@ class Test_HoleM60_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_has_magnet(self, test_dict):
-        """Check that the return of has_magnet if correct"""
+        """Check that the return of has_magnet if correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].has_magnet()
         a = result
@@ -276,19 +276,19 @@ if __name__ == "__main__":
     a = Test_HoleM60_meth()
     for test_dict in HoleM60_test:
         carac = test_dict["carac"]
-        print("Test - %s - schematics" % carac)
+        print(f"Test - {carac} - schematics")
         a.test_schematics(test_dict)
-        print("Done - %s - schematics" % carac)
-        print("Test - %s - comp_radius" % carac)
+        print(f"Done - {carac} - schematics")
+        print(f"Test - {carac} - comp_radius")
         a.test_comp_radius(test_dict)
-        print("Done - %s - comp_radius" % carac)
-        print("Test - %s - comp_surface" % carac)
+        print(f"Done - {carac} - comp_radius")
+        print(f"Test - {carac} - comp_surface")
         a.test_comp_surface(test_dict)
-        print("Done - %s - comp_surface" % carac)
-        print("Test - %s - comp_surface_mag" % carac)
+        print(f"Done - {carac} - comp_surface")
+        print(f"Test - {carac} - comp_surface_mag")
         a.test_comp_surface_mag(test_dict)
-        print("Done - %s - comp_surface_mag" % carac)
-        print("Test - %s - has_magnet" % carac)
+        print(f"Done - {carac} - comp_surface_mag")
+        print(f"Test - {carac} - has_magnet")
         a.test_has_magnet(test_dict)
-        print("Done - %s - has_magnet" % carac)
+        print(f"Done - {carac} - has_magnet")
     print("Done")

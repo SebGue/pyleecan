@@ -3,19 +3,21 @@ from typing import Any
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
+from pyleecan._core.errors import SlotCheckError
+from pyleecan._core.io.load import load
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.ui_pw_slot_ud import (
+    Ui_PWSlotUD,
+)
+from pyleecan.gui.dxf.dxf_slot import DXF_Slot
+from pyleecan.gui.utils.log_error import log_error
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan.gui.utils.log_error import log_error
-from pyleecan._core.io.load import load
-from pyleecan.gui import gui_option
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.ui_pw_slot_ud import Ui_PWSlotUD
-from pyleecan.gui.dxf.dxf_slot import DXF_Slot
-from pyleecan._core.errors import SlotCheckError
 
 
 class PWSlotUD(Ui_PWSlotUD, QWidget):
-    """Page to set the slot from DXF"""
+    """Page to set the slot from DXF."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -32,12 +34,10 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
     """Slot class of the page"""
 
     def __init__(self, lamination=None, material_dict=None, notch_obj=None):
-        """Initialize the widget according to lamination
+        """Initialize the widget according to lamination.
 
         Parameters
         ----------
-        self : PWSlotUD
-            A PWSlotUD widget
         lamination : Lamination
             current lamination to edit
         material_dict: dict
@@ -94,7 +94,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
 
     @staticmethod
     def check(lam):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -123,11 +123,11 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
             return "The slot height is greater than the lamination !"
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def load_slot(self):
-        """Load the selected json file and display the slot"""
+        """Load the selected json file and display the slot."""
         # Check that the json file is correct
         try:
             slot = load(self.w_path_json.get_path())
@@ -159,7 +159,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
             # Update the new GUI according to the slot
             self.update_graph()
             self.w_out.comp_output()
-        except:
+        except Exception:
             QMessageBox().critical(
                 self,
                 self.tr("Error"),
@@ -167,7 +167,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
             )
 
     def open_DXF_Slot(self):
-        """Open the GUI to define the SlotUD"""
+        """Open the GUI to define the SlotUD."""
         # Init GUI with lamination parameters
         self.dxf_gui = DXF_Slot(
             Zs=self.slot.Zs, lam=self.lamination, is_notch=self.is_notch
@@ -178,7 +178,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         self.dxf_gui.accepted.connect(self.set_dxf_path)
 
     def set_dxf_path(self):
-        """Update the slot according to the file defined by DXF_Slot"""
+        """Update the slot according to the file defined by DXF_Slot."""
         # Get the saving path from DXF_Slot
         assert self.dxf_gui is not None  # called by the DXF window
         self.w_path_json.set_path_txt(self.dxf_gui.save_path)
@@ -187,7 +187,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         self.dxf_gui = None
 
     def set_wedge(self):
-        """Setup the slot wedge according to the GUI"""
+        """Setup the slot wedge according to the GUI."""
         if self.g_wedge.isChecked():
             if isinstance(self.slot, SlotUD2) and self.slot.wedge_surf_list in [
                 None,
@@ -205,7 +205,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         self.saveNeeded.emit()
 
     def update_graph(self):
-        """Plot the lamination with/without the slot"""
+        """Plot the lamination with/without the slot."""
         # Use a copy to avoid changing the main object
         lam = self.lamination.model_copy(deep=True)
         try:
@@ -220,7 +220,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         # Update the Graph
         self.w_viewer.axes.set_title("")
         self.w_viewer.axes.set_axis_off()
-        self.w_viewer.axes.axis("equal")
+        self.w_viewer.axes.set_aspect("equal", adjustable="box")
         if self.w_viewer.axes.get_legend() is not None:
             self.w_viewer.axes.get_legend().remove()
         self.w_viewer.draw()

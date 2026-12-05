@@ -1,18 +1,16 @@
 import numpy as np
-import pytest
 
-from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.scidatatool.data_linspace import DataLinspace
-from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_mat import SolutionMat
 from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
 
 
 def test_SolutionMat():
-    """Tests for get_field method from SolutionMat class"""
-    DELTA = 1e-10
+    """Tests for get_field method from SolutionMat class."""
 
     field = np.zeros((2, 3, 2))
     field[:, :, 0] = np.array([[1, 2, 3], [2, 3, 4]])
@@ -44,7 +42,6 @@ def test_SolutionMat():
 
 
 def test_SolutionVector():
-    DELTA = 1e-10
 
     Indices_Element = Data1D(name="indice", values=[0, 1, 2, 4], is_components=True)
     Time = DataLinspace(
@@ -96,7 +93,6 @@ def test_SolutionVector():
 
 
 def test_SolutionData():
-    DELTA = 1e-10
 
     Indices_Element = Data1D(name="indice", values=[0, 1, 2, 4], is_components=True)
     Time = DataLinspace(

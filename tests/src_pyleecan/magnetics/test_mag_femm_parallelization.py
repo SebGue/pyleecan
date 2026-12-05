@@ -6,16 +6,18 @@ from numpy import array, pi
 from numpy.testing import assert_allclose
 
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import dict_2D
+
+
 @pytest.mark.femm
 def test_FEMM_parallelization_mag(tmp_path):
-    """test parallelization of FEMM to get B, Tem, PhiWind"""
+    """Test parallelization of FEMM to get B, Tem, PhiWind."""
 
     Toyota_Prius = load_machine("Toyota_Prius")
 
@@ -50,9 +52,7 @@ def test_FEMM_parallelization_mag(tmp_path):
     out2 = simu2.run()
     time2 = time() - start
     print(
-        "Execution with one worker: {:.1f}s ||| {:d} workers {:.1f}".format(
-            time1, simu2.mag.nb_worker, time2
-        )
+        f"Execution with one worker: {time1:.1f}s ||| {simu2.mag.nb_worker:d} workers {time2:.1f}"
     )
     simu3.run()
 
@@ -115,7 +115,7 @@ def test_FEMM_parallelization_mag(tmp_path):
     return out, out2
 @pytest.mark.femm
 def test_FEMM_parallelization_meshsolution(tmp_path):
-    """test parallelization of FEMM to get meshsolution"""
+    """Test parallelization of FEMM to get meshsolution."""
 
     SPMSM_003 = load_machine("SPMSM_003")
     simu = Simu1(name="test_FEMM_parallelization_meshsolution", machine=SPMSM_003)
@@ -151,11 +151,12 @@ def test_FEMM_parallelization_meshsolution(tmp_path):
         is_periodicity_a=False,
         is_periodicity_t=False,
         is_get_meshsolution=True,
+        solution_list=["B", "H", "\\mu"],
         nb_worker=1,
         Kmesh_fineness=0.5,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     simu2 = simu.model_copy(deep=True)
     simu2.mag.nb_worker = 3
     simu2.name += "_parallel"

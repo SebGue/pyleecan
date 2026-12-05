@@ -1,12 +1,11 @@
-# -*- coding: utf-8 -*-
 import pytest
+from numpy import arcsin, exp
 
-from pyleecan.slot.slot_w27 import SlotW27
-from numpy import ndarray, arcsin, exp
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.geometry.segment import Segment
-from pyleecan.slot.slot import Slot
 from pyleecan._core.errors import S27_W03CheckError
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w27 import SlotW27
 
 # For AlmostEqual
 DELTA = 1e-4
@@ -48,12 +47,12 @@ slotW27_test.append(
 )
 
 
-class Test_SlotW27_meth(object):
-    """pytest for SlotW27 methods"""
+class Test_SlotW27_meth:
+    """Pytest for SlotW27 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW27_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
@@ -101,7 +100,7 @@ class Test_SlotW27_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW27_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -117,7 +116,7 @@ class Test_SlotW27_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW27_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -133,7 +132,7 @@ class Test_SlotW27_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW27_test)
     def test_comp_surface_opening(self, test_dict):
-        """Check that the computation of the opening surface is correct"""
+        """Check that the computation of the opening surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
@@ -149,7 +148,7 @@ class Test_SlotW27_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW27_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -165,7 +164,7 @@ class Test_SlotW27_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW27_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         b = test_dict["Ao"]
@@ -178,7 +177,7 @@ class Test_SlotW27_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW27_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
         a = result
@@ -187,7 +186,7 @@ class Test_SlotW27_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
     def test_build_geometry(self):
-        """Check if the curve_list is correct"""
+        """Check if the curve_list is correct."""
         test_obj = SlotW27(
             Zs=6, H0=0.05, W0=30e-3, H1=0.125, W1=0.06, H2=0.05, W2=0.09, W3=0.04
         )
@@ -239,13 +238,13 @@ class Test_SlotW27_meth(object):
             assert abs((a - b) / a - 0) < DELTA
 
     def test_check(self):
-        """Check that the check function is raising error"""
+        """Check that the check function is raising error."""
 
         test_obj = SlotW27(
             Zs=6, H0=0.05, W0=0.01, H1=0.125, W1=0.04, H2=0.05, W2=0.05, W3=0.00015
         )
 
-        with pytest.raises(S27_W03CheckError) as context:
+        with pytest.raises(S27_W03CheckError):
             test_obj.check(lam=LamSlot(slot=test_obj))
 
 

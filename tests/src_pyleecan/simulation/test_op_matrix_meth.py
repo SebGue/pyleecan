@@ -1,17 +1,18 @@
 import pytest
 from numpy import array, mean, ones, pi
 from numpy.testing import assert_array_almost_equal
+
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.op_matrix import OPMatrix
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
 
 
-class Test_OP_matrix_meth(object):
-    """unittest for OP_matrix object methods"""
+class Test_OP_matrix_meth:
+    """Unittest for OP_matrix object methods."""
 
     def test_OP_matrix_out_of_order(self):
-        """Check that you can set/get an OP_matrix out of order"""
+        """Check that you can set/get an OP_matrix out of order."""
         # Constant column matrix
         OP_matrix = ones((10, 7))
         for ii in range(OP_matrix.shape[1]):
@@ -34,7 +35,7 @@ class Test_OP_matrix_meth(object):
             assert mean(OP_mat2[:, ii]) == 7 - ii
 
     def test_OP_matrix_convert(self):
-        """Check that you can set/get an OP_matrix with convertion"""
+        """Check that you can set/get an OP_matrix with convertion."""
         # Constant column matrix
         OP_matrix = ones((10, 4))
         OP_matrix[:, 0] *= 2
@@ -58,7 +59,7 @@ class Test_OP_matrix_meth(object):
         assert mean(OP_mat2[:, 3]) == -pi / 2
 
     def test_get_all(self):
-        """Check that all the matrix can be extracted with all"""
+        """Check that all the matrix can be extracted with all."""
         # Constant column matrix
         OP_matrix = ones((10, 5))
         for ii in range(OP_matrix.shape[1]):
@@ -79,14 +80,14 @@ class Test_OP_matrix_meth(object):
         for ii in range(OP_mat2.shape[1]):
             assert mean(OP_mat2[:, ii]) == ii + 1
         # Check without col_names for retro / flexibility
-        OP_obj.col_names = None
+        OP_obj.col_names = []
         OP_mat3 = OP_obj.get_OP_array("all")
         assert OP_mat3.shape == (10, 5)
         for ii in range(OP_mat3.shape[1]):
             assert mean(OP_mat3[:, ii]) == ii + 1
 
     def test_simu_get_OP_array(self):
-        """Check that you can set/get an OP_matrix from a simulation"""
+        """Check that you can set/get an OP_matrix from a simulation."""
         simu = Simu1()
         simu.input.OP = OPdq(Id_ref=1, Iq_ref=2, N0=3, Tem_av_ref=4)
         OP_1 = simu.get_OP_array("Id", "Iq", "N0", "T")
@@ -105,7 +106,7 @@ class Test_OP_matrix_meth(object):
 
 
 def test_get_OP_array_missing_column():
-    """A column asked which is not set"""
+    """A column asked which is not set."""
     from pyleecan._core.errors import OPMatrixException
 
     OP_matrix = OPMatrix(N0=array([1000, 2000]))

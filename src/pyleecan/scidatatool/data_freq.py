@@ -18,20 +18,20 @@ from pyleecan.scidatatool.utils.dqh_transformation import (
 from pyleecan.scidatatool.utils.dqh_transformation import (
     n2dqh_freq as n2dqh_fct,
 )
+from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.scidatatool.utils.sum_convolution import (
     get_conv_amplitudes,
     get_conv_indices,
     get_sum_amplitudes,
     get_sum_indices,
 )
-from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from pyleecan.scidatatool.data_time import DataTime
 
 
 class DataFreq(DataND):
-    """Class for fields defined in Fourier space"""
+    """Class for fields defined in Fourier space."""
 
     def conv(
         self,
@@ -44,12 +44,10 @@ class DataFreq(DataND):
         unit: str | None = None,
         normalizations: dict[str, Normalization] | None = None,
     ) -> DataFreq:
-        """Convolution of two DataFreq objects
+        """Convolution of two DataFreq objects.
 
         Parameters
         ----------
-        self : DataFreq
-            A DataFreq object
         other : DataFreq
             Another DataFreq object
         f_min: float
@@ -74,27 +72,27 @@ class DataFreq(DataND):
         """
 
         if not isinstance(other, type(self)):
-            raise Exception("other is not a DataFreq object")
+            raise TypeError("other is not a DataFreq object")
 
         if len(self.axes) > 1:
-            raise Exception("self contains more than one axis")
+            raise ValueError("self contains more than one axis")
 
         if len(other.axes) > 1:
-            raise Exception("other contains more than one axis")
+            raise ValueError("other contains more than one axis")
 
         if self.axes[0].name != "freqs":
-            raise Exception("self axis is not frequency axis")
+            raise ValueError("self axis is not frequency axis")
         else:
             freqs1 = self.axes[0].get_values()
             if np.any(freqs1) < 0:
-                raise Exception("self contains negative frequency values")
+                raise ValueError("self contains negative frequency values")
 
         if other.axes[0].name != "freqs":
-            raise Exception("other axis is not frequency axis")
+            raise ValueError("other axis is not frequency axis")
         else:
             freqs2 = other.axes[0].get_values()
             if np.any(freqs2) < 0:
-                raise Exception("other contains negative frequency values")
+                raise ValueError("other contains negative frequency values")
 
         # Fill metadata
         if name is None:
@@ -138,12 +136,10 @@ class DataFreq(DataND):
         is_n_rms: bool = False,
         phase_dir: int | None = None,
     ) -> DataFreq:
-        """dqh to n phase coordinate transformation of DataFreq object
+        """Dqh to n phase coordinate transformation of DataFreq object.
 
         Parameters
         ----------
-        self : DataFreq
-            data object containing values over time in dqh frame
         n: int
             number of phases
         current_dir: int
@@ -215,10 +211,7 @@ class DataFreq(DataND):
 
     def freq_to_time(self):
         """Performs the inverse Fourier Transform and stores the resulting field in a DataTime object.
-        Parameters
-        ----------
-        self : DataFreq
-            a DataFreq object
+
         Returns
         -------
         a DataTime object
@@ -229,7 +222,7 @@ class DataFreq(DataND):
         from pyleecan.scidatatool.data_time import DataTime
 
         axes_str = []
-        for i, axis in enumerate(self.axes):
+        for axis in self.axes:
             if axis.is_components:
                 axis_str = axis.name + str(list(range(len(axis.values))))
             elif axis.name == "freqs":
@@ -289,12 +282,10 @@ class DataFreq(DataND):
         is_dqh_rms: bool = True,
         phase_dir: int | None = None,
     ) -> DataFreq:
-        """n phases to dqh equivalent coordinate transformation of DataFreq/DataTime object
+        """N phases to dqh equivalent coordinate transformation of DataFreq/DataTime object.
 
         Parameters
         ----------
-        self : DataFreq/DataTime
-            data object containing values over freqs and phase axes
         is_dqh_rms : boolean
             True to return dq currents in rms value (Pyleecan convention), False to return peak values
         phase_dir: int
@@ -375,12 +366,10 @@ class DataFreq(DataND):
         unit: str | None = None,
         normalizations: dict[str, Normalization] | None = None,
     ):
-        """Merge two DataFreq objects
+        """Merge two DataFreq objects.
 
         Parameters
         ----------
-        self : DataFreq
-            A DataFreq object
         other : DataFreq
             Another DataFreq object
         tol_freq: float
@@ -401,27 +390,27 @@ class DataFreq(DataND):
         """
 
         if not isinstance(other, type(self)):
-            raise Exception("other is not a DataFreq object")
+            raise TypeError("other is not a DataFreq object")
 
         if len(self.axes) > 1:
-            raise Exception("self contains more than one axis")
+            raise ValueError("self contains more than one axis")
 
         if len(other.axes) > 1:
-            raise Exception("other contains more than one axis")
+            raise ValueError("other contains more than one axis")
 
         if self.axes[0].name != "freqs":
-            raise Exception("self axis is not frequency axis")
+            raise ValueError("self axis is not frequency axis")
         else:
             freqs1 = self.axes[0].get_values()
             if np.any(freqs1) < 0:
-                raise Exception("self contains negative frequency values")
+                raise ValueError("self contains negative frequency values")
 
         if other.axes[0].name != "freqs":
-            raise Exception("other axis is not frequency axis")
+            raise ValueError("other axis is not frequency axis")
         else:
             freqs2 = other.axes[0].get_values()
             if np.any(freqs2) < 0:
-                raise Exception("other contains negative frequency values")
+                raise ValueError("other contains negative frequency values")
 
         # Fill metadata
         if name is None:
@@ -457,12 +446,12 @@ class DataFreq(DataND):
 
     def to_datadual(self, datatime: DataTime | None = None):
         """Creates a DataDual object.
+
         Parameters
         ----------
-        self : DataFreq
-            a DataFreq object
         datatime : DataTime
             a DataTime object
+
         Returns
         -------
         a DataDual object

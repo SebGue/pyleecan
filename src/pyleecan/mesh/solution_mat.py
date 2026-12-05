@@ -15,7 +15,7 @@ class SolutionMat(Solution):
     Attributes
     ----------
     field : ndarray
-        Matrix/Vector of the numerical values of the solutions.
+        Matrix/Vector of the numerical values of the solutions
     indice : ndarray or None, default None
         Indices of loaded elements. Set to None if all elements are loaded
     axis_name : list or None, default None
@@ -25,21 +25,15 @@ class SolutionMat(Solution):
     """
 
     field: NDArray
-    """Matrix/Vector of the numerical values of the solutions."""
     indice: NDArray | None = None
-    """Indices of loaded elements. Set to None if all elements are loaded"""
     axis_name: list[Any] | None = None
-    """List of axis names (e.g. "time", "direction")"""
     axis_size: list[Any] | None = None
-    """List of axis sizes"""
 
     def get_axes_list(self, *args) -> tuple[list | None, list | None]:
         """Get the value of variables stored in Solution.
 
         Parameters
         ----------
-        self : SolutionMat
-            an SolutionMat object
         *args : list
             Axes requested by the user, their units and values (optional)
 
@@ -69,8 +63,6 @@ class SolutionMat(Solution):
 
         Parameters
         ----------
-        self : SolutionMat
-            a SolutionMat object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         is_squeeze : boolean
@@ -89,7 +81,7 @@ class SolutionMat(Solution):
         if args is None:
             args = {}
         else:
-            if len(args) == 1 and type(args[0]) == tuple:
+            if len(args) == 1 and type(args[0]) is tuple:
                 args = args[0]
 
         field_new = self.field.copy()
@@ -140,8 +132,6 @@ class SolutionMat(Solution):
 
         Parameters
         ----------
-        self : SolutionMat
-            a SolutionMat object
         indice : list
             list of indices, if list is empty or None all indices are included
 

@@ -1,1 +1,1 @@
-# -*- coding: utf-8 -*-
+"""Materials of the tests."""

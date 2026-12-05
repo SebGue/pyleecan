@@ -1,15 +1,16 @@
 """Step 6 machine review: missing objects, check, plots, skew."""
 
 import json
+from unittest import mock
+
 import matplotlib.pyplot as plt
-import mock
 import numpy as np
 import pytest
 
 from pyleecan import load, load_machine
 from pyleecan._core.errors import CheckTypeError
-from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lam_slot_multi import LamSlotMulti
@@ -44,13 +45,13 @@ def machine(name):
     ],
 )
 def test_required(cls, name):
-    """The objects a complete lamination, winding or material always has: None refused"""
+    """The objects a complete lamination, winding or material always has: None refused."""
     with pytest.raises(CheckTypeError):
         cls(**{name: None})
 
 
 def test_none_in_file_is_default(tmp_path):
-    """mag: null (v1 files of the conductors and insulators) loads the default"""
+    """mag: null (v1 files of the conductors and insulators) loads the default."""
     path = tmp_path / "material.json"
     Material(name="Copper").save(str(path))
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -60,7 +61,7 @@ def test_none_in_file_is_default(tmp_path):
 
 
 def test_lamination_without_hole():
-    """The pole pair number of a lamination without hole is not defined"""
+    """The pole pair number of a lamination without hole is not defined."""
     with pytest.raises(ValueError, match="without hole"):
         LamHole(hole=[]).get_pole_pair_number()
 
@@ -77,7 +78,7 @@ def test_lamination_without_hole():
     ],
 )
 def test_check(name):
-    """Infinite recursion before (super(type(self), self)), shaft needed"""
+    """Infinite recursion before (super(type(self), self)), shaft needed."""
     obj = machine(name)
     obj.check()
     obj.shaft = None
@@ -135,14 +136,15 @@ def test_plot_anim_rotor(name):
         mock.patch("matplotlib.animation.FuncAnimation") as anim,
         mock.patch("matplotlib.pyplot.show"),
     ):
-        obj.plot_anim_rotor(Nframe=4, Tanim=100)
+        result = obj.plot_anim_rotor(Nframe=4, Tanim=100)
+    assert result is anim.return_value  # Kept by the caller, else it stops
     (fig, update), kwargs = anim.call_args
     patches = kwargs["init_func"]()
     before = [patch.get_path().vertices[0].copy() for patch in patches]
     assert update(0) == patches
     moved = [
         not np.allclose(patch.get_path().vertices[0], old)
-        for patch, old in zip(patches, before)
+        for patch, old in zip(patches, before, strict=True)
         if hasattr(patch, "set_xy")
     ]
     assert any(moved)

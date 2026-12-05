@@ -1,10 +1,12 @@
-import matplotlib.pyplot as plt
 from os.path import join
+
+import matplotlib.pyplot as plt
+
 from pyleecan.definitions import dict_2D
 
 
 def plot_save(output):
-    """Save the machine and force of the simulation"""
+    """Save the machine and force of the simulation."""
 
     fig = plt.figure(figsize=(8, 8))
     ax0 = fig.add_subplot(2, 1, 1)

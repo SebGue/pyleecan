@@ -6,13 +6,13 @@ from tests.data import REPO_DIR
 
 sys.path.insert(0, str(REPO_DIR / "tools" / "docs"))
 
-from write_attributes import render, updated_doc  # noqa: E402
+from write_attributes import render, updated_doc
 
-from pyleecan.slot.slot_w11 import SlotW11  # noqa: E402
+from pyleecan.slot.slot_w11 import SlotW11
 
 
 def test_updated_doc():
-    """Section written from the fields, replaced or added; the other sections kept"""
+    """Section written from the fields, replaced or added; the other sections kept."""
     old = "SlotW11\n\nAttributes\n----------\nW0 : float\n    Old text\n\nNotes\n-----\nKept"
     new = updated_doc(SlotW11, old).splitlines()
     assert new[:6] == [
@@ -20,8 +20,8 @@ def test_updated_doc():
         "",
         "Attributes",
         "----------",
-        "W0 : float, unit m, minimum 0",
-        "    Slot isthmus width.",
+        "W0 : float, minimum 0",
+        "    Slot isthmus width [m]",
     ]
     assert new[-3:] == ["Notes", "-----", "Kept"]
     assert (
@@ -31,6 +31,6 @@ def test_updated_doc():
 
 
 def test_render():
-    """Docstring source at the indentation of a class body"""
+    """Docstring source at the indentation of a class body."""
     assert render("One line", "") == '    """One line"""\n'
     assert render("Title\n\nText", "r") == '    r"""Title\n\n    Text\n    """\n'

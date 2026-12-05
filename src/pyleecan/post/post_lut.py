@@ -9,7 +9,7 @@ from pyleecan.output.out_elec import OutElec
 from pyleecan.output.out_force import OutForce
 from pyleecan.output.out_loss import OutLoss
 from pyleecan.output.out_mag import OutMag
-from pyleecan.output.out_struct import OutStruct
+from pyleecan.output.out_mech import OutMech
 from pyleecan.post.post_method import PostMethod
 
 if TYPE_CHECKING:
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class PostLUT(PostMethod):
-    """Class to generate a LUT after the corresponding simulation
+    """Class to generate a LUT after the corresponding simulation.
 
     Attributes
     ----------
@@ -28,18 +28,14 @@ class PostLUT(PostMethod):
     """
 
     is_save_LUT: bool = True
-    """True to save LUT in PostLUT"""
     file_name: str = "LUT"
-    """File name of the file created if is_save_LUT is True"""
 
     def run(self, LUT: LUT) -> None:  # ty: ignore[invalid-method-override]
         """PostProcessing to clean a LUT from un-necessary output
-        after the corresponding simulation
+        after the corresponding simulation.
 
         Parameters
         ----------
-        self : PostLUT
-            A PostLUT object
         LUT: LUT
             LUT object coming from LUT calculation workflow to cleanup
         """
@@ -53,7 +49,7 @@ class PostLUT(PostMethod):
         # Clean all reference Output (only use output_list)
         LUT.elec = OutElec()
         LUT.mag = OutMag()
-        LUT.struct = OutStruct()
+        LUT.mech = OutMech()
         LUT.force = OutForce()
         LUT.loss = OutLoss()
 
@@ -62,7 +58,7 @@ class PostLUT(PostMethod):
             out = LUT.get_output(index)
             # out.elec is not cleaned
             out.mag.clean(clean_level=5)
-            out.struct = OutStruct()
+            out.mech = OutMech()
             out.force = OutForce()
             # out.loss = None
 

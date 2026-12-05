@@ -5,9 +5,9 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import MagnetIndexError, ParentMissingError
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
@@ -20,7 +20,7 @@ from pyleecan.machine.utils.labels import (
     update_RTS_index,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 
 
 class Hole(PyleecanModel):
-    """Holes for lamination (abstract)
+    """Holes for lamination (abstract).
 
     Attributes
     ----------
@@ -42,8 +42,8 @@ class Hole(PyleecanModel):
         Material of the void part of the hole (Air in general)
     magnetization_dict_offset : dict or None, default None
         Dictionary add an offset to the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-    Alpha0 : float, unit rad, default 0, minimum 0, maximum 6.29
-        Shift angle of the holes around circumference
+    Alpha0 : float, default 0, minimum 0, maximum 6.29
+        Shift angle of the holes around circumference [rad]
     """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
@@ -52,13 +52,9 @@ class Hole(PyleecanModel):
     """Color of the magnetization arrows in the plots"""
 
     Zh: int = Field(default=36, ge=0)
-    """Number of Hole around the circumference"""
     mat_void: Material | None = Field(default_factory=lambda: Material())
-    """Material of the void part of the hole (Air in general)"""
     magnetization_dict_offset: dict[str, Any] | None = None
-    """Dictionary add an offset to the magnetization direction of the magnets (key=magnet_X, value=angle[rad])"""
-    Alpha0: float = Field(default=0, ge=0, le=6.29, json_schema_extra={"unit": "rad"})
-    """Shift angle of the holes around circumference"""
+    Alpha0: float = Field(default=0, ge=0, le=6.29)
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -71,12 +67,10 @@ class Hole(PyleecanModel):
         def comp_surface_magnet_id(self, *args: Any, **kwargs: Any) -> float: ...
 
     def comp_height(self, *, lam: Lamination) -> float:
-        """Compute the height of the Hole (Rmax-Rmin)
+        """Compute the height of the Hole (Rmax-Rmin).
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination holding the hole
 
@@ -92,12 +86,10 @@ class Hole(PyleecanModel):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
-        self : Hole
-            a Hole object
         is_north: True
             True: comp north magnetization, else add pi [rad]
         lam : Lamination
@@ -119,12 +111,10 @@ class Hole(PyleecanModel):
             return {}
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the hole
+        """Compute the radius of the min and max circle that contains the hole.
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination holding the hole
 
@@ -153,8 +143,6 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination holding the hole
 
@@ -175,7 +163,7 @@ class Hole(PyleecanModel):
         return S
 
     def convert_to_UD(self, lam_label: str | None = None, *, lam: Lamination):
-        """Convert the hole to HoleUD
+        """Convert the hole to HoleUD.
 
         Parameters
         ----------
@@ -206,12 +194,10 @@ class Hole(PyleecanModel):
         )
 
     def get_is_stator(self, *, lam: Lamination) -> bool:
-        """Return True if the parent lamination is stator and False if is a rotor
+        """Return True if the parent lamination is stator and False if is a rotor.
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination of the hole
 
@@ -226,14 +212,13 @@ class Hole(PyleecanModel):
     def get_magnet_by_id(self, index: int) -> Magnet:
         """Return the magnet at the corresponding index
         returns None is the magnet is None
-        Raise error if the hole doesn't have a magnet for the corresponding index
+        Raise error if the hole doesn't have a magnet for the corresponding index.
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         index : int
             Index of the magnet to return
+
         Returns
         -------
         magnet : Magnet
@@ -252,12 +237,7 @@ class Hole(PyleecanModel):
             )
 
     def get_magnet_dict(self) -> dict[str, Magnet | None]:
-        """Return a dictionary with all the magnets of the Hole
-
-        Parameters
-        ----------
-        self : Hole
-            A Hole object
+        """Return a dictionary with all the magnets of the Hole.
 
         Returns
         -------
@@ -276,12 +256,10 @@ class Hole(PyleecanModel):
             return magnet_dict
 
     def get_R_id(self, lam: Lamination | None = None) -> tuple[int, str]:
-        """Return the "Radial" index for label (index in lam.hole or lam.axial_vent)
+        """Return the "Radial" index for label (index in lam.hole or lam.axial_vent).
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination of the hole
 
@@ -300,15 +278,13 @@ class Hole(PyleecanModel):
         elif lam.axial_vent is not None and self in lam.axial_vent:
             return (lam.axial_vent.index(self), VENT_LAB)
         else:
-            raise Exception("Error, impossible to get Hole R-id")
+            raise RuntimeError("Error, impossible to get Hole R-id")
 
     def get_Rbo(self, *, lam: Lamination) -> float:
-        """Return the parent lamination bore radius
+        """Return the parent lamination bore radius.
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination of the hole
 
@@ -322,12 +298,10 @@ class Hole(PyleecanModel):
         return lam.get_Rbo()
 
     def get_Rext(self, *, lam: Lamination) -> float:
-        """Return the parent lamination exterior radius
+        """Return the parent lamination exterior radius.
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         lam : Lamination
             Lamination of the hole
 
@@ -341,12 +315,7 @@ class Hole(PyleecanModel):
         return lam.Rext
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
-
-        Parameters
-        ----------
-        self : Hole
-            A Hole object
+        """Return if the Hole has magnets.
 
         Returns
         -------
@@ -371,12 +340,10 @@ class Hole(PyleecanModel):
         *,
         lam: Lamination,
     ) -> tuple[Figure, Axes]:
-        """Plot the Hole in a matplotlib fig
+        """Plot the Hole in a matplotlib fig.
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
@@ -481,7 +448,7 @@ class Hole(PyleecanModel):
                 ax.plot(point_ref.real, point_ref.imag, "rx")
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
         try:
             Lim = self.get_Rbo(lam=lam) * 1.2
             ax.set_xlim(-Lim, Lim)
@@ -494,17 +461,15 @@ class Hole(PyleecanModel):
             label_leg.append("Magnet")
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def set_magnet_by_id(self, index: int, magnet: Magnet) -> None:
         """Set the magnet at the corresponding index
-        Raise error if the hole doesn't have a magnet for the corresponding index
+        Raise error if the hole doesn't have a magnet for the corresponding index.
 
         Parameters
         ----------
-        self : Hole
-            A Hole object
         index : int
             Index of the magnet to return
         magnet : Magnet
@@ -535,7 +500,7 @@ class Hole(PyleecanModel):
         BC_prop_left: str | None = None,
     ) -> list:
         """Take a list of surface for a single hole and apply the
-        transformation (rotate, translate, duplicate)
+        transformation (rotate, translate, duplicate).
 
         Parameters
         ----------

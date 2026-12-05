@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 
 from unittest import TestCase
 
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.fpgn_seg import FPGNSeg
@@ -14,7 +12,7 @@ from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 
 
 class unittest_real_nodes(TestCase):
-    """Tests for interpolation method"""
+    """Tests for interpolation method."""
 
     def test_line(self):
         DELTA = 1e-10

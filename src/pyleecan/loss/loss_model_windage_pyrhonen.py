@@ -8,29 +8,33 @@ from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
-    from pyleecan.loss.loss import Loss
     from pyleecan.mesh.mesh_solution import MeshSolution
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data import Data
 
 
 class LossModelWindagePyrhonen(LossModel):
-    """Windage loss model"""
+    """Windage loss model."""
 
     def comp_loss(
-        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
+        self,
+        meshsol: MeshSolution | None = None,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate Windage losses
-        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
+        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528.
 
         Parameters
         ----------
-        self: LossModelWindagePyrhonen
-            a LossModelWindagePyrhonen object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -50,14 +54,11 @@ class LossModelWindagePyrhonen(LossModel):
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
 
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate losses if OutMag is None")
-
         machine = output.simu.machine
         L = machine.rotor.L1
         felec = OP.get_felec()
 
-        Ploss = self.comp_loss_value(loss=loss, output=output)
+        Ploss = self.comp_loss_value(output=output)
 
         power = 3
 
@@ -93,17 +94,17 @@ class LossModelWindagePyrhonen(LossModel):
         return P_density, freqs
 
     def comp_loss_freq(
-        self, *, loss: Loss, output: Output
+        self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate Windage losses
-        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
+        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528.
 
         Parameters
         ----------
-        self: LossModelWindagePyrhonen
-            a LossModelWindagePyrhonen object
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -125,9 +126,6 @@ class LossModelWindagePyrhonen(LossModel):
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
 
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate losses if OutMag is None")
-
         # Get magnetic meshsolution (airgap group contains elements of both stator and rotor frames)
         meshsol, _ = output.get_frame_meshsolution(self.group, "windage losses")
 
@@ -138,7 +136,7 @@ class LossModelWindagePyrhonen(LossModel):
         L = machine.rotor.L1
         felec = OP.get_felec()
 
-        Ploss = self.comp_loss_value(loss=loss, output=output)
+        Ploss = self.comp_loss_value(output=output)
 
         power = 3
 
@@ -163,20 +161,26 @@ class LossModelWindagePyrhonen(LossModel):
         return Pwindage_density, Pwindage_dict, freqs
 
     def comp_loss_time(
-        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-        """Calculate windage losses and assume they are constant over time
+        """Calculate windage losses and assume they are constant over time.
 
         Parameters
         ----------
-        self: LossModelWindagePyrhonen
-            a LossModelWindagePyrhonen object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -196,9 +200,6 @@ class LossModelWindagePyrhonen(LossModel):
         if output.elec is None:
             raise ValueError("Cannot calculate windage losses if OutElec is None")
 
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate windage losses if OutMag is None")
-
         # Get magnetic meshsolution (airgap group contains elements of both stator and rotor frames)
         meshsol, _ = output.get_frame_meshsolution(self.group, "windage losses")
 
@@ -214,7 +215,7 @@ class LossModelWindagePyrhonen(LossModel):
         Lst = machine.stator.L1
 
         # Get airgap windage losses
-        Ploss = self.comp_loss_value(loss=loss, output=output)
+        Ploss = self.comp_loss_value(output=output)
 
         # Assign same airgap windage losses at every time step
         Pwindage = Ploss * np.ones(Nt, dtype=float)
@@ -239,16 +240,12 @@ class LossModelWindagePyrhonen(LossModel):
 
         return Pwindage_density, Pwindage_dict
 
-    def comp_loss_value(self, *, loss: Loss, output: Output) -> float:
+    def comp_loss_value(self, *, output: Output) -> float:
         """Calculate Windage losses
-        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
+        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528.
 
         Parameters
         ----------
-        self: LossModelWindagePyrhonen
-            a LossModelWindagePyrhonen object
-        loss : Loss
-            Loss object holding the model
         output : Output
             Output of the simulation
 
@@ -265,9 +262,6 @@ class LossModelWindagePyrhonen(LossModel):
             )
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
-
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate losses if OutMag is None")
 
         machine = output.simu.machine
 

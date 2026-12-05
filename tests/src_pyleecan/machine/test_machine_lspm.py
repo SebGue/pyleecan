@@ -5,17 +5,16 @@ from pyleecan.machine.cond_type21 import CondType21
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage_mag import LamSquirrelCageMag
 from pyleecan.machine.machine_lspm import MachineLSPM
-from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.machine.shaft import Shaft
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w21 import SlotW21
-from pyleecan.machine.shaft import Shaft
-from pyleecan.definitions import DATA_DIR
 
 
 def test_plot_LSPM(tmp_path):
-    """Define and Plot the LSPM machine"""
+    """Define and Plot the LSPM machine."""
     LSPM = MachineLSPM(name="LSPM_001")
 
     Copper1 = load_material("Copper1")
@@ -118,3 +117,17 @@ def test_plot_LSPM(tmp_path):
     LSPM.shaft = Shaft(Drsh=rotor.Rint * 2)
     # LSPM.save(library_path("machine", "LSPM_001"))
     LSPM.plot(is_show_fig=False, save_path=join(tmp_path, "test_LSPM.png"))
+
+
+def test_rotor_surfaces_of_every_hole():
+    """Each set of holes adds its surfaces to the rotor (only the last one did), which builds without hole."""
+    from pyleecan import load_machine
+
+    machine = load_machine("LSPM_001")
+    rotor = machine.rotor
+    holes = rotor.hole
+    counts = []
+    for hole_list in ([], holes, holes + [h.model_copy(deep=True) for h in holes]):
+        rotor.hole = hole_list
+        counts.append(len(rotor.build_geometry(sym=1, machine=machine)))
+    assert counts[2] - counts[1] == counts[1] - counts[0] > 0

@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
+from pyleecan.machine.utils.labels import STATOR_LAB
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_vector import SolutionVector
@@ -18,7 +19,6 @@ from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.utils.derivation_integration import integrate
 from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.simulation.slice_model import SliceModel
-from pyleecan.machine.utils.labels import STATOR_LAB
 
 if TYPE_CHECKING:
     from pyleecan.mesh.solution import Solution
@@ -26,28 +26,28 @@ if TYPE_CHECKING:
 
 
 class OutMag(PyleecanModel):
-    """Gather the magnetic module outputs
+    """Gather the magnetic module outputs.
 
     Attributes
     ----------
     axes_dict : {Data} or None, default None
         Dict containing axes data used for Magnetics
-    B : VectorField or None, unit H, default None
-        Airgap flux density VectorField object
-    Tem : DataND or None, unit N.m, default None
-        Electromagnetic torque DataTime object
-    Tem_av : float or None, unit N.m, default None
-        Average Electromagnetic torque
+    B : VectorField or None, default None
+        Airgap flux density VectorField object [H]
+    Tem : DataND or None, default None
+        Electromagnetic torque DataTime object [N.m]
+    Tem_av : float or None, default None
+        Average Electromagnetic torque [N.m]
     Tem_rip_norm : float or None, default None
         Peak to Peak Torque ripple normalized according to average torque (None if average torque=0)
-    Tem_rip_pp : float or None, unit N.m, default None
-        Peak to Peak Torque ripple
-    Phi_wind_stator : DataND or None, unit Wb, default None
-        Stator winding flux DataTime object
-    Phi_wind : {DataND} or None, unit Wb, default None
-        Dict of lamination winding fluxlinkage DataTime objects
-    emf : DataND or None, unit V, default None
-        Electromotive force DataTime object
+    Tem_rip_pp : float or None, default None
+        Peak to Peak Torque ripple [N.m]
+    Phi_wind_stator : DataND or None, default None
+        Stator winding flux DataTime object [Wb]
+    Phi_wind : {DataND}, default {}
+        Dict of lamination winding fluxlinkage DataTime objects [Wb]
+    emf : DataND or None, default None
+        Electromotive force DataTime object [V]
     meshsolution : MeshSolution or None, default None
         FEA software mesh and solution
     logger_name : str, default "Pyleecan.Magnetics"
@@ -56,68 +56,49 @@ class OutMag(PyleecanModel):
         OutInternal object containg outputs related to a specific model
     Rag : float or None, default None
         Radius value for air-gap computation
-    Pem_av : float or None, unit W, default None
-        Average Electromagnetic power
+    Pem_av : float or None, default None
+        Average Electromagnetic power [W]
     Slice : SliceModel or None, default None
         Slice model to account for skew
-    Tem_slice : DataND or None, unit N, default None
-        Electromagnetic torque DataTime object including torque per slice
-    Phi_wind_slice : {DataND} or None, unit Wb/m, default None
-        Dict of lamination winding fluxlinkage DataTime objects per slice
-    Tem_norm : float or None, unit N.m, default 0.001
-        Torque normalization
+    Tem_slice : DataND or None, default None
+        Electromagnetic torque DataTime object including torque per slice [N]
+    Phi_wind_slice : {DataND}, default {}
+        Dict of lamination winding fluxlinkage DataTime objects per slice [Wb/m]
+    Tem_norm : float, default 0.001
+        Torque normalization [N.m]
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Magnetics"""
-    B: VectorField | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Airgap flux density VectorField object"""
-    Tem: DataND | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Electromagnetic torque DataTime object"""
-    Tem_av: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Average Electromagnetic torque"""
+    B: VectorField | None = None
+    Tem: DataND | None = None
+    Tem_av: float | None = None
     Tem_rip_norm: float | None = None
-    """Peak to Peak Torque ripple normalized according to average torque (None if average torque=0)"""
-    Tem_rip_pp: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Peak to Peak Torque ripple"""
-    Phi_wind_stator: DataND | None = Field(
-        default=None, json_schema_extra={"unit": "Wb"}
-    )
-    """Stator winding flux DataTime object"""
-    Phi_wind: dict[str, DataND] | None = Field(
-        default=None, json_schema_extra={"unit": "Wb"}
-    )
-    """Dict of lamination winding fluxlinkage DataTime objects"""
-    emf: DataND | None = Field(default=None, json_schema_extra={"unit": "V"})
-    """Electromotive force DataTime object"""
+    Tem_rip_pp: float | None = None
+    Phi_wind_stator: DataND | None = None
+    Phi_wind: dict[str, DataND] = Field(default_factory=dict)
+    emf: DataND | None = None
     meshsolution: MeshSolution | None = None
-    """FEA software mesh and solution"""
     logger_name: str = "Pyleecan.Magnetics"
-    """Name of the logger to use"""
     internal: OutInternal | None = None
-    """OutInternal object containg outputs related to a specific model"""
     Rag: float | None = None
-    """Radius value for air-gap computation"""
-    Pem_av: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Average Electromagnetic power"""
+    Pem_av: float | None = None
     Slice: SliceModel | None = None
-    """Slice model to account for skew"""
-    Tem_slice: DataND | None = Field(default=None, json_schema_extra={"unit": "N"})
-    """Electromagnetic torque DataTime object including torque per slice"""
-    Phi_wind_slice: dict[str, DataND] | None = Field(
-        default=None, json_schema_extra={"unit": "Wb/m"}
+    Tem_slice: DataND | None = None
+    Phi_wind_slice: dict[str, DataND] = Field(default_factory=dict)
+    Tem_norm: float = 0.001
+
+    _none_is_default: ClassVar[tuple[str, ...]] = (
+        "Tem_norm",
+        "Phi_wind",
+        "Phi_wind_slice",
     )
-    """Dict of lamination winding fluxlinkage DataTime objects per slice"""
-    Tem_norm: float | None = Field(default=0.001, json_schema_extra={"unit": "N.m"})
-    """Torque normalization"""
+    """Fields whose None (files of v1) is their default"""
 
     def clean(self, clean_level: int = 1) -> None:
-        """Clean Magnetics standard outputs depending on cleaning level
+        """Clean Magnetics standard outputs depending on cleaning level.
 
         Parameters
         ----------
-        self : OutMag
-            the OutMag object to update
         clean_level : int
             Value to indicate which fields to clean in OutMag (default=1/min=0/max=4/5=LUT)
 
@@ -130,7 +111,7 @@ class OutMag(PyleecanModel):
             # Keep B, Tem_slice, Phi_wind_slice
             self.meshsolution = None
             self.Tem = None
-            self.Phi_wind = None
+            self.Phi_wind = {}
             self.Phi_wind_stator = None
             self.emf = None
             self.internal = None
@@ -149,9 +130,9 @@ class OutMag(PyleecanModel):
             # clean Tem/Phi_wind quantities
             self.Tem = None
             self.Tem_slice = None
-            self.Phi_wind_slice = None
+            self.Phi_wind_slice = {}
             self.Phi_wind_stator = None
-            self.Phi_wind = None
+            self.Phi_wind = {}
             self.emf = None
 
         if clean_level > 3:
@@ -165,18 +146,16 @@ class OutMag(PyleecanModel):
                 getattr(self.internal, "clean")(clean_level)
 
     def comp_emf(self, *, output: Output) -> None:
-        """Compute the Electromotive force [V]
+        """Compute the Electromotive force [V].
 
         Parameters
         ----------
-        self : OutMag
-            an OutMag object
         output : Output
             Output of the simulation holding the object
 
         """
 
-        if self.Phi_wind is None:
+        if not self.Phi_wind:
             raise ValueError(
                 "The winding flux is not computed (OutMag.Phi_wind): run the magnetic model first"
             )
@@ -194,12 +173,10 @@ class OutMag(PyleecanModel):
         self.emf = EMF
 
     def comp_power(self, output: Output | None = None) -> None:
-        """Compute the Ouput power
+        """Compute the Ouput power.
 
         Parameters
         ----------
-        self : OutMag
-            An OutMag object
         output : Output, optional
             Output of the simulation holding the object
         """
@@ -220,8 +197,6 @@ class OutMag(PyleecanModel):
 
         Parameters
         ----------
-        self : OutMag
-            an OutMag object
         output : Output
             Output of the simulation holding the object
 
@@ -282,7 +257,7 @@ class OutMag(PyleecanModel):
         return Tem_slice
 
     def get_demag(self, Hmax: float, group_name: str | None = None):
-        """Get the surface area of the magnets that exceed a given field strenght H
+        """Get the surface area of the magnets that exceed a given field strenght H.
 
         Parameters
         ----------
@@ -334,8 +309,6 @@ class OutMag(PyleecanModel):
 
         Parameters
         ----------
-        self : OutMag
-            a OutMag object
         Time : Data1D
             Time axis on which to merge stator and rotor solutions (default: full time axis without periodicity)
 
@@ -379,12 +352,6 @@ class OutMag(PyleecanModel):
         indice_element_R = cast(Any, axes_dict["indice_element_R"]).values
         Nelem = Indice_Element.get_length()
 
-        if "indice_node" in axes_dict:
-            Indice_Node = axes_dict["indice_node"]
-            indice_node_S = cast(Any, axes_dict["indice_node_S"]).values
-            indice_node_R = cast(Any, axes_dict["indice_node_R"]).values
-            Nnode = Indice_Node.get_length()
-
         Nt = time_val.size
         Nz = axes_dict["z"].get_length(is_pattern=True)
 
@@ -395,10 +362,14 @@ class OutMag(PyleecanModel):
             sol_R = self.meshsolution[label + "_R"]
 
             if sol_S.type_element == "node":
-                Nval = Nnode
-                ind_S = indice_node_S
-                ind_R = indice_node_R
-                Indice = Indice_Node
+                if "indice_node" not in axes_dict:
+                    raise ValueError(
+                        f"The solution {label} is on the nodes, but OutMag.axes_dict has no indice_node axis"
+                    )
+                Indice = axes_dict["indice_node"]
+                ind_S = cast(Any, axes_dict["indice_node_S"]).values
+                ind_R = cast(Any, axes_dict["indice_node_R"]).values
+                Nval = Indice.get_length()
             else:
                 Nval = Nelem
                 ind_S = indice_element_S
@@ -431,7 +402,7 @@ class OutMag(PyleecanModel):
                 # Rebuild values array in initial mesh format for each component
                 sol_val = np.zeros((Nt, Nval, Nz, 2), dtype=float)
                 for ii, (comp_S, comp_R) in enumerate(
-                    zip(vf_S.components.values(), vf_R.components.values())
+                    zip(vf_S.components.values(), vf_R.components.values(), strict=True)
                 ):
                     if comp_S.values.ndim == 2:  # No slices
                         sol_val[:, ind_S, :, ii] = comp_S.values.T[:, :, None]
@@ -445,7 +416,7 @@ class OutMag(PyleecanModel):
                     axis_list=axis_list,
                     name=vf_S.name,
                     symbol=sol_S.label,
-                    unit=comp_S.unit,
+                    unit=next(iter(vf_S.components.values())).unit,
                     type_element=sol_S.type_element,
                 )
 
@@ -498,12 +469,10 @@ class OutMag(PyleecanModel):
     def store(
         self, out_dict: dict, axes_dict: dict[str, Data], *, output: Output
     ) -> None:
-        """Store the standard outputs of Magnetics that are temporarily in out_dict as arrays into OutMag as Data object
+        """Store the standard outputs of Magnetics that are temporarily in out_dict as arrays into OutMag as Data object.
 
         Parameters
         ----------
-        self : OutMag
-            the OutMag object to update
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in solve_slice
         axes_dict: {Data}
@@ -577,23 +546,14 @@ class OutMag(PyleecanModel):
                 )
 
         # Store electromagnetic torque over time, and global values: average, peak to peak and ripple
-        if (
-            "Tem" in out_dict
-            or (
-                output is not None
-                and output.simu is not None
-                and output.simu.machine is not None
-                and self.B is not None
-                and "radial" in self.B.components.keys()
-                and "tangential" in self.B.components.keys()
-            )
-            and ax1_Tem is not None
-        ):
+        # (the one of the model, else the Maxwell stress tensor: None without the radial and tangential flux)
+        Tem_slice = None
+        if ax1_Tem is not None:
             if "Tem" in out_dict:
                 Tem_slice = out_dict.pop("Tem")
-            else:
+            elif output is not None:
                 Tem_slice = self.comp_torque_MT(output=output)
-
+        if Tem_slice is not None and ax1_Tem is not None:
             # Store electromagnetic torque per slice (in Newton)
             self.Tem_slice = DataTime(
                 name="Electromagnetic torque (axial density)",

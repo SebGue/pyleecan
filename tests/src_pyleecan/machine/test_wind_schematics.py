@@ -4,10 +4,10 @@ import matplotlib.pyplot as plt
 import pytest
 from numpy import exp, pi, zeros
 
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.slot.slot_w10 import SlotW10
-from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.definitions import config_dict
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.slot.slot_w10 import SlotW10
 
 
 @pytest.fixture(scope="module")
@@ -28,7 +28,7 @@ def test_obj():
 
 
 def test_slot(test_obj, tmp_path):
-    """Schematics for slot number"""
+    """Schematics for slot number."""
     CURVE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["CURVE_COLORS"]
 
     sp = 2 * pi / test_obj.slot.Zs
@@ -56,7 +56,7 @@ def test_slot(test_obj, tmp_path):
 
 
 def test_rad_tan(test_obj, tmp_path):
-    """Schematics for rad/tan layer"""
+    """Schematics for rad/tan layer."""
 
     plt.close("all")
     # Plot first slot on X axis

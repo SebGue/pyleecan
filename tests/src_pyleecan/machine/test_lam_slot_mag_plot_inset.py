@@ -1,11 +1,12 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
 from numpy import pi
 
+from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lamination import Lamination
+from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.slot.slot_m12 import SlotM12
@@ -15,15 +16,13 @@ from pyleecan.slot.slot_m15 import SlotM15
 from pyleecan.slot.slot_m16 import SlotM16
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.material.mat_magnetics import MatMagnetics
-from pyleecan.machine.lam_slot import LamSlot
 
 
-class Test_Lam_Mag_inset_plot(object):
-    """pytest for Lamination with inset magnet plot"""
+class Test_Lam_Mag_inset_plot:
+    """Pytest for Lamination with inset magnet plot."""
 
     def test_Lam_Mag_10_inset(self, tmp_path):
-        """Test machine plot with SlotM10 inset"""
+        """Test machine plot with SlotM10 inset."""
 
         plt.close("all")
         rotor = LamSlotMag(
@@ -87,7 +86,7 @@ class Test_Lam_Mag_inset_plot(object):
         fig.savefig(join(tmp_path, "test_Lam_Mag_10i_4-Rotor_no_mag.png"))
 
     def test_Lam_Mag_11_inset(self, tmp_path):
-        """Test machine plot with Magnet 11 inset"""
+        """Test machine plot with Magnet 11 inset."""
 
         plt.close("all")
         rotor = LamSlotMag(
@@ -146,7 +145,7 @@ class Test_Lam_Mag_inset_plot(object):
         fig.savefig(join(tmp_path, "test_Lam_Mag_11i_4-Rotor_no_mag.png"))
 
     def test_Lam_Mag_12_inset(self, tmp_path):
-        """Test machine plot with Magnet 12 inset"""
+        """Test machine plot with Magnet 12 inset."""
 
         plt.close("all")
         rotor = LamSlotMag(
@@ -199,7 +198,7 @@ class Test_Lam_Mag_inset_plot(object):
         fig.savefig(join(tmp_path, "test_Lam_Mag_12i_4-Rotor_no_mag.png"))
 
     def test_Lam_Mag_13_inset(self, tmp_path):
-        """Test machine plot with Magnet 13 inset"""
+        """Test machine plot with Magnet 13 inset."""
 
         plt.close("all")
         rotor = LamSlotMag(
@@ -253,7 +252,7 @@ class Test_Lam_Mag_inset_plot(object):
         fig.savefig(join(tmp_path, "test_Lam_Mag_13i_4-Rotor_No_mag.png"))
 
     def test_Lam_Mag_14_inset(self, tmp_path):
-        """Test machine plot with Magnet 14 inset"""
+        """Test machine plot with Magnet 14 inset."""
 
         plt.close("all")
         rotor = LamSlotMag(
@@ -298,7 +297,7 @@ class Test_Lam_Mag_inset_plot(object):
         fig.savefig(join(tmp_path, "test_Lam_Mag_14i_3-Rotor_no_mag.png"))
 
     def test_Lam_Mag_15_inset(self, tmp_path):
-        """Test machine plot with Magnet 15 inset"""
+        """Test machine plot with Magnet 15 inset."""
 
         plt.close("all")
         mm = 1e-3
@@ -331,7 +330,7 @@ class Test_Lam_Mag_inset_plot(object):
         fig.savefig(join(tmp_path, "test_Lam_Mag_15i_3-Rotor_No_mag.png"))
 
     def test_Lam_Mag_16_inset(self, tmp_path):
-        """Test machine plot with SlotM10 inset"""
+        """Test machine plot with SlotM10 inset."""
 
         plt.close("all")
         rotor = LamSlotMag(

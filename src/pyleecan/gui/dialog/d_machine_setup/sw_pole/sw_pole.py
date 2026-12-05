@@ -6,19 +6,19 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.ui_sw_pole import Ui_SWPole
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSlot29
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.slot.slot_w29 import SlotW29
 from pyleecan.slot.slot_w60 import SlotW60
 from pyleecan.slot.slot_w61 import SlotW61
 from pyleecan.slot.slot_w62 import SlotW62
 from pyleecan.slot.slot_w63 import SlotW63
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.ui_sw_pole import Ui_SWPole
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSlot29
 
 # List to convert index of combobox to slot type
 INIT_INDEX = [SlotW60, SlotW61, SlotW62, SlotW63, SlotW29]
@@ -30,7 +30,7 @@ WIDGET_LIST = [PWSlot60, PWSlot61, PWSlot62, PWSlot63, PWSlot29]
 
 
 class SWPole(Ui_SWPole, QWidget):
-    """Step to set the lamination pole (for WRSM)"""
+    """Step to set the lamination pole (for WRSM)."""
 
     if TYPE_CHECKING:
         # Page of the pole (of WIDGET_LIST), for the type checkers
@@ -45,12 +45,10 @@ class SWPole(Ui_SWPole, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
-        self : SWPole
-            A SWPole widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -108,12 +106,12 @@ class SWPole(Ui_SWPole, QWidget):
         self.b_plot.clicked.connect(self.s_plot)
 
     def apply_draft(self):
-        """Put the pole being edited in the lamination, even if it is not finished"""
+        """Put the pole being edited in the lamination, even if it is not finished."""
         self.w_slot.apply_draft()
 
     @staticmethod
     def check(lam):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -136,20 +134,18 @@ class SWPole(Ui_SWPole, QWidget):
             return str(e)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def problem(self):
-        """Message of what is wrong in the pole being edited (None if it is valid)"""
+        """Message of what is wrong in the pole being edited (None if it is valid)."""
         return self.w_slot.problem()
 
     def s_change_slot(self, index):
-        """Signal to update the interface and show a specific page
+        """Signal to update the interface and show a specific page.
 
         Parameters
         ----------
-        self : SWPole
-            a SWPole object
         index : int
             Index of w_page_stack to show
         """
@@ -158,13 +154,7 @@ class SWPole(Ui_SWPole, QWidget):
         self.s_update_slot()
 
     def s_plot(self):
-        """Try to plot the lamination
-
-        Parameters
-        ----------
-        self : SWPole
-            A SWPole object
-        """
+        """Try to plot the lamination."""
         # We have to make sure the slot is right before trying to plot it
         error = self.problem() or self.check(self.obj)
 
@@ -176,13 +166,7 @@ class SWPole(Ui_SWPole, QWidget):
             set_plot_gui_icon()
 
     def s_update_slot(self):
-        """Update the slot widget
-
-        Parameters
-        ----------
-        self : SWPole
-            a SWPole object
-        """
+        """Update the slot widget."""
 
         # Regenerate the pages with the new values
         self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
@@ -196,12 +180,10 @@ class SWPole(Ui_SWPole, QWidget):
         self.main_layout.insertWidget(1, self.w_slot)
 
     def set_slot_type(self, index):
-        """Initialize self.obj with the slot corresponding to index
+        """Initialize self.obj with the slot corresponding to index.
 
         Parameters
         ----------
-        self : SWPole
-            A SWPole object
         index : int
             Index of the selected slot type in the list
         """
@@ -222,12 +204,10 @@ class SWPole(Ui_SWPole, QWidget):
         self.saveNeeded.emit()
 
     def update_slot_text(self, Zs):
-        """Update in_Zs and out_slot_pitch with the correct value
+        """Update in_Zs and out_slot_pitch with the correct value.
 
         Parameters
         ----------
-        self : SWPole
-            A SWPole object
         Zs : int
             The current value of Zs
         """
@@ -242,8 +222,8 @@ class SWPole(Ui_SWPole, QWidget):
 
             self.out_Slot_pitch.setText(
                 sp_txt
-                + "%.4g" % (Slot_pitch)
+                + format(Slot_pitch, ".4g")
                 + " [°] ("
-                + "%.4g" % (Slot_pitch_rad)
+                + format(Slot_pitch_rad, ".4g")
                 + " [rad])"
             )

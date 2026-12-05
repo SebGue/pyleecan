@@ -2,14 +2,14 @@ import pytest
 from numpy import pi
 
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_w14 import SlotW14
 
 
-class TestComplexRuleSlotW14(object):
+class TestComplexRuleSlotW14:
     def test_slotW14_H1(self):
-        """test rule complex"""
+        """Test rule complex."""
 
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()

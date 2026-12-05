@@ -1,13 +1,13 @@
-from pyleecan._core.incomplete import incomplete_object
 import pytest
 
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan.interfaces.motorcad.rule_equation import RuleEquation
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_w11 import SlotW11
 
 
-class Test_converter_mot(object):
+class Test_converter_mot:
     @staticmethod
     def setup_class(cls):
         # other_dict of Motror-CAD converter
@@ -23,7 +23,7 @@ class Test_converter_mot(object):
         }
 
     def test_rule_equation_0(self):
-        """test rule equation"""
+        """Test rule equation."""
 
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()
@@ -41,12 +41,12 @@ class Test_converter_mot(object):
                 },
                 {
                     "src": "pyleecan",
-                    "path": f"machine.stator.slot.H2",
+                    "path": "machine.stator.slot.H2",
                     "variable": "x",
                 },
                 {
                     "src": "pyleecan",
-                    "path": f"machine.stator.slot.W0",
+                    "path": "machine.stator.slot.W0",
                     "variable": "b",
                 },
             ],
@@ -65,7 +65,7 @@ class Test_converter_mot(object):
         assert abs(machine.stator.slot.H2) == pytest.approx(expected_value), msg
 
     def test_rule_equation_1(self):
-        """test rule equation"""
+        """Test rule equation."""
 
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()

@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
@@ -21,32 +20,27 @@ if TYPE_CHECKING:
 
 
 class InputCurrent(InputVoltage):
-    """Input to skip the electrical module and start with the magnetic one
+    """Input to skip the electrical module and start with the magnetic one.
 
     Attributes
     ----------
-    Is : ImportMatrix or None, unit A, default None
-        Stator currents as a function of time (each column correspond to one phase) to import
-    Ir : ImportMatrix or None, unit A, default None
-        Rotor currents as a function of time (each column correspond to one phase) to import
-    Is_harm : ImportData or None, unit A, default None
-        Stator harmonic currents
+    Is : ImportMatrix or None, default None
+        Stator currents as a function of time (each column correspond to one phase) to import [A]
+    Ir : ImportMatrix or None, default None
+        Rotor currents as a function of time (each column correspond to one phase) to import [A]
+    Is_harm : ImportData or None, default None
+        Stator harmonic currents [A]
     """
 
-    Is: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Stator currents as a function of time (each column correspond to one phase) to import"""
-    Ir: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Rotor currents as a function of time (each column correspond to one phase) to import"""
-    Is_harm: ImportData | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Stator harmonic currents"""
+    Is: ImportMatrix | None = None
+    Ir: ImportMatrix | None = None
+    Is_harm: ImportData | None = None
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
-        """Generate the input for the magnetic module (electrical output)
+        """Generate the input for the magnetic module (electrical output).
 
         Parameters
         ----------
-        self : InputCurrent
-            An InputCurrent object
         simu : Simulation
             Simulation holding the input
         output : Output
@@ -164,7 +158,7 @@ class InputCurrent(InputVoltage):
                             + " to comply with input current"
                         )
                         outelec.phase_dir = phase_dir
-                except Exception:
+                except Exception:  # noqa: BLE001 (phase_dir not computed, logged)
                     # Cannot calculate phase_dir
                     get_logger(self).warning(
                         "phase_dir cannot be calculated, please make sure that input.phase_dir="
@@ -180,14 +174,14 @@ class InputCurrent(InputVoltage):
                         axes=[Time, Phase_S],
                         values=Is_val,
                     )
-                except Exception:
+                except Exception as error:
                     raise InputError(
                         "InputCurrent.Is must be a matrix with the shape "
                         + str((Nt_per, qs))
                         + " (len(time), stator phase number), "
                         + str(Is_val.shape)
                         + " returned"
-                    )
+                    ) from error
                 # Compute corresponding Id/Iq reference
                 Idq = Is.n2dqh(
                     is_dqh_rms=True,
@@ -233,14 +227,14 @@ class InputCurrent(InputVoltage):
                     axes=[Time, Phase_R],
                     values=Ir_val,
                 )
-            except Exception:
+            except Exception as error:
                 raise InputError(
                     "InputCurrent.Ir must be a matrix with the shape "
                     + str((Nt_per, qr_per))
                     + " (len(time), rotor phase number), "
                     + str(Ir_val.shape)
                     + " returned"
-                )
+                ) from error
 
             outelec.Ir = Ir
 
@@ -264,12 +258,10 @@ class InputCurrent(InputVoltage):
             out_OP.Uq_ref = None
 
     def set_Id_Iq(self, I0: float, Phi0: float) -> None:
-        """Set Id_ref and Iq_ref according to I0, Phi0
+        """Set Id_ref and Iq_ref according to I0, Phi0.
 
         Parameters
         ----------
-        self : InputCurrent
-            An InputCurrent object
         I0 : float
             Current amplitude [Arms]
         Phi0 : float

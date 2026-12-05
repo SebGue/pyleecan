@@ -1,11 +1,15 @@
+"""Graphical user interface (PySide6, extra ``gui``): machine setup, material library, simulation."""
+
 import sys
-from logging import ERROR, INFO, basicConfig, getLogger
-from os.path import abspath, dirname, join, normpath
 
 from matplotlib import use
 
-from pyleecan.gui.utils.units import GUIOption
-from pyleecan.definitions import config_dict
+from pyleecan._core.optional_module import check_module
+
+check_module("PySide6", "gui")
+# After the check: their imports need PySide6
+from pyleecan.definitions import config_dict  # noqa: E402
+from pyleecan.gui.utils.units import GUIOption  # noqa: E402
 
 # Set Matplotlib backend ONLY if pyplot was not loaded since it cannot be changed savely
 if "matplotlib.pyplot" not in sys.modules:

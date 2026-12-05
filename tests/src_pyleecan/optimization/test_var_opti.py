@@ -1,7 +1,6 @@
 #!/usr/bin/env python
-# coding: utf-8
 """
-Test Pyleecan optimization module using Binh and Korn Function
+Test Pyleecan optimization module using Binh and Korn Function.
 
 Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems.
 In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997
@@ -9,25 +8,25 @@ In Proceedings of the third international Conference on Genetic Algorithms (Mend
 
 # Imports
 from os.path import join
-import pytest
-from pyleecan import load_machine
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
-from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
-from pyleecan.optimization.opti_objective import OptiObjective
-from pyleecan.optimization.opti_constraint import OptiConstraint
-from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.var_opti import VarOpti
 
 import matplotlib.pyplot as plt
-from pyleecan.definitions import DATA_DIR
+import pytest
+
+from pyleecan import load_machine
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.optimization.opti_constraint import OptiConstraint
+from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
+from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
+from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+from pyleecan.optimization.opti_objective import OptiObjective
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_opti import VarOpti
 
 
 def harm1(output):
-    """Return the first torque harmonic"""
+    """Return the first torque harmonic."""
     harm_list = output.mag.Tem.get_magnitude_along("freqs")["T_{em}"]
 
     # Return the first torque harmonic
@@ -37,7 +36,8 @@ def harm1(output):
 @pytest.mark.femm
 def test_opti_varopti(tmp_path):
     """Optimization of a simulation with FEMM (2 generations of 4 individuals: the loop, not the
-    optimum), its results and plots"""
+    optimum), its results and plots.
+    """
     Toyota_Prius = load_machine("Toyota_Prius")
     rotor_speed = 2000  # [rpm]
 
@@ -77,7 +77,7 @@ def test_opti_varopti(tmp_path):
 
     # We only use the magnetic part
     simu_ref.force = None
-    simu_ref.struct = None
+    simu_ref.mech = None
 
     my_obj = [
         OptiObjective(

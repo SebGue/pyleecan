@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
+from pydantic import Field
 
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class OutLossModel(PyleecanModel):
-    """Gather the loss module outputs
+    """Gather the loss module outputs.
 
     Attributes
     ----------
@@ -25,10 +26,10 @@ class OutLossModel(PyleecanModel):
         Name of the loss
     loss_density : ndarray or None, default None
         Loss density
-    coeff_dict : dict or None, default None
-        dict of coefficients to compute the scalar value with respcet to frequency
+    coeff_dict : dict, default {}
+        Dict of coefficients to compute the scalar value with respcet to frequency
     group : str, default ""
-        group to which the loss applies
+        Group to which the loss applies
     loss_model : str or None, default None
         The name of the loss model used to compute the loss stored in this output
     scalar_value : float or None, default None
@@ -37,31 +38,22 @@ class OutLossModel(PyleecanModel):
         DataTime containing losses values over time and for each source of losses : core (hysteresis/eddy/excess) / Joule / proximity / Magnet / Windage
     """
 
-    _none_is_default: ClassVar[tuple[str, ...]] = ("group",)
+    _none_is_default: ClassVar[tuple[str, ...]] = ("group", "coeff_dict")
     """Fields whose None (files of v1) is their default"""
 
     name: str = ""
-    """Name of the loss"""
     loss_density: NDArray | None = None
-    """Loss density"""
-    coeff_dict: dict[str, Any] | None = None
-    """dict of coefficients to compute the scalar value with respcet to frequency"""
+    coeff_dict: dict[str, Any] = Field(default_factory=dict)
     group: str = ""
-    """group to which the loss applies"""
     loss_model: str | None = None
-    """The name of the loss model used to compute the loss stored in this output"""
     scalar_value: float | None = None
-    """To store the value of get_loss_scalar (for scalar losses or with coeff_dict cleaned)"""
     loss_data: DataND | None = None
-    """DataTime containing losses values over time and for each source of losses : core (hysteresis/eddy/excess) / Joule / proximity / Magnet / Windage"""
 
     def __add__(self, other: OutLossModel | dict | int) -> OutLossModel:
-        """Add two loss models output (called for: self + other)
+        """Add two loss models output (called for: self + other).
 
         Parameters
         ----------
-        self : OutLossModel
-            First loss model to add
         other : OutLossModel or dict or int
             Second loss model to add
             (0: the start value of sum(), self is returned)
@@ -83,7 +75,7 @@ class OutLossModel(PyleecanModel):
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict or {}
+            other_coeff_dict = other.coeff_dict
             other_group = other.group
             other_name = other.name
 
@@ -92,7 +84,7 @@ class OutLossModel(PyleecanModel):
                 f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
             )
         new_loss_density = self.loss_density + other_loss_density
-        new_coeff_dict = dict(self.coeff_dict or {})
+        new_coeff_dict = dict(self.coeff_dict)
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
@@ -108,12 +100,10 @@ class OutLossModel(PyleecanModel):
         )
 
     def __radd__(self, other: OutLossModel | dict | int) -> OutLossModel:
-        """Add two loss models output (called for: other + self)
+        """Add two loss models output (called for: other + self).
 
         Parameters
         ----------
-        self : OutLossModel
-            First loss model to add
         other : OutLossModel or dict or int
             Second loss model to add
             (0: the start value of sum(), self is returned)
@@ -134,7 +124,7 @@ class OutLossModel(PyleecanModel):
             other_group = other["group"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict or {}
+            other_coeff_dict = other.coeff_dict
             other_group = other.group
             other_name = other.name
 
@@ -143,7 +133,7 @@ class OutLossModel(PyleecanModel):
                 f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
             )
         new_loss_density = self.loss_density + other_loss_density
-        new_coeff_dict = dict(self.coeff_dict or {})
+        new_coeff_dict = dict(self.coeff_dict)
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
@@ -159,12 +149,10 @@ class OutLossModel(PyleecanModel):
         )
 
     def __rsub__(self, other: OutLossModel | dict | int) -> OutLossModel:
-        """Substract two loss models output (called for: other - self)
+        """Substract two loss models output (called for: other - self).
 
         Parameters
         ----------
-        self : OutLossModel
-            First loss model to sub
         other : OutLossModel or dict or int
             Second loss model to sub
             (0: the start value of sum(), self is returned)
@@ -186,7 +174,7 @@ class OutLossModel(PyleecanModel):
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict or {}
+            other_coeff_dict = other.coeff_dict
             other_group = other.group
             other_name = other.name
 
@@ -196,7 +184,7 @@ class OutLossModel(PyleecanModel):
             )
         new_loss_density = other_loss_density - self.loss_density
         new_coeff_dict = other_coeff_dict.copy()
-        for key, value in (self.coeff_dict or {}).items():
+        for key, value in self.coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
             else:
@@ -211,12 +199,10 @@ class OutLossModel(PyleecanModel):
         )
 
     def __sub__(self, other: OutLossModel | dict | int) -> OutLossModel:
-        """Substract two loss models output (called for: self - other)
+        """Substract two loss models output (called for: self - other).
 
         Parameters
         ----------
-        self : OutLossModel
-            First loss model to sub
         other : OutLossModel or dict or int
             Second loss model to sub
             (0: the start value of sum(), self is returned)
@@ -237,7 +223,7 @@ class OutLossModel(PyleecanModel):
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict or {}
+            other_coeff_dict = other.coeff_dict
             other_group = other.group
             other_name = other.name
 
@@ -246,7 +232,7 @@ class OutLossModel(PyleecanModel):
                 f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
             )
         new_loss_density = self.loss_density - other_loss_density
-        new_coeff_dict = dict(self.coeff_dict or {})
+        new_coeff_dict = dict(self.coeff_dict)
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
@@ -267,12 +253,10 @@ class OutLossModel(PyleecanModel):
         out_loss: OutLoss | None = None,
         output: Output | None = None,
     ) -> float | None:
-        """Get loss power from coefficients stored in coeff_dict
+        """Get loss power from coefficients stored in coeff_dict.
 
         Parameters
         ----------
-        self : OutLossModel
-            an OutLossModel object
         felec : float
             the electrical frequency [Hz]
         out_loss : OutLoss, optional
@@ -286,7 +270,7 @@ class OutLossModel(PyleecanModel):
             loss power for the specified frequency [W]
         """
 
-        if self.coeff_dict is None:
+        if not self.coeff_dict:
             return self.scalar_value  # Can be None
         else:
             if felec is None and output is not None and output.elec.OP is not None:
@@ -302,12 +286,10 @@ class OutLossModel(PyleecanModel):
         return self.scalar_value
 
     def get_mesh_solution(self, *, out_loss: OutLoss, output: Output) -> MeshSolution:
-        """Returns the MeshSolution object corresponding to the losses
+        """Returns the MeshSolution object corresponding to the losses.
 
         Parameters
         ----------
-        self : OutLossModel
-            Result of a Loss model computation
         out_loss : OutLoss
             OutLoss holding the model
         output : Output
@@ -426,12 +408,10 @@ class OutLossModel(PyleecanModel):
         out_loss: OutLoss,
         output: Output,
     ):
-        """Plot the losses on the mesh solution
+        """Plot the losses on the mesh solution.
 
         Parameters
         ----------
-        self : OutLossModel
-            An OutLossModel object
         group_names : list
             a list of str corresponding to group name(s)
         save_path : str

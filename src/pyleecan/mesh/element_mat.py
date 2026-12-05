@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import ClassVar, Optional, Union
+from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -37,29 +37,20 @@ class ElementMat(PyleecanModel):
     """Fields whose None (files of v1) is their default"""
 
     connectivity: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
-    """Matrix of connectivity for one element type"""
     nb_element: int = 0
-    """Total number of elements"""
     nb_node_per_element: int = 0
-    """Define the number of node per element"""
     indice: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
-    """Element indices"""
     ref_element: RefElement | None = None
-    """Reference element"""
     gauss_point: GaussPoint | None = None
-    """Gauss points of the element"""
     scalar_product: ScalarProductL2 = Field(default_factory=lambda: ScalarProductL2())
-    """Scalar product used for the projections"""
 
     def add_element(
-        self, node_indices: Union[np.typing.ArrayLike, int], new_index: int
+        self, node_indices: np.typing.ArrayLike | int, new_index: int
     ) -> bool:
-        """Add a new element defined by node indices
+        """Add a new element defined by node indices.
 
         Parameters
         ----------
-        self : ElementMat
-            a ElementMat object
         node_indices : ndarray or list of int
             a ndarray of nodes indices (length must match self.nb_node_per_element)
         new_index : int
@@ -96,13 +87,11 @@ class ElementMat(PyleecanModel):
 
         return True
 
-    def get_connectivity(self, element_index: Optional[int] = None) -> np.ndarray:
-        """Connectivity of the elements, or of one element
+    def get_connectivity(self, element_index: int | None = None) -> np.ndarray:
+        """Connectivity of the elements, or of one element.
 
         Parameters
         ----------
-        self : ElementMat
-            an ElementMat object
         element_index : Optional[int], optional
            the indice of a element, by default None. If None, return all elements.
 
@@ -134,8 +123,6 @@ class ElementMat(PyleecanModel):
 
         Parameters
         ----------
-        self : ElementMat
-            an ElementMat object
         node_indice : int
             a node indice
 
@@ -164,12 +151,10 @@ class ElementMat(PyleecanModel):
     def interpolate(
         self, point: np.ndarray, node_coord: np.ndarray, field: np.ndarray
     ) -> np.ndarray:
-        """Return interpolated value of the field in a element
+        """Return interpolated value of the field in a element.
 
         Parameters
         ----------
-        self : ElementMat
-             an ElementMat object
         point : ndarray
             evaluation points
         node_coord : ndarray
@@ -197,8 +182,6 @@ class ElementMat(PyleecanModel):
 
         Parameters
         ----------
-        self : ElementMat
-            an ElementMat object
         connectivity : ndarray
             an array of node tags
 

@@ -1,17 +1,19 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
+from pyleecan.force.force_tensor import ForceTensor
+from pyleecan.mesh.element_mat import ElementMat
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.node_mat import NodeMat
+
 
 def cross2d(a, b):
-    """z component of the cross product of two 2-D vectors
-    (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
+    """Z component of the cross product of two 2-D vectors
+    (np.cross no longer accepts 2-D vectors since numpy 2.0).
+    """
     return a[0] * b[1] - a[1] * b[0]
 
 
-from pyleecan.mesh.element_mat import ElementMat
-from pyleecan.force.force_tensor import ForceTensor
-from pyleecan.mesh.mesh_mat import MeshMat
-from pyleecan.mesh.node_mat import NodeMat
 
 
 def test_element_loop_1element():
@@ -128,7 +130,7 @@ def test_comp_normal_to_edge(tmp_path):
     dim = 2
 
     def cross2d(x, y):
-        """for numpy 2.0+ compatibility, np.cross doesn't support cross product in R2 anymore"""
+        """For numpy 2.0+ compatibility, np.cross doesn't support cross product in R2 anymore."""
         return x[..., 0] * y[..., 1] - x[..., 1] * y[..., 0]
 
     for key in mesh.element_dict:
@@ -136,19 +138,8 @@ def test_comp_normal_to_edge(tmp_path):
             key
         ].nb_node_per_element  # Number of nodes per element
 
-        mesh_element_key = mesh.element_dict[key]
-        connect = mesh.element_dict[
-            key
-        ].get_connectivity()  # Each row of connect is an element
-        nb_elem = len(connect)
-
-        nb_node = mesh.node.nb_node  # Total nodes number
-
         # Loop on element (elt)
-        for elt_indice, elt_number in enumerate(indice):
-            node_number = mesh_element_key.get_connectivity(
-                elt_number
-            )  # elt nodes numbers, can differ from indices
+        for elt_number in indice:
             element_coordinate = mesh.get_element_coordinate(elt_number)[
                 key
             ]  # elt nodes coordonates
@@ -224,7 +215,7 @@ def test_comp_normal_to_edge(tmp_path):
 
 
 def test_tensor_default():
-    """No magnetostriction by default, a None of a file loads as the default"""
+    """No magnetostriction by default, a None of a file loads as the default."""
     from pyleecan import load
 
     assert ForceTensor().tensor == {}

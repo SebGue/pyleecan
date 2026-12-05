@@ -6,29 +6,27 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan.machine.notch import Notch
+from pyleecan.machine.utils.labels import KEY_LAB, YSNL_LAB, YSNR_LAB
 from pyleecan.slot.hole import Hole
 from pyleecan.slot.slot import Slot
-from pyleecan.machine.utils.labels import KEY_LAB, YSNL_LAB, YSNR_LAB
 
 if TYPE_CHECKING:
     from pyleecan.machine.lamination import Lamination
 
 
 class NotchEvenDist(Notch):
-    """Class for evenly distributed notches (according to Zs)
+    """Class for evenly distributed notches (according to Zs).
 
     Attributes
     ----------
-    alpha : float, unit rad, default 0
-        angular positon of the first notch (0 is middle of first tooth)
+    alpha : float, default 0
+        Angular positon of the first notch (0 is middle of first tooth) [rad]
     notch_shape : Slot, default Slot()
         Shape of the Notch
     """
 
-    alpha: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """angular positon of the first notch (0 is middle of first tooth)"""
+    alpha: float = 0
     notch_shape: Slot = Field(default_factory=lambda: Slot())
-    """Shape of the Notch"""
 
     def build_geometry_key(
         self,
@@ -40,12 +38,10 @@ class NotchEvenDist(Notch):
         *,
         lam: Lamination,
     ) -> list:
-        """Build the geometry of the keys inside the notch
+        """Build the geometry of the keys inside the notch.
 
         Parameters
         ----------
-        self : NotchEvenDist
-            The NotchEvenDist to build the key surfaces from
         index : int
             Index of the Notch in the list
         sym : int
@@ -106,12 +102,7 @@ class NotchEvenDist(Notch):
         return surf_list
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the notch
-
-        Parameters
-        ----------
-        self : NotchEvenDist
-            A NotchEvenDist object
+        """Compute the periodicity factor of the notch.
 
         Returns
         -------
@@ -124,12 +115,10 @@ class NotchEvenDist(Notch):
         return self.notch_shape.Zs, False
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the surface of ALL THE NOTCHES
+        """Compute the surface of ALL THE NOTCHES.
 
         Parameters
         ----------
-        self : NotchEvenDist
-            A NotchEvenDist object
         lam : Lamination
             Lamination holding the notch
 
@@ -145,12 +134,10 @@ class NotchEvenDist(Notch):
         return self.notch_shape.Zs * self.notch_shape.comp_surface(lam=lam)
 
     def get_key_Ox_radius(self, *, lam: Lamination) -> float | None:
-        """Return the Key max/min radius on Ox to close the sliding band in FEMM
+        """Return the Key max/min radius on Ox to close the sliding band in FEMM.
 
         Parameters
         ----------
-        self : NotchEvenDist
-            A NotchEvenDist object
         lam : Lamination
             Lamination holding the notch
 
@@ -182,12 +169,10 @@ class NotchEvenDist(Notch):
             return max(Rright)
 
     def get_notch_desc_list(self, sym: int = 1, *, lam: Lamination) -> list:
-        """Returns an ordered description of the notches
+        """Returns an ordered description of the notches.
 
         Parameters
         ----------
-        self : NotchEvenDist
-            A NotchEvenDist object
         sym: int
             Number of symmetry
         lam : Lamination

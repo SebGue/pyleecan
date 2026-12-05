@@ -8,7 +8,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineWRSM(MachineSync):
-    """Wound Rotor Synchronous Machine
+    """Wound Rotor Synchronous Machine.
 
     Attributes
     ----------
@@ -19,23 +19,17 @@ class MachineWRSM(MachineSync):
     """
 
     rotor: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
-
-        Parameters
-        ----------
-        self : MachineWRSM
-            A MachineWRSM object
+        """Check that the Machine object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         M4C_WrongRotor
             The Rotor of a MachineWRSM must be a LamSlotWind
@@ -57,12 +51,7 @@ class MachineWRSM(MachineSync):
             )
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
-
-        Parameters
-        ----------
-        self : MachineWRSM
-            A MachineWRSM object
+        """Return a string with the may information about the machine architecture.
 
         Returns
         -------

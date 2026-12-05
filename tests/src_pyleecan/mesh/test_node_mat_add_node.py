@@ -1,12 +1,12 @@
-# -*- coding: utf-8 -*-
+import numpy as np
 import pytest
+
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
-import numpy as np
 
 
-class Test_add_node(object):
-    """unittest for nodes getter methods"""
+class Test_add_node:
+    """Unittest for nodes getter methods."""
 
     @pytest.fixture
     def setup(self):
@@ -21,6 +21,6 @@ class Test_add_node(object):
         return mesh
 
     def test_add_node(self, setup):
-        """unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined"""
+        """Unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined."""
 
-        assert setup.node.add_node(np.array([1, 2])) == None
+        assert setup.node.add_node(np.array([1, 2])) is None

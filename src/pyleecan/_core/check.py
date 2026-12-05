@@ -13,7 +13,7 @@ from pyleecan._core.errors import (
 
 
 def set_array(obj, prop, value):
-    """Set an array that can be None or a list
+    """Set an array that can be None or a list.
 
     Parameters
     ----------
@@ -35,7 +35,7 @@ def set_array(obj, prop, value):
 
 
 def check_var(var_name, value, expect_type, Vmin=None, Vmax=None):
-    """Check if var_name can be set with value
+    """Check if var_name can be set with value.
 
     Parameters
     ----------
@@ -76,7 +76,7 @@ def check_var(var_name, value, expect_type, Vmin=None, Vmax=None):
 
 
 def check_type(var_name, value, expect_type, type_value):
-    """Check if value has the expected type for var_name
+    """Check if value has the expected type for var_name.
 
     Parameters
     ----------
@@ -177,7 +177,7 @@ def check_type(var_name, value, expect_type, type_value):
             )
         # Check type of value element (None or expected type)
         expect_type = expect_type[1:-1]
-        for key, element in value.items():
+        for element in value.values():
             if element is not None:
                 type_value = type(element).__name__
                 # Check if it's the expected type or None
@@ -203,9 +203,8 @@ def check_type(var_name, value, expect_type, type_value):
                         )
     elif "." in expect_type:
         # Imported type
-        module_to_import = import_module(expect_type[: expect_type.rfind(".")])
-        expect_type2 = "module_to_import" + expect_type[expect_type.rfind(".") :]
-        if not eval("isinstance(value," + expect_type2 + ")"):
+        module_name, _, class_name = expect_type.rpartition(".")
+        if not isinstance(value, getattr(import_module(module_name), class_name)):
             raise CheckTypeError(
                 "For "
                 + var_name
@@ -251,7 +250,7 @@ def check_type(var_name, value, expect_type, type_value):
 
 
 def check_min(var_name, value, type_value, Vmin):
-    """Check if value is greater than the min of var_name
+    """Check if value is greater than the min of var_name.
 
     Parameters
     ----------
@@ -298,7 +297,7 @@ def check_min(var_name, value, type_value, Vmin):
 
 
 def check_max(var_name, value, type_value, Vmax):
-    """Check if value is less than the max of var_name
+    """Check if value is less than the max of var_name.
 
     Parameters
     ----------
@@ -344,21 +343,24 @@ def check_max(var_name, value, type_value, Vmax):
 
 
 def raise_(ex):
-    """Function to raise an exeption for the method import lambda"""
+    """Function to raise an exeption for the method import lambda."""
     raise ex
 
 
 def check_dimensions(values, axes):
-    """Check if field and axes have matching dimensions
+    """Check if field and axes have matching dimensions.
+
     Parameters
     ----------
     values : ndarray
         values array
     axes : [Data]
         list of Data objects
+
     Returns
     -------
     None
+
     Raises
     ------
     CheckDimError
@@ -377,7 +379,7 @@ def check_dimensions(values, axes):
             else:
                 try:
                     axes_shape.append(int(axis.number))
-                except:
+                except (TypeError, ValueError):  # No number: from the step
                     axes_shape.append(round((axis.final - axis.initial) / axis.step))
 
         if values_shape != tuple(axes_shape):

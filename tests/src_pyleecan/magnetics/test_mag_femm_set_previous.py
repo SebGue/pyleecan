@@ -5,18 +5,18 @@ import pytest
 from numpy.testing import assert_allclose
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.definitions import dict_2D
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import dict_2D
-
 
 is_show_fig = False
 @pytest.mark.femm
 def test_FEMM_set_previous(tmp_path):
-    """test to validate set previous .ans result file in current .fem to use it as initialization
-    and speed up calculation time"""
+    """Test to validate set previous .ans result file in current .fem to use it as initialization
+    and speed up calculation time.
+    """
 
     Toyota_Prius = load_machine("Toyota_Prius")
 
@@ -47,9 +47,7 @@ def test_FEMM_set_previous(tmp_path):
     out2 = simu2.run()
     time2 = time() - start
     print(
-        "Execution with set previous: {:.1f}s ||| without set previous {:.1f}".format(
-            time1, time2
-        )
+        f"Execution with set previous: {time1:.1f}s ||| without set previous {time2:.1f}"
     )
 
     assert_allclose(

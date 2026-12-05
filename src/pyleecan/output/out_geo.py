@@ -8,7 +8,7 @@ from pyleecan.scidatatool.data import Data
 
 
 class OutGeo(PyleecanModel):
-    """Gather the geometrical and the global outputs
+    """Gather the geometrical and the global outputs.
 
     Attributes
     ----------
@@ -16,18 +16,18 @@ class OutGeo(PyleecanModel):
         Geometry output of the stator
     rotor : OutGeoLam or None, default None
         Geometry output of the rotor
-    Wgap_mec : float or None, unit m, default None
-        mechanical airgap width (minimal distance between the lamination including magnet)
-    Wgap_mag : float or None, unit m, default None
-        the magnetic airgap width (distance beetween the two Laminations bore radius)
-    Rgap_mec : float or None, unit m, default None
-        radius of the center of the mecanical airgap
-    Lgap : float or None, unit m, default None
-        Airgap active length
+    Wgap_mec : float or None, default None
+        Mechanical airgap width (minimal distance between the lamination including magnet) [m]
+    Wgap_mag : float or None, default None
+        The magnetic airgap width (distance beetween the two Laminations bore radius) [m]
+    Rgap_mec : float or None, default None
+        Radius of the center of the mecanical airgap [m]
+    Lgap : float or None, default None
+        Airgap active length [m]
     logger_name : str, default "Pyleecan.OutGeo"
         Name of the logger to use
-    angle_rotor_initial : float or None, unit rad, default None
-        Difference between the d axis angle of the stator and the rotor
+    angle_rotor_initial : float or None, default None
+        Difference between the d axis angle of the stator and the rotor [rad]
     rot_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)
     per_a : int or None, default None
@@ -47,36 +47,18 @@ class OutGeo(PyleecanModel):
     """
 
     stator: OutGeoLam | None = None
-    """Geometry output of the stator"""
     rotor: OutGeoLam | None = None
-    """Geometry output of the rotor"""
-    Wgap_mec: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """mechanical airgap width (minimal distance between the lamination including magnet)"""
-    Wgap_mag: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """the magnetic airgap width (distance beetween the two Laminations bore radius)"""
-    Rgap_mec: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """radius of the center of the mecanical airgap"""
-    Lgap: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """Airgap active length"""
+    Wgap_mec: float | None = None
+    Wgap_mag: float | None = None
+    Rgap_mec: float | None = None
+    Lgap: float | None = None
     logger_name: str = "Pyleecan.OutGeo"
-    """Name of the logger to use"""
-    angle_rotor_initial: float | None = Field(
-        default=None, json_schema_extra={"unit": "rad"}
-    )
-    """Difference between the d axis angle of the stator and the rotor"""
+    angle_rotor_initial: float | None = None
     rot_dir: int | None = Field(default=None, ge=-1, le=1)
-    """Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)"""
     per_a: int | None = None
-    """Number of spatial periodicities of the machine"""
     is_antiper_a: bool | None = None
-    """True if an spatial anti-periodicity is possible after the periodicities"""
     per_t_S: int | None = None
-    """Number of time periodicities of the machine in static referential"""
     is_antiper_t_S: bool | None = None
-    """True if an time anti-periodicity is possible after the periodicities in static referential"""
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data without periodicities used for plots and to have simulation full time/angle vectors"""
     per_t_R: int | None = None
-    """Number of time periodicities of the machine in rotating referential"""
     is_antiper_t_R: bool | None = None
-    """True if an time anti-periodicity is possible after the periodicities in rotating referential"""

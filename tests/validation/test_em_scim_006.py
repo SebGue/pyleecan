@@ -1,24 +1,24 @@
-from os.path import isfile, join
+from os.path import isfile
 
 import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
 from pyleecan.electrical.eec_scim import EEC_SCIM
-from pyleecan.electrical.electrical import Electrical
 from pyleecan.electrical.elec_lut_slip import ElecLUTslip
+from pyleecan.electrical.electrical import Electrical
 from pyleecan.import_data.import_matlab import ImportMatlab
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.lut_slip import LUTslip
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.input_voltage import InputVoltage
-from pyleecan.output.lut_slip import LUTslip
-from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_voltage import VarLoadVoltage
 from tests.data import TEST_DIR
-from pyleecan.definitions import dict_2D
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 is_show_fig = False
 
@@ -27,7 +27,8 @@ is_show_fig = False
 @pytest.mark.femm
 def test_EM_SCIM_006_maxwell_current_enforced():
     """Validation of linear femm for SCIM_006 machine with current enforced and
-    comparison with Maxwell linear transient"""
+    comparison with Maxwell linear transient.
+    """
 
     # Prepare simulation
     SCIM_006 = load_machine("SCIM_006")
@@ -159,7 +160,8 @@ def test_EM_SCIM_006_maxwell_current_enforced():
 @pytest.mark.femm
 def test_EM_SCIM_006_varslip():
     """Validation of linear femm for SCIM_006 machine
-    with current calculated with fundamental EEC"""
+    with current calculated with fundamental EEC.
+    """
 
     # Prepare simulation
     SCIM_006 = load_machine("SCIM_006")
@@ -217,7 +219,6 @@ def test_EM_SCIM_006_varslip():
         nb_worker=4,
         type_BH_rotor=2,
         type_BH_stator=2,
-        is_calc_torque_energy=False,
     )
 
     # Run simulation

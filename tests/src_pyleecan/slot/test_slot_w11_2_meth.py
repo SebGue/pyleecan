@@ -1,12 +1,10 @@
-# -*- coding: utf-8 -*-
 import pytest
-
-from pyleecan.slot.slot_w11_2 import SlotW11_2
 from numpy import arcsin, exp, pi
+
+from pyleecan._core.errors import S11_2_H1rCheckError, S11_2_R1CheckError
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import S11_2_H1rCheckError, S11_2_R1CheckError
-
+from pyleecan.slot.slot_w11_2 import SlotW11_2
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -164,12 +162,12 @@ SlotW11_2_test.append(
 )
 
 
-class Test_SlotW11_2_meth(object):
-    """pytest for SlotW11_2 methods"""
+class Test_SlotW11_2_meth:
+    """Pytest for SlotW11_2 methods."""
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
@@ -216,17 +214,17 @@ class Test_SlotW11_2_meth(object):
 
             a = point_dict["Z3"]
             b = exp(-1j * sp) * point_dict["Z8"]
-            msg = "Return " + str(abs((a - b))) + " expected " + str(test_obj.slot.W3)
-            assert (abs((a - b)) - test_obj.slot.W3) < DELTA, msg
+            msg = "Return " + str(abs(a - b)) + " expected " + str(test_obj.slot.W3)
+            assert (abs(a - b) - test_obj.slot.W3) < DELTA, msg
 
             a = point_dict["Z4"]
             b = exp(-1j * sp) * point_dict["Z7"]
-            msg = "Return " + str(abs((a - b))) + " expected " + str(test_obj.slot.W3)
-            assert (abs((a - b)) - test_obj.slot.W3) < DELTA, msg
+            msg = "Return " + str(abs(a - b)) + " expected " + str(test_obj.slot.W3)
+            assert (abs(a - b) - test_obj.slot.W3) < DELTA, msg
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -241,7 +239,7 @@ class Test_SlotW11_2_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_comp_surface_opening(self, test_dict):
-        """Check that the computation of the opening surface is correct"""
+        """Check that the computation of the opening surface is correct."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
@@ -257,7 +255,7 @@ class Test_SlotW11_2_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -272,7 +270,7 @@ class Test_SlotW11_2_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == 2 * arcsin(test_obj.slot.W0 / (2 * 0.1325))
@@ -283,7 +281,7 @@ class Test_SlotW11_2_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
 
@@ -294,7 +292,7 @@ class Test_SlotW11_2_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
@@ -305,7 +303,7 @@ class Test_SlotW11_2_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_build_geometry_active(self, test_dict):
-        """Check that the active geometry is correctly split"""
+        """Check that the active geometry is correctly split."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
@@ -340,7 +338,7 @@ class Test_SlotW11_2_meth(object):
             assert surf_list[4].point_ref.real < surf_list[5].point_ref.real
 
     def test_SlotW11_2_check(self):
-        """Check if the error S11_H1rCheckError is correctly raised in the check method"""
+        """Check if the error S11_H1rCheckError is correctly raised in the check method."""
         lam = LamSlot(is_internal=False, Rint=0.1325)
         lam.slot = SlotW11_2(
             H0=1e-3,
@@ -353,15 +351,15 @@ class Test_SlotW11_2_meth(object):
             H1_is_rad=True,
         )
 
-        with pytest.raises(S11_2_H1rCheckError) as context:
+        with pytest.raises(S11_2_H1rCheckError):
             lam.slot.check(lam=lam)
 
         lam.slot.R1 = 0
-        with pytest.raises(S11_2_R1CheckError) as context:
+        with pytest.raises(S11_2_R1CheckError):
             lam.slot.check(lam=lam)
 
     def test_comp_W(self):
-        """Check that the computations of the Ws are right"""
+        """Check that the computations of the Ws are right."""
         lam = LamSlot(is_internal=True, Rext=0.1325, is_stator=False)
         lam.slot = SlotW11_2(
             H0=1e-3,
@@ -427,7 +425,7 @@ class Test_SlotW11_2_meth(object):
         assert abs((c - b) / c - 0) < DELTA, msg
 
     def test_get_H1(self):
-        """check conversion of H1"""
+        """Check conversion of H1."""
 
         lam = LamSlot(is_internal=True, Rext=0.1325, is_stator=False)
         lam.slot = SlotW11_2(

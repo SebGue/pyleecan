@@ -10,7 +10,7 @@ from pyleecan.gui.widgets.draft_page import DraftPage
 
 
 class BarPage(DraftPage):
-    """Page to set the bar of a squirrel cage"""
+    """Page to set the bar of a squirrel cage."""
 
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
@@ -28,12 +28,10 @@ class BarPage(DraftPage):
     """Fields set in the object of the machine, which the draft follows (materials)"""
 
     def __init__(self, machine=None, material_dict=None):
-        """Initialize the page according to the machine
+        """Initialize the page according to the machine.
 
         Parameters
         ----------
-        self : BarPage
-            A BarPage widget
         machine : Machine
             current machine to edit
         material_dict: dict
@@ -49,30 +47,30 @@ class BarPage(DraftPage):
 
     @classmethod
     def check_cond(cls, cond):
-        """Message of what is wrong in a bar (None if it is valid)"""
+        """Message of what is wrong in a bar (None if it is valid)."""
         missing = missing_message(missing_fields(cond, cls.fields))
         if missing is None and cond.cond_mat is None:
             return "You must set the bar material !"
         return missing
 
     def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
+        """Message of what is wrong in the draft (None: valid)."""
         return self.check_cond(self.draft.obj)
 
     def comp_output(self):
-        """Update the output with the computed values"""
+        """Update the output with the computed values."""
         self.w_out.comp_output()
 
     def get_object(self):
-        """Object of the machine"""
+        """Object of the machine."""
         return self.machine.rotor.winding.conductor
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         return self.w_out
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         self.mat_widgets = (self.w_mat,)
         self.w_mat.def_mat = "Copper1"
         self.w_mat.is_hide_button = True
@@ -84,11 +82,11 @@ class BarPage(DraftPage):
 
     @property
     def lam(self):
-        """Rotor with the bar being edited (the output is computed on it)"""
+        """Rotor with the bar being edited (the output is computed on it)."""
         rotor = self.machine.rotor
         winding = rotor.winding.model_copy(update={"conductor": self.draft.obj})
         return rotor.model_copy(update={"winding": winding})
 
     def set_object(self, obj):
-        """Put the object in the machine"""
+        """Put the object in the machine."""
         self.machine.rotor.winding.conductor = obj

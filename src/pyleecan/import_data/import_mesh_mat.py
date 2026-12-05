@@ -14,7 +14,7 @@ from pyleecan.mesh.ref_triangle3 import RefTriangle3
 
 
 class ImportMeshMat(Import):
-    """Import mesh as meshMat
+    """Import mesh as meshMat.
 
     Attributes
     ----------
@@ -23,15 +23,9 @@ class ImportMeshMat(Import):
     """
 
     file_path: str = ""
-    """Path of the file to load"""
 
     def get_data(self) -> MeshMat:
-        """Import mesh and generate MeshMat object
-
-        Parameters
-        ----------
-        self : ImportMeshMat
-            an ImportMeshMat object
+        """Import mesh and generate MeshMat object.
 
         Returns
         -------
@@ -45,7 +39,7 @@ class ImportMeshMat(Import):
         if file_extension == ".unv":
             nodes, elements = ImportMeshUnv(file_path=self.file_path).get_data()
         else:
-            raise Exception(f"{file_extension} files are not supported")
+            raise ValueError(f"{file_extension} files are not supported")
 
         # Define MeshMat object
         if min(nodes[:, 0]) == 0 and max(nodes[:, 0]) == len(nodes[:, 0]) - 1:

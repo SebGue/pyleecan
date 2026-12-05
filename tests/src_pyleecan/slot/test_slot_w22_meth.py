@@ -1,14 +1,9 @@
-# -*- coding: utf-8 -*-
 import pytest
+from numpy import angle, pi
 
-from pyleecan.geometry.arc2 import Arc2
-from pyleecan.geometry.segment import Segment
-
-from pyleecan.slot.slot_w22 import SlotW22
-from numpy import pi, ndarray, cos, sin, arcsin, exp, angle
-from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w22 import SlotW22
 
 # For AlmostEqual
 DELTA = 1e-4
@@ -42,12 +37,12 @@ slotW22_test.append(
 )
 
 
-class Test_SlotW22_meth(object):
-    """pytest for SlotW22 methods"""
+class Test_SlotW22_meth:
+    """Pytest for SlotW22 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW22_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
@@ -76,7 +71,7 @@ class Test_SlotW22_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW22_test)
     def test_build_geometry_active(self, test_dict):
-        """Check that the active geometry is correctly split"""
+        """Check that the active geometry is correctly split."""
         test_obj = test_dict["test_obj"]
         surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
@@ -112,7 +107,7 @@ class Test_SlotW22_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW22_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -128,7 +123,7 @@ class Test_SlotW22_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW22_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -144,7 +139,7 @@ class Test_SlotW22_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW22_test)
     def test_comp_surface_opening(self, test_dict):
-        """Check that the computation of the opening surface is correct"""
+        """Check that the computation of the opening surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
@@ -160,7 +155,7 @@ class Test_SlotW22_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW22_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -176,7 +171,7 @@ class Test_SlotW22_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW22_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == test_obj.slot.W0
@@ -187,7 +182,7 @@ class Test_SlotW22_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW22_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
@@ -197,7 +192,7 @@ class Test_SlotW22_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
     def test_get_surface_active(self):
-        """Check that the get_surface_active works when stator = false"""
+        """Check that the get_surface_active works when stator = false."""
         lam = LamSlot(is_internal=True, Rext=0.1325, is_stator=False)
         lam.slot = SlotW22(Zs=36, W0=pi / 72, W2=pi / 36, H0=6e-3, H2=40e-3)
 

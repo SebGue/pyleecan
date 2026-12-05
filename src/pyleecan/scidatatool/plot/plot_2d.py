@@ -8,7 +8,7 @@ import numpy as np
 
 from pyleecan._core.lazy_modules import plt
 from pyleecan.scidatatool.plot import COLORS, LINESTYLES
-from pyleecan.scidatatool.plot.figure import axis_range, init_fig
+from pyleecan.scidatatool.plot.figure import axis_range, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -18,10 +18,10 @@ if TYPE_CHECKING:
 def plot_2D(
     Xdatas: np.ndarray | list,
     Ydatas: list,
-    legend_list: list = [""],
+    legend_list: list | None = None,
     color_list: list | None = None,
     linestyle_list=None,
-    linewidth_list: list = [1.5],
+    linewidth_list: list | None = None,
     title: str = "",
     xlabel: str = "",
     ylabel: str = "",
@@ -57,7 +57,7 @@ def plot_2D(
     is_indlabels: bool = False,
     annotations=None,
 ) -> None:
-    """Plots a 2D graph (curve, bargraph or barchart) comparing fields in Ydatas
+    """Plots a 2D graph (curve, bargraph or barchart) comparing fields in Ydatas.
 
     Parameters
     ----------
@@ -144,6 +144,10 @@ def plot_2D(
     """
 
     # Set is_show_fig if is None
+    if linewidth_list is None:
+        linewidth_list = [1.5]
+    if legend_list is None:
+        legend_list = [""]
     if is_show_fig is None:
         is_show_fig = True if fig is None else False
 
@@ -340,7 +344,7 @@ def plot_2D(
                 headlength=4,
             )
 
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
 
     elif type_plot == "curve_point":
         for i in range(ndatas):
@@ -404,7 +408,7 @@ def plot_2D(
         data = np.asarray(Ydatas[0:-1])
 
         def get_cumulated_array(data, **kwargs):
-            """Bottom of each bar of a stacked plot (clipped values)"""
+            """Bottom of each bar of a stacked plot (clipped values)."""
             cum = data.clip(**kwargs)
             cum = np.cumsum(cum, axis=0)
             d = np.zeros(np.shape(data))
@@ -572,7 +576,7 @@ def plot_2D(
         plt.close()
 
     if is_show_fig:
-        fig.show()
+        show_fig(fig)
 
     if win_title:
         manager = plt.get_current_fig_manager()

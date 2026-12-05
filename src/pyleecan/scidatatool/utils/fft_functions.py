@@ -6,19 +6,20 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan.scidatatool.plot import fft_dict
 from pyleecan.scidatatool.utils.nudft_functions import (
     inudftn,
     is_uniform,
     nudftn,
 )
-from pyleecan.scidatatool.plot import fft_dict
 
 if TYPE_CHECKING:
     pass
 
 
 def comp_fft_freqs(time: np.ndarray, is_time: bool, is_real):
-    """Computes the frequency/wavenumber vector from the time/space vector
+    """Computes the frequency/wavenumber vector from the time/space vector.
+
     Parameters
     ----------
     time: array
@@ -52,7 +53,8 @@ def comp_fft_freqs(time: np.ndarray, is_time: bool, is_real):
 
 
 def comp_fft_time(freqs: np.ndarray, is_angle: bool, is_real):
-    """Computes the time/space vector from the frequency/wavenumber vector
+    """Computes the time/space vector from the frequency/wavenumber vector.
+
     Parameters
     ----------
     freqs: array
@@ -87,7 +89,8 @@ def comp_fft_time(freqs: np.ndarray, is_angle: bool, is_real):
 
 
 def comp_nthoctave_axis(noct: int, freqmin: float, freqmax: float):
-    """Computes the frequency vector between freqmin and freqmax for the 1/n octave
+    """Computes the frequency vector between freqmin and freqmax for the 1/n octave.
+
     Parameters
     ----------
     noct: int
@@ -96,6 +99,7 @@ def comp_nthoctave_axis(noct: int, freqmin: float, freqmax: float):
         minimum frequency
     freqmax: float
         maximum frequency
+
     Returns
     -------
     Frequency vector
@@ -194,7 +198,8 @@ def comp_nthoctave_axis(noct: int, freqmin: float, freqmax: float):
 
 
 def comp_fftn(values: np.ndarray, axes_list, is_real: bool = True):
-    """Computes the Fourier Transform
+    """Computes the Fourier Transform.
+
     Parameters
     ----------
     values: ndarray
@@ -346,8 +351,11 @@ def comp_fftn(values: np.ndarray, axes_list, is_real: bool = True):
 #     return values_IFT
 
 
-def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_list=[]):
-    """Computes the Inverse Fourier Transform
+def comp_ifftn(
+    values: np.ndarray, axes_requ_list, is_real: bool = True, axes_list=None
+):
+    """Computes the Inverse Fourier Transform.
+
     Parameters
     ----------
     values: ndarray
@@ -364,6 +372,8 @@ def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_li
     IFT
     """
 
+    if axes_list is None:
+        axes_list = []
     axes = []
     shape = []
     is_onereal = False
@@ -584,7 +594,7 @@ def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_li
 
 
 def rect_window(f, M, dt):
-    """Spectrum of a rectangular window of M samples (1 at the null frequency)
+    """Spectrum of a rectangular window of M samples (1 at the null frequency).
 
     Parameters
     ----------

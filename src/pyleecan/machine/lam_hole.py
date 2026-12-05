@@ -8,8 +8,8 @@ from pydantic import Field
 from pyleecan._core.lazy_modules import plt
 from pyleecan.machine.lam_h import LamH
 from pyleecan.machine.lamination import Lamination
-from pyleecan.slot.hole import Hole
 from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
+from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -18,16 +18,110 @@ if TYPE_CHECKING:
 
 
 class LamHole(LamH):
-    """Lamination with Hole with or without magnet or winding
+    """Lamination with Hole with or without magnet or winding.
 
     Attributes
     ----------
     hole : [Hole], default []
-        lamination Hole
+        Lamination Hole
     """
 
     hole: list[Hole] = Field(default_factory=list)
-    """lamination Hole"""
+
+    def build_geometry(
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_circular_radius: bool = False,
+        machine: Machine | None = None,
+    ) -> list:
+        """Build the geometry of the LamHole object.
+
+        Parameters
+        ----------
+        sym : int
+            Symmetry factor (1= full machine, 2= half of the machine...)
+        alpha : float
+            Angle for rotation [rad]
+        delta : complex
+            Complex value for translation
+        is_circular_radius : bool
+            True to add surfaces to "close" the Lamination radii
+        machine : Machine, optional
+            Machine holding the lamination
+
+        Returns
+        -------
+        surf_list : list
+            list of surfaces needed to draw the lamination
+
+        """
+
+        # getting the Lamination surface
+
+        surf_list = Lamination.build_geometry(
+            self,
+            sym=sym,
+            alpha=alpha,
+            delta=delta,
+            is_circular_radius=is_circular_radius,
+            machine=machine,
+        )
+
+        # Holes surface(s)
+        for hole in self.hole:
+            # Create the first hole surface(s)
+            surf_hole = hole.build_geometry(
+                alpha=np.pi / hole.Zh,
+                lam=self,
+                lam_label=self.get_label(machine=machine),
+            )
+            surf_list.extend(
+                Hole.transform_hole_surf(
+                    hole_surf_list=surf_hole, Zh=hole.Zh, sym=sym, alpha=0, delta=0
+                )
+            )
+
+        # Apply the transformations
+        for surf in surf_list:
+            surf.rotate(alpha)
+            surf.translate(delta)
+
+        return surf_list
+
+    def get_hole_list(self) -> list[Hole]:
+        """Return the list of all the holes.
+
+        Returns
+        -------
+        hole_list : [Hole]
+            List of all the holes
+        """
+        if self.hole is None:
+            self.hole = []
+        return self.hole
+
+    def get_magnet_number(self, sym: int = 1) -> int:
+        """Return the number of magnet on the Lamination.
+
+        Parameters
+        ----------
+        sym : int
+            Symmetry factor (1= full machine, 2= half of the machine...)
+
+        Returns
+        -------
+        N_mag : int
+            Number of magnets on the lamination
+        """
+
+        # Each hole can have several magnets
+        nb_mag_per_hole = 0
+        for hole in self.get_hole_list():
+            nb_mag_per_hole += len(hole.get_magnet_dict())
+        # There are Zs / sym holes of each set
+        return int(self.get_Zs() / sym * nb_mag_per_hole)
 
     def _plot_arrow_mag(
         self,
@@ -37,12 +131,10 @@ class LamHole(LamH):
         delta: complex = 0,
     ) -> None:
         """Plot the magnetization direction as arrow on top of the lamination
-        (meant to be called by LamHole.plot)
+        (meant to be called by LamHole.plot).
 
         Parameters
         ----------
-        self : LamHole
-            A LamHole object
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the arrow
         sym : int
@@ -99,107 +191,3 @@ class LamHole(LamH):
                             xytext=(Z1.real, Z1.imag),
                             arrowprops=dict(arrowstyle="->", linewidth=1, color="b"),
                         )
-
-    def build_geometry(
-        self,
-        sym: int = 1,
-        alpha: float = 0,
-        delta: complex = 0,
-        is_circular_radius: bool = False,
-        machine: Machine | None = None,
-    ) -> list:
-        """Build the geometry of the LamHole object
-
-        Parameters
-        ----------
-        self : LamHole
-            The LamHole to build in surface
-        sym : int
-            Symmetry factor (1= full machine, 2= half of the machine...)
-        alpha : float
-            Angle for rotation [rad]
-        delta : complex
-            Complex value for translation
-        is_circular_radius : bool
-            True to add surfaces to "close" the Lamination radii
-        machine : Machine, optional
-            Machine holding the lamination
-
-        Returns
-        -------
-        surf_list : list
-            list of surfaces needed to draw the lamination
-
-        """
-
-        # getting the Lamination surface
-
-        surf_list = Lamination.build_geometry(
-            self,
-            sym=sym,
-            alpha=alpha,
-            delta=delta,
-            is_circular_radius=is_circular_radius,
-            machine=machine,
-        )
-
-        # Holes surface(s)
-        for hole in self.hole:
-            # Create the first hole surface(s)
-            surf_hole = hole.build_geometry(
-                alpha=np.pi / hole.Zh,
-                lam=self,
-                lam_label=self.get_label(machine=machine),
-            )
-            surf_list.extend(
-                Hole.transform_hole_surf(
-                    hole_surf_list=surf_hole, Zh=hole.Zh, sym=sym, alpha=0, delta=0
-                )
-            )
-
-        # Apply the transformations
-        for surf in surf_list:
-            surf.rotate(alpha)
-            surf.translate(delta)
-
-        return surf_list
-
-    def get_hole_list(self) -> list[Hole]:
-        """Return the list of all the holes
-
-        Parameters
-        ----------
-        self : LamHole
-            A LamHole object
-
-        Returns
-        -------
-        hole_list : [Hole]
-            List of all the holes
-        """
-        if self.hole is None:
-            self.hole = []
-        return self.hole
-
-    def get_magnet_number(self, sym: int = 1) -> int:
-        """Return the number of magnet on the Lamination
-
-        Parameters
-        ----------
-        self : LamHole
-            A LamHole object
-        sym : int
-            Symmetry factor (1= full machine, 2= half of the machine...)
-
-        Returns
-        -------
-        N_mag : int
-            Number of magnets on the lamination
-        """
-
-        # Each hole can have several magnets
-        nb_mag_per_hole = 0
-        for hole in self.get_hole_list():
-            nb_mag_per_hole += len(hole.get_magnet_dict())
-        # There are Zs / sym holes of each set
-        return int(self.get_Zs() / sym * nb_mag_per_hole)

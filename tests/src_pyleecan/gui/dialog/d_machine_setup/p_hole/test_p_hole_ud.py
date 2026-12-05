@@ -1,33 +1,25 @@
-# -*- coding: utf-8 -*-
 
 import sys
-import mock
 from os.path import join
+from unittest import mock
 
 from PySide6 import QtWidgets
 
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.p_hole_ud import PHoleMUD
-from tests.src_pyleecan.gui import gui_option  # Set unit to m
-from tests.data import TEST_DATA_DIR
-from pyleecan.material.material import Material
 from pyleecan._core.io.load import load_matlib
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.definitions import DATA_DIR
-
-
-import pytest
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.p_hole_ud import PHoleMUD
+from tests.data import TEST_DATA_DIR
 
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestPHoleMUD(object):
-    """Test that the widget PHoleM58 behave like it should"""
+class TestPHoleMUD:
+    """Test that the widget PHoleM58 behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestDMachineSetup")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -35,7 +27,7 @@ class TestPHoleMUD(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -44,11 +36,11 @@ class TestPHoleMUD(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_load_dxf_11_magnets(self):
-        """Check that the group with material for the magnet is correctly sorted with 10+ magnets"""
+        """Check that the group with material for the magnet is correctly sorted with 10+ magnets."""
 
         # Loading the machine (fake prius with 10+ magnets)
         file_path = join(

@@ -1,12 +1,12 @@
 """Every page of a hole edits a draft (``HolePage``)."""
 
 from os.path import join
+from unittest import mock
 
-import mock
 import pytest
 
 from pyleecan import load_machine
-from pyleecan._core.io.load import load, load_matlib
+from pyleecan._core.io.load import load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
@@ -33,7 +33,6 @@ from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.machine_lspm import MachineLSPM
 from pyleecan.machine.machine_syrm import MachineSyRM
 from pyleecan.material.material import Material
-from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 PAGES = [page for page in WIDGET_LIST if issubclass(page, HolePage)]
 VALUES = {
@@ -186,7 +185,7 @@ def test_page(qapp, materials, page_type, is_mag):
 
 @pytest.mark.parametrize("page_type", PAGES)
 def test_units(qapp, materials, page_type):
-    """The unit of the class is one of the widgets, or there is a combobox"""
+    """The unit of the class is one of the widgets, or there is a combobox."""
     lam = make(page_type)
     page = page_type(lam.hole[0], materials, lam=lam)
     for name in page.fields:
@@ -202,7 +201,7 @@ def test_units(qapp, materials, page_type):
 
 @pytest.mark.parametrize("page_type", PAGES)
 def test_materials(qapp, materials, page_type):
-    """Image and widgets of the materials, with and without magnet"""
+    """Image and widgets of the materials, with and without magnet."""
     lam = make(page_type)
     page = page_type(lam.hole[0], materials, lam=lam)
     for name in (page.image, page.empty_image):
@@ -234,7 +233,7 @@ def test_magnets_of_51(qapp, materials):
 
 
 def test_magnets_of_61(qapp, materials):
-    """Size of the magnets"""
+    """Size of the magnets."""
     lam = make(PHoleM61, is_mag=False)
     lam.hole[0].W1 = lam.hole[0].W2 = None
     page = PHoleM61(lam.hole[0], materials, lam=lam)
@@ -269,7 +268,7 @@ def test_top_flat_63(qapp, materials):
 
 
 def test_several_holes(qapp):
-    """Each hole has its draft and its magnets, the index follows"""
+    """Each hole has its draft and its magnets, the index follows."""
     machine = load_machine("Toyota_Prius")
     materials = load_matlib(join(DATA_DIR, "material"))
     step = SMHoleMag(machine, materials, is_stator=False)

@@ -1,27 +1,28 @@
-# -*- coding: utf-8 -*-
 
-from tests.src_pyleecan.gui import incomplete
 import sys
 
 import pytest
+from numpy import pi
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import (
+    PVentTrap,
+)
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import PVentTrap
+from tests.src_pyleecan.gui import incomplete
 from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import VENT_TRAP_INDEX
-from numpy import pi
 
 
-class TestDAVDuctTrap(object):
-    """Test that the widget DAVDuct behave like it should"""
+class TestDAVDuctTrap:
+    """Test that the widget DAVDuct behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         if not QtWidgets.QApplication.instance():
             self.app = QtWidgets.QApplication(sys.argv)
@@ -43,7 +44,7 @@ class TestDAVDuctTrap(object):
         self.app.quit()
 
     def test_init_trap(self, setup):
-        """Check that the Widget initialise for trap ventilations"""
+        """Check that the Widget initialise for trap ventilations."""
         # Init the widget with Polar vent
 
         setup["test_obj"].axial_vent = [
@@ -55,7 +56,7 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
@@ -99,14 +100,14 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].lam.axial_vent[0].Alpha0 == pi / 10
 
     def test_add_trap(self, setup):
-        """Test that you can add trap ventilation"""
+        """Test that you can add trap ventilation."""
         setup["widget"].b_new.clicked.emit()
 
         assert setup["widget"].tab_vent.count() == 3
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
@@ -119,7 +120,7 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
         # Second set
-        assert type(setup["widget"].tab_vent.widget(1).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(1).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(1).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
@@ -133,20 +134,20 @@ class TestDAVDuctTrap(object):
 
         # Third set
         setup["widget"].tab_vent.widget(2).c_vent_type.setCurrentIndex(VENT_TRAP_INDEX)
-        assert type(setup["widget"].tab_vent.widget(2).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(2).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(2).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
         )
         assert setup["widget"].tab_vent.widget(2).w_vent.si_Zh.value() == 8
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_H0.value() == None
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_D0.value() == None
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_W1.value() == None
-        assert setup["widget"].tab_vent.widget(2).w_vent.lf_W2.value() == None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_H0.value() is None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_D0.value() is None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_W1.value() is None
+        assert setup["widget"].tab_vent.widget(2).w_vent.lf_W2.value() is None
         assert setup["widget"].tab_vent.widget(2).lf_Alpha0.value() == 0
 
     def test_remove_trap(self, setup):
-        """Test that you can remove trap ventilation"""
+        """Test that you can remove trap ventilation."""
         b_remove = (
             setup["widget"]
             .tab_vent.tabBar()
@@ -157,7 +158,7 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.currentIndex() == 0
 
         # First set
-        assert type(setup["widget"].tab_vent.widget(0).w_vent) == PVentTrap
+        assert type(setup["widget"].tab_vent.widget(0).w_vent) is PVentTrap
         assert (
             setup["widget"].tab_vent.widget(0).c_vent_type.currentIndex()
             == VENT_TRAP_INDEX
@@ -170,7 +171,7 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
     def test_check_PVentTrap(self, setup):
-        """Test that check of PVentTrap"""
+        """Test that check of PVentTrap."""
         VentilationTrap(Zh=4, H0=24e-3, D0=34e-3, W1=44e-3, W2=54e-3, Alpha0=0)
 
         lam = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)

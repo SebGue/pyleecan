@@ -3,16 +3,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 import numpy as np
-from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.logger_context import get_logger
 from pyleecan.electrical.eec import EEC
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.plot.figure import show_fig
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
@@ -23,53 +23,39 @@ if TYPE_CHECKING:
 
 
 class EEC_PMSM(EEC):
-    """Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines
+    """Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines.
 
     Attributes
     ----------
-    Ld : float or None, unit H, default None
-        Stator winding secant inductance along d-axis
-    Lq : float or None, unit H, default None
-        Stator winding secant inductance along q-axis
-    Phid : float or None, unit Wb, default None
-        Stator winding flux along d-axis
-    Phiq : float or None, unit Wb, default None
-        Stator winding flux along q-axis
-    Phid_mag : float or None, unit Wb, default None
-        Stator winding flux along d-axis in open-circuit (rotor flux linkage)
-    Phiq_mag : float or None, unit Wb, default None
-        Stator winding flux along q-axis in open-circuit (rotor flux linkage)
-    Ld_inc : float or None, unit H, default None
-        Stator winding incremental inductance along d-axis
-    Lq_inc : float or None, unit H, default None
-        Stator winding incremental inductance along q-axis
+    Ld : float or None, default None
+        Stator winding secant inductance along d-axis [H]
+    Lq : float or None, default None
+        Stator winding secant inductance along q-axis [H]
+    Phid : float or None, default None
+        Stator winding flux along d-axis [Wb]
+    Phiq : float or None, default None
+        Stator winding flux along q-axis [Wb]
+    Phid_mag : float or None, default None
+        Stator winding flux along d-axis in open-circuit (rotor flux linkage) [Wb]
+    Phiq_mag : float or None, default None
+        Stator winding flux along q-axis in open-circuit (rotor flux linkage) [Wb]
+    Ld_inc : float or None, default None
+        Stator winding incremental inductance along d-axis [H]
+    Lq_inc : float or None, default None
+        Stator winding incremental inductance along q-axis [H]
     """
 
-    Ld: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding secant inductance along d-axis"""
-    Lq: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding secant inductance along q-axis"""
-    Phid: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
-    """Stator winding flux along d-axis"""
-    Phiq: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
-    """Stator winding flux along q-axis"""
-    Phid_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
-    """Stator winding flux along d-axis in open-circuit (rotor flux linkage)"""
-    Phiq_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
-    """Stator winding flux along q-axis in open-circuit (rotor flux linkage)"""
-    Ld_inc: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding incremental inductance along d-axis"""
-    Lq_inc: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding incremental inductance along q-axis"""
+    Ld: float | None = None
+    Lq: float | None = None
+    Phid: float | None = None
+    Phiq: float | None = None
+    Phid_mag: float | None = None
+    Phiq_mag: float | None = None
+    Ld_inc: float | None = None
+    Lq_inc: float | None = None
 
     def clear_parameters(self) -> None:
-        """Clear all the parameters of an EEC_PMSM
-
-        Parameters
-        ----------
-        self : EEC_PMSM
-            An EEC_PMSM object
-        """
+        """Clear all the parameters of an EEC_PMSM."""
 
         self.R1 = None
         self.Phid = None
@@ -86,7 +72,7 @@ class EEC_PMSM(EEC):
     @staticmethod
     def comp_BEMF_harmonics(Phi_A, Phi_B, Phi_C, delta, time, is_test=False):
         """
-        Compute the back electromotive force harmonics from magnet fluxes (PMSM)
+        Compute the back electromotive force harmonics from magnet fluxes (PMSM).
 
         Parameters
         ----------
@@ -248,24 +234,22 @@ class EEC_PMSM(EEC):
             axs[0].plot(freqs_d, abs(E_d))
             axs[1].plot(freqs_q, abs(E_q))
             axs[2].plot(freqs_h, abs(E_h))
-            plt.show()
+            show_fig(fig)
 
         return E_d, E_q, E_h, freqs_d, freqs_q, freqs_h
 
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
-        """Compute the electrical Joule losses
+        """Compute the electrical Joule losses.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         machine : Machine
             a Machine object
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """
@@ -281,16 +265,18 @@ class EEC_PMSM(EEC):
 
         return out_dict
 
-    def comp_Ld(self, *, machine: Machine) -> None:
-        """Compute and set the stator winding inductance along d-axis for the EEC
+    def comp_Ld(self, *, machine: Machine) -> float | None:
+        """Compute and set the stator winding inductance along d-axis for the EEC.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        Ld : float or None
+            Inductance along d-axis [H], None without d-axis current
         """
 
         OP = self.OP
@@ -300,29 +286,37 @@ class EEC_PMSM(EEC):
             )
         Id = OP.get_Id_Iq()["Id"]
         if Id not in [None, 0]:
-            if self.Phid is None:
-                self.comp_Phidq(machine=machine)
-            if self.Phid_mag is None:
-                self.comp_Phidq_mag(machine=machine)
-            Phid, Phid_mag = self.Phid, self.Phid_mag
-            if Phid is None or Phid_mag is None:
+            Phid = (
+                self.Phid
+                if self.Phid is not None
+                else self.comp_Phidq(machine=machine)[0]
+            )
+            Phid_mag = (
+                self.Phid_mag
+                if self.Phid_mag is not None
+                else self.comp_Phidq_mag(machine=machine)[0]
+            )
+            if Phid is None:
                 raise FieldMissingError(
                     f"{type(self).__name__}.Phid cannot be computed: the operating point has no Iq_ref"
                 )
             self.Ld = (Phid - Phid_mag) / Id
         else:
             self.Ld = None
+        return self.Ld
 
-    def comp_Lq(self, *, machine: Machine) -> None:
-        """Compute and set the stator winding inductance along q-axis for the EEC
+    def comp_Lq(self, *, machine: Machine) -> float | None:
+        """Compute and set the stator winding inductance along q-axis for the EEC.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        Lq : float or None
+            Inductance along q-axis [H], None without q-axis current
         """
 
         OP = self.OP
@@ -332,27 +326,31 @@ class EEC_PMSM(EEC):
             )
         Iq = OP.get_Id_Iq()["Iq"]
         if Iq not in [None, 0]:
-            if self.Phiq is None:
-                self.comp_Phidq(machine=machine)
-            if self.Phiq_mag is None:
-                self.comp_Phidq_mag(machine=machine)
-            Phiq, Phiq_mag = self.Phiq, self.Phiq_mag
-            if Phiq is None or Phiq_mag is None:
+            Phiq = (
+                self.Phiq
+                if self.Phiq is not None
+                else self.comp_Phidq(machine=machine)[1]
+            )
+            Phiq_mag = (
+                self.Phiq_mag
+                if self.Phiq_mag is not None
+                else self.comp_Phidq_mag(machine=machine)[1]
+            )
+            if Phiq is None:
                 raise FieldMissingError(
                     f"{type(self).__name__}.Phiq cannot be computed: the operating point has no Id_ref"
                 )
             self.Lq = (Phiq - Phiq_mag) / Iq
         else:
             self.Lq = None
+        return self.Lq
 
     def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the EEC that are not set:
-        resistance, skin effect factors, inductance, fluxlinkage and back emf
+        resistance, skin effect factors, inductance, fluxlinkage and back emf.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
@@ -360,7 +358,6 @@ class EEC_PMSM(EEC):
 
         # Check that OP and temperature are set
         assert self.OP is not None
-        assert self.Tsta is not None
 
         if self.type_skin_effect:
             # Update skin effect
@@ -386,16 +383,20 @@ class EEC_PMSM(EEC):
         if self.Lq is None:
             self.comp_Lq(machine=machine)
 
-    def comp_Phidq(self, *, machine: Machine) -> None:
-        """Compute and set the stator winding flux for the equivalent electrical circuit
+    def comp_Phidq(self, *, machine: Machine) -> tuple[float | None, float | None]:
+        """Compute and set the stator winding flux for the equivalent electrical circuit.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        Phid : float or None
+            Stator winding flux along d-axis [Wb], None without the currents of the operating point
+        Phiq : float or None
+            Stator winding flux along q-axis [Wb], None without the currents of the operating point
         """
         OP = self.OP
         if OP is None:
@@ -426,17 +427,22 @@ class EEC_PMSM(EEC):
 
         self.Phid = Phid
         self.Phiq = Phiq
+        return Phid, Phiq
 
-    def comp_Phidq_mag(self, *, machine: Machine) -> None:
-        """Compute and set the stator winding flux in open-circuit for the EEC
+    def comp_Phidq_mag(self, *, machine: Machine) -> tuple[float, float]:
+        """Compute and set the stator winding flux in open-circuit for the EEC.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        Phid_mag : float
+            Stator winding flux along d-axis in open-circuit [Wb]
+        Phiq_mag : float
+            Stator winding flux along q-axis in open-circuit [Wb]
         """
         OP = self.OP
         if OP is None:
@@ -449,24 +455,22 @@ class EEC_PMSM(EEC):
 
         Phi_dqh_mag_mean = self.comp_fluxlinkage(OP=OP_oc, machine=machine)[0]
 
-        self.Phid_mag = float(Phi_dqh_mag_mean[0])
-        self.Phiq_mag = float(Phi_dqh_mag_mean[1])
+        Phid_mag, Phiq_mag = float(Phi_dqh_mag_mean[0]), float(Phi_dqh_mag_mean[1])
+        self.Phid_mag, self.Phiq_mag = Phid_mag, Phiq_mag
+        return Phid_mag, Phiq_mag
 
     def comp_torque_sync_rel(
         self, *, machine: Machine
     ) -> tuple[float | np.ndarray, float | np.ndarray]:
-        """Calculate synchronous and reluctant torque
+        """Calculate synchronous and reluctant torque.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
-
         machine : Machine
             Machine of the equivalent circuit
 
         Returns
-        ------
+        -------
         Tem_sync : float or ndarray
             Synchronous torque [N.m]
         Tem_rel : float or ndarray
@@ -486,12 +490,13 @@ class EEC_PMSM(EEC):
         Phid = self.Phid
         Phiq = self.Phiq
 
-        if self.Phid_mag is None:
-            # Recalculate dqh flux due to permanent magnets
-            self.comp_Phidq_mag(machine=machine)
-
-        Phid_mag = self.Phid_mag
-        if Phid is None or Phiq is None or Phid_mag is None:
+        # Flux of the permanent magnets, computed if not set
+        Phid_mag = (
+            self.Phid_mag
+            if self.Phid_mag is not None
+            else self.comp_Phidq_mag(machine=machine)[0]
+        )
+        if Phid is None or Phiq is None:
             raise FieldMissingError(
                 f"{type(self).__name__}: Phid and Phiq are not computed: call comp_parameters first"
             )
@@ -503,7 +508,8 @@ class EEC_PMSM(EEC):
         return Tem_sync, Tem_rel
 
     def solve(self) -> dict:
-        """Compute the parameters dict for the equivalent electrical circuit
+        """Compute the parameters dict for the equivalent electrical circuit.
+
         cf "Advanced Electrical Drives, analysis, modeling, control"
         Rik de doncker, Duco W.J. Pulle, Andre Veltman, Springer edition::
 
@@ -516,11 +522,6 @@ class EEC_PMSM(EEC):
 
                      --->                               --->
                       Ud                                 Uq
-
-        Parameters
-        ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
 
         Returns
         -------
@@ -588,7 +589,9 @@ class EEC_PMSM(EEC):
             out_dict["Iq"] = OP.get_Id_Iq()["Iq"]
 
         else:
-            raise Exception("Cannot solve EEC if both voltage or current are not given")
+            raise FieldMissingError(
+                "Cannot solve EEC if both voltage or current are not given"
+            )
 
         return out_dict
 
@@ -602,15 +605,13 @@ class EEC_PMSM(EEC):
         rtol: float = 1e-6,
     ) -> dict:
         """Stator currents of the PWM voltage: the circuit solved in the dqh frame for each voltage harmonic, the
-        fundamental included (0 Hz in the dqh frame, with the voltage of the magnets)
+        fundamental included (0 Hz in the dqh frame, with the voltage of the magnets).
 
         The harmonics use the incremental inductances (``Ld_inc``, ``Lq_inc``, given by a look-up table on a grid;
         the secant ones without), the coupling terms the secant inductances.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         output: Output
             An Output object
         Us : DataND
@@ -774,10 +775,13 @@ class EEC_PMSM(EEC):
         )
 
         # Currents on the time axis of the simulation, with their spectrum
-        Is_dt = Is_df.get_data_along(
-            "time=axis_data",
-            "phase[]",
-            axis_data={"time": axes_dict["time"].get_values()},
+        Is_dt = cast(
+            "DataTime",  # Along time
+            Is_df.get_data_along(
+                "time=axis_data",
+                "phase[]",
+                axis_data={"time": axes_dict["time"].get_values()},
+            ),
         )
 
         return {
@@ -791,12 +795,10 @@ class EEC_PMSM(EEC):
     def update_from_ref(self, LUT_ref: LUTdq, *, machine: Machine) -> None:
         """Set the parameters of the EEC at its operating point from a look-up table, interpolated on its grid:
         flux linkages, secant and incremental inductances; the skin effect factors and the resistance (the one
-        given, else computed) do not come from the table
+        given, else computed) do not come from the table.
 
         Parameters
         ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
         LUT_ref : LUTdq
             a LUTdq object
         machine : Machine

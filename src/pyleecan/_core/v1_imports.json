@@ -398,9 +398,6 @@
 "pyleecan.Classes.MagFEMM": {
 "MagFEMM": "from pyleecan.magnetics import MagFEMM"
 },
-"pyleecan.Classes.MagLUT": {
-"MagLUT": "from pyleecan.magnetics import MagLUT"
-},
 "pyleecan.Classes.Magnet": {
 "Magnet": "from pyleecan.machine import Magnet"
 },
@@ -438,7 +435,7 @@
 "MeshVTK": "from pyleecan.mesh import MeshVTK"
 },
 "pyleecan.Classes.Mode": {
-"Mode": "from pyleecan.structural import Mode"
+"Mode": "from pyleecan.mechanics import Mode"
 },
 "pyleecan.Classes.ModelBH": {
 "ModelBH": "from pyleecan.material import ModelBH"
@@ -564,7 +561,7 @@
 "OutPost": "from pyleecan.output import OutPost"
 },
 "pyleecan.Classes.OutStruct": {
-"OutStruct": "from pyleecan.output import OutStruct"
+"OutStruct": "from pyleecan.output import OutMech"
 },
 "pyleecan.Classes.Output": {
 "Output": "from pyleecan.output import Output"
@@ -801,10 +798,10 @@
 "SolverInputFile": "from pyleecan.interfaces.elmer import SolverInputFile"
 },
 "pyleecan.Classes.StructElmer": {
-"StructElmer": "from pyleecan.structural import StructElmer"
+"StructElmer": "from pyleecan.mechanics import StressElmer"
 },
 "pyleecan.Classes.Structural": {
-"Structural": "from pyleecan.structural import Structural"
+"Structural": "from pyleecan.mechanics import Stress"
 },
 "pyleecan.Classes.SurfLine": {
 "SurfLine": "from pyleecan.geometry import SurfLine"
@@ -3570,7 +3567,7 @@
 },
 "pyleecan.Methods.Simulation.StructElmer": {
 "ElmerProcessError": "removed, RuntimeError",
-"StructElmer_BP_dict": "removed, use StructElmer._get_BP_dict()",
+"StructElmer_BP_dict": "removed, use StressElmer._get_BP_dict()",
 "StructElmer_BP_list": "removed, constant of the v1 methods"
 },
 "pyleecan.Methods.Simulation.StructElmer.gen_case": {
@@ -4323,14 +4320,14 @@
 "pyleecan.loggers": {
 "DEFAULT_LOG_NAME": "from pyleecan._core.config.loggers import DEFAULT_LOG_NAME",
 "GUI_LOG_NAME": "from pyleecan._core.config.loggers import GUI_LOG_NAME",
-"SUB_LOG_LIST": "from pyleecan._core.config.loggers import SUB_LOG_LIST",
+"SUB_LOG_LIST": "removed, the loggers of the modules need no setup: they use the handlers of their parent",
 "CONSOLE_LEVEL": "from pyleecan._core.config.loggers import CONSOLE_LEVEL",
 "CONSOLE_FORMAT": "from pyleecan._core.config.loggers import CONSOLE_FORMAT",
 "CONSOLE_DATE_FORMAT": "from pyleecan._core.config.loggers import CONSOLE_DATE_FORMAT",
 "FILE_LEVEL": "from pyleecan._core.config.loggers import FILE_LEVEL",
 "FILE_FORMAT": "from pyleecan._core.config.loggers import FILE_FORMAT",
 "FILE_DATE_FORMAT": "from pyleecan._core.config.loggers import FILE_DATE_FORMAT",
-"gen_logger_config_dict": "from pyleecan._core.config.loggers import gen_logger_config_dict",
+"gen_logger_config_dict": "removed, pyleecan no longer uses dictConfig (it closed the handlers of the application): set_logger(name, log_path) sets up a logger",
 "init_default_log": "from pyleecan._core.config.loggers import init_default_log"
 },
 "pyleecan.run_GUI": {

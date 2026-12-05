@@ -1,13 +1,12 @@
-# -*- coding: utf-8 -*-
-from pyleecan.geometry.polar_arc import PolarArc
-from pyleecan.geometry.arc1 import Arc1
-from pyleecan.geometry.segment import Segment
-from numpy import pi
-from mock import MagicMock
-from pyleecan.definitions import config_dict
-from pyleecan._core.errors import AnglePolarArcError
+from unittest.mock import MagicMock
 
 import pytest
+from numpy import pi
+
+from pyleecan._core.errors import AnglePolarArcError
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.polar_arc import PolarArc
+from pyleecan.geometry.segment import Segment
 
 # Dictionary to test rotate
 rotate_test = list()
@@ -30,12 +29,12 @@ translate_test.append(
 )
 
 
-class Test_PolarArc_meth(object):
-    """Unittest for PolarArc methods"""
+class Test_PolarArc_meth:
+    """Unittest for PolarArc methods."""
 
     @pytest.mark.parametrize("test_dict", rotate_test)
     def test_rotate(self, test_dict):
-        """Check that you can rotate the polararc"""
+        """Check that you can rotate the polararc."""
         surface = PolarArc(
             label="test",
             point_ref=test_dict["ref"],
@@ -50,7 +49,7 @@ class Test_PolarArc_meth(object):
 
     @pytest.mark.parametrize("test_dict", translate_test)
     def test_translate(self, test_dict):
-        """Check that you can translate the polararc"""
+        """Check that you can translate the polararc."""
         surface = PolarArc(
             label="test",
             point_ref=test_dict["ref"],
@@ -64,7 +63,7 @@ class Test_PolarArc_meth(object):
         assert round(abs(abs(surface.height - test_dict["H"]) - 0), 7) == 0
 
     def test_get_lines(self):
-        """Check that you get the correct lines to drow the polar arc"""
+        """Check that you get the correct lines to drow the polar arc."""
         surface = PolarArc(label="test", point_ref=0, angle=pi / 4, height=2)
         lines = surface.get_lines()
         cpt_Arc1 = 0
@@ -79,7 +78,7 @@ class Test_PolarArc_meth(object):
         assert cpt_Segment == 2
 
     def test_comp_length(self, monkeypatch):
-        """Check that you can compute the length of the polar arc"""
+        """Check that you can compute the length of the polar arc."""
         surface = PolarArc(label="test", point_ref=1, angle=pi / 4, height=2)
         lines = [Segment(begin=0, end=1)]
         monkeypatch.setattr(PolarArc, "get_lines", MagicMock(return_value=lines))
@@ -88,14 +87,14 @@ class Test_PolarArc_meth(object):
         assert round(abs(abs(length - expected) - 0), 7) == 0
 
     def test_get_patches(self):
-        """Check that you get the correct color to draw the Polygon"""
+        """Check that you get the correct color to draw the Polygon."""
         surface = PolarArc(label="test", point_ref=1000, angle=pi / 4, height=2)
         result = surface.get_patches(is_edge_only=True)
         assert result[0].get_facecolor() == (0.0, 0.0, 0.0, 0.0)
         assert result[0].get_edgecolor() == (1.0, 0.0, 0.0, 1.0)
 
     def test_check(self):
-        """Check that you get the correct error on check"""
+        """Check that you get the correct error on check."""
         surface = PolarArc(
             label="test",
             point_ref=0.3j,
@@ -103,5 +102,5 @@ class Test_PolarArc_meth(object):
             height=5,
         )
 
-        with pytest.raises(AnglePolarArcError) as context:
+        with pytest.raises(AnglePolarArcError):
             surface.check()

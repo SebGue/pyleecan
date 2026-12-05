@@ -1,14 +1,14 @@
-from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
-from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
 
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan._core.incomplete import incomplete_object
+from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
 from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_w11 import SlotW11
 
 
-class TestRuleSimple(object):
+class TestRuleSimple:
     @staticmethod
     def setup_class(cls):
         # other_dict of Motror-CAD converter
@@ -21,14 +21,14 @@ class TestRuleSimple(object):
         }
 
     def test_identity(self):
-        """test rule simple"""
+        """Test rule simple."""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
         machine.stator.slot = incomplete_object(SlotW11)
 
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_Opening"],
-            P_obj_path=f"machine.stator.slot.W0",
+            P_obj_path="machine.stator.slot.W0",
             unit_type="m",
             scaling_to_P=1,
         )
@@ -41,13 +41,13 @@ class TestRuleSimple(object):
         assert abs(machine.stator.slot.W0) == pytest.approx(expected_value), msg
 
     def test_scaling(self):
-        """test rule simple"""
+        """Test rule simple."""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
         machine.stator.slot = incomplete_object(SlotW11)
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_tooth"],
-            P_obj_path=f"machine.stator.slot.W2",
+            P_obj_path="machine.stator.slot.W2",
             unit_type="m",
             scaling_to_P=0.5,
         )
@@ -60,13 +60,13 @@ class TestRuleSimple(object):
         assert abs(machine.stator.slot.W2) == pytest.approx(expected_value), msg
 
     def test_scaling_unit(self):
-        """test rule simple"""
+        """Test rule simple."""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
         machine.stator.slot = incomplete_object(SlotW11)
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_Depth"],
-            P_obj_path=f"machine.stator.slot.W1",
+            P_obj_path="machine.stator.slot.W1",
             unit_type="deg",
             scaling_to_P=0.5,
         )

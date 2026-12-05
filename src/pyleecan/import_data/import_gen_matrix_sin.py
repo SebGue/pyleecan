@@ -14,7 +14,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenMatrixSin(ImportMatrix):
-    """To generate a Sinus matrix
+    """To generate a Sinus matrix.
 
     Attributes
     ----------
@@ -23,15 +23,9 @@ class ImportGenMatrixSin(ImportMatrix):
     """
 
     sin_list: list[ImportGenVectSin] = Field(default_factory=list)
-    """List of sinus vector to generate the matrix lines"""
 
     def get_data(self) -> np.ndarray:
-        """Generate the sinus matrix
-
-        Parameters
-        ----------
-        self : ImportGenMatrixSin
-            An ImportGenMatrixSin object
+        """Generate the sinus matrix.
 
         Returns
         -------
@@ -74,12 +68,10 @@ class ImportGenMatrixSin(ImportMatrix):
         return self.edit_matrix(matrix)
 
     def init_vector(self, f: list, A: list, Phi: list, N: int, Tf: float) -> None:
-        """Create the sin_list according to the input list
+        """Create the sin_list according to the input list.
 
         Parameters
         ----------
-        self : ImportGenMatrixSin
-            An ImportGenMatrixSin object
         f: list
             list of frequency for the sinus
         A: list

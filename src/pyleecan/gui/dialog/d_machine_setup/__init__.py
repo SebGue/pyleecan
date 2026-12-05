@@ -1,6 +1,31 @@
+"""Machine setup dialog (``DMachineSetup``): its steps, by machine type, and their pages."""
+
 from typing import Any
 
-from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
+    SMachineDimension,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
+    SMachineType,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
+    empty_hole,
+    empty_magnet,
+)
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import (
+    PHoleM50,
+)
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import SMSlot
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan.gui.utils.draft import empty_all
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_mag import LamSlotMag
@@ -15,27 +40,10 @@ from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_syrm import MachineSyRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
-from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
-from pyleecan.gui.utils.draft import empty_all
-from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
-from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
-from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
-    empty_hole,
-    empty_magnet,
-)
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import SMSlot
-from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
-from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
-from pyleecan.gui.resources import pixmap_dict
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.slot.slot_m10 import SlotM10
 
 # Steps needed to setup a LamSlotWind
 LSW_step = [SWSlot, SLamShape, SWinding, SWindCond]

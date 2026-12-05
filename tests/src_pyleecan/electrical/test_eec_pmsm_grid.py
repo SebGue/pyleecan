@@ -1,5 +1,6 @@
 """EEC_PMSM.update_from_ref: the parameters of the equivalent circuit interpolated in a LUTdq reduced to its grid
-(ElecLUTdq; a linear machine: exact values), the resistance given or computed"""
+(ElecLUTdq; a linear machine: exact values), the resistance given or computed.
+"""
 
 import numpy as np
 import pytest
@@ -14,7 +15,7 @@ LD, LQ, PHIM = 1e-3, 2e-3, 0.1
 
 
 def linear_grid():
-    """Grid of a linear machine, with a saturation along q (incremental and secant inductances differ)"""
+    """Grid of a linear machine, with a saturation along q (incremental and secant inductances differ)."""
     Id, Iq = np.array([-100.0, 0.0]), np.array([0.0, 100.0, 200.0])
     phiq = LQ * Iq - 2e-6 * Iq**2
     return LUTdq(
@@ -31,7 +32,7 @@ def linear_grid():
 
 
 def run(eec):
-    """Equivalent circuit of the output of ElecLUTdq at Id = -50 A, Iq = 150 A"""
+    """Equivalent circuit of the output of ElecLUTdq at Id = -50 A, Iq = 150 A."""
     simu = Simu1(name="grid", machine=load_machine("Toyota_Prius"))
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=-50, Iq_ref=150), Nt_tot=4, Na_tot=64
@@ -43,7 +44,7 @@ def run(eec):
 
 @pytest.mark.parametrize("type_skin_effect", [0, 1])
 def test_update_from_ref(type_skin_effect):
-    """Flux linkages and inductances of the operating point, interpolated; resistance of the winding"""
+    """Flux linkages and inductances of the operating point, interpolated; resistance of the winding."""
     eec = run(EEC_PMSM(type_skin_effect=type_skin_effect))
     assert eec.Phid_mag == PHIM and eec.Phiq_mag == 0
     assert eec.Phid == pytest.approx(PHIM - 50 * LD)
@@ -56,7 +57,7 @@ def test_update_from_ref(type_skin_effect):
 
 
 def test_resistance():
-    """The resistance is not in the table: the one given, else the one of the winding"""
+    """The resistance is not in the table: the one given, else the one of the winding."""
     machine = load_machine("Toyota_Prius")
     expected = EEC_PMSM(Tsta=20, type_skin_effect=0)
     expected.comp_R1(machine=machine)

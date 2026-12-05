@@ -1,10 +1,10 @@
-from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
 
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.slot.slot_w11 import SlotW11
 
 rotor_bar_test = list()
@@ -27,10 +27,10 @@ rotor_bar_test.append(
 )
 
 
-class TestComplexRuleRotorBar(object):
+class TestComplexRuleRotorBar:
     @pytest.mark.parametrize("test_dict", rotor_bar_test)
     def test_rotor_bar(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # Construct the machine in which the slot will be set
         machine = MachineSCIM()

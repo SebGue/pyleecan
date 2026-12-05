@@ -1,26 +1,25 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from random import uniform
-from numpy import pi
 
-import pytest
+from numpy import pi
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from pyleecan.material.material import Material
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
-from tests.src_pyleecan.gui import gui_option, incomplete  # Set unit as [m]
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.slot.slot_w13 import SlotW13
+
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot13.pw_slot13 import PWSlot13
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.material.material import Material
+from pyleecan.slot.slot_w13 import SlotW13
+from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 
 
-class TestPWSlot13(object):
-    """Test that the widget PWSlot13 behave like it should"""
+class TestPWSlot13:
+    """Test that the widget PWSlot13 behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPWSlot13")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -29,11 +28,11 @@ class TestPWSlot13(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         self.material_dict = {LIB_KEY: list(), MACH_KEY: list()}
         self.mat1 = Material(name="Mat1")
@@ -62,7 +61,7 @@ class TestPWSlot13(object):
         self.widget = PWSlot13(self.test_obj, self.material_dict)
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_H0.value() == 0.10
         assert self.widget.lf_H1.value() == 0.11
@@ -100,7 +99,7 @@ class TestPWSlot13(object):
         assert self.widget.c_H1_unit.currentIndex() == 1
 
     def test_set_H0(self):
-        """Check that the Widget allow to update H0"""
+        """Check that the Widget allow to update H0."""
         self.widget.lf_H0.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.lf_H0, str(value))
@@ -109,7 +108,7 @@ class TestPWSlot13(object):
         assert self.widget.slot.H0 == value
 
     def test_set_H1(self):
-        """Check that the Widget allow to update H1"""
+        """Check that the Widget allow to update H1."""
         self.widget.lf_H1.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.lf_H1, str(value))
@@ -126,7 +125,7 @@ class TestPWSlot13(object):
         assert self.widget.slot.H1 == value / 180 * pi
 
     def test_set_H2(self):
-        """Check that the Widget allow to update H2"""
+        """Check that the Widget allow to update H2."""
         self.widget.lf_H2.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.lf_H2, str(value))
@@ -135,7 +134,7 @@ class TestPWSlot13(object):
         assert self.widget.slot.H2 == value
 
     def test_set_W0(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         self.widget.lf_W0.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.lf_W0, str(value))
@@ -144,7 +143,7 @@ class TestPWSlot13(object):
         assert self.widget.slot.W0 == value
 
     def test_set_W1(self):
-        """Check that the Widget allow to update W1"""
+        """Check that the Widget allow to update W1."""
         self.widget.lf_W1.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.lf_W1, str(value))
@@ -153,7 +152,7 @@ class TestPWSlot13(object):
         assert self.widget.slot.W1 == value
 
     def test_set_W2(self):
-        """Check that the Widget allow to update W2"""
+        """Check that the Widget allow to update W2."""
         self.widget.lf_W2.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.lf_W2, str(value))
@@ -162,7 +161,7 @@ class TestPWSlot13(object):
         assert self.widget.slot.W2 == value
 
     def test_set_W3(self):
-        """Check that the Widget allow to update W3"""
+        """Check that the Widget allow to update W3."""
         self.widget.lf_W3.clear()  # Clear the field before writing
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.lf_W3, str(value))
@@ -171,7 +170,7 @@ class TestPWSlot13(object):
         assert self.widget.slot.W3 == value
 
     def test_set_H1_is_rad(self):
-        """Check that the Widget allow to update H1_is_rad"""
+        """Check that the Widget allow to update H1_is_rad."""
         self.widget.apply_draft()
         assert not self.test_obj.slot.H1_is_rad
 
@@ -181,7 +180,7 @@ class TestPWSlot13(object):
         assert self.test_obj.slot.H1_is_rad
 
     def test_output_txt(self):
-        """Check that the Output text is computed and correct"""
+        """Check that the Output text is computed and correct."""
         self.test_obj.slot = SlotW13(
             H0=0.005,
             H1=0.01,
@@ -196,7 +195,7 @@ class TestPWSlot13(object):
         assert self.widget.w_out.out_slot_height.text() == "Slot height: 0.03502 [m]"
 
     def test_check(self):
-        """Check that the check is working correctly"""
+        """Check that the check is working correctly."""
         self.test_obj = LamSlotWind(Rint=0.1, Rext=0.2)
         self.test_obj.slot = incomplete(SlotW13,
             H0=None, H1=0.11, H2=0.12, W0=0.13, W1=0.14, W2=0.15, W3=0.6
@@ -236,7 +235,7 @@ class TestPWSlot13(object):
         )
 
     def test_set_wedge(self):
-        """Check that the GUI enables to edit the wedges"""
+        """Check that the GUI enables to edit the wedges."""
         self.widget.apply_draft()
         assert self.test_obj.slot.wedge_mat is None
         assert not self.widget.g_wedge.isChecked()

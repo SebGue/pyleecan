@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_animation, mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import (
     KeyInputError,
@@ -21,6 +20,8 @@ from pyleecan._core.errors import (
     MC_StatorDontFit,
     MC_StatorNotStator,
 )
+from pyleecan._core.lazy_modules import mpl_animation, mpl_patches, plt
+from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.machine.frame import Frame
@@ -42,7 +43,12 @@ from pyleecan.machine.utils.labels import (
 )
 from pyleecan.material.material import Material
 from pyleecan.output.out_geo import OutGeo
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -53,7 +59,7 @@ if TYPE_CHECKING:
 
 
 class Machine(PyleecanModel):
-    """Abstract class for machines
+    """Abstract class for machines.
 
     Attributes
     ----------
@@ -75,17 +81,11 @@ class Machine(PyleecanModel):
     """Face color with transparency (RGBA) of the patches of the legend"""
 
     frame: Frame | None = Field(default_factory=lambda: Frame())
-    """Machine's Frame"""
     shaft: Shaft | None = Field(default_factory=lambda: Shaft())
-    """Machine's Shaft"""
     name: str = "default_machine"
-    """Name of the machine"""
     desc: str = ""
-    """Machine description"""
     type_machine: int = 1
-    """Integer to store the machine type (for the GUI, should be replaced by a test of the object type)"""
     logger_name: str = "Pyleecan.Machine"
-    """Name of the logger to use"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -109,12 +109,10 @@ class Machine(PyleecanModel):
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0
     ) -> list:
-        """Build the geometry of the machine
+        """Build the geometry of the machine.
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         alpha : float
@@ -172,18 +170,14 @@ class Machine(PyleecanModel):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Machine object is correct
-
-        Parameters
-        ----------
-        self :
-            A Machine object
+        """Check that the Machine object is correct.
 
         Returns
         -------
         None
 
         Raises
+        ------
         _______
         MC_AbstractError
             Machine is an abstract class
@@ -246,12 +240,7 @@ class Machine(PyleecanModel):
         self.stator.check()
 
     def comp_angle_rotor_initial(self) -> float:
-        """Set rotor initial angle as 0
-
-        Parameters
-        ----------
-        self : Machine
-            A: Machine object
+        """Set rotor initial angle as 0.
 
         Returns
         -------
@@ -262,12 +251,7 @@ class Machine(PyleecanModel):
         return 0
 
     def comp_desc_dict(self) -> list:
-        """Compute a dictionary with the main parameters/output of the machine
-
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
+        """Compute a dictionary with the main parameters/output of the machine.
 
         Returns
         -------
@@ -355,7 +339,10 @@ class Machine(PyleecanModel):
         # Stator winding resistance
         try:
             Rwind = self.stator.comp_resistance_wind()
-        except Exception:
+        except Exception:  # noqa: BLE001 (summary without the winding resistance)
+            get_logger(self).debug(
+                "Summary without the winding resistance", exc_info=True
+            )
             Rwind = None
         desc_dict.append(
             dict(
@@ -375,7 +362,8 @@ class Machine(PyleecanModel):
         try:
             M_dict = self.comp_masses()
             Mmach = M_dict["All"]
-        except Exception:
+        except Exception:  # noqa: BLE001 (summary without the masses)
+            get_logger(self).debug("Summary without the masses", exc_info=True)
             M_dict = None
             Mmach = None
         desc_dict.append(
@@ -507,12 +495,7 @@ class Machine(PyleecanModel):
         return desc_dict
 
     def comp_length_airgap_active(self) -> float:
-        """Compute the airgap active length
-
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
+        """Compute the airgap active length.
 
         Returns
         -------
@@ -529,12 +512,7 @@ class Machine(PyleecanModel):
         - Mfra : Mass of the Frame [kg]
         - Msha : Mass of the Shaft [kg]
         - Mrot : Mass dictionary of the rotor masses
-        - Msta : Mass dictionary of the stator masses
-
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
+        - Msta : Mass dictionary of the stator masses.
 
         Returns
         -------
@@ -566,12 +544,7 @@ class Machine(PyleecanModel):
         return M_dict
 
     def comp_output_geo(self) -> OutGeo:
-        """Compute the main geometry output
-
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
+        """Compute the main geometry output.
 
         Returns
         -------
@@ -592,12 +565,7 @@ class Machine(PyleecanModel):
         return output
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the (anti)-periodicities of the machine in space domain
-
-        Parameters
-        ----------
-        self : Machine
-            A Machine object
+        """Compute the (anti)-periodicities of the machine in space domain.
 
         Returns
         -------
@@ -629,12 +597,10 @@ class Machine(PyleecanModel):
         return pera, is_apera
 
     def comp_periodicity_time(self, slip: float = 0) -> tuple[int, bool, int, bool]:
-        """Compute the (anti)-periodicities of the machine in time domain
+        """Compute the (anti)-periodicities of the machine in time domain.
 
         Parameters
         ----------
-        self : Machine
-            A Machine object
         slip: float
             Rotor asynchronous slip
 
@@ -675,12 +641,7 @@ class Machine(PyleecanModel):
         return pert_S, is_apert_S, pert_R, is_apert_R
 
     def comp_Rgap_mec(self) -> float:
-        """Returns the radius of the center of the mecanical airgap
-
-        Parameters
-        ----------
-        self : Machine
-            Machine object
+        """Returns the radius of the center of the mecanical airgap.
 
         Returns
         -------
@@ -693,12 +654,8 @@ class Machine(PyleecanModel):
         return (stator.comp_radius_mec() + rotor.comp_radius_mec()) / 2
 
     def comp_width_airgap_mag(self) -> float:
-        """Compute the magnetic airgap (distance beetween the two Lamination)
+        """Compute the magnetic airgap (distance beetween the two Lamination).
 
-        Parameters
-        ----------
-        self: Machine
-            A Machine object
         Returns
         -------
         mag_gap: float
@@ -712,12 +669,8 @@ class Machine(PyleecanModel):
             return self.rotor.Rint - self.stator.Rext
 
     def comp_width_airgap_mec(self) -> float:
-        """Compute the mechanical airgap (mag_airgap - magnet or ring)
+        """Compute the mechanical airgap (mag_airgap - magnet or ring).
 
-        Parameters
-        ----------
-        self: Machine
-            Machine object
         Returns
         -------
         mec_gap: float
@@ -734,7 +687,7 @@ class Machine(PyleecanModel):
     def get_color_legend_from_surface(
         surf: Surface, is_lam_only: bool = False
     ) -> tuple[str | None, str | None]:
-        """Return the color and legend to use for plot the surface
+        """Return the color and legend to use for plot the surface.
 
         Parameters
         ----------
@@ -794,7 +747,7 @@ class Machine(PyleecanModel):
             return BAR_COLOR, f"{label_dict['lam_type']} Bar"
 
         else:
-            raise Exception(f"Unknown label for plot {surf.label}")
+            raise ValueError(f"Unknown label for plot {surf.label}")
 
     def get_lam_by_label(self, label: str) -> Lamination:
         """Returns the lamination by its labels. Accepted labels are 'Stator-X' and
@@ -804,8 +757,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         label : string
             label of the lamination to return
 
@@ -839,8 +790,8 @@ class Machine(PyleecanModel):
         # get the requested lamination index
         try:
             index = self.get_lam_list_label().index(label)
-        except:
-            raise LabelInputError(err_msg)
+        except Exception as error:
+            raise LabelInputError(err_msg) from error
 
         # return requested lamination
         return self.get_lam_list(is_int_to_ext=True, key=None)[index]
@@ -853,9 +804,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-        self : Machine
-            Machine object
-
         label : str
             Label of the lamination
 
@@ -880,12 +828,10 @@ class Machine(PyleecanModel):
     def get_lam_list(
         self, is_int_to_ext: bool | None = True, key: str | None = None
     ) -> list:
-        """Returns the ordered list of lamination of the machine
+        """Returns the ordered list of lamination of the machine.
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         is_int_to_ext : bool
             true to order the list from the inner lamination to the extrenal one
         key : string
@@ -927,12 +873,7 @@ class Machine(PyleecanModel):
 
     def get_lam_list_label(self) -> list:
         """Returns the ordered (from internal to external) list of lamination labels
-        corresponding to machine.get_lam_list(is_int_to_ext=True, key=None)
-
-        Parameters
-        ----------
-        self : Machine
-            Machine object
+        corresponding to machine.get_lam_list(is_int_to_ext=True, key=None).
 
         Returns
         -------
@@ -958,7 +899,7 @@ class Machine(PyleecanModel):
     @staticmethod
     def get_material(obj, path="self") -> dict:
         """
-        Get the dict of materials contained in a pyleecan object
+        Get the dict of materials contained in a pyleecan object.
 
         Parameters
         ----------
@@ -991,12 +932,10 @@ class Machine(PyleecanModel):
 
     def get_material_dict(self, path: str = "self", is_unique: bool = False) -> dict:
         """
-        Get the dict of materials contained in a Machine
+        Get the dict of materials contained in a Machine.
 
         Parameters
         ----------
-        self : Machine
-            A Machine object
         path : str
             prefix to use for material object path
         is_unique : bool
@@ -1021,12 +960,7 @@ class Machine(PyleecanModel):
             return mach_mat_dict
 
     def get_polar_eq(self) -> Machine:
-        """Returns a polar equivalent of the machine
-
-        Parameters
-        ----------
-        self : Machine
-            Machine object
+        """Returns a polar equivalent of the machine.
 
         Returns
         -------
@@ -1043,12 +977,7 @@ class Machine(PyleecanModel):
         return polar_eq
 
     def get_pole_pair_number(self) -> int:
-        """Returns the number of pole pairs of the machine
-
-        Parameters
-        ----------
-        self : Machine
-            Machine object
+        """Returns the number of pole pairs of the machine.
 
         Returns
         -------
@@ -1065,10 +994,10 @@ class Machine(PyleecanModel):
         lab_0 = lam_0.get_label(is_add_id=is_add_id, machine=self)
 
         # Get pole pair number for all laminations
-        for i, lam in enumerate(lam_list):
+        for lam in lam_list:
             # Check that the pole pair number of lam is the same as the previous one
             if lam.get_pole_pair_number() != p:
-                raise Exception(
+                raise ValueError(
                     "ERROR, "
                     + lam.get_label(is_add_id=is_add_id, machine=self)
                     + " has a different pole pair number than "
@@ -1099,12 +1028,10 @@ class Machine(PyleecanModel):
         *,
         COMP_EDGE_COLOR="r--",
     ) -> tuple[Figure, Axes]:
-        """Plot the Machine in a matplotlib fig
+        """Plot the Machine in a matplotlib fig.
 
         Parameters
         ----------
-        self : Machine
-            A Machine object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -1255,7 +1182,7 @@ class Machine(PyleecanModel):
         ax.set_title(fig_title)
 
         # Axis Setup
-        ax.axis("equal")
+        ax.set_aspect("equal", adjustable="box")
 
         # The Lamination is centered in the figure
         Lim = (Rext + Wfra) * 1.5  # Axes limit for plot
@@ -1276,7 +1203,7 @@ class Machine(PyleecanModel):
         # Clean figure
         if is_clean_plot:
             ax.set_axis_off()
-            ax.axis("equal")
+            ax.set_aspect("equal", adjustable="box")
             remove_legend(ax)
             ax.set_title("")
 
@@ -1285,7 +1212,7 @@ class Machine(PyleecanModel):
             plt.close(fig=fig)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         if win_title:
             manager = plt.get_current_fig_manager()
@@ -1295,14 +1222,12 @@ class Machine(PyleecanModel):
 
     def plot_anim_rotor(
         self, Nframe: int, Tanim: float, Nrot: float = 1, is_loop: bool = True
-    ) -> None:
+    ) -> mpl_animation.FuncAnimation:
         """Plot the machine with an animation of the rotor
-        (Internal Rotor for now ?)
+        (Internal Rotor for now ?).
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         Nframe: int
             Number of frame for the animation
         Tanim : float
@@ -1311,6 +1236,11 @@ class Machine(PyleecanModel):
             Number of rotation
         is_loop : bool
             True to activate the loop animation
+
+        Returns
+        -------
+        anim : FuncAnimation
+            Animation (kept by the caller: an animation without reference stops)
         """
 
         # Display
@@ -1320,7 +1250,7 @@ class Machine(PyleecanModel):
         axes.set_title("Machine")
 
         # Axis Setup
-        axes.axis("equal")
+        axes.set_aspect("equal", adjustable="box")
 
         # The Lamination is centered in the figure
         Lim = (self.stator.Rext) * 1.5  # Axes limit for plot
@@ -1342,14 +1272,14 @@ class Machine(PyleecanModel):
         axes.set_ylim(-Lim, Lim)
 
         def init():
-            """Rotor of the first image"""
+            """Rotor of the first image."""
             return all_patches
 
         def update_rotor(ii):
-            """Rotate and update the rotor patches"""
-            for surf, patches in zip(Rsurf, rotor_patches):
+            """Rotate and update the rotor patches."""
+            for surf, patches in zip(Rsurf, rotor_patches, strict=True):
                 surf.rotate(Dalpha)
-                for patch, rotor_patch in zip(surf.get_patches(), patches):
+                for patch, rotor_patch in zip(surf.get_patches(), patches, strict=True):
                     if isinstance(patch, mpl_patches.Polygon):
                         rotor_patch.set_xy(patch.get_xy())
             return all_patches
@@ -1365,14 +1295,13 @@ class Machine(PyleecanModel):
             repeat=is_loop,
         )
         plt.show()
+        return anim
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pole pairs of the machine
+        """Set the number of pole pairs of the machine.
 
         Parameters
         ----------
-        self : Machine
-            Machine object
         p: int
             Pole pair number of the machine
         """
@@ -1383,9 +1312,9 @@ class Machine(PyleecanModel):
             try:
                 lam.set_pole_pair_number(p)
             except Exception as e:
-                raise Exception(
+                raise ValueError(
                     "Cannot enforce pole pair number to lamination "
                     + lam.get_label(machine=self)
                     + ":\n"
                     + str(e)
-                )
+                ) from e

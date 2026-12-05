@@ -7,10 +7,10 @@ from pyleecan.gui import gui_option
 
 
 class WBoreOut(QGroupBox):
-    """Setup of QGroupBox for output for Bore shape"""
+    """Setup of QGroupBox for output for Bore shape."""
 
     def __init__(self, parent=None):
-        """Initialize the widget"""
+        """Initialize the widget."""
 
         QGroupBox.__init__(self, parent)
         # Set main widget
@@ -29,13 +29,7 @@ class WBoreOut(QGroupBox):
         self.main_layout.addWidget(self.out_surface)
 
     def comp_output(self):
-        """Update the Output with the computed values
-
-        Parameters
-        ----------
-        self : WBoreOut
-            A WBoreOut object
-        """
+        """Update the Output with the computed values."""
 
         # Page of the bore: the first parent with a lamination
         parent: Any = self.parent()

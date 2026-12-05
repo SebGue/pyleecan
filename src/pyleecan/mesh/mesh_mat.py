@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import os
 from itertools import repeat
-from typing import Dict, List, Literal, Optional, Tuple, Union, Any
+from typing import Any, Literal
 
 import numpy as np
 from pydantic import Field
@@ -23,7 +23,7 @@ from pyleecan.mesh.ref_triangle6 import RefTriangle6
 
 
 class MeshMat(Mesh):
-    """Gather the mesh storage format
+    """Gather the mesh storage format.
 
     Attributes
     ----------
@@ -40,71 +40,19 @@ class MeshMat(Mesh):
     """
 
     element_dict: dict[str, ElementMat] = Field(default_factory=dict)
-    """Storing connectivity"""
     node: NodeMat = Field(default_factory=lambda: NodeMat())
-    """Storing nodes"""
     sym: int = 1
-    """Spatial symmetry factor"""
     is_antiper_a: bool = False
-    """True if there is a spatial antiperiod"""
 
     is_renum: bool = Field(default=False, alias="_is_renum")
-    """True if renumering the nodes and elements is useful when renum method is called (saving calculation time)"""
-
-    @staticmethod
-    def _check_element_name(
-        element_mat_dict: Dict[str, ElementMat], element_name: Union[List[str], str]
-    ) -> List[str]:
-        """Check if the element names provided are in the element dictionnary
-
-        Parameters
-        ----------
-        element_mat_dict : Dict[str, ElementMat]
-            Dict of elements
-        element_name : Union[List[str], str]
-            name of elements
-
-        Returns
-        -------
-        List[str]
-            Name of elements processed
-
-        Raises
-        ------
-        ValueError
-            A provided name is not in the dictionnary
-        """
-        if isinstance(element_name, str):
-            element_name = [element_name]
-        elif len(element_name) == 0:
-            return list(element_mat_dict.keys())
-
-        all_element_names = element_mat_dict.keys()
-        for elem_name in element_name:
-            if elem_name not in all_element_names:
-                raise ValueError(
-                    f'Wrong element_name value, "{elem_name}" not in {list(all_element_names)}'
-                )
-        return element_name
-
-    @property
-    def _is_renum(self):
-        """Legacy name of is_renum"""
-        return self.is_renum
-
-    @_is_renum.setter
-    def _is_renum(self, value):
-        self.is_renum = value
 
     def add_element(
         self, node_indices: np.typing.ArrayLike, element_type: str
-    ) -> Union[int, None]:
+    ) -> int | None:
         """Add a new element defined by node indices and element type.
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         node_indices : ndarray or list of int
             a ndarray of nodes indices (length must match element.nb_node_per_element)
         element_type : str
@@ -129,25 +77,13 @@ class MeshMat(Mesh):
             return None
 
     def clear_element(self):
-        """Remove non-used elements based on node indices.
-
-        Parameters
-        ----------
-        self : MeshMat
-            an Mesh object
-        """
+        """Remove non-used elements based on node indices."""
 
         # TODO
         raise NotImplementedError("The clear_element method is not yet implemented")
 
     def clear_node(self) -> None:
-        """Remove non-used nodes based on elements connectivity.
-
-        Parameters
-        ----------
-        self : MeshMat
-            an Mesh object
-        """
+        """Remove non-used nodes based on elements connectivity."""
 
         coord_init = self.get_node_coordinate()
         node_indice_init = self.get_node_indice()
@@ -180,14 +116,12 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         meshtype : str
             a type of Mesh object: MeshVTK or MeshMat
         scale : float
             scale factor
 
-            Returns
+        Returns
         -------
         Mesh
             a Mesh object
@@ -254,12 +188,10 @@ class MeshMat(Mesh):
         return mesh_vtk
 
     def find_element(self, points: np.ndarray, normal_t=None) -> tuple[list, list]:
-        """Return the elements containing the target point(s)
+        """Return the elements containing the target point(s).
 
         Parameters
         ----------
-        self : MeshMat
-            an MeshMat object
         points : ndarray
             2D array containing the coordinates of the target point(s)
         normal_t : ndarray, optional
@@ -368,15 +300,13 @@ class MeshMat(Mesh):
 
     def get_element(
         self,
-        element_indices: Optional[Union[int, List[int]]] = None,
-        element_name: Union[List[str], str] = [],
-    ) -> Tuple[Dict[str, Any], int, Dict[str, Any]]:
-        """Return the connectivity for one selected element
+        element_indices: int | list[int] | None = None,
+        element_name: list[str] | str | None = None,
+    ) -> tuple[dict[str, Any], int, dict[str, Any]]:
+        """Return the connectivity for one selected element.
 
         Parameters
         ----------
-        self : MeshMat
-            an MeshMat object
         element_indices: list
             list of element index. If None, return all.
         element_name : list
@@ -392,6 +322,8 @@ class MeshMat(Mesh):
             Dict of the element element_indices for each ElementMat
         """
 
+        if element_name is None:
+            element_name = []
         if isinstance(element_indices, (int, np.integer)):
             element_indices = [int(element_indices)]
 
@@ -429,7 +361,9 @@ class MeshMat(Mesh):
                 # Extract index if the element index is present
                 dict_index[key] = [
                     index
-                    for index, connectivity in zip(element_indices, list_connectivity)
+                    for index, connectivity in zip(
+                        element_indices, list_connectivity, strict=True
+                    )
                     if connectivity.size
                 ]
 
@@ -437,25 +371,27 @@ class MeshMat(Mesh):
 
     def get_element_area(
         self,
-        element_indices: Optional[List[int]] = None,
-        element_name: Union[List[str], str] = [],
+        element_indices: list[int] | None = None,
+        element_name: list[str] | str | None = None,
     ) -> np.ndarray:
         """
         Return the area of the elements on the outer surface.
-        #TODO address multiple element type issue, i.e. distracted indices
+        #TODO address multiple element type issue, i.e. distracted indices.
+
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         element_indices : list
             list of the element indices to extract (optional)
         element_name : list | str
             Name(s) of the element to extract
+
         Returns
         -------
         areas: ndarray
             Area of the elements
         """
+        if element_name is None:
+            element_name = []
         logger = get_logger(self)
         area = []
 
@@ -490,15 +426,13 @@ class MeshMat(Mesh):
 
     def get_element_coordinate(
         self,
-        element_indices: Optional[List[int]] = None,
-        element_name: Union[List[str], str] = [],
-    ) -> Dict[str, np.ndarray]:
+        element_indices: list[int] | None = None,
+        element_name: list[str] | str | None = None,
+    ) -> dict[str, np.ndarray]:
         """Return a connectivity matrix where the nodes indices are replaced by their coordinates.
 
         Parameters
         ----------
-        self : MeshMat
-            an MeshMat object
         element_indices : list
             list of the element indices to extract (optional)
         element_name : list | str
@@ -511,6 +445,8 @@ class MeshMat(Mesh):
 
         """
 
+        if element_name is None:
+            element_name = []
         element_name = self._check_element_name(
             element_mat_dict=self.element_dict, element_name=element_name
         )
@@ -530,12 +466,7 @@ class MeshMat(Mesh):
         return node_coordinates
 
     def get_element_nb(self) -> int:
-        """Return the total number of element of all kind
-
-        Parameters
-        ----------
-        self : MeshMat
-            A MeshMat object
+        """Return the total number of element of all kind.
 
         Returns
         -------
@@ -548,14 +479,12 @@ class MeshMat(Mesh):
         return nb_element
 
     def get_mesh_pv(
-        self, path: str = f"{RESULT_DIR}/temp.vtk", indices: Optional[List[int]] = None
+        self, path: str = f"{RESULT_DIR}/temp.vtk", indices: list[int] | None = None
     ) -> Any:
         """Return the pyvista mesh object (or submesh).
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         path : str
             Path of the temporary .vtk file
         indices : list
@@ -601,8 +530,6 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : MeshMat
-            an MeshMat object
         node_indice : int
             a node indice
 
@@ -622,10 +549,10 @@ class MeshMat(Mesh):
         return element_indices
 
     def get_node_coordinate(
-        self, indices: Optional[np.typing.ArrayLike] = None
+        self, indices: np.typing.ArrayLike | None = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
-        If indices is not specified, returns every node coordinates
+        If indices is not specified, returns every node coordinates.
 
         Parameters
         ----------
@@ -643,14 +570,12 @@ class MeshMat(Mesh):
             return self.node.get_coord(indices)
 
     def get_node_indice(
-        self, coordinates: Optional[np.typing.ArrayLike] = None
+        self, coordinates: np.typing.ArrayLike | None = None
     ) -> np.typing.ArrayLike:
         """Return a matrix of nodes coordinates.
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         coordinates: ndarray
             nodes coordinates
 
@@ -666,13 +591,11 @@ class MeshMat(Mesh):
         else:
             raise NotImplementedError("Providing coordinates is not supported yet.")
 
-    def interface(self, other_mesh: "MeshMat") -> "MeshMat":
+    def interface(self, other_mesh: MeshMat) -> MeshMat:
         """Define a MeshMat object corresponding to the exact intersection between two meshes (nodes must be in both meshes).
 
         Parameters
         ----------
-        self : MeshMat
-            a Mesh object
         other_mesh : Mesh
             an other Mesh object
 
@@ -745,13 +668,7 @@ class MeshMat(Mesh):
         return new_mesh
 
     def renum(self) -> None:
-        """Restart point indices from 0, and update connectivity. Indices of elements stay the same.
-
-        Parameters
-        ----------
-        self : MeshMat
-            an Mesh object
-        """
+        """Restart point indices from 0, and update connectivity. Indices of elements stay the same."""
 
         if self._is_renum:
             coord_init = self.get_node_coordinate()
@@ -791,12 +708,10 @@ class MeshMat(Mesh):
             self._is_renum = False
 
     def save_vtk(self, save_path: str) -> None:
-        """Save mesh to a .vtk file
+        """Save mesh to a .vtk file.
 
         Parameters
         ----------
-        self : MeshMat
-            a MeshMat object
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
 
@@ -807,14 +722,59 @@ class MeshMat(Mesh):
             save_path = f"{save_path_L[0]}.vtk"
         else:
             if save_path_L[-1] != "vtk":
-                err_msg = f"Error save path extension is not .vtk"
+                err_msg = "Error save path extension is not .vtk"
                 get_logger(self).error(err_msg)
 
         # Check if save_path exist
         save_path_2 = os.path.dirname(save_path)
 
         if not os.path.isdir(save_path_2):
-            raise Exception(
+            raise FileNotFoundError(
                 f"Error while saving mesh to vtk, save path doesn't exist: {save_path}"
             )
         self.get_mesh_pv().save(save_path)
+
+    @staticmethod
+    def _check_element_name(
+        element_mat_dict: dict[str, ElementMat], element_name: list[str] | str
+    ) -> list[str]:
+        """Check if the element names provided are in the element dictionnary.
+
+        Parameters
+        ----------
+        element_mat_dict : Dict[str, ElementMat]
+            Dict of elements
+        element_name : Union[List[str], str]
+            name of elements
+
+        Returns
+        -------
+        List[str]
+            Name of elements processed
+
+        Raises
+        ------
+        ValueError
+            A provided name is not in the dictionnary
+        """
+        if isinstance(element_name, str):
+            element_name = [element_name]
+        elif len(element_name) == 0:
+            return list(element_mat_dict.keys())
+
+        all_element_names = element_mat_dict.keys()
+        for elem_name in element_name:
+            if elem_name not in all_element_names:
+                raise ValueError(
+                    f'Wrong element_name value, "{elem_name}" not in {list(all_element_names)}'
+                )
+        return element_name
+
+    @property
+    def _is_renum(self):
+        """Legacy name of is_renum."""
+        return self.is_renum
+
+    @_is_renum.setter
+    def _is_renum(self, value):
+        self.is_renum = value

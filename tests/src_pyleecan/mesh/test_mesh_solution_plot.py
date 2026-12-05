@@ -1,13 +1,13 @@
 import numpy as np
 import pytest
 
-from pyleecan.scidatatool.data_freq import DataFreq
-from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.vector_field import VectorField
 
 
@@ -88,7 +88,7 @@ def gen_mesh_solution():
 
 @pytest.mark.parametrize("is_3D", [False, True])
 def test_cylindrical_components(gen_mesh_solution, is_3D):
-    """Radial and normal fields of radial and circumferential components"""
+    """Radial and normal fields of radial and circumferential components."""
     mesh, solution = gen_mesh_solution
     components = solution.field.components
     radial = components["radial"].values

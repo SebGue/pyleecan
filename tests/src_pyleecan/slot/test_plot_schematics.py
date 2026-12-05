@@ -1,5 +1,23 @@
-from pyleecan._core.incomplete import incomplete_object
+from os.path import isfile, join
+
 import pytest
+
+from pyleecan._core.incomplete import incomplete_object
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.bore_sine_pole import BoreSinePole
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.slot.hole_m51 import HoleM51
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.hole_m52r import HoleM52R
+from pyleecan.slot.hole_m53 import HoleM53
+from pyleecan.slot.hole_m54 import HoleM54
+from pyleecan.slot.hole_m57 import HoleM57
+from pyleecan.slot.hole_m58 import HoleM58
+from pyleecan.slot.hole_m60 import HoleM60
+from pyleecan.slot.hole_m61 import HoleM61
+from pyleecan.slot.hole_m62 import HoleM62
+from pyleecan.slot.hole_m63 import HoleM63
+from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
 from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m11 import SlotM11
@@ -11,7 +29,6 @@ from pyleecan.slot.slot_m16 import SlotM16
 from pyleecan.slot.slot_m17 import SlotM17
 from pyleecan.slot.slot_m18 import SlotM18
 from pyleecan.slot.slot_m19 import SlotM19
-
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w11 import SlotW11
 from pyleecan.slot.slot_w11_2 import SlotW11_2
@@ -35,27 +52,9 @@ from pyleecan.slot.slot_w61 import SlotW61
 from pyleecan.slot.slot_w62 import SlotW62
 from pyleecan.slot.slot_w63 import SlotW63
 from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
-
-from pyleecan.slot.hole_m50 import HoleM50
-from pyleecan.slot.hole_m51 import HoleM51
-from pyleecan.slot.hole_m52 import HoleM52
-from pyleecan.slot.hole_m52r import HoleM52R
-from pyleecan.slot.hole_m53 import HoleM53
-from pyleecan.slot.hole_m54 import HoleM54
-from pyleecan.slot.hole_m57 import HoleM57
-from pyleecan.slot.hole_m58 import HoleM58
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
-from pyleecan.machine.bore_flower import BoreFlower
-from pyleecan.machine.bore_sine_pole import BoreSinePole
-from pyleecan.slot.hole_m60 import HoleM60
-from pyleecan.slot.hole_m61 import HoleM61
-from pyleecan.slot.hole_m62 import HoleM62
-from pyleecan.slot.hole_m63 import HoleM63
-from os.path import join, isfile
-
 
 plot_test = list()
 
@@ -266,9 +265,9 @@ plot_test.extend(hole_test)
 
 
 # python -m pytest ./tests/src_pyleecan/slot/test_plot_schematics.py
-class Test_plot_schematics(object):
+class Test_plot_schematics:
     def test_BoreFlower(self, tmp_path):
-        """Bore Flower schematics"""
+        """Bore Flower schematics."""
         file_name = "BoreFlower.png"
         file_path = join(tmp_path, file_name)
         # Plot / Save schematics
@@ -283,7 +282,7 @@ class Test_plot_schematics(object):
         pass
 
     def test_BoreSinePole(self, tmp_path):
-        """Bore Flower schematics"""
+        """Bore Flower schematics."""
         file_name = "BoreSinePole.png"
         file_path = join(tmp_path, file_name)
         # Plot / Save schematics
@@ -298,11 +297,10 @@ class Test_plot_schematics(object):
         pass
 
     def get_schematics_name(self, test_dict):
-        """Genaration name for Slot/Hole schematics
+        """Genaration name for Slot/Hole schematics.
 
         Parameters
         ----------
-        self : test_plot_schematics
         test_dict: dict
             Slot/Hole dictionary
 
@@ -371,13 +369,13 @@ class Test_plot_schematics(object):
         elif type_active == 5:
             file_name = schematics_name + "_key"
 
-        if value.is_internal == True:
+        if value.is_internal:
             file_name = file_name + "_int"
 
         else:
             file_name = file_name + "_ext"
 
-        if value.is_stator == True:
+        if value.is_stator:
             file_name = file_name + "_stator"
 
         else:
@@ -406,11 +404,10 @@ class Test_plot_schematics(object):
 
     @pytest.mark.parametrize("test_dict", plot_test)
     def test_plot(self, test_dict, tmp_path):
-        """Generation Slot/Hole Schematics
+        """Generation Slot/Hole Schematics.
 
         Parameters
         ----------
-        self : test_plot_schematics
         test_dict: dict
             Slot/Hole dictionary
 
@@ -506,10 +503,10 @@ class Test_plot_schematics(object):
 
     @pytest.mark.parametrize("test_dict", plot_test)
     def test_plot_point(self, test_dict, tmp_path):
-        """Genaration Slot/Hole Schematics with point
+        """Genaration Slot/Hole Schematics with point.
+
         Parameters
         ----------
-        self : test_plot_schematics
         test_dict: dict
             Slot/Hole dictionary
 
@@ -539,7 +536,7 @@ class Test_plot_schematics(object):
         )
 
     def test_slotCirc_old(self, tmp_path):
-        """Slot Schematics for SlotCirc, old H0 definition"""
+        """Slot Schematics for SlotCirc, old H0 definition."""
         ## Empty
         test_obj = SlotCirc()
         file_name = "SlotCirc_empty_int_rot_old.png"

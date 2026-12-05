@@ -1,10 +1,12 @@
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25.ui_pw_slot25 import Ui_PWSlot25
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25.ui_pw_slot25 import (
+    Ui_PWSlot25,
+)
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 from pyleecan.slot.slot_w25 import SlotW25
 
 
 class PWSlot25(Ui_PWSlot25, SlotPage):
-    """Page to set the Slot Type 25"""
+    """Page to set the Slot Type 25."""
 
     # Information for Slot combobox
     slot_name = "Slot Type 25"

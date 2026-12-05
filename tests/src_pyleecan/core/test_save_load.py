@@ -1,39 +1,41 @@
-# -*- coding: utf-8 -*-
 
-from os import getcwd, remove, listdir
-from os.path import isfile, join, isdir
+import logging
+from os import listdir, remove
+from os.path import isdir, isfile, join
 
 import pytest
 from numpy import array, pi
+
 from pyleecan import load_machine
-from pyleecan.gui.utils.draft import empty_all
 from pyleecan._core.equality import differences
-from pyleecan._core.errors import InitUnKnowClassError
+from pyleecan._core.errors import (
+    InitUnKnowClassError,
+    LoadMissingFileError,
+    LoadWrongDictClassError,
+    LoadWrongTypeError,
+)
+from pyleecan._core.io.load import load, load_list
+from pyleecan.gui.utils.draft import empty_all
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.output.xoutput import XOutput
-from pyleecan.simulation.data_keeper import DataKeeper
-from pyleecan.output.output import Output
-from pyleecan.post.post_function import PostFunction
 from pyleecan.machine.shaft import Shaft
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.slot.slot_m11 import SlotM11
-from pyleecan.slot.slot_w10 import SlotW10
-from pyleecan.slot.slot_ud import SlotUD
-from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.machine.winding import Winding
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.output import Output
+from pyleecan.output.xoutput import XOutput
+from pyleecan.post.post_function import PostFunction
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan._core.io.load import load, load_list
-from pyleecan._core.errors import LoadWrongDictClassError, LoadWrongTypeError
-from pyleecan._core.errors import LoadMissingFileError
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.slot.slot_ud import SlotUD
+from pyleecan.slot.slot_w10 import SlotW10
 from tests.data import TEST_DATA_DIR
-import logging
-from pyleecan.definitions import DATA_DIR
 
 logger = logging.getLogger("logtest")
 """Logger of the tests"""
@@ -45,7 +47,7 @@ load_file_2 = join(TEST_DATA_DIR, "test_wrong_slot_load_2.json")
 
 
 def test_save_load_machine(tmp_path):
-    """Check that you can save and load a machine object"""
+    """Check that you can save and load a machine object."""
     # SetUp
     test_obj = MachineSIPMSM(name="test", desc="test\non\nseveral lines")
     test_obj.stator = LamSlotWind(L1=0.45)
@@ -58,7 +60,7 @@ def test_save_load_machine(tmp_path):
 
     # Save Test
     file_path = join(tmp_path, "test_machine.json")
-    assert isfile(file_path) == False
+    assert not isfile(file_path)
     test_obj.save(file_path)
     assert isfile(file_path)
 
@@ -93,14 +95,14 @@ def test_save_load_machine(tmp_path):
     assert type(result.shaft) is Shaft
     assert result.shaft.Lshaft == 0.65
 
-    assert result.frame == None
+    assert result.frame is None
 
 
 @pytest.mark.femm
 def test_save_load_folder_path(tmp_path):
-    """Save with a folder path"""
+    """Save with a folder path."""
     Toyota_Prius = load_machine("Toyota_Prius")
-    simu = Simu1(name="test_save_load_folder_path", machine=Toyota_Prius, struct=None)
+    simu = Simu1(name="test_save_load_folder_path", machine=Toyota_Prius, mech=None)
 
     # Definition of the enforced output of the electrical module
     N0 = 3000
@@ -122,7 +124,7 @@ def test_save_load_folder_path(tmp_path):
         type_BH_stator=2, type_BH_rotor=0, is_periodicity_a=True, is_sliding_band=False
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     post1 = PostFunction(run="lambda x:x+2")
     post2 = PostFunction(run=join(TEST_DATA_DIR, "example_post.py"))
@@ -137,7 +139,7 @@ def test_save_load_folder_path(tmp_path):
     logger.debug(file_path)
 
     # Check save
-    assert isfile(file_path) == False
+    assert not isfile(file_path)
     test_obj.save(loc_save_path, is_folder=True)
     assert isfile(file_path)
     assert isfile(join(loc_save_path, "MagnetPrius.json"))
@@ -208,7 +210,7 @@ def test_save_load_folder_path(tmp_path):
 
 
 def test_save_load_just_name(tmp_path, monkeypatch):
-    """Save in a file and load"""
+    """Save in a file and load."""
     monkeypatch.chdir(tmp_path)
 
     test_obj = SlotW10(Zs=10)
@@ -223,7 +225,7 @@ def test_save_load_just_name(tmp_path, monkeypatch):
 
 
 def test_save_load_DXF_flat(tmp_path):
-    """Check that you can save/load a machine with dxf slot/hole in flat mode"""
+    """Check that you can save/load a machine with dxf slot/hole in flat mode."""
     Prius_DXF = load_machine("Toyota_Prius_DXF")
     save_dir = join(tmp_path, "Toyota_Prius_DXF")
     # Check save
@@ -248,19 +250,19 @@ def test_save_load_DXF_flat(tmp_path):
 
 
 def test_load_error_missing(tmp_path):
-    """Test that the load function can detect missing file"""
+    """Test that the load function can detect missing file."""
     with pytest.raises(LoadMissingFileError):
         load(tmp_path)
 
 
 def test_load_error_wrong_type():
-    """Test that the load function can detect wrong type"""
+    """Test that the load function can detect wrong type."""
     with pytest.raises(LoadWrongTypeError):
         load_list(load_file_2)
 
 
 def test_load_error_missing_class():
-    """Test that the load function can detect missing __class__"""
+    """Test that the load function can detect missing __class__."""
     with pytest.raises(
         LoadWrongDictClassError, match='Key "__class__" missing in loaded file'
     ):
@@ -268,7 +270,7 @@ def test_load_error_missing_class():
 
 
 def test_load_error_wrong_class():
-    """Test that the load function can detect wrong __class__"""
+    """Test that the load function can detect wrong __class__."""
     with pytest.raises(
         InitUnKnowClassError, match="Unknow class name SlotDoesntExist when loading"
     ):
@@ -286,7 +288,7 @@ def test_load_error_wrong_class():
     ],
 )
 def test_load_unknown_class_in_union(data):
-    """An unknown class in a field typed X | None: named, not a type error (dict given)"""
+    """An unknown class in a field typed X | None: named, not a type error (dict given)."""
     with pytest.raises(
         InitUnKnowClassError,
         match=r"Unknow class name LossNothing when loading \(field loss\)",
@@ -296,9 +298,9 @@ def test_load_unknown_class_in_union(data):
 
 @pytest.mark.femm
 def test_save_load_simu(tmp_path):
-    """Save the results of a simulation"""
+    """Save the results of a simulation."""
     Toyota_Prius = load_machine("Toyota_Prius")
-    simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, struct=None)
+    simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, mech=None)
 
     # Definition of the enforced output of the electrical module
     N0 = 3000
@@ -320,7 +322,7 @@ def test_save_load_simu(tmp_path):
         type_BH_stator=2, type_BH_rotor=0, is_periodicity_a=True, is_sliding_band=True
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     test_obj = Output(simu=simu)
     test_obj.simu.run()
@@ -329,7 +331,7 @@ def test_save_load_simu(tmp_path):
     file_path = join(tmp_path, "test_save_simu.json")
     logger.debug(file_path)
 
-    assert isfile(file_path) == False
+    assert not isfile(file_path)
     test_obj.save(file_path)
     assert isfile(file_path)
     test_obj2 = load(file_path)
@@ -337,7 +339,7 @@ def test_save_load_simu(tmp_path):
 
 
 def test_save_load_slash(tmp_path):
-    """Check that str with "/" can be save/load"""
+    """Check that str with "/" can be save/load."""
     test_obj = XOutput()
     empty_all(test_obj)
     test_obj.xoutput_dict = {"x/y": DataKeeper(name="x/y")}

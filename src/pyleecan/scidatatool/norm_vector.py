@@ -13,28 +13,27 @@ if TYPE_CHECKING:
 
 
 class NormVector(Normalization):
-    """Normalization by a given vector
+    """Normalization by a given vector.
 
     Attributes
     ----------
     vector : ndarray
-        vector to replace axis values
+        Vector to replace axis values
     """
 
     vector: NDArray
-    """vector to replace axis values"""
 
     def normalize(
         self,
         values: np.ndarray,
     ):
-        """Normalizes axis values
+        """Normalizes axis values.
+
         Parameters
         ----------
-        self: NormVector
-            a NormVector object
         values: ndarray
             axis values
+
         Returns
         -------
         Vector of axis values

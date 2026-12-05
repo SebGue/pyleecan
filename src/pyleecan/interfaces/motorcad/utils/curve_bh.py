@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 def other_to_P(
     rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
 ) -> Machine:
-    """Converts motor-cad curve B(H) into pyleecan
+    """Converts motor-cad curve B(H) into pyleecan.
 
     Parameters
     ----------
@@ -28,7 +28,7 @@ def other_to_P(
         dict with unit to make conversion (key: unit family, value: factor)
 
     Returns
-    ---------
+    -------
     machine : Machine
         A pyleecan machine
     """
@@ -55,7 +55,7 @@ def other_to_P(
             idx_BH += 1
             curve_BH.append([H_value, B_value])
 
-        except:
+        except KeyError:  # After the last point of the curve
             is_BH = False
 
     if len(curve_BH) == 0:
@@ -103,7 +103,7 @@ def P_to_other(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> dict:
-    """conversion obj machine in dict
+    """Conversion obj machine in dict.
 
     Parameters
     ----------
@@ -118,7 +118,7 @@ def P_to_other(
 
 
     Returns
-    ---------
+    -------
     other_dict : dict
         A dict with the conversion obj machine
     """

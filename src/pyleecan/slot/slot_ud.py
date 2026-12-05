@@ -9,8 +9,8 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.line import Line
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.slot.slot import Slot
 from pyleecan.machine.utils.labels import SOP_LAB, WIND_LAB
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from pyleecan.geometry.surface import Surface
@@ -18,12 +18,12 @@ if TYPE_CHECKING:
 
 
 class SlotUD(Slot):
-    """"User defined" Slot from a line list.
+    """User-defined slot from a line list.
 
     Attributes
     ----------
     line_list : [Line], default []
-        list of line to draw the edges of the slot
+        List of line to draw the edges of the slot
     wind_begin_index : int or None, default None
         Index of the first line to include in the winding
     wind_end_index : int or None, default None
@@ -35,25 +35,18 @@ class SlotUD(Slot):
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """list of line to draw the edges of the slot"""
     wind_begin_index: int | None = None
-    """Index of the first line to include in the winding"""
     wind_end_index: int | None = None
-    """Index of the last line to include in the winding"""
     type_line_wind: int = Field(default=0, ge=0, le=1)
-    """0 to close winding with Segment, 1 for Arc1"""
     name: str = ""
-    """Name of the slot (for save)"""
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
-        in the list
+        in the list.
 
         Parameters
         ----------
-        self : SlotUD
-            A SlotUD object
         lam : Lamination
             Lamination holding the slot
 
@@ -67,7 +60,7 @@ class SlotUD(Slot):
         return [line.model_copy(deep=True) for line in self.line_list]
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotUD is correctly defined
+        """Check that the SlotUD is correctly defined.
 
         Parameters
         ----------
@@ -118,12 +111,10 @@ class SlotUD(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
-        self : SlotUD
-            A SlotUD object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -185,12 +176,10 @@ class SlotUD(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
-        self : SlotUD
-            A SlotUD object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -246,12 +235,10 @@ class SlotUD(Slot):
     def set_from_point_list(
         self, point_list: list[complex], is_sym: bool = False
     ) -> None:
-        """Set the line_list from a point list (connected by Segments)
+        """Set the line_list from a point list (connected by Segments).
 
         Parameters
         ----------
-        self : SlotUD
-            A SlotUD object
         point_list : [complex]
             List of complex coordinates
         is_sym : bool

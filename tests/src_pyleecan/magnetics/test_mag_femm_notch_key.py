@@ -1,29 +1,27 @@
-from os.path import join, isdir
-from os import makedirs
 from multiprocessing import cpu_count
+from os import makedirs
+from os.path import isdir, join
+
 import matplotlib.pyplot as plt
 import pytest
-
 from numpy import pi
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan import load_machine, load_material
+from pyleecan.definitions import dict_2D
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m11 import SlotM11
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan.magnetics.mag_femm import MagFEMM
-
-from pyleecan.definitions import dict_2D
-
 
 
 # python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_notch_key.py
 @pytest.mark.femm
 def test_FEMM_NotchKey_Airgap(tmp_path):
-    """Validation of NotchKey in FEMM"""
+    """Validation of NotchKey in FEMM."""
     res_path = join(tmp_path, "NotchKey_Airgap")
     if not isdir(res_path):
         makedirs(res_path)
@@ -132,7 +130,6 @@ def test_FEMM_NotchKey_Airgap(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]
@@ -146,7 +143,7 @@ def test_FEMM_NotchKey_Airgap(tmp_path):
 
 @pytest.mark.femm
 def test_FEMM_NotchKey_inner(tmp_path):
-    """Validation of NotchKey in FEMM"""
+    """Validation of NotchKey in FEMM."""
     res_path = join(tmp_path, "NotchKey_inner")
     if not isdir(res_path):
         makedirs(res_path)
@@ -252,7 +249,6 @@ def test_FEMM_NotchKey_inner(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]
@@ -266,7 +262,7 @@ def test_FEMM_NotchKey_inner(tmp_path):
 
 @pytest.mark.femm
 def test_FEMM_NotchKey_2(tmp_path):
-    """Validation of NotchKey in FEMM, 2 key with B(H) curves"""
+    """Validation of NotchKey in FEMM, 2 key with B(H) curves."""
     res_path = join(tmp_path, "NotchKey_2")
     if not isdir(res_path):
         makedirs(res_path)
@@ -348,13 +344,13 @@ def test_FEMM_NotchKey_2(tmp_path):
 
 @pytest.mark.femm
 def test_FEMM_NotchKey_NoCut(tmp_path):
-    """Validation of NotchKey in FEMM, No key on Ox axis"""
+    """Validation of NotchKey in FEMM, No key on Ox axis."""
     res_path = join(tmp_path, "NotchKey_NoCut")
     if not isdir(res_path):
         makedirs(res_path)
     B = load_machine("Benchmark")
     M400 = load_material("M400-50A")
-    M270 = load_material("M270-35A")
+    load_material("M270-35A")
     B.name = "Benchmark_NotchKey_FEMM_NoCut"
     # Reduce magnet width
     B.rotor.slot.W1 /= 2
@@ -460,7 +456,6 @@ def test_FEMM_NotchKey_NoCut(tmp_path):
     arg_list = ["angle"]
     result = Bflux.get_rphiz_along(*arg_list)
     Brad = result["radial"]
-    angle = result["angle"]
 
     Bflux2 = out2.mag.B
     arg_list = ["angle"]

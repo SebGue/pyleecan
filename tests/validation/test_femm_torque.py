@@ -5,14 +5,14 @@ import pytest
 from numpy import array, ones, pi, sqrt, zeros
 
 from pyleecan import load_machine
+from pyleecan.definitions import config_dict
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import DATA_DIR, config_dict
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 
 @pytest.mark.slow
@@ -22,7 +22,7 @@ def test_FEMM_torque(tmp_path):
     """Validation of a SynRM machine from Syr-e r29 open source software
     https://sourceforge.net/projects/syr-e/
     Test compute the Torque in FEMM as a function of Phi0
-    and compare the results with Syr-e r29
+    and compare the results with Syr-e r29.
     """
     # The aim of this validation test is to compute the torque as a function of Phi0
     # As (for now) there is no electrical model, we will compute the current for each Phi0 here
@@ -112,7 +112,7 @@ def test_FEMM_torque(tmp_path):
         nb_worker=cpu_count(),
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     I0_dk = DataKeeper(
         name="Stator current rms amplitude",
         symbol="I0",

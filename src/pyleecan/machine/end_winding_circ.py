@@ -14,24 +14,21 @@ if TYPE_CHECKING:
 
 
 class EndWindingCirc(EndWinding):
-    """Class of the machine's end winding assuming a circular shape
+    """Class of the machine's end winding assuming a circular shape.
 
     Attributes
     ----------
     coil_pitch : float or None, default None
-        effective coil pitch (override) for length calculation
+        Effective coil pitch (override) for length calculation
     """
 
     coil_pitch: float | None = None
-    """effective coil pitch (override) for length calculation"""
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
-        """Compute the end winding inductance from "Design of Brushless Permanent-Magnet Machines", J.R Henderson, 2010
+        """Compute the end winding inductance from "Design of Brushless Permanent-Magnet Machines", J.R Henderson, 2010.
 
         Parameters
         ----------
-        self: EndWindingCirc
-            an EndWindingCirc object
         winding : Winding
             Winding holding the object
         lam : Lamination
@@ -90,12 +87,11 @@ class EndWindingCirc(EndWinding):
 
         Parameters
         ----------
-        self: EndWindingCirc
-            A EndWindingCirc object
         winding : Winding
             Winding holding the object
         lam : Lamination
             Lamination of the winding
+
         Returns
         -------
         end_wind_length : float

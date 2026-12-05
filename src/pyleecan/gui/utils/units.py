@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Unit:
-    """Units of the lengths and surfaces"""
+    """Units of the lengths and surfaces."""
 
     unit_m: int = 0
     """0: use m, 1: use mm"""
@@ -17,7 +17,7 @@ class Unit:
     """0: use m^2, 1: use mm^2"""
 
     def get_m(self, value: float) -> float | None:
-        """Convert the value the correct m unit (to display in GUI)
+        """Convert the value the correct m unit (to display in GUI).
 
         Parameters
         ----------
@@ -38,7 +38,7 @@ class Unit:
             return value
 
     def get_m2(self, value: float) -> float | None:
-        """Convert the value the correct m² unit (to display in GUI)
+        """Convert the value the correct m² unit (to display in GUI).
 
         Parameters
         ----------
@@ -58,7 +58,7 @@ class Unit:
             return value
 
     def get_m2_name(self) -> str:
-        """Return the name of the current area unit
+        """Return the name of the current area unit.
 
         Returns
         -------
@@ -71,7 +71,7 @@ class Unit:
             return "m²"
 
     def get_m_name(self) -> str:
-        """Return the name of the length unit ([m] by default)
+        """Return the name of the length unit ([m] by default).
 
         Returns
         -------
@@ -84,7 +84,7 @@ class Unit:
             return "m"
 
     def set_m(self, value: float) -> float:
-        """Convert the value the correct m unit (to set in the object in m)
+        """Convert the value the correct m unit (to set in the object in m).
 
         Parameters
         ----------
@@ -102,7 +102,7 @@ class Unit:
             return value
 
     def set_m2(self, value: float) -> float:
-        """Convert the value the correct m² unit (to set in the object in m²)
+        """Convert the value the correct m² unit (to set in the object in m²).
 
         Parameters
         ----------
@@ -122,7 +122,7 @@ class Unit:
 
 @dataclass
 class GUIOption:
-    """Options of the GUI (``pyleecan.gui.gui_option``)"""
+    """Options of the GUI (``pyleecan.gui.gui_option``)."""
 
     unit: Unit = field(default_factory=Unit)
     """Unit options"""

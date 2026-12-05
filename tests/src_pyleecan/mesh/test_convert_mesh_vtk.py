@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 from numpy.testing import assert_array_almost_equal
@@ -9,7 +8,7 @@ from tests.data import TEST_DATA_DIR
 
 
 def test_convert_MeshVTK():
-    """test convert method of MeshVTK with some vtu file"""
+    """Test convert method of MeshVTK with some vtu file."""
     mesh = MeshVTK(
         path=join(TEST_DATA_DIR, "struct_elmer"), name="case_t0001", format="vtu"
     )

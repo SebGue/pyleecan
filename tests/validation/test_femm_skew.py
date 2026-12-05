@@ -1,19 +1,15 @@
 from os.path import join
 
 import pytest
-
 from numpy import lcm, pi
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.machine.skew import Skew
-from pyleecan.simulation.simu1 import Simu1
-
 from pyleecan.definitions import dict_2D
-
-
+from pyleecan.machine.skew import Skew
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 is_show_fig = False
 
@@ -25,10 +21,11 @@ def test_FEMM_skew(tmp_path):
     """Validate skew effect on cogging torque inspired from SPMSM 12s/4p from W. Fei and Z. Q. Zhu,
     'Comparison of Cogging Torque Reduction in Permanent Magnet Brushless Machines by Conventional
     and Herringbone Skewing Techniques,' in IEEE Transactions on Energy Conversion, vol. 28, no. 3,
-    pp. 664-674, Sept. 2013, doi: 10.1109/TEC.2013.2270871."""
+    pp. 664-674, Sept. 2013, doi: 10.1109/TEC.2013.2270871.
+    """
 
     def comp_skew_angle(Zs, p, Nstep):
-        """Inspired from equation number 5 (page 3) to determine skew angle function of number of steps"""
+        """Inspired from equation number 5 (page 3) to determine skew angle function of number of steps."""
         return 2 * pi * (Nstep - 1) / (Nstep * lcm(Zs, 2 * p))
 
     SPMSM_skew = load_machine("SPMSM_skew")

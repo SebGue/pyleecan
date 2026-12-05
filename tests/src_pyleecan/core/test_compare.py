@@ -1,21 +1,21 @@
-from numpy import pi, array, linspace, zeros
 import pytest
+from numpy import array, linspace, pi, zeros
 
 from pyleecan import load_machine, load_material
 from pyleecan._core.equality import differences
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.post.post_plot import PostPlot
 from pyleecan.post.post_function import PostFunction
+from pyleecan.post.post_plot import PostPlot
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.femm
 def test_compare():
-    """Test the compare method"""
+    """Test the compare method."""
     # Create reference object
     Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_compare", machine=Toyota_Prius)
@@ -46,7 +46,7 @@ def test_compare():
     # Definition of the magnetic simulation (no symmetry)
     simu.mag = MagFEMM(type_BH_stator=2, type_BH_rotor=2, is_periodicity_a=False)
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     simu.postproc_list = [
         PostPlot(param_list=[1, 2], param_dict={"test": 2}),
         PostFunction(run="lambda out: out.elec.OP.get_N0()"),
@@ -90,7 +90,7 @@ def test_compare():
 
 
 def test_compare_ignore():
-    """Test the compare method ignore_list parameter"""
+    """Test the compare method ignore_list parameter."""
     # Create reference object
     Mat1 = load_material("M400-50A")
     Mat2 = Mat1.model_copy(deep=True)
