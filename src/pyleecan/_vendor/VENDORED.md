@@ -26,10 +26,11 @@ Local changes: `utils.py` uses the pymoo indicators; modules formatted with
 | Vendored from | https://gitlab.com/CedMrnl/swat-em.git, 2026-11-01 (commit 46a5f17eb of pyleecan; the commit of the fork was not recorded) |
 | License | MIT, [swat_em/LICENSE](swat_em/LICENSE) |
 | Used by | `Winding`, `LamSlotWind` |
-| Needs | `openpyxl`; `PySide6` for the plots only (`plots.py`, imported on demand) |
+| Needs | `openpyxl` for the xlsx export only (imported in `export_xlsx`); `PySide6` for the plots only (`plots.py`, imported on demand) |
 
 Subset of the project: winding model, generator, analysis, reports and plots.
 
 Local changes: PyQt and pyqtgraph replaced by PySide6 (`_qtcharts.py`),
-xlsxwriter by openpyxl; modules formatted with `ruff`; imports made relative.
+xlsxwriter by openpyxl, imported by `export_xlsx` only (not needed to compute a winding);
+modules formatted with `ruff`; imports made relative.
 The HTML report template (`template/report.html`) is not included.

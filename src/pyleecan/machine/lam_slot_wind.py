@@ -1081,7 +1081,7 @@ class LamSlotWind(LamSlot):
                     # Calling swat-em method for the winding if we want to plot the radial pattern
                     if is_winding_connection:
                         # generate a datamodel for the winding
-                        # Local import: heavy (openpyxl), for this method only
+                        # Local import: swat_em loaded by this method only
                         from pyleecan._vendor.swat_em import datamodel
 
                         wdg = datamodel()

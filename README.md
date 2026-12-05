@@ -101,12 +101,27 @@ Until its release, pyleecan 2 is installed from its repository; `<repository>` i
 ```
 uv init my_study
 cd my_study
-uv add "git+<repository>"                # pyleecan 2
-uv add "git+<repository>" --extra all    # or: with the optional models
+uv add "git+<repository>"                # pyleecan 2, for scripts
+uv add "git+<repository>" --extra all    # or: with all the optional parts (GUI, FEMM...)
 ```
 
-Optional parts (`--extra`): `gmsh` (mesh), `optimization` (deap, pymoo, smt), `omp` (scikit-learn), `all`. uv
-creates the environment of the project in `my_study/.venv`. A first script, `my_study/main.py`:
+The plain install computes and plots (matplotlib); the other parts are extras (`--extra`, several allowed;
+a missing one is named by the error):
+
+| Extra | Installs | For |
+|---|---|---|
+| `gui` | PySide6, openpyxl, xlrd | the graphical interface (`pyleecan` command) |
+| `femm` | pyfemm | the magnetic simulations with FEMM (`MagFEMM`) |
+| `mesh` | PyVista (VTK), meshio, pyuff | the plots of the meshes and fields, VTK and UNV files, Elmer |
+| `excel` | openpyxl, xlrd | the Excel inputs (`ImportMatrixXls`) |
+| `gif` | imageio | the animated plots saved as GIF |
+| `motorcad` | sympy | the conversion of Motor-CAD files |
+| `gmsh` | gmsh | the meshes made with GMSH |
+| `optimization` | deap, pymoo, smt | the optimizations |
+| `omp` | scikit-learn | the orthogonal matching pursuit of the data |
+| `all` | all of them | |
+
+uv creates the environment of the project in `my_study/.venv`. A first script, `my_study/main.py`:
 
 ```python
 from pyleecan import load_machine
@@ -115,7 +130,7 @@ machine = load_machine("Toyota_Prius")
 machine.plot()
 ```
 
-Run it with `uv run python main.py`; the graphical interface with `uv run pyleecan`.
+Run it with `uv run python main.py`; the graphical interface with `uv run pyleecan` (extra `gui`).
 
 #### Develop pyleecan
 

@@ -2,6 +2,9 @@ import sys
 
 from matplotlib import use
 
+from pyleecan._core.optional_module import check_module
+
+check_module("PySide6", "gui")
 from pyleecan.gui.utils.units import GUIOption
 from pyleecan.definitions import config_dict
 

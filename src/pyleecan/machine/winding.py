@@ -174,7 +174,7 @@ class Winding(PyleecanModel):
             Zs/qs/2 must be an integer
 
         """
-        # Local import: heavy (openpyxl), for this method only
+        # Local import: swat_em loaded by this method only
         from pyleecan._vendor.swat_em import datamodel
 
         if Zs is None:
@@ -951,7 +951,7 @@ class Winding(PyleecanModel):
         ax : Axes
             Axes of the plot
         """
-        # Local import: heavy (openpyxl), for this method only
+        # Local import: swat_em loaded by this method only
         from pyleecan._vendor.swat_em import datamodel
         from pyleecan._vendor.swat_em.config import config
 
@@ -1329,7 +1329,7 @@ class Winding(PyleecanModel):
             Lamination holding the winding
 
         """
-        # Local import: heavy (openpyxl), for this method only
+        # Local import: swat_em loaded by this method only
         from pyleecan._vendor.swat_em import datamodel
         from pyleecan._vendor.swat_em.config import config
 

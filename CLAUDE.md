@@ -59,6 +59,10 @@ with FEMM, forces, losses, mechanics, optimization, GUI in PySide6).
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - Heavy libraries: `from pyleecan._core.lazy_modules import plt` (`pv`, `pd`, `scipy_optimize`...), loaded when
   they are used (`tests/conventions/test_imports.py`). Another import inside a function says why in a comment.
+- Optional dependencies (extras of `pyproject.toml`: `gui`, `femm`, `mesh`, `excel`, `gif`, `motorcad`, `gmsh`,
+  `optimization`, `omp`): `OptionalModule` (`_core/optional_module.py`, also in `lazy_modules`), or `missing_module` /
+  `check_module`; a missing one names its extra. Only the GUI, FEMM and PyVista modules need theirs to be imported
+  (`tests/packaging/test_packaging.py`); a new extra goes in `all`, the README and `docs/index.md`.
 - `if TYPE_CHECKING:` holds only the imports for the types, never a name already imported at run time
   (`tests/conventions/test_type_checking_imports.py`).
 - Checks of the values: `_core/fast_fields.py` without pydantic for the usual ones, same result

@@ -7,6 +7,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import pd
+from pyleecan._core.optional_module import check_module
 from pyleecan._core.errors import XlsFileError
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan._core.functions import resolve_wildcard_path
@@ -57,6 +58,9 @@ class ImportMatrixXls(ImportMatrix):
         file_path = resolve_wildcard_path(self.file_path)
         if not os.path.isfile(file_path):
             raise XlsFileError("ERROR: The xls file doesn't exist " + self.file_path)
+        # The reader of pandas: xlrd for the .xls files, openpyxl for the others
+        reader = "xlrd" if file_path.lower().endswith(".xls") else "openpyxl"
+        check_module(reader, "excel")
         if self.usecols == "":
             self.usecols = None
 

@@ -4,12 +4,14 @@
 module is imported by the first access to one of its names. The type checker sees the real
 modules.
 
+The optional dependencies are ``OptionalModule``: a missing one names the extra which installs it.
+
 Checked by ``tests/conventions/test_imports.py``.
 """
 
 from typing import TYPE_CHECKING
 
-from pyleecan._core.optional_module import LazyModule
+from pyleecan._core.optional_module import LazyModule, OptionalModule
 
 if TYPE_CHECKING:
     import ezdxf
@@ -37,19 +39,19 @@ if TYPE_CHECKING:
     import vtkmodules.vtkCommonDataModel as vtk_data_model
 else:
     ezdxf = LazyModule("ezdxf")
-    imageio = LazyModule("imageio")
+    imageio = OptionalModule("imageio", "gif")
     mpl_animation = LazyModule("matplotlib.animation")
     mpl_colors = LazyModule("matplotlib.colors")
     mpl_image = LazyModule("matplotlib.image")
     mpl_lines = LazyModule("matplotlib.lines")
     mpl_patches = LazyModule("matplotlib.patches")
     plt = LazyModule("matplotlib.pyplot")
-    meshio = LazyModule("meshio")
+    meshio = OptionalModule("meshio", "mesh")
     mpl_art3d = LazyModule("mpl_toolkits.mplot3d.art3d")
     mplot3d = LazyModule("mpl_toolkits.mplot3d")
     pd = LazyModule("pandas")
-    pyuff = LazyModule("pyuff")
-    pv = LazyModule("pyvista")
+    pyuff = OptionalModule("pyuff", "mesh")
+    pv = OptionalModule("pyvista", "mesh")
     scipy_fft = LazyModule("scipy.fft")
     scipy_integrate = LazyModule("scipy.integrate")
     scipy_interpolate = LazyModule("scipy.interpolate")
@@ -57,8 +59,8 @@ else:
     scipy_optimize = LazyModule("scipy.optimize")
     scipy_signal = LazyModule("scipy.signal")
     scipy_stats = LazyModule("scipy.stats")
-    sympy = LazyModule("sympy")
-    vtk_data_model = LazyModule("vtkmodules.vtkCommonDataModel")
+    sympy = OptionalModule("sympy", "motorcad")
+    vtk_data_model = OptionalModule("vtkmodules.vtkCommonDataModel", "mesh")
 
 __all__ = [
     "ezdxf",

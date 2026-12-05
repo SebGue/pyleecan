@@ -3,8 +3,13 @@
 from typing import Any, Dict, Tuple
 
 import numpy as np
-import pyvista as pv
-import pyvista.plotting  # noqa: F401 (loaded on demand)
+from pyleecan._core.optional_module import missing_module
+
+try:
+    import pyvista as pv
+    import pyvista.plotting  # noqa: F401 (loaded on demand)
+except ImportError as error:
+    raise missing_module("pyvista", "mesh") from error
 
 from pyleecan.definitions import config_dict
 

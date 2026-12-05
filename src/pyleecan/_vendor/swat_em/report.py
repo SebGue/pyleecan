@@ -7,9 +7,6 @@ import re
 import tempfile
 
 import numpy as np
-from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
-
 from . import analyse
 from .config import config, get_phase_color
 
@@ -316,6 +313,10 @@ class HtmlReport:
 
 
 def export_xlsx(fname, data):
+    # Imported here: openpyxl only needed by this export (extra excel of pyleecan)
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+
     workbook = Workbook()
 
     worksheet = workbook.active

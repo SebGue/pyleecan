@@ -6,7 +6,12 @@ from math import exp
 from types import FunctionType
 from typing import Any
 
-import femm as pyfemm
+from pyleecan._core.optional_module import missing_module
+
+try:
+    import femm as pyfemm
+except ImportError as error:
+    raise missing_module("femm", "femm") from error
 
 if hasattr(pyfemm, "FemmSession"):  # Python binding of FEMM 5.0: also named femm
     raise ImportError(

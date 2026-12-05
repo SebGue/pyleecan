@@ -24,7 +24,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 
 ### Upgrading from v1
 
-- `pip install "pyleecan<2"` to stay on v1.
+- `pip install "pyleecan<2"` to stay on v1. `pip install pyleecan[all]` installs v2 with everything v1 had
+  (GUI, FEMM, PyVista...); `pip install pyleecan` alone has no GUI (see the extras below).
 - Machines, materials and results saved by v1 in `.json` and `.json.gz` files load in v2.
   Save the `.pkl` files as `.json` or `.h5` with v1 first; `.h5` files are converted by
   `pyleecan-migrate files`.
@@ -105,7 +106,11 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - Figures in marimo notebooks: the plots of pyleecan (`machine.plot()`), and every matplotlib figure or axes
   ending a cell once pyleecan is imported, are shown in the interactive viewer of marimo (pan, zoom,
   coordinates) in place of a static image; out of a notebook, in their window as before (`show_fig`).
-- Installation extras `gmsh`, `optimization`, `omp`, `all`.
+- Installation extras `gui` (PySide6, openpyxl, xlrd), `femm` (pyfemm), `mesh` (PyVista, meshio, pyuff),
+  `excel` (openpyxl, xlrd), `gif` (imageio), `motorcad` (sympy), `gmsh`, `optimization`, `omp`, `all`. These
+  libraries were required in v1: `pip install pyleecan` is now enough to compute and plot with matplotlib in
+  scripts, without the GUI and VTK (hundreds of MB). Every module imports without them except the GUI, FEMM and
+  PyVista ones, whose error names the extra (tested).
 - Dependency groups `notebook` (marimo, the notebooks of the tutorials) and `jupyter` (the old `.ipynb`
   tutorials, until they are converted to marimo).
 
@@ -400,7 +405,8 @@ v2 is faster.
   generated limits).
 - **External tools isolated**: FEMM, GMSH and PyVista each behind one object of
   `pyleecan.interfaces`, which FEMM 5.0 needs.
-- **Optional dependencies**: an extra which is not installed is named by the error.
+- **Optional dependencies**: an extra which is not installed is named by the error
+  (`femm is needed: pip install pyleecan[femm]`).
 - Guide of the code base (`CLAUDE.md`), migration tool and guide, plan and decisions in `docs/v2`.
 
 ### Bug fixes
