@@ -132,6 +132,11 @@ The tasks are in [phase2_release.md](phase2_release.md) (proposals of the mainta
 (`autosummary`, `napoleon`, PyData theme, MyST optional), marimo, use cases as callable Python objects on generic
 classes shipped with the package, Step 15 before the release.
 
+- [ ] Sphinx pages to bring in line with the README (2026-12-05, left for later by the maintainer):
+      `developer/setup.md` (clone URL "to be defined", setup per system, VS Code, ruff format exclusions now in
+      `pyproject.toml`, ty only), `developer/new_class.md` (outdated), the docstring convention (Attributes section
+      only, units last).
+
 ## Step 16: unused code
 
 Each item deleted, or wired and tested when it is a feature to keep (Step 16 of the plan). Found by the audit of
