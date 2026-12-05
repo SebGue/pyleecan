@@ -182,6 +182,9 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
       `["B", "A_z^{element}"]`): `test_mag_femm_meshsolution_plots.py` (slotless, Prius: plot of `\mu`),
       `test_mag_femm_plot_contour.py` (two tests), `test_mag_lut.py::test_losses` (to check); the tests ask for the
       solutions they plot, or the default list changes.
+- [ ] FEMM test `test_lamination_comp_mmf_dir.py::test_mmf_dir[param_dict1]` failing in the CI (job `femm`, FEMM 5.0
+      on Linux, already at `575cb9d08`): the angle of the MMF is the opposite of the expected one (-809.4 against
+      811.65): the sign convention of the case, or of FEMM 5.0, to check.
 
 - [ ] `SlotW11.plot_schematics()` fails on the slot of `Toyota_Prius` (`H1 = 0`: arc of null radius,
       `RadiusArc1Error`); other slots with a null dimension to check.
