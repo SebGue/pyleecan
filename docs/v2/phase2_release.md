@@ -703,6 +703,11 @@ package; numpydoc without `self`; class summaries on one line). Left, details an
 - [x] Support policy of the Python versions (2026-12-05, README and API policy): until their end of life, against
       SPEC 0, dropped in a minor version announced one version before.
 - [ ] Summaries of the functions on one line (456), then checked as those of the classes.
+- [ ] Second review (2026-12-05, details in the backlog): before the release, `TRY002` (128 `raise Exception`),
+      `PLW1514` (`open` without encoding), `S307` (`eval` of file contents), hygiene rules (`RUF100`, numpy sections
+      `D4xx`, `D104`, `RUF059`, `W605`); then `ruff format` of the tests and tools, CI permissions and pinned actions,
+      Sphinx `intersphinx` / `nitpicky` / `linkcheck`, type hints of the public API, `pytest-xdist` and
+      `xfail_strict`, the `TODO` comments, spelling.
 
 ### Private material of the maintainer
 

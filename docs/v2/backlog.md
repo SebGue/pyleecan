@@ -221,6 +221,35 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
 
 - [ ] `BLE001` in the GUI (114 `except Exception`, exempted in `pyproject.toml`: the GUI shows the error of any
       computation): the handlers which only show "?" or swallow the error could name the exceptions expected.
+
+Second review (2026-12-05), counts without `_vendor` and the `ui_*` modules:
+
+- [ ] `TRY002`: 128 `raise Exception(...)` in the package (`machine` 28, `scidatatool` 26, `geometry` 13, `slot` 11...):
+      a class of `pyleecan.errors`, or `ValueError` / `TypeError` (subclasses of `Exception`: a caller catching
+      `Exception` still works).
+- [ ] `PLW1514` (preview rule, checked by a test): 27 `open()` without `encoding=` in `src` and `tools` (system encoding on
+      Windows: a non-ASCII character in a CSV or `.mot` file).
+- [ ] `S307`: `eval` of the content of a file or a text (`WindingUD` CSV header, `solution_data.py` axis request,
+      `_core/check.py` type check): `ast.literal_eval` or direct code; the lambdas of `_core/functions.py` kept (on
+      purpose, `SECURITY.md`).
+- [ ] Hygiene: `RUF100` (62 `noqa` without effect), numpy sections of the docstrings (`D407`, `D409` to `D412`,
+      `D414`: about 300, read by napoleon), `D104` (103 `__init__.py` without docstring), `RUF059` (98 unpacked
+      variables unused), `W605` (2 escapes of a test regex).
+- [ ] `ruff format` of `tests`, `tools`, `tutorials`, `docs` (198 of 474 test files not formatted; the CI checks
+      `src/pyleecan` only): one commit in `.git-blame-ignore-revs`, then checked by the CI.
+- [ ] CI: `permissions: contents: read` in `tests.yml` (default token rights today), actions pinned by SHA (updated by
+      Dependabot), `zizmor` (workflow audit) in the lint job.
+- [ ] Sphinx: `intersphinx` (numpy, scipy, pydantic, matplotlib), `nitpicky` (cross-references not found are silent
+      today), a `linkcheck` job.
+- [ ] Type hints before the release: 1355 parameters and 868 return types missing in `src` (ruff `ANN`); target: the
+      public API fully typed (`tests/data/public_api.txt` shows the types).
+- [ ] Tests: `pytest-xdist` (parallel runs), `xfail_strict = true`, branch coverage.
+- [ ] 103 `TODO` comments in 43 modules of the package, linked to no task: each one done, a backlog task, or deleted.
+- [ ] Spelling checked (`typos` or `codespell` in pre-commit), `.gitattributes` cleaned (`export-ignore` of v1,
+      unused by `uv_build`; `* text=auto`).
+- Style rules not planned (low value, many changes): `SIM` (679), `RET` (507), `C4` (561), `ARG` (748 unused
+  arguments, mostly interface methods: Step 16 may use them), `G003`/`G004` (54 log messages built before the call),
+  `NPY002` (6 legacy `np.random`), `PT` (236, of which 129 `assert a and b`).
 - Lint rules not planned: `PTH` (pathlib, 1100, churn without bugs), complexity (`PLR09xx`), `E501` (the formatter
   handles the code; long docstrings), `ERA001` (1871 blocks of commented code: removed package by package with the
   cleanup of Steps 16 and 17).
