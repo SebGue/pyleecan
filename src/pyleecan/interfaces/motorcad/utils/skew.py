@@ -58,7 +58,7 @@ def other_to_P(
             idx_skew += 1
             skew_list.append(skew_value)
 
-        except:
+        except Exception:
             pass
 
     # add skew in obj machine

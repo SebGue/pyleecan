@@ -335,7 +335,7 @@ class TestComplexRulecurve_B_H(object):
             try:
                 tab_curve = machine.stator.mat_type.mag.BH_curve.value
                 raise Exception("BH_curve.value should not be defined")
-            except:
+            except Exception:
                 pass
 
         else:

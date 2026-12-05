@@ -506,7 +506,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         except KeyboardInterrupt:
             raise KeyboardInterrupt("Stopped by the user.")
 
-        except:
+        except Exception:
             # Logging
             print("The following simulation failed :", file=tb)
 

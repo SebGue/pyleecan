@@ -196,7 +196,7 @@ class WTableParameterModel(QAbstractTableModel):
 
             try:
                 new_value = cls(value)
-            except:
+            except Exception:
                 return False
 
             if self.data(index, role=Qt.ItemDataRole.EditRole) != new_value:

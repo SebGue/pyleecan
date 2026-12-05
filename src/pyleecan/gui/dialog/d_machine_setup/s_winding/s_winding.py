@@ -285,12 +285,12 @@ class SWinding(Ui_SWinding, QWidget):
         try:
             Ntspc = str(self.obj.winding.comp_Ntsp(self.obj.slot.Zs, lam=self.obj))
             Ntspc = Ntspc[:-2] if Ntspc[-2:] == ".0" else Ntspc
-        except:
+        except Exception:
             Ntspc = "?"
         try:
             Ncspc = str(self.obj.winding.comp_Ncspc(self.obj.slot.Zs, lam=self.obj))
             Ncspc = Ncspc[:-2] if Ncspc[-2:] == ".0" else Ncspc
-        except:
+        except Exception:
             Ncspc = "?"
         self.out_Ncspc.setText(
             self.tr("Coils in series per parallel circuit: ") + Ncspc

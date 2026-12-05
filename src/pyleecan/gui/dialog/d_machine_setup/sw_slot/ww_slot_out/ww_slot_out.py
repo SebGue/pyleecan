@@ -98,7 +98,7 @@ class WWSlotOut(QGroupBox):
             parent.check(lam)
             if parent.check(lam) is None:
                 check = True
-        except:
+        except Exception:
             check = False
         if check:
             # Compute all the needed output as string

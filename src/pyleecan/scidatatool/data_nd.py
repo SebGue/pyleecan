@@ -1556,7 +1556,7 @@ class DataND(Data):
                 if is_norm:
                     try:
                         values = self.normalizations["ref"].normalize(values)
-                    except:
+                    except Exception:
                         raise NormError(
                             "Reference value not specified for normalization"
                         )
@@ -1690,7 +1690,7 @@ class DataND(Data):
             if is_norm:
                 try:
                     values = self.normalizations["ref"].normalize(values)
-                except:
+                except Exception:
                     raise NormError("Reference value not specified for normalization")
         elif unit == "°":
             values = convert(values, "rad", "°")
@@ -4258,7 +4258,7 @@ class DataND(Data):
         if type(value) is list:
             try:
                 value = np.array(value)
-            except:
+            except Exception:
                 pass
         check_var("values", value, "ndarray")
 

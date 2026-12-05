@@ -1229,7 +1229,7 @@ class Lamination(PyleecanModel):
                 try:
                     lam_list = machine.get_lam_list(is_int_to_ext=True, key=label)
                     label += "-" + str(lam_list.index(self))
-                except:
+                except Exception:
                     pass
             # else:
             #     raise ParentMissingError("Error: The slot is not inside a Lamination")

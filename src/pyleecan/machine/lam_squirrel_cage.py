@@ -429,7 +429,7 @@ class LamSquirrelCage(LamSlotWind):
                         color=self.SCR_COLOR,
                     )
                 )  # Full ring
-            except:
+            except Exception:
                 pass
 
         # Display the result

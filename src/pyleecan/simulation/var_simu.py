@@ -643,7 +643,7 @@ class VarSimu(PyleecanModel):
             else:
                 try:
                     data_str = format(value, ".8g")
-                except:
+                except Exception:
                     data_str = "'NA'"
                 msg += param_exp.symbol
                 msg += "="

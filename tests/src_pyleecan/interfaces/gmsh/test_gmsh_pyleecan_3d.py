@@ -3,7 +3,7 @@ import pytest
 
 try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
-except:
+except ImportError:
     gmsh_pyleecan = ImportError
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind

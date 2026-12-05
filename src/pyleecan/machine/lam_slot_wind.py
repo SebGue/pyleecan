@@ -1095,7 +1095,7 @@ class LamSlotWind(LamSlot):
                             w=self.winding.coil_pitch,
                         )
                         head = wdg.get_wdg_overhang(optimize_overhang=False)
-                except:
+                except Exception:
                     wind_mat = None
                     qs = 1
         else:

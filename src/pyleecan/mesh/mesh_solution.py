@@ -434,7 +434,7 @@ class MeshSolution(PyleecanModel):
                 field_name=field_name,
                 is_normal=True,
             )
-        except:
+        except Exception:
             mesh_pv, field_normal_amp, field_name = self.get_mesh_field_pv(
                 *args,
                 label=label,

@@ -225,7 +225,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
                     "Rmax : " + Rmax_txt + " [" + self.u.get_m_name() + "]"
                 )
                 is_set = True
-            except:
+            except Exception:
                 pass
 
         if not is_set:

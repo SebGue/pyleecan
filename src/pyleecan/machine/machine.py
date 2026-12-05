@@ -838,7 +838,7 @@ class Machine(PyleecanModel):
         # get the requested lamination index
         try:
             index = self.get_lam_list_label().index(label)
-        except:
+        except Exception:
             raise LabelInputError(err_msg)
 
         # return requested lamination

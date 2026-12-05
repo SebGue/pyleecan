@@ -378,7 +378,7 @@ def check_dimensions(values, axes):
             else:
                 try:
                     axes_shape.append(int(axis.number))
-                except:
+                except Exception:
                     axes_shape.append(round((axis.final - axis.initial) / axis.step))
 
         if values_shape != tuple(axes_shape):

@@ -159,7 +159,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
             # Update the new GUI according to the slot
             self.update_graph()
             self.w_out.comp_output()
-        except:
+        except Exception:
             QMessageBox().critical(
                 self,
                 self.tr("Error"),

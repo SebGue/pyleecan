@@ -424,7 +424,7 @@ class LamSlotMultiWind(LamSlotMulti):
                 try:
                     wind_mat = self.winding.get_connection_mat(self.get_Zs(), lam=self)
                     qs = self.winding.qs
-                except:
+                except Exception:
                     wind_mat = None
                     qs = 1
         else:
