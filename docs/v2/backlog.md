@@ -152,6 +152,19 @@ the fields accepting None (2026-12-05) and before.
       2026-12-02).
 - [ ] Not implemented (None): `jacobian`, `get_ref_point` of `RefLine3`, `RefQuad4`, `RefQuad9`, `RefTriangle6`.
 
+## Step 17: variables possibly unbound
+
+ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package from `[[tool.ty.overrides]]` of
+`pyproject.toml` once clean; a test for each bug found. Cases on 2026-12-05 (819; clean: `_core`, `geometry`,
+`mechanics`, `post`, `use_case`):
+
+- [ ] `slot` (314, mostly `if` / `elif` chains of the geometry: `hole_m61.py`, `slot_w30.py`)
+- [ ] `scidatatool` (154)
+- [ ] `output` (149)
+- [ ] `interfaces` (33), `simulation` (31), `mesh` (31)
+- [ ] `loss` (24), `gui` (24), `machine` (22), `import_data` (18)
+- [ ] `magnetics` (9), `optimization` (5), `force` (2), `electrical` (2), `material` (1)
+
 ## Bugs and small fixes
 
 - [ ] FEMM tests failing since the magnetic models of the tables (`c824eafba`, `MagFEMM.solution_list` by default

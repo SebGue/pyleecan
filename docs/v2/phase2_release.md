@@ -40,6 +40,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 14. Use cases: validation and non-regression on the same definitions | in progress (maintainer, 2026-12-02) |
 | 15. Mechanical model: `structural` -> `mechanics` (done), modal, vibration, noise (before the release) | in progress |
 | 16. Unused code: methods, fields, tests never used, deleted or wired (before the release) | to do |
+| 17. Variables possibly unbound: ty `possibly-unresolved-reference` in every package (before the release) | in progress |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -632,6 +633,17 @@ Before the release (maintainer, 2026-12-02): the names change once.
 Decided by the maintainer (2026-12-05): the code noticed as unused (methods, fields, tests, parameters never read)
 is gathered in one step, each item deleted, or wired and tested when it is a feature to keep. The list is in the
 backlog (Step 16).
+
+### Step 17: variables possibly unbound
+
+Decided by the maintainer (2026-12-05). ty is the only type checker of the project (CI, zero error); pyright, behind
+Pylance, is not a requirement (its type checking is turned off in the editor: hovers and completion only). Pylance
+found two bugs of a kind ty does not report by default, a variable set in some branches only
+(`LamSquirrelCageMag.build_geometry`, the holes of the last set only; `OutMag.store`): ty's rule
+`possibly-unresolved-reference` reports the same ones (819 against 825 for pyright) and is an error since
+2026-12-05, ignored in the packages not cleaned yet (`[[tool.ty.overrides]]` of `pyproject.toml`). Each package
+leaves the list when it is clean (`else` or a value before the branches, an explicit error for a case not handled,
+a test for each bug found). The counts are in the backlog.
 
 ### Private material of the maintainer
 

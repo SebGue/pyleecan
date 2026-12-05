@@ -164,6 +164,33 @@ exclude = [
     "src/pyleecan/gui/**/ui_*.py",  # Compiled from the .ui files (tools/gui/compile_ui.py)
 ]
 
+[tool.ty.rules]
+# A variable set in some branches only (an if / elif without else...): off by default in ty
+possibly-unresolved-reference = "error"
+
+[[tool.ty.overrides]]
+# Packages not cleaned yet (Step 17 of docs/v2/phase2_release.md): each one leaves the list when it is clean
+include = [
+    "src/pyleecan/electrical/**",
+    "src/pyleecan/force/**",
+    "src/pyleecan/gui/**",
+    "src/pyleecan/import_data/**",
+    "src/pyleecan/interfaces/**",
+    "src/pyleecan/loss/**",
+    "src/pyleecan/machine/**",
+    "src/pyleecan/magnetics/**",
+    "src/pyleecan/material/**",
+    "src/pyleecan/mesh/**",
+    "src/pyleecan/optimization/**",
+    "src/pyleecan/output/**",
+    "src/pyleecan/scidatatool/**",
+    "src/pyleecan/simulation/**",
+    "src/pyleecan/slot/**",
+]
+
+[tool.ty.overrides.rules]
+possibly-unresolved-reference = "ignore"
+
 [tool.ruff]
 exclude = ["*.ipynb"]
 

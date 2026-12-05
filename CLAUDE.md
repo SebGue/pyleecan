@@ -89,7 +89,9 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
   checked by the conventions `tests/conventions/modules.py`. `tests/conftest.py` stays at the root (it applies to
   every test).
 - Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`
-  (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`).
+  (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`). ty is the only type
+  checker (not pyright/Pylance); `possibly-unresolved-reference` is an error, ignored in the packages of
+  `[[tool.ty.overrides]]` not cleaned yet (Step 17).
 
 ## Migration from v1
 
