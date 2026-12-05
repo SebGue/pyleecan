@@ -41,6 +41,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 15. Mechanical model: `structural` -> `mechanics` (done), modal, vibration, noise (before the release) | in progress |
 | 16. Unused code: methods, fields, tests never used, deleted or wired (before the release) | to do |
 | 17. Variables possibly unbound: ty `possibly-unresolved-reference` in every package (before the release) | in progress |
+| 18. Conventions and standards: lint rules, public API and its stability, project files (before the release) | in progress |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -184,6 +185,8 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] CI (`.github/workflows/tests.yml`, 2026-11-30): lint and fast tests on each push, Windows
       and Ubuntu, Python 3.11 and 3.14; first runs green the same day. [ ] Long tests (FEMM) on
       demand.
+- [x] Minimum versions (2026-12-05): job `lowest` of the CI (`uv sync --resolution lowest-direct`, fast tests);
+      the floors raised to the first versions working with numpy 2 and Python 3.11.
 - [x] The tests are moved once: the rename-only commits of the switch first
       (Step 4), then the refactoring.
 
@@ -200,6 +203,9 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] Packaging (2026-11-30, backlog): content of the wheel set in `pyproject.toml` and tested
       (44 -> 10 MB), dependencies and extras (`gmsh`, `optimization`, `omp`, `all`), installed
       in a clean environment; default results in the folder of the user.
+- [x] Optional extras (2026-12-05): `gui` (PySide6, openpyxl, xlrd), `femm`, `mesh` (PyVista, meshio, pyuff),
+      `excel`, `gif`, `motorcad` (sympy); `pip install pyleecan` computes and plots with matplotlib. Every module
+      imports without them but the GUI, FEMM and PyVista ones, whose error names the extra (tested).
 - [ ] Executables for Windows, Ubuntu and macOS: to discuss.
 
 ### Step 9: documentation, migration tool, release
@@ -279,6 +285,15 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
       the DOI of each release; title, version and date of the release, license, repository, authors (names and
       ORCID to ask the maintainer), the reference article of pyleecan as `preferred-citation`. Checked by
       `cffconvert --validate` (a test or the CI), the version kept equal to the one of `pyproject.toml` (test).
+- [ ] Release workflow (tag `v*`): sdist and wheel built, wheel installed in a clean environment and imported
+      without the extras, published on PyPI by Trusted Publishing (OIDC), GitHub release with the section of the
+      CHANGELOG, archived by Zenodo (`CITATION.cff`); version of the tag equal to the one of `pyproject.toml`.
+- [ ] Metadata of `pyproject.toml`: `keywords`, URLs `Documentation` and `Changelog`, classifiers `Typing :: Typed`
+      and `Operating System`.
+- [ ] Dependabot: GitHub Actions and `uv.lock` every week (the job `lowest` keeps the minimum versions tested).
+- [ ] GitHub files with `CONTRIBUTING.md`: issue template for the bugs (versions, a reproducing script or file),
+      template of pull request (test, CHANGELOG, CI), `SECURITY.md` (a file loaded can run a function given by its
+      source).
 - [ ] Code comments naming the migration ("PLAN.md Step N", legacy paths)
       cleaned up.
 - [ ] Pull request to upstream from [roadmap.md](roadmap.md): merge commit, no
@@ -664,6 +679,22 @@ found two bugs of a kind ty does not report by default, a variable set in some b
 2026-12-05, ignored in the packages not cleaned yet (`[[tool.ty.overrides]]` of `pyproject.toml`). Each package
 leaves the list when it is clean (`else` or a value before the branches, an explicit error for a case not handled,
 a test for each bug found). The counts are in the backlog.
+
+### Step 18: conventions and standards
+
+Suggested after the review of the conventions (2026-12-05; done the same day: ruff rules widened from syntax only to
+`F`, `E7`, `B006`..., listed in the CHANGELOG; minimum versions tested; optional extras; `__version__` read from the
+package; numpydoc without `self`; class summaries on one line). Left, details and counts in the backlog
+(Conventions and standards):
+
+- [ ] Lint rules, one commit each: `BLE001`, `B904`, `B905`, `B007`/`PLW2901`, `RUF012`, `T201` (the package writes
+      through its logger), then `I001` and `UP` (automatic, commits listed in `.git-blame-ignore-revs`). Not
+      planned: `PTH`, complexity, `E501`, `ERA001` (with the cleanup of Steps 16 and 17).
+- [ ] Coverage floor (`fail_under`), pre-commit hooks in step with the dev group.
+- [ ] Public API recorded by a test, semantic versioning on it, deprecation for one minor version before a
+      removal; the policy in the documentation.
+- [ ] Support policy of the Python versions in the README (3.11 kept, against SPEC 0).
+- [ ] Summaries of the functions on one line (456), then checked as those of the classes.
 
 ### Private material of the maintainer
 
