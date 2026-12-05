@@ -1339,6 +1339,7 @@ pyleecan.magnetics.Magnetics.angle_stator_shift: float
 pyleecan.magnetics.Magnetics.comp_I_mag(self, output, Time)
 pyleecan.magnetics.Magnetics.comp_axes(self, output)
 pyleecan.magnetics.Magnetics.comp_losses(self, *, output)
+pyleecan.magnetics.Magnetics.get_loss_models(self, *, machine, type_loss_model_core='Steinmetz', is_stacking_factor=True)
 pyleecan.magnetics.Magnetics.get_slice_model(self, *, simu)
 pyleecan.magnetics.Magnetics.is_current_harm: bool
 pyleecan.magnetics.Magnetics.is_get_meshsolution: bool
@@ -3411,6 +3412,7 @@ pyleecan.use_case.UseCaseMTPA.Urms_max: float
 pyleecan.use_case.UseCaseMTPA.get_lut(self)
 pyleecan.use_case.UseCaseMTPA.get_simu(self)
 pyleecan.use_case.UseCaseMTPA.get_values(self, *, output)
+pyleecan.use_case.UseCaseMTPA.is_loss: bool
 pyleecan.use_case.UseCaseMTPA.load_rate: ndarray
 pyleecan.use_case.UseCaseMTPA.lut_case: UseCaseLUTdq | LUTdq | None
 pyleecan.use_case.UseCaseMTPA.lut_dq: LUTdq | None

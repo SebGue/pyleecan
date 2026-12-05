@@ -58,6 +58,11 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   overall losses and the power balance (`OutLoss.comp_power`: input and output power, efficiency, mechanical
   torque). `MagLUT` and `MagLUTdq`: `type_loss_interp`, "mesh" the loss models on the interpolated mesh solution
   of the table (default), "coeff" the coefficients of the losses of the table interpolated.
+  `Magnetics.get_loss_models(machine=machine)`: the loss models of a machine, as the ones of `LossFEA` (cores,
+  proximity, magnets; `type_loss_model_core`, `is_stacking_factor`), for `loss_dict`. The axes of the losses in the
+  magnetic axes (`Magnetics.comp_axes`: "time_loss", the longer period of the stator and rotor frames without
+  anti-periodicity, "freqs_loss", the mean values), the same as `LossFEA` (`pyleecan.loss.utils.axes`), stored in
+  `OutLoss.axes_dict` with the losses (`OutLoss.get_meshsolution`).
   The loss models take the temperatures (`Tsta=`, `Trot=`) in place of the `Loss` object
   (`model.comp_loss_freq(Tsta=20, Trot=20, output=output)`).
 - **GUI pages with errors per field**: a page edits a draft, given to the machine when it is valid.
@@ -79,7 +84,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   their values or their bounds and number, the speed, the steps, the magnetic models; `UseCaseMTPA`: the
   Maximum Torque Per Ampere of a PMSM from its table (`lut_case`: a `UseCaseLUTdq` run first, `lut_path`: the file
   of a table, or `lut_dq`: the table), by load rate and speed within `Urms_max` and `Irms_max`, the electrical
-  model of the table at these points;
+  model of the table at these points, and its magnetic model with the magnetic losses (`is_loss`, the table computed
+  with its mesh solutions);
   `UseCaseSimu`: the objects given, for any other study); a use case is an object of it. `UseCase`, the engine shared by all of them: the
   machines (objects or names of library machines), the variants compared (several machines, magnetic models, or
   `axes` of changes of the simulation: a `VarParamSweep` around the multi-simulation of the study), the changes

@@ -33,6 +33,7 @@ def mtpa_case(**lut):
         Urms_max=1e4,
         Irms_max=100,
         n_interp=20,
+        is_loss=False,  # The linear table has no mesh solutions
         **lut,
     )
 
@@ -71,3 +72,19 @@ def test_one_lut():
         case.get_lut()
     with pytest.raises(TypeError, match="calling the use case"):
         mtpa_case(lut_case=UseCaseLinearLUT()).get_lut()
+
+
+def test_loss_models():
+    """With is_loss, the magnetic model of the table computes the magnetic losses of the machine."""
+    case = mtpa_case(lut_dq=linear_lut())
+    assert case.get_simu().mag is None
+    case.is_loss = True
+    mag = case.get_simu().mag
+    assert type(mag).__name__ == "MagLUTdq"
+    assert mag.LUT_enforced is not None and mag.type_loss_interp == "mesh"
+    assert list(mag.loss_dict) == [
+        "stator core",
+        "stator proximity",
+        "rotor core",
+        "rotor magnets",
+    ]

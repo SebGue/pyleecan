@@ -9,11 +9,14 @@ from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.loss.loss_model import LossModel
+from pyleecan.loss.utils.axes import comp_loss_axes
+from pyleecan.loss.utils.models import get_loss_models
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.output.out_loss import LossName
 from pyleecan.simulation.slice_model import SliceModel
 
 if TYPE_CHECKING:
+    from pyleecan.machine.machine import Machine
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data import Data
     from pyleecan.scidatatool.data_pattern import DataPattern
@@ -233,6 +236,13 @@ class Magnetics(PyleecanModel):
         # Store in axis dict
         axes_dict["time_Tem"] = Time_Tem
 
+        if self.loss_dict:
+            # Axes of the losses: the time axis differs (longer period of the stator and rotor frames, without
+            # anti-periodicity), the frequency axis of their mean values
+            loss_axes, _ = comp_loss_axes(axes_dict)
+            axes_dict["time_loss"] = loss_axes["time"]
+            axes_dict["freqs_loss"] = loss_axes["freqs"]
+
         return axes_dict
 
     def comp_I_mag(
@@ -361,8 +371,64 @@ class Magnetics(PyleecanModel):
             output.loss.loss_dict[name] = model.comp_out_loss(
                 name, Tsta=Tsta, Trot=self.T_mag, output=output
             )
+        axes_mag = output.mag.axes_dict
+        if axes_mag is not None:
+            # Axes of the losses (OutLoss.get_meshsolution), as LossFEA.comp_axes
+            if "time_loss" in axes_mag and "freqs_loss" in axes_mag:
+                loss_axes = {
+                    "time": axes_mag["time_loss"],
+                    "freqs": axes_mag["freqs_loss"],
+                }
+            else:  # Magnetic axes computed by another model (input flux...)
+                loss_axes, _ = comp_loss_axes(axes_mag)
+            if "indice_element" in axes_mag:
+                loss_axes["indice_element"] = axes_mag["indice_element"]
+            output.loss.axes_dict = {
+                key: axis.model_copy(deep=True) for key, axis in loss_axes.items()
+            }
         if not self.is_get_meshsolution:
             output.mag.meshsolution = None
+
+    def get_loss_models(
+        self,
+        *,
+        machine: Machine,
+        type_loss_model_core: str = "Steinmetz",
+        is_stacking_factor: bool = True,
+    ) -> dict[LossName, LossModel]:
+        """Loss models of the magnetic losses of a machine, as the ones of ``LossFEA``, for ``loss_dict``.
+
+        The cores of the stator and rotor, the proximity losses of the stator winding (if any) and the magnets of the
+        rotor (if any), with the coefficients fitted on the loss curves of their materials; the Joule losses are
+        computed by the electrical model.
+
+        Parameters
+        ----------
+        machine : Machine
+            Machine of the simulation (its windings and magnets)
+        type_loss_model_core : {"Bertotti", "Steinmetz"}
+            Loss model of the cores
+        is_stacking_factor : bool
+            True to account for the stacking factor of the laminations in the core losses
+
+        Returns
+        -------
+        loss_dict : dict
+            Loss models by name of the losses ("stator core", "stator proximity", "rotor core", "rotor magnets")
+        """
+        groups = ["stator core", "rotor core"]
+        if getattr(machine.stator, "winding", None) is not None:
+            groups.append("stator winding")
+        has_magnet = getattr(machine.rotor, "has_magnet", None)
+        if has_magnet is not None and has_magnet():
+            groups.append("rotor magnets")
+        models = get_loss_models(
+            groups,
+            type_loss_model_core=type_loss_model_core,
+            is_stacking_factor=is_stacking_factor,
+            is_joule=False,
+        )
+        return cast("dict[LossName, LossModel]", models)
 
     def get_slice_model(self, *, simu: Simulation) -> SliceModel:
         """Compute the slice axis required in any Magnetics module.

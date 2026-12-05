@@ -180,8 +180,10 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
       same check.
 - [ ] FEMM tests failing since the magnetic models of the tables (`c824eafba`, `MagFEMM.solution_list` by default
       `["B", "A_z^{element}"]`): `test_mag_femm_meshsolution_plots.py` (slotless, Prius: plot of `\mu`),
-      `test_mag_femm_plot_contour.py` (two tests), `test_mag_lut.py::test_losses` (to check); the tests ask for the
-      solutions they plot, or the default list changes.
+      `test_mag_femm_plot_contour.py` (two tests), the GUI test `test_s_simu.py::TestSSimu::test_simu` (plot of
+      `A_z`: one result file missing); the tests ask for the solutions they plot, or the default list changes.
+      (`test_mag_lut.py::test_losses`: `MagLUT.run` did not compute the losses of `loss_dict` since they moved to
+      `Magnetics.run`, fixed 2026-12-05.)
 - [ ] FEMM test `test_lamination_comp_mmf_dir.py::test_mmf_dir[param_dict1]` failing in the CI (job `femm`, FEMM 5.0
       on Linux, already at `575cb9d08`): the angle of the MMF is the opposite of the expected one (-809.4 against
       811.65): the sign convention of the case, or of FEMM 5.0, to check.

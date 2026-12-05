@@ -9,13 +9,16 @@ from pyleecan.errors import FieldMissingError
 from pyleecan.loss import (
     LossFEA,
     LossModel,
+    LossModelBertotti,
     LossModelMagnet,
     LossModelProximity,
     LossModelSteinmetz,
 )
+from pyleecan.loss.utils.axes import comp_loss_axes
 from pyleecan.magnetics import MagFEMM
 from pyleecan.mesh import MeshSolution
 from pyleecan.output import OutLoss, Output
+from pyleecan.scidatatool import Data1D, DataLinspace
 from pyleecan.simulation import InputCurrent, OPdq, Simu1
 
 FELEC = 100.0
@@ -97,6 +100,50 @@ def test_comp_power():
     assert out.loss.Tmech_av == pytest.approx(920 / (2 * np.pi * 1500 / 60))
     out.loss.comp_power(output=out)  # Again: "overall" not counted
     assert out.loss.P_out == pytest.approx(920)
+
+
+def test_get_loss_models():
+    """Loss models of the magnetic losses of a machine, as LossFEA: no magnets, no magnet losses."""
+    mag = MagFEMM()
+    loss_dict = mag.get_loss_models(machine=load_machine("Toyota_Prius"))
+    assert list(loss_dict) == [
+        "stator core",
+        "stator proximity",
+        "rotor core",
+        "rotor magnets",
+    ]
+    assert isinstance(loss_dict["stator core"], LossModelSteinmetz)
+    assert loss_dict["stator proximity"].group == "stator winding"
+    loss_dict = mag.get_loss_models(
+        machine=load_machine("SCIM_006"), type_loss_model_core="Bertotti"
+    )
+    assert list(loss_dict) == ["stator core", "stator proximity", "rotor core"]
+    assert isinstance(loss_dict["rotor core"], LossModelBertotti)
+    MagFEMM(loss_dict=loss_dict)  # Accepted by the magnetic model
+
+
+def test_loss_axes():
+    """The axes of the losses stored with them (OutLoss.get_meshsolution): those of Magnetics.comp_axes."""
+    out = output({"stator core": LossModelFixed(group="stator core")})
+    time = DataLinspace(
+        name="time", unit="s", initial=0, final=0.01, number=8, include_endpoint=False
+    )
+    indices = Data1D(name="indice", values=np.arange(2), is_components=True)
+    loss_axes, _ = comp_loss_axes({"time": time})
+    out.mag.axes_dict = {
+        "time": time,
+        "time_loss": loss_axes["time"],
+        "freqs_loss": loss_axes["freqs"],
+        "indice_element": indices,
+    }
+    out.simu.mag.comp_losses(output=out)
+    assert set(out.loss.axes_dict) == {"time", "freqs", "indice_element"}
+    np.testing.assert_array_equal(out.loss.axes_dict["freqs"].get_values(), [0.0])
+    out.loss.axes_dict = None
+    out.mag.meshsolution = MeshSolution()  # Removed by the first call
+    out.mag.axes_dict = {"time": time, "indice_element": indices}  # Another model
+    out.simu.mag.comp_losses(output=out)
+    assert set(out.loss.axes_dict) == {"time", "freqs", "indice_element"}
 
 
 def test_save_load(tmp_path):

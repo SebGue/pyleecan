@@ -265,6 +265,8 @@ class MagLUT(Magnetics):
         ]  # Radius of the torque by Maxwell stress tensor
         output.mag.store(out_dict, axes_dict, output=output)
         output.mag.comp_power(output=output)
+        # Losses of loss_dict (as Magnetics.run): interpolated mesh solution or coefficients of the table
+        self.comp_losses(output=output)
 
     def _interp_meshsolution(
         self,

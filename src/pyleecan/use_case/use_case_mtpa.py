@@ -9,6 +9,7 @@ from pyleecan._core.io.load import load
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+from pyleecan.magnetics.mag_lut_dq import MagLUTdq
 from pyleecan.output.lut_dq import LUTdq
 from pyleecan.output.output import Output
 from pyleecan.output.xoutput import XOutput
@@ -25,8 +26,9 @@ class UseCaseMTPA(UseCase):
 
     At each speed and load rate, the dq currents of the largest torque within the voltage and current limits
     (``LUTdq.comp_MTPA``), then the electrical model of the table (``ElecLUTdq``) at these operating points (one
-    ``VarLoadCurrent``, without magnetic model); values: the currents, voltages, torque, power and Joule losses
-    by load rate and speed, and the ``results``.
+    ``VarLoadCurrent``) and, with ``is_loss``, its magnetic model (``MagLUTdq``) computing the magnetic losses
+    (``Magnetics.get_loss_models``: cores, proximity, magnets) on the mesh solutions of the table interpolated;
+    values: the currents, voltages, torque, power and Joule losses by load rate and speed, and the ``results``.
 
     The table is given in one of three forms: the use case computing it (``lut_case``, run first at the same
     fidelity), the file of a table (``lut_path``), or the table itself (``lut_dq``).
@@ -51,6 +53,8 @@ class UseCaseMTPA(UseCase):
         Average stator temperature, for the resistance of the winding [degC]
     n_interp : int, default 100, minimum 2
         Number of points of the search grid of the MTPA, shared between d and q in proportion to the table
+    is_loss : bool, default True
+        True to compute the magnetic losses (MagLUTdq): the table needs its mesh solutions (UseCaseLUTdq.is_get_meshsolution)
     """
 
     lut_case: UseCaseLUTdq | LUTdq | None = None
@@ -62,6 +66,7 @@ class UseCaseMTPA(UseCase):
     Irms_max: float = Field(gt=0)
     Tsta: float = 20
     n_interp: int = Field(default=100, ge=2)
+    is_loss: bool = True
 
     def get_lut(self) -> LUTdq:
         """Look-up table of the study, from the one of lut_case, lut_path and lut_dq which is given (lut_case
@@ -130,6 +135,12 @@ class UseCaseMTPA(UseCase):
         simu = Simu1(name=self.name, machine=machine)
         simu.input = InputCurrent(OP=OPdq(N0=float(points[0][0])), Nt_tot=8, Na_tot=64)
         simu.elec = ElecLUTdq(eec=eec, LUT_enforced=lut, Tsta=self.Tsta)
+        if self.is_loss:
+            mag = MagLUTdq(
+                LUT_enforced=lut, is_get_meshsolution=True, type_loss_interp="mesh"
+            )
+            mag.loss_dict = mag.get_loss_models(machine=machine)
+            simu.mag = mag
         simu.var_simu = VarLoadCurrent(is_keep_all_output=True)
         simu.var_simu.set_OP_array(
             np.array(points),

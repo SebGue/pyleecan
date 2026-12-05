@@ -79,7 +79,7 @@ def test_not_a_grid():
     """Operating points which are not a rectangular grid (a cross, a point twice and one missing)."""
     with pytest.raises(ValueError, match="not a grid"):
         linear_LUTdq(np.array([0.0, -50, 0]), np.array([0.0, 0, 100])).comp_grid()
-    with pytest.raises(ValueError, match="each \(Id, Iq\) once"):
+    with pytest.raises(ValueError, match=r"each \(Id, Iq\) once"):
         linear_LUTdq(
             np.array([0.0, 0, -50, -50]), np.array([0.0, 0, 0, 100])
         ).comp_grid()
