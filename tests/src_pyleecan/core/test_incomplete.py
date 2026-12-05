@@ -5,6 +5,7 @@ import pytest
 from pyleecan._core.errors import CheckTypeError
 from pyleecan._core.incomplete import (
     incomplete_allowed,
+    incomplete_object,
     is_incomplete_allowed,
     is_optional,
     required_fields,
@@ -13,6 +14,7 @@ from pyleecan._core.io.encoding import encode
 from pyleecan._core.io.load import load
 from pyleecan.machine import LamSlotWind, MachineSIPMSM
 from pyleecan.slot import HoleM50, SlotW10
+from pyleecan.use_case import UseCaseMTPA
 
 
 def test_is_optional():
@@ -58,6 +60,12 @@ def test_incomplete_object():
     slot.W0 = 2e-3
     assert (slot.W0, slot.H0) == (2e-3, 3e-3)
     assert not is_incomplete_allowed()
+
+
+def test_incomplete_object_union_and_limits():
+    """Fields without default typed by a union of classes, or with limits, left empty."""
+    use_case = incomplete_object(UseCaseMTPA)  # LUT: LUTdq | UseCaseLUTdq, Urms_max > 0
+    assert use_case.LUT is None and use_case.Urms_max is None and use_case.N0 is None
 
 
 def test_incomplete_allowed_only_in_the_block():
