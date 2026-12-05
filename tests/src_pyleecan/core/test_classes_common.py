@@ -72,7 +72,7 @@ def test_lookup_legacy_and_unknown_names():
     with pytest.raises(InitUnKnowClassError):
         _import.import_class("_private")
     with pytest.raises(AttributeError):
-        _import.NotAPyleecanClass
+        _import.NotAPyleecanClass  # noqa: B018 (the access raises)
 
 
 def test_lookup_rejects_duplicate_module(tmp_path):

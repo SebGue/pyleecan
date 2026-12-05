@@ -248,7 +248,7 @@ def test_load_opti(file_dict):
                 == ref.problem.constraint[ii].keeper.source
             )
         else:
-            assert False, msg
+            raise AssertionError(msg)
 
     msg = "Error for OptiDesignVar, not converted into OptiDesignVarInterval"
     for ii, designvar in enumerate(old.problem.design_var):

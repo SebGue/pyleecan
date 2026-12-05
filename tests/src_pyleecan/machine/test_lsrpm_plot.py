@@ -137,7 +137,6 @@ def test_LSRPM(tmp_path):
             R3=0.0165,
         )
     )
-    rotor.mat_type
     rotor.bore = BoreLSRPM(N=8, Rarc=0.0375, alpha=0)
 
     # Set shaft

@@ -707,12 +707,12 @@ class Convert(PyleecanModel):
             self.convert_notch_to_P(is_stator)
 
         if is_stator:
-            notch = machine.stator.notch or []
+            notch_list = machine.stator.notch or []
         else:
-            notch = machine.rotor.notch or []
+            notch_list = machine.rotor.notch or []
 
         # add rules based on the number of notch in the machine
-        for nb_notch, notch in enumerate(notch):
+        for nb_notch, notch in enumerate(notch_list):
             if isinstance(notch.notch_shape, SlotM19):
                 self.add_rule_notch_slotM19(is_stator, nb_notch)
             else:

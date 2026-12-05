@@ -31,7 +31,7 @@ def test_unknown():
     with pytest.raises(ValueError, match="No material '../machine/Benchmark'"):
         load_material("../machine/Benchmark")
     with pytest.raises(AttributeError, match="load_nothing"):
-        pyleecan.load_nothing
+        pyleecan.load_nothing  # noqa: B018 (the access raises)
 
 
 def test_no_path_of_an_author():

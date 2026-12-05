@@ -295,6 +295,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
     arguments of `.format`, repeated keys of a dict, `import *`.
   - `E722`: no bare `except:` (it caught `KeyboardInterrupt`: Ctrl+C swallowed during a long run).
   - `B006`: no mutable default argument (`[]`, `{}`: shared by every call; `None` and the value made in the body).
+  - `B011`, `B015`, `B017`, `B018`, `B020`: no `assert False`, no comparison or expression without effect (7 checks
+    of the GUI tests had lost their `assert`), the exception expected by `pytest.raises` named, no loop variable
+    overriding its iterable.
   - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.
   - `TID252`: absolute imports. `N999`: modules in lowercase.
   - `D400`, `D403`, `D415`: docstring summaries starting with a capital letter and ending with a period (PEP 257).
@@ -453,6 +456,8 @@ Machine, slots and windings:
 - `Machine.check`: infinite recursion for most machines, error without shaft, bars of `CondType22`
   refused; the checks of the laminations did not work in a class of the user.
 - `Bore.plot`: color of the stator for a rotor.
+- Assigning a field of a frozen user class: "float expected, float given" (`CheckTypeError`), now an
+  `AttributeError` saying the field can't be changed.
 - `MagElmer`: the material of the magnets written with a missing argument of its format (`IndexError`).
 - `DataND.orthogonal_mp` of a field with more than 2 axes: an `IndexError` of the format of the message in place
   of the assertion; `norm_dict`: the key "speed" given twice.

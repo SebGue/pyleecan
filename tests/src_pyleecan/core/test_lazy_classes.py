@@ -29,7 +29,7 @@ def test_class_of_subpackage(package, class_name):
 def test_unknown_class(package):
     slot = import_module(f"{package}.slot")
     with pytest.raises(AttributeError, match="no attribute 'SlotX'"):
-        slot.SlotX
+        slot.SlotX  # noqa: B018 (the access raises)
     with pytest.raises(ImportError, match="SlotX"):
         exec(f"from {package}.slot import SlotX")
 

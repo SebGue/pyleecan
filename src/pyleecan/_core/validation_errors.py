@@ -74,6 +74,8 @@ def check_error(cls, error, constructor=False):
         return CheckTypeError(f"You must set {', '.join(names)} ({cls.__name__})")
     if kind == "no_such_attribute":
         return AttributeError(f'{cls.__name__} class has no "{name}" property')
+    if kind in ("frozen_instance", "frozen_field"):
+        return AttributeError(f"{cls.__name__}.{name} can't be changed (frozen)")
     for errors, error_class in (
         (_MIN_ERRORS, CheckMinError),
         (_MAX_ERRORS, CheckMaxError),

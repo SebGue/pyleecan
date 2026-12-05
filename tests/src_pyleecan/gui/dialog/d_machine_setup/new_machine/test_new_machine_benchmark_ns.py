@@ -71,7 +71,7 @@ class TestNewMachineBenchmarkNS(object):
         res_path = (tmp_path / "results").as_posix()
         makedirs(res_path)
         # Load data for readibility
-        self.widget.nav_step.count() == 12
+        assert self.widget.nav_step.count() == 12
 
         ################
         # 1 Machine Type

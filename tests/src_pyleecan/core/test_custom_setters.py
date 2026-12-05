@@ -5,6 +5,7 @@ from typing import Any
 import pytest
 
 from pyleecan._core.class_lookup import import_class
+from pyleecan._core.errors import CheckTypeError
 from pyleecan._core.io.encoding import encode
 from pyleecan._core.io.load import load
 from pyleecan._core.functions import (
@@ -93,5 +94,5 @@ def test_object_list_accepts_none_items():
 
 def test_invalid_function_rejected():
     ParamExplorerSet = import_class("ParamExplorerSet")
-    with pytest.raises(Exception):
+    with pytest.raises(CheckTypeError):
         ParamExplorerSet(setter=3)
