@@ -384,6 +384,9 @@ Bugs of v1 fixed in v2.
 - Plots of the machines, laminations, slots, holes (and the GUI): the equal aspect keeps the limits of the
   plot (`set_aspect("equal", adjustable="box")`); matplotlib ignored the y limits with a warning ("Ignoring
   fixed y limits to fulfill fixed data aspect").
+- Legend of the windings (`LamSlotWind.plot`, `LamSlotMultiWind.plot`): an entry by phase and coil direction
+  ("Stator Phase A +", "Stator Phase A -"), in the color of the phase with the motif of the direction, as the
+  coils; it was a color by phase and two white "Phase +", "Phase -" entries (`machine/utils/phase_legend.py`).
 - `Lamination.comp_surfaces`: `Syoke` subtracts the ventilations and notches (it was the whole lamination).
 - `LamSquirrelCageMag.build_geometry`: the surfaces of every set of holes (only the last one was kept), and a
   rotor without hole builds (it was a `NameError`).

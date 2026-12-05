@@ -13,6 +13,7 @@ from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
+from pyleecan.geometry.surface import Surface
 from pyleecan.machine.utils.labels import (
     BAR_LAB,
     BOUNDARY_PROP_LAB,
@@ -36,6 +37,7 @@ from pyleecan.scidatatool.plot.figure import (
     show_fig,
 )
 from pyleecan.scidatatool.utils.dqh_transformation import dqh2n
+from pyleecan.machine.utils.phase_legend import phase_legend
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.simulation.input import (
     CURRENT_DIR_REF,
@@ -1345,32 +1347,23 @@ class LamSlotWind(LamSlot):
 
                 # Add the winding legend only if needed
                 if not is_lam_only and self.winding is not None:
-                    if is_add_sign:
-                        if "Phase +" not in label_leg:
-                            # Adding + and - in the legend as separate patch
-                            patch_leg.append(
-                                mpl_patches.Patch(color="w", hatch=self.PLUS_HATCH)
-                            )
-                            patch_leg[-1].set_edgecolor("k")
-                            label_leg.append("Phase +")
-
-                        if "Phase -" not in label_leg:
-                            # Adding + and - legend
-                            patch_leg.append(
-                                mpl_patches.Patch(color="w", hatch=self.MINUS_HATCH)
-                            )
-                            patch_leg[-1].set_edgecolor("k")
-                            label_leg.append("Phase -")
-
-                    phase_name = [prefix + n for n in gen_name(qs, is_add_phase=True)]
-                    for ii in range(qs):
-                        if not phase_name[ii] in label_leg:
-                            # Avoid adding twice the same label
-                            index = ii % len(self.PHASE_COLORS)
-                            patch_leg.append(
-                                mpl_patches.Patch(color=self.PHASE_COLORS[index])
-                            )
-                            label_leg.append(phase_name[ii])
+                    # Color of each phase, with the motif of each coil direction
+                    hatches = (
+                        {"+": self.PLUS_HATCH, "-": self.MINUS_HATCH}
+                        if is_add_sign
+                        else None
+                    )
+                    for patch, label in zip(
+                        *phase_legend(
+                            [prefix + n for n in gen_name(qs, is_add_phase=True)],
+                            self.PHASE_COLORS,
+                            hatches,
+                            edgecolor=Surface.PATCH_EDGE,
+                        )
+                    ):
+                        if label not in label_leg:  # Avoid adding twice the same label
+                            patch_leg.append(patch)
+                            label_leg.append(label)
 
                 if is_legend:
                     ax.legend(
