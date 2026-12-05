@@ -18,8 +18,8 @@ LD, PHIM = 1e-3, 0.1
 
 def linear_grid():
     """Grid of a linear machine."""
-    Id, Iq = np.array([-100.0, 0.0]), np.array([0.0, 200.0])
-    grid = LUTdq(Id=Id, Iq=Iq, phidm=PHIM, phid=PHIM + LD * Id[:, None] + 0 * Iq)
+    i_d, i_q = np.array([-100.0, 0.0]), np.array([0.0, 200.0])
+    grid = LUTdq(Id=i_d, Iq=i_q, phidm=PHIM, phid=PHIM + LD * i_d[:, None] + 0 * i_q)
     for name in ("phiq", "Lds", "Lqs", "Ldi", "Lqi"):
         setattr(grid, name, np.full((2, 2), 1e-3))
     return grid
@@ -135,14 +135,14 @@ def test_variants():
     assert isinstance(result.output, XOutput)
     assert isinstance(result.output.simu.var_simu, VarParamSweep)
     assert result.output.xoutput_ref_index == 0  # The reference is the first variant
-    Phid = case.map_variants(result.output, lambda out: out.elec.eec.Phid)
-    assert Phid == {
+    phid = case.map_variants(result.output, lambda out: out.elec.eec.Phid)
+    assert phid == {
         "Id = -50 A": pytest.approx(PHIM - 50 * LD),
         "Id = 0": pytest.approx(PHIM),
         "Id = -100 A": pytest.approx(PHIM - 100 * LD),
     }
-    Nt_tot = case.map_variants(result.output, lambda out: out.simu.input.Nt_tot)
-    assert set(Nt_tot.values()) == {16}
+    nt_tot = case.map_variants(result.output, lambda out: out.simu.input.Nt_tot)
+    assert set(nt_tot.values()) == {16}
 
 
 def test_variants_product():

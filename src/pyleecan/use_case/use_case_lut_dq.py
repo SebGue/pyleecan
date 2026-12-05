@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.pyleecan_model import NDArray
-from pyleecan.loss.loss import Loss
 from pyleecan.magnetics.mag_elmer import MagElmer
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.output.lut_dq import LUTdq
@@ -21,14 +20,9 @@ MagneticModel = Literal["MagFEMM", "MagElmer"]
 """Names of the magnetic models of a look-up table"""
 
 
-def _default_magnetic_models() -> list[MagneticModel]:
-    """MagFEMM only."""
-    return ["MagFEMM"]
-
-
 class UseCaseLUTdq(UseCase):
     """Look-up table of a machine on a grid of dq currents: one magnetic simulation per (Id, Iq) (InputCurrent,
-    VarLoadCurrent), the outputs kept (for MagLUT), and its grid (flux linkages, inductances, torque), given to
+    VarLoadCurrent), the outputs kept (for MagLUTdq), and its grid (flux linkages, inductances, torque), given to
     ``ElecLUTdq.LUT_enforced``; values: "grid" (the table reduced to its grid) and the ``results``.
 
     The currents of each axis are given by their values (``Id``) or by their bounds and number (``Id_min``,
@@ -70,8 +64,6 @@ class UseCaseLUTdq(UseCase):
         Number of processes of the magnetic models
     is_get_meshsolution : bool, default False
         True to keep the magnetic fields on the mesh of each simulation (needed by the loss models on the mesh)
-    loss : Loss or None, default None
-        Loss model computed at each operating point of the grid (efficiency maps: ElecLUTdq interpolates the losses); None: no losses
     """
 
     N0: float = Field(default=1000, gt=0)
@@ -87,13 +79,10 @@ class UseCaseLUTdq(UseCase):
     Na_tot: int = Field(default=2048, ge=1)
     is_periodicity_t: bool = True
     is_periodicity_a: bool = True
-    magnetic_models: list[MagneticModel] = Field(
-        default_factory=_default_magnetic_models, min_length=1
-    )
+    magnetic_models: list[MagneticModel] = Field(default=["MagFEMM"], min_length=1)
     Kmesh_fineness: float = 1
     nb_worker: int = Field(default=1, ge=1)
     is_get_meshsolution: bool = False
-    loss: Loss | None = None
 
     def convert_output(self, output: Output) -> LUTdq:
         """The look-up table of the simulations of a variant, with its grid.
@@ -107,12 +96,12 @@ class UseCaseLUTdq(UseCase):
 
         Returns
         -------
-        LUT : LUTdq
+        lut : LUTdq
             Look-up table with the outputs of its simulations and its grid
         """
-        LUT = output if isinstance(output, LUTdq) else LUTdq.from_object(output)
-        LUT.comp_grid()
-        return LUT
+        lut = output if isinstance(output, LUTdq) else LUTdq.from_object(output)
+        lut.comp_grid()
+        return lut
 
     def get_axes(self) -> dict[str, dict[str, dict[str, Any]]]:
         """Comparison axes: the machines, the magnetic models (several), the axes of ``axes``.
@@ -184,7 +173,7 @@ class UseCaseLUTdq(UseCase):
 
     def get_simu(self) -> Simu1:
         """Simulation of the grid: the currents of the grid at N0 (VarLoadCurrent, all outputs kept), the first
-        magnetic model, the loss model.
+        magnetic model.
 
         Parameters
         ----------
@@ -196,8 +185,8 @@ class UseCaseLUTdq(UseCase):
         simu : Simu1
             Simulation of the table
         """
-        Id, Iq = np.meshgrid(*self.get_currents(), indexing="ij")
-        OP = np.column_stack([np.full(Id.size, self.N0), Id.ravel(), Iq.ravel()])
+        i_d, i_q = np.meshgrid(*self.get_currents(), indexing="ij")
+        points = np.column_stack([np.full(i_d.size, self.N0), i_d.ravel(), i_q.ravel()])
         simu = super().get_simu()
         simu.input = InputCurrent(
             OP=OPdq(N0=self.N0),
@@ -205,11 +194,9 @@ class UseCaseLUTdq(UseCase):
             Na_tot=self.Na_tot,
         )
         simu.mag = self.get_magnetics(self.magnetic_models[0])
-        if self.loss is not None:
-            simu.loss = self.loss.model_copy(deep=True)
         simu.var_simu = VarLoadCurrent(is_keep_all_output=True)
         simu.var_simu.set_OP_array(
-            OP, "N0", "Id", "Iq", is_update_input=True, input_index=0, simu=simu
+            points, "N0", "Id", "Iq", is_update_input=True, input_index=0, simu=simu
         )
         return simu
 
@@ -230,12 +217,12 @@ class UseCaseLUTdq(UseCase):
             Values by name
         """
 
-        def grid(LUT: Output) -> LUTdq:
-            if not isinstance(LUT, LUTdq):
+        def grid(lut: Output) -> LUTdq:
+            if not isinstance(lut, LUTdq):
                 raise TypeError(
-                    f"The output of a UseCaseLUTdq is a LUTdq, not {type(LUT).__name__}"
+                    f"The output of a UseCaseLUTdq is a LUTdq, not {type(lut).__name__}"
                 )
-            return LUT.get_grid()
+            return lut.get_grid()
 
         return {"grid": self.map_variants(output, grid)} | super().get_values(
             output=output

@@ -76,8 +76,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A kind of
   study is a class which builds its simulation from a few choices (`UseCaseLUTdq`: the currents of the grid, by
   their values or their bounds and number, the speed, the steps, the magnetic models; `UseCaseMTPA`: the
-  Maximum Torque Per Ampere of a PMSM from its table (a `LUTdq`, or a `UseCaseLUTdq` run first), by load rate and
-  speed within `Urms_max` and `Irms_max` or `Jrms_max`, the electrical model of the table at these points;
+  Maximum Torque Per Ampere of a PMSM from its table (`lut_case`: a `UseCaseLUTdq` run first, `lut_path`: the file
+  of a table, or `lut_dq`: the table), by load rate and speed within `Urms_max` and `Irms_max`, the electrical
+  model of the table at these points;
   `UseCaseSimu`: the objects given, for any other study); a use case is an object of it. `UseCase`, the engine shared by all of them: the
   machines (objects or names of library machines), the variants compared (several machines, magnetic models, or
   `axes` of changes of the simulation: a `VarParamSweep` around the multi-simulation of the study), the changes

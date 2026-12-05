@@ -5,7 +5,6 @@ import numpy as np
 import pytest
 
 from pyleecan import load
-from pyleecan.loss import Loss
 from pyleecan.magnetics import MagElmer, MagFEMM
 from pyleecan.output import LUTdq
 from pyleecan.simulation import InputCurrent, VarLoadCurrent
@@ -59,9 +58,9 @@ def test_fast(tmp_path):
     assert grid.output_list == []  # Reduced to its grid
     assert result.values["N_simu"] == 4
     assert USE_CASE.n_Id == 5  # The definition unchanged
-    LUT = load(tmp_path / "LUT_fast.json")
-    assert isinstance(LUT, LUTdq)
-    np.testing.assert_allclose(LUT.Tem_av, grid.Tem_av)
+    lut = load(tmp_path / "LUT_fast.json")
+    assert isinstance(lut, LUTdq)
+    np.testing.assert_allclose(lut.Tem_av, grid.Tem_av)
 
 
 def test_get_simu():
@@ -74,19 +73,19 @@ def test_get_simu():
     assert simu.loss is None and simu.elec is None
     assert isinstance(simu.var_simu, VarLoadCurrent)
     assert simu.var_simu.is_keep_all_output
-    OP = simu.var_simu.get_OP_array("N0", "Id", "Iq")
-    assert OP.shape == (25, 3) and np.all(OP[:, 0] == 1000)
-    assert set(OP[:, 1]) == set(np.linspace(-200, 0, 5))
-    assert set(OP[:, 2]) == set(np.linspace(0, 200, 5))
+    points = simu.var_simu.get_OP_array("N0", "Id", "Iq")
+    assert points.shape == (25, 3) and np.all(points[:, 0] == 1000)
+    assert set(points[:, 1]) == set(np.linspace(-200, 0, 5))
+    assert set(points[:, 2]) == set(np.linspace(0, 200, 5))
     assert USE_CASE.get_variants() == []
 
 
 def test_currents():
     """The currents of an axis: their values, or their bounds and number."""
     case = UseCaseLUTdq(Id=np.array([-10.0, 0]), Iq_min=0, Iq_max=10, n_Iq=3)
-    Id, Iq = case.get_currents()
-    np.testing.assert_array_equal(Id, [-10, 0])
-    np.testing.assert_array_equal(Iq, [0, 5, 10])
+    i_d, i_q = case.get_currents()
+    np.testing.assert_array_equal(i_d, [-10, 0])
+    np.testing.assert_array_equal(i_q, [0, 5, 10])
     with pytest.raises(ValueError, match="give Id, or Id_min, Id_max and n_Id"):
         UseCaseLUTdq(Iq=np.zeros(1)).get_currents()
     with pytest.raises(ValueError, match="give one or the other"):
@@ -105,10 +104,3 @@ def test_magnetic_models():
         USE_CASE.model_copy(
             update={"magnetic_models": ["MagFEMM", "MagFEMM"]}
         ).get_axes()
-
-
-def test_loss():
-    """A loss model computed at each operating point of the grid."""
-    case = USE_CASE.model_copy(update={"loss": Loss(Tsta=100)})
-    simu = case.get_simu()
-    assert isinstance(simu.loss, Loss) and simu.loss is not case.loss

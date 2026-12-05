@@ -13,8 +13,15 @@ from pyleecan._core.incomplete import (
 from pyleecan._core.io.encoding import encode
 from pyleecan._core.io.load import load
 from pyleecan.machine import LamSlotWind, MachineSIPMSM
+from pyleecan.output import LUTdq
 from pyleecan.slot import HoleM50, SlotW10
-from pyleecan.use_case import UseCaseMTPA
+from pyleecan.use_case import UseCaseLUTdq, UseCaseMTPA
+
+
+class UseCaseFromLUT(UseCaseMTPA):
+    """A field without default typed by a union of classes."""
+
+    lut: LUTdq | UseCaseLUTdq
 
 
 def test_is_optional():
@@ -64,8 +71,8 @@ def test_incomplete_object():
 
 def test_incomplete_object_union_and_limits():
     """Fields without default typed by a union of classes, or with limits, left empty."""
-    use_case = incomplete_object(UseCaseMTPA)  # LUT: LUTdq | UseCaseLUTdq, Urms_max > 0
-    assert use_case.LUT is None and use_case.Urms_max is None and use_case.N0 is None
+    use_case = incomplete_object(UseCaseFromLUT)  # Urms_max > 0, Irms_max > 0
+    assert use_case.lut is None and use_case.Urms_max is None and use_case.N0 is None
 
 
 def test_incomplete_allowed_only_in_the_block():

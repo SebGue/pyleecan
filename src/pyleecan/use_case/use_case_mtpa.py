@@ -5,10 +5,10 @@ from typing import Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.io.load import load
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
-from pyleecan.machine.machine import Machine
 from pyleecan.output.lut_dq import LUTdq
 from pyleecan.output.output import Output
 from pyleecan.output.xoutput import XOutput
@@ -26,65 +26,44 @@ class UseCaseMTPA(UseCase):
     table (``ElecLUTdq``) at these operating points (one ``VarLoadCurrent``, without magnetic model); values: the
     currents, voltages, torque, power and Joule losses by load rate and speed, and the ``results``.
 
-    The table is a ``LUTdq`` or a ``UseCaseLUTdq``, run first at the same fidelity. The current is limited by
-    ``Irms_max`` or by the current density ``Jrms_max`` in the stator conductors.
+    The table is given in one of three forms: the use case computing it (``lut_case``, run first at the same
+    fidelity), the file of a table (``lut_path``), or the table itself (``lut_dq``).
 
     Attributes
     ----------
-    LUT : LUTdq | UseCaseLUTdq
-        Look-up table of the machine, or its use case (run first)
+    lut_case : UseCaseLUTdq | LUTdq or None, default None
+        Use case of the look-up table, run first (replaced by its table while the use case runs); None: lut_path or lut_dq given
+    lut_path : str, default ""
+        File of the look-up table (JSON of a LUTdq, as saved by UseCaseLUTdq); "": lut_case or lut_dq given
+    lut_dq : LUTdq or None, default None
+        Look-up table of the machine; None: lut_case or lut_path given
     N0 : ndarray
         Speeds [rpm]
     load_rate : ndarray, default array([1.])
         Torques asked, as fractions of the maximum torque at each speed (1: the torque-speed curve; 0: no torque)
     Urms_max : float
         Maximum RMS phase voltage [Vrms]
-    Irms_max : float or None, default None
-        Maximum RMS phase current; None: given by Jrms_max [Arms]
-    Jrms_max : float or None, default None
-        Maximum RMS current density in the stator conductors; None: Irms_max given [A/m2]
+    Irms_max : float
+        Maximum RMS phase current [Arms]
     Tsta : float, default 20
         Average stator temperature, for the resistance of the winding [degC]
     n_interp : int, default 100, minimum 2
         Number of points of the search grid of the MTPA, shared between d and q in proportion to the table
     """
 
-    LUT: LUTdq | UseCaseLUTdq
+    lut_case: UseCaseLUTdq | LUTdq | None = None
+    lut_path: str = ""
+    lut_dq: LUTdq | None = None
     N0: NDArray
     load_rate: NDArray = Field(default_factory=lambda: np.array([1.0]))
     Urms_max: float = Field(gt=0)
-    Irms_max: float | None = Field(default=None, gt=0)
-    Jrms_max: float | None = Field(default=None, gt=0)
+    Irms_max: float = Field(gt=0)
     Tsta: float = 20
     n_interp: int = Field(default=100, ge=2)
 
-    def get_Irms_max(self, *, machine: Machine) -> float:
-        """Maximum RMS phase current: Irms_max, or Jrms_max times the conductor area of a phase path.
-
-        Parameters
-        ----------
-        self : UseCaseMTPA
-            a UseCaseMTPA object
-        machine : Machine
-            Machine of the table
-
-        Returns
-        -------
-        Irms_max : float
-            Maximum RMS phase current [Arms]
-        """
-        if (self.Irms_max is None) == (self.Jrms_max is None):
-            raise ValueError(
-                f"{self.name}: give the current limit by Irms_max or by Jrms_max (one of them)"
-            )
-        if self.Irms_max is not None:
-            return self.Irms_max
-        assert self.Jrms_max is not None  # Checked above
-        winding = machine.stator.winding
-        return self.Jrms_max * winding.conductor.comp_surface_active() * winding.Npcp
-
-    def get_LUT(self) -> LUTdq:
-        """Look-up table of the study (its use case already run by the call of the use case).
+    def get_lut(self) -> LUTdq:
+        """Look-up table of the study, from the one of lut_case, lut_path and lut_dq which is given (lut_case
+        already run by the call of the use case).
 
         Parameters
         ----------
@@ -93,17 +72,38 @@ class UseCaseMTPA(UseCase):
 
         Returns
         -------
-        LUT : LUTdq
+        lut : LUTdq
             Look-up table with its grid
         """
-        if not isinstance(self.LUT, LUTdq):
-            raise TypeError(
-                f"{self.name}: the table is computed by calling the use case (use_case() or"
-                f' use_case(fidelity="fast")), not {type(self.LUT).__name__}'
+        given = [
+            name
+            for name, is_given in (
+                ("lut_case", self.lut_case is not None),
+                ("lut_path", bool(self.lut_path)),
+                ("lut_dq", self.lut_dq is not None),
             )
-        if self.LUT.Id is None or self.LUT.Iq is None:
-            self.LUT.comp_grid()
-        return self.LUT
+            if is_given
+        ]
+        if len(given) != 1:
+            raise ValueError(
+                f"{self.name}: give the look-up table by one of lut_case, lut_path and lut_dq"
+                f" ({', '.join(given) if given else 'none'} given)"
+            )
+        if self.lut_case is not None:
+            if not isinstance(self.lut_case, LUTdq):
+                raise TypeError(
+                    f"{self.name}: the table of lut_case is computed by calling the use case (use_case() or"
+                    f' use_case(fidelity="fast")), not by get_lut'
+                )
+            lut = self.lut_case
+        elif self.lut_path:
+            lut = load(self.lut_path, LUTdq)
+        else:
+            assert self.lut_dq is not None  # The one given (checked above)
+            lut = self.lut_dq
+        if lut.Id is None or lut.Iq is None:
+            lut.comp_grid()
+        return lut
 
     def get_simu(self) -> Simu1:
         """Simulation of the MTPA: the operating points searched in the table, by load rate then speed, solved by the
@@ -119,29 +119,28 @@ class UseCaseMTPA(UseCase):
         simu : Simu1
             Simulation of the MTPA
         """
-        LUT = self.get_LUT()
-        machine = LUT.simu.machine.model_copy(deep=True)
+        lut = self.get_lut()
+        machine = lut.simu.machine.model_copy(deep=True)
         eec = EEC_PMSM(Tsta=self.Tsta)
-        Rs = eec.comp_R1(machine=machine)
-        Irms_max = self.get_Irms_max(machine=machine)
-        OP = []
+        rs = eec.comp_R1(machine=machine)
+        points = []
         for load_rate in np.atleast_1d(self.load_rate):
-            for N0 in np.atleast_1d(self.N0):
-                point = LUT.comp_MTPA(
-                    N0=float(N0),
-                    Rs=Rs,
+            for speed in np.atleast_1d(self.N0):
+                point = lut.comp_MTPA(
+                    N0=float(speed),
+                    Rs=rs,
                     Urms_max=self.Urms_max,
-                    Irms_max=Irms_max,
+                    Irms_max=self.Irms_max,
                     load_rate=float(load_rate),
                     n_interp=self.n_interp,
                 )
-                OP.append([N0, point["Id"], point["Iq"]])
+                points.append([speed, point["Id"], point["Iq"]])
         simu = Simu1(name=self.name, machine=machine)
-        simu.input = InputCurrent(OP=OPdq(N0=float(OP[0][0])), Nt_tot=8, Na_tot=64)
-        simu.elec = ElecLUTdq(eec=eec, LUT_enforced=LUT, Tsta=self.Tsta)
+        simu.input = InputCurrent(OP=OPdq(N0=float(points[0][0])), Nt_tot=8, Na_tot=64)
+        simu.elec = ElecLUTdq(eec=eec, LUT_enforced=lut, Tsta=self.Tsta)
         simu.var_simu = VarLoadCurrent(is_keep_all_output=True)
         simu.var_simu.set_OP_array(
-            np.array(OP),
+            np.array(points),
             "N0",
             "Id",
             "Iq",
@@ -173,37 +172,37 @@ class UseCaseMTPA(UseCase):
                 f"The output of a UseCaseMTPA is an XOutput, not {type(output).__name__}"
             )
         load_rate = np.atleast_1d(self.load_rate)
-        N0 = np.atleast_1d(self.N0)
-        shape = (load_rate.size, N0.size)
+        speeds = np.atleast_1d(self.N0)
+        shape = (load_rate.size, speeds.size)
         columns: dict[str, list[float]] = {
             name: []
             for name in ("Id", "Iq", "Ud", "Uq", "Tem_av", "Pem_av", "Pj_losses")
         }
         for index in range(len(output)):
             elec = output.get_output(index).elec
-            OP, Tem_av, Pem_av, Pj_losses = (
+            op, tem_av, pem_av, pj_losses = (
                 elec.OP,
                 elec.Tem_av,
                 elec.Pem_av,
                 elec.Pj_losses,
             )
-            if OP is None or Tem_av is None or Pem_av is None or Pj_losses is None:
+            if op is None or tem_av is None or pem_av is None or pj_losses is None:
                 raise ValueError(
                     f"{self.name}: the operating point {index} has no electrical output"
                 )
-            for name, value in OP.get_Id_Iq().items():
+            for name, value in op.get_Id_Iq().items():
                 columns[name].append(value)
-            for name, value in OP.get_Ud_Uq().items():
+            for name, value in op.get_Ud_Uq().items():
                 columns[name].append(value)
-            columns["Tem_av"].append(Tem_av)
-            columns["Pem_av"].append(Pem_av)
-            columns["Pj_losses"].append(Pj_losses)
+            columns["Tem_av"].append(tem_av)
+            columns["Pem_av"].append(pem_av)
+            columns["Pj_losses"].append(pj_losses)
         values = {
             name: np.array(column, dtype=float).reshape(shape)
             for name, column in columns.items()
         }
         values["I0"] = np.hypot(values["Id"], values["Iq"])
         values["U0"] = np.hypot(values["Ud"], values["Uq"])
-        values["N0"] = np.broadcast_to(N0, shape).copy()
+        values["N0"] = np.broadcast_to(speeds, shape).copy()
         values["load_rate"] = np.broadcast_to(load_rate[:, None], shape).copy()
         return values | super().get_values(output=output)

@@ -589,21 +589,27 @@ the same definitions.
         `UseCaseLUTdq` (`UseCaseLUT` renamed): `Simu1`, `InputCurrent`, `VarLoadCurrent` (all outputs kept), the
         grid of currents by values (`Id`) or bounds and number (`Id_min`, `Id_max`, `n_Id`), `N0`, `Nt_tot`,
         `Na_tot`, periodicities, `magnetic_models` (`["MagFEMM", "MagElmer"]`: compared), `Kmesh_fineness`,
-        `nb_worker`, `is_get_meshsolution`, `loss` (losses at each point of the grid, for the efficiency maps);
+        `nb_worker`, `is_get_meshsolution` (the `loss` field removed, 2026-12-05);
         its output a `LUTdq` with its grid, ready for `LUT_enforced`. `UseCaseSimu`: the objects given, for the
         studies without a class.
       - A use case: an object of a kind of study (the validation cases: one definition, `full` and `fast`).
-      Tests: `use_case/test_use_case` (variants, dependencies, files, without FEMM), `use_case/test_use_case_lut_dq`.
+      Tests: `use_case/test_use_case` (variants, dependencies, files, without FEMM), `use_case/test_use_case_lut_dq`,
+      `use_case/test_use_case_mtpa` (a linear table, no FEMM).
+      Names of functions, arguments and variables in lowercase (PEP 8, ruff N802, N803, N806) in the modules new in v2
+      (2026-12-05: `use_case` and its tests, `per-file-ignores` of `pyproject.toml`); the modules of v1 keep theirs
+      in 2.0 (not to differ too much from v1), and so do the fields named after the quantities of v1 (`N0`, `Id`,
+      `n_Id`, `Urms_max`: the names of `OPdq`, `InputCurrent`, `LUTdq.comp_MTPA`).
 - [ ] Children of the studies of the maintainer (2026-12-02): losses at operating points (`MagLUT` and `LossFEA`
       on a table, sine currents), losses with PWM currents (after the port of the PWM model), a look-up table
       compared with a reference table, simulations compared between them (variants of one use case, done), the
-      MTPA (`UseCaseMTPA`: its table a `LUTdq` or a `UseCaseLUTdq` run first).
+      MTPA (`UseCaseMTPA`: its table given by `lut_case`, a `UseCaseLUTdq` run first, `lut_path`, its file, or
+      `lut_dq`, the table).
       Validated locally on the private data first, nothing of it public.
   - [ ] `UseCaseMTPA` (2026-12-05): MTPA by load rate and speed from the table (`LUTdq.comp_MTPA`, `n_interp`
         100: 10 misses the limit circle), then `ElecLUTdq` at these points (a `VarLoadCurrent` without magnetic
         model; the same resistance as the search). Shown in the marimo tutorial `tutorials/tuto_mtpa_pmsm.py`
-        (Toyota Prius, limits of the v1 validation: 400 Vrms, 30 A/mm2; run by the maintainer first). To do: its
-        tests (a linear table, no FEMM), the v1 validation `test_elec_lut_dq_solve_mtpa.py` as a use case at
+        (Toyota Prius, 400 Vrms, 200 Arms; run by the maintainer first). Tests: `use_case/test_use_case_mtpa` (the
+        three forms of the table on a linear table, no FEMM). To do: the v1 validation `test_elec_lut_dq_solve_mtpa.py` as a use case at
         "full", marimo notebooks in `tests/tutorials`.
 - [ ] Each validation case of `tests/validation` becomes a use case (with its reference); its test runs it at
       `full`; the non-regression test of the same feature runs it at `fast` (one definition instead of two copies).
