@@ -75,18 +75,7 @@ class RequestedAxis(PyleecanModel):
         axis,
         is_real,
         *,
-        operation_list=[
-            "max",
-            "min",
-            "sum",
-            "rss",
-            "mean",
-            "rms",
-            "integrate",
-            "integrate_local",
-            "derivate",
-            "antiderivate",
-        ],
+        operation_list=None,
     ) -> None:
         """Computes the vector 'axis' in the unit required, using conversions and symmetries if needed.
 
@@ -102,6 +91,19 @@ class RequestedAxis(PyleecanModel):
             Operations which can be asked on an axis
         """
 
+        if operation_list is None:
+            operation_list = [
+                "max",
+                "min",
+                "sum",
+                "rss",
+                "mean",
+                "rms",
+                "integrate",
+                "integrate_local",
+                "derivate",
+                "antiderivate",
+            ]
         if self.operation is not None:
             module = import_module("pyleecan.scidatatool.utils.conversions")
             getattr(module, self.operation)  # Conversion function

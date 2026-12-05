@@ -57,7 +57,7 @@ class InputFlux(InputCurrent):
         *,
         simu: Simulation,
         output: Output,
-        VERBOSE_KEY={"B_{rad}": "Radial", "B_{circ}": "Tangential", "B_{ax}": "Axial"},
+        VERBOSE_KEY=None,
     ) -> None:
         """Generate the input for the force/stress module (magnetic output).
 
@@ -74,6 +74,12 @@ class InputFlux(InputCurrent):
         """
 
         # Call InputCurrent.gen_input()
+        if VERBOSE_KEY is None:
+            VERBOSE_KEY = {
+                "B_{rad}": "Radial",
+                "B_{circ}": "Tangential",
+                "B_{ax}": "Axial",
+            }
         InputCurrent.gen_input(self, simu=simu, output=output)
 
         if simu.machine is not None:

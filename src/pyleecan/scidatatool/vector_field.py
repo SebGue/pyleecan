@@ -201,7 +201,7 @@ class VectorField(PyleecanModel):
         rotation_speed: float,
         is_waveform: bool,
         atol: float = 1e-9,
-        sym_t_new: dict = {},
+        sym_t_new: dict | None = None,
         atol_freq: float = 1e-6,
     ) -> VectorField:
         """Change referential of vectorfield given input rotation speed (algebric to include rotation direction).
@@ -228,6 +228,8 @@ class VectorField(PyleecanModel):
         """
 
         # Init referential changed VectorField
+        if sym_t_new is None:
+            sym_t_new = {}
         vf_new = type(self)(name=self.name, symbol=self.symbol, components={})
 
         # Loop on components to convert them to new referential
@@ -378,7 +380,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
 
@@ -401,6 +403,8 @@ class VectorField(PyleecanModel):
         list of 1Darray of axes values, ndarray of field values
         """
 
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
@@ -555,7 +559,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
     ):
         """Returns the list of the cartesian (x,y,z) components of the field, using conversions and symmetries if needed.
 
@@ -578,6 +582,8 @@ class VectorField(PyleecanModel):
         list of 1Darray of axes values, ndarray of field values
         """
 
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
@@ -803,7 +809,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
 
@@ -824,6 +830,8 @@ class VectorField(PyleecanModel):
         list of 1Darray of axes values, ndarray of field values
         """
 
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
@@ -1000,7 +1008,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
     ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
 
@@ -1021,6 +1029,8 @@ class VectorField(PyleecanModel):
         list of 1Darray of axes values, ndarray of field values
         """
 
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
@@ -1201,7 +1211,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
         is_squeeze: bool = True,
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
@@ -1226,6 +1236,8 @@ class VectorField(PyleecanModel):
         list of 1Darray of axes values, ndarray of field values
         """
 
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
@@ -1449,7 +1461,7 @@ class VectorField(PyleecanModel):
         return return_dict
 
     def get_vectorfield_along(
-        self, *args, unit="SI", is_norm: bool = False, axis_data: dict | None = {}
+        self, *args, unit="SI", is_norm: bool = False, axis_data: dict | None = None
     ):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
 
@@ -1471,6 +1483,8 @@ class VectorField(PyleecanModel):
         a VectorField object
         """
 
+        if axis_data is None:
+            axis_data = {}
         comp_dict: dict[str, DataND] = {}
 
         for comp in self.components:  # Call get_data_along on each component
@@ -1485,7 +1499,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
         is_squeeze: bool = True,
     ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
@@ -1510,6 +1524,8 @@ class VectorField(PyleecanModel):
         list of 1Darray of axes values, ndarray of field values
         """
 
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
@@ -1748,11 +1764,11 @@ class VectorField(PyleecanModel):
         is_norm: bool = False,
         unit: str = "SI",
         component_list: list | None = None,
-        data_list: list = [],
-        legend_list: list = [],
+        data_list: list | None = None,
+        legend_list: list | None = None,
         color_list: list | None = None,
         linestyles=None,
-        linewidth_list=[1.5],
+        linewidth_list=None,
         save_path: str | None = None,
         x_min: float | None = None,
         x_max: float | None = None,
@@ -1878,6 +1894,12 @@ class VectorField(PyleecanModel):
         from pyleecan.scidatatool.data_pattern import DataPattern
 
         # Special case of quiver plot
+        if linewidth_list is None:
+            linewidth_list = [1.5]
+        if legend_list is None:
+            legend_list = []
+        if data_list is None:
+            data_list = []
         if type_plot == "quiver":
             if component_list is None:
                 title = "Total " + self.name
@@ -2115,11 +2137,11 @@ class VectorField(PyleecanModel):
         is_norm: bool = False,
         unit: str = "SI",
         component_list: list | None = None,
-        data_list: list = [],
-        legend_list: list = [],
+        data_list: list | None = None,
+        legend_list: list | None = None,
         color_list: list | None = None,
         linestyles=None,
-        linewidth_list=[1.5],
+        linewidth_list=None,
         save_path: str | None = None,
         x_min: float | None = None,
         x_max: float | None = None,
@@ -2251,6 +2273,12 @@ class VectorField(PyleecanModel):
         """
 
         # Special case of quiver plot
+        if linewidth_list is None:
+            linewidth_list = [1.5]
+        if legend_list is None:
+            legend_list = []
+        if data_list is None:
+            data_list = []
         if type_plot == "quiver":
             # list of png to make the gif
             images = []

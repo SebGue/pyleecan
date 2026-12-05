@@ -1055,7 +1055,7 @@ class MeshSolution(PyleecanModel):
 
     def perm_coord(
         self,
-        perm_coord_list: list = [0, 1, 2],
+        perm_coord_list: list | None = None,
     ) -> None:
         """Permute coordinates of Mesh Solution in place.
 
@@ -1067,6 +1067,8 @@ class MeshSolution(PyleecanModel):
             list of the coordinates to be permuted
 
         """
+        if perm_coord_list is None:
+            perm_coord_list = [0, 1, 2]
         len_perm_coord_list = len(perm_coord_list)
 
         # swap mesh solution

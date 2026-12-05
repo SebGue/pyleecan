@@ -79,7 +79,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def comp_gmsh_mesh_dict(
-        surface: Surface, element_size: float, user_mesh_dict: dict = {}
+        surface: Surface, element_size: float, user_mesh_dict: dict | None = None
     ) -> dict:
         """Returns the number of mesh elements on each line of the surface
         to match the element_size.
@@ -104,6 +104,8 @@ class gmsh_pyleecan:
             Dictionary containing the number of element of each line of the surface
         """
 
+        if user_mesh_dict is None:
+            user_mesh_dict = {}
         mesh_dict = {}
         # TO-DO: Airgap surfaces are special cases due to the boolean operations
         if "Airgap" in short_label(surface.label):
@@ -141,7 +143,7 @@ class gmsh_pyleecan:
         boundary_prop: dict,
         is_lam_only_S: bool = False,
         is_lam_only_R: bool = False,
-        user_mesh_dict: dict = {},
+        user_mesh_dict: dict | None = None,
         path_save: str = "GMSH_model.msh",
         is_sliding_band: bool = False,
         is_airbox: bool = False,
@@ -181,6 +183,8 @@ class gmsh_pyleecan:
             dictionary containing the main parameters of GMSH File
         """
         # check some input parameter
+        if user_mesh_dict is None:
+            user_mesh_dict = {}
         if is_lam_only_S and is_lam_only_R:
             raise InputError(
                 "is_lam_only_S and is_lam_only_R can't be True at the same time"
@@ -1587,7 +1591,7 @@ class gmsh_pyleecan:
     def _add_agline_to_dict(
         gmodel: Any,
         line: Line,
-        d: dict = {},
+        d: dict | None = None,
         idx: int = 0,
         mesh_size: float = 0.01,
         n_elements: int = 0,
@@ -1618,6 +1622,8 @@ class gmsh_pyleecan:
         """
 
         # TO-DO: Allow repeated points for the rotor and stator sliding bands
+        if d is None:
+            d = {}
         dlines = []
         ltag = None
         btag, bx, by = gmsh_pyleecan._find_point_tag(d, line.get_begin())
@@ -1750,7 +1756,7 @@ class gmsh_pyleecan:
         return None
 
     @staticmethod
-    def _find_lines_from_point(d: dict = {}, ptag: int = -1) -> list:
+    def _find_lines_from_point(d: dict | None = None, ptag: int = -1) -> list:
         """Find lines that have the given point tag.
 
         Parameters
@@ -1765,6 +1771,8 @@ class gmsh_pyleecan:
         ltag : int
             List of line tags
         """
+        if d is None:
+            d = {}
         lines = []
         for s_data in d.values():
             for lvalues in s_data.values():
@@ -1779,7 +1787,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def _find_point_tag(
-        d: dict = {}, p: complex = complex(0.0, 0.0)
+        d: dict | None = None, p: complex = complex(0.0, 0.0)
     ) -> tuple[int | None, float, float]:
         """Find a point in the GMSH dictionary.
 
@@ -1799,6 +1807,8 @@ class gmsh_pyleecan:
         imag : float
             Imaginary coordinates of point
         """
+        if d is None:
+            d = {}
         tol = 1e-6
         for s_data in d.values():
             for lvalues in s_data.values():
@@ -1814,7 +1824,7 @@ class gmsh_pyleecan:
         return None, p.real, p.imag
 
     @staticmethod
-    def _find_points_from_line(d: dict = {}, ltag: int = -1) -> list:
+    def _find_points_from_line(d: dict | None = None, ltag: int = -1) -> list:
         """Find points tag from existing lines.
 
         Parameters
@@ -1829,6 +1839,8 @@ class gmsh_pyleecan:
         coord : float
             Coordinates of point if found
         """
+        if d is None:
+            d = {}
         btag = None
         etag = None
         ctag = None

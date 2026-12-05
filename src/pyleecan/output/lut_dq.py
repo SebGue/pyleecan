@@ -1051,10 +1051,12 @@ def _interp_losses(
     Id: np.ndarray,
     Iq: np.ndarray,
     N0: float,
-    exclude_models: list[str] = [],
+    exclude_models: list[str] | None = None,
 ) -> np.ndarray:
     """Losses of the simulations of the table at the speed N0, interpolated on its grid at (Id, Iq) (N, 5):
     joule, stator core, magnets, rotor core, proximity (meant for LossFEA, its model names)."""
+    if exclude_models is None:
+        exclude_models = []
     name_list = ["joule", "stator core", "magnets", "rotor core", "proximity"]
     if len(LUT.output_list) == 0:
         raise ValueError(

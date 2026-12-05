@@ -216,7 +216,7 @@ class ForceTensor(Force):
         self,
         M: np.ndarray,
         Nt_tot,
-        polynomial_coeffs=[[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]],
+        polynomial_coeffs=None,
     ):
         """Compute magnetostrictive tensor.
 
@@ -243,6 +243,8 @@ class ForceTensor(Force):
 
         """
         # Coeffs from a reference material in IEEETranMagn2004
+        if polynomial_coeffs is None:
+            polynomial_coeffs = [[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]]
         a10 = polynomial_coeffs[0][0]
         a12 = polynomial_coeffs[0][1]
         a14 = polynomial_coeffs[0][2]
@@ -289,7 +291,7 @@ class ForceTensor(Force):
         indice,
         dim,
         Nt_tot,
-        polynomial_coeffs: list = [[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]],
+        polynomial_coeffs: list | None = None,
     ):
         """Compute nodal forces with a loop on elements and nodes.
 
@@ -326,6 +328,8 @@ class ForceTensor(Force):
         """
 
         # For every type of element (now only Triangle3, TO BE extended)
+        if polynomial_coeffs is None:
+            polynomial_coeffs = [[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]]
         for key in mesh.element_dict:
             # Number of nodes per element
             nb_node_per_element = mesh.element_dict[key].nb_node_per_element

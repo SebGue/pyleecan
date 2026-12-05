@@ -67,7 +67,7 @@ class DataDual(DataND):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
         is_squeeze: bool = True,
         is_magnitude: bool = False,
         corr_unit=None,
@@ -99,6 +99,8 @@ class DataDual(DataND):
         """
 
         # Get best attributes (time/space or fourier)
+        if axis_data is None:
+            axis_data = {}
         if self.is_freq(*args):
             self.axes = self.axes_df
             self.values = self.values_df

@@ -117,12 +117,12 @@ class DataND(Data):
         rotation_speed: float,
         is_waveform: bool,
         atol: float = 1e-9,
-        axes_list_change: list[Data] = [],
-        arg_list: list = [],
+        axes_list_change: list[Data] | None = None,
+        arg_list: list | None = None,
         freqs_new: np.ndarray = np.array([]),
         I1: np.ndarray = np.array([]),
         Irf_un: np.ndarray = np.array([]),
-        sym_t_new={},
+        sym_t_new=None,
         ta_in: tuple = tuple(),
         ta_out: tuple = tuple(),
         atol_freq: float = 1e-6,
@@ -185,6 +185,12 @@ class DataND(Data):
         from pyleecan.scidatatool.data_linspace import DataLinspace
         from pyleecan.scidatatool.data_pattern import DataPattern
 
+        if sym_t_new is None:
+            sym_t_new = {}
+        if arg_list is None:
+            arg_list = []
+        if axes_list_change is None:
+            axes_list_change = []
         if is_waveform:
             # Local import: avoids circular imports
             from pyleecan.scidatatool.data_time import (
@@ -368,7 +374,11 @@ class DataND(Data):
         )
 
     def compare_along(
-        self, *args, data_list: list = [], unit: str = "SI", is_norm: bool = False
+        self,
+        *args,
+        data_list: list | None = None,
+        unit: str = "SI",
+        is_norm: bool = False,
     ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
 
@@ -388,6 +398,8 @@ class DataND(Data):
         -------
         list of 1Darray of axis values, ndarrays of fields
         """
+        if data_list is None:
+            data_list = []
         if data_list == []:
             return self.get_along(args, unit=unit, is_norm=is_norm)
         else:
@@ -440,7 +452,11 @@ class DataND(Data):
             return return_dict
 
     def compare_magnitude_along(
-        self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False
+        self,
+        *args,
+        unit: str = "SI",
+        data_list: list | None = None,
+        is_norm: bool = False,
     ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
 
@@ -460,6 +476,8 @@ class DataND(Data):
         -------
         list of 1Darray of axis values, ndarrays of fields
         """
+        if data_list is None:
+            data_list = []
         if data_list == []:
             return self.get_magnitude_along(args, unit=unit, is_norm=is_norm)
         else:
@@ -512,7 +530,11 @@ class DataND(Data):
             return return_dict
 
     def compare_phase_along(
-        self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False
+        self,
+        *args,
+        unit: str = "SI",
+        data_list: list | None = None,
+        is_norm: bool = False,
     ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
 
@@ -532,6 +554,8 @@ class DataND(Data):
         -------
         list of 1Darray of axis values, ndarrays of fields
         """
+        if data_list is None:
+            data_list = []
         if data_list == []:
             return self.get_phase_along(args, unit=unit, is_norm=is_norm)
         else:
@@ -592,8 +616,8 @@ class DataND(Data):
         file_name=None,
         file_format: str = "csv",
         is_multiple_files: bool = False,
-        plot_options={},
-        CHAR_LIST=["$", "{", "}"],
+        plot_options=None,
+        CHAR_LIST=None,
     ) -> None:
         """Exports the sliced or interpolated version of the data, using conversions and symmetries if needed, in a file.
 
@@ -626,6 +650,10 @@ class DataND(Data):
         """
 
         # If args not specified, write only oneperiod/pattern
+        if CHAR_LIST is None:
+            CHAR_LIST = ["$", "{", "}"]
+        if plot_options is None:
+            plot_options = {}
         if args == tuple():
             # Dynamic import to avoid loop
             # Local import: avoids circular imports
@@ -835,8 +863,8 @@ class DataND(Data):
     def filter_spectral_leakage(
         self,
         freqs_th: np.ndarray,
-        axes_list_filt: list[Data] = [],
-        arg_list: list = [],
+        axes_list_filt: list[Data] | None = None,
+        arg_list: list | None = None,
         Wmatf: np.ndarray = np.array([]),
         If: np.ndarray = np.array([]),
         is_return_calc_data: bool = False,
@@ -880,6 +908,10 @@ class DataND(Data):
         from pyleecan.scidatatool.data_freq import DataFreq
         from pyleecan.scidatatool.data_pattern import DataPattern
 
+        if arg_list is None:
+            arg_list = []
+        if axes_list_filt is None:
+            axes_list_filt = []
         if len(axes_list_filt) == 0 or len(arg_list) == 0:
             # Get fft along frequency axis (keep other axes)
             arg_list = []  # Reinstantiate a different list
@@ -1029,7 +1061,7 @@ class DataND(Data):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
         is_squeeze: bool = True,
         is_magnitude: bool = False,
         corr_unit=None,
@@ -1060,6 +1092,8 @@ class DataND(Data):
         list of 1Darray of axes values, ndarray of field values
         """
         # Read the axes input in args
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
@@ -1167,7 +1201,7 @@ class DataND(Data):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
     ) -> DataND:
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
 
@@ -1188,6 +1222,8 @@ class DataND(Data):
         a DataND object
         """
 
+        if axis_data is None:
+            axis_data = {}
         if "dB" in unit:
             results = self.get_magnitude_along(
                 *args, is_squeeze=False, unit=unit, is_norm=is_norm, axis_data=axis_data
@@ -1371,7 +1407,7 @@ class DataND(Data):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
         is_squeeze: bool = True,
         is_sum: bool = True,
         corr_unit=None,
@@ -1401,6 +1437,8 @@ class DataND(Data):
         -------
         list of 1Darray of axes values, ndarray of magnitude values
         """
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
@@ -1659,7 +1697,7 @@ class DataND(Data):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict | None = {},
+        axis_data: dict | None = None,
     ):
         """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
 
@@ -1679,6 +1717,8 @@ class DataND(Data):
         -------
         list of 1Darray of axes values, ndarray of magnitude values
         """
+        if axis_data is None:
+            axis_data = {}
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
         return_dict = self.get_along(args, axis_data=axis_data)
@@ -1806,13 +1846,13 @@ class DataND(Data):
         axis_data=None,
         is_norm: bool = False,
         unit: str = "SI",
-        overall_axes=[],
+        overall_axes=None,
         contribution_axis=None,
-        data_list: list = [],
-        legend_list: list = [],
+        data_list: list | None = None,
+        legend_list: list | None = None,
         color_list: list | None = None,
         linestyles=None,
-        linewidth_list=[1.5],
+        linewidth_list=None,
         save_path: str | None = None,
         x_min: float | None = None,
         x_max: float | None = None,
@@ -1947,6 +1987,14 @@ class DataND(Data):
         from pyleecan.scidatatool.data_pattern import DataPattern
 
         # Extract arg_list it the function called from another script with *arg_list
+        if linewidth_list is None:
+            linewidth_list = [1.5]
+        if legend_list is None:
+            legend_list = []
+        if data_list is None:
+            data_list = []
+        if overall_axes is None:
+            overall_axes = []
         if len(arg_list) == 1 and type(arg_list[0]) == tuple:
             arg_list = arg_list[0]
 

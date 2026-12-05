@@ -350,7 +350,9 @@ def comp_fftn(values: np.ndarray, axes_list, is_real: bool = True):
 #     return values_IFT
 
 
-def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_list=[]):
+def comp_ifftn(
+    values: np.ndarray, axes_requ_list, is_real: bool = True, axes_list=None
+):
     """Computes the Inverse Fourier Transform.
 
     Parameters
@@ -369,6 +371,8 @@ def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_li
     IFT
     """
 
+    if axes_list is None:
+        axes_list = []
     axes = []
     shape = []
     is_onereal = False

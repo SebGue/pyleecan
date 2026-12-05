@@ -576,7 +576,7 @@ class Winding(PyleecanModel):
         return angle_vec
 
     def comp_winding_factor(
-        self, Harmonics: list[float] = [1], *, lam: Lamination
+        self, Harmonics: list[float] | None = None, *, lam: Lamination
     ) -> np.ndarray:
         """Compute the winding factor of phase 1 (asuming symmetry).
 
@@ -599,6 +599,8 @@ class Winding(PyleecanModel):
 
         """
 
+        if Harmonics is None:
+            Harmonics = [1]
         if lam.slot is None:
             raise WindingError(
                 "ERROR: The Winding object must be in a Lamination object with Slot."

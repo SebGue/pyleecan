@@ -1300,10 +1300,10 @@ class femm_pyleecan:
         type_BH_rotor: int = 0,
         kgeo_fineness: float = 1,
         kmesh_fineness: float = 1,
-        user_FEMM_dict: dict = {},
+        user_FEMM_dict: dict | None = None,
         path_save: str | None = "FEMM_model.fem",
         is_sliding_band: bool = True,
-        transform_list: list = [],
+        transform_list: list | None = None,
         rotor_dxf: DXFImport | None = None,
         stator_dxf: DXFImport | None = None,
         is_fast_draw: bool = False,
@@ -1371,6 +1371,10 @@ class femm_pyleecan:
             dictionary containing the main parameters of FEMM (including circuits and materials)
         """
 
+        if transform_list is None:
+            transform_list = []
+        if user_FEMM_dict is None:
+            user_FEMM_dict = {}
         if transform_list not in [None, []] and is_fast_draw:
             is_fast_draw = False
             get_logger(output).debug("Removing fast_draw for transform_list in FEMM")

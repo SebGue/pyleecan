@@ -440,7 +440,7 @@ class MeshVTK(Mesh):
 
     def perm_coord(
         self,
-        perm_coord_list: list = [0, 1, 2],
+        perm_coord_list: list | None = None,
         path_meshVTK: str | None = None,
     ) -> MeshVTK:
         """Returns the current MeshVTK object with permuted coordinates.
@@ -461,6 +461,8 @@ class MeshVTK(Mesh):
 
         """
         # convert into MeshMat object
+        if perm_coord_list is None:
+            perm_coord_list = [0, 1, 2]
         mesh_mat = self.convert(meshtype="MeshMat", scale=1)
 
         # extract nodes en elements

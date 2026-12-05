@@ -18,10 +18,10 @@ if TYPE_CHECKING:
 def plot_2D(
     Xdatas: np.ndarray | list,
     Ydatas: list,
-    legend_list: list = [""],
+    legend_list: list | None = None,
     color_list: list | None = None,
     linestyle_list=None,
-    linewidth_list: list = [1.5],
+    linewidth_list: list | None = None,
     title: str = "",
     xlabel: str = "",
     ylabel: str = "",
@@ -144,6 +144,10 @@ def plot_2D(
     """
 
     # Set is_show_fig if is None
+    if linewidth_list is None:
+        linewidth_list = [1.5]
+    if legend_list is None:
+        legend_list = [""]
     if is_show_fig is None:
         is_show_fig = True if fig is None else False
 

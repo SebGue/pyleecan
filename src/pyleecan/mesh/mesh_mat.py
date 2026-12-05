@@ -319,7 +319,7 @@ class MeshMat(Mesh):
     def get_element(
         self,
         element_indices: Optional[Union[int, List[int]]] = None,
-        element_name: Union[List[str], str] = [],
+        element_name: Union[List[str], str] | None = None,
     ) -> Tuple[Dict[str, Any], int, Dict[str, Any]]:
         """Return the connectivity for one selected element.
 
@@ -342,6 +342,8 @@ class MeshMat(Mesh):
             Dict of the element element_indices for each ElementMat
         """
 
+        if element_name is None:
+            element_name = []
         if isinstance(element_indices, (int, np.integer)):
             element_indices = [int(element_indices)]
 
@@ -388,7 +390,7 @@ class MeshMat(Mesh):
     def get_element_area(
         self,
         element_indices: Optional[List[int]] = None,
-        element_name: Union[List[str], str] = [],
+        element_name: Union[List[str], str] | None = None,
     ) -> np.ndarray:
         """
         Return the area of the elements on the outer surface.
@@ -407,6 +409,8 @@ class MeshMat(Mesh):
         areas: ndarray
             Area of the elements
         """
+        if element_name is None:
+            element_name = []
         logger = get_logger(self)
         area = []
 
@@ -442,7 +446,7 @@ class MeshMat(Mesh):
     def get_element_coordinate(
         self,
         element_indices: Optional[List[int]] = None,
-        element_name: Union[List[str], str] = [],
+        element_name: Union[List[str], str] | None = None,
     ) -> Dict[str, np.ndarray]:
         """Return a connectivity matrix where the nodes indices are replaced by their coordinates.
 
@@ -462,6 +466,8 @@ class MeshMat(Mesh):
 
         """
 
+        if element_name is None:
+            element_name = []
         element_name = self._check_element_name(
             element_mat_dict=self.element_dict, element_name=element_name
         )
