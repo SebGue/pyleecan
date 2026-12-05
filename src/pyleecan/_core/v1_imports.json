@@ -4320,14 +4320,14 @@
 "pyleecan.loggers": {
 "DEFAULT_LOG_NAME": "from pyleecan._core.config.loggers import DEFAULT_LOG_NAME",
 "GUI_LOG_NAME": "from pyleecan._core.config.loggers import GUI_LOG_NAME",
-"SUB_LOG_LIST": "from pyleecan._core.config.loggers import SUB_LOG_LIST",
+"SUB_LOG_LIST": "removed, the loggers of the modules need no setup: they use the handlers of their parent",
 "CONSOLE_LEVEL": "from pyleecan._core.config.loggers import CONSOLE_LEVEL",
 "CONSOLE_FORMAT": "from pyleecan._core.config.loggers import CONSOLE_FORMAT",
 "CONSOLE_DATE_FORMAT": "from pyleecan._core.config.loggers import CONSOLE_DATE_FORMAT",
 "FILE_LEVEL": "from pyleecan._core.config.loggers import FILE_LEVEL",
 "FILE_FORMAT": "from pyleecan._core.config.loggers import FILE_FORMAT",
 "FILE_DATE_FORMAT": "from pyleecan._core.config.loggers import FILE_DATE_FORMAT",
-"gen_logger_config_dict": "from pyleecan._core.config.loggers import gen_logger_config_dict",
+"gen_logger_config_dict": "removed, pyleecan no longer uses dictConfig (it closed the handlers of the application): set_logger(name, log_path) sets up a logger",
 "init_default_log": "from pyleecan._core.config.loggers import init_default_log"
 },
 "pyleecan.run_GUI": {

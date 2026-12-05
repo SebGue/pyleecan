@@ -6902,7 +6902,7 @@
     "to": "pyleecan._core.config.loggers:GUI_LOG_NAME"
    },
    "SUB_LOG_LIST": {
-    "to": "pyleecan._core.config.loggers:SUB_LOG_LIST"
+    "removed": "the loggers of the modules need no setup: they use the handlers of their parent"
    },
    "CONSOLE_LEVEL": {
     "to": "pyleecan._core.config.loggers:CONSOLE_LEVEL"
@@ -6923,7 +6923,7 @@
     "to": "pyleecan._core.config.loggers:FILE_DATE_FORMAT"
    },
    "gen_logger_config_dict": {
-    "to": "pyleecan._core.config.loggers:gen_logger_config_dict"
+    "removed": "pyleecan no longer uses dictConfig (it closed the handlers of the application): set_logger(name, log_path) sets up a logger"
    },
    "init_default_log": {
     "to": "pyleecan._core.config.loggers:init_default_log"

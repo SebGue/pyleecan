@@ -14,6 +14,7 @@ import numpy as np
 
 from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import OptimizationAttributeError
+from pyleecan._core.config.loggers import get_log_file
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_design_var_interval import (
     OptiDesignVarInterval,
@@ -856,22 +857,12 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         self.check_optimization_input()
 
         # Display information
-        try:
-            filename = getattr(get_logger(self).handlers[0], "stream").name
-            print(
-                "{} Starting optimization... \n\tLog file: {}\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
-                    datetime.now().strftime("%H:%M:%S"),
-                    filename,
-                    self.nb_gen,
-                    self.size_pop,
-                )
-            )
-        except (AttributeError, IndexError):
-            print(
-                "{} Starting optimization...\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
-                    datetime.now().strftime("%H:%M:%S"), self.nb_gen, self.size_pop
-                )
-            )
+        print(
+            f"{datetime.now().strftime('%H:%M:%S')} Starting optimization...\n"
+            f"\tLog file: {get_log_file(get_logger(self)) or 'none'}\n"
+            f"\tNumber of generations: {self.nb_gen}\n"
+            f"\tPopulation size: {self.size_pop}\n"
+        )
 
         try:
             # Keep number of evalutation to create the shape

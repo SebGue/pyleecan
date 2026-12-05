@@ -396,6 +396,13 @@ Files and configuration:
   same time could read a truncated file.
 - The log file grew without limit (84 MB seen): `pyleecan.log` is limited to 10 MiB, the previous one kept as
   `pyleecan.log.1`.
+- Logging of the application: importing pyleecan removed the handlers of the root logger (`logging.basicConfig`
+  done before was lost), each simulation closed every handler of the process (`dictConfig`), and the messages of
+  pyleecan never reached the handlers of the application. Pyleecan now sets up its own loggers only: its messages
+  are printed (and written in the log file) while the application has not configured logging, then given to its
+  handlers, at the level of its root logger (no debug messages).
+- Optimization (`OptiGenAlgNsga2Deap`, `OptiBayesAlgSmoot`): "Log file: <stdout>" printed in place of the log
+  file; the start message of the Bayesian solver was always the short one (an error of its format, caught).
 
 Machine, slots and windings:
 

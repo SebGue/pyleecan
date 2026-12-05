@@ -8,6 +8,7 @@ from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import OptimizationAttributeError
+from pyleecan._core.config.loggers import get_log_file
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_bayes_alg import OptiBayesAlg
 from pyleecan.optimization.opti_design_var_interval import (
@@ -320,19 +321,11 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         self.check_optimization_input()
 
         # Display information
-        try:
-            filename = getattr(get_logger(self).handlers[0], "stream").name
-            print(
-                "{} Starting optimization... \n\tLog file: {}\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
-                    datetime.now().strftime("%H:%M:%S"), filename, self.nb_iter
-                )
-            )
-        except (AttributeError, IndexError):
-            print(
-                "{} Starting optimization...\n\tNumber of iterations: {}\n\t".format(
-                    datetime.now().strftime("%H:%M:%S"), self.nb_iter
-                )
-            )
+        print(
+            f"{datetime.now().strftime('%H:%M:%S')} Starting optimization...\n"
+            f"\tLog file: {get_log_file(get_logger(self)) or 'none'}\n"
+            f"\tNumber of iterations: {self.nb_iter}\n"
+        )
 
         try:
             # Add the reference output to multi_output

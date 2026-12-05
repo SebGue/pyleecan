@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import os
-from logging.config import dictConfig
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
@@ -9,7 +8,7 @@ from pydantic import Field
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger, logger_context
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan._core.config.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
+from pyleecan._core.config.loggers import DEFAULT_LOG_NAME, set_logger
 from pyleecan.machine.machine import Machine
 from pyleecan.post.post import Post
 from pyleecan.simulation.input import Input
@@ -151,13 +150,9 @@ class Simulation(PyleecanModel):
             log_name = self.name
 
         if self.layer == 0:  # Create logger only once for top simulation
-            log_dict = gen_logger_config_dict(log_name)
-
-            # Update log file
+            # Console and log file of the simulation, in its result folder
             log_path = os.path.join(output.get_path_result(), log_name + ".log")
-            log_dict["handlers"]["file_handler"]["filename"] = log_path
-            # Create the loggers
-            dictConfig(log_dict)
+            set_logger(log_name, log_path)
 
         # Set the logger in the simulation
         self.logger_name = log_name

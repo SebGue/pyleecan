@@ -12,7 +12,7 @@ from pyleecan._core.errors import FieldMissingError, VarSimuError
 from pyleecan._core.functions import SourceFunction
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan._core.config.loggers import CONSOLE_LEVEL
+from pyleecan._core.config.loggers import CONSOLE_LEVEL, set_console_level
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.post.post import Post
 from pyleecan.scidatatool.data import Data
@@ -862,7 +862,7 @@ class VarSimu(PyleecanModel):
             simulation.layer_log_warn is not None
             and simulation.layer >= simulation.layer_log_warn
         ):
-            get_logger(simulation).handlers[0].level = WARNING
+            set_console_level(get_logger(simulation), WARNING)
 
         # Run the simulation with/without error handling
         if stop_if_error:
@@ -878,7 +878,7 @@ class VarSimu(PyleecanModel):
                 result = None
 
         # Revert logger level
-        get_logger(simulation).handlers[0].level = CONSOLE_LEVEL
+        set_console_level(get_logger(simulation), CONSOLE_LEVEL)
 
         # Datakeepers
         index = simulation.index
