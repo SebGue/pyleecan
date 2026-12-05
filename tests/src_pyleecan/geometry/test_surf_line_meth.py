@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from mock import MagicMock
+from unittest.mock import MagicMock
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.segment import Segment

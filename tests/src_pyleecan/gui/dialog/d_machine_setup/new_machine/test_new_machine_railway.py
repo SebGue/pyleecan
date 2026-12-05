@@ -6,7 +6,7 @@ from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
 
 from PySide6 import QtWidgets
-import mock
+from unittest import mock
 import pytest
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.shaft import Shaft

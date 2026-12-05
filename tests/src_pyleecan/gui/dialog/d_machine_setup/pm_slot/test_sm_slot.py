@@ -3,7 +3,7 @@
 import sys
 from PySide6 import QtWidgets
 from numpy import pi
-import mock
+from unittest import mock
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lam_slot_mag_ns import LamSlotMagNS

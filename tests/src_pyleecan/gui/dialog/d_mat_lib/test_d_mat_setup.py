@@ -3,7 +3,7 @@
 import sys
 from os import mkdir
 from os.path import join, isfile
-import mock
+from unittest import mock
 from random import uniform
 from shutil import copyfile
 from numpy import array, transpose

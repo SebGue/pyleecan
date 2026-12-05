@@ -1,6 +1,6 @@
 from PySide6 import QtWidgets
 from os.path import join
-import mock
+from unittest import mock
 import sys
 import logging
 import pytest

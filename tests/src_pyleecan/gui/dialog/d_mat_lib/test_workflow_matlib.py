@@ -2,7 +2,7 @@ import sys
 from os.path import isfile, join
 from shutil import copytree
 import pytest
-import mock
+from unittest import mock
 from PySide6 import QtWidgets
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, load, load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup

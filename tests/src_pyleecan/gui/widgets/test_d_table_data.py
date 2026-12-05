@@ -2,7 +2,7 @@
 
 import sys
 from numpy import array
-import mock
+from unittest import mock
 from PySide6 import QtWidgets
 from os.path import isfile, join
 from pyleecan.gui.widgets.w_table_data.d_table_data import DTableData

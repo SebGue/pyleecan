@@ -3,7 +3,7 @@
 from os.path import isfile
 
 import matplotlib.pyplot as plt
-import mock
+from unittest import mock
 import pytest
 from PySide6 import QtWidgets
 

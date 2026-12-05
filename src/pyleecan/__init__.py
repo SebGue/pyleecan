@@ -10,7 +10,9 @@ if TYPE_CHECKING:
 
 __all__ = ["USER_DIR", "library_path", "load", "load_machine", "load_material", "main"]
 
-__version__ = "2.0.0a1"
+if TYPE_CHECKING:
+    __version__: str
+    """Version of the installed package (the one of pyproject.toml), read on first access"""
 
 init_default_log()
 install()  # Errors of the v1 imports
@@ -22,7 +24,13 @@ if "marimo" in sys.modules:
 
 
 def __getattr__(name):
-    """Public names given on first access: ``from pyleecan import load``."""
+    """Public names given on first access: ``from pyleecan import load``, ``__version__``."""
+    if name == "__version__":
+        # Imported here: importlib.metadata only loaded when the version is read
+        from importlib.metadata import version
+
+        globals()[name] = value = version("pyleecan")  # Read once
+        return value
     if name in ("load", "load_machine", "load_material", "library_path"):
         from pyleecan._core.io import load as module
 

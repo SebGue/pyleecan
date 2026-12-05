@@ -7,7 +7,7 @@ from numpy import max as np_max
 
 from PySide6 import QtWidgets
 import pytest
-import mock
+from unittest import mock
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup

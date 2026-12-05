@@ -4,7 +4,7 @@ from os.path import join, isfile
 
 import sys
 
-import mock  # for unittest of raw_input
+from unittest import mock  # for unittest of raw_input
 from PySide6 import QtWidgets
 
 from pyleecan.machine.machine_syrm import MachineSyRM

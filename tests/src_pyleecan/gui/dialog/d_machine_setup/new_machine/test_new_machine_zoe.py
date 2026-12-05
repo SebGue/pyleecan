@@ -6,7 +6,7 @@ from os import makedirs, listdir
 from numpy import max as np_max
 
 from PySide6 import QtWidgets
-import mock
+from unittest import mock
 import pytest
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.machine.shaft import Shaft

@@ -2,7 +2,7 @@
 
 from os.path import join
 
-import mock
+from unittest import mock
 import pytest
 
 from pyleecan._core.io.load import load, load_matlib

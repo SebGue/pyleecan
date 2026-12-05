@@ -1,7 +1,7 @@
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 from os.path import join, isfile
-import mock
+from unittest import mock
 import sys
 import logging
 from numpy import pi

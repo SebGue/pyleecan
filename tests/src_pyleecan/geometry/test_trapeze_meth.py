@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from pyleecan.geometry.trapeze import Trapeze
 from pyleecan.geometry.segment import Segment
-from mock import MagicMock
+from unittest.mock import MagicMock
 from numpy import pi
 
 

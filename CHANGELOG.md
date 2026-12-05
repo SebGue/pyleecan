@@ -242,6 +242,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `OutLossModel.get_loss_scalar` without coefficients returns `scalar_value` (an empty `coeff_dict` gave 0).
 - Version 2.0.0a1 (pre-release). The version of a file is compared as in PEP 440 (`packaging`, a new dependency):
   a file saved by a pre-release (`pyleecan_2.0.0a1`) loads; the comparison of v1 failed on it.
+  `pyleecan.__version__` is read from the installed package: the version is only written in `pyproject.toml`.
 - The `comp_*` methods of the equivalent circuits return what they set: `EEC.comp_R1`, `EEC_PMSM.comp_Ld`,
   `comp_Lq` (None without current on the axis), `comp_Phidq` (`(Phid, Phiq)`), `comp_Phidq_mag`
   (`(Phid_mag, Phiq_mag)`), `EEC_SCIM.comp_K21` (`(K21Z, K21I)`), `comp_R2`, `comp_L1`, `comp_L2`.

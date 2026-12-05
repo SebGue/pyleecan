@@ -5,7 +5,7 @@ import os
 from os.path import join
 from os import makedirs
 import pytest
-import mock
+from unittest import mock
 from multiprocessing import cpu_count
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest

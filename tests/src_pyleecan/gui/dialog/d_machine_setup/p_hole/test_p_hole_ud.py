@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import sys
-import mock
+from unittest import mock
 from os.path import join
 
 from PySide6 import QtWidgets

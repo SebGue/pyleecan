@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import sys
-import mock
+from unittest import mock
 
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar

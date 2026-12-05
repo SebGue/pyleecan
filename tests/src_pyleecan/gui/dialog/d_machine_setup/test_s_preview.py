@@ -1,6 +1,6 @@
 import sys
 from os.path import join, isfile
-import mock
+from unittest import mock
 import pytest
 from PySide6 import QtWidgets
 

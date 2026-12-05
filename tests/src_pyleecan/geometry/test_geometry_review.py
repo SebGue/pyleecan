@@ -1,7 +1,7 @@
 """Step 14 geometry review: default edge colors of get_patches, empty SurfLine,
 missing FEMM_dict of Surface.draw_FEMM."""
 
-import mock
+from unittest import mock
 import numpy as np
 import pytest
 from matplotlib.colors import to_rgba

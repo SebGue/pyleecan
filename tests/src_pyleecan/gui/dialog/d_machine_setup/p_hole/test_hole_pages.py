@@ -2,7 +2,7 @@
 
 from os.path import join
 
-import mock
+from unittest import mock
 import pytest
 
 from pyleecan import load_machine

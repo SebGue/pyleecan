@@ -3,7 +3,7 @@
 from os.path import join
 import sys
 import logging
-import mock
+from unittest import mock
 
 from PySide6 import QtWidgets
 
