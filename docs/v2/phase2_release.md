@@ -689,9 +689,10 @@ Suggested after the review of the conventions (2026-12-05; done the same day: ru
 package; numpydoc without `self`; class summaries on one line). Left, details and counts in the backlog
 (Conventions and standards):
 
-- [ ] Lint rules, one commit each: `BLE001`, `B904`, `B905`, `B007`/`PLW2901`, `RUF012`, `T201` (the package writes
-      through its logger), then `I001` and `UP` (automatic, commits listed in `.git-blame-ignore-revs`). Not
-      planned: `PTH`, complexity, `E501`, `ERA001` (with the cleanup of Steps 16 and 17).
+- [x] Lint rules, one commit each (2026-12-05): `B904`, `B007` (a bug: the centers of `VentilationPolar`), `B905`,
+      `PLW2901`, `RUF012`, `T201` (the package writes through its logger), `BLE001` out of the GUI (a test which caught
+      its own assertion), then `I` and `UP` (automatic, commits listed in `.git-blame-ignore-revs`). Not planned:
+      `PTH`, complexity, `E501`, `ERA001` (with the cleanup of Steps 16 and 17); `BLE001` of the GUI in the backlog.
 - [x] pre-commit hooks in step with the dev group (2026-12-05): ruff of `uv.lock` in pre-commit and the CI (tested),
       `check-toml`, `check-yaml`, `check-merge-conflict`, `end-of-file-fixer` (its fixes in a commit of
       `.git-blame-ignore-revs`), the convention tests in the manual stage.

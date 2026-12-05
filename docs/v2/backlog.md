@@ -216,21 +216,11 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
 
 Suggested on 2026-12-05 after the review of the conventions (lint rules widened, extras, minimum versions).
 
-- [ ] Lint rules, one commit each, listed in the CHANGELOG (Code quality) when added; counts of 2026-12-05 over the
-      whole repository:
-  - [ ] `BLE001` (164 `except Exception`): catch the errors expected, let the others through.
-  - [ ] `B904`: `raise ... from error` in the `except` blocks (the cause kept in the traceback).
-  - [ ] `B905` (46 `zip()` without `strict=`): `strict=True` where the lengths must match (silent truncation).
-  - [ ] `B007`, `PLW2901` (95): loop variables unused or overwritten in the loop.
-  - [ ] `RUF012` (40): mutable class attributes (`ClassVar` or moved to the instances).
-  - [ ] `T201` (413 `print`): the package writes through its logger (`get_logger`); `tutorials/`, `tools/` and the
-        tests exempted.
-  - [ ] `I001` (636, fixed automatically): import order; a commit apart, listed in `.git-blame-ignore-revs`.
-  - [ ] `UP` (pyupgrade for Python 3.11, about 600, mostly automatic: `(object)`, coding lines, f-strings): a commit
-        apart, listed in `.git-blame-ignore-revs`.
-  - Not planned: `PTH` (pathlib, 1100, churn without bugs), complexity (`PLR09xx`), `E501` (the formatter handles
-    the code; long docstrings), `ERA001` (1871 blocks of commented code: removed package by package with the
-    cleanup of Steps 16 and 17).
+- [ ] `BLE001` in the GUI (114 `except Exception`, exempted in `pyproject.toml`: the GUI shows the error of any
+      computation): the handlers which only show "?" or swallow the error could name the exceptions expected.
+- Lint rules not planned: `PTH` (pathlib, 1100, churn without bugs), complexity (`PLR09xx`), `E501` (the formatter
+  handles the code; long docstrings), `ERA001` (1871 blocks of commented code: removed package by package with the
+  cleanup of Steps 16 and 17).
 
 ## Release
 
