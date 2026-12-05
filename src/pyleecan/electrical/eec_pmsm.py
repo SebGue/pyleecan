@@ -273,7 +273,7 @@ class EEC_PMSM(EEC):
 
         return out_dict
 
-    def comp_Ld(self, *, machine: Machine) -> None:
+    def comp_Ld(self, *, machine: Machine) -> float | None:
         """Compute and set the stator winding inductance along d-axis for the EEC.
 
         Parameters
@@ -283,6 +283,10 @@ class EEC_PMSM(EEC):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        Ld : float or None
+            Inductance along d-axis [H], None without d-axis current
         """
 
         OP = self.OP
@@ -292,20 +296,26 @@ class EEC_PMSM(EEC):
             )
         Id = OP.get_Id_Iq()["Id"]
         if Id not in [None, 0]:
-            if self.Phid is None:
-                self.comp_Phidq(machine=machine)
-            if self.Phid_mag is None:
-                self.comp_Phidq_mag(machine=machine)
-            Phid, Phid_mag = self.Phid, self.Phid_mag
-            if Phid is None or Phid_mag is None:
+            Phid = (
+                self.Phid
+                if self.Phid is not None
+                else self.comp_Phidq(machine=machine)[0]
+            )
+            Phid_mag = (
+                self.Phid_mag
+                if self.Phid_mag is not None
+                else self.comp_Phidq_mag(machine=machine)[0]
+            )
+            if Phid is None:
                 raise FieldMissingError(
                     f"{type(self).__name__}.Phid cannot be computed: the operating point has no Iq_ref"
                 )
             self.Ld = (Phid - Phid_mag) / Id
         else:
             self.Ld = None
+        return self.Ld
 
-    def comp_Lq(self, *, machine: Machine) -> None:
+    def comp_Lq(self, *, machine: Machine) -> float | None:
         """Compute and set the stator winding inductance along q-axis for the EEC.
 
         Parameters
@@ -315,6 +325,10 @@ class EEC_PMSM(EEC):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        Lq : float or None
+            Inductance along q-axis [H], None without q-axis current
         """
 
         OP = self.OP
@@ -324,18 +338,24 @@ class EEC_PMSM(EEC):
             )
         Iq = OP.get_Id_Iq()["Iq"]
         if Iq not in [None, 0]:
-            if self.Phiq is None:
-                self.comp_Phidq(machine=machine)
-            if self.Phiq_mag is None:
-                self.comp_Phidq_mag(machine=machine)
-            Phiq, Phiq_mag = self.Phiq, self.Phiq_mag
-            if Phiq is None or Phiq_mag is None:
+            Phiq = (
+                self.Phiq
+                if self.Phiq is not None
+                else self.comp_Phidq(machine=machine)[1]
+            )
+            Phiq_mag = (
+                self.Phiq_mag
+                if self.Phiq_mag is not None
+                else self.comp_Phidq_mag(machine=machine)[1]
+            )
+            if Phiq is None:
                 raise FieldMissingError(
                     f"{type(self).__name__}.Phiq cannot be computed: the operating point has no Id_ref"
                 )
             self.Lq = (Phiq - Phiq_mag) / Iq
         else:
             self.Lq = None
+        return self.Lq
 
     def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the EEC that are not set:
@@ -377,7 +397,7 @@ class EEC_PMSM(EEC):
         if self.Lq is None:
             self.comp_Lq(machine=machine)
 
-    def comp_Phidq(self, *, machine: Machine) -> None:
+    def comp_Phidq(self, *, machine: Machine) -> tuple[float | None, float | None]:
         """Compute and set the stator winding flux for the equivalent electrical circuit.
 
         Parameters
@@ -387,6 +407,12 @@ class EEC_PMSM(EEC):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        Phid : float or None
+            Stator winding flux along d-axis [Wb], None without the currents of the operating point
+        Phiq : float or None
+            Stator winding flux along q-axis [Wb], None without the currents of the operating point
         """
         OP = self.OP
         if OP is None:
@@ -417,8 +443,9 @@ class EEC_PMSM(EEC):
 
         self.Phid = Phid
         self.Phiq = Phiq
+        return Phid, Phiq
 
-    def comp_Phidq_mag(self, *, machine: Machine) -> None:
+    def comp_Phidq_mag(self, *, machine: Machine) -> tuple[float, float]:
         """Compute and set the stator winding flux in open-circuit for the EEC.
 
         Parameters
@@ -428,6 +455,12 @@ class EEC_PMSM(EEC):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        Phid_mag : float
+            Stator winding flux along d-axis in open-circuit [Wb]
+        Phiq_mag : float
+            Stator winding flux along q-axis in open-circuit [Wb]
         """
         OP = self.OP
         if OP is None:
@@ -440,8 +473,9 @@ class EEC_PMSM(EEC):
 
         Phi_dqh_mag_mean = self.comp_fluxlinkage(OP=OP_oc, machine=machine)[0]
 
-        self.Phid_mag = float(Phi_dqh_mag_mean[0])
-        self.Phiq_mag = float(Phi_dqh_mag_mean[1])
+        Phid_mag, Phiq_mag = float(Phi_dqh_mag_mean[0]), float(Phi_dqh_mag_mean[1])
+        self.Phid_mag, self.Phiq_mag = Phid_mag, Phiq_mag
+        return Phid_mag, Phiq_mag
 
     def comp_torque_sync_rel(
         self, *, machine: Machine
@@ -477,12 +511,13 @@ class EEC_PMSM(EEC):
         Phid = self.Phid
         Phiq = self.Phiq
 
-        if self.Phid_mag is None:
-            # Recalculate dqh flux due to permanent magnets
-            self.comp_Phidq_mag(machine=machine)
-
-        Phid_mag = self.Phid_mag
-        if Phid is None or Phiq is None or Phid_mag is None:
+        # Flux of the permanent magnets, computed if not set
+        Phid_mag = (
+            self.Phid_mag
+            if self.Phid_mag is not None
+            else self.comp_Phidq_mag(machine=machine)[0]
+        )
+        if Phid is None or Phiq is None:
             raise FieldMissingError(
                 f"{type(self).__name__}: Phid and Phiq are not computed: call comp_parameters first"
             )

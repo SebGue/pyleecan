@@ -199,8 +199,8 @@ class EEC(PyleecanModel):
         T_ref: float | None = None,
         *,
         machine: Machine,
-    ) -> None:
-        """Compute the stator phase resistance for the equivalent electrical circuit.
+    ) -> float:
+        """Compute and set the stator phase resistance for the equivalent electrical circuit.
 
         Parameters
         ----------
@@ -213,6 +213,10 @@ class EEC(PyleecanModel):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        R1 : float
+            Stator phase resistance [Ohm]
         """
 
         if R1_ref is None:
@@ -229,7 +233,8 @@ class EEC(PyleecanModel):
             Tfact1 = CondS.comp_temperature_effect(T_op=self.Tsta, T_ref=T_ref)
             R1_ref = R1_ref * Tfact1
         # Stator resistance
-        self.R1 = R1_ref * self.Xkr_skinS
+        self.R1 = R1 = R1_ref * self.Xkr_skinS
+        return R1
 
     def comp_skin_effect(self, *, machine: Machine) -> None:
         """Compute the skin effect factors (update value in object).

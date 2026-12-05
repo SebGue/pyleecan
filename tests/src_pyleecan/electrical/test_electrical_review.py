@@ -109,3 +109,22 @@ def test_eec_without_operating_point():
         EEC_PMSM(OP=OPdq(N0=1000, felec=50, Id_ref=0, Iq_ref=10)).solve()
     with pytest.raises(FieldMissingError, match="EEC_SCIM.OP is not set"):
         EEC_SCIM().solve_elementary()
+
+
+def test_comp_methods_return_their_values():
+    """The comp_* methods of the circuits set their parameters and return them."""
+    eec = eec_pmsm(Id_ref=-20, Iq_ref=40)
+    eec.Ld, eec.Lq = None, None
+    eec.Phid, eec.Phiq = 0.08, 0.06
+    assert eec.comp_Ld(machine=machine()) == eec.Ld == pytest.approx(1e-3)
+    assert eec.comp_Lq(machine=machine()) == eec.Lq == pytest.approx(1.5e-3)
+    assert eec_pmsm(Id_ref=0, Iq_ref=40).comp_Ld(machine=machine()) is None
+
+    scim = eec_scim(U0_ref=200, slip_ref=0.03)
+    scim.K21Z = None
+    R2 = scim.comp_R2(R2_ref=None, machine=machine())
+    assert (scim.K21Z, scim.K21I) == scim.comp_K21(machine=machine())
+    assert R2 == scim.R2 > 0
+    assert scim.comp_R1(machine=machine()) == scim.R1 > 0
+    assert scim.comp_L1(1e-3) == scim.L1 == pytest.approx(1e-3)
+    assert scim.comp_L2(2e-3) == scim.L2 == pytest.approx(2e-3)

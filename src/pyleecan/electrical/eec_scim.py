@@ -243,7 +243,7 @@ class EEC_SCIM(EEC):
 
         return out_dict
 
-    def comp_K21(self, *, machine: Machine) -> None:
+    def comp_K21(self, *, machine: Machine) -> tuple[float, float]:
         """Compute and set winding transformation ratios.
 
         Parameters
@@ -253,6 +253,12 @@ class EEC_SCIM(EEC):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        K21Z : float
+            Transformation ratio from rotor to stator for impedance
+        K21I : float
+            Transformation ratio from rotor to stator for current
         """
 
         Zr = machine.rotor.slot.Zs
@@ -266,11 +272,12 @@ class EEC_SCIM(EEC):
             1 * 0.5
         )  # (xi1[0] * Ntspc1) / (xi2[0] * Ntspc2)  for DFIM
         # transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance in SCIM case
-        self.K21Z = (qs / Zr) * K21**2
+        self.K21Z = K21Z = (qs / Zr) * K21**2
         # transformation ratio from secondary (2, rotor) to primary (1, stator) for current  in SCIM case
-        self.K21I = (qs / Zr) * K21
+        self.K21I = K21I = (qs / Zr) * K21
+        return K21Z, K21I
 
-    def comp_L1(self, L1_ref: float | None = None) -> None:
+    def comp_L1(self, L1_ref: float | None = None) -> float:
         """Compute and set the Stator phase inductance for the equivalent electrical circuit.
 
         Parameters
@@ -280,6 +287,10 @@ class EEC_SCIM(EEC):
         L1_ref : float
             reference inductance
 
+        Returns
+        -------
+        L1 : float
+            Stator phase inductance [H]
         """
 
         if L1_ref is None:
@@ -293,9 +304,10 @@ class EEC_SCIM(EEC):
                 # L1 = machine.rotor.slot.comp_inductance_leakage_FEA() #TODO
                 pass
 
-        self.L1 = L1_ref * self.Xke_skinS
+        self.L1 = L1 = L1_ref * self.Xke_skinS
+        return L1
 
-    def comp_L2(self, L2_ref: float | None = None) -> None:
+    def comp_L2(self, L2_ref: float | None = None) -> float:
         """Compute and set the Rotor phase inductance for the equivalent electrical circuit.
 
         Parameters
@@ -305,6 +317,10 @@ class EEC_SCIM(EEC):
         L2_ref : float
             reference inductance
 
+        Returns
+        -------
+        L2 : float
+            Rotor phase inductance [H]
         """
 
         if L2_ref is None:
@@ -318,7 +334,8 @@ class EEC_SCIM(EEC):
                 # L2 = machine.rotor.slot.comp_inductance_leakage_FEA() #TODO
                 pass
 
-        self.L2 = L2_ref * self.Xke_skinR
+        self.L2 = L2 = L2_ref * self.Xke_skinR
+        return L2
 
     def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the equivalent electrical circuit:
@@ -374,7 +391,7 @@ class EEC_SCIM(EEC):
         T_ref: float | None = None,
         *,
         machine: Machine,
-    ) -> None:
+    ) -> float:
         """Compute and set the rotor phase resistance for the equivalent electrical circuit.
 
         Parameters
@@ -388,19 +405,22 @@ class EEC_SCIM(EEC):
         machine : Machine
             Machine of the equivalent circuit
 
+        Returns
+        -------
+        R2 : float
+            Rotor phase resistance, on the stator side [Ohm]
         """
 
         if R2_ref is None:
             # Compute at correct temperature
             R2_ref = machine.rotor.comp_resistance_wind(T=self.Trot)
             # putting resistance on stator side in EEC
-            if self.K21Z is None:
-                self.comp_K21(machine=machine)
-            if self.K21Z is None:
-                raise FieldMissingError(
-                    f"{type(self).__name__}: K21Z is not computed: call comp_K21 first"
-                )
-            R2_ref = R2_ref * self.K21Z
+            K21Z = (
+                self.K21Z
+                if self.K21Z is not None
+                else self.comp_K21(machine=machine)[0]
+            )
+            R2_ref = R2_ref * K21Z
         elif T_ref is None:
             # Assume that the reference match EEC temperature (should not happend)
             pass
@@ -412,7 +432,8 @@ class EEC_SCIM(EEC):
             Tfact2 = CondR.comp_temperature_effect(T_op=self.Trot, T_ref=T_ref)
             R2_ref = R2_ref * Tfact2
         # Stator resistance
-        self.R2 = R2_ref * self.Xkr_skinR
+        self.R2 = R2 = R2_ref * self.Xkr_skinR
+        return R2
 
     def comp_skin_effect(self, *, machine: Machine) -> None:
         """Compute and set the skin effect factors (update value in object).

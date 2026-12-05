@@ -215,6 +215,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `OutLossModel.coeff_dict`, `OutMagFEMM.FEMM_dict`, `OutMagElmer.FEA_dict`, `OutMech.FEA_dict` are `{}` by default
   (also after `clean`), `OPMatrix.col_names` `[]`; test them with `if not x:`. A None of a v1 file loads as empty.
   `OutLossModel.get_loss_scalar` without coefficients returns `scalar_value` (an empty `coeff_dict` gave 0).
+- The `comp_*` methods of the equivalent circuits return what they set: `EEC.comp_R1`, `EEC_PMSM.comp_Ld`,
+  `comp_Lq` (None without current on the axis), `comp_Phidq` (`(Phid, Phiq)`), `comp_Phidq_mag`
+  (`(Phid_mag, Phiq_mag)`), `EEC_SCIM.comp_K21` (`(K21Z, K21I)`), `comp_R2`, `comp_L1`, `comp_L2`.
 
 ### Removed
 

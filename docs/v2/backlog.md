@@ -15,6 +15,11 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
       mesh sizes name lines which the geometry does not have since v1 (`Magnet_0_Top`, `Hole_0_Left`...): contact
       pairs to define again (lines shared by a magnet and the lamination, per hole type), no reference for the
       stresses. Disk test: `SlotM11(H0=0)` is refused, another way to define a rotor without magnets.
+- [ ] Results of the solve of `EEC_SCIM` (`I1`, `I2`, `U1`, `U2`, `If`, `Im`): kept as fields of the circuit
+      (audit of the None, D, 2026-12-05). `output.elec.eec` is the solved circuit at the operating point, and
+      `OutElec` already gets `Id`/`Iq`/`Ud`/`Uq`/`Ir`; moving them would add fields to `OutElec` for the SCIM
+      only (or an `OutInternal` child) and change the files of the circuit. To decide if `OutElec` should hold
+      every result of the solve.
 
 ## Step 11: FEMM 5.0
 
