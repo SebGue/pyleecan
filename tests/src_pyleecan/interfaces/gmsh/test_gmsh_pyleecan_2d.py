@@ -65,7 +65,7 @@ def test_gmsh_ipm(tmp_path):
         path_save=join(tmp_path, "GSMH_model_ipm.msh"),
     )
 
-    with open(join(tmp_path, "test_gmsh_ipm.json"), "w") as fw:
+    with open(join(tmp_path, "test_gmsh_ipm.json"), "w", encoding="utf-8") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
     assert gmsh_dict  # The surfaces of the model
@@ -100,7 +100,7 @@ def test_gmsh_spm(tmp_path):
         path_save=join(tmp_path, "GSMH_model_spm.msh"),
     )
 
-    with open(join(tmp_path, "test_gmsh_spm.json"), "w") as fw:
+    with open(join(tmp_path, "test_gmsh_spm.json"), "w", encoding="utf-8") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
     assert gmsh_dict  # The surfaces of the model
@@ -135,7 +135,7 @@ def test_gmsh_benchmark(tmp_path):
         path_save=join(tmp_path, "GSMH_model_benchmark.geo"),
     )
 
-    with open(join(tmp_path, "test_gmsh_ipm.json"), "w") as fw:
+    with open(join(tmp_path, "test_gmsh_ipm.json"), "w", encoding="utf-8") as fw:
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
     assert gmsh_dict  # The surfaces of the model

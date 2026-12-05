@@ -24,7 +24,7 @@ def run_GUI(argv):
 
     # Set CSS
     if isfile(config_dict["GUI"]["CSS_PATH"]):
-        with open(config_dict["GUI"]["CSS_PATH"]) as css_file:
+        with open(config_dict["GUI"]["CSS_PATH"], encoding="utf-8") as css_file:
             a.setStyleSheet(css_file.read())
 
     # Load Material Library: the one of pyleecan and the one of the user

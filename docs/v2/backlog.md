@@ -229,8 +229,6 @@ Second review (2026-12-05), counts without `_vendor` and the `ui_*` modules:
 - [ ] `TRY002`: 128 `raise Exception(...)` in the package (`machine` 28, `scidatatool` 26, `geometry` 13, `slot` 11...):
       a class of `pyleecan.errors`, or `ValueError` / `TypeError` (subclasses of `Exception`: a caller catching
       `Exception` still works).
-- [ ] `PLW1514` (preview rule, checked by a test): 27 `open()` without `encoding=` in `src` and `tools` (system encoding on
-      Windows: a non-ASCII character in a CSV or `.mot` file).
 - [ ] Hygiene: `RUF100` (62 `noqa` without effect), numpy sections of the docstrings (`D407`, `D409` to `D412`,
       `D414`: about 300, read by napoleon), `D104` (103 `__init__.py` without docstring), `RUF059` (98 unpacked
       variables unused), `W605` (2 escapes of a test regex).

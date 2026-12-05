@@ -261,7 +261,7 @@ def simulation(is_force, n_time=256, n_angle=2048):
 
 
 def run_quiet(simu):
-    with open(devnull, "w") as null, redirect_stdout(null):
+    with open(devnull, "w", encoding="utf-8") as null, redirect_stdout(null):
         return simu.run()
 
 
@@ -421,7 +421,7 @@ def show(value):
 
 def compare(*paths):
     """Table of files of results: times, ratio of the last one to the first one."""
-    results = [json.loads(Path(path).read_text()) for path in paths]
+    results = [json.loads(Path(path).read_text(encoding="utf-8")) for path in paths]
     first, last = results[0], results[-1]
     print("| |", " | ".join(result["version"] for result in results), "| ratio |")
     print("|---" + "|---:" * (len(results) + 1) + "|")
@@ -458,7 +458,7 @@ def main():
             print(f"{name:25} {type(error).__name__}: {str(error)[-300:]}", flush=True)
     if args.json:
         data = {"version": "v1" if IS_V1 else "v2", "times": times}
-        Path(args.json).write_text(json.dumps(data, indent=1))
+        Path(args.json).write_text(json.dumps(data, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

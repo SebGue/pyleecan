@@ -112,7 +112,7 @@ def test_AGSF_SynRM(tmp_path, nb_worker=int(cpu_count() / 2)):
     load_path = join(tmp_path, "Output.json")
 
     # Test to load the Meshsolution object (inside the output):
-    with open(load_path) as json_file:
+    with open(load_path, encoding="utf-8") as json_file:
         json_tmp = json.load(json_file)
         out = load(json_tmp)
 

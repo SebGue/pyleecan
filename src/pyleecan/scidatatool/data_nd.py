@@ -751,6 +751,7 @@ class DataND(Data):
                     os.path.join(save_path, file_name_i + "." + file_format),
                     "w+",
                     newline="",
+                    encoding="utf-8",
                 ) as my_csv:
                     csvWriter = csv.writer(my_csv, delimiter=",")
                     # First line: meta-data

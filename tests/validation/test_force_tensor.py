@@ -65,7 +65,7 @@ def test_Benchmark_Tensor(tmp_path):
 
     # CSV import
     path = join(TEST_DATA_DIR, "Benchmark_model_stator_ms.csv")
-    with open(path) as file:
+    with open(path, encoding="utf-8") as file:
         reader = csv.reader(file, skipinitialspace=True)
         l1 = next(reader)
         l2 = next(reader)

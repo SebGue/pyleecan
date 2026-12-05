@@ -25,7 +25,7 @@ def test_same_content_as_json_dump(conf_path, tmp_path):
     config = {"b": {"y": [1, 2]}, "a": "text"}
     save_config_dict(config)
     expected = tmp_path / "expected.json"
-    with open(expected, "w", newline="\n") as expected_file:
+    with open(expected, "w", newline="\n", encoding="utf-8") as expected_file:
         json.dump(config, expected_file, sort_keys=True, indent=4, separators=(",", ": "))
     assert conf_path.read_bytes() == expected.read_bytes()
     assert sorted(listdir(tmp_path)) == ["config.json", "expected.json"]
@@ -53,7 +53,7 @@ def test_readers_never_see_a_partial_file(conf_path):
     writer.start()
     while writer.is_alive():
         try:
-            with open(conf_path) as config_file:
+            with open(conf_path, encoding="utf-8") as config_file:
                 assert json.load(config_file) in configs
         except PermissionError:
             pass  # Windows: the file is being replaced

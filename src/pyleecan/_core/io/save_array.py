@@ -43,7 +43,7 @@ def save_array(
     None
     """
     # Write the array to disk
-    with open(file, "w") as outfile:
+    with open(file, "w", encoding="utf-8") as outfile:
         # writing a header to get the shape while loading
         outfile.write(f"#{header}{sep}{data.shape}\n")
 

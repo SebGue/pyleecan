@@ -341,6 +341,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   - `B904`: an error raised while handling another one keeps it as its cause (`raise ... from error`: the traceback
     shows the original error, not "During handling of the above exception, another exception occurred").
   - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.
+  - `PLW1514` (a preview rule of ruff, checked by `tests/conventions/test_open_encoding.py`): the encoding of each
+    file opened in text mode, UTF-8 for the files of pyleecan (arrays, winding CSV, data exports), the code page of
+    the system (`"locale"`) for the ones of FEMM, Elmer and Motor-CAD; the default was the code page of the system,
+    so a winding file with a non-ASCII character written on Windows was not read the same on Linux.
   - `TID252`: absolute imports. `N999`: modules in lowercase.
   - `D400`, `D403`, `D415`: docstring summaries starting with a capital letter and ending with a period (PEP 257).
   - `N802`, `N803`, `N806`: names of functions, arguments and variables in lowercase (PEP 8), in the modules new in

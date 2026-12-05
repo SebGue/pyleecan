@@ -100,8 +100,8 @@ def compare_file(file_path1, file_path2):
     # name2 = basename(file_path2)
     # if name1 != name2:
     #     return "Different file name: (" + name1 + ", " + name2 + ")"
-    with open(file_path1) as file1:
-        with open(file_path2) as file2:
+    with open(file_path1, encoding="utf-8") as file1:
+        with open(file_path2, encoding="utf-8") as file2:
             lines1 = file1.readlines()
             lines2 = file2.readlines()
             if len(lines1) != len(lines2):

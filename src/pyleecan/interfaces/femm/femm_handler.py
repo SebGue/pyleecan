@@ -139,12 +139,14 @@ class _FEMMHandler:
         **values
             {word of the script: value}; my_path: beginning of the path of the script
         """
-        with open(os.path.join(os.path.dirname(__file__), name)) as file:
+        with open(
+            os.path.join(os.path.dirname(__file__), name), encoding="utf-8"
+        ) as file:
             script = file.read()
         for word, value in values.items():
             script = script.replace(word, str(value))
         path = values["my_path"] + ".lua"
-        with open(path, "w") as file:
+        with open(path, "w", encoding="locale") as file:
             file.write(script)
         self.callfemm(f'dofile("{path}")')
         os.remove(path)

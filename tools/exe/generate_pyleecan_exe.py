@@ -113,7 +113,7 @@ def generate_executable(
     # Get version
     ##############
     os.chdir(PRJ_PATH)
-    version_file = open(version_path)
+    version_file = open(version_path, encoding="utf-8")
     version = None
     for line in version_file:
         if re.match("^__version__", line):
@@ -296,10 +296,10 @@ def edit_line_in_file(file_path, pattern, substring):
     # Create a new file (file_name.tmp) for the new version (avoid to change
     # the original file)
     out_file_path = file_path + ".tmp"
-    out_file = open(out_file_path, "w")
+    out_file = open(out_file_path, "w", encoding="utf-8")
 
     # Generation of the edited version of the file
-    with open(file_path) as edit_file:
+    with open(file_path, encoding="utf-8") as edit_file:
         for line in edit_file:
             # Try to modify every line then add it to the tmp file
             # We count the number of changes we make

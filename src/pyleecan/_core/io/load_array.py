@@ -36,7 +36,7 @@ def load_array(file: str, sep: str = ":", delimiter: str = ",") -> np.ndarray | 
         the loaded numpy array
     """
     # Load the array from disk
-    with open(file) as f:
+    with open(file, encoding="utf-8") as f:
         first_line = f.readline().strip()
 
     data = None

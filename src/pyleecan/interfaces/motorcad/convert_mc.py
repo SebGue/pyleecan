@@ -3956,7 +3956,7 @@ class ConvertMC(Convert):
         if not os.path.isfile(file_path):
             raise ValueError(f"Error: This file doesn't exist: {file_path}")
         else:
-            with open(os.path.join(file_path, file_path)) as file:
+            with open(os.path.join(file_path, file_path), encoding="locale") as file:
                 ####
                 # .mot files are organized as follow:
                 # the file is compose different part, with a title into [], and after a list of value, after restart an other part, we have a space

@@ -28,15 +28,15 @@ def test_VarParamSweep_fct_save_load(tmp_path):
 
     # Create function files
     keeper_path = join(result_folder, "keeper_fct.py")
-    with open(keeper_path, "w+") as keeper_file:
+    with open(keeper_path, "w+", encoding="utf-8") as keeper_file:
         keeper_file.write("def keeper_fct(out):\n    return 1")
 
     setter_path = join(result_folder, "setter_fct.py")
-    with open(setter_path, "w+") as setter_file:
+    with open(setter_path, "w+", encoding="utf-8") as setter_file:
         setter_file.write("def setter_fct(out, val):\n    return None")
 
     getter_path = join(result_folder, "getter_fct.py")
-    with open(getter_path, "w+") as getter_file:
+    with open(getter_path, "w+", encoding="utf-8") as getter_file:
         getter_file.write("def getter_fct(out):\n    return 2")
 
     # Initialization of the simulation starting point

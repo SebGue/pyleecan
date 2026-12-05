@@ -698,7 +698,7 @@ class Winding(PyleecanModel):
             csv_txt += "\n"
 
         # Write the csv file
-        with open(file_path, "w") as csv_file:
+        with open(file_path, "w", encoding="utf-8") as csv_file:
             csv_file.write(csv_txt)
 
     def find_wind_phase_color(
