@@ -6,7 +6,7 @@ from pyleecan import load_material
 from pyleecan.geometry.segment import Segment
 
 from pyleecan.slot.slot_w29 import SlotW29
-from numpy import ndarray, arcsin, exp
+from numpy import arcsin, exp
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
 

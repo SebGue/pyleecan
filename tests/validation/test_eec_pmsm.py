@@ -1,5 +1,4 @@
 from multiprocessing import cpu_count
-from os.path import join
 
 import pytest
 from numpy import array, linspace, pi, sqrt, zeros

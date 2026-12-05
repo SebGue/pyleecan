@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-import sys
 
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.lam_hole import LamHole

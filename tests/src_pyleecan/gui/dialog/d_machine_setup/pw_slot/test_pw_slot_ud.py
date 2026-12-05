@@ -3,17 +3,13 @@
 import sys
 
 from PySide6 import QtWidgets
-from PySide6.QtTest import QTest
-from numpy import pi
 from pyleecan.material.material import Material
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
 
 
-import pytest
 
 
 class TestPWSlotUD(object):

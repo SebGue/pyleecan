@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
-import pytest
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
-from pyleecan.mesh.element_mat import ElementMat
 import numpy as np
 
 

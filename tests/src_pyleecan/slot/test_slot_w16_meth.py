@@ -2,12 +2,10 @@
 import pytest
 
 from pyleecan.slot.slot_w16 import SlotW16
-from numpy import ndarray, arcsin, pi, angle
+from numpy import pi, angle
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
 from pyleecan._core.errors import S16OutterError
-import matplotlib.pyplot as plt
-from pyleecan.geometry.arc1 import Arc1
 
 # For AlmostEqual
 DELTA = 1e-4

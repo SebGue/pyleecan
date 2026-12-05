@@ -1,6 +1,6 @@
 """Machine setup: unknown machine, simulation which fails, drawing in GMSH."""
 
-from os.path import isfile, join
+from os.path import isfile
 
 import matplotlib.pyplot as plt
 import mock

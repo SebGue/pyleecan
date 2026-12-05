@@ -1,4 +1,4 @@
-from os.path import isfile, join
+from os.path import isfile
 
 import numpy as np
 import pytest

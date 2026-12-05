@@ -5,7 +5,7 @@ import pytest
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.arc3 import Arc3
-from numpy import pi, array, exp, sqrt
+from numpy import pi, exp, sqrt
 
 
 # For AlmostEqual

@@ -23,7 +23,6 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.var_opti import VarOpti
 
 import matplotlib.pyplot as plt
-from pyleecan.definitions import DATA_DIR
 
 
 def harm1(output):

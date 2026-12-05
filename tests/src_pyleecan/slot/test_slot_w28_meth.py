@@ -2,9 +2,7 @@
 import pytest
 
 from pyleecan.slot.slot_w28 import SlotW28
-from numpy import ndarray, arcsin, exp
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.geometry.segment import Segment
 from pyleecan.slot.slot import Slot
 from pyleecan._core.errors import S28_ZsCheckError, S28_RboW0CheckError, S28_R1R1CheckError
 

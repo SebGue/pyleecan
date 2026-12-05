@@ -1,6 +1,5 @@
 from unittest import TestCase
 
-import pytest
 from numpy import abs as np_abs
 from numpy import array, zeros
 

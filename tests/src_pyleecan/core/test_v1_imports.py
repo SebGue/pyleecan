@@ -6,7 +6,6 @@ import json
 import subprocess
 import sys
 from importlib.util import find_spec, module_from_spec, spec_from_file_location
-from pathlib import Path
 
 import pytest
 

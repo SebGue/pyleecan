@@ -4,7 +4,6 @@ from os.path import join
 from copy import copy
 
 from numpy import sqrt
-import numpy as np
 from pyleecan import load_machine
 from pyleecan.slot.hole_m51 import HoleM51
 from pyleecan.slot.hole_m52 import HoleM52
@@ -18,7 +17,6 @@ from pyleecan.simulation.var_param_sweep import VarParamSweep
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.data_keeper import DataKeeper
 
-from pyleecan.definitions import DATA_DIR
 
 from tests.data import TEST_DATA_DIR
 

@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 
 import sys
-import matplotlib.pyplot as plt
-import pytest
 from PySide6 import QtWidgets
 
 from pyleecan.machine.lamination import Lamination

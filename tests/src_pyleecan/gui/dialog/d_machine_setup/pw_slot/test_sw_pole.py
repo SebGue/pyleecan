@@ -2,9 +2,7 @@
 
 import sys
 
-import pytest
 from PySide6 import QtWidgets
-import matplotlib.pyplot as plt
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.slot.slot_w60 import SlotW60

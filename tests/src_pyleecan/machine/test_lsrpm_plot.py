@@ -19,7 +19,6 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.shaft import Shaft
 
-from pyleecan.definitions import DATA_DIR
 
 
 def test_LSRPM(tmp_path):

@@ -1,8 +1,7 @@
 import sys
-from os import makedirs, listdir, remove
+from os import makedirs, listdir
 from numpy import max as np_max
-from os.path import isdir, isfile, join
-from shutil import rmtree
+from os.path import isfile, join
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
 
@@ -29,13 +28,11 @@ from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 impor
     PCondType21,
 )
 from pyleecan.machine.cond_type11 import CondType11
-from pyleecan.machine.cond_type12 import CondType12
 from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
 from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 
 from pyleecan._core.io.load import load_matlib
 

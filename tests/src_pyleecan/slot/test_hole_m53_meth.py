@@ -1,13 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from pyleecan.geometry.segment import Segment
-from pyleecan.geometry.surf_line import SurfLine
 
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.hole_m53 import HoleM53
 from pyleecan.machine.magnet import Magnet
-from numpy import exp, arcsin, ndarray, pi
 
 from pyleecan._core.errors import Slot53InterError
 

@@ -1,11 +1,9 @@
 # -*- coding: utf-8 -*-
 import pytest
-from numpy import exp, arcsin, pi
+from numpy import arcsin, pi
 
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.geometry.segment import Segment
 from pyleecan.slot.slot_w10 import SlotW10
-from pyleecan.geometry.surf_line import SurfLine
 
 from pyleecan.slot.slot import Slot
 

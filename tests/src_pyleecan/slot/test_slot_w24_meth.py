@@ -2,7 +2,7 @@
 import pytest
 
 from pyleecan.slot.slot_w24 import SlotW24
-from numpy import ndarray, pi, exp
+from numpy import pi, exp
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
 from pyleecan._core.errors import S24_HWCheckError

@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-import sys
 
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.machine.lam_slot_wind import LamSlotWind

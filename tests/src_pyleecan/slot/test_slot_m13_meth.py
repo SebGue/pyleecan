@@ -4,7 +4,6 @@ import pytest
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_m13 import SlotM13
-from numpy import pi, exp, sqrt
 from pyleecan.slot.slot import Slot
 
 Mag13_test = list()

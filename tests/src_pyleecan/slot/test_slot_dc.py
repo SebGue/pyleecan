@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
 from numpy import abs as np_abs
-from pyleecan.geometry.segment import Segment
-from pyleecan.geometry.surf_line import SurfLine
 
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot_dc import SlotDC
-from numpy import exp, arcsin, ndarray, pi
+from numpy import arcsin
 from pyleecan.slot.slot import Slot
 
 # For AlmostEqual

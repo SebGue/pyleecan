@@ -2,7 +2,6 @@ from tests.src_pyleecan.gui import incomplete
 import sys
 from random import uniform
 
-import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 

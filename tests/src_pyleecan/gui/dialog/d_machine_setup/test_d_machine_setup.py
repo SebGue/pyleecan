@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 from os.path import join, isfile
-from os import remove
 
 import sys
 

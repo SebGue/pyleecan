@@ -2,14 +2,11 @@
 
 import sys
 import os
-from os.path import isdir, isfile, join
-from os import makedirs, listdir
+from os.path import join
+from os import makedirs
 import pytest
-from numpy import pi
-from numpy.testing import assert_almost_equal
 import mock
 from multiprocessing import cpu_count
-import numpy as np
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 

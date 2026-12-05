@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 import numpy as np
-from pydantic import Field
 
 from pyleecan._core.lazy_modules import scipy_optimize
 from pyleecan._core.pyleecan_model import PyleecanModel

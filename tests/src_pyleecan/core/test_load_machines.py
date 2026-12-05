@@ -2,7 +2,7 @@
 
 import importlib
 import re
-from os.path import basename, join
+from os.path import basename
 
 import pytest
 

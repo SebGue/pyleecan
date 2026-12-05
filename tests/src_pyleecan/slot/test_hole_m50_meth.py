@@ -7,7 +7,7 @@ from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.magnet import Magnet
-from pyleecan._core.errors import S50_NoneError, S50_W01CheckError, S50_H23CheckError, S50_H01CheckError, S50_W5CheckError, S50_W3CheckError, S50_SpCheckError
+from pyleecan._core.errors import S50_NoneError, S50_W01CheckError, S50_H23CheckError, S50_H01CheckError, S50_W3CheckError
 
 # For AlmostEqual
 DELTA = 1e-4

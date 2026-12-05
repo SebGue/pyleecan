@@ -1,6 +1,6 @@
 import sys
-from os.path import isdir, isfile, join
-from shutil import copytree, rmtree
+from os.path import isfile, join
+from shutil import copytree
 import pytest
 import mock
 from PySide6 import QtWidgets
@@ -12,7 +12,6 @@ from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension
 )
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
-from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
 
 from tests.data import TEST_DATA_DIR

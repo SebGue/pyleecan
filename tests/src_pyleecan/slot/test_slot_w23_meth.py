@@ -2,7 +2,7 @@
 import pytest
 
 from pyleecan.slot.slot_w23 import SlotW23
-from numpy import ndarray, arcsin, pi, exp
+from numpy import arcsin, pi, exp
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
 from pyleecan._core.errors import S23_H1rCheckError

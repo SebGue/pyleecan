@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
 
-import sys
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding import Winding
-from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.machine.lam_slot import LamSlot
 
 import pytest

@@ -7,7 +7,6 @@ from random import uniform
 from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
 import mock
-import pytest
 from pyleecan._core.incomplete import set_empty
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_scim import MachineSCIM

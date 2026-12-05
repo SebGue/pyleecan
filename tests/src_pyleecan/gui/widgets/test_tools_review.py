@@ -10,11 +10,9 @@ from PySide6 import QtWidgets
 from PySide6.QtCore import QModelIndex, Qt
 
 from pyleecan import load_machine
-from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.widgets.checkable_combo_box import CheckableComboBox
 from pyleecan.gui.widgets.class_tree_widget import ClassTreeWidget
 from pyleecan.gui.widgets.machine_plot_widget import MachinePlotWidget
-from pyleecan.gui.widgets.w_import.w_import_excel import w_import_excel
 from pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel import WImportExcel
 from pyleecan.gui.widgets.w_mesh_solution.w_mesh_solution import WMeshSolution
 from pyleecan.gui.widgets.w_table_data.d_table_data import DTableData

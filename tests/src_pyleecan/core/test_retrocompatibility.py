@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 
-from os.path import isfile, join
+from os.path import join
 
 import pytest
 from numpy import array_equal

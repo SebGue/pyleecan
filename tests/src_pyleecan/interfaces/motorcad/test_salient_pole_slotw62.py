@@ -1,6 +1,5 @@
 import pytest
 from numpy import pi
-from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 
 from pyleecan.slot.slot_w62 import SlotW62

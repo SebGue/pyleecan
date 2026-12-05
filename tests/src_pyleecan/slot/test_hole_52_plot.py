@@ -8,7 +8,6 @@ import matplotlib.pyplot as plt
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lamination import Lamination
-from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m52 import HoleM52

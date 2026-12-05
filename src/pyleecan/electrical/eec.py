@@ -15,7 +15,6 @@ if TYPE_CHECKING:
 
     from pyleecan.machine.machine import Machine
     from pyleecan.output.output import Output
-    from pyleecan.scidatatool.data_freq import DataFreq
     from pyleecan.scidatatool.data_nd import DataND
     from pyleecan.simulation.op import OP as _OP
 

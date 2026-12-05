@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger

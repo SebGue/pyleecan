@@ -1,6 +1,4 @@
 import sys
-from logging import ERROR, INFO, basicConfig, getLogger
-from os.path import abspath, dirname, join, normpath
 
 from matplotlib import use
 

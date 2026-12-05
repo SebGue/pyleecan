@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from os.path import join
 from numpy import pi, exp
 
 import pytest

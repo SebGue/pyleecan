@@ -1,4 +1,3 @@
-import pytest
 
 from pyleecan import load_machine
 

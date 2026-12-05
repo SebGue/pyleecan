@@ -3,7 +3,6 @@
 from unittest import TestCase
 
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.fpgn_seg import FPGNSeg

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan.material.model_bh import ModelBH
 

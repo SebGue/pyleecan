@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from os.path import join
 import pytest
 
 from pyleecan.machine.lamination import Lamination

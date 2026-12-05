@@ -4,9 +4,7 @@ from pyleecan._core.incomplete import set_empty
 import sys
 from random import uniform
 
-import pytest
 from PySide6 import QtWidgets
-from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
 from pyleecan.slot.hole_m50 import HoleM50

@@ -4,7 +4,6 @@ from os.path import join
 
 import mock
 import pytest
-from PySide6 import QtWidgets
 
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.definitions import DATA_DIR

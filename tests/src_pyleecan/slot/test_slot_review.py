@@ -7,7 +7,6 @@ import pytest
 from pyleecan._core.errors import CheckTypeError, SlotCheckError
 from pyleecan._core.incomplete import incomplete_object
 from pyleecan._core.io.load import load
-from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.hole_m51 import HoleM51

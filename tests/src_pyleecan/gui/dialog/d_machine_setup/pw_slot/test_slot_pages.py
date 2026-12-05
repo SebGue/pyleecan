@@ -29,7 +29,6 @@ from pyleecan.gui.resources import pixmap_dict
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w11_2 import SlotW11_2
 from pyleecan.slot.slot_w16 import SlotW16
-from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 INTERNAL = ("SlotW16", "SlotW60", "SlotW61", "SlotW62", "SlotW63")
 PAGES = [page for page in WIDGET_LIST if issubclass(page, SlotPage)]

@@ -3,8 +3,6 @@ import pytest
 
 from pyleecan.geometry.segment import Segment
 
-from pyleecan._core.errors import PointSegmentError, NbPointSegmentDError
-from numpy import pi, array, exp
 
 
 # For AlmostEqual

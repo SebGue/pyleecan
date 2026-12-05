@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan._core.errors import InputError
 from pyleecan.simulation.op import OP

@@ -1,6 +1,5 @@
 """Pydantic base of the classes (PyleecanModel)."""
 
-import json
 from unittest.mock import MagicMock
 
 import numpy as np

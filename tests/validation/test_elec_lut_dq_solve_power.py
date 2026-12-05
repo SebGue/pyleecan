@@ -13,7 +13,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.post.post_lut import PostLUT
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_3d import plot_3D
 
 

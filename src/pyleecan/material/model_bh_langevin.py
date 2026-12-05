@@ -3,7 +3,6 @@ from __future__ import annotations
 from math import isnan
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan.material.model_bh import ModelBH
 

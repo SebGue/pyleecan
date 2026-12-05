@@ -1,4 +1,3 @@
-import pytest
 from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 

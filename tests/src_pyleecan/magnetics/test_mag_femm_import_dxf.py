@@ -11,7 +11,6 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
 from pyleecan.definitions import dict_2D
-from pyleecan.definitions import DATA_DIR
 @pytest.mark.femm
 def test_FEMM_import_dxf(tmp_path):
     """Validation of the TOYOTA Prius electrical machine.

@@ -6,7 +6,6 @@ is read from the pydantic models: field annotations, defaults, ``Field``
 docstring by ``PyleecanModel``: no source needed).
 """
 
-import re
 import sys
 from collections.abc import Callable, Mapping
 from dataclasses import MISSING, fields

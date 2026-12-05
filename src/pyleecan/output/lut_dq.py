@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from typing import Any, ClassVar, cast
+from typing import ClassVar, cast
 
 import numpy as np
-from pydantic import Field
 
 from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.logger_context import get_logger

@@ -6,7 +6,7 @@ import mock
 import pytest
 
 from pyleecan import load_machine
-from pyleecan._core.io.load import load, load_matlib
+from pyleecan._core.io.load import load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
@@ -19,7 +19,6 @@ from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 VALUES = {
     VentilationCirc: {"H0": 0.02, "D0": 0.01},

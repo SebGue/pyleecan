@@ -2,14 +2,13 @@
 
 import pytest
 
-from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.hole_m51 import HoleM51
 
 from pyleecan.machine.magnet import Magnet
-from numpy import exp, arcsin, ndarray, pi
+from numpy import pi
 
 # For AlmostEqual
 DELTA = 1e-4

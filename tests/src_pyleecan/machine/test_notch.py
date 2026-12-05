@@ -1,6 +1,5 @@
 
 import matplotlib.pyplot as plt
-import pytest
 from numpy import pi
 from pyleecan import load_machine
 from pyleecan.machine.notch_even_dist import NotchEvenDist

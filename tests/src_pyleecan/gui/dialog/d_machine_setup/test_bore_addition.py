@@ -1,18 +1,14 @@
 from PySide6 import QtWidgets
-from os.path import join, isfile
-from os import remove
+from os.path import join
 import mock
 import sys
 import logging
-from numpy import pi
-from numpy.testing import assert_almost_equal
 import pytest
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.bore_sine_pole import BoreSinePole
 from pyleecan.definitions import DATA_DIR
 from pyleecan import library_path
-from pyleecan._core.io.load import load_matlib, load
+from pyleecan._core.io.load import load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
 from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import (

@@ -1,9 +1,7 @@
 from numpy import pi
 import pytest
 from pyleecan import load_machine
-from tests.data import TEST_DATA_DIR
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan.definitions import DATA_DIR
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_m11 import SlotM11

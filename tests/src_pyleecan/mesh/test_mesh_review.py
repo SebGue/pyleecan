@@ -3,16 +3,13 @@
 import numpy as np
 import pytest
 
-from pyleecan._core.incomplete import incomplete_object
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.ref_triangle3 import RefTriangle3
 from pyleecan.mesh.solution_mat import SolutionMat
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.input_force import InputForce
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.slice_model import SliceModel
 
 

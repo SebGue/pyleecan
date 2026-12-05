@@ -1,20 +1,17 @@
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 from os.path import join, isfile
-from os import remove
 import mock
-import pytest
 import sys
 import logging
 from numpy import pi
 from numpy.testing import assert_almost_equal
-import matplotlib.pyplot as plt
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.definitions import DATA_DIR
 from pyleecan import library_path
-from pyleecan._core.io.load import load_matlib, load
+from pyleecan._core.io.load import load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTab
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch

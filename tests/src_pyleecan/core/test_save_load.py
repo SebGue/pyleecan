@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from os import getcwd, remove, listdir
+from os import remove, listdir
 from os.path import isfile, join, isdir
 
 import pytest
@@ -33,7 +33,6 @@ from pyleecan._core.errors import LoadWrongDictClassError, LoadWrongTypeError
 from pyleecan._core.errors import LoadMissingFileError
 from tests.data import TEST_DATA_DIR
 import logging
-from pyleecan.definitions import DATA_DIR
 
 logger = logging.getLogger("logtest")
 """Logger of the tests"""

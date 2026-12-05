@@ -3,7 +3,6 @@
 import pytest
 
 from pyleecan._core.incomplete import incomplete_allowed
-from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
@@ -12,7 +11,7 @@ from pyleecan.slot.hole_m54 import HoleM54
 from pyleecan.slot.hole import Hole
 from pyleecan._core.errors import S54_NoneError
 
-from numpy import exp, arcsin, ndarray, pi
+from numpy import pi
 
 # For AlmostEqual
 DELTA = 1e-6

@@ -1,9 +1,8 @@
 import os
-from os.path import abspath, dirname, join, isdir, isfile
+from os.path import dirname, join, isdir, isfile
 from shutil import rmtree, copy
 import re
 from datetime import datetime
-import click
 
 TAB = "    "
 TAB7 = TAB + TAB + TAB + TAB + TAB + TAB + TAB

@@ -3,7 +3,7 @@ import pytest
 
 from pyleecan.geometry.segment import Segment
 
-from numpy import pi, sqrt, exp
+from numpy import pi
 
 
 # For AlmostEqual

@@ -4,9 +4,7 @@ import pytest
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_m16 import SlotM16
-from numpy import pi, exp, sqrt, arcsin, angle
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import ParentMissingError
 
 
 Mag16_test = list()

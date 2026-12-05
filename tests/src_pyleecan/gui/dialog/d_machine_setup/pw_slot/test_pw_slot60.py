@@ -2,12 +2,11 @@
 
 import sys
 
-import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from tests.src_pyleecan.gui import gui_option, incomplete  # Set unit as [m]
+from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 from pyleecan.slot.slot_w60 import SlotW60
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
 

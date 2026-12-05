@@ -2,15 +2,12 @@
 
 import pytest
 
-from pyleecan.geometry.arc1 import Arc1
-from pyleecan.geometry.segment import Segment
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 
 from pyleecan.slot.slot_m11 import SlotM11
-from numpy import pi, exp, angle, array, arcsin
+from numpy import pi
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import ParentMissingError
 
 Mag11_test = list()
 # Internal Slot surface

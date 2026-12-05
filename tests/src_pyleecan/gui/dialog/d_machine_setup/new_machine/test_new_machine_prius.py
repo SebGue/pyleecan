@@ -1,9 +1,8 @@
 import sys
-from os.path import isdir, isfile, join
-from shutil import rmtree
+from os.path import isfile, join
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
-from os import makedirs, listdir, remove
+from os import makedirs, listdir
 from numpy import max as np_max
 
 from PySide6 import QtWidgets
@@ -41,7 +40,6 @@ from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
 from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 
 from pyleecan._core.io.load import load_matlib
 

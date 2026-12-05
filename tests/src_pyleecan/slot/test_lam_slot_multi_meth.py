@@ -1,13 +1,11 @@
 # -*- coding: utf-8 -*-
 
-import sys
 
 from numpy import pi, array
 from pyleecan.machine.lam_slot_multi import LamSlotMulti
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w22 import SlotW22
 
-import pytest
 
 
 class TestLamSlotMulti(object):

@@ -5,9 +5,6 @@ import pytest
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_m12 import SlotM12
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import ParentMissingError
-import matplotlib.pyplot as plt
-from numpy import exp
 
 Mag12_test = list()
 # Internal Slot

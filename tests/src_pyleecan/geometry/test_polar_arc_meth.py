@@ -4,7 +4,6 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from numpy import pi
 from mock import MagicMock
-from pyleecan.definitions import config_dict
 from pyleecan._core.errors import AnglePolarArcError
 
 import pytest

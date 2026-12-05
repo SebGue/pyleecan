@@ -2,15 +2,12 @@
 
 import pytest
 
-from pyleecan.geometry.arc1 import Arc1
-from pyleecan.geometry.segment import Segment
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 
 from pyleecan.slot.slot_m18 import SlotM18
-from numpy import pi, exp, angle, array, arcsin
+from numpy import pi, angle
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import ParentMissingError
 
 Mag18_test = list()
 # Internal Lamination

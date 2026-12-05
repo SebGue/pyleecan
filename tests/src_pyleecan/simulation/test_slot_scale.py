@@ -8,7 +8,7 @@ import numpy as np
 
 ## Reference simulation
 from pyleecan.simulation.simu1 import Simu1
-from numpy import zeros, linspace
+from numpy import zeros
 from os.path import join
 
 from pyleecan.simulation.simu1 import Simu1

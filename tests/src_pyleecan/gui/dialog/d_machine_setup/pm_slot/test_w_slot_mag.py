@@ -1,9 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import sys
-import matplotlib.pyplot as plt
 from PySide6 import QtWidgets
-from PySide6.QtTest import QTest
 from numpy import pi
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
@@ -32,8 +30,6 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18 import PMSlot18
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
-import pytest
-from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 
 
 class TestWSlotMag(object):

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from numpy import array, array_equal, linspace, pi, sqrt, transpose
+from numpy import array, linspace, pi, sqrt, transpose
 from numpy.random import uniform
 from numpy.testing import assert_array_almost_equal
 

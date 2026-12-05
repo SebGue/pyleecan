@@ -2,15 +2,12 @@
 
 import pytest
 
-from mock import MagicMock
-from numpy import array, pi, zeros
+from numpy import pi
 
 from pyleecan import load_machine
 from pyleecan.machine.machine_ud import MachineUD
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lamination import Lamination
-from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar

@@ -1,8 +1,7 @@
 # Load the machine
 
-import matplotlib.pyplot as plt
 import pytest
-from numpy import array, cos, linspace, ones, pi, sqrt, zeros
+from numpy import array, cos, linspace, pi, sqrt, zeros
 
 from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent

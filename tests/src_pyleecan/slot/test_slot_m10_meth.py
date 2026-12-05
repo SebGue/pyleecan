@@ -1,13 +1,11 @@
 # -*- coding: utf-8 -*-
 
 import pytest
-from numpy import exp, arcsin
+from numpy import arcsin
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_m10 import SlotM10
-from pyleecan.geometry.segment import Segment
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import ParentMissingError
 
 Mag10_test = list()
 # Internal Slot

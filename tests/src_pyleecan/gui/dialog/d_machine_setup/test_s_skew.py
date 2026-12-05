@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 import sys
-import pytest
 from numpy import pi
 from numpy.testing import assert_almost_equal
 

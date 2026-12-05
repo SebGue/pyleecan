@@ -1,11 +1,9 @@
 # -*- coding: utf-8 -*-
-import pytest
 from pyleecan.geometry.trapeze import Trapeze
 from pyleecan.geometry.segment import Segment
 from mock import MagicMock
 from numpy import pi
 
-from pyleecan.definitions import config_dict
 
 
 class Test_Trapeze_meth(object):

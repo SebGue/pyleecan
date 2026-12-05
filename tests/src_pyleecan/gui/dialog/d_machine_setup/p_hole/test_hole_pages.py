@@ -6,7 +6,7 @@ import mock
 import pytest
 
 from pyleecan import load_machine
-from pyleecan._core.io.load import load, load_matlib
+from pyleecan._core.io.load import load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
@@ -33,7 +33,6 @@ from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.machine_lspm import MachineLSPM
 from pyleecan.machine.machine_syrm import MachineSyRM
 from pyleecan.material.material import Material
-from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 PAGES = [page for page in WIDGET_LIST if issubclass(page, HolePage)]
 VALUES = {

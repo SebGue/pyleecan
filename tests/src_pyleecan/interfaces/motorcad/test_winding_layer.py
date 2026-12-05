@@ -4,7 +4,6 @@ from pyleecan.machine.winding import Winding
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.slot.slot_w21 import SlotW21
 
 
 winding_test = list()

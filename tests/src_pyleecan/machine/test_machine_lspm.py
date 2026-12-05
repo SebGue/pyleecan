@@ -11,7 +11,6 @@ from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.slot.hole_m52 import HoleM52
 from pyleecan.slot.slot_w21 import SlotW21
 from pyleecan.machine.shaft import Shaft
-from pyleecan.definitions import DATA_DIR
 
 
 def test_plot_LSPM(tmp_path):
