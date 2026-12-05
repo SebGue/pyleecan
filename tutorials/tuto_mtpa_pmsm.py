@@ -38,9 +38,19 @@ def _():
     import numpy as np
 
     from pyleecan import USER_DIR, load_machine
+    from pyleecan.machine import MachineIPMSM
     from pyleecan.use_case import UseCaseLUTdq, UseCaseMTPA
 
-    return UseCaseLUTdq, UseCaseMTPA, USER_DIR, cpu_count, load_machine, np, plt
+    return (
+        MachineIPMSM,
+        UseCaseLUTdq,
+        UseCaseMTPA,
+        USER_DIR,
+        cpu_count,
+        load_machine,
+        np,
+        plt,
+    )
 
 
 @app.cell
@@ -52,8 +62,8 @@ def _(mo):
 
 
 @app.cell
-def _(load_machine, plt):
-    machine = load_machine("Toyota_Prius")
+def _(MachineIPMSM, load_machine, plt):
+    machine = load_machine("Toyota_Prius", MachineIPMSM)  # The class types the machine
     fig_machine, ax_machine = plt.subplots(figsize=(6, 6))
     machine.plot(fig=fig_machine, ax=ax_machine, is_show_fig=False)
     ax_machine

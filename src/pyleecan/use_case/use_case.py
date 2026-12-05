@@ -97,7 +97,7 @@ class UseCase(PyleecanModel):
         save_path = use_case.get_save_path(fidelity)
         if save_path and use_case.is_reuse_output and isfile(save_path):
             get_logger(self).info(f"{self.name}: output loaded from {save_path}")
-            output = load(save_path)
+            output = load(save_path, Output)
         else:
             output = use_case.run_simu()
             if save_path:

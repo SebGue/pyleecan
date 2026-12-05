@@ -87,9 +87,11 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   The library is sorted in subfolders: machines by type (`machine/ipmsm`, `machine/scim`...), materials
   by kind (`material/lamination`, `material/magnet`...); `library_path("machine", "Toyota_Prius")` gives
   the path of a file.
-  Typed: `load_machine("Toyota_Prius")` is a `MachineIPMSM` for the editors and ty (the names of the library
-  by class, `tools/library/write_machine_names.py`), and `load`, `load_machine`, `load_material`,
-  `library_path`, `USER_DIR` are typed when imported from `pyleecan`.
+  The class expected, if given, types the object for the editors and ty and is checked at the load:
+  `load_machine("Toyota_Prius", MachineIPMSM)`, `load(path, MachineSCIM)` (a `LoadWrongTypeError` for
+  another class); without it, `load_machine` gives a `Machine`, `load_material` a `Material`, `load` a
+  `PyleecanModel`. `load`, `load_machine`, `load_material`, `library_path` and `USER_DIR` are typed when
+  imported from `pyleecan`.
 - `Class.from_object(other)`: object of another class with the shared fields.
 - `MagFEMM(is_show_window=True)`: FEMM started with its window, to follow the drawing and the solving
   (each worker in its own window); without window by default.
