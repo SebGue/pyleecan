@@ -212,6 +212,37 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
 - [ ] pyleecan -> Motor-CAD conversion (left for later, 2026-12-01): error without frame or shaft, empty dimensions
       (`SPMSM_020`, `SPMSM_skew`), materials not converted (`Convert.select_material_rules` skips them).
 
+## Conventions and standards
+
+Suggested on 2026-12-05 after the review of the conventions (lint rules widened, extras, minimum versions).
+
+- [ ] Lint rules, one commit each, listed in the CHANGELOG (Code quality) when added; counts of 2026-12-05 over the
+      whole repository:
+  - [ ] `BLE001` (164 `except Exception`): catch the errors expected, let the others through.
+  - [ ] `B904`: `raise ... from error` in the `except` blocks (the cause kept in the traceback).
+  - [ ] `B905` (46 `zip()` without `strict=`): `strict=True` where the lengths must match (silent truncation).
+  - [ ] `B007`, `PLW2901` (95): loop variables unused or overwritten in the loop.
+  - [ ] `RUF012` (40): mutable class attributes (`ClassVar` or moved to the instances).
+  - [ ] `T201` (413 `print`): the package writes through its logger (`get_logger`); `tutorials/`, `tools/` and the
+        tests exempted.
+  - [ ] `I001` (636, fixed automatically): import order; a commit apart, listed in `.git-blame-ignore-revs`.
+  - [ ] `UP` (pyupgrade for Python 3.11, about 600, mostly automatic: `(object)`, coding lines, f-strings): a commit
+        apart, listed in `.git-blame-ignore-revs`.
+  - Not planned: `PTH` (pathlib, 1100, churn without bugs), complexity (`PLR09xx`), `E501` (the formatter handles
+    the code; long docstrings), `ERA001` (1871 blocks of commented code: removed package by package with the
+    cleanup of Steps 16 and 17).
+- [ ] Coverage floor: `fail_under` of `[tool.coverage.report]` a little below the 80 % measured
+      (`docs/v2/coverage.md`), raised with the coverage.
+- [ ] Pre-commit (`.pre-commit-config.yaml`): ruff version kept equal to the one of the dev group (0.17.3 against
+      `>=0.17.1`; a test compares them), hooks `check-toml`, `check-yaml`, `end-of-file-fixer`; the convention tests
+      in a manual stage.
+- [ ] Public API and its stability after 2.0: the public names (imports of the packages, `pyleecan.errors`,
+      `load`...) listed (`__all__` of the packages) and recorded by a test, so that a rename is a decision; semantic
+      versioning on them; a removal preceded by a `DeprecationWarning` for at least one minor version (a helper in
+      `_core`); the policy written in the documentation (developer guide) and the README.
+- [ ] Support policy of the Python versions in the README: 3.11 kept for the industrial users, against SPEC 0
+      (which drops 3.11 and 3.12); when a version is dropped.
+
 ## Release
 
 - [ ] `README.md`: maintenance notice, installation (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11
@@ -229,6 +260,18 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
         optimization creating thousands of machines, the GUI): kept if it matters there, else removed.
       - Same computer, medians of several runs, versions of the libraries recorded; the CHANGELOG table and text
         updated with the results.
+- [ ] Release workflow (`.github/workflows/release.yml`, none today), started by a tag `v*`: build of the sdist and
+      the wheel (`uv build`), install of the wheel in a clean environment and `import pyleecan` without the extras,
+      publication on PyPI by Trusted Publishing (OIDC, no token stored; the project to configure on PyPI), GitHub
+      release with the section of the CHANGELOG; Zenodo archives the release (with `CITATION.cff`). The version of
+      the tag tested equal to the one of `pyproject.toml`.
+- [ ] Metadata of `pyproject.toml`: `keywords`, URLs `Documentation` (GitHub Pages) and `Changelog`, classifiers
+      `Typing :: Typed` (`py.typed` is shipped) and `Operating System` (Windows, Linux, macOS once its CI ran).
+- [ ] Dependabot (`.github/dependabot.yml`): GitHub Actions and `uv.lock` every week; the job `lowest` keeps the
+      minimum versions tested while the lock moves up.
+- [ ] GitHub files with `CONTRIBUTING.md`: issue template for the bugs (versions of pyleecan, Python, OS, FEMM; a
+      script or file reproducing it), template of pull request (test, CHANGELOG entry, CI green), `SECURITY.md`
+      (how to report a vulnerability; a file loaded can run a function given by its source).
 - [ ] `CONTRIBUTING.md` and `CITATION.cff` at the root (phase2_release.md Step 9): the first points to the developer
       guide (bug reports, changes, tests, CHANGELOG, AI agents); the second gives the citation of the release
       (GitHub button, Zenodo DOI), authors and ORCID to ask the maintainer, validated by `cffconvert`, its version
