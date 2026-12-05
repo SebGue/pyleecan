@@ -1,7 +1,13 @@
+from typing import TYPE_CHECKING
+
 from pyleecan._core.config.loggers import init_default_log
-from pyleecan._core.config.paths import PACKAGE_NAME as PACKAGE_NAME
-from pyleecan._core.config.paths import USER_DIR as USER_DIR
+from pyleecan._core.config.paths import USER_DIR
 from pyleecan._core.v1_imports import install
+
+if TYPE_CHECKING:
+    from pyleecan._core.io.load import library_path, load, load_machine, load_material
+
+__all__ = ["USER_DIR", "library_path", "load", "load_machine", "load_material", "main"]
 
 __version__ = "2.0.0a1"
 

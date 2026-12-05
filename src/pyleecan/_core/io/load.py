@@ -3,14 +3,28 @@
 from __future__ import annotations
 
 import os
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, overload
 
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import LoadMissingFolderError
 from pyleecan._core.io.loader import Loader
 
 if TYPE_CHECKING:
+    from pyleecan._core.io.machine_names import (
+        MachineIPMSMName,
+        MachineLSPMName,
+        MachineSCIMName,
+        MachineSIPMSMName,
+        MachineSyRMName,
+        MachineWRSMName,
+    )
     from pyleecan.machine.machine import Machine
+    from pyleecan.machine.machine_ipmsm import MachineIPMSM
+    from pyleecan.machine.machine_lspm import MachineLSPM
+    from pyleecan.machine.machine_scim import MachineSCIM
+    from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+    from pyleecan.machine.machine_syrm import MachineSyRM
+    from pyleecan.machine.machine_wrsm import MachineWRSM
     from pyleecan.material.material import Material
 
 # Matlib Keys
@@ -94,6 +108,22 @@ def _load_from_library(folder: str, name: str):
     return load(library_path(folder, name))
 
 
+# The class of a machine of the library from its name, for the editors and ty
+# (machine_names.py: tools/library/write_machine_names.py)
+@overload
+def load_machine(name: MachineIPMSMName) -> MachineIPMSM: ...
+@overload
+def load_machine(name: MachineLSPMName) -> MachineLSPM: ...
+@overload
+def load_machine(name: MachineSCIMName) -> MachineSCIM: ...
+@overload
+def load_machine(name: MachineSIPMSMName) -> MachineSIPMSM: ...
+@overload
+def load_machine(name: MachineSyRMName) -> MachineSyRM: ...
+@overload
+def load_machine(name: MachineWRSMName) -> MachineWRSM: ...
+@overload
+def load_machine(name: str) -> Machine: ...
 def load_machine(name: str) -> Machine:
     """Load a machine of the library of pyleecan.
 
