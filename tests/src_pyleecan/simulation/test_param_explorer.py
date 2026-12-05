@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import array_equal
@@ -60,7 +59,7 @@ param_test.append(
 )
 
 
-class Test_ParamExplorer(object):
+class Test_ParamExplorer:
     @pytest.mark.parametrize("test_dict", param_test)
     def test_get_value(self, test_dict):
         """Check that values are correctly generated."""

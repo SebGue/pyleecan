@@ -10,7 +10,7 @@ from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.slot_w11 import SlotW11
 
 
-class TestComplexRulePolePairNumber(object):
+class TestComplexRulePolePairNumber:
     @staticmethod
     def setup_class(cls):
         # other_dict of Motror-CAD converter

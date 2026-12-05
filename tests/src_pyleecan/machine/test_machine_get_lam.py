@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
@@ -15,7 +14,7 @@ machine = MachineUD()
 machine.lam_list = [rotor_1, stator_1, rotor_0, stator_0]
 
 
-class Test_get_lam_methods(object):
+class Test_get_lam_methods:
     """Unittest to test the Machine get_lam_xxx methods."""
 
     def test_get_lam_list(self):

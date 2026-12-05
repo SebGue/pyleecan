@@ -60,7 +60,7 @@ skew_l.append(
 )
 
 
-class TestComplexRuleSkew(object):
+class TestComplexRuleSkew:
     @pytest.mark.parametrize("test_dict", skew_l)
     def test_skew(self, test_dict):
         """Test rule complex."""

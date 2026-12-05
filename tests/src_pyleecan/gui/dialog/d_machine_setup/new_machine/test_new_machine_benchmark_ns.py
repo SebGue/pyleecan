@@ -43,7 +43,7 @@ mpl_logger.setLevel(logging.WARNING)
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestNewMachineBenchmarkNS(object):
+class TestNewMachineBenchmarkNS:
     """Test that you can create the Benchmark with uneven North/South poles."""
 
     @classmethod

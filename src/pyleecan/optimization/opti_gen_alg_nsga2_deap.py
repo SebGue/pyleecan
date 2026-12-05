@@ -114,9 +114,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         # Check population size
         if self.size_pop % 4 > 0:
-            mess = "Change population size from {} to {} to fit with the tournament selection".format(
-                self.size_pop, self.size_pop + (self.size_pop % 4)
-            )
+            mess = f"Change population size from {self.size_pop} to {self.size_pop + (self.size_pop % 4)} to fit with the tournament selection"
             self.size_pop += self.size_pop % 4
 
             logger.warning(mess)
@@ -133,14 +131,10 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             for obj_func in self.problem.obj_func:
                 if not isinstance(obj_func, OptiObjective):
                     raise TypeError(
-                        "Wrong obj_func type: OptiObjective expected, got {}".format(
-                            type(obj_func).__name__
-                        )
+                        f"Wrong obj_func type: OptiObjective expected, got {type(obj_func).__name__}"
                     )
                 elif not callable(obj_func.keeper):
-                    mess = "The objective function '{}' is not callable, please define the attribute 'keeper'.".format(
-                        obj_func.name
-                    )
+                    mess = f"The objective function '{obj_func.name}' is not callable, please define the attribute 'keeper'."
                     raise OptimizationAttributeError(mess)
 
             # Check if objectives and other datakeepers have different symbol
@@ -170,24 +164,18 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 if not isinstance(design_var, OptiDesignVarInterval) and not isinstance(
                     design_var, OptiDesignVarSet
                 ):
-                    mess = "The design variable '{}' is expected to be an OptiDesignVarSet or an OptiDesignVarInterval.".format(
-                        design_var.name
-                    )
+                    mess = f"The design variable '{design_var.name}' is expected to be an OptiDesignVarSet or an OptiDesignVarInterval."
                     raise OptimizationAttributeError(mess)
                 elif design_var.symbol in [None, ""]:
-                    mess = "The design variable '{}' has no symbol.".format(
-                        design_var.name
-                    )
+                    mess = f"The design variable '{design_var.name}' has no symbol."
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.get_value):
-                    mess = "OptiDesignVar '{}' get_value is not callable.".format(
-                        design_var.name
+                    mess = (
+                        f"OptiDesignVar '{design_var.name}' get_value is not callable."
                     )
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.setter):
-                    mess = "OptiDesignVar '{}' setter is not callable.".format(
-                        design_var.name
-                    )
+                    mess = f"OptiDesignVar '{design_var.name}' setter is not callable."
                     raise OptimizationAttributeError(mess)
 
         # Check constraints type
@@ -202,9 +190,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 # Check getter
                 elif not callable(cstr.keeper):
                     mess = (
-                        "The constraint '{}' function keeper is not callable.".format(
-                            cstr.name
-                        )
+                        f"The constraint '{cstr.name}' function keeper is not callable."
                     )
                     raise OptimizationAttributeError(mess)
 
@@ -669,11 +655,11 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         for idx, sim in enumerate(design_var_values.tolist()):
             legend = f"Individual Nr. {indx[0][idx_non_dom[idx]]}\n"
             for ii, symbol in enumerate(design_var_symbols):
-                legend += "{:11.10}=".format(symbol)  # sim[d_var])
+                legend += f"{symbol:11.10}="  # sim[d_var])
                 if isinstance(sim[ii], float):
-                    legend += " {:3.3e}\n".format(sim[ii])
+                    legend += f" {sim[ii]:3.3e}\n"
                 else:
-                    legend += "{:>11.10}\n".format(str(sim[ii]))
+                    legend += f"{str(sim[ii]):>11.10}\n"
             legend_annot.append(legend[:-1])
         if ax is None:
             fig, ax = plt.subplots()
@@ -778,14 +764,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:
         """Print the progress of a generation and the design variables of a simulation."""
         get_logger().info(
-            "{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
-                time,
-                gen_id,
-                (simu_id + 1),
-                size_pop,
-                (simu_id) * 100 / size_pop,
-                nb_error,
-            )
+            f"{time}  gen {gen_id:>5}: simu {simu_id + 1}/{size_pop} ({(simu_id) * 100 / size_pop:>5.2f}%), {nb_error:>4} errors."
         )
         msg = "Design Variables: "
         for ii in range(len(to_eval[simu_id])):
@@ -893,9 +872,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 for indiv in pop:
                     nb_infeasible += not self.check_cstr(indiv)
             get_logger(self).info(
-                "{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.".format(
-                    time, 0, nb_error, nb_infeasible
-                )
+                f"{time}  gen {0:>5}: Finished, {nb_error:>4} errors,{nb_infeasible:>4} infeasible."
             )
 
             # Add pop to XOutput
@@ -977,9 +954,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     for indiv in to_eval:
                         nb_infeasible += not self.check_cstr(indiv)
                 get_logger(self).info(
-                    "{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.".format(
-                        time, ngen, nb_error, nb_infeasible
-                    )
+                    f"{time}  gen {ngen:>5}: Finished, {nb_error:>4} errors,{nb_infeasible:>4} infeasible."
                 )
 
                 # Add pop to XOutput
@@ -1061,7 +1036,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             return xoutput
 
         except Exception as err:
-            logger.error("{}: {}".format(type(err).__name__, err))
+            logger.error(f"{type(err).__name__}: {err}")
             raise err
 
     @staticmethod

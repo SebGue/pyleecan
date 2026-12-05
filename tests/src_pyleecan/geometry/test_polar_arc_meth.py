@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from unittest.mock import MagicMock
 
 import pytest
@@ -30,7 +29,7 @@ translate_test.append(
 )
 
 
-class Test_PolarArc_meth(object):
+class Test_PolarArc_meth:
     """Unittest for PolarArc methods."""
 
     @pytest.mark.parametrize("test_dict", rotate_test)

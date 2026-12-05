@@ -43,7 +43,7 @@ slotW62_test.append(
 )
 
 
-class TestComplexRuleSlotM13(object):
+class TestComplexRuleSlotM13:
     @pytest.mark.parametrize("test_dict", slotW62_test)
     def test_salient_pole_slotW62(self, test_dict):
         """Test rule complex."""

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -14,7 +13,7 @@ from pyleecan.slot.slot_m18 import SlotM18
 from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 
 
-class TestPMSlot18(object):
+class TestPMSlot18:
     """Test that the widget PMSlot18 behave like it should."""
 
     def setup_method(self):

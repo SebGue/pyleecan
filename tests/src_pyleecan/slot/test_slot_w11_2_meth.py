@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import arcsin, exp, pi
 
@@ -163,7 +162,7 @@ SlotW11_2_test.append(
 )
 
 
-class Test_SlotW11_2_meth(object):
+class Test_SlotW11_2_meth:
     """Pytest for SlotW11_2 methods."""
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
@@ -215,13 +214,13 @@ class Test_SlotW11_2_meth(object):
 
             a = point_dict["Z3"]
             b = exp(-1j * sp) * point_dict["Z8"]
-            msg = "Return " + str(abs((a - b))) + " expected " + str(test_obj.slot.W3)
-            assert (abs((a - b)) - test_obj.slot.W3) < DELTA, msg
+            msg = "Return " + str(abs(a - b)) + " expected " + str(test_obj.slot.W3)
+            assert (abs(a - b) - test_obj.slot.W3) < DELTA, msg
 
             a = point_dict["Z4"]
             b = exp(-1j * sp) * point_dict["Z7"]
-            msg = "Return " + str(abs((a - b))) + " expected " + str(test_obj.slot.W3)
-            assert (abs((a - b)) - test_obj.slot.W3) < DELTA, msg
+            msg = "Return " + str(abs(a - b)) + " expected " + str(test_obj.slot.W3)
+            assert (abs(a - b) - test_obj.slot.W3) < DELTA, msg
 
     @pytest.mark.parametrize("test_dict", SlotW11_2_test)
     def test_comp_surface(self, test_dict):

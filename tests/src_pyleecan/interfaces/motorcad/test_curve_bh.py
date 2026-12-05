@@ -288,7 +288,7 @@ material_l.append(
 )
 
 
-class TestComplexRulecurve_B_H(object):
+class TestComplexRulecurve_B_H:
     @pytest.mark.parametrize("test_dict", material_l)
     def test_curve_B_H(self, test_dict):
         """Test rule complex."""

@@ -46,9 +46,7 @@ def test_FEMM_set_previous(tmp_path):
     out2 = simu2.run()
     time2 = time() - start
     print(
-        "Execution with set previous: {:.1f}s ||| without set previous {:.1f}".format(
-            time1, time2
-        )
+        f"Execution with set previous: {time1:.1f}s ||| without set previous {time2:.1f}"
     )
 
     assert_allclose(

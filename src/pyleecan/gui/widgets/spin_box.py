@@ -8,7 +8,7 @@ class SpinBox(QSpinBox):
         """Same constructor as QSpinBox."""
 
         # Call the SpinBox constructor
-        super(SpinBox, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.setKeyboardTracking(False)
 
     def keyPressEvent(self, event):
@@ -17,4 +17,4 @@ class SpinBox(QSpinBox):
             self.clearFocus()
         else:
             # call base class keyPressEvent
-            super(SpinBox, self).keyPressEvent(event)
+            super().keyPressEvent(event)

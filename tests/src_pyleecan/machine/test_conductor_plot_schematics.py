@@ -18,7 +18,7 @@ cond_test.append(
 )
 
 
-class Test_cond_schematics(object):
+class Test_cond_schematics:
     @pytest.mark.parametrize("test_dict", cond_test)
     def test_cond(self, test_dict, tmp_path):
         """Conductor Schematics."""

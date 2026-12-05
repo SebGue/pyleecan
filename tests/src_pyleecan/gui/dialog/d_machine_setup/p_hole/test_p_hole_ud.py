@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from os.path import join
@@ -15,7 +14,7 @@ from tests.data import TEST_DATA_DIR
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestPHoleMUD(object):
+class TestPHoleMUD:
     """Test that the widget PHoleM58 behave like it should."""
 
     @classmethod

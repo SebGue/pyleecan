@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 @date Created on Wed Jan 13 17:45:15 2016
 @copyright (C) 2015-2016 EOMYS ENGINEERING.
@@ -19,7 +18,7 @@ from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m57 import HoleM57
 
 
-class Test_Hole_57_plot(object):
+class Test_Hole_57_plot:
     """Pytest for Machine with Hole 57 plot."""
 
     def setup_method(self, method):

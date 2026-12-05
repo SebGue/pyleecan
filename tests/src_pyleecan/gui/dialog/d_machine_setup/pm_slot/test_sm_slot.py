@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from unittest import mock
@@ -17,7 +16,7 @@ from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.slot.slot_m12 import SlotM12
 
 
-class TestSMSlot(object):
+class TestSMSlot:
     """Test that the widget SMSlot behave like it should (for SIPMSM)."""
 
     def setup_method(self):

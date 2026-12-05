@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import abs as np_abs
 from numpy import arcsin
@@ -57,7 +56,7 @@ SlotDC_test.append(
 )
 
 
-class Test_SlotDC_meth(object):
+class Test_SlotDC_meth:
     """Pytest for SlotDC methods."""
 
     @pytest.mark.parametrize("test_dict", SlotDC_test)

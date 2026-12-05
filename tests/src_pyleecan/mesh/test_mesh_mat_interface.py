@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import numpy as np
 
@@ -7,7 +6,7 @@ from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-class Test_interface(object):
+class Test_interface:
     """Unittest for elements and nodes getter methods."""
 
     def setup_method(self, method):

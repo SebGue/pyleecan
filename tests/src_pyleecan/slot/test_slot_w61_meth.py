@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 
 from pyleecan._core.errors import S61_InnerCheckError, S61_WindError, S61_WindWError
@@ -62,7 +61,7 @@ slotW61_test.append(
 )
 
 
-class Test_SlotW61_meth(object):
+class Test_SlotW61_meth:
     """Pytest for SlotW61 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW61_test)

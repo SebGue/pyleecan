@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Optional, Tuple
-
 import numpy as np
 
 from pyleecan.mesh.ref_element import RefElement
@@ -143,8 +141,8 @@ class RefTriangle3(RefElement):
         return np.array([[-1, 1, 0], [-1, 0, 1]], dtype=np.float64)
 
     def is_inside(
-        self, node: np.ndarray, point: np.ndarray, normal_t: Optional[np.ndarray] = None
-    ) -> Tuple[bool, float, float]:
+        self, node: np.ndarray, point: np.ndarray, normal_t: np.ndarray | None = None
+    ) -> tuple[bool, float, float]:
         """Check if a point is inside the element defined by the nodes.
 
         Parameters
@@ -180,7 +178,7 @@ class RefTriangle3(RefElement):
 
     def jacobian(
         self, point: np.ndarray, element_coordinate: np.ndarray
-    ) -> Tuple[np.ndarray, float]:
+    ) -> tuple[np.ndarray, float]:
         """Compute jacobian, jacobian determinant and jacobian derivatives for linear triangle.
 
         Parameters
@@ -204,7 +202,7 @@ class RefTriangle3(RefElement):
 
         return jacob, det_jacob
 
-    def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
+    def shape_function(self, points: np.ndarray) -> tuple[np.ndarray, int]:
         """Return the values of linear shape functions in reference triangle for a given point."""
         if points.ndim == 1:
             points = points.reshape(1, -1)

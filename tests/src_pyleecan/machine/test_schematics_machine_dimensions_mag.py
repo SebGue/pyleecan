@@ -22,7 +22,7 @@ from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.slot.slot_m11 import SlotM11
 
 
-class Test_plot_dimensions_mag(object):
+class Test_plot_dimensions_mag:
     def test_Shaft_Rotor_Stator_mag(self, tmp_path):
         """Slot Schematics."""
         file_name = "Dimension_Shaft_Rotor_Stator_mag.png"

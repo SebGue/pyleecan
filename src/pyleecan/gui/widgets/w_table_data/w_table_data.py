@@ -10,7 +10,7 @@ class WTableData(QTableView):
     """Signal: the data changed"""
 
     def __init__(self, data=zeros((1, 1)), editable=False):
-        super(WTableData, self).__init__()
+        super().__init__()
         self.data = data
 
         if isinstance(data, list):
@@ -27,7 +27,7 @@ class DTableData(QDialog):
     """Dialog to show and edit a table."""
 
     def __init__(self, data=zeros((1, 1))):
-        super(DTableData, self).__init__()
+        super().__init__()
         self.data = data
 
         self.main_layout = QVBoxLayout(self)
@@ -42,7 +42,7 @@ class TableModelNumpy(QAbstractTableModel):
     """Signal: the data changed"""
 
     def __init__(self, data, editable=False):
-        super(TableModelNumpy, self).__init__()
+        super().__init__()
         self._data = data
         self._shape = data.shape
         self._ndims = len(self._shape)
@@ -101,7 +101,7 @@ class TableModelList(QAbstractTableModel):
     """Signal: the data changed"""
 
     def __init__(self, data, editable=False):
-        super(TableModelList, self).__init__()
+        super().__init__()
         self._data = data
         self._editable = editable
 

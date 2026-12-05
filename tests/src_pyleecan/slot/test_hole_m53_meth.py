@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 
 from pyleecan._core.errors import Slot53InterError
@@ -66,7 +65,7 @@ HoleM53_test_error.append(
 )
 
 
-class Test_HoleM53_meth(object):
+class Test_HoleM53_meth:
     """Pytest for holeB53 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM53_test)

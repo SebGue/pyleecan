@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import logging
 import sys
@@ -19,7 +18,7 @@ mpl_logger.setLevel(logging.WARNING)
 # python -m pytest .\Tests\GUI\Dialog\DMachineSetup\test_SaveEmit.py
 
 
-class TestSaveEmit(object):
+class TestSaveEmit:
     """Test that the save_needed behave like it should."""
 
     @classmethod

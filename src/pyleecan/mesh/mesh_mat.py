@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import os
 from itertools import repeat
-from typing import Any, Dict, List, Literal, Optional, Tuple, Union
+from typing import Any, Literal
 
 import numpy as np
 from pydantic import Field
@@ -48,7 +48,7 @@ class MeshMat(Mesh):
 
     def add_element(
         self, node_indices: np.typing.ArrayLike, element_type: str
-    ) -> Union[int, None]:
+    ) -> int | None:
         """Add a new element defined by node indices and element type.
 
         Parameters
@@ -300,9 +300,9 @@ class MeshMat(Mesh):
 
     def get_element(
         self,
-        element_indices: Optional[Union[int, List[int]]] = None,
-        element_name: Union[List[str], str] | None = None,
-    ) -> Tuple[Dict[str, Any], int, Dict[str, Any]]:
+        element_indices: int | list[int] | None = None,
+        element_name: list[str] | str | None = None,
+    ) -> tuple[dict[str, Any], int, dict[str, Any]]:
         """Return the connectivity for one selected element.
 
         Parameters
@@ -371,8 +371,8 @@ class MeshMat(Mesh):
 
     def get_element_area(
         self,
-        element_indices: Optional[List[int]] = None,
-        element_name: Union[List[str], str] | None = None,
+        element_indices: list[int] | None = None,
+        element_name: list[str] | str | None = None,
     ) -> np.ndarray:
         """
         Return the area of the elements on the outer surface.
@@ -425,9 +425,9 @@ class MeshMat(Mesh):
 
     def get_element_coordinate(
         self,
-        element_indices: Optional[List[int]] = None,
-        element_name: Union[List[str], str] | None = None,
-    ) -> Dict[str, np.ndarray]:
+        element_indices: list[int] | None = None,
+        element_name: list[str] | str | None = None,
+    ) -> dict[str, np.ndarray]:
         """Return a connectivity matrix where the nodes indices are replaced by their coordinates.
 
         Parameters
@@ -478,7 +478,7 @@ class MeshMat(Mesh):
         return nb_element
 
     def get_mesh_pv(
-        self, path: str = f"{RESULT_DIR}/temp.vtk", indices: Optional[List[int]] = None
+        self, path: str = f"{RESULT_DIR}/temp.vtk", indices: list[int] | None = None
     ) -> Any:
         """Return the pyvista mesh object (or submesh).
 
@@ -548,7 +548,7 @@ class MeshMat(Mesh):
         return element_indices
 
     def get_node_coordinate(
-        self, indices: Optional[np.typing.ArrayLike] = None
+        self, indices: np.typing.ArrayLike | None = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
         If indices is not specified, returns every node coordinates.
@@ -569,7 +569,7 @@ class MeshMat(Mesh):
             return self.node.get_coord(indices)
 
     def get_node_indice(
-        self, coordinates: Optional[np.typing.ArrayLike] = None
+        self, coordinates: np.typing.ArrayLike | None = None
     ) -> np.typing.ArrayLike:
         """Return a matrix of nodes coordinates.
 
@@ -590,7 +590,7 @@ class MeshMat(Mesh):
         else:
             raise NotImplementedError("Providing coordinates is not supported yet.")
 
-    def interface(self, other_mesh: "MeshMat") -> "MeshMat":
+    def interface(self, other_mesh: MeshMat) -> MeshMat:
         """Define a MeshMat object corresponding to the exact intersection between two meshes (nodes must be in both meshes).
 
         Parameters
@@ -735,8 +735,8 @@ class MeshMat(Mesh):
 
     @staticmethod
     def _check_element_name(
-        element_mat_dict: Dict[str, ElementMat], element_name: Union[List[str], str]
-    ) -> List[str]:
+        element_mat_dict: dict[str, ElementMat], element_name: list[str] | str
+    ) -> list[str]:
         """Check if the element names provided are in the element dictionnary.
 
         Parameters

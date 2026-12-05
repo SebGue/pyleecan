@@ -1,4 +1,3 @@
-# coding: utf-8
 
 """
 Test Pyleecan optimization module using Zitzler–Deb–Thiele's function N. 3.
@@ -82,7 +81,7 @@ def test_zdt3_Bayes(tmp_path):
     for i in range(30):
         my_vars.append(
             OptiDesignVarInterval(
-                name="Ir({})".format(i),
+                name=f"Ir({i})",
                 symbol="var_" + str(i),
                 space=[0, 1],
                 get_value=lambda space: np.random.uniform(*space),

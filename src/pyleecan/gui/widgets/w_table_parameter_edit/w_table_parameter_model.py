@@ -40,7 +40,7 @@ class WTableParameterModel(QAbstractTableModel):
     """Signal: the data changed"""
 
     def __init__(self, obj):
-        super(WTableParameterModel, self).__init__()
+        super().__init__()
         self._class_dict = ClassInfo().get_dict()
         self._obj = obj
         self._propList = []

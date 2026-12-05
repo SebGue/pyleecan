@@ -25,7 +25,7 @@ class SidebarWindow(QtWidgets.QMainWindow):
 
     def __init__(self):
         # === App-Init ===
-        super(SidebarWindow, self).__init__()
+        super().__init__()
         self._title = "Pyleecan"
         self.setWindowTitle(self._title)
         self._main = QtWidgets.QWidget()
@@ -102,7 +102,7 @@ class SidebarWindow(QtWidgets.QMainWindow):
         if event.type() == QtCore.QEvent.Type.KeyPress:
             if event.key() in (QtCore.Qt.Key.Key_Escape,):
                 return True
-        return super(SidebarWindow, self).eventFilter(obj, event)
+        return super().eventFilter(obj, event)
 
     def switch_stack(self, btn):
         """Show the widget of a button and run its function."""

@@ -15,7 +15,7 @@ from pyleecan.scidatatool.plot.figure import init_fig
 ARROW_COLOR = "r"
 
 
-class Test_plot_dimensions(object):
+class Test_plot_dimensions:
     def test_Shaft_Rotor_Stator(self, tmp_path):
         """Slot Schematics."""
         file_name = "Dimension_Shaft_Rotor_Stator.png"

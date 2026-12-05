@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from os.path import isfile, join
@@ -49,7 +48,7 @@ import pytest
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestDMachineSetup(object):
+class TestDMachineSetup:
     """Test that the widget DMachineSetup behave like it should."""
 
     @classmethod

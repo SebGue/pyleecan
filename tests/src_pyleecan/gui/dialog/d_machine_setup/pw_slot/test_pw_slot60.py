@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -11,7 +10,7 @@ from pyleecan.slot.slot_w60 import SlotW60
 from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 
 
-class TestPWSlot60(object):
+class TestPWSlot60:
     """Test that the widget PWSlot60 behave like it should."""
 
     @classmethod

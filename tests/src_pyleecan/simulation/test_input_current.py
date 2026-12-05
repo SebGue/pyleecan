@@ -42,11 +42,11 @@ angle = ImportGenVectLin(start=0, stop=2 * pi, num=1024)
 I_1 = ImportMatrixVal(value=zeros((100, 3)))
 I_2 = ImportMatrixVal(value=zeros((100, 2)))
 I_3 = ImportMatrixVal(value=zeros((2, 100)))
-I_4 = ImportMatrixVal(value=zeros((100)))
+I_4 = ImportMatrixVal(value=zeros(100))
 
 angle_rotor_wrong = ImportMatrixVal(value=zeros((10, 2)))
-angle_rotor_wrong2 = ImportMatrixVal(value=zeros((102)))
-angle_rotor = ImportMatrixVal(value=zeros((100)))
+angle_rotor_wrong2 = ImportMatrixVal(value=zeros(102))
+angle_rotor = ImportMatrixVal(value=zeros(100))
 
 # Quick fix added by Cedric 30/07/20 Nr -> N0
 N0_wrong = 1
@@ -150,7 +150,7 @@ idq_test.append({"Id": 0, "Iq": 2})
 idq_test.append({"Id": sqrt(2), "Iq": sqrt(2)})
 
 
-class Test_InCurrent_meth(object):
+class Test_InCurrent_meth:
     """Unittest for InputCurrent object methods."""
 
     @pytest.mark.parametrize("test_dict", InputCurrent_Error_test)

@@ -2268,7 +2268,7 @@ class DataND(Data):
                                 + " "
                                 + axis.name
                                 + "="
-                                + "%.3g" % axis.values.tolist()[j]
+                                + format(axis.values.tolist()[j], ".3g")
                                 + " "
                                 + axis_unit
                             )

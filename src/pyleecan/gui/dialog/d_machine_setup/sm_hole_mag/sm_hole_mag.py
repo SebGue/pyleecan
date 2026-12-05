@@ -223,7 +223,7 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
             hole_pitch = 360.0 / Zh
             self.out_hole_pitch.setText(
                 Zh_txt
-                + "%.4g" % (hole_pitch)
+                + format(hole_pitch, ".4g")
                 + " [°] = "
                 + "%.4g" % (hole_pitch * pi / 180)
                 + " [rad]"

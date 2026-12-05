@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import os
 import sys
@@ -16,7 +15,7 @@ from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.loss.loss_fea import LossFEA
 
 
-class TestSSimu(object):
+class TestSSimu:
     """Test that the widget SSimu behave like it should."""
 
     @classmethod

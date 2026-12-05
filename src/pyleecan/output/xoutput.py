@@ -156,7 +156,7 @@ class XOutput(Output):
             if paramexplorer.symbol == symbol:
                 return paramexplorer
 
-        raise XOutputError("Unknown symbol {}".format(symbol))
+        raise XOutputError(f"Unknown symbol {symbol}")
 
     def get_pareto_index(self) -> list:
         """Return index of individuals in the pareto.
@@ -624,5 +624,5 @@ class XOutput(Output):
             values = np.array(data.result)[index]
         label = symbol
         if data.unit not in ["", None]:
-            label += " [{}]".format(data.unit)
+            label += f" [{data.unit}]"
         return (values, label)

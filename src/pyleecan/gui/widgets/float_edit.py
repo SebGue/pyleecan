@@ -26,7 +26,7 @@ class FloatEdit(QLineEdit):
         self.u = gui_option.unit
 
         # Call the Line Edit constructor
-        super(FloatEdit, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
         # Setup the validator
         Validator = FloatValidator(-1e18, 1e18, 10)

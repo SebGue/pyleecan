@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -13,7 +12,7 @@ from pyleecan.slot.slot_w22 import SlotW22
 # python -m pytest ./tests/src_pyleecan/machine/test_winding_plot.py
 
 
-class Test_Winding_plot(object):
+class Test_Winding_plot:
     """Unittest for Winding connection matrix plot."""
 
     def test_type_wind_CW2LT(self, tmp_path):

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -12,7 +11,7 @@ from pyleecan.material.material import Material
 from pyleecan.slot.slot_m17 import SlotM17
 
 
-class TestPMSlot17(object):
+class TestPMSlot17:
     """Test that the widget PMSlot17 behave like it should."""
 
     def setup_method(self):

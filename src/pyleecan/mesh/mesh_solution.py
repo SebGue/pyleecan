@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import os
-from collections.abc import ItemsView, KeysView, ValuesView
-from typing import Any, ClassVar, Iterator, Optional, cast
+from collections.abc import ItemsView, Iterator, KeysView, ValuesView
+from typing import Any, ClassVar, cast
 
 import numpy as np
 from pydantic import Field
@@ -98,7 +98,7 @@ class MeshSolution(PyleecanModel):
         else:
             self.add_solution(solution, label)
 
-    def add_solution(self, solution: Solution, label: Optional[str] = "") -> None:
+    def add_solution(self, solution: Solution, label: str | None = "") -> None:
         """Add a solution to its solution_dict.
 
         Parameters
@@ -991,7 +991,7 @@ class MeshSolution(PyleecanModel):
 
         return mesh_pv, field, field_name
 
-    def get_solution(self, label: Optional[str] = None) -> Solution:
+    def get_solution(self, label: str | None = None) -> Solution:
         """Return the solution corresponding to label or the first solution by default.
 
         Parameters
@@ -1730,7 +1730,7 @@ class MeshSolution(PyleecanModel):
 
         return self.solution_dict.pop(label)
 
-    def replace_solution(self, solution: Solution, label: Optional[str] = "") -> None:
+    def replace_solution(self, solution: Solution, label: str | None = "") -> None:
         """Replace the solution in the solution_didct.
 
         Parameters

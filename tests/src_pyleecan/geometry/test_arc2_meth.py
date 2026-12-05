@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import angle, array, exp, pi, sqrt
@@ -342,7 +341,7 @@ split_half_test.append(
 )
 
 
-class Test_Arc2_meth(object):
+class Test_Arc2_meth:
     """Unittest for Arc2 methods."""
 
     def test_check_Point(self):

@@ -20,7 +20,7 @@ from pyleecan.slot.slot_w22 import SlotW22
 from tests.src_pyleecan.gui import incomplete
 
 
-class TestSWindCond(object):
+class TestSWindCond:
     def setup_method(self):
         test_obj = MachineSCIM()
         test_obj.stator = LamSlotWind(is_stator=True)

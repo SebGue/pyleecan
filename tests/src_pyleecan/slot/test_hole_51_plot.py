@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from os.path import join
 
@@ -17,7 +16,7 @@ from pyleecan.slot.hole_m51 import HoleM51
 """pytest for Lamination with Hole 51 plot"""
 
 
-class Test_Hole_51_plot(object):
+class Test_Hole_51_plot:
     @pytest.fixture
     def machine(self):
         """Run at the begining of every test to setup the machine."""

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 
 import pytest
@@ -7,7 +6,7 @@ from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.hole_m50 import HoleM50
 
 
-class TestHole(object):
+class TestHole:
     """Test that the methods of Hole behave like it should."""
 
     @pytest.fixture

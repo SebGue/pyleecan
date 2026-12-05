@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from random import uniform
@@ -21,7 +20,7 @@ from pyleecan.material.material import Material
 from tests.src_pyleecan.gui import incomplete
 
 
-class TestSMachineDimension(object):
+class TestSMachineDimension:
     """Test that the widget SMachineDimension behave like it should."""
 
     @pytest.fixture

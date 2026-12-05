@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from unittest import mock
@@ -30,7 +29,7 @@ from pyleecan.slot.hole_m63 import HoleM63
 from pyleecan.slot.hole_ud import HoleUD
 
 
-class TestSMHoleMag(object):
+class TestSMHoleMag:
     """Test that the widget SMHoleMag behave like it should."""
 
     @classmethod

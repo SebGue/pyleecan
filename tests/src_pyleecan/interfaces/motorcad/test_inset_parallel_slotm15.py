@@ -31,7 +31,7 @@ slotM15_test.append(
 )
 
 
-class TestComplexRuleSlotM15(object):
+class TestComplexRuleSlotM15:
     @pytest.mark.parametrize("test_dict", slotM15_test)
     def test_inset_parallel_slotM15(self, test_dict):
         """Test rule complex."""

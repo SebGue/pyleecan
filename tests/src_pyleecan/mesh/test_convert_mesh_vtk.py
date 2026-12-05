@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 from numpy.testing import assert_array_almost_equal

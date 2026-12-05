@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 
@@ -47,7 +46,7 @@ HoleM52_test_stator.append(
 )
 
 
-class Test_Hole52_meth(object):
+class Test_Hole52_meth:
     """Pytest for holeB52 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM52_test)

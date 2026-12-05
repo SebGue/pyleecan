@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import numpy as np
 import pytest
 
@@ -6,7 +5,7 @@ from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-class Test_add_node(object):
+class Test_add_node:
     """Unittest for nodes getter methods."""
 
     @pytest.fixture

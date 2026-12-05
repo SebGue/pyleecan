@@ -12,7 +12,7 @@ from pyleecan.material.material import Material
 from pyleecan.slot.hole_m63 import HoleM63
 
 
-class TestPHoleM63(object):
+class TestPHoleM63:
     """Test that the widget PHoleM63 behave like it should."""
 
     @classmethod

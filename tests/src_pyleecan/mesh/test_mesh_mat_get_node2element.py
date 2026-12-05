@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import numpy as np
 
 from pyleecan.mesh.element_mat import ElementMat
@@ -6,7 +5,7 @@ from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-class Test_get_node2element(object):
+class Test_get_node2element:
     """Unittest to get element containing specific node."""
 
     def setup_method(self, method):

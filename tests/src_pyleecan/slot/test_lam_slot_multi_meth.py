@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 
 from numpy import array, pi
@@ -8,7 +7,7 @@ from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w22 import SlotW22
 
 
-class TestLamSlotMulti(object):
+class TestLamSlotMulti:
     """Test that the methods of LamSlotMulti behave like it should."""
 
     def test_build_geometry(self):

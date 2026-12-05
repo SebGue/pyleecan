@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import pi
 
@@ -92,7 +91,7 @@ norm_list.append(
 )
 
 
-class Test_Line_normal(object):
+class Test_Line_normal:
     """Unittest for Line comp_normal method."""
 
     @pytest.mark.parametrize("test_dict", norm_list)

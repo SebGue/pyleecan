@@ -817,13 +817,9 @@ def test_Optimization_problem(tmp_path):
     simu2 = res.get_simu(idx_2)
 
     # Rename machine to modify the title
-    name1 = "Machine that maximizes the average torque ({:.3f} Nm)".format(
-        abs(Tem_av[idx_1])
-    )
+    name1 = f"Machine that maximizes the average torque ({abs(Tem_av[idx_1]):.3f} Nm)"
     simu1.machine.name = name1
-    name2 = "Machine that minimizes the torque ripple ({:.4f}Nm)".format(
-        abs(Tem_rip_pp[idx_2])
-    )
+    name2 = f"Machine that minimizes the torque ripple ({abs(Tem_rip_pp[idx_2]):.4f}Nm)"
     simu2.machine.name = name2
 
     # plot the machine

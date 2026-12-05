@@ -7,7 +7,7 @@ from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_w14 import SlotW14
 
 
-class TestComplexRuleSlotW14(object):
+class TestComplexRuleSlotW14:
     def test_slotW14_H1(self):
         """Test rule complex."""
 

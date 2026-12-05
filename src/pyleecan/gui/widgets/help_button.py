@@ -11,7 +11,7 @@ class HelpButton(QLabel):
         self.url = "https://eomys.com/"
 
         # Call the QLabel constructor
-        super(HelpButton, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
         self.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.setPixmap(QPixmap(":/images/images/icon/help_16.png"))

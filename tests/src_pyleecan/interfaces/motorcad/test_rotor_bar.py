@@ -27,7 +27,7 @@ rotor_bar_test.append(
 )
 
 
-class TestComplexRuleRotorBar(object):
+class TestComplexRuleRotorBar:
     @pytest.mark.parametrize("test_dict", rotor_bar_test)
     def test_rotor_bar(self, test_dict):
         """Test rule complex."""

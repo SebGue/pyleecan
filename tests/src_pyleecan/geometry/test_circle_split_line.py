@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from pyleecan.geometry.circle import Circle
 
 
-class Test_split_line(object):
+class Test_split_line:
     """Unittest for splitting surface with lines."""
 
     def test_splitting_circle(self, tmp_path):

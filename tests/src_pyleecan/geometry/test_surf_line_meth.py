@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from unittest.mock import MagicMock
 
 from numpy import pi
@@ -9,7 +8,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 
 
-class Test_SurfLine_meth(object):
+class Test_SurfLine_meth:
     """Unittest for SurfLine methods."""
 
     def test_comp_length(self, monkeypatch):

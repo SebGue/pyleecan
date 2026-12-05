@@ -27,7 +27,7 @@ class TreeEditModel(QAbstractItemModel):
     """Signal: the data changed"""
 
     def __init__(self, obj, parent=None):
-        super(TreeEditModel, self).__init__(parent)
+        super().__init__(parent)
         self._obj = obj
         self._class_dict = ClassInfo().get_dict()
         self._header = ["Object", "Size"]

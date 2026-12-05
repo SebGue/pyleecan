@@ -1,6 +1,6 @@
 """Interface of pyleecan with PyVista."""
 
-from typing import Any, Dict, Tuple
+from typing import Any
 
 import numpy as np
 
@@ -33,7 +33,7 @@ class pv_plotter_pyleecan:
         pv_plotter: Any,
         win_title: str,
         is_show_axes: bool = True,
-    ) -> Tuple[Any, Dict[str, Any]]:
+    ) -> tuple[Any, dict[str, Any]]:
         """Configure a pyvista plot. If the plotter doesn't exist, create one depending on available package: PyVista or PyVistaQt.
 
         Parameters

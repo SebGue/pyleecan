@@ -32,7 +32,7 @@ slotM12_test.append(
 )
 
 
-class TestComplexRuleSlotM12(object):
+class TestComplexRuleSlotM12:
     @pytest.mark.parametrize("test_dict", slotM12_test)
     def test_inset_breadloaf_slotM12(self, test_dict):
         """Test rule complex."""

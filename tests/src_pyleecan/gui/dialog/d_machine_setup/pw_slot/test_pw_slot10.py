@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -16,7 +15,7 @@ from pyleecan.material.material import Material
 from pyleecan.slot.slot_w10 import SlotW10
 
 
-class TestPWSlot10(object):
+class TestPWSlot10:
     """Test that the widget PWSlot10 behave like it should."""
 
     @classmethod

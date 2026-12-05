@@ -60,14 +60,10 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             for obj_func in self.problem.obj_func:
                 if not isinstance(obj_func, OptiObjective):
                     raise TypeError(
-                        "Wrong obj_func type: OptiObjective expected, got {}".format(
-                            type(obj_func).__name__
-                        )
+                        f"Wrong obj_func type: OptiObjective expected, got {type(obj_func).__name__}"
                     )
                 elif not callable(obj_func.keeper):
-                    mess = "The objective function '{}' is not callable, please define the attribute 'keeper'.".format(
-                        obj_func.name
-                    )
+                    mess = f"The objective function '{obj_func.name}' is not callable, please define the attribute 'keeper'."
                     raise OptimizationAttributeError(mess)
 
             # Check if objectives and other datakeepers have different symbol
@@ -97,24 +93,18 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 if not isinstance(design_var, OptiDesignVarInterval) and not isinstance(
                     design_var, OptiDesignVarSet
                 ):
-                    mess = "The design variable '{}' is expected to be an OptiDesignVarSet or an OptiDesignVarInterval.".format(
-                        design_var.name
-                    )
+                    mess = f"The design variable '{design_var.name}' is expected to be an OptiDesignVarSet or an OptiDesignVarInterval."
                     raise OptimizationAttributeError(mess)
                 elif design_var.symbol in [None, ""]:
-                    mess = "The design variable '{}' has no symbol.".format(
-                        design_var.name
-                    )
+                    mess = f"The design variable '{design_var.name}' has no symbol."
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.get_value):
-                    mess = "OptiDesignVar '{}' get_value is not callable.".format(
-                        design_var.name
+                    mess = (
+                        f"OptiDesignVar '{design_var.name}' get_value is not callable."
                     )
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.setter):
-                    mess = "OptiDesignVar '{}' setter is not callable.".format(
-                        design_var.name
-                    )
+                    mess = f"OptiDesignVar '{design_var.name}' setter is not callable."
                     raise OptimizationAttributeError(mess)
 
         # Check constraints type
@@ -129,9 +119,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 # Check getter
                 elif not callable(cstr.keeper):
                     mess = (
-                        "The constraint '{}' function keeper is not callable.".format(
-                            cstr.name
-                        )
+                        f"The constraint '{cstr.name}' function keeper is not callable."
                     )
                     raise OptimizationAttributeError(mess)
 
@@ -393,5 +381,5 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             return xoutput
 
         except Exception as err:
-            logger.error("{}: {}".format(type(err).__name__, err))
+            logger.error(f"{type(err).__name__}: {err}")
             raise err

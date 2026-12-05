@@ -113,7 +113,7 @@ def generate_executable(
     # Get version
     ##############
     os.chdir(PRJ_PATH)
-    version_file = open(version_path, "r")
+    version_file = open(version_path)
     version = None
     for line in version_file:
         if re.match("^__version__", line):

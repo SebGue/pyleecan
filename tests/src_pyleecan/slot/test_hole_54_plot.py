@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 
 from os.path import join
@@ -11,7 +10,7 @@ from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.slot.hole_m54 import HoleM54
 
 
-class Test_Hole_54_plot(object):
+class Test_Hole_54_plot:
     """Pytest for Lamination with Hole plot."""
 
     def test_Lam_Hole_54_plot(self, tmp_path):

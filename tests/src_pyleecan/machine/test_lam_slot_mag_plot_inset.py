@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -19,7 +18,7 @@ from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
-class Test_Lam_Mag_inset_plot(object):
+class Test_Lam_Mag_inset_plot:
     """Pytest for Lamination with inset magnet plot."""
 
     def test_Lam_Mag_10_inset(self, tmp_path):

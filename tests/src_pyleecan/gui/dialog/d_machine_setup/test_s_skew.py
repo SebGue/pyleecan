@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -11,7 +10,7 @@ from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 from pyleecan.machine.skew import Skew
 
 
-class TestSSkew(object):
+class TestSSkew:
     """Test that the widget SSkew behave like it should."""
 
     @classmethod

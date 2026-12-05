@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import angle, pi
@@ -125,7 +124,7 @@ HoleM60_test.append(
 DELTA = 1e-4
 
 
-class Test_HoleM60_meth(object):
+class Test_HoleM60_meth:
     """Test machine plot hole 60."""
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
@@ -277,19 +276,19 @@ if __name__ == "__main__":
     a = Test_HoleM60_meth()
     for test_dict in HoleM60_test:
         carac = test_dict["carac"]
-        print("Test - %s - schematics" % carac)
+        print(f"Test - {carac} - schematics")
         a.test_schematics(test_dict)
-        print("Done - %s - schematics" % carac)
-        print("Test - %s - comp_radius" % carac)
+        print(f"Done - {carac} - schematics")
+        print(f"Test - {carac} - comp_radius")
         a.test_comp_radius(test_dict)
-        print("Done - %s - comp_radius" % carac)
-        print("Test - %s - comp_surface" % carac)
+        print(f"Done - {carac} - comp_radius")
+        print(f"Test - {carac} - comp_surface")
         a.test_comp_surface(test_dict)
-        print("Done - %s - comp_surface" % carac)
-        print("Test - %s - comp_surface_mag" % carac)
+        print(f"Done - {carac} - comp_surface")
+        print(f"Test - {carac} - comp_surface_mag")
         a.test_comp_surface_mag(test_dict)
-        print("Done - %s - comp_surface_mag" % carac)
-        print("Test - %s - has_magnet" % carac)
+        print(f"Done - {carac} - comp_surface_mag")
+        print(f"Test - {carac} - has_magnet")
         a.test_has_magnet(test_dict)
-        print("Done - %s - has_magnet" % carac)
+        print(f"Done - {carac} - has_magnet")
     print("Done")

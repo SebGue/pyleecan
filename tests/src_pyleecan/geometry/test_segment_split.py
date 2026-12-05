@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 
 from pyleecan.geometry.segment import Segment
@@ -107,7 +106,7 @@ split_list.append(
 )
 
 
-class Test_Segment_Split(object):
+class Test_Segment_Split:
     """Unittest for Segment split methods."""
 
     @pytest.mark.parametrize("test_dict", split_list)

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from os.path import isfile, join
@@ -18,7 +17,7 @@ from pyleecan.slot.slot_w22 import SlotW22
 from tests.src_pyleecan.gui import incomplete
 
 
-class TestSWinding(object):
+class TestSWinding:
     """Test that the widget SWinding behave like it should."""
 
     @classmethod

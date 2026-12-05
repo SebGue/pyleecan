@@ -1,11 +1,10 @@
-# -*- coding: utf-8 -*-
 import numpy as np
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 
 
-class Test_add_element(object):
+class Test_add_element:
     """Unittest for add_element method in Mesh classes."""
 
     def setup_method(self, method):

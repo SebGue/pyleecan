@@ -52,9 +52,7 @@ def test_FEMM_parallelization_mag(tmp_path):
     out2 = simu2.run()
     time2 = time() - start
     print(
-        "Execution with one worker: {:.1f}s ||| {:d} workers {:.1f}".format(
-            time1, simu2.mag.nb_worker, time2
-        )
+        f"Execution with one worker: {time1:.1f}s ||| {simu2.mag.nb_worker:d} workers {time2:.1f}"
     )
     simu3.run()
 

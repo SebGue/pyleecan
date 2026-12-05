@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import angle
 
@@ -43,7 +42,7 @@ slotW25_test.append(
 )
 
 
-class Test_SlotW25_meth(object):
+class Test_SlotW25_meth:
     """Pytest for SlotW25 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW25_test)

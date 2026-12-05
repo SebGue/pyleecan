@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 
 from pyleecan._core.errors import (
@@ -170,7 +169,7 @@ slotW62_test.append(
 )
 
 
-class Test_SlotW62_meth(object):
+class Test_SlotW62_meth:
     """Pytest for SlotW62 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW62_test)

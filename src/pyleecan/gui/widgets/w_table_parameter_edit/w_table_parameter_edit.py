@@ -22,7 +22,7 @@ class WTableParameterEdit(QWidget):
     """Signal: the data changed"""
 
     def __init__(self, obj):
-        super(WTableParameterEdit, self).__init__()
+        super().__init__()
         self._obj = obj
 
         self._model = WTableParameterModel(self._obj)

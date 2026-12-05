@@ -92,7 +92,7 @@ def save_config_dict(config_dict: dict) -> None:
     # The file is written only when its content changes, and atomically (temporary file
     # then replace): another process never reads a truncated file
     if isfile(path):
-        with open(path, "r", encoding="utf-8") as config_file:
+        with open(path, encoding="utf-8") as config_file:
             if config_file.read() == content:
                 return
     makedirs(dirname(path), exist_ok=True)
@@ -137,7 +137,7 @@ def _keep_missing_folders(values, saved):
 def _read_config(path):
     """Content of a config file ({} if it is missing or not readable)."""
     try:
-        with open(path, "r", encoding="utf-8") as config_file:
+        with open(path, encoding="utf-8") as config_file:
             values = load(config_file)
     except FileNotFoundError:
         return {}
@@ -184,7 +184,7 @@ def get_config_dict() -> dict:
         config_dict["GUI"]["CSS_PATH"] = default["GUI"]["CSS_PATH"]
 
     # Colors of the library, then of the user
-    with open(COLOR_PATH, "r", encoding="utf-8") as color_file:
+    with open(COLOR_PATH, encoding="utf-8") as color_file:
         config_dict["PLOT"]["COLOR_DICT"] = load(color_file)
     color_path = _find_file(PLOT_FOLDERS, config_dict["PLOT"]["COLOR_DICT_NAME"])
     if color_path:

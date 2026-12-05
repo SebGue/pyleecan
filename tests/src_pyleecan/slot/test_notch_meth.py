@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 
 import pytest
@@ -8,7 +7,7 @@ from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.slot_w10 import SlotW10
 
 
-class TestNotch(object):
+class TestNotch:
     """Test that the methods of Notch behave like it should."""
 
     @pytest.fixture

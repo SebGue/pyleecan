@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from random import uniform
@@ -45,7 +44,7 @@ from pyleecan.slot.slot_w28 import SlotW28
 from pyleecan.slot.slot_w29 import SlotW29
 
 
-class TestSWSlot(object):
+class TestSWSlot:
     """Test that the widget SWSlot behave like it should."""
 
     @classmethod

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -44,7 +44,7 @@ class Mesh(PyleecanModel):
         def convert(self, *args: Any, **kwargs: Any) -> Any: ...
 
     def get_node_coordinate(
-        self, indices: Optional[np.typing.ArrayLike] = None
+        self, indices: np.typing.ArrayLike | None = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
         If indices is not specified, returns every node coordinates.

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -12,7 +11,7 @@ from tests.data.windings import wind_mat, wind_mat2
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_16_plot(object):
+class Test_Slot_16_plot:
     def setup_method(self):
         """Run at the begining of every test to setup the lamination."""
         plt.close("all")

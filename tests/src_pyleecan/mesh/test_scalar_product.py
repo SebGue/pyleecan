@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from unittest import TestCase
 
@@ -54,7 +53,7 @@ class unittest_scalar_product(TestCase):
             nb_func_per_element,
         ] = c_line.ref_element.shape_function(gauss_points)
         jacob = np.zeros((nb_gauss_points, 2, 2))
-        detJ = np.zeros((nb_gauss_points))
+        detJ = np.zeros(nb_gauss_points)
         for ig in range(nb_gauss_points):
             [jacob[ig, :], detJ[ig]] = c_line.ref_element.jacobian(
                 gauss_points[ig, :], vert
@@ -85,7 +84,7 @@ class unittest_scalar_product(TestCase):
             nb_func_per_element,
         ] = c_line.ref_element.shape_function(gauss_points)
         jacob = np.zeros((nb_gauss_points, 2, 2))
-        detJ = np.zeros((nb_gauss_points))
+        detJ = np.zeros(nb_gauss_points)
         for ig in range(nb_gauss_points):
             [jacob[ig, :], detJ[ig]] = c_line.ref_element.jacobian(
                 gauss_points[ig, :], vert

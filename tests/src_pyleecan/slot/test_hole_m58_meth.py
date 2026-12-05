@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import pi
@@ -41,7 +40,7 @@ HoleM58_test.append(
 DELTA = 1e-3
 
 
-class Test_HoleM58_meth(object):
+class Test_HoleM58_meth:
     """Test machine plot hole 58."""
 
     @pytest.mark.parametrize("test_dict", HoleM58_test)

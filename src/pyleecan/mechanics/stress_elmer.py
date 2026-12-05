@@ -113,7 +113,7 @@ class StressElmer(Stress):
         # save solver start info
         start_file = os.path.join(save_dir, "ELMERSOLVER_STARTINFO")
 
-        with open(start_file, "wt") as fout:
+        with open(start_file, "w") as fout:
             fout.write(os.path.split(sif_file)[1])
 
         # generate list of mesh names
@@ -409,7 +409,7 @@ class StressElmer(Stress):
         sif = SolverInputFile(sections=sect_list)
 
         # save the sif file
-        with open(sif_file, "wt") as f:
+        with open(sif_file, "w") as f:
             sif.write(f)
 
     def gen_mesh(self, output: Output):
@@ -883,8 +883,7 @@ class StressElmer(Stress):
         )
         stdout = popen.stdout
         assert stdout is not None
-        for stdout_line in iter(stdout.readline, ""):
-            yield stdout_line
+        yield from iter(stdout.readline, "")
         stdout.close()
         return_code = popen.wait()
         if return_code:

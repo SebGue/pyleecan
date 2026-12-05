@@ -55,7 +55,7 @@ holeM63_test.append(
 )
 
 
-class TestComplexRuleholeM63(object):
+class TestComplexRuleholeM63:
     @pytest.mark.parametrize("test_dict", holeM63_test)
     def test_embedded_breadloaf_holeM63(self, test_dict):
         """Test rule complex."""

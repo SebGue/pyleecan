@@ -31,7 +31,7 @@ mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
 
 
-class TestNotcheAddition(object):
+class TestNotcheAddition:
     """Test that the widget DMachineSetup behave like it should."""
 
     @classmethod

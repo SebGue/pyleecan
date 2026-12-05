@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from random import uniform
@@ -23,7 +22,7 @@ from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.slot.hole_m50 import HoleM50
 
 
-class TestSMachineType(object):
+class TestSMachineType:
     """Test that the widget SMachineType behave like it should."""
 
     @classmethod

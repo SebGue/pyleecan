@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import angle, pi
 
@@ -56,7 +55,7 @@ slotW16_test.append(
 )
 
 
-class Test_SlotW16_meth(object):
+class Test_SlotW16_meth:
     """Pytest for SlotW16 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW16_test)

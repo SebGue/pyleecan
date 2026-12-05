@@ -38,7 +38,7 @@ winding_test.append(
 )
 
 
-class TestComplexRuleEndWindingLenght(object):
+class TestComplexRuleEndWindingLenght:
     @pytest.mark.parametrize("test_dict", winding_test)
     def test_end_winding_lenght(self, test_dict):
         """Test rule complex."""

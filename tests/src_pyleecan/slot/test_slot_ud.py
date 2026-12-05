@@ -7,7 +7,7 @@ from pyleecan.slot.slot_ud2 import SlotUD2
 DELTA = 1e-6
 
 
-class TestSlotUD_meth(object):
+class TestSlotUD_meth:
     """Pytest for SlotUD methods."""
 
     def setup_method(self):

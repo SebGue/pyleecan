@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -25,7 +24,7 @@ from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import (
 )
 
 
-class TestDAVDuct(object):
+class TestDAVDuct:
     """Test that the widget DAVDuct behave like it should."""
 
     @classmethod

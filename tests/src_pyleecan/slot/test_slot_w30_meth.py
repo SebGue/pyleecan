@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import arcsin, exp, pi
 
@@ -83,7 +82,7 @@ slotW30_test.append(
 )
 
 
-class Test_SlotW30_meth(object):
+class Test_SlotW30_meth:
     """Pytest for SlotW30 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
@@ -140,7 +139,7 @@ class Test_SlotW30_meth(object):
             assert abs(a - b) == pytest.approx(test_obj.slot.W3)
 
             assert abs(
-                (point_dict["Z7"].real - point_dict["Z11"].real)
+                point_dict["Z7"].real - point_dict["Z11"].real
             ) == pytest.approx(test_obj.slot.H1)
 
         else:

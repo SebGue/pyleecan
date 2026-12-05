@@ -58,7 +58,7 @@ winding_test.append(
 )
 
 
-class TestComplexRuleWindingLayer(object):
+class TestComplexRuleWindingLayer:
     @pytest.mark.parametrize("test_dict", winding_test)
     def test_winding_layer(self, test_dict):
         """Test rule complex."""

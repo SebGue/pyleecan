@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import ClassVar, Optional, Union
+from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -45,7 +45,7 @@ class ElementMat(PyleecanModel):
     scalar_product: ScalarProductL2 = Field(default_factory=lambda: ScalarProductL2())
 
     def add_element(
-        self, node_indices: Union[np.typing.ArrayLike, int], new_index: int
+        self, node_indices: np.typing.ArrayLike | int, new_index: int
     ) -> bool:
         """Add a new element defined by node indices.
 
@@ -87,7 +87,7 @@ class ElementMat(PyleecanModel):
 
         return True
 
-    def get_connectivity(self, element_index: Optional[int] = None) -> np.ndarray:
+    def get_connectivity(self, element_index: int | None = None) -> np.ndarray:
         """Connectivity of the elements, or of one element.
 
         Parameters

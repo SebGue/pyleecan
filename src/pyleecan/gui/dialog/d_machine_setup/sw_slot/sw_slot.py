@@ -282,9 +282,9 @@ class SWSlot(Ui_SWSlot, QWidget):
 
             self.out_Slot_pitch.setText(
                 sp_txt
-                + "%.4g" % (Slot_pitch)
+                + format(Slot_pitch, ".4g")
                 + " [°] ("
-                + "%.4g" % (Slot_pitch_rad)
+                + format(Slot_pitch_rad, ".4g")
                 + " [rad])"
             )
 

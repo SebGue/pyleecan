@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from os import listdir, mkdir
@@ -14,7 +13,7 @@ from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY
 from tests.data import TEST_DATA_DIR
 
 
-class Testsave_load_matlib(object):
+class Testsave_load_matlib:
     """Test that the widget DMachineSetup and DMatLib can save/load the MatLib (old and new)."""
 
     @pytest.fixture

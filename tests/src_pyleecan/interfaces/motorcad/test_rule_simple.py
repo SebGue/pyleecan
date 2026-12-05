@@ -8,7 +8,7 @@ from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_w11 import SlotW11
 
 
-class TestRuleSimple(object):
+class TestRuleSimple:
     @staticmethod
     def setup_class(cls):
         # other_dict of Motror-CAD converter

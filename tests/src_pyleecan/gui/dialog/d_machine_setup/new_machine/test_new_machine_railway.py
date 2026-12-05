@@ -43,7 +43,7 @@ mpl_logger.setLevel(logging.WARNING)
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestNewMachineRailway(object):
+class TestNewMachineRailway:
     """Test that you can create the Railway."""
 
     @classmethod

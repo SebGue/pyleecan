@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import pi
@@ -46,7 +45,7 @@ HoleM51_test.append(
 )
 
 
-class Test_HoleM51_meth(object):
+class Test_HoleM51_meth:
     """Pytest for holeB51 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)

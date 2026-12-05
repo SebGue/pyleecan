@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -18,7 +17,7 @@ from tests.src_pyleecan.gui import incomplete
 from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import VENT_POLAR_INDEX
 
 
-class TestDAVDuctPolar(object):
+class TestDAVDuctPolar:
     """Test that the widget DAVDuct behave like it should."""
 
     @pytest.fixture

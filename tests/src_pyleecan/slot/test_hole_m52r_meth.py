@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import angle, pi
@@ -68,7 +67,7 @@ HoleM52R_test_radius.append(
 )
 
 
-class Test_Hole52_meth(object):
+class Test_Hole52_meth:
     """Pytest for holeB52 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test)

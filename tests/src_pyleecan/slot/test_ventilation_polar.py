@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import pi
@@ -11,7 +10,7 @@ from pyleecan.slot.ventilation_polar import VentilationPolar
 """unittest for VentilationPolar"""
 
 
-class Test_VentilationPolar(object):
+class Test_VentilationPolar:
     @pytest.fixture
     def lam(self):
         """Run at the begining of every test to setup the VentilationPolar."""

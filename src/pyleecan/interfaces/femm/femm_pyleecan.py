@@ -566,7 +566,7 @@ class femm_pyleecan:
 
         return Tem
 
-    def copy(self) -> "femm_pyleecan":
+    def copy(self) -> femm_pyleecan:
         """New object with a new handler (the FEMM instance is not copied)."""
         return femm_pyleecan(handler=self.handler.copy())
 

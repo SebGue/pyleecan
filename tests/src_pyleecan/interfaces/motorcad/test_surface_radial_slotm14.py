@@ -81,7 +81,7 @@ slotM14_test.append(
 )
 
 
-class TestComplexRuleSlotM14(object):
+class TestComplexRuleSlotM14:
     @pytest.mark.parametrize("test_dict", slotM14_test)
     def test_surface_radial_slotM14(self, test_dict):
         """Test rule complex."""

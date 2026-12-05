@@ -8,7 +8,7 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
 
 
-class Test_OP_matrix_meth(object):
+class Test_OP_matrix_meth:
     """Unittest for OP_matrix object methods."""
 
     def test_OP_matrix_out_of_order(self):

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -596,7 +595,7 @@ split_half_test.append(
 )
 
 
-class Test_Arc1_meth(object):
+class Test_Arc1_meth:
     """Unittest for Arc1 methods."""
 
     def test_check_Point(self):

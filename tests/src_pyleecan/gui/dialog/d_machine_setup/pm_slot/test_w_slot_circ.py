@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -13,7 +12,7 @@ from pyleecan.slot.slot_circ import SlotCirc
 from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 
 
-class TestSlotCirc(object):
+class TestSlotCirc:
     """Test that the widget SlotCirc behave like it should."""
 
     def setup_method(self):

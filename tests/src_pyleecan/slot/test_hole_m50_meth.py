@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 
@@ -19,7 +18,7 @@ from pyleecan.slot.hole_m50 import HoleM50
 DELTA = 1e-4
 
 
-class Test_HoleM50_meth(object):
+class Test_HoleM50_meth:
     """Pytest for HoleM50 methods."""
 
     def test_comp_alpha(self):

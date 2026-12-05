@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 
 from pyleecan.machine.lam_slot import LamSlot
@@ -140,7 +139,7 @@ slotCirc_test.append(Conv_test)
 
 
 # python -m pytest ./tests/src_pyleecan/slot/test_slot_circ_meth.py
-class Test_SlotCirc_meth(object):
+class Test_SlotCirc_meth:
     """Pytest for SlotCirc methods."""
 
     @pytest.mark.parametrize("test_dict", slotCirc_test)

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -13,7 +12,7 @@ from pyleecan.slot.slot_w60 import SlotW60
 from pyleecan.slot.slot_w61 import SlotW61
 
 
-class TestSWPole(object):
+class TestSWPole:
     """Test that the widget SWPole behave like it should."""
 
     @classmethod

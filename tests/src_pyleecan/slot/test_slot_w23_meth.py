@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import arcsin, exp, pi
 
@@ -132,7 +131,7 @@ slotW23_test.append(
 )
 
 
-class Test_SlotW23_meth(object):
+class Test_SlotW23_meth:
     """Pytest for SlotW23 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW23_test)
@@ -175,13 +174,13 @@ class Test_SlotW23_meth(object):
 
             a = point_dict["Z3"]
             b = exp(-1j * sp) * point_dict["Z6"]
-            msg = "Return " + str(abs((a - b))) + " expected " + str(test_obj.slot.W3)
-            assert (abs((a - b)) - test_obj.slot.W3) < DELTA, msg
+            msg = "Return " + str(abs(a - b)) + " expected " + str(test_obj.slot.W3)
+            assert (abs(a - b) - test_obj.slot.W3) < DELTA, msg
 
             a = point_dict["Z4"]
             b = exp(-1j * sp) * point_dict["Z5"]
-            msg = "Return " + str(abs((a - b))) + " expected " + str(test_obj.slot.W3)
-            assert (abs((a - b)) - test_obj.slot.W3) < DELTA, msg
+            msg = "Return " + str(abs(a - b)) + " expected " + str(test_obj.slot.W3)
+            assert (abs(a - b) - test_obj.slot.W3) < DELTA, msg
 
     @pytest.mark.parametrize("test_dict", slotW23_test)
     def test_build_geometry_active(self, test_dict):

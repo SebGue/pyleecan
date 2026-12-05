@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from os import mkdir
@@ -30,7 +29,7 @@ csv_path_Loss = join(TEST_DATA_DIR, "test_Loss_Import.csv")
 excel_path_Loss = join(TEST_DATA_DIR, "test_Loss_Import.xlsx")
 
 
-class TestDMatSetup(object):
+class TestDMatSetup:
     """Test that the widget DMatSetup behave like it should."""
 
     @classmethod

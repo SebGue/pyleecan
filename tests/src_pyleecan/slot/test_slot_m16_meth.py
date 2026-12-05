@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 
@@ -52,7 +51,7 @@ Mag16_test.append(
 DELTA = 1e-4
 
 
-class Test_Magnet_Type_16_meth(object):
+class Test_Magnet_Type_16_meth:
     """Unittest for MagnetType16 methods."""
 
     @pytest.mark.parametrize("test_dict", Mag16_test)

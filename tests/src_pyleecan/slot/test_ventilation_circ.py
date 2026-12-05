@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 
@@ -10,7 +9,7 @@ from pyleecan.slot.ventilation_circ import VentilationCirc
 """unittest for VentilationCirc"""
 
 
-class Test_VentilationCirc(object):
+class Test_VentilationCirc:
     @pytest.fixture
     def lam(self):
         """Run at the begining of every test to setup the VentilationCirc."""

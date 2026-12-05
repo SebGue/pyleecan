@@ -58,7 +58,7 @@ class WindingUD(Winding):
         if not os.path.isfile(file_path):
             raise FileNotFoundError(file_path + " is not a csv winding file")
 
-        with open(file_path, "r") as csv_file:
+        with open(file_path) as csv_file:
             line_list = list(reader(csv_file))
             # Get matrix size
             if "(" in line_list[0][0] and ")" in line_list[0][0]:

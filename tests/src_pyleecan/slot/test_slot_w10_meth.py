@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import arcsin, pi
 
@@ -60,7 +59,7 @@ slotW10_test.append(
 )
 
 
-class Test_SlotW10_meth(object):
+class Test_SlotW10_meth:
     """Pytest for SlotW10 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW10_test)

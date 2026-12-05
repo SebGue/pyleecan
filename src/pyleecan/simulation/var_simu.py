@@ -662,7 +662,7 @@ class VarSimu(PyleecanModel):
             + "["
             + "=" * (50 * index // (Nsimu))
             + " " * (50 - ((50 * index) // (Nsimu)))
-            + "] {:3d}%".format(((100 * index) // (Nsimu)))
+            + f"] {(100 * index) // (Nsimu):3d}%"
         )
 
     def run(self, *, simu: Simulation, xoutput: XOutput) -> None:

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import exp, pi
 
@@ -41,7 +40,7 @@ slotW24_test.append(
 )
 
 
-class Test_SlotW24_meth(object):
+class Test_SlotW24_meth:
     """Pytest for SlotW24 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW24_test)

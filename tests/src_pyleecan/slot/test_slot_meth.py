@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 
 import pytest
@@ -7,7 +6,7 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w10 import SlotW10
 
 
-class TestSlot(object):
+class TestSlot:
     """Test that the methods of Slot behave like it should."""
 
     @pytest.fixture

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import arcsin
@@ -42,7 +41,7 @@ Mag10_test.append(
 DELTA = 1e-4
 
 
-class Test_Magnet_Type_10_meth(object):
+class Test_Magnet_Type_10_meth:
     """Unittest for MagnetType10 methods."""
 
     @pytest.mark.parametrize("test_dict", Mag10_test)

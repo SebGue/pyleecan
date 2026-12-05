@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import itertools
+from collections.abc import Callable
 from os.path import isfile, splitext
-from typing import Any, Callable, Literal
+from typing import Any, Literal
 
 from pydantic import Field
 

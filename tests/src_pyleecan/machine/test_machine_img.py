@@ -23,7 +23,7 @@ mach_test.append(
 )
 
 
-class Test_machine_img(object):
+class Test_machine_img:
     @pytest.mark.parametrize("test_dict", mach_test)
     def test_machine(self, test_dict, tmp_path):
         """Machine Illustration images (first page of the GUI)."""

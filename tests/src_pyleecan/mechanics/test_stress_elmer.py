@@ -38,7 +38,7 @@ mesh_dict_1 = {
     "Lamination_Rotor_Bore_Radius_Ext": 100,
 }
 @pytest.mark.elmer
-class Test_StressElmer(object):
+class Test_StressElmer:
     """Test some basic workflow of StressElmer simulations."""
 
     @pytest.mark.skip(reason="StressElmer: boundary labels broken in v1 (docs/v2/backlog.md)")

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import arcsin, pi
 
@@ -171,7 +170,7 @@ slotW14_test.append(
 )
 
 
-class Test_SlotW14_meth(object):
+class Test_SlotW14_meth:
     """Pytest for SlotW14 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW14_test)
@@ -400,7 +399,7 @@ class Test_SlotW14_meth(object):
         a = lam.slot.get_H1(lam=lam)
         b = 0
         msg = "Return " + str(a) + " expected " + str(b)
-        assert abs((a - b)) < DELTA, msg
+        assert abs(a - b) < DELTA, msg
 
 
 if __name__ == "__main__":

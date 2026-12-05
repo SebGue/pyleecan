@@ -925,11 +925,7 @@ class Winding(PyleecanModel):
             and len(config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][0]) == 4
         ):  # convert rgba to hex
             config["plt"]["phase_colors"] = [
-                "#{:02x}{:02x}{:02x}".format(
-                    int(color[0] * 255 * (1 - color[3]) + 255 * color[3]),
-                    int(color[1] * 255 * (1 - color[3]) + 255 * color[3]),
-                    int(color[2] * 255 * (1 - color[3]) + 255 * color[3]),
-                )
+                f"#{int(color[0] * 255 * (1 - color[3]) + 255 * color[3]):02x}{int(color[1] * 255 * (1 - color[3]) + 255 * color[3]):02x}{int(color[2] * 255 * (1 - color[3]) + 255 * color[3]):02x}"
                 for color in config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
             ]
         else:
@@ -1316,11 +1312,7 @@ class Winding(PyleecanModel):
             and len(config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][0]) == 4
         ):  # rgba to hex
             config["plt"]["phase_colors"] = [
-                "#{:02x}{:02x}{:02x}".format(
-                    int(color[0] * 255 * (1 - color[3]) + 255 * color[3]),
-                    int(color[1] * 255 * (1 - color[3]) + 255 * color[3]),
-                    int(color[2] * 255 * (1 - color[3]) + 255 * color[3]),
-                )
+                f"#{int(color[0] * 255 * (1 - color[3]) + 255 * color[3]):02x}{int(color[1] * 255 * (1 - color[3]) + 255 * color[3]):02x}{int(color[2] * 255 * (1 - color[3]) + 255 * color[3]):02x}"
                 for color in config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
             ]
         else:

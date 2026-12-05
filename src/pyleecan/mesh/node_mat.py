@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import ClassVar, Optional, Union
+from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -31,7 +31,7 @@ class NodeMat(PyleecanModel):
     delta: float = 1e-10
     indice: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
 
-    def add_node(self, coordinate: np.typing.ArrayLike) -> Union[None, int]:
+    def add_node(self, coordinate: np.typing.ArrayLike) -> None | int:
         """Add a new node defined by its coordinates to the NodeMat
         (if a node of this coordinate already exist, do nothing).
 
@@ -86,9 +86,7 @@ class NodeMat(PyleecanModel):
 
         return self.coordinate[coord_indices]
 
-    def get_indice(
-        self, coordinate: Optional[np.ndarray] = None
-    ) -> Union[np.ndarray, int]:
+    def get_indice(self, coordinate: np.ndarray | None = None) -> np.ndarray | int:
         """Return the coordinates of node(s).
 
         Parameters

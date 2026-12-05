@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from unittest.mock import MagicMock
 
 from numpy import pi
@@ -7,7 +6,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.trapeze import Trapeze
 
 
-class Test_Trapeze_meth(object):
+class Test_Trapeze_meth:
     """Unittest for the Trapeze methods."""
 
     def test_rotate(self):

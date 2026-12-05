@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import numpy as np
 import pytest
@@ -8,7 +7,7 @@ from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-class Test_get_element_MeshMat(object):
+class Test_get_element_MeshMat:
     """Unittest for Mesh get_element methods. Indirect test add_element."""
 
     def setup_method(self, method):

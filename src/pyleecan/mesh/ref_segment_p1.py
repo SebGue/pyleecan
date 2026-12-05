@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Optional, Tuple
-
 import numpy as np
 
 from pyleecan.mesh.ref_element import RefElement
@@ -126,8 +124,8 @@ class RefSegmentP1(RefElement):
         self,
         element_coordinate: np.ndarray,
         point: np.ndarray,
-        normal_t: Optional[np.ndarray] = None,
-    ) -> Tuple[bool, float, float]:
+        normal_t: np.ndarray | None = None,
+    ) -> tuple[bool, float, float]:
         """Check if a point is inside the element.
 
         Parameters
@@ -173,7 +171,7 @@ class RefSegmentP1(RefElement):
 
     def jacobian(
         self, point: np.ndarray, element_coordinate: np.ndarray
-    ) -> Tuple[np.ndarray, float]:
+    ) -> tuple[np.ndarray, float]:
         """Compute jacobian, jacobian determinant and jacobian derivatives for linear triangle.
 
         Parameters
@@ -203,7 +201,7 @@ class RefSegmentP1(RefElement):
 
         return jacob, det_jacob
 
-    def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
+    def shape_function(self, points: np.ndarray) -> tuple[np.ndarray, int]:
         """Return the values of linear shape functions in reference 2 node segment for a given point.
 
         Parameters

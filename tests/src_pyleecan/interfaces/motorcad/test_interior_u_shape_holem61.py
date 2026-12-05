@@ -36,7 +36,7 @@ other_dict = {
 HoleM61_test.append({"other_dict": other_dict, "W1": None, "W2": None, "H0": 0.998})
 
 
-class TestComplexRuleHoleM61(object):
+class TestComplexRuleHoleM61:
     @pytest.mark.parametrize("test_dict", HoleM61_test)
     def test_interior_U_shape_holeM61(self, test_dict):
         """Test rule complex."""

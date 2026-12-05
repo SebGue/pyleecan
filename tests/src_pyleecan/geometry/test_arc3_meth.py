@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import exp, linspace, pi, sqrt
@@ -211,7 +210,7 @@ split_half_test.append(
 )
 
 
-class Test_Arc3_meth(object):
+class Test_Arc3_meth:
     """Unittest for Arc3 methods."""
 
     @pytest.mark.parametrize("test_dict", discretize_test)

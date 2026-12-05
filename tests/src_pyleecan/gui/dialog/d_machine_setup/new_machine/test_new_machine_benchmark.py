@@ -42,7 +42,7 @@ mpl_logger.setLevel(logging.WARNING)
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestNewMachineBenchmark(object):
+class TestNewMachineBenchmark:
     """Test that you can create the Benchmark."""
 
     @classmethod

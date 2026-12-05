@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -11,7 +10,7 @@ from pyleecan.slot.slot_w61 import SlotW61
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_61_plot(object):
+class Test_Slot_61_plot:
     def test_Lam_Wind_61(self, tmp_path):
         """Test machine plot with Slot 61."""
         print("\nTest plot Slot 61")

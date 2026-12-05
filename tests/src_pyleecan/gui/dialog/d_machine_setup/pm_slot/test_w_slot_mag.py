@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 
@@ -33,7 +32,7 @@ from pyleecan.slot.slot_m18 import SlotM18
 from pyleecan.slot.slot_m19 import SlotM19
 
 
-class TestWSlotMag(object):
+class TestWSlotMag:
     """Test that the widget WSlotMag behave like it should (for SIPMSM)."""
 
     def setup_method(self):

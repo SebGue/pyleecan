@@ -50,7 +50,7 @@ mpl_logger.setLevel(logging.WARNING)
 matlib_path = join(DATA_DIR, "material")
 
 
-class TestNewMachinePrius(object):
+class TestNewMachinePrius:
     """Test that you can create the Toyota prius."""
 
     @classmethod

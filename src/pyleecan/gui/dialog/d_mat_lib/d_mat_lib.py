@@ -507,7 +507,7 @@ class DMatLib(Ui_DMatLib, QDialog):
             ):
                 continue  # Skip add if not matching filter
             # Add material name as "005 - M400_50A"
-            mat_text = "%03d" % (ii + 1) + " - " + str(mat.name)
+            mat_text = format(ii + 1, "03d") + " - " + str(mat.name)
             if mat in self.edited_material_list:
                 mat_text += " *"
             self.nav_mat.addItem(mat_text)
@@ -523,7 +523,7 @@ class DMatLib(Ui_DMatLib, QDialog):
                 continue  # Skip add if not matching filter
             # Add material name as "005 - M400_50A"
             mat_text = (
-                "%03d" % (len(material_dict[LIB_KEY]) + ii + 1) + " - " + str(mat.name)
+                format(len(material_dict[LIB_KEY]) + ii + 1, "03d") + " - " + str(mat.name)
             )
             if mat in self.edited_material_list:
                 mat_text += " *"
@@ -579,7 +579,7 @@ def update_text(label, name, value, unit):
     else:
         val = str(value)
         if len(val) > 8:
-            val = "%1.2e" % value  # formating: 1.23e+08
+            val = format(value, "1.2e")  # formating: 1.23e+08
     if val[-2:] == ".0":  # Remove ".0" sufix
         val = val[:-2]
 

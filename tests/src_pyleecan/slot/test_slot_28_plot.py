@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -18,7 +17,7 @@ from tests.data.windings import wind_mat
 """pytest for Lamination with winding plot"""
 
 
-class Test_Slot_28_plot(object):
+class Test_Slot_28_plot:
     def test_Lam_Wind_28_wind_rad_tan(self, tmp_path):
         """Test machine plot with Slot 28 and winding rad=1, tan=2 and rad=2 and tan=1."""
         print("\nTest plot Slot 28")

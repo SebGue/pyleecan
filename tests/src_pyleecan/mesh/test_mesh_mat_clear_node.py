@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import numpy as np
 
 from pyleecan.mesh.element_mat import ElementMat

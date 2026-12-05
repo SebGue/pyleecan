@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import pytest
 from numpy import array, exp, pi, sqrt
 
@@ -79,7 +78,7 @@ distance_test.append({"begin": 2j, "end": 2, "Z": 3 - 1j, "result": sqrt(2)})
 distance_test.append({"begin": 1 + 0j, "end": 0 + 1j, "Z": 0 + 192j, "result": 191})
 
 
-class Test_Segment_meth(object):
+class Test_Segment_meth:
     """Unittest for Segment methods."""
 
     def test_check(self):

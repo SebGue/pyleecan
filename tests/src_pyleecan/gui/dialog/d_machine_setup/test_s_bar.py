@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from random import uniform
@@ -24,7 +23,7 @@ from pyleecan.slot.slot_w22 import SlotW22
 from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 
 
-class TestSBar(object):
+class TestSBar:
     """Test that the widget SBar behave like it should."""
 
     @classmethod

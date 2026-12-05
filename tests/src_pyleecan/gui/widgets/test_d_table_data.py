@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from os.path import isfile, join
@@ -11,7 +10,7 @@ from PySide6 import QtWidgets
 from pyleecan.gui.widgets.w_table_data.d_table_data import DTableData
 
 
-class TestDTableData(object):
+class TestDTableData:
     """Test that the widget DTableData behave like it should."""
 
     @pytest.fixture

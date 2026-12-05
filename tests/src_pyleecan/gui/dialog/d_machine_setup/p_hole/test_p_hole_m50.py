@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from random import uniform
@@ -15,7 +14,7 @@ from pyleecan.material.material import Material
 from pyleecan.slot.hole_m50 import HoleM50
 
 
-class TestPHoleM50(object):
+class TestPHoleM50:
     """Test that the widget PHoleM50 behave like it should."""
 
     @classmethod

@@ -7,7 +7,7 @@ from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_w11 import SlotW11
 
 
-class Test_converter_mot(object):
+class Test_converter_mot:
     @staticmethod
     def setup_class(cls):
         # other_dict of Motror-CAD converter

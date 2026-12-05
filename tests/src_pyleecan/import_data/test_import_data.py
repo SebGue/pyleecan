@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import pytest
 from numpy import array, linspace, pi, sqrt, transpose
@@ -171,7 +170,7 @@ ImportMatrix_test.append(
 )
 
 
-class Test_Import_test(object):
+class Test_Import_test:
     """Unittest for Import object methods."""
 
     @pytest.mark.parametrize("test_dict", ImportMatrix_test)

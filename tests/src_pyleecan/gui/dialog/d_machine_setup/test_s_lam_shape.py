@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 import sys
 from random import uniform
@@ -17,7 +16,7 @@ from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
-class TestSLamShape(object):
+class TestSLamShape:
     """Test that the widget SLamShape behave like it should."""
 
     @pytest.fixture

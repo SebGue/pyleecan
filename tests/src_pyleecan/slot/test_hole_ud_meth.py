@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from os.path import isfile, join
 
 import matplotlib.pyplot as plt
@@ -53,7 +52,7 @@ if isfile(mach_path):
     IPMSM_C.rotor.is_stator = True
 
 
-class Test_HoleUD_meth(object):
+class Test_HoleUD_meth:
     def test_comp_magnet_surface(self):
         """Check that the computation of the magnet surface."""
         exp = Toyota_Prius.rotor.hole[0].comp_surface_magnets(lam=Toyota_Prius.rotor)

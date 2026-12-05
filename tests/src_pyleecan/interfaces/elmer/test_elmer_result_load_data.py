@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from os.path import join
 
@@ -9,7 +8,7 @@ from tests.data import TEST_DATA_DIR
 
 
 @pytest.mark.elmer
-class Test_ElmerResults(object):
+class Test_ElmerResults:
     def test_ElmerResults(self):
         """Test that load_data method is working."""
         # TODO improve by different settings and compare values

@@ -1,7 +1,5 @@
 """Fourier transforms with non uniform axes."""
 
-from typing import Dict, List
-
 import numpy as np
 
 from pyleecan._core.logger_context import get_logger
@@ -14,7 +12,7 @@ def matrice_D(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     return np.exp(-1j * np.outer(f * 2 * np.pi, t))
 
 
-def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
+def nudftn(a: np.ndarray, axes_dict: dict[int, list[np.ndarray]]) -> np.ndarray:
     """
     Compute the non uniform discrete Fourier Transform.
 
@@ -78,7 +76,7 @@ def matrice_E(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     return np.exp(1j * np.outer(t, f * 2 * np.pi))
 
 
-def inudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
+def inudftn(a: np.ndarray, axes_dict: dict[int, list[np.ndarray]]) -> np.ndarray:
     """
     Compute the non uniform discrete Fourier Transform.
 

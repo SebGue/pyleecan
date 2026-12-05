@@ -31,7 +31,7 @@ except ImportError:
 from pyleecan._core.errors import FEMMError
 
 
-class _FEMMHandler(object):
+class _FEMMHandler:
     """Handler of FEMM 4.2: starts FEMM and runs commands in it."""
 
     __hash__ = None

@@ -20,7 +20,7 @@ from tests.data import TEST_DATA_DIR
 Ref_path = join(TEST_DATA_DIR, "material", "workflow")
 
 
-class TestDMatlibWF(object):
+class TestDMatlibWF:
     """Check that the GUI enables to set/modified/add/delete material from the
     Material library and the machine.
     The test machine / library has the following characteristics:
