@@ -21,7 +21,7 @@ from pyleecan.machine.utils.labels import (
     SHAFTSR_LAB,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -200,5 +200,5 @@ class Shaft(PyleecanModel):
 
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax

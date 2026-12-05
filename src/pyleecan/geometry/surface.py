@@ -19,7 +19,7 @@ from pyleecan.machine.utils.labels import (
     YOKE_LAB,
     decode_label,
 )
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -418,7 +418,7 @@ class Surface(PyleecanModel):
         ax.axis("equal")
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def split_line(

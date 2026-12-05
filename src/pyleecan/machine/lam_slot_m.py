@@ -8,7 +8,7 @@ from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.machine import Machine
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.machine.utils.labels import MAG_LAB, decode_label
 from pyleecan.scidatatool.plot.figure import remove_legend
 
@@ -280,7 +280,7 @@ class LamSlotM(LamSlot):
             ax.set_title("")
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def _magnets(self) -> list:

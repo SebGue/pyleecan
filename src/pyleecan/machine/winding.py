@@ -15,7 +15,7 @@ from pyleecan.geometry.utils.plane_geometry import inter_line_line
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.end_winding import EndWinding
 from pyleecan.machine.utils.labels import decode_label
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
@@ -1310,7 +1310,7 @@ class Winding(PyleecanModel):
 
         # Displaying the figure if necessary
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         return fig, ax
 

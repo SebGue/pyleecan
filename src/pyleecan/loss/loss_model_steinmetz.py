@@ -8,6 +8,7 @@ from pydantic import Field
 from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
+from pyleecan.scidatatool.plot.figure import show_fig
 
 if TYPE_CHECKING:
     from pyleecan.material.material import Material
@@ -648,4 +649,4 @@ class LossModelSteinmetz(LossModel):
         plt.subplots_adjust(left=0.26)
         plt.legend()
         if is_show_fig:
-            plt.show()
+            show_fig(fig)

@@ -12,7 +12,7 @@ from pyleecan._core.errors import PlotError, XOutputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.output import Output
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer import ParamExplorer
@@ -339,7 +339,7 @@ class XOutput(Output):
             ax.set_xlabel(x_label)
             ax.set_ylabel(y_label)
             ax.set_title("Fitness values for each individual")
-            fig.show()
+            show_fig(fig)
 
         else:
             # Plot fitness values

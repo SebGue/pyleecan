@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from pyleecan._core.lazy_modules import plt
-from pyleecan.scidatatool.plot.figure import axis_range, init_fig
+from pyleecan.scidatatool.plot.figure import axis_range, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -318,7 +318,7 @@ def plot_4D(
         plt.close()
 
     if is_show_fig:
-        fig.show()
+        show_fig(fig)
 
     if win_title:
         manager = plt.get_current_fig_manager()

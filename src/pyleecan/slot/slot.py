@@ -25,7 +25,7 @@ from pyleecan.machine.utils.labels import (
     YSR_LAB,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
@@ -1068,7 +1068,7 @@ class Slot(PyleecanModel):
         # Axis Setup
         ax.axis("equal")
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def plot_active(
@@ -1232,7 +1232,7 @@ class Slot(PyleecanModel):
         ax.title.set_fontsize(dict_2D["font_size_title"])
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def set_label(

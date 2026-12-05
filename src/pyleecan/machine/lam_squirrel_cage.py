@@ -24,7 +24,12 @@ from pyleecan.machine.utils.schematics import (
     plot_quote,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 from pyleecan.slot.slot_w22 import SlotW22
 
 if TYPE_CHECKING:
@@ -451,7 +456,7 @@ class LamSquirrelCage(LamSlotWind):
 
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def plot_schematics_scr(
@@ -631,7 +636,7 @@ class LamSquirrelCage(LamSlotWind):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
 
     def plot_side(
@@ -798,7 +803,7 @@ class LamSquirrelCage(LamSlotWind):
         label_leg.append("Short Circuit Ring")
         ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         if save_path is not None:
             fig.savefig(save_path)
             plt.close(fig=fig)

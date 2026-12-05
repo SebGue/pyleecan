@@ -9,7 +9,7 @@ from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.geometry.line import Line
 from pyleecan.geometry.surface import Surface
 from pyleecan.geometry.utils.plane_geometry import comp_surface_num
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -288,7 +288,7 @@ class SurfLine(Surface):
         ax.axis("equal")
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def rotate(self, angle: float) -> None:

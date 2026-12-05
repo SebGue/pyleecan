@@ -43,7 +43,7 @@ from pyleecan.machine.utils.labels import (
 )
 from pyleecan.material.material import Material
 from pyleecan.output.out_geo_lam import OutGeoLam
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.slot.hole import Hole
 
@@ -1676,7 +1676,7 @@ class Lamination(PyleecanModel):
             ax.set_title(title)
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         if save_path is not None:
             fig.savefig(save_path)
             plt.close(fig=fig)

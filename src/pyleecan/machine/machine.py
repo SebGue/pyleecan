@@ -42,7 +42,12 @@ from pyleecan.machine.utils.labels import (
 )
 from pyleecan.material.material import Material
 from pyleecan.output.out_geo import OutGeo
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -1279,7 +1284,7 @@ class Machine(PyleecanModel):
             plt.close(fig=fig)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         if win_title:
             manager = plt.get_current_fig_manager()

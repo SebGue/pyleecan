@@ -6,7 +6,7 @@ from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.machine.conductor import Conductor
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -260,5 +260,5 @@ class CondType21(Conductor):
         label_leg.append("Active bar section")
 
         ax.legend(patch_leg, label_leg)
-        fig.show()
+        show_fig(fig)
         return fig, ax

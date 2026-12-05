@@ -20,7 +20,7 @@ from pyleecan.machine.utils.labels import (
     update_RTS_index,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -490,7 +490,7 @@ class Hole(PyleecanModel):
             label_leg.append("Magnet")
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def set_magnet_by_id(self, index: int, magnet: Magnet) -> None:

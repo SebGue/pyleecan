@@ -62,11 +62,9 @@ def _(mo):
 
 
 @app.cell
-def _(MachineIPMSM, load_machine, plt):
+def _(MachineIPMSM, load_machine):
     machine = load_machine("Toyota_Prius", MachineIPMSM)  # The class types the machine
-    fig_machine, ax_machine = plt.subplots(figsize=(6, 6))
-    machine.plot(fig=fig_machine, ax=ax_machine, is_show_fig=False)
-    ax_machine
+    machine.plot()  # In the interactive viewer of marimo (pan, zoom), as every figure
     return (machine,)
 
 

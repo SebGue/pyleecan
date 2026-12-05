@@ -10,7 +10,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.utils.plane_geometry import cut_lines_between_angles
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -530,5 +530,5 @@ class Bore(PyleecanModel):
 
         # Axis Setup
         ax.axis("equal")
-        fig.show()
+        show_fig(fig)
         return fig, ax

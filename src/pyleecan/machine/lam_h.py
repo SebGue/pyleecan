@@ -8,7 +8,7 @@ from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.hole import Hole
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
@@ -399,7 +399,7 @@ class LamH(Lamination):
             ax.set_title("")
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         if save_path is not None:
             fig.savefig(save_path)
             plt.close(fig=fig)

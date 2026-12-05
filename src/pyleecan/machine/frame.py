@@ -14,7 +14,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.surf_ring import SurfRing
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -315,6 +315,6 @@ class Frame(PyleecanModel):
                 label_leg.append("Frame")
                 ax.legend(patch_leg, label_leg)
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
         return None

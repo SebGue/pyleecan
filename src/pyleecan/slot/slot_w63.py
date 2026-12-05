@@ -31,7 +31,7 @@ from pyleecan.machine.utils.schematics import (
     TEXT_BOX,
     plot_quote,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -889,7 +889,7 @@ class SlotW63(Slot):
                 plt.close(fig=fig)
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:

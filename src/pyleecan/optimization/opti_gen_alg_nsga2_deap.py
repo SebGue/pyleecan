@@ -27,6 +27,7 @@ from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.var_simu import VarSimu
 from pyleecan._core.optional_module import OptionalModule
+from pyleecan.scidatatool.plot.figure import show_fig
 
 base = OptionalModule("deap.base", "optimization")
 """deap.base, imported when it is used (extra optimization)"""
@@ -788,12 +789,12 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             plt.close(fig=fig)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         if return_ax:
             return ax
         else:
-            fig.show()
+            show_fig(fig)
 
     @staticmethod
     def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:

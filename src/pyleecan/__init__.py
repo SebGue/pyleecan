@@ -1,3 +1,4 @@
+import sys
 from typing import TYPE_CHECKING
 
 from pyleecan._core.config.loggers import init_default_log
@@ -13,6 +14,11 @@ __version__ = "2.0.0a1"
 
 init_default_log()
 install()  # Errors of the v1 imports
+if "marimo" in sys.modules:
+    # In a marimo notebook: the figures in its interactive viewer
+    from pyleecan.scidatatool.plot.figure import set_marimo_interactive
+
+    set_marimo_interactive()
 
 
 def __getattr__(name):

@@ -9,7 +9,7 @@ from pyleecan._core.errors import BHShapeError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.material.model_bh import ModelBH as _field_type_ModelBH
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure
@@ -197,6 +197,6 @@ class MatMagnetics(PyleecanModel):
             axes.set_ylabel("B [T]")
             axes.set_title("B(H) curve")
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
 
         return fig

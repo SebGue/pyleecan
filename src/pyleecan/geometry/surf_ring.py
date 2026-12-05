@@ -6,7 +6,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan.geometry.surface import Surface
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -246,7 +246,7 @@ class SurfRing(Surface):
         # Axis Setup
         ax.axis("equal")
 
-        fig.show()
+        show_fig(fig)
         return fig, ax
 
     def rotate(self, angle: float) -> None:

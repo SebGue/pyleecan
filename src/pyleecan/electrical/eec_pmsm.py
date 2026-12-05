@@ -13,6 +13,7 @@ from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.plot.figure import show_fig
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
@@ -240,7 +241,7 @@ class EEC_PMSM(EEC):
             axs[0].plot(freqs_d, abs(E_d))
             axs[1].plot(freqs_q, abs(E_q))
             axs[2].plot(freqs_h, abs(E_h))
-            plt.show()
+            show_fig(fig)
 
         return E_d, E_q, E_h, freqs_d, freqs_q, freqs_h
 

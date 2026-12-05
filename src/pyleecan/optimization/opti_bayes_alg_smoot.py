@@ -16,6 +16,7 @@ from pyleecan.optimization.opti_design_var_interval import (
 from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.xoutput import XOutput
+from pyleecan.scidatatool.plot.figure import show_fig
 from pyleecan.simulation.data_keeper import DataKeeper
 
 if TYPE_CHECKING:
@@ -292,12 +293,12 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             plt.close(fig=fig)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         if return_ax:
             return ax
         else:
-            fig.show()
+            show_fig(fig)
 
     def solve(self):
         """Method to perform Bayesian optimization using Smoot tools.

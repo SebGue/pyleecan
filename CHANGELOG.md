@@ -98,6 +98,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - `PYLEECAN_USER_DIR`: folder of the user files.
 - `gmsh_pyleecan.gen_3D_mesh(..., options={"Mesh.MeshSizeMax": 0.005})`: gmsh options set after the ones of
   the files of the user (`~/.gmsh-options`), which can change the mesh sizes.
+- Figures in marimo notebooks: the plots of pyleecan (`machine.plot()`), and every matplotlib figure or axes
+  ending a cell once pyleecan is imported, are shown in the interactive viewer of marimo (pan, zoom,
+  coordinates) in place of a static image; out of a notebook, in their window as before (`show_fig`).
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
 - Dependency groups `notebook` (marimo, the notebooks of the tutorials) and `jupyter` (the old `.ipynb`
   tutorials, until they are converted to marimo).

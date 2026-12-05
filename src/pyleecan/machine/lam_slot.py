@@ -10,7 +10,7 @@ from pyleecan._core.errors import LSC_SlotTooLong
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.slot import Slot
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.machine.utils.labels import update_RTS_index
 
 if TYPE_CHECKING:
@@ -451,7 +451,7 @@ class LamSlot(Lamination):
 
                 ax.legend(patch_leg, label_leg)
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
         else:
             return patches

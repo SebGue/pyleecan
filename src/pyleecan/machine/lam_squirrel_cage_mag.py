@@ -9,7 +9,7 @@ from pyleecan._core.errors import SquirrelCageCheckError
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.slot.hole import Hole
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 from pyleecan.machine.utils.labels import update_RTS_index
 
 if TYPE_CHECKING:
@@ -312,7 +312,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         if not is_lam_only:
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
         return fig, ax
 
     def set_pole_pair_number(self, p: int) -> None:

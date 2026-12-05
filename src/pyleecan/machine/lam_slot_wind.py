@@ -29,7 +29,12 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 from pyleecan.scidatatool.utils.dqh_transformation import dqh2n
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.simulation.input import (
@@ -310,7 +315,7 @@ class LamSlotWind(LamSlot):
             ax.plot(angle_stator, mmf_waveform, "r")
             ax.plot([d_angle, d_angle], [-magmax, magmax], "--k")
             ax.plot([d_angle0, d_angle0], [-magmax, magmax], "--b")
-            plt.show()
+            show_fig(fig)
 
         return d_angle
 
@@ -1398,7 +1403,7 @@ class LamSlotWind(LamSlot):
                 ax.set_title("")
 
             if is_show_fig:
-                fig.show()
+                show_fig(fig)
             return fig, ax
         else:
             return patches
@@ -1643,7 +1648,7 @@ class LamSlotWind(LamSlot):
         ax.legend(sym_leg, label_leg, ncol=2)
 
         if is_show_fig:
-            fig.show()
+            show_fig(fig)
 
         if save_path is not None:
             fig.savefig(save_path)
