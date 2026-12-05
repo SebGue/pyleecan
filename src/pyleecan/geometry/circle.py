@@ -5,12 +5,12 @@ from typing import Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import (
     AngleRotationCircleError,
     PointTranslateCircleError,
     RadiusCircleError,
 )
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.pyleecan_model import Complex
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.surface import Surface

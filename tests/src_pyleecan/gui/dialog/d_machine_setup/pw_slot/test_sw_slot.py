@@ -4,7 +4,26 @@ import sys
 from random import uniform
 
 from PySide6 import QtWidgets
+
 from pyleecan._core.incomplete import incomplete_object
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSlot10
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.pw_slot12 import PWSlot12
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot13.pw_slot13 import PWSlot13
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.pw_slot14 import PWSlot14
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot15.pw_slot15 import PWSlot15
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot16.pw_slot16 import PWSlot16
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot21.pw_slot21 import PWSlot21
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.pw_slot22 import PWSlot22
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot23.pw_slot23 import PWSlot23
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot24.pw_slot24 import PWSlot24
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25.pw_slot25 import PWSlot25
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot26.pw_slot26 import PWSlot26
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot27.pw_slot27 import PWSlot27
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.pw_slot28 import PWSlot28
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSlot29
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.slot.slot_ud import SlotUD
@@ -24,24 +43,6 @@ from pyleecan.slot.slot_w26 import SlotW26
 from pyleecan.slot.slot_w27 import SlotW27
 from pyleecan.slot.slot_w28 import SlotW28
 from pyleecan.slot.slot_w29 import SlotW29
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSlot10
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.pw_slot12 import PWSlot12
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot13.pw_slot13 import PWSlot13
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.pw_slot14 import PWSlot14
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot15.pw_slot15 import PWSlot15
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot16.pw_slot16 import PWSlot16
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot21.pw_slot21 import PWSlot21
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.pw_slot22 import PWSlot22
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot23.pw_slot23 import PWSlot23
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot24.pw_slot24 import PWSlot24
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25.pw_slot25 import PWSlot25
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot26.pw_slot26 import PWSlot26
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot27.pw_slot27 import PWSlot27
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.pw_slot28 import PWSlot28
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSlot29
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
 
 
 class TestSWSlot(object):

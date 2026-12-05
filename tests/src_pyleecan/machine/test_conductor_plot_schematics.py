@@ -1,9 +1,9 @@
-import pytest
-from pyleecan.machine.cond_type11 import CondType11
-from pyleecan.machine.cond_type12 import CondType12
-
 from os.path import join
 
+import pytest
+
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.cond_type12 import CondType12
 
 cond_test = list()
 cond_test.append(

@@ -5,9 +5,10 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import SCC_NotARotor, SCC_WrongCond
+from pyleecan._core.lazy_modules import mpl_patches, plt
+from pyleecan._core.logger_context import get_logger
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.cond_type21 import CondType21
 from pyleecan.machine.cond_type22 import CondType22
@@ -31,7 +32,6 @@ from pyleecan.scidatatool.plot.figure import (
     show_fig,
 )
 from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

@@ -4,9 +4,9 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from pyleecan.machine.skew import TYPE_SKEW_LIST, Skew
 from pyleecan.gui.dialog.d_machine_setup.s_skew.ui_s_skew import Ui_SSkew
 from pyleecan.gui.widgets.float_edit import FloatEdit
+from pyleecan.machine.skew import TYPE_SKEW_LIST, Skew
 
 
 class SSkew(Ui_SSkew, QWidget):

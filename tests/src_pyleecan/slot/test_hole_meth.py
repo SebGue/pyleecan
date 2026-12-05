@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
 
-from pyleecan.slot.hole_m50 import HoleM50
-from pyleecan.machine.lam_hole import LamHole
-
 import pytest
+
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole_m50 import HoleM50
 
 
 class TestHole(object):

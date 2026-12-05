@@ -9,10 +9,10 @@ from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.optional_module import OptionalModule
 from pyleecan.interfaces.elmer.elmer_results_vtu import ElmerResultsVTU
 from pyleecan.interfaces.elmer.section import MATC, File, Section, Variable
 from pyleecan.interfaces.elmer.solver_input_file import SolverInputFile
-from pyleecan.mechanics.stress import Stress
 from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
@@ -46,7 +46,7 @@ from pyleecan.machine.utils.labels import (
     YSR_LAB,
     decode_label,
 )
-from pyleecan._core.optional_module import OptionalModule
+from pyleecan.mechanics.stress import Stress
 
 gmsh = OptionalModule("gmsh", "gmsh")
 """GMSH, imported when it is used (extra gmsh)"""

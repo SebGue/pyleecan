@@ -1,11 +1,10 @@
 """Objects of every class, with a value in the fields which have no default."""
 
-from collections.abc import Callable
 import types
+from collections.abc import Callable
 from typing import Annotated, Union, get_args, get_origin
 
 import numpy as np
-
 
 SAMPLES = {
     np.ndarray: lambda: np.array([1.5]),
@@ -46,7 +45,9 @@ def sample(annotation):
     if origin is Annotated or origin in (Union, types.UnionType):
         return sample(get_args(annotation)[0])  # A union: its first type
     kind = origin or annotation
-    from pyleecan._core.pyleecan_model import PyleecanModel  # Imported when used, as model_samples
+    from pyleecan._core.pyleecan_model import (
+        PyleecanModel,  # Imported when used, as model_samples
+    )
 
     if isinstance(kind, type) and issubclass(kind, PyleecanModel):
         return new(kind)

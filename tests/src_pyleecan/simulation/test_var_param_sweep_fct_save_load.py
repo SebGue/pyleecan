@@ -1,19 +1,15 @@
-from os.path import join, isdir
 from os import makedirs
-
+from os.path import isdir, join
 
 from pyleecan import load_machine
 from pyleecan._core.equality import differences
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.var_param_sweep import VarParamSweep
-from pyleecan.simulation.data_keeper import DataKeeper
-from pyleecan.simulation.param_explorer_set import ParamExplorerSet
-
-
 from pyleecan._core.io.load import load
-
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_param_sweep import VarParamSweep
 
 
 def test_VarParamSweep_fct_save_load(tmp_path):

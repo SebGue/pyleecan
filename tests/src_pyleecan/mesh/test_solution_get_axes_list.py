@@ -2,12 +2,12 @@ from unittest import TestCase
 
 import numpy as np
 
-from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.scidatatool.data_linspace import DataLinspace
-from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_mat import SolutionMat
 from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
 
 

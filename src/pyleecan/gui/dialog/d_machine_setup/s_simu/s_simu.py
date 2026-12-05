@@ -1,29 +1,28 @@
-from typing import Any
-
-from pyleecan._core.logger_context import get_logger
 from datetime import datetime
 from multiprocessing import cpu_count
 from os.path import join
+from typing import Any
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.simulation.input_current import InputCurrent
+from pyleecan._core.config.config import save_config_dict
+from pyleecan._core.logger_context import get_logger
+from pyleecan.definitions import config_dict
+from pyleecan.gui.dialog.d_machine_setup.s_simu.ui_s_simu import Ui_SSimu
+from pyleecan.gui.utils.draft import DirectDraft, missing_message
+from pyleecan.gui.utils.float_field import FloatField
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 from pyleecan.loss.loss_fea import LossFEA
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.op_dqf import OPdqf
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import config_dict
-from pyleecan.gui.utils.log_error import log_error
-from pyleecan._core.config.config import save_config_dict
-from pyleecan.gui.dialog.d_machine_setup.s_simu.ui_s_simu import Ui_SSimu
-from pyleecan.gui.utils.draft import DirectDraft, missing_message
-from pyleecan.gui.utils.float_field import FloatField
-from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 
 
 class SSimu(Ui_SSimu, QWidget):

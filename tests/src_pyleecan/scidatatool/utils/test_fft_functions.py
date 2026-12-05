@@ -9,8 +9,8 @@ from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.norm_indices import NormIndices as Norm_indices
-from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.scidatatool.utils.fft_functions import rect_window
+from pyleecan.scidatatool.vector_field import VectorField
 
 
 def test_fft2_remove_periodicity():

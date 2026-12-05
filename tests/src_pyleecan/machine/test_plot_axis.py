@@ -2,18 +2,18 @@ from os.path import join
 
 import matplotlib.pyplot as plt
 import pytest
-from numpy import argmax, cos, abs as np_abs, angle as np_angle, exp, pi, array, zeros
-from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
+from numpy import abs as np_abs
+from numpy import angle as np_angle
+from numpy import argmax, array, cos, exp, pi, zeros
 
+from pyleecan import load_machine
+from pyleecan.definitions import config_dict, dict_2D
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.output.output import Output
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import dict_2D
-from pyleecan.definitions import config_dict
-
 
 CURVE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["CURVE_COLORS"]
 

@@ -5,9 +5,9 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import WindingError
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.definitions import config_dict

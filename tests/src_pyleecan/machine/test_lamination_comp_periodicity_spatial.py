@@ -1,8 +1,8 @@
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.slot.ventilation_circ import VentilationCirc
 
 test_per_list = [
     {"machine": "Toyota_Prius", "exp": (4, True, 4, True)},

@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.check import check_var
 from pyleecan._core.errors import (
     ParentMissingError,
@@ -13,12 +12,13 @@ from pyleecan._core.errors import (
     S23_W01CheckError,
     SlotCheckError,
 )
+from pyleecan._core.lazy_modules import plt
+from pyleecan._core.logger_context import get_logger
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot import Slot
 from pyleecan.geometry.utils.plane_geometry import inter_line_line
+from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -32,7 +32,7 @@ from pyleecan.machine.utils.schematics import (
     plot_quote,
 )
 from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
-from pyleecan._core.logger_context import get_logger
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

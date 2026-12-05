@@ -10,10 +10,10 @@ import pytest
 from pyleecan import load_machine
 from pyleecan.interfaces.femm.femm5_handler import find_femm5
 from pyleecan.interfaces.femm.handlers import has_femm42
+from pyleecan.machine import Skew
 from pyleecan.magnetics import MagFEMM
 from pyleecan.magnetics.mag_femm import _TimeSteps
-from pyleecan.output import Output, OutMagFEMM
-from pyleecan.machine import Skew
+from pyleecan.output import OutMagFEMM, Output
 from pyleecan.simulation import InputCurrent, OPdq, Simu1
 
 VERSIONS = [

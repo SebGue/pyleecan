@@ -1,12 +1,13 @@
+from os.path import isdir, isfile
+
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (
-    QPushButton,
-    QLineEdit,
     QFileDialog,
     QGroupBox,
+    QLineEdit,
+    QPushButton,
     QVBoxLayout,
 )
-from os.path import isfile, isdir
-from PySide6.QtCore import Signal
 
 
 class WPathSelectorV(QGroupBox):

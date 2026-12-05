@@ -15,8 +15,10 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18 import PMSlot18
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.ui_w_slot_mag import (
+    Ui_WSlotMag,
+)
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.ui_w_slot_mag import Ui_WSlotMag
 
 # List to convert index of combobox to slot type
 WIDGET_LIST = [

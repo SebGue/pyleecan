@@ -3,8 +3,6 @@ import pytest
 
 from pyleecan.geometry.segment import Segment
 
-
-
 # For AlmostEqual
 DELTA = 1e-6
 

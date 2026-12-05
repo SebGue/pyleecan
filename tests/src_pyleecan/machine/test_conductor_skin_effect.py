@@ -6,7 +6,6 @@ from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type21 import CondType21
 
 
-
 def test_skin_effect():
     """Test skin effect on resistance and inductance of conductor
     Validation case from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition.

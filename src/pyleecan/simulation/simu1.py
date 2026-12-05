@@ -7,8 +7,8 @@ from pyleecan.electrical.electrical import Electrical
 from pyleecan.force.force import Force
 from pyleecan.loss.loss import Loss
 from pyleecan.magnetics.magnetics import Magnetics
-from pyleecan.simulation.simulation import Simulation
 from pyleecan.mechanics.mechanics import Mechanics
+from pyleecan.simulation.simulation import Simulation
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output

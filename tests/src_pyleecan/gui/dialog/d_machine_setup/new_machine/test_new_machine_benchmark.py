@@ -1,15 +1,17 @@
+import logging
 import sys
-from os.path import join, isfile
-from os import makedirs, listdir
 from multiprocessing import cpu_count
-import matplotlib.pyplot as plt
-from numpy import max as np_max
-
-from PySide6 import QtWidgets
-import pytest
+from os import listdir, makedirs
+from os.path import isfile, join
 from unittest import mock
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.machine.shaft import Shaft
+
+import matplotlib.pyplot as plt
+import pytest
+from numpy import max as np_max
+from PySide6 import QtWidgets
+
+from pyleecan._core.io.load import load_matlib
+from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
@@ -18,26 +20,21 @@ from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension
 from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
     SMachineType,
 )
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import SMSlot
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag import WSlotMag
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
+from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import (
     PCondType11,
 )
-from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
 from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
-from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import SMSlot
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag import WSlotMag
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
-from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
-
-
-from pyleecan._core.io.load import load_matlib
-
-from pyleecan.definitions import DATA_DIR
-
-import logging
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.shaft import Shaft
 
 mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)

@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 from unittest.mock import MagicMock
+
+from numpy import pi
+
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from numpy import pi
 
 
 class Test_SurfLine_meth(object):

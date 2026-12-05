@@ -7,11 +7,14 @@ from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
 from pyleecan._core.incomplete import incomplete_object
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_syrm import MachineSyRM
 from pyleecan.machine.magnet import Magnet
+from pyleecan.material.material import Material
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.hole_m51 import HoleM51
 from pyleecan.slot.hole_m52 import HoleM52
@@ -25,12 +28,6 @@ from pyleecan.slot.hole_m61 import HoleM61
 from pyleecan.slot.hole_m62 import HoleM62
 from pyleecan.slot.hole_m63 import HoleM63
 from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
-from pyleecan.material.material import Material
-
-
-
 
 
 class TestSMHoleMag(object):

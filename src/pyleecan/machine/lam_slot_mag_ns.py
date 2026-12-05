@@ -10,7 +10,6 @@ from pyleecan._core.errors import LMC_SlotTooLong
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_m import LamSlotM
 from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.slot import Slot
 from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     COND_BOUNDARY_PROP_LAB,
@@ -22,6 +21,7 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     update_RTS_index,
 )
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine

@@ -1,19 +1,17 @@
-from numpy import zeros, array
 from os.path import join
+
 import matplotlib.pyplot as plt
-from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-
-from pyleecan.simulation.simu1 import Simu1
-
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-
-from pyleecan.material.model_bh_langevin import ModelBH_Langevin
-from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
-from pyleecan.definitions import dict_2D
+from numpy import array, zeros
 
+from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.material.model_bh_langevin import ModelBH_Langevin
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.slow

@@ -5,9 +5,9 @@ import pytest
 from numpy import all as np_all
 from numpy import round as np_round
 from numpy.random import rand
+
 from pyleecan._core.io.load_array import load_array
 from pyleecan._core.io.save_array import save_array
-
 
 """test for save and load functions"""
 

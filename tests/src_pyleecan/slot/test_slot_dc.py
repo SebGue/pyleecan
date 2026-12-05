@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 import pytest
 from numpy import abs as np_abs
+from numpy import arcsin
 
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot_dc import SlotDC
-from numpy import arcsin
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_dc import SlotDC
 
 # For AlmostEqual
 DELTA = 1e-4

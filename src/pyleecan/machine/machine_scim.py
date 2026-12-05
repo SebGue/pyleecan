@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from pyleecan.machine.machine import Machine
 from pyleecan._core.errors import (
     M1C_RingTooLarge,
     M1C_SquirrelCagePError,
@@ -9,6 +8,7 @@ from pyleecan._core.errors import (
 )
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.machine import Machine
 from pyleecan.machine.machine_dfim import MachineDFIM
 
 

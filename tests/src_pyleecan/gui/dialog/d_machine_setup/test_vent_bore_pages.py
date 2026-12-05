@@ -1,16 +1,16 @@
 """The pages of the ventilations and bores edit drafts."""
 
 from os.path import join
-
 from unittest import mock
+
 import pytest
 
 from pyleecan import load_machine
 from pyleecan._core.io.load import load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
-from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.bore_sine_pole import BoreSinePole
 from pyleecan.machine.lam_hole import LamHole

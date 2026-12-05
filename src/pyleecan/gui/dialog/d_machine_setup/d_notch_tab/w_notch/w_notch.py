@@ -1,23 +1,24 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
 from logging import getLogger
+from typing import TYPE_CHECKING, Any
 
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.ui_w_notch import Ui_WNotch
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import (
+    WSlotCirc,
+)
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage, empty_slot
-from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.machine.lam_slot import LamSlot
 
 
 class WNotch(Ui_WNotch, QWidget):

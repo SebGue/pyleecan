@@ -10,7 +10,6 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w21 import SlotW21
 from pyleecan.slot.slot_w22 import SlotW22
 
-
 # python -m pytest ./tests/src_pyleecan/machine/test_winding_plot.py
 
 

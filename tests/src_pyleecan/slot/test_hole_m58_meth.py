@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 
+import pytest
 from numpy import pi
 
-import pytest
-
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole import Hole
 from pyleecan.machine.magnet import Magnet
+from pyleecan.slot.hole import Hole
 from pyleecan.slot.hole_m58 import HoleM58
 
 HoleM58_test = list()

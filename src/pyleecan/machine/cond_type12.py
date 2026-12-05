@@ -5,9 +5,9 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import C12_WireDontFit, NotPlotableError
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.utils.schematics import (

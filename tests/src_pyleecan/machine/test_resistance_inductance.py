@@ -3,10 +3,8 @@
 from numpy.testing import assert_almost_equal
 
 from pyleecan import load_machine
-from pyleecan.machine.end_winding_rect import EndWindingRect
 from pyleecan.machine.end_winding_circ import EndWindingCirc
-
-
+from pyleecan.machine.end_winding_rect import EndWindingRect
 
 
 def test_resistance_inductance():

@@ -1,26 +1,25 @@
 # Multisimulation objects
-from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.var_param_sweep import VarParamSweep
-from pyleecan.simulation.param_explorer_set import ParamExplorerSet
-from pyleecan.simulation.data_keeper import DataKeeper
-import numpy as np
-
-## Reference simulation
-from pyleecan.simulation.simu1 import Simu1
-from numpy import zeros
 from os.path import join
 
+import numpy as np
 
-from pyleecan.simulation.input_current import InputCurrent
+# Load the machine
+import pytest
+from numpy import zeros
+from numpy.testing import assert_allclose
+
+from pyleecan import load_machine
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 
-# Load the machine
-
-import pytest
-from numpy.testing import assert_allclose
+## Reference simulation
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_param_sweep import VarParamSweep
 
 
 @pytest.mark.femm

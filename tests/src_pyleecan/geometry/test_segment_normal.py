@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
 import pytest
-
-from pyleecan.geometry.segment import Segment
-
 from numpy import pi
 
+from pyleecan.geometry.segment import Segment
 
 # For AlmostEqual
 DELTA = 1e-6

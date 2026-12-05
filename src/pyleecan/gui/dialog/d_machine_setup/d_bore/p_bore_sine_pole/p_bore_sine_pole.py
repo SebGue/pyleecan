@@ -1,5 +1,7 @@
 from pyleecan.gui.dialog.d_machine_setup.d_bore.bore_page import BorePage
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.ui_p_bore_sine_pole import Ui_PBoreSinePole
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.ui_p_bore_sine_pole import (
+    Ui_PBoreSinePole,
+)
 from pyleecan.machine.bore_sine_pole import BoreSinePole
 
 

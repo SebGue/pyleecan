@@ -7,12 +7,12 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.config.loggers import CONSOLE_LEVEL, set_console_level
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import FieldMissingError, VarSimuError
 from pyleecan._core.functions import SourceFunction
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan._core.config.loggers import CONSOLE_LEVEL, set_console_level
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.post.post import Post
 from pyleecan.scidatatool.data import Data

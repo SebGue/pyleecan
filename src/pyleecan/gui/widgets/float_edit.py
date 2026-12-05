@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from re import compile, search
+from typing import TYPE_CHECKING
 
 from numpy import pi
 from PySide6 import QtGui

@@ -5,15 +5,16 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_lines, mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import LWC_SlotTooLong
+from pyleecan._core.lazy_modules import mpl_lines, mpl_patches, plt
+from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import config_dict, dict_2D
+from pyleecan.geometry.surface import Surface
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
-from pyleecan.geometry.surface import Surface
 from pyleecan.machine.utils.labels import (
     BAR_LAB,
     BOUNDARY_PROP_LAB,
@@ -24,6 +25,7 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     update_RTS_index,
 )
+from pyleecan.machine.utils.phase_legend import phase_legend
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.machine.winding_ud import WindingUD
@@ -37,7 +39,6 @@ from pyleecan.scidatatool.plot.figure import (
     show_fig,
 )
 from pyleecan.scidatatool.utils.dqh_transformation import dqh2n
-from pyleecan.machine.utils.phase_legend import phase_legend
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.simulation.input import (
     CURRENT_DIR_REF,
@@ -46,7 +47,6 @@ from pyleecan.simulation.input import (
 )
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

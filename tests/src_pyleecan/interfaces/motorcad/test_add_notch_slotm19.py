@@ -2,11 +2,10 @@ import pytest
 from numpy import pi
 
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.slot_m19 import SlotM19
-
 
 notch_l = list()
 

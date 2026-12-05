@@ -1,5 +1,7 @@
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.mag_page import MagPage
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.ui_pm_slot13 import Ui_PMSlot13
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.ui_pm_slot13 import (
+    Ui_PMSlot13,
+)
 from pyleecan.slot.slot_m13 import SlotM13
 
 

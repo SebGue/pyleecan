@@ -1,14 +1,14 @@
 import numpy as np
 import pytest
 
-from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.scidatatool.data_linspace import DataLinspace
-from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.loss.loss_model_bertotti import LossModelBertotti
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
-from pyleecan.material.material import Material
 from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.material.material import Material
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
 
 BERTOTTI_PARAMETERS = {

@@ -1,9 +1,6 @@
-from PySide6 import QtWidgets
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.pyplot import subplots
-
-
-
+from PySide6 import QtWidgets
 
 
 # =============================================================================

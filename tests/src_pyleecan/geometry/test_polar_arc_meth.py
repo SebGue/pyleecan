@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-from pyleecan.geometry.polar_arc import PolarArc
-from pyleecan.geometry.arc1 import Arc1
-from pyleecan.geometry.segment import Segment
-from numpy import pi
 from unittest.mock import MagicMock
-from pyleecan._core.errors import AnglePolarArcError
 
 import pytest
+from numpy import pi
+
+from pyleecan._core.errors import AnglePolarArcError
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.polar_arc import PolarArc
+from pyleecan.geometry.segment import Segment
 
 # Dictionary to test rotate
 rotate_test = list()

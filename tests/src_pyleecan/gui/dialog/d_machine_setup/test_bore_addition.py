@@ -1,23 +1,25 @@
-from PySide6 import QtWidgets
+import logging
+import sys
 from os.path import join
 from unittest import mock
-import sys
-import logging
+
 import pytest
-from pyleecan.machine.bore_flower import BoreFlower
-from pyleecan.machine.bore_sine_pole import BoreSinePole
-from pyleecan.definitions import DATA_DIR
+from PySide6 import QtWidgets
+
 from pyleecan import library_path
 from pyleecan._core.io.load import load_matlib
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import (
-    PBoreSinePole,
-)
 from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import (
     PBoreFlower,
 )
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import (
+    PBoreSinePole,
+)
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.bore_sine_pole import BoreSinePole
 
 matlib_path = join(DATA_DIR, "material")
 machine_name = "Toyota_Prius"

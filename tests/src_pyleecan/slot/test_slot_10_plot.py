@@ -3,21 +3,17 @@
 from os.path import join
 
 import matplotlib.pyplot as plt
+import pytest
 
+from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w10 import SlotW10
-from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.machine.lam_slot import LamSlot
-
-
 from tests.data.windings import wind_mat
-
-import pytest
-
 
 """pytest for Lamination with winding plot"""
 

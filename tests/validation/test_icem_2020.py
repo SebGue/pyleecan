@@ -8,7 +8,6 @@ from numpy import array, linspace, pi, zeros
 from pyleecan import load_machine
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.frame import Frame
-from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_multi import LamSlotMulti
@@ -16,10 +15,12 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_ud import MachineUD
-from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.machine.shaft import Shaft
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w11 import SlotW11
@@ -29,7 +30,6 @@ from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.machine.winding_ud import WindingUD
 
 try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
@@ -38,18 +38,18 @@ except ImportError as error:
 
 import numpy as np
 
+from pyleecan._core.io.load import load
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
 from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.optimization.opti_problem import OptiProblem
 from pyleecan.output.output import Output
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan._core.io.load import load
 from tests.data.windings import wind_mat
 
 # Gather results in the same folder

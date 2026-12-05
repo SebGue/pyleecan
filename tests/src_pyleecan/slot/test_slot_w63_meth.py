@@ -1,17 +1,15 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot_w63 import SlotW63
-from pyleecan.slot.slot import Slot
 from pyleecan._core.errors import (
-    S63_InnerCheckError,
-    S63_WindError,
-    S63_W0CheckError,
     S63_H0CheckError,
+    S63_InnerCheckError,
+    S63_W0CheckError,
+    S63_WindError,
 )
-
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w63 import SlotW63
 
 # For AlmostEqual
 DELTA = 1e-5

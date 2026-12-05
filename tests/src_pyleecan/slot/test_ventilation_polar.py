@@ -3,10 +3,10 @@
 import pytest
 from numpy import pi
 
-from pyleecan.machine.lamination import Lamination
-from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan._core.errors import PolarArcBuildGeometryError
+from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.hole import Hole
+from pyleecan.slot.ventilation_polar import VentilationPolar
 
 """unittest for VentilationPolar"""
 
@@ -39,7 +39,8 @@ class Test_VentilationPolar(object):
 
     def test_get_center(self, vent, lam):
         """One center per duct, in the middle of its surface (v1 gave Zh times the same wrong point)."""
-        from numpy import abs as np_abs, angle
+        from numpy import abs as np_abs
+        from numpy import angle
 
         centers = vent.get_center()
         assert len(centers) == 8

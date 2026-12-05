@@ -1,22 +1,26 @@
-from typing import cast
-
 from logging import getLogger
+from typing import cast
 
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.ui_sm_hole_mag import Ui_SMHoleMag
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import WIDGET_LIST, WHoleMag
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.errors import SlotCheckError
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
     HolePage,
     empty_hole,
     first_magnet,
 )
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
-from pyleecan._core.config.loggers import GUI_LOG_NAME
-from pyleecan._core.errors import SlotCheckError
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import (
+    PHoleM50,
+)
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.ui_sm_hole_mag import Ui_SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import (
+    WIDGET_LIST,
+    WHoleMag,
+)
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 
 
 class SMHoleMag(Ui_SMHoleMag, QWidget):

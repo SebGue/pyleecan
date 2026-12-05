@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan.loss.loss_model import LossModel
 from pyleecan.scidatatool.plot.figure import show_fig
 

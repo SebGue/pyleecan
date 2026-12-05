@@ -1,7 +1,8 @@
+import pytest
+
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.slot_m10 import SlotM10
-import pytest
 
 lam_list = list()
 

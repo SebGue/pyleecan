@@ -5,15 +5,13 @@ from os import listdir, mkdir
 from os.path import isfile, join
 from shutil import copyfile
 
+import pytest
 from PySide6 import QtWidgets
 
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY
 from tests.data import TEST_DATA_DIR
-
-
-import pytest
 
 
 class Testsave_load_matlib(object):

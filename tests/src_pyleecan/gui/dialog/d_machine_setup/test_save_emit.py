@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 
-from os.path import join
-import sys
 import logging
+import sys
+from os.path import join
 from unittest import mock
 
 from PySide6 import QtWidgets
 
 from pyleecan._core.io.load import load_matlib
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.definitions import DATA_DIR
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 
 matlib_path = join(DATA_DIR, "material")
 

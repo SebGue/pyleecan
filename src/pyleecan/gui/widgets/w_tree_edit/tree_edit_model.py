@@ -1,14 +1,16 @@
+from logging import getLogger
 from typing import Any
 
+from PySide6.QtCore import QAbstractItemModel, QModelIndex, Qt, Signal
+from PySide6.QtGui import QBrush, QColor, QFont
+
 from pyleecan._core.class_info import ClassInfo
-from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items import ObjectItem, UnknownItem
-from logging import getLogger
-
 from pyleecan._core.config.loggers import GUI_LOG_NAME
-
-from PySide6.QtCore import Qt, QAbstractItemModel, QModelIndex, Signal
-from PySide6.QtGui import QColor, QBrush, QFont
+from pyleecan._core.pyleecan_model import PyleecanModel
+from pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items import (
+    ObjectItem,
+    UnknownItem,
+)
 
 """ from QAbstractItemModel doc: 
 When subclassing QAbstractItemModel, at the very least you must implement index(), 

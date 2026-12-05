@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 import pytest
-from pyleecan.slot.slot_circ import SlotCirc
+
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_circ import SlotCirc
 
 # For AlmostEqual
 DELTA = 1e-4

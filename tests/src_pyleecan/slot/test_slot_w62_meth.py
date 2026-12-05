@@ -1,12 +1,19 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-
+from pyleecan._core.errors import (
+    S62_H1Error,
+    S62_H2Error,
+    S62_InnerCheckError,
+    S62_W0Error,
+    S62_W1Error,
+    S62_W2Error,
+    S62_WindError,
+    S62_WindHError,
+)
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot_w62 import SlotW62
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import S62_InnerCheckError, S62_WindError, S62_WindHError, S62_W0Error, S62_W1Error, S62_W2Error, S62_H1Error, S62_H2Error
-
+from pyleecan.slot.slot_w62 import SlotW62
 
 # For AlmostEqual
 DELTA = 1e-5

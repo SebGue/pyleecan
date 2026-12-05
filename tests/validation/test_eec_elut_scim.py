@@ -6,11 +6,11 @@ from numpy.testing import assert_almost_equal
 
 from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
-from pyleecan.electrical.electrical import Electrical
 from pyleecan.electrical.elec_lut_slip import ElecLUTslip
+from pyleecan.electrical.electrical import Electrical
 from pyleecan.import_data.import_matlab import ImportMatlab
-from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.output.lut_slip import LUTslip
+from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
 from tests.data import TEST_DIR

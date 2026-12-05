@@ -1,13 +1,13 @@
 import numpy as np
 import pytest
 
-from pyleecan.scidatatool.data_freq import DataFreq
-from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.vector_field import VectorField
 
 

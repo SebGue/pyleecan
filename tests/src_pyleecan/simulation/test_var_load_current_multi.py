@@ -2,15 +2,16 @@ from os.path import dirname, join
 
 import pytest
 from numpy import zeros
+
 from pyleecan import load_machine
-from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.force.force_mt import ForceMT
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.param_explorer_interval import ParamExplorerInterval
 from pyleecan.post.post_function import PostFunction
 from pyleecan.post.post_plot import PostPlot
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.param_explorer_interval import ParamExplorerInterval
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.simulation.var_param_sweep import VarParamSweep

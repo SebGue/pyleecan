@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 from pyleecan._core.errors import InputError
 from pyleecan._core.functions import SourceFunction
 from pyleecan.simulation.input_voltage import InputVoltage

@@ -4,24 +4,24 @@ import numpy as np
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan._core.errors import LoadMissingFileError
+from pyleecan._core.io.load import load
+from pyleecan.definitions import RESULT_DIR
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_model_joule import LossModelJoule
 from pyleecan.loss.loss_model_magnet import LossModelMagnet
 from pyleecan.loss.loss_model_proximity import LossModelProximity
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.post.post_lut import PostLUT
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import RESULT_DIR
-from pyleecan._core.io.load import load
-from pyleecan._core.errors import LoadMissingFileError
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.scidatatool.plot.plot_3d import plot_3D
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
 
 is_show_fig = True
 

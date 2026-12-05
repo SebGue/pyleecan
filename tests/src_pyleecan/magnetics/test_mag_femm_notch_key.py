@@ -1,23 +1,21 @@
-from os.path import join, isdir
-from os import makedirs
 from multiprocessing import cpu_count
+from os import makedirs
+from os.path import isdir, join
+
 import matplotlib.pyplot as plt
 import pytest
-
 from numpy import pi
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan import load_machine, load_material
+from pyleecan.definitions import dict_2D
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m11 import SlotM11
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan.magnetics.mag_femm import MagFEMM
-
-from pyleecan.definitions import dict_2D
-
 
 
 # python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_notch_key.py

@@ -13,6 +13,8 @@ from pydantic import Field
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.interfaces.femm import FEMM_GROUPS
+from pyleecan.machine.dxf_import import DXFImport
+from pyleecan.machine.utils.labels import STATOR_LAB
 from pyleecan.magnetics.magnetics import Magnetics
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.fpgn_tri import FPGNTri
@@ -25,8 +27,6 @@ from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.output.out_mag_femm import OutMagFEMM
 from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.machine.dxf_import import DXFImport
-from pyleecan.machine.utils.labels import STATOR_LAB
 
 FEMMSolutionLabel = Literal["B", "H", "\\mu", "w_{mag}", "A_z^{element}", "A_z"]
 """Labels of the solutions of the mesh given by FEMM (``MagFEMM.SOLUTIONS``)"""

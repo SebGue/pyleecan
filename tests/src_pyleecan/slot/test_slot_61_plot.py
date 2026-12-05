@@ -8,7 +8,6 @@ from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w61 import SlotW61
 
-
 """pytest for Lamination with winding plot"""
 
 

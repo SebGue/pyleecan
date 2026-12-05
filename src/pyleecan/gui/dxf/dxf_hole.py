@@ -1,34 +1,38 @@
-from typing import cast
 from logging import getLogger
-from os.path import dirname, isfile, splitext, basename
+from os.path import basename, dirname, isfile, splitext
+from typing import cast
+
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
+)
+from matplotlib.backends.backend_qtagg import (
     NavigationToolbar2QT as NavigationToolbar,
 )
-from pyleecan._core.lazy_modules import ezdxf
-import numpy as np
-from PySide6.QtCore import QUrl, Qt
-from PySide6.QtGui import QIcon, QPixmap, QDesktopServices
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices, QIcon, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QFileDialog,
+    QHeaderView,
     QMessageBox,
     QPushButton,
-    QHeaderView,
 )
+
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.incomplete import set_empty
-from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.machine.magnet import Magnet
+from pyleecan._core.lazy_modules import ezdxf
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
+from pyleecan.gui import gui_option
+from pyleecan.gui.dxf.dxf_to_pyleecan import convert_dxf_with_FEMM, dxf_to_pyleecan_list
+from pyleecan.gui.dxf.ui_dxf_hole import Ui_DXF_Hole
 from pyleecan.gui.resources import pixmap_dict
 from pyleecan.gui.widgets.float_edit import FloatEdit
-from pyleecan.gui import gui_option
-from pyleecan._core.config.loggers import GUI_LOG_NAME
-from pyleecan.gui.dxf.ui_dxf_hole import Ui_DXF_Hole
+from pyleecan.machine.magnet import Magnet
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
+from pyleecan.slot.hole_ud import HoleUD
 
 # Column index for table
 

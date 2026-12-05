@@ -3,9 +3,8 @@
 import pytest
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m19 import SlotM19
 from pyleecan.slot.slot import Slot
-
+from pyleecan.slot.slot_m19 import SlotM19
 
 Mag19_test = list()
 # Internal Slot

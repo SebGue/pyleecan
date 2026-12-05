@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*
 from os.path import join
+
 import pytest
+
+from pyleecan._core.io.load import load
 from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan._core.io.load import load
 from tests.data import TEST_DATA_DIR
 
 # Configuring the test of is_inside

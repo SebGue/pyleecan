@@ -5,11 +5,11 @@ import pandas as pd
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.interfaces.elmer.section import Section
 from pyleecan.errors import CheckTypeError
 from pyleecan.import_data.import_data import ImportData
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.interfaces.elmer.section import Section
 from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.material.mat_electrical import MatElectrical
 from pyleecan.mechanics.mode import Mode

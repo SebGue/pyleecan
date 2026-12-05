@@ -1,19 +1,17 @@
-from typing import cast
-
 from logging import getLogger
+from typing import cast
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan._core.errors import NotchError
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.errors import NotchError, SlotCheckError
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.ui_d_notch_tab import Ui_DNotchTab
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
-from pyleecan._core.config.loggers import GUI_LOG_NAME
-from pyleecan._core.errors import SlotCheckError
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.machine.notch_even_dist import NotchEvenDist
 
 
 class DNotchTab(Ui_DNotchTab, QDialog):

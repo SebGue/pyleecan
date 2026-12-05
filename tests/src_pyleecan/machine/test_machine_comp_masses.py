@@ -1,19 +1,18 @@
 # -*- coding: utf-8 -*-
 
 import pytest
-
 from numpy import pi
 
 from pyleecan import load_machine
-from pyleecan.machine.machine_ud import MachineUD
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_ud import MachineUD
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.slot.hole_m50 import HoleM50
-from pyleecan.machine.frame import Frame
-from pyleecan.machine.shaft import Shaft
 
 Toyota_Prius = load_machine("Toyota_Prius")
 

@@ -3,12 +3,14 @@ from typing import cast
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.utils.draft import empty_object
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import (
+    PVentCirc,
+)
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.ui_dav_duct import Ui_DAVDuct
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.w_vent import WVent
+from pyleecan.gui.utils.draft import empty_object
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.slot.ventilation_circ import VentilationCirc
 
 
 class DAVDuct(Ui_DAVDuct, QDialog):

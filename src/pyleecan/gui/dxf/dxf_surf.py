@@ -1,28 +1,31 @@
 from logging import getLogger
-from os.path import dirname, isfile, splitext, basename
+from os.path import basename, dirname, isfile, splitext
+
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
+)
+from matplotlib.backends.backend_qtagg import (
     NavigationToolbar2QT as NavigationToolbar,
 )
-from pyleecan._core.lazy_modules import ezdxf
 from numpy import angle as np_angle
 from numpy import array
 from PySide6.QtCore import QUrl
-from PySide6.QtGui import QIcon, QDesktopServices
+from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWidgets import (
     QDialog,
     QFileDialog,
     QMessageBox,
 )
 
-from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
-from pyleecan.gui.resources import pixmap_dict
 from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.lazy_modules import ezdxf
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.gui.dxf.dxf_to_pyleecan import convert_dxf_with_FEMM, dxf_to_pyleecan_list
 from pyleecan.gui.dxf.ui_dxf_surf import Ui_DXF_Surf
+from pyleecan.gui.resources import pixmap_dict
 from pyleecan.machine.utils.labels import HOLEV_LAB
+from pyleecan.slot.hole_ud import HoleUD
 
 # Column index for table
 

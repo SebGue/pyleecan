@@ -1,7 +1,9 @@
-from pyleecan.gui.widgets.w_path_selector.ui_w_path_selector import Ui_WPathSelector
-from PySide6.QtWidgets import QWidget, QFileDialog
-from os.path import isfile, isdir
+from os.path import isdir, isfile
+
 from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QFileDialog, QWidget
+
+from pyleecan.gui.widgets.w_path_selector.ui_w_path_selector import Ui_WPathSelector
 
 
 class WPathSelector(Ui_WPathSelector, QWidget):

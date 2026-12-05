@@ -4,8 +4,8 @@ import os
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.errors import MatFileError
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan.import_data.import_matrix import ImportMatrix
 
 

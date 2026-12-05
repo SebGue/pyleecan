@@ -1,5 +1,7 @@
-import matplotlib.pyplot as plt
 from os.path import join
+
+import matplotlib.pyplot as plt
+
 from pyleecan.definitions import dict_2D
 
 

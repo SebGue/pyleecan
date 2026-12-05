@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
 
-from tests.src_pyleecan.gui import incomplete
 import sys
-from os.path import join, isfile
+from os.path import isfile, join
 from random import uniform
+from unittest import mock
+
 from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
-from unittest import mock
+
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_scim import MachineSCIM
-from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
-from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
+from pyleecan.slot.slot_w22 import SlotW22
+from tests.src_pyleecan.gui import incomplete
 
 
 class TestSWinding(object):

@@ -1,14 +1,16 @@
-from pyleecan.machine.machine_ud import MachineUD
-from pyleecan.machine.lamination import Lamination
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.machine.shaft import Shaft
-from pyleecan.machine.frame import Frame
-from pyleecan.geometry.segment import Segment
 from os.path import join
-from numpy import exp, pi
+
 import matplotlib.pyplot as plt
-from pyleecan.scidatatool.plot.figure import init_fig
+from numpy import exp, pi
+
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.machine_ud import MachineUD
+from pyleecan.machine.shaft import Shaft
 from pyleecan.machine.utils.schematics import ARROW_WIDTH, SC_FONT_SIZE
+from pyleecan.scidatatool.plot.figure import init_fig
 
 ARROW_COLOR = "r"
 

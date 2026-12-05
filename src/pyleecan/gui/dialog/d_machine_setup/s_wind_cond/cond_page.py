@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.utils.draft import Draft, missing_fields, missing_message
-from pyleecan.gui.widgets.draft_page import DraftPage
 from pyleecan.gui.utils.spin_info import set_spin_info
+from pyleecan.gui.widgets.draft_page import DraftPage
 
 
 class CondPage(DraftPage):

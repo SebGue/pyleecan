@@ -5,13 +5,13 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import LSC_SlotTooLong
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
-from pyleecan.slot.slot import Slot
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.machine.utils.labels import update_RTS_index
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

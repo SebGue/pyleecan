@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-
 from pyleecan.import_data.import_vector_field import ImportVectorField
 from pyleecan.simulation.input import Input
 

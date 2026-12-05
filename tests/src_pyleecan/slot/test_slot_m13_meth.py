@@ -3,8 +3,8 @@
 import pytest
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m13 import SlotM13
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_m13 import SlotM13
 
 Mag13_test = list()
 # Internal Slot inset

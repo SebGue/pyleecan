@@ -4,12 +4,13 @@ import sys
 
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
+
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import (
+    WSlotCirc,
+)
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_circ import SlotCirc
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
-
-
+from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 
 
 class TestSlotCirc(object):

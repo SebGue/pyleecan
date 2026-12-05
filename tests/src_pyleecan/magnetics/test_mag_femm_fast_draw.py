@@ -1,13 +1,17 @@
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from numpy import pi
-from pyleecan import load_material
-from pyleecan.simulation.op_dq import OPdq
-import matplotlib.pyplot as plt
 
-from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan import load_material
+from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.winding import Winding
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_w11 import SlotW11
 from pyleecan.slot.slot_w14 import SlotW14
 from pyleecan.slot.slot_w21 import SlotW21
@@ -15,11 +19,6 @@ from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.slot.slot_w23 import SlotW23
 from pyleecan.slot.slot_w25 import SlotW25
 from pyleecan.slot.slot_w29 import SlotW29
-from pyleecan.machine.cond_type11 import CondType11
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
-
 
 M400_50A = load_material("M400-50A")
 Copper1 = load_material("Copper1")

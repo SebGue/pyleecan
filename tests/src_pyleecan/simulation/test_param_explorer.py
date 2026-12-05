@@ -2,6 +2,7 @@
 
 import pytest
 from numpy import array_equal
+
 from pyleecan.simulation.param_explorer_interval import ParamExplorerInterval
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 

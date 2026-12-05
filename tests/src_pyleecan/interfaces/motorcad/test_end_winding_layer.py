@@ -1,11 +1,11 @@
 import pytest
 from numpy import pi
-from pyleecan.machine.winding import Winding
-from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.end_winding import EndWinding
 
+from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
+from pyleecan.machine.end_winding import EndWinding
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.winding import Winding
 
 winding_test = list()
 

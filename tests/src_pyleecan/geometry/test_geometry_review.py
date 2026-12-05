@@ -2,11 +2,13 @@
 missing FEMM_dict of Surface.draw_FEMM."""
 
 from unittest import mock
+
 import numpy as np
 import pytest
 from matplotlib.colors import to_rgba
 
 from pyleecan._core.errors import CheckTypeError
+from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.circle import Circle
@@ -14,7 +16,6 @@ from pyleecan.geometry.polar_arc import PolarArc
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.surf_ring import SurfRing
 from pyleecan.geometry.trapeze import Trapeze
-from pyleecan.definitions import config_dict
 
 COLOR_DICT = config_dict["PLOT"]["COLOR_DICT"]
 

@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 
-from pyleecan._core.incomplete import set_empty
 import sys
 from random import uniform
 
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
+    SMachineType,
+)
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lam_slot_wind import LamSlotWind
@@ -18,7 +20,7 @@ from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.machine_syrm import MachineSyRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
+from pyleecan.slot.hole_m50 import HoleM50
 
 
 class TestSMachineType(object):

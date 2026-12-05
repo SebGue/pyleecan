@@ -1,30 +1,29 @@
-from os import makedirs
-from os.path import join, isdir
 from multiprocessing import cpu_count
+from os import makedirs
+from os.path import isdir, join
 
 import pytest
-from numpy import exp, sqrt, pi, max as np_max, ones
+from numpy import exp, ones, pi, sqrt
+from numpy import max as np_max
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.bore_ud import BoreUD
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.geometry.segment import Segment
-from pyleecan.machine.bore_ud import BoreUD
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m18 import SlotM18
 from pyleecan.slot.slot_m18_2 import SlotM18_2
-from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan.machine.bore_flower import BoreFlower
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.force.force_mt import ForceMT
-
-from pyleecan.definitions import dict_2D
-
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_polar import VentilationPolar
 
 
 # python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_periodicity.py

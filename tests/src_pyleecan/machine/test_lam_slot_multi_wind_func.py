@@ -1,8 +1,9 @@
 
 from numpy import linspace, pi
+from numpy.testing import assert_array_almost_equal
+
 from pyleecan import load_machine
 from pyleecan.machine.lam_slot_multi_wind import LamSlotMultiWind
-from numpy.testing import assert_array_almost_equal
 
 
 def test_wind_func():

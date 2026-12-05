@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
+from numpy import angle, pi
 
-
-from pyleecan.slot.slot_w22 import SlotW22
-from numpy import pi, angle
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w22 import SlotW22
 
 # For AlmostEqual
 DELTA = 1e-4

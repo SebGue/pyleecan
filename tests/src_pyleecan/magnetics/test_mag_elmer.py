@@ -3,13 +3,13 @@ import pytest
 from numpy import array, cos, isfinite, linspace, pi
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.definitions import dict_2D
 from pyleecan.magnetics.mag_elmer import MagElmer
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.output.output import Output
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_m10 import SlotM10
-from pyleecan.definitions import dict_2D
 
 # Gather results in the same folder
 

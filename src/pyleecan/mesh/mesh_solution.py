@@ -7,9 +7,9 @@ from typing import Any, ClassVar, Iterator, Optional, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import DimError
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.element_mat import ElementMat

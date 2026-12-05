@@ -7,8 +7,8 @@ from pydantic import Field
 
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.definitions import dict_2D
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

@@ -3,13 +3,14 @@
 import sys
 
 from PySide6 import QtWidgets
+
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.slot.slot_w60 import SlotW60
 from pyleecan.slot.slot_w61 import SlotW61
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
 
 
 class TestSWPole(object):

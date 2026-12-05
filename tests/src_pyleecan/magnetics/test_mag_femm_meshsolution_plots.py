@@ -5,14 +5,16 @@ import pytest
 from numpy import array, pi, zeros
 
 from pyleecan import load_machine
+from pyleecan._core.io.load import load
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.output.output import Output
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan._core.io.load import load
+
+
 @pytest.mark.femm
 def test_FEMM_meshsolution_plots_SPMSM(tmp_path):
     """Validation of a polar SIPMSM with surface magnet

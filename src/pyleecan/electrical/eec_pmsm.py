@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING, cast
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.logger_context import get_logger
 from pyleecan.electrical.eec import EEC
 from pyleecan.scidatatool.data_1d import Data1D

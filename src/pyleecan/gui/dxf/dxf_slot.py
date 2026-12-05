@@ -1,28 +1,29 @@
 from logging import getLogger
-from os.path import dirname, isfile, basename, splitext
+from os.path import basename, dirname, isfile, splitext
 
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
+)
+from matplotlib.backends.backend_qtagg import (
     NavigationToolbar2QT as NavigationToolbar,
 )
-from pyleecan._core.lazy_modules import ezdxf
+from numpy import angle, argmin, array, exp
 from numpy import angle as np_angle
-from numpy import argmin, array, exp, angle
 from PySide6.QtCore import QUrl
-from PySide6.QtGui import QIcon, QFont, QDesktopServices
+from PySide6.QtGui import QDesktopServices, QFont, QIcon
 from PySide6.QtWidgets import QDialog, QFileDialog, QMessageBox
 
-
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.lazy_modules import ezdxf
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.segment import Segment
+from pyleecan.gui.dxf.dxf_to_pyleecan import convert_dxf_with_FEMM, dxf_to_pyleecan_list
+from pyleecan.gui.dxf.ui_dxf_slot import Ui_DXF_Slot
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot_ud import SlotUD
-from pyleecan.geometry.segment import Segment
-from pyleecan.definitions import config_dict
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
-from pyleecan.gui.resources import pixmap_dict
-from pyleecan._core.config.loggers import GUI_LOG_NAME
-from pyleecan.gui.dxf.ui_dxf_slot import Ui_DXF_Slot
 
 # Column index for table
 TYPE_COL = 0

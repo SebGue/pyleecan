@@ -2,17 +2,17 @@
 from os.path import join
 
 import matplotlib.pyplot as plt
+import pytest
 from numpy import array, exp, pi, sqrt
 
-from pyleecan.geometry.arc1 import Arc1
 from pyleecan._core.errors import (
-    PointArc1Error,
-    RadiusArc1Error,
-    NbPointArc1DError,
     AngleRotationArc1Error,
+    NbPointArc1DError,
+    PointArc1Error,
     PointTranslateArc1Error,
+    RadiusArc1Error,
 )
-import pytest
+from pyleecan.geometry.arc1 import Arc1
 
 # For AlmostEqual
 DELTA = 1e-6

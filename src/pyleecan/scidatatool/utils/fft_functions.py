@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan.scidatatool.plot import fft_dict
 from pyleecan.scidatatool.utils.nudft_functions import (
     inudftn,
     is_uniform,
     nudftn,
 )
-from pyleecan.scidatatool.plot import fft_dict
 
 if TYPE_CHECKING:
     pass

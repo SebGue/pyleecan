@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
 
-from pyleecan.slot.slot_w10 import SlotW10
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-
 import pytest
+
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot_w10 import SlotW10
 
 
 class TestSlot(object):

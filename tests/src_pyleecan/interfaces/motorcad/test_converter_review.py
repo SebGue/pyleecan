@@ -4,19 +4,18 @@ import pytest
 
 from pyleecan import load_machine
 from pyleecan._core.errors import CheckTypeError, ConvertionError
-from pyleecan._core.incomplete import incomplete_object
+from pyleecan._core.incomplete import incomplete_object, set_empty
 from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
+from pyleecan.machine.frame import Frame
 from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m62 import HoleM62
 from pyleecan.slot.slot_m19 import SlotM19
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan._core.incomplete import set_empty
 from pyleecan.slot.slot_w21 import SlotW21
+from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.machine.frame import Frame
-from pyleecan.machine.shaft import Shaft
 
 
 @pytest.fixture

@@ -7,14 +7,19 @@ import numpy as np
 from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 from pyleecan.slot.hole import Hole
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
-from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
-    from pyleecan.slot.hole_mag import HoleMag
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
+
+    from pyleecan.slot.hole_mag import HoleMag
 
 
 class LamH(Lamination):

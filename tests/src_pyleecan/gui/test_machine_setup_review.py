@@ -1,9 +1,9 @@
 """Machine setup: unknown machine, simulation which fails, drawing in GMSH."""
 
 from os.path import isfile
+from unittest import mock
 
 import matplotlib.pyplot as plt
-from unittest import mock
 import pytest
 from PySide6 import QtWidgets
 

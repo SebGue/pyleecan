@@ -7,9 +7,9 @@ import pytest
 
 import pyleecan
 from pyleecan import library_path, load_machine, load_material
+from pyleecan._core.errors import LoadWrongTypeError
 from pyleecan._core.io.load import library_files
 from pyleecan.definitions import DATA_DIR
-from pyleecan._core.errors import LoadWrongTypeError
 from pyleecan.machine import Machine, MachineIPMSM, MachineSCIM
 from pyleecan.material import Material
 

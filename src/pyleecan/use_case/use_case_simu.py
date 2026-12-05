@@ -4,10 +4,10 @@ from pyleecan.electrical.electrical import Electrical
 from pyleecan.force.force import Force
 from pyleecan.loss.loss import Loss
 from pyleecan.magnetics.magnetics import Magnetics
+from pyleecan.mechanics.mechanics import Mechanics
 from pyleecan.simulation.input import Input
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_simu import VarSimu
-from pyleecan.mechanics.mechanics import Mechanics
 from pyleecan.use_case.use_case import UseCase
 
 

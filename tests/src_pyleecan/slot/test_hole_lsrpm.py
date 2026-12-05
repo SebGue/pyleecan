@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
+import pytest
 from numpy import pi
 
 from pyleecan.machine.frame import Frame
@@ -12,7 +12,6 @@ from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
-
 
 """unittest for Lamination with Hole LSRPM plot"""
 

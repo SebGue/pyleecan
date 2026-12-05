@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 
-from tests.src_pyleecan.gui import incomplete
 import sys
+
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w62 import SlotW62
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
+from tests.src_pyleecan.gui import incomplete
 
 
 class TestPWSlot62(object):

@@ -11,11 +11,11 @@ from logging import getLogger
 import numpy as np
 from packaging.version import Version
 
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.errors import RetroCompatibilityError
 from pyleecan._core.io.encoding import object_data
-from pyleecan._core.config.loggers import GUI_LOG_NAME
-from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
 from pyleecan._core.logger_context import get_logger
+from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
 
 _IMPORT_CLASS: ContextVar[Callable[[str], type] | None] = ContextVar(
     "import_class", default=None

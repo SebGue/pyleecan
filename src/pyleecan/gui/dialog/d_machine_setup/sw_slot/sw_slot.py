@@ -1,22 +1,13 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
 from logging import getLogger
+from typing import TYPE_CHECKING, Any
 
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.slot.slot import Slot
-from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan.slot.slot_w11 import SlotW11
-from pyleecan.slot.slot_w11_2 import SlotW11_2
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot import Ui_SWSlot
-from pyleecan.gui.utils.spin_info import set_spin_info
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSlot10
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.pw_slot12 import PWSlot12
@@ -36,7 +27,15 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSl
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot30.pw_slot30 import PWSlot30
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage, empty_slot
-from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot import Ui_SWSlot
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.spin_info import set_spin_info
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_ud2 import SlotUD2
+from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.slot.slot_w11_2 import SlotW11_2
 
 # List to convert index of combobox to slot type
 WIDGET_LIST = [

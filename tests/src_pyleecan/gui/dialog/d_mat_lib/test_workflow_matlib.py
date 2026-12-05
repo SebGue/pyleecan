@@ -1,19 +1,20 @@
 import sys
 from os.path import isfile, join
 from shutil import copytree
-import pytest
 from unittest import mock
+
+import pytest
 from PySide6 import QtWidgets
+
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, load, load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
     SMachineDimension,
 )
-from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
-
 from tests.data import TEST_DATA_DIR
 
 Ref_path = join(TEST_DATA_DIR, "material", "workflow")

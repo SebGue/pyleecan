@@ -8,7 +8,6 @@ The surface builders of the slots and holes take ``lam_label`` (the laminations 
 import pytest
 
 from pyleecan import load_machine
-
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w10 import SlotW10
 

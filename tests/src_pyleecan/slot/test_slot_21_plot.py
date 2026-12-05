@@ -9,15 +9,13 @@ from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.shaft import Shaft
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_trap import VentilationTrap
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_w21 import SlotW21
-
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_trap import VentilationTrap
 from tests.data.windings import wind_mat
-
 
 """pytest for Lamination with winding plot"""
 

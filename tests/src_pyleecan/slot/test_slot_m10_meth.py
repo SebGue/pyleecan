@@ -4,8 +4,8 @@ import pytest
 from numpy import arcsin
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_m10 import SlotM10
 
 Mag10_test = list()
 # Internal Slot

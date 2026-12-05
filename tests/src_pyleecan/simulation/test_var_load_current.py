@@ -3,18 +3,18 @@ from multiprocessing import cpu_count
 from os.path import join
 
 import pytest
-from numpy.testing import assert_allclose
 from numpy import arange, array, linspace, ones, pi, sqrt, zeros
+from numpy.testing import assert_allclose
 
 from pyleecan import load_machine
+from pyleecan.definitions import config_dict
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import config_dict
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 
 @pytest.mark.femm

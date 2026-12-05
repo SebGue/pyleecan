@@ -20,13 +20,12 @@ Converted:
   ``needed(lam.slot, "slot")`` -> ``lam.slot``, ``lam.needed_slot()`` -> ``lam.slot``.
 """
 
-from typing import ClassVar
-
 import ast
 import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import ClassVar
 
 MAP_PATH = Path(__file__).with_name("migration_map.json")
 TODO = "MIGRATION (pyleecan v2)"

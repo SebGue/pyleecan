@@ -6,6 +6,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import InputError
+from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.scidatatool.data_1d import Data1D
@@ -14,7 +15,6 @@ from pyleecan.scidatatool.norm_affine import NormAffine
 from pyleecan.scidatatool.norm_indices import NormIndices
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.simulation.op import OP as _field_type_OP
-from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from pyleecan.machine.lamination import Lamination

@@ -1,14 +1,13 @@
 # -*- coding: utf-8 -*-
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
+import pytest
 from numpy import array, zeros
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
-
 
 """unittest for Lamination with winding plot"""
 

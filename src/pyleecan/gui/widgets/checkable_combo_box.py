@@ -2,9 +2,9 @@
 
 from typing import cast
 
-from PySide6.QtWidgets import QComboBox, QLineEdit, QStyledItemDelegate, QApplication
-from PySide6.QtGui import QPalette, QStandardItem, QStandardItemModel
 from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtGui import QPalette, QStandardItem, QStandardItemModel
+from PySide6.QtWidgets import QApplication, QComboBox, QLineEdit, QStyledItemDelegate
 
 
 class CheckableComboBox(QComboBox):

@@ -6,14 +6,20 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from pyleecan.gui.utils.log_error import log_error
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import PVentPolar
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import PVentTrap
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import (
+    PVentCirc,
+)
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import (
+    PVentPolar,
+)
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import (
+    PVentTrap,
+)
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.p_vent_ud import PVentUD
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.vent_page import VentPage
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.ui_w_vent import Ui_WVent
 from pyleecan.gui.utils.draft import empty_object
+from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.utils.spin_info import set_help
 from pyleecan.slot.hole import Hole
 

@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
 from os.path import isfile, join
+
+import matplotlib.pyplot as plt
 import pytest
 
-from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.geometry.surf_line import SurfLine
 from pyleecan import library_path
 from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
-from pyleecan.simulation.simu1 import Simu1
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.magnet import Magnet
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.machine.magnet import Magnet
-import matplotlib.pyplot as plt
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.hole_ud import HoleUD
 
 # For AlmostEqual
 DELTA = 1e-4

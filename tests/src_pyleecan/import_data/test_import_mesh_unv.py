@@ -10,7 +10,6 @@ from pyleecan.import_data.import_mesh_mat import ImportMeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
 from tests.data import TEST_DIR
 
-
 list_param = [
     {
         "path": "data/mesh/mesh_test_quad_consecutive.unv",

@@ -3,8 +3,8 @@ from __future__ import annotations
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import AnglePolarArcError, NbPointPolarArcError
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surface import Surface

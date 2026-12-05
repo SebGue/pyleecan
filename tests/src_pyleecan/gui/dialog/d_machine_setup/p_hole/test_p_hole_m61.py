@@ -1,11 +1,15 @@
 import sys
+
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
+
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.p_hole_m61 import (
+    PHoleM61,
+)
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.machine.lam_hole import LamHole
 from pyleecan.material.material import Material
 from pyleecan.slot.hole_m61 import HoleM61
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.p_hole_m61 import PHoleM61
 
 
 class TestPHoleM61(object):

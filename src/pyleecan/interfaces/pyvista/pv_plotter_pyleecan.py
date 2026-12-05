@@ -3,6 +3,7 @@
 from typing import Any, Dict, Tuple
 
 import numpy as np
+
 from pyleecan._core.optional_module import missing_module
 
 try:

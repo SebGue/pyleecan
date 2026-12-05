@@ -1,8 +1,8 @@
 """Every page of a hole edits a draft (``HolePage``)."""
 
 from os.path import join
-
 from unittest import mock
+
 import pytest
 
 from pyleecan import load_machine

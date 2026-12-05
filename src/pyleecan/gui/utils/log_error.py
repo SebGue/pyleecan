@@ -4,6 +4,7 @@ import traceback
 from logging import getLogger
 
 from PySide6.QtWidgets import QMessageBox, QWidget
+
 from pyleecan._core.config.loggers import GUI_LOG_NAME
 
 

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
 import pytest
+from numpy import angle
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m14 import SlotM14
-from numpy import angle
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_m14 import SlotM14
 
 Mag14_test = list()
 # Internal Slot inset

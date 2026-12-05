@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from pydantic import Field
-
 import numpy as np
+from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.force.force import Force

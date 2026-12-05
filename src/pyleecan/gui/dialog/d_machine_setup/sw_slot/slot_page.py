@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
 from math import isfinite
+from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.errors import SlotCheckError
 from pyleecan._core.incomplete import incomplete_object, set_empty

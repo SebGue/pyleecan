@@ -1,9 +1,9 @@
-import pytest
-from pyleecan._core.io.load import library_path, load
-
 from os.path import join
-from pyleecan.scidatatool.plot.figure import init_fig
 
+import pytest
+
+from pyleecan._core.io.load import library_path, load
+from pyleecan.scidatatool.plot.figure import init_fig
 
 mach_test = list()
 mach_test.append(

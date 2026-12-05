@@ -7,6 +7,7 @@ from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
+from pyleecan.machine.utils.labels import STATOR_LAB
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_vector import SolutionVector
@@ -18,7 +19,6 @@ from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.utils.derivation_integration import integrate
 from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.simulation.slice_model import SliceModel
-from pyleecan.machine.utils.labels import STATOR_LAB
 
 if TYPE_CHECKING:
     from pyleecan.mesh.solution import Solution

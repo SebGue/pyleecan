@@ -1,4 +1,5 @@
 import pytest
+
 from pyleecan import load_machine
 from pyleecan.slot.slot_ud2 import SlotUD2
 

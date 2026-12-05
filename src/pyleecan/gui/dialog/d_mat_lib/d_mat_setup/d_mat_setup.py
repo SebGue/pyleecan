@@ -1,27 +1,25 @@
-from typing import Any, cast
-from pyleecan._core.logger_context import get_logger
 from logging import getLogger
 from os.path import dirname, isfile, join
+from typing import Any, cast
 
 import matplotlib.pyplot as plt
 from numpy import array, array_equal, transpose
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan.gui.utils.log_error import log_error
-
-from pyleecan.import_data.import_matrix import ImportMatrix
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
-from pyleecan.material.material import Material
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.logger_context import get_logger
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.ui_d_mat_setup import Ui_DMatSetup
 from pyleecan.gui.utils.draft import DirectDraft
 from pyleecan.gui.utils.float_field import FloatField
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.utils.spin_info import set_help
-from pyleecan._core.config.loggers import GUI_LOG_NAME
-
+from pyleecan.import_data.import_matrix import ImportMatrix
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.material.material import Material
 
 FIELDS = (
     # widget, part of the material, field, unit of the widget, fields with the same value

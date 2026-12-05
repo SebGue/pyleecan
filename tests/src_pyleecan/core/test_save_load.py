@@ -1,38 +1,42 @@
 # -*- coding: utf-8 -*-
 
-from os import remove, listdir
-from os.path import isfile, join, isdir
+import logging
+from os import listdir, remove
+from os.path import isdir, isfile, join
 
 import pytest
 from numpy import array, pi
+
 from pyleecan import load_machine
-from pyleecan.gui.utils.draft import empty_all
 from pyleecan._core.equality import differences
-from pyleecan._core.errors import InitUnKnowClassError
+from pyleecan._core.errors import (
+    InitUnKnowClassError,
+    LoadMissingFileError,
+    LoadWrongDictClassError,
+    LoadWrongTypeError,
+)
+from pyleecan._core.io.load import load, load_list
+from pyleecan.gui.utils.draft import empty_all
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.output.xoutput import XOutput
-from pyleecan.simulation.data_keeper import DataKeeper
-from pyleecan.output.output import Output
-from pyleecan.post.post_function import PostFunction
 from pyleecan.machine.shaft import Shaft
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.slot.slot_m11 import SlotM11
-from pyleecan.slot.slot_w10 import SlotW10
-from pyleecan.slot.slot_ud import SlotUD
-from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.machine.winding import Winding
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.output import Output
+from pyleecan.output.xoutput import XOutput
+from pyleecan.post.post_function import PostFunction
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan._core.io.load import load, load_list
-from pyleecan._core.errors import LoadWrongDictClassError, LoadWrongTypeError
-from pyleecan._core.errors import LoadMissingFileError
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.slot.slot_ud import SlotUD
+from pyleecan.slot.slot_w10 import SlotW10
 from tests.data import TEST_DATA_DIR
-import logging
 
 logger = logging.getLogger("logtest")
 """Logger of the tests"""

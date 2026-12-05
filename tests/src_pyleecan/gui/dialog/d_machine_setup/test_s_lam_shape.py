@@ -7,14 +7,14 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.slot.slot_w14 import SlotW14
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.material.material import Material
+from pyleecan.slot.slot_w14 import SlotW14
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 
 
 class TestSLamShape(object):

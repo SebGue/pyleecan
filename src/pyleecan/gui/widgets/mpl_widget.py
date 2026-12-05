@@ -1,9 +1,8 @@
+from matplotlib.backends.backend_qtagg import NavigationToolbar2QT
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
-
-from matplotlib.backends.backend_qtagg import NavigationToolbar2QT
 
 """
 class NavigationToolbar(NavigationToolbar2QT):

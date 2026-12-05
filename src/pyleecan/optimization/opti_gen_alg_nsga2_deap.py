@@ -12,10 +12,11 @@ from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import plt
-from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.config.loggers import get_log_file
+from pyleecan._core.errors import OptimizationAttributeError
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.optional_module import OptionalModule
 from pyleecan.optimization.opti_design_var_interval import (
     OptiDesignVarInterval,
 )
@@ -24,11 +25,10 @@ from pyleecan.optimization.opti_gen_alg import OptiGenAlg
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.output import Output
 from pyleecan.output.xoutput import XOutput
+from pyleecan.scidatatool.plot.figure import show_fig
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.var_simu import VarSimu
-from pyleecan._core.optional_module import OptionalModule
-from pyleecan.scidatatool.plot.figure import show_fig
 
 base = OptionalModule("deap.base", "optimization")
 """deap.base, imported when it is used (extra optimization)"""
@@ -38,9 +38,8 @@ tools = OptionalModule("deap.tools", "optimization")
 """deap.tools, imported when it is used (extra optimization)"""
 
 if TYPE_CHECKING:
-    from matplotlib.figure import Figure
-
     from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 
 class OptiGenAlgNsga2Deap(OptiGenAlg):

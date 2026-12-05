@@ -1,16 +1,16 @@
+from os.path import isfile
 from typing import cast
 
-from numpy import ndarray, zeros, savetxt
-from PySide6.QtWidgets import QDialog, QFileDialog
-from pyleecan._core.lazy_modules import pd
-from pyleecan.gui.widgets.float_edit import FloatEdit
-from pyleecan.gui.widgets.w_table_data.ui_d_table_data import Ui_DTableData
-from os.path import isfile
-from PySide6.QtWidgets import QMessageBox
-from pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel import WImportExcel
 import matplotlib.pyplot as plt
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from numpy import ndarray, savetxt, zeros
 from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QDialog, QFileDialog, QMessageBox
+
+from pyleecan._core.lazy_modules import pd
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.widgets.float_edit import FloatEdit
+from pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel import WImportExcel
+from pyleecan.gui.widgets.w_table_data.ui_d_table_data import Ui_DTableData
 
 
 class DTableData(Ui_DTableData, QDialog):

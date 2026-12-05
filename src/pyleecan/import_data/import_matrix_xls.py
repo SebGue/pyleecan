@@ -6,11 +6,11 @@ from typing import Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import XlsFileError
+from pyleecan._core.functions import resolve_wildcard_path
 from pyleecan._core.lazy_modules import pd
 from pyleecan._core.optional_module import check_module
-from pyleecan._core.errors import XlsFileError
 from pyleecan.import_data.import_matrix import ImportMatrix
-from pyleecan._core.functions import resolve_wildcard_path
 
 
 class ImportMatrixXls(ImportMatrix):

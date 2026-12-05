@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.lazy_modules import sympy
-
 from pyleecan.interfaces.motorcad.rule import Rule
 
 if TYPE_CHECKING:

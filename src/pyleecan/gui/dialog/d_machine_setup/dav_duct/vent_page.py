@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pyleecan.gui.utils.draft import missing_fields, missing_message
-from pyleecan.gui.widgets.draft_page import DraftPage
 from pyleecan.gui.utils.spin_info import set_spin_info
+from pyleecan.gui.widgets.draft_page import DraftPage
 
 
 class VentPage(DraftPage):

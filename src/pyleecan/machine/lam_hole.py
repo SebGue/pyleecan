@@ -8,8 +8,8 @@ from pydantic import Field
 from pyleecan._core.lazy_modules import plt
 from pyleecan.machine.lam_h import LamH
 from pyleecan.machine.lamination import Lamination
-from pyleecan.slot.hole import Hole
 from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
+from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

@@ -4,10 +4,10 @@ import matplotlib.pyplot as plt
 import pytest
 from numpy import exp, pi, zeros
 
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.slot.slot_w10 import SlotW10
-from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.definitions import config_dict
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.slot.slot_w10 import SlotW10
 
 
 @pytest.fixture(scope="module")

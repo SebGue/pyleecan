@@ -3,9 +3,8 @@
 import pytest
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m16 import SlotM16
 from pyleecan.slot.slot import Slot
-
+from pyleecan.slot.slot_m16 import SlotM16
 
 Mag16_test = list()
 # Internal Slot inset magnet with same top and bottom radius

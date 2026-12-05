@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
+import pytest
 from numpy import pi
 
 from pyleecan.machine.frame import Frame
@@ -13,7 +13,6 @@ from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.magnet import Magnet
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m51 import HoleM51
-
 
 """pytest for Lamination with Hole 51 plot"""
 

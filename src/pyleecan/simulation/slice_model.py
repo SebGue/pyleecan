@@ -4,13 +4,13 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import scipy_stats
 from pyleecan._core.errors import InputError
+from pyleecan._core.lazy_modules import scipy_stats
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
+from pyleecan.definitions import dict_2D
 from pyleecan.scidatatool.data_pattern import DataPattern
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
-from pyleecan.definitions import dict_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

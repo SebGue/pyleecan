@@ -1,17 +1,16 @@
 # -*- coding: utf-8 -*-
+from multiprocessing import cpu_count
+from os.path import join
+
 import pytest
 
-from os.path import join
-from multiprocessing import cpu_count
-
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
 from pyleecan.force.force_mt import ForceMT
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
-
-from pyleecan.definitions import dict_2D
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 DELTA = 1e-6
 

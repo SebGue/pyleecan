@@ -8,8 +8,8 @@ def cross2d(a, b):
     return a[0] * b[1] - a[1] * b[0]
 
 
-from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.force.force_tensor import ForceTensor
+from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 

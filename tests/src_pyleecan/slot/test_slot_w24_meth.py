@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 import pytest
+from numpy import exp, pi
 
-from pyleecan.slot.slot_w24 import SlotW24
-from numpy import pi, exp
+from pyleecan._core.errors import S24_HWCheckError
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import S24_HWCheckError
+from pyleecan.slot.slot_w24 import SlotW24
 
 # For AlmostEqual
 DELTA = 1e-4

@@ -4,13 +4,15 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
+from pyleecan.definitions import PACKAGE_NAME
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.ui_s_machine_type import (
+    Ui_SMachineType,
+)
+from pyleecan.gui.utils.draft import empty_all
+from pyleecan.gui.utils.spin_info import set_spin_info
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.machine.winding import Winding
-from pyleecan.definitions import PACKAGE_NAME
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.ui_s_machine_type import Ui_SMachineType
-from pyleecan.gui.utils.draft import empty_all
-from pyleecan.gui.utils.spin_info import set_spin_info
 
 
 class SMachineType(Ui_SMachineType, QWidget):

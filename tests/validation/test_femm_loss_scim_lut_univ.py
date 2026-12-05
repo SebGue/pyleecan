@@ -2,20 +2,20 @@ import numpy as np
 import pytest
 
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
 from pyleecan.electrical.eec_scim import EEC_SCIM
-from pyleecan.electrical.electrical import Electrical
 from pyleecan.electrical.elec_lut_slip import ElecLUTslip
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.electrical.electrical import Electrical
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_model_joule import LossModelJoule
 from pyleecan.loss.loss_model_proximity import LossModelProximity
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
-from pyleecan.output.lut_slip import LUTslip
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.lut_slip import LUTslip
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import dict_2D
 
 is_show_fig = True
 

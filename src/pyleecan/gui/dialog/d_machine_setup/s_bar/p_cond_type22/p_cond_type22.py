@@ -1,5 +1,7 @@
 from pyleecan.gui.dialog.d_machine_setup.s_bar.bar_page import BarPage
-from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.ui_p_cond_type22 import Ui_PCondType22
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.ui_p_cond_type22 import (
+    Ui_PCondType22,
+)
 from pyleecan.machine.cond_type22 import CondType22
 
 

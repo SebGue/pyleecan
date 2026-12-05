@@ -1,17 +1,16 @@
-from numpy import pi
 import pytest
-from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
+from numpy import pi
 
+from pyleecan import load_machine
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.simulation.simu1 import Simu1
 from pyleecan.mechanics.mechanics import Mechanics
 from pyleecan.mechanics.stress_elmer import StressElmer
-from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.output.output import Output
-
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.slot_m11 import SlotM11
 
 # get the machine
 machine_1 = load_machine("Toyota_Prius")

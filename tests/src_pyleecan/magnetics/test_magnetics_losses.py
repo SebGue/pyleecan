@@ -15,7 +15,7 @@ from pyleecan.loss import (
 )
 from pyleecan.magnetics import MagFEMM
 from pyleecan.mesh import MeshSolution
-from pyleecan.output import Output, OutLoss
+from pyleecan.output import OutLoss, Output
 from pyleecan.simulation import InputCurrent, OPdq, Simu1
 
 FELEC = 100.0

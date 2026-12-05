@@ -1,14 +1,12 @@
 # -*- coding: utf-8 -*-
 
 import pytest
+from numpy import pi
 
 from pyleecan.geometry.surf_line import SurfLine
-
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m51 import HoleM51
-
 from pyleecan.machine.magnet import Magnet
-from numpy import pi
+from pyleecan.slot.hole_m51 import HoleM51
 
 # For AlmostEqual
 DELTA = 1e-4

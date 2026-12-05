@@ -1,15 +1,14 @@
 # -*- coding: utf-8 -*-
 
-import pytest
 from os.path import join
 
+import pytest
 from numpy import array_equal
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot import Slot
-
 from tests.data import TEST_DATA_DIR
 from tests.data.windings import wind_mat
 

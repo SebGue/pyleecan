@@ -1,9 +1,9 @@
 """DXF dialogs: hole with magnets, name of the saved figure, no file."""
 
 from os.path import join
+from unittest import mock
 
 import matplotlib.pyplot as plt
-from unittest import mock
 import numpy as np
 import pytest
 from PySide6 import QtWidgets

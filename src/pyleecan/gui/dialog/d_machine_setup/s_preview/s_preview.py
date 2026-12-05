@@ -1,8 +1,8 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.dialog.d_machine_setup.s_preview.ui_s_preview import Ui_SPreview
+from pyleecan.gui.utils.log_error import log_error
 
 
 class SPreview(Ui_SPreview, QWidget):

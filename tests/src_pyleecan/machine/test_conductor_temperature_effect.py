@@ -6,7 +6,6 @@ from numpy.testing import assert_almost_equal
 from pyleecan import load_machine
 
 
-
 def test_temperature_effect_magnet():
     """Validation of temperature effects on magnet properties."""
 

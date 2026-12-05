@@ -1,25 +1,24 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
 from logging import getLogger
 from os import listdir
 from os.path import basename, dirname, isdir, join
+from typing import TYPE_CHECKING, Any
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
-from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
-from pyleecan.machine.machine import Machine
-from pyleecan.definitions import DATA_DIR, config_dict
-from pyleecan.gui.utils.log_error import log_error
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.config.user_files import is_library_file
 from pyleecan._core.io.load import load, load_machine_materials
+from pyleecan.definitions import DATA_DIR, config_dict
 from pyleecan.gui.dialog.d_machine_setup import mach_index, mach_list
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.ui_d_machine_setup import Ui_DMachineSetup
-from pyleecan._core.config.loggers import GUI_LOG_NAME
-from pyleecan._core.config.user_files import is_library_file
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
+from pyleecan.machine.machine import Machine
 
 # Flag for set the enable property of w_nav (List_Widget)
 DISABLE_ITEM = Qt.ItemFlag.NoItemFlags

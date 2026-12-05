@@ -1,19 +1,20 @@
-from typing import Any
-
 from os.path import join
+from typing import Any
 
 from PySide6.QtWidgets import QFileDialog, QTableWidgetItem, QWidget
 
+from pyleecan.definitions import config_dict
+from pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.ui_w_machine_table import (
+    Ui_WMachineTable,
+)
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.magnetics.mag_elmer import MagElmer
+from pyleecan.output.output import Output
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.op_slip import OPslip
-from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import config_dict
-from pyleecan.gui.utils.log_error import log_error
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.ui_w_machine_table import Ui_WMachineTable
-from pyleecan.magnetics.mag_elmer import MagElmer
 
 try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan

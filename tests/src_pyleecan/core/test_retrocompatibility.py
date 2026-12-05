@@ -5,10 +5,16 @@ from os.path import join
 
 import pytest
 from numpy import array_equal
-from pyleecan._core.equality import differences
+
 from pyleecan import library_path
+from pyleecan._core.equality import differences
 from pyleecan._core.io.load import load
-from pyleecan._core.io.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
+from pyleecan._core.io.retrocompatibility import (
+    convert_init_dict,
+    convert_Wmag_Hmag,
+    is_before_version,
+    is_Wmag_Hmag,
+)
 from tests.data import TEST_DATA_DIR
 
 

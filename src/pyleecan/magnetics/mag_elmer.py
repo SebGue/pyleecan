@@ -7,24 +7,14 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import meshio
 from pyleecan import __version__
 from pyleecan._core.errors import FieldMissingError, NotImplementedYetError
+from pyleecan._core.lazy_modules import meshio
 from pyleecan._core.logger_context import get_logger
+from pyleecan.interfaces.elmer.utils.find_binary import find_binary
+from pyleecan.machine.dxf_import import DXFImport
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.magnetics.magnetics import Magnetics
-from pyleecan.mesh.mesh_solution import MeshSolution
-from pyleecan.mesh.mesh_vtk import MeshVTK
-from pyleecan.mesh.solution_data import SolutionData
-from pyleecan.mesh.solution_vector import SolutionVector
-from pyleecan.output.out_mag_elmer import OutMagElmer
-from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.scidatatool.norm_ref import NormRef
-from pyleecan.scidatatool.vector_field import VectorField
-from pyleecan.machine.dxf_import import DXFImport
-from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,
@@ -62,6 +52,16 @@ from pyleecan.machine.utils.labels import (
     get_obj_from_label,
     short_label,
 )
+from pyleecan.magnetics.magnetics import Magnetics
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.mesh_vtk import MeshVTK
+from pyleecan.mesh.solution_data import SolutionData
+from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.output.out_mag_elmer import OutMagElmer
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.norm_ref import NormRef
+from pyleecan.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output

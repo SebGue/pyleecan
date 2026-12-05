@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
-import pytest
 from os.path import join
 
-from numpy import linspace
 import matplotlib.pyplot as plt
+import pytest
+from numpy import linspace
 
 from pyleecan.import_data.import_gen_tooth_saw import ImportGenToothSaw
 

@@ -6,10 +6,10 @@ import pytest
 from pydantic import Field
 
 from pyleecan import load_machine
-from pyleecan.slot import Slot, SlotW11
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.errors import CheckMinError
 from pyleecan._core.io.load import load
+from pyleecan.slot import Slot, SlotW11
 
 
 class SlotMine(Slot):

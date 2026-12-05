@@ -3,10 +3,10 @@
 import pytest
 from numpy import pi
 
-from pyleecan.machine.lamination import Lamination
-from pyleecan.slot.ventilation_trap import VentilationTrap
 from pyleecan._core.errors import TrapezeBuildGeometryError
+from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.hole import Hole
+from pyleecan.slot.ventilation_trap import VentilationTrap
 
 """unittest for VentilationTrap"""
 

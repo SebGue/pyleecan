@@ -1,14 +1,13 @@
-from pyleecan._core.incomplete import incomplete_object
 import pytest
 
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
-
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.slot.slot_w11 import SlotW11
 
 
 class TestComplexRulePolePairNumber(object):

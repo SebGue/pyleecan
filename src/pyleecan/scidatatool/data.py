@@ -7,9 +7,9 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import imageio, plt
 from pyleecan._core.check import check_var
 from pyleecan._core.class_lookup import import_class
+from pyleecan._core.lazy_modules import imageio, plt
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.normalization import Normalization
 

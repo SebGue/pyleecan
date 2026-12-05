@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_nd import DataND

@@ -2,10 +2,9 @@
 
 import pytest
 
-from pyleecan.slot.hole import Hole
 from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole import Hole
 from pyleecan.slot.hole_m63 import HoleM63
-
 
 # For AlmostEqual
 DELTA = 1e-4

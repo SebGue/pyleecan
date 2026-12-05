@@ -6,8 +6,12 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QWidget
 
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import PCondType11
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import PCondType12
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import (
+    PCondType11,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import (
+    PCondType12,
+)
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.ui_s_wind_cond import Ui_SWindCond
 
 # For the Conductor combobox

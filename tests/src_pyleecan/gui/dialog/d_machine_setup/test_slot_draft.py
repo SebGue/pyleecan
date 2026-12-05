@@ -1,8 +1,8 @@
 """Draft of the slot in the machine setup: steps, save, slot type, Zs."""
 
 from os.path import join
-
 from unittest import mock
+
 import pytest
 
 from pyleecan._core.io.load import load, load_matlib

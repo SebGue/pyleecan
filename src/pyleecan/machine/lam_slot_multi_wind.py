@@ -5,20 +5,20 @@ from typing import TYPE_CHECKING, ClassVar, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
+from pyleecan._core.lazy_modules import mpl_patches, plt
+from pyleecan._core.logger_context import get_logger
+from pyleecan.geometry.surface import Surface
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_multi import LamSlotMulti
 from pyleecan.machine.machine import Machine
-from pyleecan.geometry.surface import Surface
 from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB, decode_label
 from pyleecan.machine.utils.phase_legend import phase_legend
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
-from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

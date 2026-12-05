@@ -3,9 +3,8 @@ import pytest
 from numpy import arcsin, pi
 
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot_w10 import SlotW10
-
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w10 import SlotW10
 
 # For AlmostEqual
 DELTA = 1e-6

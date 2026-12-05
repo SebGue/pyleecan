@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 import pytest
-
 from numpy import arcsin, exp
-from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot_w12 import SlotW12
-from pyleecan.geometry.segment import Segment
-from pyleecan.geometry.arc3 import Arc3
-from pyleecan.slot.slot import Slot
+
 from pyleecan._core.errors import S12_R20CheckError
+from pyleecan.geometry.arc3 import Arc3
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w12 import SlotW12
 
 # For AlmostEqual
 DELTA = 1e-4

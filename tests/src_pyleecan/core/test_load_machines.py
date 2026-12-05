@@ -8,10 +8,11 @@ import pytest
 
 from pyleecan import load_machine
 from pyleecan._core.equality import values_equal
-from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan._core.io.load import library_files
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import MAIN_DIR
 from tests.conventions.modules import package_modules
+
 
 def module_names():
     for path in package_modules():

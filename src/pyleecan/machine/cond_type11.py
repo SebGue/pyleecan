@@ -7,7 +7,6 @@ from pydantic import Field
 from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.conductor import Conductor
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -17,7 +16,12 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

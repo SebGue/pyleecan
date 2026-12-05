@@ -2,10 +2,10 @@
 
 import pytest
 
-from pyleecan.machine.lamination import Lamination
-from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan._core.errors import CircleBuildGeometryError
+from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.hole import Hole
+from pyleecan.slot.ventilation_circ import VentilationCirc
 
 """unittest for VentilationCirc"""
 

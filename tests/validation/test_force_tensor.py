@@ -5,15 +5,15 @@ import numpy as np
 import pytest
 
 from pyleecan import load_machine
+from pyleecan.force.force_tensor import ForceTensor
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.force.force_tensor import ForceTensor
+from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.mesh.solution_vector import SolutionVector
-from pyleecan.scidatatool.vector_field import VectorField
 from tests.data import TEST_DATA_DIR
 
 DELTA = 1e-6

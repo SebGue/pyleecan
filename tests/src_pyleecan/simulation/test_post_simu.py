@@ -1,10 +1,9 @@
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-
 from pyleecan.post.post_function import PostFunction
 from pyleecan.post.post_method import PostMethod
-from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 class ExamplePostMethod(PostMethod):

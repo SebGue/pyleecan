@@ -6,8 +6,8 @@ from importlib import import_module
 
 import pytest
 
-from pyleecan._core.class_lookup import class_module_name
 from pyleecan._core.class_info import ClassInfo
+from pyleecan._core.class_lookup import class_module_name
 
 CLASS_DICT = ClassInfo().get_dict()
 PACKAGES = ("pyleecan",)

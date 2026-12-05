@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import QDialog
 
-from pyleecan.gui.widgets.gui_option.ui_gui_option import Ui_GUIOption
-from pyleecan.gui import gui_option
 from pyleecan._core.config.config import save_config_dict
 from pyleecan.definitions import config_dict
+from pyleecan.gui import gui_option
+from pyleecan.gui.widgets.gui_option.ui_gui_option import Ui_GUIOption
 
 
 class WGuiOption(Ui_GUIOption, QDialog):

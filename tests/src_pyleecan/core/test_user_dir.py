@@ -11,8 +11,6 @@ import pytest
 
 import pyleecan.definitions as definitions
 from pyleecan._core.config import paths
-from pyleecan._core.io.load import LIB_KEY, library_path, load_matlib
-from pyleecan.material import Material
 from pyleecan._core.config.config import get_config_dict, save_config_dict
 from pyleecan._core.config.user_files import (
     _digest,
@@ -21,6 +19,8 @@ from pyleecan._core.config.user_files import (
     init_user_dir,
     is_library_file,
 )
+from pyleecan._core.io.load import LIB_KEY, library_path, load_matlib
+from pyleecan.material import Material
 
 LIBRARY = Path(definitions.DATA_DIR)
 

@@ -1,23 +1,26 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
 from logging import getLogger
+from typing import TYPE_CHECKING, Any
 
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan.machine.bore import Bore
-from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import (
+    PBoreFlower,
+)
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import (
+    PBoreSinePole,
+)
+from pyleecan.gui.dialog.d_machine_setup.d_bore.ui_d_bore import Ui_DBore
 from pyleecan.gui.utils.draft import empty_object
-from pyleecan.gui.utils.spin_info import set_help
 from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import PBoreFlower
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import PBoreSinePole
-from pyleecan.gui.dialog.d_machine_setup.d_bore.ui_d_bore import Ui_DBore
-from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan.gui.utils.spin_info import set_help
+from pyleecan.machine.bore import Bore
+from pyleecan.machine.bore_flower import BoreFlower
 
 # List to convert index of combobox to bore type
 WIDGET_LIST = [

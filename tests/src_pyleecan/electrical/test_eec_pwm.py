@@ -7,10 +7,10 @@ from pyleecan import load_machine
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 is_show_fig = False
 

@@ -1,4 +1,6 @@
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.ui_p_vent_trap import Ui_PVentTrap
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.ui_p_vent_trap import (
+    Ui_PVentTrap,
+)
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.vent_page import VentPage
 from pyleecan.slot.ventilation_trap import VentilationTrap
 

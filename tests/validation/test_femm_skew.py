@@ -1,19 +1,15 @@
 from os.path import join
 
 import pytest
-
 from numpy import lcm, pi
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.machine.skew import Skew
-from pyleecan.simulation.simu1 import Simu1
-
 from pyleecan.definitions import dict_2D
-
-
+from pyleecan.machine.skew import Skew
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 is_show_fig = False
 

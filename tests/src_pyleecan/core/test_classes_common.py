@@ -6,15 +6,15 @@ from pathlib import Path
 import pytest
 
 from pyleecan._core import class_lookup
+from pyleecan._core import class_lookup as _import
 from pyleecan._core.base import PyleecanBase, is_pyleecan_class
+from pyleecan._core.class_info import PYLEECAN_BASES, ClassInfo
 from pyleecan._core.class_lookup import (
     ClassLookup,
     class_module_name,
     find_module_paths,
 )
 from pyleecan._core.errors import CheckTypeError, InitUnKnowClassError
-from pyleecan._core import class_lookup as _import
-from pyleecan._core.class_info import PYLEECAN_BASES, ClassInfo
 
 CLASS_DIR = Path(import_module(_import.LOOKUP.package).__file__).parent
 COMMON_DIR = Path(class_lookup.__file__).parent

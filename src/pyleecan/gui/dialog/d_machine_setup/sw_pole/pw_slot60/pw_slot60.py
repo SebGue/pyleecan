@@ -1,5 +1,7 @@
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pole_page import PolePage
-from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.ui_pw_slot60 import Ui_PWSlot60
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.ui_pw_slot60 import (
+    Ui_PWSlot60,
+)
 from pyleecan.slot.slot_w60 import SlotW60
 
 

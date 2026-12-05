@@ -1,16 +1,19 @@
 from typing import Any
 
 from matplotlib import colormaps
-
 from numpy import sqrt
+from PySide6.QtWidgets import (
+    QAbstractSpinBox,
+    QHBoxLayout,
+    QLabel,
+    QSpinBox,
+    QVBoxLayout,
+    QWidget,
+)
 
-from PySide6.QtWidgets import QAbstractSpinBox, QSpinBox, QWidget, QLabel
-from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
-
-from pyleecan.gui.widgets.mpl_widget import MPLWidget
 from pyleecan.gui.widgets.checkable_combo_box import CheckableComboBox
 from pyleecan.gui.widgets.float_edit import FloatEdit
-
+from pyleecan.gui.widgets.mpl_widget import MPLWidget
 
 ALL_GROUPS = "all"
 """Name of the choice of every group of the mesh"""

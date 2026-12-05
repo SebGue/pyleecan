@@ -1,20 +1,18 @@
 # -*- coding: utf-8 -*-
 
 import pytest
+from numpy import angle, pi
 
-from pyleecan._core.incomplete import incomplete_allowed
-from pyleecan.geometry.surf_line import SurfLine
-
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m52r import HoleM52R
-from pyleecan.machine.magnet import Magnet
 from pyleecan._core.errors import (
     S52R_NoneError,
     S52R_R0CheckError,
     S52R_widthCheckError,
 )
-
-from numpy import pi, angle
+from pyleecan._core.incomplete import incomplete_allowed
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.magnet import Magnet
+from pyleecan.slot.hole_m52r import HoleM52R
 
 # For AlmostEqual
 DELTA = 1e-6

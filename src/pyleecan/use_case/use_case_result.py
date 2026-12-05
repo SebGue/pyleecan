@@ -5,10 +5,10 @@ from typing import Any, Literal
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.output.output import Output
 from pyleecan.use_case.reference import Reference, relative_error
 from pyleecan.use_case.utils.paths import get_path
-from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class UseCaseResult(PyleecanModel):

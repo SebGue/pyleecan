@@ -1,19 +1,18 @@
 # -*- coding: utf-8 -*-
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
+import pytest
 from numpy import pi
 
 from pyleecan import load_machine
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
-from pyleecan.machine.shaft import Shaft
-from pyleecan.slot.slot_m10 import SlotM10
-from pyleecan.machine.winding_ud import WindingUD
-from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.machine.notch_even_dist import NotchEvenDist
-
+from pyleecan.machine.shaft import Shaft
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_w10 import SlotW10
 from tests.data.windings import wind_mat
 
 

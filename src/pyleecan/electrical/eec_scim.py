@@ -4,13 +4,13 @@ from typing import TYPE_CHECKING, cast
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import Complex, NDArray
 from pyleecan.electrical.eec import EEC
-from pyleecan.scidatatool.utils.dqh_transformation import n2abc
 from pyleecan.machine.utils.labels import ROTOR_LAB, STATOR_LAB
+from pyleecan.scidatatool.utils.dqh_transformation import n2abc
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine

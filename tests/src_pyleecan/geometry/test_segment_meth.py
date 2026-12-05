@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
-from pyleecan.geometry.segment import Segment
-
-from pyleecan._core.errors import PointSegmentError, NbPointSegmentDError, AngleRotationSegmentError, PointTranslateSegmentError
-from numpy import pi, array, exp, sqrt
 import pytest
+from numpy import array, exp, pi, sqrt
 
+from pyleecan._core.errors import (
+    AngleRotationSegmentError,
+    NbPointSegmentDError,
+    PointSegmentError,
+    PointTranslateSegmentError,
+)
+from pyleecan.geometry.segment import Segment
 
 # For AlmostEqual
 DELTA = 1e-6

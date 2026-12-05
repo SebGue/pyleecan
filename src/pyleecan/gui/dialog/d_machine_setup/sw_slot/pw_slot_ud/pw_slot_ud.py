@@ -3,15 +3,17 @@ from typing import Any
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
+from pyleecan._core.errors import SlotCheckError
+from pyleecan._core.io.load import load
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.ui_pw_slot_ud import (
+    Ui_PWSlotUD,
+)
+from pyleecan.gui.dxf.dxf_slot import DXF_Slot
+from pyleecan.gui.utils.log_error import log_error
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan.gui.utils.log_error import log_error
-from pyleecan._core.io.load import load
-from pyleecan.gui import gui_option
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.ui_pw_slot_ud import Ui_PWSlotUD
-from pyleecan.gui.dxf.dxf_slot import DXF_Slot
-from pyleecan._core.errors import SlotCheckError
 
 
 class PWSlotUD(Ui_PWSlotUD, QWidget):

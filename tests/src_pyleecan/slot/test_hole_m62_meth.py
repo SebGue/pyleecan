@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 
 import pytest
+from numpy import angle, pi
 
-from pyleecan.slot.hole import Hole
 from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole import Hole
 from pyleecan.slot.hole_m62 import HoleM62
-
-from numpy import pi, angle
 
 # For AlmostEqual
 DELTA = 1e-4

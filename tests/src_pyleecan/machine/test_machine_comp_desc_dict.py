@@ -2,9 +2,9 @@
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
 
 
 def test_desc_SCIM():

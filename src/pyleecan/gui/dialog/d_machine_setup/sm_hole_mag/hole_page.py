@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
-
 from functools import partial
 from math import isfinite
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from numpy import pi
 

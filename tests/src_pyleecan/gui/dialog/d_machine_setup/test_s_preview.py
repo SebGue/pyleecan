@@ -1,14 +1,15 @@
 import sys
-from os.path import join, isfile
+from os.path import isfile, join
 from unittest import mock
+
 import pytest
 from PySide6 import QtWidgets
 
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
-from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
-from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
-from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import library_path, load_matlib
+from pyleecan.definitions import DATA_DIR
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
+from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 
 matlib_path = join(DATA_DIR, "material")
 machine_path = join(DATA_DIR, "machine")

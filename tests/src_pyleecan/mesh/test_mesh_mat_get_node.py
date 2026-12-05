@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
+import numpy as np
+
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
-import numpy as np
 
 
 class Test_get_node_coordinate(object):

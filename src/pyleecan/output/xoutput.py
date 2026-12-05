@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_colors, plt
-from pyleecan._core.memory import size_of
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import PlotError, XOutputError
+from pyleecan._core.lazy_modules import mpl_colors, plt
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.memory import size_of
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.output import Output
 from pyleecan.scidatatool.plot.figure import init_fig, show_fig

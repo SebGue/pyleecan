@@ -18,13 +18,13 @@ from pyleecan.scidatatool.utils.dqh_transformation import (
 from pyleecan.scidatatool.utils.dqh_transformation import (
     n2dqh_freq as n2dqh_fct,
 )
+from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.scidatatool.utils.sum_convolution import (
     get_conv_amplitudes,
     get_conv_indices,
     get_sum_amplitudes,
     get_sum_indices,
 )
-from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from pyleecan.scidatatool.data_time import DataTime

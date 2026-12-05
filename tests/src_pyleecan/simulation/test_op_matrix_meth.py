@@ -1,6 +1,7 @@
 import pytest
 from numpy import array, mean, ones, pi
 from numpy.testing import assert_array_almost_equal
+
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.op_matrix import OPMatrix
 from pyleecan.simulation.simu1 import Simu1

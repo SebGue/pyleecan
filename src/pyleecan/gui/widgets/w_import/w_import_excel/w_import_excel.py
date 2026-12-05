@@ -1,15 +1,17 @@
+import re
 from os.path import isfile
 from typing import Any
 
 import numpy
-import re
-from pyleecan._core.lazy_modules import pd
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QMessageBox, QDialog
+from PySide6.QtWidgets import QDialog, QMessageBox
 
+from pyleecan._core.lazy_modules import pd
+from pyleecan.gui.widgets.w_import.w_import_excel.ui_w_import_excel import (
+    Ui_WImportExcel,
+)
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
-from pyleecan.gui.widgets.w_import.w_import_excel.ui_w_import_excel import Ui_WImportExcel
 
 pattern_validation_input = re.compile(r"[a-zA-Z]{1,}\d+:[a-zA-Z]{1,}\d+")
 """Pattern of a range of cells (A1:B2)"""

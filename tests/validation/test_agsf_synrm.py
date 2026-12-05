@@ -1,23 +1,19 @@
-from numpy import pi, zeros, linspace, cos
+import json
+from multiprocessing import cpu_count
 from os.path import join
 
 import pytest
-
-import json
-
-from multiprocessing import cpu_count
+from numpy import cos, linspace, pi, zeros
 
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.force.force_mt import ForceMT
-from pyleecan.magnetics.mag_femm import MagFEMM
-
 from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D, dict_3D
-
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.slow

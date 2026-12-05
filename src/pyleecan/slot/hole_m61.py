@@ -5,22 +5,21 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     ParentMissingError,
     S61_NoneError,
     S61_WCheckError,
 )
+from pyleecan._core.lazy_modules import plt
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.hole_mag import HoleMag
 from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.magnet import Magnet
 from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -34,6 +33,7 @@ from pyleecan.machine.utils.schematics import (
     plot_quote,
 )
 from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan.slot.hole_mag import HoleMag
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

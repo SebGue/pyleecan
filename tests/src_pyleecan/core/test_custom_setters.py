@@ -6,14 +6,14 @@ import pytest
 
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.errors import CheckTypeError
-from pyleecan._core.io.encoding import encode
-from pyleecan._core.io.load import load
+from pyleecan._core.field_values import holds_pyleecan_objects
 from pyleecan._core.functions import (
     SourceFunction,
     legacy_function_source,
     resolve_wildcard_path,
 )
-from pyleecan._core.field_values import holds_pyleecan_objects
+from pyleecan._core.io.encoding import encode
+from pyleecan._core.io.load import load
 
 
 def test_legacy_function_source():

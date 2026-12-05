@@ -8,8 +8,8 @@ from pydantic import Field
 from pyleecan._core.errors import SlotCheckError
 from pyleecan.geometry.surface import Surface
 from pyleecan.machine.magnet import Magnet
-from pyleecan.slot.hole_mag import HoleMag
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB, LAM_LAB
+from pyleecan.slot.hole_mag import HoleMag
 
 if TYPE_CHECKING:
     from pyleecan.machine.lamination import Lamination

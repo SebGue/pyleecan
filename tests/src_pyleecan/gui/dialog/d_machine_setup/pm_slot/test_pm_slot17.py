@@ -4,13 +4,12 @@ import sys
 
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m17 import SlotM17
+
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
-from pyleecan.material.material import Material
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-
-
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.material.material import Material
+from pyleecan.slot.slot_m17 import SlotM17
 
 
 class TestPMSlot17(object):

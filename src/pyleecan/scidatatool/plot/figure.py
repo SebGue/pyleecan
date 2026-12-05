@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.lazy_modules import mpl_patches, plt
 
-
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure

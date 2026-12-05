@@ -1,16 +1,16 @@
-from numpy import pi, array, linspace, zeros
 import pytest
+from numpy import array, linspace, pi, zeros
 
 from pyleecan import load_machine, load_material
 from pyleecan._core.equality import differences
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.post.post_plot import PostPlot
 from pyleecan.post.post_function import PostFunction
+from pyleecan.post.post_plot import PostPlot
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.femm

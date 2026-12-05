@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-from pyleecan._core.equality import differences
-from pyleecan.geometry.circle import Circle
-from pyleecan.geometry.arc3 import Arc3
-from pyleecan._core.errors import AngleRotationCircleError, PointTranslateCircleError
-from numpy import pi, sqrt, exp, linspace
 import pytest
+from numpy import exp, linspace, pi, sqrt
+
+from pyleecan._core.equality import differences
+from pyleecan._core.errors import AngleRotationCircleError, PointTranslateCircleError
+from pyleecan.geometry.arc3 import Arc3
+from pyleecan.geometry.circle import Circle
 
 # Dictionary to test comp_length
 comp_length_test = list()

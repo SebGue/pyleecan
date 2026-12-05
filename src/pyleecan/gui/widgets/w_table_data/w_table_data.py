@@ -1,6 +1,6 @@
 from numpy import zeros
-from PySide6.QtWidgets import QTableView, QDialog, QVBoxLayout
-from PySide6.QtCore import Qt, QAbstractTableModel, QModelIndex, Signal
+from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt, Signal
+from PySide6.QtWidgets import QDialog, QTableView, QVBoxLayout
 
 
 class WTableData(QTableView):

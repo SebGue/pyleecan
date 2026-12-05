@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 from pyleecan.material.model_bh import ModelBH
 
 

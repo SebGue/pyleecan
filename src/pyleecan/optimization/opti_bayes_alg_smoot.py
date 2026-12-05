@@ -6,9 +6,9 @@ from typing import TYPE_CHECKING, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
-from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.config.loggers import get_log_file
+from pyleecan._core.errors import OptimizationAttributeError
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_bayes_alg import OptiBayesAlg
 from pyleecan.optimization.opti_design_var_interval import (
@@ -21,8 +21,8 @@ from pyleecan.scidatatool.plot.figure import show_fig
 from pyleecan.simulation.data_keeper import DataKeeper
 
 if TYPE_CHECKING:
-    from matplotlib.figure import Figure
     from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 
 class OptiBayesAlgSmoot(OptiBayesAlg):

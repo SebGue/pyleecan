@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
+import numpy as np
 import pytest
+
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
-import numpy as np
 
 
 class Test_add_node(object):

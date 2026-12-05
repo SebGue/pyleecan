@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 
-import sys
 import os
-from os.path import join
-from os import makedirs
-import pytest
-from unittest import mock
+import sys
 from multiprocessing import cpu_count
+from os import makedirs
+from os.path import join
+from unittest import mock
+
+import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 

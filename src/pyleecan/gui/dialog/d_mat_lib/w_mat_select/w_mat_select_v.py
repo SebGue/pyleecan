@@ -10,8 +10,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY, DMatLib
+from pyleecan.gui.utils.log_error import log_error
 
 
 class WMatSelectV(QGroupBox):

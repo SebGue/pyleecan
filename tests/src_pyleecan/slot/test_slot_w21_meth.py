@@ -1,10 +1,10 @@
 import pytest
 from numpy import arcsin, pi
 
+from pyleecan._core.errors import S21_H1rCheckError
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
 from pyleecan.slot.slot_w21 import SlotW21
-from pyleecan._core.errors import S21_H1rCheckError
 
 # For AlmostEqual
 DELTA = 1e-4

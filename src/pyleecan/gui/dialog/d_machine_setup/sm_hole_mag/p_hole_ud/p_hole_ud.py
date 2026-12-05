@@ -3,14 +3,16 @@ from typing import Any
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.gui.utils.log_error import log_error
+from pyleecan._core.errors import SlotCheckError
 from pyleecan._core.io.load import load
 from pyleecan.gui import gui_option
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.ui_p_hole_ud import Ui_PHoleMUD
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.ui_p_hole_ud import (
+    Ui_PHoleMUD,
+)
 from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select import WMatSelect
 from pyleecan.gui.dxf.dxf_hole import DXF_Hole
-from pyleecan._core.errors import SlotCheckError
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.slot.hole_ud import HoleUD
 
 
 class PHoleMUD(Ui_PHoleMUD, QWidget):

@@ -1,12 +1,11 @@
-from PySide6.QtWidgets import QFileDialog, QMessageBox, QMenu, QInputDialog
-
-from pyleecan._core.class_lookup import import_class
-from pyleecan._core.io.load import load
-
-from pyleecan.gui.widgets.class_tree_widget import ClassTreeWidget
 from logging import getLogger
 
+from PySide6.QtWidgets import QFileDialog, QInputDialog, QMenu, QMessageBox
+
+from pyleecan._core.class_lookup import import_class
 from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.io.load import load
+from pyleecan.gui.widgets.class_tree_widget import ClassTreeWidget
 
 FILE_TYPES = "Json (*.json)"
 """Filter of the file dialogs (JSON files of pyleecan)"""

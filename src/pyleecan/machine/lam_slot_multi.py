@@ -5,15 +5,19 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import LamSlotMultiAlphaError
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 from pyleecan.slot.slot import Slot
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
-from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

@@ -1,11 +1,16 @@
 # -*- coding: utf-8 -*-
 
-from pyleecan.geometry.arc2 import Arc2
-
-from pyleecan._core.errors import PointArc2Error, AngleArc2Error, NbPointArc2DError, AngleRotationArc2Error, PointTranslateArc2Error
-from numpy import pi, array, sqrt, exp, angle
 import pytest
+from numpy import angle, array, exp, pi, sqrt
 
+from pyleecan._core.errors import (
+    AngleArc2Error,
+    AngleRotationArc2Error,
+    NbPointArc2DError,
+    PointArc2Error,
+    PointTranslateArc2Error,
+)
+from pyleecan.geometry.arc2 import Arc2
 
 # For AlmostEqual
 DELTA = 1e-6

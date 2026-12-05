@@ -7,9 +7,7 @@ from numpy import pi
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w16 import SlotW16
-
 from tests.data.windings import wind_mat, wind_mat2
-
 
 """pytest for Lamination with winding plot"""
 

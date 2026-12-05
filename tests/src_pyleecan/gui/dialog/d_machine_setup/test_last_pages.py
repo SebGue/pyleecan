@@ -1,8 +1,8 @@
 """The pages of the lamination, simulation and materials check the values."""
 
 from os.path import join
-
 from unittest import mock
+
 import pytest
 
 from pyleecan import load_machine

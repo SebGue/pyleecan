@@ -1,14 +1,14 @@
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
+from pyleecan.gui.dialog.d_machine_setup.s_winding.ui_s_winding import Ui_SWinding
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
-from pyleecan.gui.utils.log_error import log_error
-from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.s_winding.ui_s_winding import Ui_SWinding
-from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 
 IDX_SINGLE_LAYER = 0
 """Index of the single layer winding in the combobox of the layers"""

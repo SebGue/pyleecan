@@ -6,11 +6,14 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
-from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
 from pyleecan._core.errors import AxisError
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.data_nd import DataND
+from pyleecan.scidatatool.plot import REV_COMP_DICT
+from pyleecan.scidatatool.plot.figure import add_patch, copy_fig, init_fig
+from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.scidatatool.utils.conversions import (
     cart2pol,
     pol2cart,
@@ -18,9 +21,6 @@ from pyleecan.scidatatool.utils.conversions import (
     rphiz_to_xyz_field,
     xyz_to_rphiz,
 )
-from pyleecan.scidatatool.plot import REV_COMP_DICT
-from pyleecan.scidatatool.plot.figure import add_patch, copy_fig, init_fig
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

@@ -5,12 +5,12 @@ from pyleecan.machine.cond_type21 import CondType21
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage_mag import LamSquirrelCageMag
 from pyleecan.machine.machine_lspm import MachineLSPM
-from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.machine.shaft import Shaft
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w21 import SlotW21
-from pyleecan.machine.shaft import Shaft
 
 
 def test_plot_LSPM(tmp_path):

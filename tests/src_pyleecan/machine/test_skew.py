@@ -1,14 +1,10 @@
 from os.path import join
 
-
 from numpy import pi
-from numpy.testing import assert_array_almost_equal, assert_almost_equal
+from numpy.testing import assert_almost_equal, assert_array_almost_equal
 
 from pyleecan import load_machine
 from pyleecan.machine.skew import Skew
-
-
-
 
 is_show_fig = False
 

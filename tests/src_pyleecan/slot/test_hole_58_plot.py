@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from os.path import join
+
 import matplotlib.pyplot as plt
 from numpy import pi
-
 
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.hole_m58 import HoleM58

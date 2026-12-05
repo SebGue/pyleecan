@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from pyleecan._core.errors import GMSHInputError as InputError
+from pyleecan._core.optional_module import OptionalModule
 from pyleecan.geometry.arc import Arc
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.circle import Circle
@@ -53,7 +54,6 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     short_label,
 )
-from pyleecan._core.optional_module import OptionalModule
 
 if TYPE_CHECKING:
     from pyleecan.geometry.line import Line

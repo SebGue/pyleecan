@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 
 import pytest
+from numpy import exp, pi, sqrt
 
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.arc3 import Arc3
-from numpy import pi, exp, sqrt
-
 
 # For AlmostEqual
 DELTA = 1e-6

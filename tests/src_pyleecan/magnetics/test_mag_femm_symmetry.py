@@ -1,18 +1,21 @@
 """FEMM with and without the symmetries of the machine (IPMSM_xxx): the same results."""
 
-from numpy import pi, array, linspace
-from os.path import join
-import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
+from os.path import join
+
+import matplotlib.pyplot as plt
 import pytest
+from numpy import array, linspace, pi
 
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.definitions import dict_2D
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.definitions import dict_2D
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+
+
 @pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx(tmp_path):
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry."""

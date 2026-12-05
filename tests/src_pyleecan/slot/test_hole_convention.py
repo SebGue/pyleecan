@@ -3,12 +3,12 @@
 from os.path import join
 
 import matplotlib.pyplot as plt
-from numpy import pi, exp
+from numpy import exp, pi
 
 from pyleecan import load_machine
+from pyleecan.geometry.arc1 import Arc1
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
-from pyleecan.geometry.arc1 import Arc1
 from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
 from pyleecan.slot.hole_m51 import HoleM51
 

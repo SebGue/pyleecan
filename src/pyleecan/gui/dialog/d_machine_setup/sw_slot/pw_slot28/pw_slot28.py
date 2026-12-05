@@ -1,4 +1,6 @@
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.ui_pw_slot28 import Ui_PWSlot28
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.ui_pw_slot28 import (
+    Ui_PWSlot28,
+)
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 from pyleecan.slot.slot_w28 import SlotW28
 

@@ -1,12 +1,10 @@
 import pytest
 from numpy import pi
-from pyleecan.machine.lam_slot_mag import LamSlotMag
-
-from pyleecan.slot.slot_w62 import SlotW62
 
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
+from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-
+from pyleecan.slot.slot_w62 import SlotW62
 
 slotW62_test = list()
 

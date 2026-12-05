@@ -5,10 +5,10 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
+from pyleecan._core.config.loggers import DEFAULT_LOG_NAME, set_logger
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger, logger_context
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan._core.config.loggers import DEFAULT_LOG_NAME, set_logger
 from pyleecan.machine.machine import Machine
 from pyleecan.post.post import Post
 from pyleecan.simulation.input import Input

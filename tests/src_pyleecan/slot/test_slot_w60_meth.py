@@ -2,10 +2,15 @@
 import pytest
 from numpy import pi
 
+from pyleecan._core.errors import (
+    S60_InnerCheckError,
+    S60_RCheckError,
+    S60_WindError,
+    S60_WindWError,
+)
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot_w60 import SlotW60
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import S60_InnerCheckError, S60_RCheckError, S60_WindWError, S60_WindError
+from pyleecan.slot.slot_w60 import SlotW60
 
 # For AlmostEqual
 DELTA = 1e-5

@@ -6,12 +6,12 @@ from unittest import mock
 import pytest
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from pyleecan._core.io.load import LIB_KEY, load, load_matlib
 from pyleecan import library_path
+from pyleecan._core.config.user_files import is_library_file
+from pyleecan._core.io.load import LIB_KEY, load, load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
-from pyleecan._core.config.user_files import is_library_file
 
 LIBRARY = Path(DATA_DIR)
 

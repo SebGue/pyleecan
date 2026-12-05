@@ -1,9 +1,9 @@
-from pyleecan import load
 from os.path import join
 
 import matplotlib.pyplot as plt
 import numpy as np
 
+from pyleecan import load
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
 
 

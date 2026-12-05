@@ -7,15 +7,29 @@ from typing import TYPE_CHECKING, Any, ClassVar, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import plt
-from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
 from pyleecan._core.check import check_dimensions, check_var
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.errors import AxisError, NormError, UnitError
+from pyleecan._core.lazy_modules import plt
+from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.norm_indices import NormIndices
+from pyleecan.scidatatool.plot import (
+    COLORS,
+    PARAM_2D,
+    PARAM_3D,
+    axes_dict,
+    fft_dict,
+    ifft_dict,
+    norm_dict,
+    unit_dict,
+)
+from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.plot.plot_3d import plot_3D
+from pyleecan.scidatatool.plot.plot_4d import plot_4D
 from pyleecan.scidatatool.utils import (
     axes_dict_transformation,
     rev_axes_dict,
@@ -52,19 +66,6 @@ from pyleecan.scidatatool.utils.interpolations import (
 )
 from pyleecan.scidatatool.utils.omp import comp_undersampled_axe, omp
 from pyleecan.scidatatool.utils.parser import read_input_strings
-from pyleecan.scidatatool.plot import (
-    COLORS,
-    PARAM_2D,
-    PARAM_3D,
-    axes_dict,
-    fft_dict,
-    ifft_dict,
-    norm_dict,
-    unit_dict,
-)
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
-from pyleecan.scidatatool.plot.plot_3d import plot_3D
-from pyleecan.scidatatool.plot.plot_4d import plot_4D
 from pyleecan.scidatatool.utils.sum_mean import (
     my_mean,
     my_sum,
@@ -75,7 +76,6 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries
 from pyleecan.scidatatool.utils.symmetries import (
     rebuild_symmetries as rebuild_symmetries_fct,
 )
-from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

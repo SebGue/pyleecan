@@ -1,15 +1,16 @@
 """Step 6 machine review: missing objects, check, plots, skew."""
 
 import json
-import matplotlib.pyplot as plt
 from unittest import mock
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
 from pyleecan import load, load_machine
 from pyleecan._core.errors import CheckTypeError
-from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lam_slot_multi import LamSlotMulti

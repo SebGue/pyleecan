@@ -6,13 +6,13 @@ from numpy.testing import assert_almost_equal
 
 from pyleecan import load_machine
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
 from pyleecan.post.post_lut import PostLUT
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 is_show_fig = False
 

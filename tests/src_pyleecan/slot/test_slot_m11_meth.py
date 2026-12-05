@@ -1,13 +1,11 @@
 # -*- coding: utf-8 -*-
 
 import pytest
-
+from numpy import pi
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-
-from pyleecan.slot.slot_m11 import SlotM11
-from numpy import pi
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_m11 import SlotM11
 
 Mag11_test = list()
 # Internal Slot surface

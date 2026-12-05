@@ -1,9 +1,9 @@
 """Converter of the user classes v1 -> v2 (pyleecan_migration.classes)."""
 
 import ast
-from inspect import cleandoc
 import json
 import sys
+from inspect import cleandoc
 
 import pytest
 
@@ -13,7 +13,6 @@ ROOT = REPO_DIR
 sys.path.insert(0, str(ROOT / "tools" / "migration"))
 
 from pyleecan_migration import __main__ as command  # noqa: E402
-from pyleecan_migration.convert import MigrationMap  # noqa: E402
 from pyleecan_migration.classes import (  # noqa: E402
     V1_PATH,
     absolute_imports,
@@ -22,6 +21,7 @@ from pyleecan_migration.classes import (  # noqa: E402
     module_name,
     read_class,
 )
+from pyleecan_migration.convert import MigrationMap  # noqa: E402
 
 HEADER = (
     "Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,"

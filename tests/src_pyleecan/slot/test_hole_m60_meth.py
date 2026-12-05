@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 
-from numpy import pi, angle
 import pytest
-from pyleecan.slot.hole import Hole
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m60 import HoleM60
+from numpy import angle, pi
+
 from pyleecan.geometry.utils.plane_geometry import inter_line_line
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole import Hole
+from pyleecan.slot.hole_m60 import HoleM60
 
 HoleM60_test = list()
 # Tests without magnet

@@ -1,16 +1,15 @@
 # -*- coding: utf-8 -*-
 
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
+import pytest
 from numpy import pi
 
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.magnet import Magnet
 from pyleecan.slot.hole_m53 import HoleM53
-
 
 """pytest for Machine with Hole 53 plot"""
 

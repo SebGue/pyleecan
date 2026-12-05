@@ -3,6 +3,7 @@
 from typing import Dict, List
 
 import numpy as np
+
 from pyleecan._core.logger_context import get_logger
 
 

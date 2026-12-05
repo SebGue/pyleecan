@@ -81,12 +81,12 @@ if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+    from pyleecan.machine.dxf_import import DXFImport
     from pyleecan.machine.lam_slot_wind import LamSlotWind
     from pyleecan.machine.machine import Machine
     from pyleecan.machine.magnet import Magnet
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data_nd import DataND
-    from pyleecan.machine.dxf_import import DXFImport
 
 
 class femm_pyleecan:

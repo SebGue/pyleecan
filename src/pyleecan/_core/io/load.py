@@ -8,9 +8,9 @@ from typing import TYPE_CHECKING, TypeVar, overload
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import LoadMissingFolderError, LoadWrongTypeError
 from pyleecan._core.io.loader import Loader
+from pyleecan._core.logger_context import get_logger
 from pyleecan.machine.machine import Machine
 from pyleecan.material.material import Material
-from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from pyleecan._core.pyleecan_model import PyleecanModel

@@ -1,10 +1,10 @@
-from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
-from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
 
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan._core.incomplete import incomplete_object
+from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
 from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.slot.slot_w11 import SlotW11
 
 

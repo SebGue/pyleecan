@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 import pytest
+from numpy import arcsin, pi
 
 from pyleecan import load_material
-from pyleecan.slot.slot_w14 import SlotW14
-from numpy import arcsin, pi
+from pyleecan._core.errors import S14_Rbo1CheckError
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import S14_Rbo1CheckError
-
+from pyleecan.slot.slot_w14 import SlotW14
 
 # For AlmostEqual
 DELTA = 1e-4

@@ -1,30 +1,35 @@
 from os.path import join
 
+import matplotlib.pyplot as plt
+import pytest
+from numpy import (
+    abs as np_abs,
+)
+from numpy import (
+    angle as np_angle,
+)
 from numpy import (
     array,
+    cos,
     linspace,
     pi,
     sqrt,
-    cos,
     zeros,
-    abs as np_abs,
-    angle as np_angle,
 )
 from numpy.testing import assert_array_almost_equal
-import matplotlib.pyplot as plt
+
 from pyleecan import load_machine
+from pyleecan._core.errors import InputError
+from pyleecan.definitions import dict_2D
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.output.output import Output
-from pyleecan.simulation.simulation import Simulation
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.definitions import dict_2D
 from pyleecan.simulation.input import CURRENT_DIR_REF, ROT_DIR_REF
-from pyleecan._core.errors import InputError
-import pytest
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simulation import Simulation
 
 Toyota_Prius = load_machine("Toyota_Prius")
 InputCurrent_Error_test = list()

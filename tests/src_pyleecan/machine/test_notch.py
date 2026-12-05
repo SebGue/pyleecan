@@ -1,6 +1,7 @@
 
 import matplotlib.pyplot as plt
 from numpy import pi
+
 from pyleecan import load_machine
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.slot_circ import SlotCirc

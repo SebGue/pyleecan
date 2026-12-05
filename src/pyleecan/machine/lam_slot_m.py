@@ -8,9 +8,13 @@ from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.machine import Machine
-from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.machine.utils.labels import MAG_LAB, decode_label
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import (
+    add_patch,
+    init_fig,
+    remove_legend,
+    show_fig,
+)
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

@@ -1,18 +1,17 @@
 from __future__ import annotations
 
-from inspect import signature
-
 import os
+from inspect import signature
 from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.lazy_modules import scipy_io
-from pyleecan._core.memory import size_of
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import GetOutError
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.memory import size_of
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import RESULT_DIR
 from pyleecan.output.out_elec import OutElec
@@ -21,8 +20,8 @@ from pyleecan.output.out_geo import OutGeo
 from pyleecan.output.out_geo_lam import OutGeoLam
 from pyleecan.output.out_loss import OutLoss
 from pyleecan.output.out_mag import OutMag
-from pyleecan.output.out_post import OutPost
 from pyleecan.output.out_mech import OutMech
+from pyleecan.output.out_post import OutPost
 from pyleecan.scidatatool.norm_affine import NormAffine
 from pyleecan.scidatatool.norm_vector import NormVector
 from pyleecan.scidatatool.plot import fft_dict

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
 import pytest
+from numpy import angle, pi
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m15 import SlotM15
-from numpy import pi, angle
 from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_m15 import SlotM15
 
 mm = 1e-3
 

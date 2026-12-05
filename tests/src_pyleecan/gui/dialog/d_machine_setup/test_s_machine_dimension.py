@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from tests.src_pyleecan.gui import incomplete
 import sys
 from random import uniform
 
@@ -9,14 +8,17 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
 from pyleecan._core.io.load import load
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
+    SMachineDimension,
+)
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_scim import MachineSCIM
-from pyleecan.material.material import Material
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
 from pyleecan.machine.shaft import Shaft
-from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
+from pyleecan.material.material import Material
+from tests.src_pyleecan.gui import incomplete
 
 
 class TestSMachineDimension(object):

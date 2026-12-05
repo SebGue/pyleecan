@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 
 import sys
+
 from numpy import pi
 from numpy.testing import assert_almost_equal
-
 from PySide6 import QtWidgets
 
 from pyleecan import load_machine
-from pyleecan.machine.skew import Skew
 from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
+from pyleecan.machine.skew import Skew
 
 
 class TestSSkew(object):

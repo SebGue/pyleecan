@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 
-from numpy import pi, exp
-
 import pytest
+from numpy import exp, pi
 
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m57 import HoleM57
 from pyleecan.slot.hole import Hole
+from pyleecan.slot.hole_m57 import HoleM57
 
 DELTA = 1e-6
 HoleM57_test = list()

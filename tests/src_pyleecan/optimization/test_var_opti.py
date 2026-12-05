@@ -9,20 +9,21 @@ In Proceedings of the third international Conference on Genetic Algorithms (Mend
 
 # Imports
 from os.path import join
-import pytest
-from pyleecan import load_machine
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
-from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
-from pyleecan.optimization.opti_objective import OptiObjective
-from pyleecan.optimization.opti_constraint import OptiConstraint
-from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.var_opti import VarOpti
 
 import matplotlib.pyplot as plt
+import pytest
+
+from pyleecan import load_machine
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.optimization.opti_constraint import OptiConstraint
+from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
+from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
+from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+from pyleecan.optimization.opti_objective import OptiObjective
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_opti import VarOpti
 
 
 def harm1(output):

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
 
+import pytest
+
+from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding import Winding
-from pyleecan.machine.lam_slot import LamSlot
-
-import pytest
 
 
 class TestLamSlotWind(object):

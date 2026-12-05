@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 
-import pytest
 from os.path import join
+
+import pytest
 
 from pyleecan import load_machine, load_material
 from pyleecan.machine.frame_bar import FrameBar

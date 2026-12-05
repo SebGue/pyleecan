@@ -1,21 +1,22 @@
 """FEMM against published results (Prius, SCIM, SIPMSM, SPMSM with load and open circuit)."""
 
-from numpy import pi, array, zeros
-from os.path import join
-import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
+from os.path import join
+
+import matplotlib.pyplot as plt
 import pytest
+from numpy import array, pi, zeros
 
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.input_flux import InputFlux
-from pyleecan.import_data.import_matlab import ImportMatlab
+from pyleecan.definitions import dict_2D
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matlab import ImportMatlab
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.definitions import dict_2D
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_flux import InputFlux
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 from tests.data import TEST_DATA_DIR
 
 

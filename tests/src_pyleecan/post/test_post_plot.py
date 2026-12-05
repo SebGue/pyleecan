@@ -1,26 +1,19 @@
 import logging
-
-from pyleecan.output.output import Output
 import pathlib
 
-import pytest
-
-from numpy import exp, sqrt, pi
-
 import matplotlib.pyplot as plt
+import pytest
+from numpy import exp, pi, sqrt
+
 from pyleecan import load_machine
-from pyleecan.simulation.op_dq import OPdq
-
-from pyleecan.simulation.simu1 import Simu1
-
-from pyleecan.simulation.input_current import InputCurrent
-
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.force.force_mt import ForceMT
-
-from pyleecan.post.post_plot import PostPlot
-
 from pyleecan.definitions import dict_2D
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.output import Output
+from pyleecan.post.post_plot import PostPlot
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 
 @pytest.mark.femm

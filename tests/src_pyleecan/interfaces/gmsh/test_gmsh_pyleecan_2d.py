@@ -1,12 +1,13 @@
-import pytest
 import json
-
 from os.path import join
+
+import pytest
+
 from pyleecan import load_machine
-from pyleecan.simulation.simu1 import Simu1
-from pyleecan.output.output import Output
-from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.magnetics.mag_elmer import MagElmer
+from pyleecan.output.output import Output
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.slot_m10 import SlotM10
 
 try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan

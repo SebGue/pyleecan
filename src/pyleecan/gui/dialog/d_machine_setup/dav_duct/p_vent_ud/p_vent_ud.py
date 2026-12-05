@@ -3,14 +3,16 @@ from typing import Any, cast
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QWidget
 
-from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.gui.utils.log_error import log_error
+from pyleecan._core.errors import SlotCheckError
 from pyleecan._core.io.load import load
 from pyleecan.gui import gui_option
-from pyleecan.gui.utils.spin_info import set_spin_info
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.ui_p_vent_ud import Ui_PVentUD
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.ui_p_vent_ud import (
+    Ui_PVentUD,
+)
 from pyleecan.gui.dxf.dxf_surf import DXF_Surf
-from pyleecan._core.errors import SlotCheckError
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.gui.utils.spin_info import set_spin_info
+from pyleecan.slot.hole_ud import HoleUD
 
 
 class PVentUD(Ui_PVentUD, QWidget):

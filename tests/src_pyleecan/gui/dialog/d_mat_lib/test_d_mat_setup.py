@@ -2,22 +2,24 @@
 
 import sys
 from os import mkdir
-from os.path import join, isfile
-from unittest import mock
+from os.path import isfile, join
 from random import uniform
 from shutil import copyfile
-from numpy import array, transpose
+from unittest import mock
+
 import pytest
+from numpy import array, transpose
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QMessageBox
+
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY, DMatLib
 from pyleecan.gui.utils.draft import empty_all
-from pyleecan.material.mat_magnetics import MatMagnetics
-from pyleecan.material.material import Material
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib, LIB_KEY, MACH_KEY
+from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.material.material import Material
 from tests.data import TEST_DATA_DIR
 
 csv_path = join(TEST_DATA_DIR, "test_BH_Import.csv")

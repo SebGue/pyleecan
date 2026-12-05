@@ -1,18 +1,17 @@
-from numpy import array
 from os.path import join
+
 import matplotlib.pyplot as plt
+import pytest
+from numpy import array
 from numpy.testing import assert_array_almost_equal
+
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-
-from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-
-from pyleecan.magnetics.mag_femm import MagFEMM
-import pytest
-
-from pyleecan.definitions import dict_2D
 
 IPMSM_xxx = load_machine("IPMSM_xxx")
 

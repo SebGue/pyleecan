@@ -6,13 +6,15 @@ from numpy import array, pi
 from numpy.testing import assert_allclose
 
 from pyleecan import load_machine
+from pyleecan.definitions import dict_2D
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import dict_2D
+
+
 @pytest.mark.femm
 def test_FEMM_parallelization_mag(tmp_path):
     """Test parallelization of FEMM to get B, Tem, PhiWind."""

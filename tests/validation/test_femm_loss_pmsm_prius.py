@@ -4,7 +4,6 @@ import numpy as np
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_fea import LossFEA
 from pyleecan.loss.loss_model_bertotti import LossModelBertotti
@@ -13,11 +12,12 @@ from pyleecan.loss.loss_model_magnet import LossModelMagnet
 from pyleecan.loss.loss_model_proximity import LossModelProximity
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
 from pyleecan.loss.loss_model_windage_pyrhonen import LossModelWindagePyrhonen
-from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.output.out_loss import OutLoss
-from pyleecan.simulation.simu1 import Simu1
 from pyleecan.machine.skew import Skew
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.out_loss import OutLoss
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
 is_show_fig = False
 

@@ -1,4 +1,5 @@
-from tests.data import TEST_DIR
 from os.path import join
+
+from tests.data import TEST_DIR
 
 test_file = join(TEST_DIR, "data", "TestXlsLoad.xls")

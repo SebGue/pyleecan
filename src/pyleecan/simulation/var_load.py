@@ -4,9 +4,9 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from pyleecan._core.errors import InputError
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.equality import differences
+from pyleecan._core.errors import InputError
 from pyleecan._core.io.loader import Loader
 from pyleecan._core.logger_context import get_logger
 from pyleecan.simulation.op_matrix import OPMatrix

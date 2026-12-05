@@ -1,18 +1,16 @@
 # -*- coding: utf-8 -*-
 
 import sys
-from unittest import mock
 from os.path import join
+from unittest import mock
 
 from PySide6 import QtWidgets
 
+from pyleecan._core.io.load import load_matlib
+from pyleecan.definitions import DATA_DIR
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.p_hole_ud import PHoleMUD
 from tests.data import TEST_DATA_DIR
-from pyleecan._core.io.load import load_matlib
-from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
-from pyleecan.definitions import DATA_DIR
-
-
 
 matlib_path = join(DATA_DIR, "material")
 

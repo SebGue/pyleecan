@@ -8,16 +8,16 @@ from pydantic import Field
 from pyleecan._core.errors import SquirrelCageCheckError
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.slot.hole import Hole
-from pyleecan.scidatatool.plot.figure import init_fig, show_fig
 from pyleecan.machine.utils.labels import update_RTS_index
+from pyleecan.scidatatool.plot.figure import init_fig, show_fig
+from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
-    from pyleecan.slot.hole_mag import HoleMag
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
     from pyleecan.machine.machine import Machine
+    from pyleecan.slot.hole_mag import HoleMag
 
 
 class LamSquirrelCageMag(LamSquirrelCage):

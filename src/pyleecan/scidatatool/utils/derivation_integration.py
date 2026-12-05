@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from pyleecan._core.lazy_modules import scipy_integrate
 from pyleecan._core.errors import AxisError
+from pyleecan._core.lazy_modules import scipy_integrate
 
 
 def antiderivate(

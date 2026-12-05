@@ -3,8 +3,7 @@
 import ast
 from pathlib import Path
 
-from pyleecan._core.class_lookup import CLASS_PACKAGES
-from pyleecan._core.class_lookup import LOOKUP
+from pyleecan._core.class_lookup import CLASS_PACKAGES, LOOKUP
 from pyleecan.definitions import MAIN_DIR
 from tests.conventions.modules import package_modules
 

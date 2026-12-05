@@ -7,9 +7,9 @@ from typing import TYPE_CHECKING, Any
 from pydantic import Field
 
 from pyleecan._core.logger_context import get_logger
+from pyleecan.definitions import dict_2D, dict_3D
 from pyleecan.post.post_method import PostMethod
 from pyleecan.scidatatool.data_nd import DataND
-from pyleecan.definitions import dict_2D, dict_3D
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output

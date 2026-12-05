@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
 
-from tests.src_pyleecan.gui import incomplete
 import sys
 
 import pytest
+from numpy import pi
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
 from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import (
+    PVentPolar,
+)
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import PVentPolar
+from tests.src_pyleecan.gui import incomplete
 from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import VENT_POLAR_INDEX
-from numpy import pi
 
 
 class TestDAVDuctPolar(object):

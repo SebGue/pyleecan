@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 
+from os.path import join
+
 import pytest
 
-from os.path import join
-from tests.data import TEST_DATA_DIR
 from pyleecan.interfaces.elmer.elmer_results import ElmerResults
+from tests.data import TEST_DATA_DIR
 
 
 @pytest.mark.elmer

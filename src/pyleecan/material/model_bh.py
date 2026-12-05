@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
+
 import numpy as np
 
 from pyleecan._core.lazy_modules import scipy_optimize

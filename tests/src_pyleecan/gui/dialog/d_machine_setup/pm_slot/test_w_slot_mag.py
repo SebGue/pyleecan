@@ -1,25 +1,10 @@
 # -*- coding: utf-8 -*-
 
 import sys
-from PySide6 import QtWidgets
-from numpy import pi
 
-from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.slot.slot_m10 import SlotM10
-from pyleecan.slot.slot_m11 import SlotM11
-from pyleecan.slot.slot_m12 import SlotM12
-from pyleecan.slot.slot_m13 import SlotM13
-from pyleecan.slot.slot_m14 import SlotM14
-from pyleecan.slot.slot_m15 import SlotM15
-from pyleecan.slot.slot_m16 import SlotM16
-from pyleecan.slot.slot_m17 import SlotM17
-from pyleecan.slot.slot_m18 import SlotM18
-from pyleecan.slot.slot_m19 import SlotM19
-from pyleecan.material.material import Material
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag import WSlotMag
+from numpy import pi
+from PySide6 import QtWidgets
+
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.pm_slot12 import PMSlot12
@@ -30,6 +15,22 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18 import PMSlot18
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag import WSlotMag
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.material.material import Material
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.slot.slot_m12 import SlotM12
+from pyleecan.slot.slot_m13 import SlotM13
+from pyleecan.slot.slot_m14 import SlotM14
+from pyleecan.slot.slot_m15 import SlotM15
+from pyleecan.slot.slot_m16 import SlotM16
+from pyleecan.slot.slot_m17 import SlotM17
+from pyleecan.slot.slot_m18 import SlotM18
+from pyleecan.slot.slot_m19 import SlotM19
 
 
 class TestWSlotMag(object):

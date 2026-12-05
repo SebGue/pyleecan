@@ -2,19 +2,18 @@
 
 import sys
 
+import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
+
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.machine.magnet import Magnet
 from pyleecan.machine.notch import Notch
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.material.material import Material
-from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-
-
-import pytest
+from pyleecan.slot.slot_m10 import SlotM10
+from tests.src_pyleecan.gui import incomplete  # Set unit as [m]
 
 
 class TestPMSlot10(object):

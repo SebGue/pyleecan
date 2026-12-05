@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from pyleecan.scidatatool.utils.set_routines import unique_tol
 from pyleecan._core.logger_context import get_logger
+from pyleecan.scidatatool.utils.set_routines import unique_tol
 
 
 def filter_spectral_leakage(

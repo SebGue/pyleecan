@@ -1,9 +1,8 @@
-from PySide6.QtCore import QModelIndex, QSize, Qt, QAbstractTableModel, Signal
+from PySide6.QtCore import QAbstractTableModel, QModelIndex, QSize, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
 
-from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan._core.class_info import ClassInfo
-
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 NAME_KEY = "name"
 """Key of the name of a parameter"""

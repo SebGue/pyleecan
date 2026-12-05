@@ -60,7 +60,6 @@ from pyleecan._core.incomplete import (
     required_fields,
     set_empty,
 )
-from pyleecan._core.memory import size_of
 from pyleecan._core.loading import (
     is_loading,
     known_values,
@@ -68,6 +67,7 @@ from pyleecan._core.loading import (
     put_empty_items,
     read_files,
 )
+from pyleecan._core.memory import size_of
 from pyleecan._core.validation_errors import check_error
 
 

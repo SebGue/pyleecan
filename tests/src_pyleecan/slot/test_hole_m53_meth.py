@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-
-from pyleecan.machine.lam_hole import LamHole
-from pyleecan.slot.hole_m53 import HoleM53
-from pyleecan.machine.magnet import Magnet
-
 from pyleecan._core.errors import Slot53InterError
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.magnet import Magnet
+from pyleecan.slot.hole_m53 import HoleM53
 
 # For AlmostEqual
 DELTA = 1e-6

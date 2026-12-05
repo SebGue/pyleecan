@@ -3,8 +3,11 @@ import pytest
 
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.scidatatool.utils.omp import comp_undersampled_axe, comp_undersampling
-from pyleecan.scidatatool.utils.omp import omp
+from pyleecan.scidatatool.utils.omp import (
+    comp_undersampled_axe,
+    comp_undersampling,
+    omp,
+)
 
 
 def test_omp_SMV():

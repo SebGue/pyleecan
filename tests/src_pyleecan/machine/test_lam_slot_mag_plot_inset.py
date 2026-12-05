@@ -4,8 +4,10 @@ from os.path import join
 import matplotlib.pyplot as plt
 from numpy import pi
 
+from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lamination import Lamination
+from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.slot.slot_m12 import SlotM12
@@ -15,8 +17,6 @@ from pyleecan.slot.slot_m15 import SlotM15
 from pyleecan.slot.slot_m16 import SlotM16
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.material.mat_magnetics import MatMagnetics
-from pyleecan.machine.lam_slot import LamSlot
 
 
 class Test_Lam_Mag_inset_plot(object):

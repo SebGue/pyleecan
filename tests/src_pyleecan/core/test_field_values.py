@@ -3,12 +3,12 @@
 import numpy as np
 import pytest
 
+from pyleecan._core.class_lookup import LOOKUP
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import CheckError
 from pyleecan._core.functions import SourceFunction
 from pyleecan._core.io.encoding import encode
 from pyleecan._core.io.load import load
-from pyleecan._core.class_lookup import LOOKUP
 
 INVALID = (ValueError, TypeError, CheckError)
 

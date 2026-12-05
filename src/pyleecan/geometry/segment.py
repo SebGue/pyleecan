@@ -16,14 +16,14 @@ from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.schematics import TEXT_BOX
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
-    from pyleecan.geometry.arc import Arc
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
+    from pyleecan.geometry.arc import Arc
     from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
 

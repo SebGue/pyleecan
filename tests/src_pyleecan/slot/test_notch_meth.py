@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
 
-from pyleecan.slot.slot_w10 import SlotW10
+import pytest
+
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.notch_even_dist import NotchEvenDist
-
-import pytest
+from pyleecan.slot.slot_w10 import SlotW10
 
 
 class TestNotch(object):
