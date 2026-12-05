@@ -102,9 +102,9 @@ class EEC_SCIM(EEC):
         sym = sym
 
         # get the fluxlinkages
-        if out.mag.Phi_wind is None:
+        if not out.mag.Phi_wind:
             raise FieldMissingError(
-                "OutMag.Phi_wind is None: the simulation stored no winding flux linkage"
+                "OutMag.Phi_wind is empty: the simulation stored no winding flux linkage"
             )
         if out.simu.mag is None:
             raise FieldMissingError(

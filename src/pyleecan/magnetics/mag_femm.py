@@ -739,7 +739,7 @@ class MagFEMM(Magnetics):
             )
         else:
             logger.debug("Reusing the FEMM file: " + self.import_file)
-            if output.mag.internal.FEMM_dict is not None:
+            if output.mag.internal.FEMM_dict:
                 FEMM_dict = output.mag.internal.FEMM_dict
             else:
                 FEMM_dict = self.FEMM_dict_enforced

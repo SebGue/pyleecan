@@ -778,7 +778,7 @@ class LUTdq(LUT):
 
                 # Integrate stator winding flux contained in LUT over z
                 Phi_wind_slice = self.get_output(ii).mag.Phi_wind_slice
-                if Phi_wind_slice is None:
+                if not Phi_wind_slice:
                     raise ValueError(
                         f"The simulation {ii} of the look-up table has no winding flux"
                         " (OutMag.Phi_wind_slice)"
@@ -882,7 +882,7 @@ class LUTdq(LUT):
                 else:
                     # Integrate stator winding flux contained in LUT over z
                     Phi_wind_slice = self.get_output(ii).mag.Phi_wind_slice
-                    if Phi_wind_slice is None:
+                    if not Phi_wind_slice:
                         raise ValueError(
                             f"The simulation {ii} of the look-up table has no winding flux"
                             " (OutMag.Phi_wind_slice)"

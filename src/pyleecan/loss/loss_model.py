@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
+from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -23,13 +24,16 @@ class LossModel(PyleecanModel):
         Name of the loss simulation (has to be unique)
     group : str, default ""
         Group in which the loss will be computed
-    coeff_dict : dict or None, default None
+    coeff_dict : dict, default {}
         Dict of coefficients to compute losses with respect to frequency
     """
 
     name: str = ""
     group: str = ""
-    coeff_dict: dict[str, Any] | None = None
+    coeff_dict: dict[str, Any] = Field(default_factory=dict)
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("coeff_dict",)
+    """Fields whose None (files of v1) is their default"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -68,7 +72,7 @@ class LossModel(PyleecanModel):
         loss_density, loss_val_dict, freqs = self.comp_loss_freq(
             Tsta=Tsta, Trot=Trot, output=output
         )
-        if self.coeff_dict is None:
+        if not self.coeff_dict:
             raise FieldMissingError(
                 f"The loss model {name!r} computed no coefficients (coeff_dict)"
             )

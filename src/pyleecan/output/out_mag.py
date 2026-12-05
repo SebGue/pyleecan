@@ -44,7 +44,7 @@ class OutMag(PyleecanModel):
         Peak to Peak Torque ripple [N.m]
     Phi_wind_stator : DataND or None, default None
         Stator winding flux DataTime object [Wb]
-    Phi_wind : {DataND} or None, default None
+    Phi_wind : {DataND}, default {}
         Dict of lamination winding fluxlinkage DataTime objects [Wb]
     emf : DataND or None, default None
         Electromotive force DataTime object [V]
@@ -62,7 +62,7 @@ class OutMag(PyleecanModel):
         Slice model to account for skew
     Tem_slice : DataND or None, default None
         Electromagnetic torque DataTime object including torque per slice [N]
-    Phi_wind_slice : {DataND} or None, default None
+    Phi_wind_slice : {DataND}, default {}
         Dict of lamination winding fluxlinkage DataTime objects per slice [Wb/m]
     Tem_norm : float, default 0.001
         Torque normalization [N.m]
@@ -75,7 +75,7 @@ class OutMag(PyleecanModel):
     Tem_rip_norm: float | None = None
     Tem_rip_pp: float | None = None
     Phi_wind_stator: DataND | None = None
-    Phi_wind: dict[str, DataND] | None = None
+    Phi_wind: dict[str, DataND] = Field(default_factory=dict)
     emf: DataND | None = None
     meshsolution: MeshSolution | None = None
     logger_name: str = "Pyleecan.Magnetics"
@@ -84,10 +84,14 @@ class OutMag(PyleecanModel):
     Pem_av: float | None = None
     Slice: SliceModel | None = None
     Tem_slice: DataND | None = None
-    Phi_wind_slice: dict[str, DataND] | None = None
+    Phi_wind_slice: dict[str, DataND] = Field(default_factory=dict)
     Tem_norm: float = 0.001
 
-    _none_is_default: ClassVar[tuple[str, ...]] = ("Tem_norm",)
+    _none_is_default: ClassVar[tuple[str, ...]] = (
+        "Tem_norm",
+        "Phi_wind",
+        "Phi_wind_slice",
+    )
     """Fields whose None (files of v1) is their default"""
 
     def clean(self, clean_level: int = 1) -> None:
@@ -109,7 +113,7 @@ class OutMag(PyleecanModel):
             # Keep B, Tem_slice, Phi_wind_slice
             self.meshsolution = None
             self.Tem = None
-            self.Phi_wind = None
+            self.Phi_wind = {}
             self.Phi_wind_stator = None
             self.emf = None
             self.internal = None
@@ -128,9 +132,9 @@ class OutMag(PyleecanModel):
             # clean Tem/Phi_wind quantities
             self.Tem = None
             self.Tem_slice = None
-            self.Phi_wind_slice = None
+            self.Phi_wind_slice = {}
             self.Phi_wind_stator = None
-            self.Phi_wind = None
+            self.Phi_wind = {}
             self.emf = None
 
         if clean_level > 3:
@@ -155,7 +159,7 @@ class OutMag(PyleecanModel):
 
         """
 
-        if self.Phi_wind is None:
+        if not self.Phi_wind:
             raise ValueError(
                 "The winding flux is not computed (OutMag.Phi_wind): run the magnetic model first"
             )

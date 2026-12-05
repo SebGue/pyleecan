@@ -138,7 +138,7 @@ class MagLUT(Magnetics):
             table = None
             for index, weight in weights.items():
                 table = LUT.get_output(index).loss.loss_dict.get(name)
-                if table is None or table.coeff_dict is None:
+                if table is None or not table.coeff_dict:
                     raise InputError(
                         f"The simulation {index} of the look-up table has no {name} losses: compute the table with"
                         " them (loss_dict of its magnetic model)"
@@ -271,10 +271,10 @@ class MagLUT(Magnetics):
                     time=time,
                     angle=angle,
                 )
-        if outmag_ref.Phi_wind_slice is not None:
+        if outmag_ref.Phi_wind_slice:
             out_dict["Phi_wind"] = {
                 label: _weighted_sum(
-                    [mag.Phi_wind_slice[label] for mag in outmags.values()],  # ty: ignore[not-subscriptable]
+                    [mag.Phi_wind_slice[label] for mag in outmags.values()],
                     list(weights.values()),
                     time=time,
                 )

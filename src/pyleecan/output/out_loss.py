@@ -84,7 +84,7 @@ class OutLoss(PyleecanModel):
         }
         coeff_dict: dict[str, float] = {}
         for name, loss in losses.items():
-            if loss.coeff_dict is None:
+            if not loss.coeff_dict:
                 raise ValueError(
                     f"The losses {name!r} have no coefficients (OutLossModel.coeff_dict)"
                 )

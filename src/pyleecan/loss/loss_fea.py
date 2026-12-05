@@ -310,7 +310,7 @@ class LossFEA(Loss):
                     values=np.hstack(list_loss_val),
                     axes=[Freqs, Ax_losses],
                 )
-            if model.coeff_dict is None:
+            if not model.coeff_dict:
                 raise FieldMissingError(
                     f"The loss model {group_name!r} computed no coefficients (coeff_dict)"
                 )
@@ -349,9 +349,9 @@ class LossFEA(Loss):
         # Add overall OutLossModel by adding all losses sources
         coeff_dict_all = {}
         for group_name, model in loss_dict.items():
-            if model.coeff_dict is None:
+            if not model.coeff_dict:
                 raise FieldMissingError(
-                    f"OutLossModel.coeff_dict is None: the loss model {group_name!r} has no coefficients"
+                    f"OutLossModel.coeff_dict is empty: the loss model {group_name!r} has no coefficients"
                 )
             for key, value in model.coeff_dict.items():
                 if key in coeff_dict_all:

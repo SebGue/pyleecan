@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from pydantic import Field
 
@@ -12,14 +12,17 @@ class OutMagFEMM(OutInternal):
 
     Attributes
     ----------
-    FEMM_dict : dict or None, default None
+    FEMM_dict : dict, default {}
         Dictionary containing the main FEMM parameters
     handler_list : list, default []
         List of FEMM Handler (more than 1 if nb_worker >1)
     """
 
-    FEMM_dict: dict[str, Any] | None = None
+    FEMM_dict: dict[str, Any] = Field(default_factory=dict)
     handler_list: list[Any] = Field(default_factory=list)
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("FEMM_dict",)
+    """Fields whose None (files of v1) is their default"""
 
     def clean(self, clean_level: int = 1) -> None:
         """Clean MagFEMM outputs depending on cleaning level.
@@ -38,4 +41,4 @@ class OutMagFEMM(OutInternal):
 
         if clean_level > 0:
             # clean FEMM_dict
-            self.FEMM_dict = None
+            self.FEMM_dict = {}

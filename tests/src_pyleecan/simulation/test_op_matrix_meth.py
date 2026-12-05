@@ -79,7 +79,7 @@ class Test_OP_matrix_meth(object):
         for ii in range(OP_mat2.shape[1]):
             assert mean(OP_mat2[:, ii]) == ii + 1
         # Check without col_names for retro / flexibility
-        OP_obj.col_names = None
+        OP_obj.col_names = []
         OP_mat3 = OP_obj.get_OP_array("all")
         assert OP_mat3.shape == (10, 5)
         for ii in range(OP_mat3.shape[1]):

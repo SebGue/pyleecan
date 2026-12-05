@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
+
+from pydantic import Field
 
 from pyleecan.output.out_internal import OutInternal
 
@@ -10,11 +12,14 @@ class OutMagElmer(OutInternal):
 
     Attributes
     ----------
-    FEA_dict : dict or None, default None
+    FEA_dict : dict, default {}
         Dictionary containing the main FEA parameters
     """
 
-    FEA_dict: dict[int | str, Any] | None = None
+    FEA_dict: dict[int | str, Any] = Field(default_factory=dict)
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("FEA_dict",)
+    """Fields whose None (files of v1) is their default"""
 
     def clean(self, clean_level: int = 1) -> None:
         """Clean MagElmer outputs depending on cleaning level.
@@ -33,4 +38,4 @@ class OutMagElmer(OutInternal):
 
         if clean_level > 0:
             # clean FEA_dict
-            self.FEA_dict = None
+            self.FEA_dict = {}

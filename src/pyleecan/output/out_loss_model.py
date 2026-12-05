@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
+from pydantic import Field
 
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
@@ -25,7 +26,7 @@ class OutLossModel(PyleecanModel):
         Name of the loss
     loss_density : ndarray or None, default None
         Loss density
-    coeff_dict : dict or None, default None
+    coeff_dict : dict, default {}
         Dict of coefficients to compute the scalar value with respcet to frequency
     group : str, default ""
         Group to which the loss applies
@@ -37,12 +38,12 @@ class OutLossModel(PyleecanModel):
         DataTime containing losses values over time and for each source of losses : core (hysteresis/eddy/excess) / Joule / proximity / Magnet / Windage
     """
 
-    _none_is_default: ClassVar[tuple[str, ...]] = ("group",)
+    _none_is_default: ClassVar[tuple[str, ...]] = ("group", "coeff_dict")
     """Fields whose None (files of v1) is their default"""
 
     name: str = ""
     loss_density: NDArray | None = None
-    coeff_dict: dict[str, Any] | None = None
+    coeff_dict: dict[str, Any] = Field(default_factory=dict)
     group: str = ""
     loss_model: str | None = None
     scalar_value: float | None = None
@@ -76,7 +77,7 @@ class OutLossModel(PyleecanModel):
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict or {}
+            other_coeff_dict = other.coeff_dict
             other_group = other.group
             other_name = other.name
 
@@ -85,7 +86,7 @@ class OutLossModel(PyleecanModel):
                 f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
             )
         new_loss_density = self.loss_density + other_loss_density
-        new_coeff_dict = dict(self.coeff_dict or {})
+        new_coeff_dict = dict(self.coeff_dict)
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
@@ -127,7 +128,7 @@ class OutLossModel(PyleecanModel):
             other_group = other["group"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict or {}
+            other_coeff_dict = other.coeff_dict
             other_group = other.group
             other_name = other.name
 
@@ -136,7 +137,7 @@ class OutLossModel(PyleecanModel):
                 f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
             )
         new_loss_density = self.loss_density + other_loss_density
-        new_coeff_dict = dict(self.coeff_dict or {})
+        new_coeff_dict = dict(self.coeff_dict)
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
@@ -179,7 +180,7 @@ class OutLossModel(PyleecanModel):
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict or {}
+            other_coeff_dict = other.coeff_dict
             other_group = other.group
             other_name = other.name
 
@@ -189,7 +190,7 @@ class OutLossModel(PyleecanModel):
             )
         new_loss_density = other_loss_density - self.loss_density
         new_coeff_dict = other_coeff_dict.copy()
-        for key, value in (self.coeff_dict or {}).items():
+        for key, value in self.coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
             else:
@@ -230,7 +231,7 @@ class OutLossModel(PyleecanModel):
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict or {}
+            other_coeff_dict = other.coeff_dict
             other_group = other.group
             other_name = other.name
 
@@ -239,7 +240,7 @@ class OutLossModel(PyleecanModel):
                 f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
             )
         new_loss_density = self.loss_density - other_loss_density
-        new_coeff_dict = dict(self.coeff_dict or {})
+        new_coeff_dict = dict(self.coeff_dict)
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
@@ -279,7 +280,7 @@ class OutLossModel(PyleecanModel):
             loss power for the specified frequency [W]
         """
 
-        if self.coeff_dict is None:
+        if not self.coeff_dict:
             return self.scalar_value  # Can be None
         else:
             if felec is None and output is not None and output.elec.OP is not None:

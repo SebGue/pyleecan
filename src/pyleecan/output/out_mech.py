@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
+
+from pydantic import Field
 
 
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -19,11 +21,14 @@ class OutMech(PyleecanModel):
         Name of the logger to use
     meshsolution : MeshSolution or None, default None
         FEA software mesh and solution
-    FEA_dict : dict or None, default None
+    FEA_dict : dict, default {}
         Dictionary containing the main FEA parameter
     """
 
     axes_dict: dict[str, Data] | None = None
     logger_name: str = "Pyleecan.Mechanics"
     meshsolution: MeshSolution | None = None
-    FEA_dict: dict[int | str, Any] | None = None
+    FEA_dict: dict[int | str, Any] = Field(default_factory=dict)
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("FEA_dict",)
+    """Fields whose None (files of v1) is their default"""

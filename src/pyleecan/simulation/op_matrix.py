@@ -40,7 +40,7 @@ class OPMatrix(PyleecanModel):
         True if power given in OP_matrix is the output power, False if it is the input power
     If_ref : ndarray or None, default None
         DC rotor current [Arms]
-    col_names : list or None, default None
+    col_names : list, default []
         Name of the columns from set_OP_matrix
     """
 
@@ -54,9 +54,9 @@ class OPMatrix(PyleecanModel):
     slip_ref: NDArray | None = None
     is_output_power: bool = True
     If_ref: NDArray | None = None
-    col_names: list[Any] | None = None
+    col_names: list[Any] = Field(default_factory=list)
 
-    _none_is_default: ClassVar[tuple[str, ...]] = ("is_output_power",)
+    _none_is_default: ClassVar[tuple[str, ...]] = ("is_output_power", "col_names")
     """Fields whose None (files of v1) is their default"""
 
     def get_N_OP(self) -> int:
@@ -152,7 +152,7 @@ class OPMatrix(PyleecanModel):
 
         # "all" returns all the columns set by the latest set_OP_array
         if len(arg_list) == 1 and arg_list[0].lower() in ["all", "al", "a"]:
-            if self.col_names is not None and len(self.col_names) > 0:
+            if self.col_names:
                 arg_list = self.col_names
             else:
                 arg_list = []
@@ -326,9 +326,9 @@ class OPMatrix(PyleecanModel):
         """
 
         # Clean previous data (keep is_output_power)
-        for name in type(self).model_fields:
+        for name, info in type(self).model_fields.items():
             if name != "is_output_power":
-                setattr(self, name, None)
+                setattr(self, name, info.get_default(call_default_factory=True))
 
         # Extract arg_list it the function called from another script with *arg_list
         if len(arg_list) == 1 and type(arg_list[0]) == tuple:

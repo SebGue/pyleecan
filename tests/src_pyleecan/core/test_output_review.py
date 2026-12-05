@@ -72,8 +72,8 @@ def test_size():
 
 
 def test_loss_scalar():
-    assert OutLossModel(coeff_dict=None, scalar_value=None).get_loss_scalar(1) is None
-    assert OutLossModel(coeff_dict={}).get_loss_scalar(5) == 0
+    assert OutLossModel(scalar_value=None).get_loss_scalar(1) is None
+    assert OutLossModel(scalar_value=4.0).get_loss_scalar(5) == 4.0
     assert OutLossModel(coeff_dict={"2": 3}).get_loss_scalar(2) == 12
     total = OutLossModel(
         name="a", group="a", loss_density=np.ones((1, 2)), coeff_dict={}

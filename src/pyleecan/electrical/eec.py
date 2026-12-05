@@ -144,9 +144,9 @@ class EEC(PyleecanModel):
         # Post-Process
         stator_label = machine.stator.get_label(machine=machine)
 
-        if out.mag.Phi_wind is None:
+        if not out.mag.Phi_wind:
             raise FieldMissingError(
-                "OutMag.Phi_wind is None: the simulation stored no winding flux linkage"
+                "OutMag.Phi_wind is empty: the simulation stored no winding flux linkage"
             )
         Phi_wind: Any = out.mag.Phi_wind[stator_label]
 

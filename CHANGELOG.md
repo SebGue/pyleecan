@@ -211,6 +211,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   from the machine), `EEC.Tsta` and `Trot` 20, `OPMatrix.is_output_power` True, `MagFEMM.file_name` "",
   `OutMag.Tem_norm` 0.001; a None of a v1 file loads as the default. `OutMech.meshsolution` is None until the
   mechanical model computes it (it was an empty `MeshSolution`), as the other outputs.
+- Containers empty in place of None: `OutMag.Phi_wind` and `Phi_wind_slice`, `LossModel.coeff_dict` and
+  `OutLossModel.coeff_dict`, `OutMagFEMM.FEMM_dict`, `OutMagElmer.FEA_dict`, `OutMech.FEA_dict` are `{}` by default
+  (also after `clean`), `OPMatrix.col_names` `[]`; test them with `if not x:`. A None of a v1 file loads as empty.
+  `OutLossModel.get_loss_scalar` without coefficients returns `scalar_value` (an empty `coeff_dict` gave 0).
 
 ### Removed
 
