@@ -60,7 +60,7 @@ class MagFEMM(Magnetics):
         Global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
     type_calc_leakage : int, default 0, minimum 0, maximum 1
         0 no leakage calculation / 1 calculation using single slot
-    file_name : str or None, default ""
+    file_name : str, default ""
         Name of the file to save the FEMM model
     FEMM_dict_enforced : dict, default {}
         To enforce user-defined values for FEMM main parameters
@@ -110,7 +110,7 @@ class MagFEMM(Magnetics):
     """Global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     type_calc_leakage: int = Field(default=0, ge=0, le=1)
     """0 no leakage calculation / 1 calculation using single slot"""
-    file_name: str | None = ""
+    file_name: str = ""
     """Name of the file to save the FEMM model"""
     FEMM_dict_enforced: dict[str, Any] = Field(default_factory=dict)
     """To enforce user-defined values for FEMM main parameters"""
@@ -141,6 +141,9 @@ class MagFEMM(Magnetics):
     solution_list: list[FEMMSolutionLabel] = ["B", "A_z^{element}"]
     """Labels of the solutions kept in the mesh solution (``is_get_meshsolution``), among ``SOLUTIONS``; by default
     the ones of the loss models: flux density and vector potential of the elements"""
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("file_name",)
+    """Fields whose None (files of v1) is their default"""
 
     def build_meshsolution(
         self,
@@ -635,7 +638,7 @@ class MagFEMM(Magnetics):
         """
         save_dir = self.get_path_save(output)
 
-        if self.file_name not in [None, ""]:
+        if self.file_name:
             if self.file_name[-4:] != ".fem":
                 file_name = self.file_name + ".fem"
             else:

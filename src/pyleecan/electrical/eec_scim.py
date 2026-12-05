@@ -352,8 +352,6 @@ class EEC_SCIM(EEC):
 
         # Check that OP and temperature are set
         assert self.OP is not None
-        assert self.Tsta is not None
-        assert self.Trot is not None
 
         if self.type_skin_effect:
             # Update skin effect
@@ -446,8 +444,6 @@ class EEC_SCIM(EEC):
         """
 
         assert self.OP is not None
-        assert self.Tsta is not None
-        assert self.Trot is not None
         CondS = machine.stator.winding.conductor
         CondR = machine.rotor.winding.conductor
         felec = self.OP.get_felec()

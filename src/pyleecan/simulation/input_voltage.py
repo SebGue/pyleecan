@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -28,15 +28,15 @@ class InputVoltage(Input):
 
     Attributes
     ----------
-    rot_dir : int or None, default None, minimum -1, maximum 1
+    rot_dir : int, default -1, minimum -1, maximum 1
         Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)
-    angle_rotor_initial : float or None, default 0
+    angle_rotor_initial : float, default 0
         Initial angular position of the rotor at t=0
     PWM : ImportGenPWM or None, default None
         Object to generate PWM signal
-    phase_dir : int or None, default None, minimum -1, maximum 1
+    phase_dir : int, default -1, minimum -1, maximum 1
         Rotation direction of the stator phase (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
-    current_dir : int or None, default None, minimum -1, maximum 1
+    current_dir : int, default -1, minimum -1, maximum 1
         Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
     is_periodicity_t : bool, default False
         True to compute voltage/currents only on one time periodicity (use periodicities defined in axes_dict[time])
@@ -46,15 +46,15 @@ class InputVoltage(Input):
         True if machine is used as a generator
     """
 
-    rot_dir: int | None = Field(default=None, ge=-1, le=1)
+    rot_dir: int = Field(default=ROT_DIR_REF, ge=-1, le=1)
     """Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)"""
-    angle_rotor_initial: float | None = 0
+    angle_rotor_initial: float = 0
     """Initial angular position of the rotor at t=0"""
     PWM: ImportGenPWM | None = None
     """Object to generate PWM signal"""
-    phase_dir: int | None = Field(default=None, ge=-1, le=1)
+    phase_dir: int = Field(default=PHASE_DIR_REF, ge=-1, le=1)
     """Rotation direction of the stator phase (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
-    current_dir: int | None = Field(default=None, ge=-1, le=1)
+    current_dir: int = Field(default=CURRENT_DIR_REF, ge=-1, le=1)
     """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     is_periodicity_t: bool = False
     """True to compute voltage/currents only on one time periodicity (use periodicities defined in axes_dict[time])"""
@@ -62,6 +62,14 @@ class InputVoltage(Input):
     """True to compute voltage/currents only on one angle periodicity (use periodicities defined in axes_dict[angle])"""
     is_generator: bool = False
     """True if machine is used as a generator"""
+
+    _none_is_default: ClassVar[tuple[str, ...]] = (
+        "rot_dir",
+        "angle_rotor_initial",
+        "phase_dir",
+        "current_dir",
+    )
+    """Fields whose None (files of v1) is their default"""
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the electrical module (electrical output filled with voltage).
@@ -109,23 +117,17 @@ class InputVoltage(Input):
         outelec.OP = OP.model_copy(deep=True)
 
         # Set rotor rotation direction
-        if self.rot_dir is None:
-            self.rot_dir = ROT_DIR_REF
-        elif self.rot_dir not in [-1, 1]:
+        if self.rot_dir not in [-1, 1]:
             raise Exception("Cannot enforce rot_dir other than +1 or -1")
         outgeo.rot_dir = self.rot_dir
 
         # Set current rotation direction
-        if self.current_dir is None:
-            self.current_dir = CURRENT_DIR_REF
-        elif self.current_dir not in [-1, 1]:
+        if self.current_dir not in [-1, 1]:
             raise Exception("Cannot enforce current_dir other than +1 or -1")
         outelec.current_dir = self.current_dir
 
         # Set phase rotation direction
-        if self.phase_dir is None:
-            self.phase_dir = PHASE_DIR_REF
-        elif self.phase_dir not in [-1, 1]:
+        if self.phase_dir not in [-1, 1]:
             raise Exception("Cannot enforce phase_dir other than +1 or -1")
         outelec.phase_dir = self.phase_dir
 
@@ -142,7 +144,7 @@ class InputVoltage(Input):
         outelec.phase_dir = self.phase_dir
 
         # Set rotor initial angular position
-        if self.angle_rotor_initial in [0, None]:
+        if self.angle_rotor_initial == 0:
             # Calculate initial position according to machine properties
             self.angle_rotor_initial = simu.machine.comp_angle_rotor_initial()
         output.geo.angle_rotor_initial = self.angle_rotor_initial

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -38,7 +38,7 @@ class OPMatrix(PyleecanModel):
         Output/Input average Electromagnetic Power [W]
     slip_ref : ndarray or None, default None
         Rotor mechanical slip
-    is_output_power : bool or None, default True
+    is_output_power : bool, default True
         True if power given in OP_matrix is the output power, False if it is the input power
     If_ref : ndarray or None, default None
         DC rotor current [Arms]
@@ -62,12 +62,15 @@ class OPMatrix(PyleecanModel):
     """Output/Input average Electromagnetic Power [W]"""
     slip_ref: NDArray | None = None
     """Rotor mechanical slip"""
-    is_output_power: bool | None = True
+    is_output_power: bool = True
     """True if power given in OP_matrix is the output power, False if it is the input power"""
     If_ref: NDArray | None = None
     """DC rotor current [Arms]"""
     col_names: list[Any] | None = None
     """Name of the columns from set_OP_matrix"""
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("is_output_power",)
+    """Fields whose None (files of v1) is their default"""
 
     def get_N_OP(self) -> int:
         """Return the number of Operating point in the matrix.
@@ -126,7 +129,7 @@ class OPMatrix(PyleecanModel):
         if self.Tem_av_ref is not None:
             OP.Tem_av_ref = self.Tem_av_ref[index]
         if self.Pem_av_ref is not None:
-            if self.is_output_power in [None, True]:
+            if self.is_output_power:
                 OP.Pem_av_ref = self.Pem_av_ref[index]
             else:
                 OP.Pem_av_in = self.Pem_av_ref[index]

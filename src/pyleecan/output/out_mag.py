@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import numpy as np
 from pydantic import Field
@@ -66,7 +66,7 @@ class OutMag(PyleecanModel):
         Electromagnetic torque DataTime object including torque per slice [N]
     Phi_wind_slice : {DataND} or None, default None
         Dict of lamination winding fluxlinkage DataTime objects per slice [Wb/m]
-    Tem_norm : float or None, default 0.001
+    Tem_norm : float, default 0.001
         Torque normalization [N.m]
     """
 
@@ -104,8 +104,11 @@ class OutMag(PyleecanModel):
     """Electromagnetic torque DataTime object including torque per slice [N]"""
     Phi_wind_slice: dict[str, DataND] | None = None
     """Dict of lamination winding fluxlinkage DataTime objects per slice [Wb/m]"""
-    Tem_norm: float | None = 0.001
+    Tem_norm: float = 0.001
     """Torque normalization [N.m]"""
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("Tem_norm",)
+    """Fields whose None (files of v1) is their default"""
 
     def clean(self, clean_level: int = 1) -> None:
         """Clean Magnetics standard outputs depending on cleaning level.

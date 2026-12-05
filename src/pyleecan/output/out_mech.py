@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import Field
 
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
@@ -20,7 +19,7 @@ class OutMech(PyleecanModel):
         Dict containing axes data used for the mechanical model
     logger_name : str, default "Pyleecan.Mechanics"
         Name of the logger to use
-    meshsolution : MeshSolution or None, default MeshSolution()
+    meshsolution : MeshSolution or None, default None
         FEA software mesh and solution
     FEA_dict : dict or None, default None
         Dictionary containing the main FEA parameter
@@ -30,7 +29,7 @@ class OutMech(PyleecanModel):
     """Dict containing axes data used for the mechanical model"""
     logger_name: str = "Pyleecan.Mechanics"
     """Name of the logger to use"""
-    meshsolution: MeshSolution | None = Field(default_factory=lambda: MeshSolution())
+    meshsolution: MeshSolution | None = None
     """FEA software mesh and solution"""
     FEA_dict: dict[int | str, Any] | None = None
     """Dictionary containing the main FEA parameter"""

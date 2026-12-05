@@ -206,6 +206,11 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - The colors of the plots are read when a plot is made: a change of the configuration is seen without
   restarting. The files of the library do not hold paths of the computers of their authors any more.
 - Python 3.11 or more, numpy 2, pydantic 2.12 or more.
+- Fields without None when it was only a default: `InputVoltage.rot_dir`, `phase_dir`, `current_dir` are the
+  reference directions (`ROT_DIR_REF`... of `simulation/input.py`) by default, `angle_rotor_initial` 0 (computed
+  from the machine), `EEC.Tsta` and `Trot` 20, `OPMatrix.is_output_power` True, `MagFEMM.file_name` "",
+  `OutMag.Tem_norm` 0.001; a None of a v1 file loads as the default. `OutMech.meshsolution` is None until the
+  mechanical model computes it (it was an empty `MeshSolution`), as the other outputs.
 
 ### Removed
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
@@ -31,9 +31,9 @@ class EEC(PyleecanModel):
         Skin effect for resistance and inductance
     OP : OP or None, default None
         Operating Point
-    Tsta : float or None, default 20
+    Tsta : float, default 20
         Average stator temperature for operational EEC calculation [deg Celsius]
-    Trot : float or None, default 20
+    Trot : float, default 20
         Average rotor temperature for operational EEC calculation [deg Celsius]
     Xkr_skinS : float, default 1
         Skin effect coefficient for resistances at stator side
@@ -53,9 +53,9 @@ class EEC(PyleecanModel):
     """Skin effect for resistance and inductance"""
     OP: _field_type_OP | None = None
     """Operating Point"""
-    Tsta: float | None = 20
+    Tsta: float = 20
     """Average stator temperature for operational EEC calculation [deg Celsius]"""
-    Trot: float | None = 20
+    Trot: float = 20
     """Average rotor temperature for operational EEC calculation [deg Celsius]"""
     Xkr_skinS: float = 1
     """Skin effect coefficient for resistances at stator side"""
@@ -95,6 +95,9 @@ class EEC(PyleecanModel):
         def Phiq_mag(self, value: Any) -> None: ...
 
         def clear_parameters(self, *args: Any, **kwargs: Any) -> None: ...
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("Tsta", "Trot")
+    """Fields whose None (files of v1) is their default"""
 
     def comp_fluxlinkage(
         self, machine: Machine, OP: _OP | None = None, Nt_tot=None
@@ -253,8 +256,6 @@ class EEC(PyleecanModel):
         """
 
         assert self.OP is not None
-        assert self.Tsta is not None
-        assert self.Trot is not None
         CondS = machine.stator.winding.conductor
         felec = self.OP.get_felec()
 

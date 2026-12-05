@@ -11,16 +11,10 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
 
 - [ ] Sign of the nodal forces of `ForceTensor`: the code gives the opposite of the analytical values of its v1
       test; then `test_force_tensor.py` (FEMM, skipped).
-- [ ] Two parameter studies without any check (`test_agsf_rag_variation.py`, `test_compare_rag_var.py`): delete, or
-      keep as examples.
-- [ ] `EEC_SCIM._comp_Lm_FEA`: unfinished in v1 (`NotImplementedError`): finish or delete (`EEC_LSRPM` deleted
-      2026-12-02).
 - [ ] `StressElmer` (the former `StructElmer`; 3 tests skipped; runs up to `process_mesh`): the contacts (`paired_bnds` of `gen_case`) and the
       mesh sizes name lines which the geometry does not have since v1 (`Magnet_0_Top`, `Hole_0_Left`...): contact
       pairs to define again (lines shared by a magnet and the lamination, per hole type), no reference for the
       stresses. Disk test: `SlotM11(H0=0)` is refused, another way to define a rotor without magnets.
-- [ ] [coverage.md](coverage.md): the 37 functions never used (`VectorField.change_periodicity`,
-      `DataND.compare_*_along`, `has_period`...): delete or test (the gaps of the tests: Step 12).
 
 ## Step 11: FEMM 5.0
 
@@ -133,7 +127,32 @@ The tasks are in [phase2_release.md](phase2_release.md) (proposals of the mainta
 (`autosummary`, `napoleon`, PyData theme, MyST optional), marimo, use cases as callable Python objects on generic
 classes shipped with the package, Step 15 before the release.
 
+## Step 16: unused code
+
+Each item deleted, or wired and tested when it is a feature to keep (Step 16 of the plan). Found by the audit of
+the fields accepting None (2026-12-05) and before.
+
+- [ ] [coverage.md](coverage.md): the 37 functions never used (`VectorField.change_periodicity`,
+      `DataND.compare_*_along`, `has_period`...): delete or test (the gaps of the tests: Step 12).
+- [ ] Fields never computed nor read: `OutElec.Arms`, `OutElec.Erms`, `OutLossModel.loss_data`,
+      `DataKeeper.physic`.
+- [ ] Fields read but never computed: `OutGeoLam.per_t`, `OutGeoLam.is_antiper_t` (one reading each),
+      `OutLossModel.loss_model` (never set by the loss models).
+- [ ] Parameters never applied: `MagElmer.rotor_dxf` and `stator_dxf` (only `MagFEMM` passes its own on);
+      `VarSimu.post_keeper_postproc_list` passed to the generated simulations but applied nowhere found (a bug if it
+      is a feature: its post-processings never run).
+- [ ] Two parameter studies without any check (`test_agsf_rag_variation.py`, `test_compare_rag_var.py`): delete, or
+      keep as examples.
+- [ ] `EEC_SCIM._comp_Lm_FEA`: unfinished in v1 (`NotImplementedError`): finish or delete (`EEC_LSRPM` deleted
+      2026-12-02).
+- [ ] Not implemented (None): `jacobian`, `get_ref_point` of `RefLine3`, `RefQuad4`, `RefQuad9`, `RefTriangle6`.
+
 ## Bugs and small fixes
+
+- [ ] FEMM tests failing since the magnetic models of the tables (`c824eafba`, `MagFEMM.solution_list` by default
+      `["B", "A_z^{element}"]`): `test_mag_femm_meshsolution_plots.py` (slotless, Prius: plot of `\mu`),
+      `test_mag_femm_plot_contour.py` (two tests), `test_mag_lut.py::test_losses` (to check); the tests ask for the
+      solutions they plot, or the default list changes.
 
 - [ ] `SlotW11.plot_schematics()` fails on the slot of `Toyota_Prius` (`H1 = 0`: arc of null radius,
       `RadiusArc1Error`); other slots with a null dimension to check.
@@ -157,7 +176,6 @@ classes shipped with the package, Step 15 before the release.
       is used without check and fails later (small pydantic model or type checks in `_core/config/config.py`, a
       warning and the default value). The defaults, the style of the schematics and the labels stay Python
       constants (decided 2026-12-02).
-- [ ] Not implemented (None): `jacobian`, `get_ref_point` of `RefLine3`, `RefQuad4`, `RefQuad9`, `RefTriangle6`.
 - [ ] Constants given as keyword-only defaults by the old generator (`Arc.discretize(MAXSEG_default=5)`...): class
       or module constants.
 - [ ] pyleecan -> Motor-CAD conversion (left for later, 2026-12-01): error without frame or shaft, empty dimensions

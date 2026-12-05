@@ -39,6 +39,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 13. Look-up tables: `LUTdq` on a grid, losses split by model (before the release) | in progress |
 | 14. Use cases: validation and non-regression on the same definitions | in progress (maintainer, 2026-12-02) |
 | 15. Mechanical model: `structural` -> `mechanics` (done), modal, vibration, noise (before the release) | in progress |
+| 16. Unused code: methods, fields, tests never used, deleted or wired (before the release) | to do |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -625,6 +626,12 @@ Before the release (maintainer, 2026-12-02): the names change once.
 - [ ] Modal analysis, vibration and noise: models and their validation cases (Step 14), with the references
       (knowledge base, Step 9).
 - [ ] `StressElmer` (skipped tests, see the backlog) finished or replaced in this step.
+
+### Step 16: unused code
+
+Decided by the maintainer (2026-12-05): the code noticed as unused (methods, fields, tests, parameters never read)
+is gathered in one step, each item deleted, or wired and tested when it is a feature to keep. The list is in the
+backlog (Step 16).
 
 ### Private material of the maintainer
 

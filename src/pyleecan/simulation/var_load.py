@@ -58,7 +58,7 @@ class VarLoad(VarSimu):
                 OPMatrix as class_obj,
             )
 
-            value_obj = class_obj(is_output_power=None)
+            value_obj = class_obj()
             # N0, Id, Iq, Tem, Pem is the most commun OP_matrix format
             if value.shape[1] == 5:
                 value_obj.set_OP_array(value, "N0", "Id", "Iq", "Tem", "Pem")
