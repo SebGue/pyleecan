@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import CondPage, is_single
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.ui_p_cond_type12 import (
     Ui_PCondType12,
@@ -15,7 +17,7 @@ class PCondType12(Ui_PCondType12, CondPage):
     """Name of the conductor in the combobox"""
     fields = ("Wwire", "Wins_wire", "Wins_cond")
     """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
-    strands = {"Nwppc": "Nwpc1"}
+    strands: ClassVar[dict[str, str]] = {"Nwppc": "Nwpc1"}
     """Numbers of strands: name of the spinbox of each field (si_X, in_X)"""
     insulation = ("Wins_wire", "Wins_cond")
     """Fields of the insulation, not used without it"""
@@ -23,9 +25,9 @@ class PCondType12(Ui_PCondType12, CondPage):
     """Schematics (None: the one of the .ui file)"""
     single_image = "Cond12_single"
     """Schematics with one strand"""
-    strand_labels = {"Wwire": ("Strand diameter", "Conductor diameter")}
+    strand_labels: ClassVar[dict[str, tuple[str, str]]] = {"Wwire": ("Strand diameter", "Conductor diameter")}
     """Name of the fields for the user: field, text with several strands, with one"""
-    labels = {
+    labels: ClassVar[dict[str, str]] = {
         "Nwppc": "Strands per hand",
         "Wins_wire": "Insulator thickness",
         "Wins_cond": "Overall diameter",

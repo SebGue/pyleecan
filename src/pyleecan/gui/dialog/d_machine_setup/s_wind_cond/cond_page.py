@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.utils.draft import Draft, missing_fields, missing_message
@@ -33,15 +33,15 @@ class CondPage(DraftPage):
     """Conductor class of the page"""
     cond_name = None
     """Name of the conductor in the combobox"""
-    strands = {}
+    strands: ClassVar[dict[str, str]] = {}
     """Numbers of strands: name of the spinbox of each field (si_X, in_X)"""
     single_image = None
     """Schematics with one strand"""
     insulation: tuple = ()
     """Fields of the insulation, not used without it"""
-    strand_labels = ()
+    strand_labels: ClassVar[dict[str, tuple[str, str]]] = {}
     """Name of the fields for the user: field, text with several strands, with one"""
-    labels = {}
+    labels: ClassVar[dict[str, str]] = {}
     """Name of the other fields"""
     direct_fields = ("cond_mat", "ins_mat")
     """Fields set in the object of the machine, which the draft follows (materials)"""

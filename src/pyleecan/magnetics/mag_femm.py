@@ -119,7 +119,7 @@ class MagFEMM(Magnetics):
     Rag_enforced: float | None = None
     is_set_previous: bool = True
     is_fast_draw: bool = True
-    solution_list: list[FEMMSolutionLabel] = ["B", "A_z^{element}"]
+    solution_list: list[FEMMSolutionLabel] = Field(default=["B", "A_z^{element}"])
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("file_name",)
     """Fields whose None (files of v1) is their default"""

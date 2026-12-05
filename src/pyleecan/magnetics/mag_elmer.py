@@ -124,7 +124,7 @@ class MagElmer(Magnetics):
     stator_dxf: DXFImport | None = None
     import_file: str = ""
     nb_worker: int = 1
-    solution_list: list[ElmerSolutionLabel] = ["B", "A", "H", "J"]
+    solution_list: list[ElmerSolutionLabel] = Field(default=["B", "A", "H", "J"])
 
     def gen_elmer_mesh(self, output: Output) -> bool:
         """Call ElmerGrid process to convert mesh from Gmsh format to Elmer's compatible.

@@ -20,6 +20,8 @@ Converted:
   ``needed(lam.slot, "slot")`` -> ``lam.slot``, ``lam.needed_slot()`` -> ``lam.slot``.
 """
 
+from typing import ClassVar
+
 import ast
 import json
 import re
@@ -156,7 +158,7 @@ class MigrationMap:
                 needed -= self.OPTIONAL.get(method, set())
                 self.possible.setdefault(method, set()).update(needed)
 
-    OPTIONAL = {"run": {"output", "simu", "xoutput"}, "plot": {"machine"}}
+    OPTIONAL: ClassVar[dict[str, set[str]]] = {"run": {"output", "simu", "xoutput"}, "plot": {"machine"}}
     """Containers that a script does not need to give (a simulation builds its
     output)"""
 

@@ -19,17 +19,12 @@ import pytest
 class TestPMSlot11(object):
     """Test that the widget PMSlot11 behave like it should."""
 
-    material_dict = {LIB_KEY: list(), MACH_KEY: list()}
-    material_dict[LIB_KEY] = [
-        Material(name="test1"),
-        Material(name="test2"),
-        Material(name="test3"),
-    ]
-    material_dict[LIB_KEY][0].elec.rho = 0.31
-    material_dict[LIB_KEY][1].elec.rho = 0.32
-    material_dict[LIB_KEY][2].elec.rho = 0.33
-
     def setup_method(self):
+        # Materials of each test (a class attribute was shared and changed by the tests)
+        materials = [Material(name=f"test{ii}") for ii in (1, 2, 3)]
+        for material, rho in zip(materials, (0.31, 0.32, 0.33), strict=True):
+            material.elec.rho = rho
+        self.material_dict = {LIB_KEY: materials, MACH_KEY: list()}
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
         self.test_obj.slot = SlotM11(Zs=8, H0=0.10, W0=0.13, W1=0.14, H1=0.15)
         self.widget = PMSlot11(self.test_obj, material_dict=self.material_dict)

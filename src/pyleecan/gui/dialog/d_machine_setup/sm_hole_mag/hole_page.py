@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from functools import partial
 from math import isfinite
@@ -53,7 +53,7 @@ class HolePage(DraftPage):
     """Name of the hole in the combobox"""
     hole_type = None
     """Hole class of the page"""
-    mats = {}
+    mats: ClassVar[dict[str, str]] = {}
     """Material set by each widget: mat_void, or the one of magnet_X"""
     outputs = ()
     """Outputs of the page: (widget, label, unit, function of the hole and lamination)"""

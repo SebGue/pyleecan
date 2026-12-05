@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from functools import partial
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
@@ -33,7 +33,7 @@ class DraftPage(QWidget):
     """Signal: the machine has a new object"""
     fields: tuple = ()
     """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
-    unit_combos: dict = {}
+    unit_combos: ClassVar[dict[str, tuple[str, ...]]] = {}
     """Units of the fields having a combobox to choose it (widget c_X_unit); the field
     X_is_rad is set as well, if the class has it"""
     image_widget = "img_slot"
