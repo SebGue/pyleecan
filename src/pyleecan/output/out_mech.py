@@ -1,5 +1,3 @@
-"""Gather the outputs of the mechanical model."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -26,10 +24,6 @@ class OutMech(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for the mechanical model"""
     logger_name: str = "Pyleecan.Mechanics"
-    """Name of the logger to use"""
     meshsolution: MeshSolution | None = None
-    """FEA software mesh and solution"""
     FEA_dict: dict[int | str, Any] | None = None
-    """Dictionary containing the main FEA parameter"""

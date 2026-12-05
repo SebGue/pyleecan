@@ -1,5 +1,3 @@
-"""SurfLine define by list of lines that delimit it."""
-
 from __future__ import annotations
 
 from math import ceil
@@ -52,9 +50,7 @@ class Surface(PyleecanModel):
     """Edge color with transparency (RGBA) of the patches of a surface"""
 
     point_ref: Complex = 0j
-    """Center of symmetry"""
     label: str = ""
-    """Label of the surface"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

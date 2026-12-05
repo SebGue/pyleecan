@@ -1,5 +1,3 @@
-"""Abstract class for Bore shape."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -40,9 +38,7 @@ class Bore(PyleecanModel):
     """Color of a stator bore in the plots"""
 
     type_merge_slot: int = Field(default=1, ge=0, le=2)
-    """How to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)"""
     alpha: float = 0
-    """Angular offset for the bore shape [rad]"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

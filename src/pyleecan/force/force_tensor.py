@@ -1,5 +1,3 @@
-"""Force various tensors (Maxwell, magnetostrictive) model for radial flux machines."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -35,9 +33,7 @@ class ForceTensor(Force):
     """
 
     group: str | None = "stator core"
-    """Name of the group selected for magnetic force computation. If None, all the domain is selected"""
     tensor: dict[str, Any] = Field(default_factory=dict)
-    """Force model(s) to be used in addition to the Maxwell tensor (``{"magnetostriction": True}``)"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("tensor",)
     """Fields whose None (files of v1) is their default"""

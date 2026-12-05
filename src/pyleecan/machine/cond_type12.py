@@ -1,5 +1,3 @@
-"""Parallel stranded conductor consisting of at least a single round wire."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -49,15 +47,10 @@ class CondType12(Conductor):
     """Color of the insulation of the conductors in the plots"""
 
     Wwire: float = Field(default=0.015, ge=0)
-    """Single strand diameter without insulation (see schematics) [m]"""
     Wins_cond: float | None = Field(default=0.015, ge=0)
-    """(advanced) cf schematics, conductor diameter [m]"""
     Nwppc: int = Field(default=1, ge=1)
-    """Number of strands in parallel per conductor"""
     Wins_wire: float | None = Field(default=0, ge=0)
-    """(advanced) cf schematics, winding strand insulation thickness [m]"""
     Kwoh: float | None = Field(default=0.5, ge=0)
-    """Winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 
     def _Wins_wire(self) -> float:
         """Thickness of the strand insulation (None: no insulation)."""

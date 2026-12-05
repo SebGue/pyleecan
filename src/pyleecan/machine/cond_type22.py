@@ -1,5 +1,3 @@
-"""Conductor with only surface definition without specifc shape nor isolation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,7 +22,6 @@ class CondType22(Conductor):
     """
 
     Sbar: float = Field(default=0.01, ge=0)
-    """Surface of the Slot [m]"""
 
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None

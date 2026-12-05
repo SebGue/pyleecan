@@ -187,7 +187,6 @@ class SlotMine(Slot):
     """
 
     W0: float = Field(default=0.01, ge=0)
-    """Slot opening [m]"""
 
     _package: ClassVar[str] = "Slot"
 
@@ -203,7 +202,7 @@ first: the class is then known by its name.
 | default value | `Field(default=...)`, a mutable one `Field(default_factory=list)` |
 | min, max | `Field(ge=..., le=...)` |
 | unit | at the end of the description, in brackets: `Slot opening [m]` (read by the GUI) |
-| description | docstring below the field (shown by the editors when hovering it), copied in the `Attributes` section of the class docstring: `W0 : float, default 0.01, minimum 0`, the description on the line below (read at run time, also without the source) |
+| description | `Attributes` section of the class docstring: `W0 : float, default 0.01, minimum 0`, the description on the line below (shown by the editors when hovering the field, read at run time, also without the source) |
 | mother class | base class |
 | methods | methods in the class (first parameter `self`, containers as arguments) |
 | constants | `NAME: ClassVar = value` |

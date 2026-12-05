@@ -1,5 +1,3 @@
-"""Class for Sine Field Pole Bore shape adapted from 'Muller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008.'."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -51,15 +49,10 @@ class BoreSinePole(Bore):
     """Color of the magnets in the plots"""
 
     N: int = Field(default=8, ge=0)
-    """Number of Poles"""
     k: float = Field(default=1, ge=0)
-    """Pole width modifier"""
     delta_d: float = Field(default=0.001, ge=0)
-    """D-axis air gap width [m]"""
     delta_q: float = Field(ge=0)
-    """Q-axis air gap width [m]"""
     W0: float | None = Field(default=None, ge=0)
-    """Width of the pole [m]"""
 
     @staticmethod
     def _get_phi(obj: BoreSinePole, w, *, lam: Lamination) -> float:

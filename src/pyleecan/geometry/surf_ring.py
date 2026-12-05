@@ -1,5 +1,3 @@
-"""SurfRing is a surface between two closed surfaces (lamination surfaces for instance)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -28,9 +26,7 @@ class SurfRing(Surface):
     """
 
     out_surf: Surface = Field(default_factory=lambda: Surface())
-    """Outter surface"""
     in_surf: Surface = Field(default_factory=lambda: Surface())
-    """Inner surface"""
 
     def check(self) -> None:
         """Assert the Surface is correct.

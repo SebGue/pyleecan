@@ -1,5 +1,3 @@
-"""Trapeze defined by the center of symmetry(point_ref), the label, the polar angle, the height and the big and small weight."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -25,11 +23,8 @@ class Trapeze(Surface):
     """
 
     height: float = Field(default=1, ge=0)
-    """The height of the Trapeze [m]"""
     W2: float = Field(default=1, ge=0)
-    """The big base of Trapeze [m]"""
     W1: float = Field(default=1, ge=0)
-    """The small base of the Trapeze [m]"""
 
     def check(self) -> None:
         """Check if the Trapeze object is correct.

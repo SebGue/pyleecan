@@ -1,5 +1,3 @@
-"""Class for the skew (rotor or stator)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Callable
@@ -47,21 +45,13 @@ class Skew(PyleecanModel):
     """
 
     type_skew: str | None = None
-    """Type of skew ("linear", "vshape", "function", "user-defined")"""
     rate: float = 1
-    """Skew rate expressed in terms of slot pitch (stator slot pitch for SCIM, rotor slot pitch for PMSM)"""
     is_step: bool = True
-    """True to define skew as steps"""
     function: Callable[..., Any] | None = None
-    """Function which describes skew pattern"""
     angle_list: list[Any] | None = None
-    """List of skew angles [rad]"""
     z_list: list[Any] | None = None
-    """List of z axis positions for which skew angles are given [m]"""
     Nstep: int | None = Field(default=None, ge=2)
-    """Number of steps if step skew"""
     angle_overall: float | None = Field(default=None, ge=0)
-    """Overall skewing angle [rad]"""
 
     def comp_angle(self, *, lam: Lamination, machine: Machine) -> tuple[list, list]:
         """Compute skew angles and positions, stored in angle_list and z_list.

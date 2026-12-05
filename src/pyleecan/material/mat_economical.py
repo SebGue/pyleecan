@@ -1,5 +1,3 @@
-"""Material ecomomical properties."""
-
 from __future__ import annotations
 
 from pydantic import Field
@@ -19,6 +17,4 @@ class MatEconomical(PyleecanModel):
     """
 
     cost_unit: float | None = Field(default=0.127, ge=0)
-    """Cost of one kilo of material [unit/kg]"""
     unit_name: str | None = "$"
-    """Name of the unit"""

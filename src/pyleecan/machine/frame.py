@@ -1,5 +1,3 @@
-"""Frame of the machine: cylinder around the stator."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -45,13 +43,9 @@ class Frame(PyleecanModel):
     """Color of the frame in the plots"""
 
     Lfra: float | None = Field(default=0.35, ge=0)
-    """Frame length [m]"""
     Rint: float = Field(default=0.2, ge=0)
-    """Frame internal radius [m]"""
     Rext: float = Field(default=0.2, ge=0)
-    """Frame external radius [m]"""
     mat_type: Material = Field(default_factory=lambda: Material())
-    """Frame material"""
 
     def build_geometry(
         self,

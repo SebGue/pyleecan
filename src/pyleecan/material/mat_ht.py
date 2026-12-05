@@ -1,5 +1,3 @@
-"""Material Heat Transfer properties."""
-
 from __future__ import annotations
 
 from pydantic import Field
@@ -25,12 +23,7 @@ class MatHT(PyleecanModel):
     """
 
     lambda_x: float | None = Field(default=1, ge=0)
-    """Thermal conductivity (XY is lamination plane, Z is rotation axis) [W/K]"""
     lambda_y: float | None = Field(default=1, ge=0)
-    """Thermal conductivity (XY is lamination plane, Z is rotation axis) [W/K]"""
     lambda_z: float | None = Field(default=1, ge=0)
-    """Thermal conductivity (XY is lamination plane, Z is rotation axis) [W/K]"""
     Cp: float | None = Field(default=1, ge=0)
-    """Specific heat capacity [W/kg/K]"""
     alpha: float | None = Field(default=0, ge=0)
-    """Thermal expansion coefficient"""

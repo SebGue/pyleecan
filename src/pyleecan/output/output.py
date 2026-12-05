@@ -1,5 +1,3 @@
-"""Main Output object: gather all the outputs of all the modules."""
-
 from __future__ import annotations
 
 from inspect import signature
@@ -69,25 +67,15 @@ class Output(PyleecanModel):
     """Font of the PyVista plots"""
 
     simu: Simulation = Field(default_factory=lambda: Simulation())
-    """Simulation object that generated the Output"""
     path_result: str = ""
-    """Path to the folder to same the results"""
     geo: OutGeo = Field(default_factory=lambda: OutGeo())
-    """Geometry output"""
     elec: OutElec = Field(default_factory=lambda: OutElec())
-    """Electrical module output"""
     mag: OutMag = Field(default_factory=lambda: OutMag())
-    """Magnetic module output"""
     mech: OutMech = Field(default_factory=lambda: OutMech())
-    """Output of the mechanical model"""
     post: OutPost = Field(default_factory=lambda: OutPost())
-    """Post-Processing settings"""
     logger_name: str = "Pyleecan.Output"
-    """Name of the logger to use"""
     force: OutForce = Field(default_factory=lambda: OutForce())
-    """Force module output"""
     loss: OutLoss = Field(default_factory=lambda: OutLoss())
-    """Loss module output"""
 
     def comp_angle_rotor(self, Time: Data) -> np.ndarray:
         """Computes the angular position of the rotor as a function of time and set it as normalization

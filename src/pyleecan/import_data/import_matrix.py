@@ -1,5 +1,3 @@
-"""Abstract class to Import/Generate 1D or D matrix."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -19,7 +17,6 @@ class ImportMatrix(Import):
     """
 
     is_transpose: bool = False
-    """True to transpose the Imported/Generated matrix"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

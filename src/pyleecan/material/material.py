@@ -1,5 +1,3 @@
-"""Material: electrical, magnetic, structural, heat transfer and economical properties."""
-
 from __future__ import annotations
 
 from typing import ClassVar
@@ -43,23 +41,14 @@ class Material(PyleecanModel):
     """Fields whose None in a file means their default value"""
 
     name: str = "Material"
-    """Name of the material"""
     is_isotropic: bool = False
-    """If Isotropic, uniformity in all orientations"""
     elec: MatElectrical = Field(default_factory=lambda: MatElectrical())
-    """Electrical properties of the material"""
     mag: MatMagnetics = Field(default_factory=lambda: MatMagnetics())
-    """Magnetic properties of the material"""
     struct: MatStructural = Field(default_factory=lambda: MatStructural())
-    """Structural properties of the material"""
     HT: MatHT = Field(default_factory=lambda: MatHT())
-    """Heat Transfer properties of the material"""
     eco: MatEconomical = Field(default_factory=lambda: MatEconomical())
-    """Economical properties of the material"""
     desc: str = "Material description"
-    """Material description"""
     path: str = ""
-    """Path to the material file"""
 
     def comp_mass(self, volume: float) -> float:
         """Mass of a volume of the material.

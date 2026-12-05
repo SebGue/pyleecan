@@ -1,5 +1,3 @@
-"""Open Rectangular or trapezoidal slot with wedge."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -54,15 +52,10 @@ class SlotWLSRPM(Slot):
     """
 
     W1: float = Field(default=0.008, ge=0)
-    """Slot bottom side width [m]"""
     W3: float = Field(default=0.0116, ge=0)
-    """Tooth width [m]"""
     H2: float = Field(default=0.0148, ge=0)
-    """Slot height [m]"""
     R1: float = Field(default=0.00075, ge=0)
-    """Top radius [m]"""
     H3: float = Field(default=0.001, ge=0)
-    """Damper winding height [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

@@ -1,5 +1,3 @@
-"""First Step to setup the Machine Type."""
-
 from typing import Any
 
 from PySide6.QtCore import Signal

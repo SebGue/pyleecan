@@ -1,5 +1,3 @@
-"""Open Rectangular or trapezoidal slot with wedge."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -64,19 +62,12 @@ class SlotW10(Slot):
     """
 
     W0: float = Field(default=0.0122, ge=0)
-    """Slot isthmus width [m]"""
     H0: float = Field(default=0.001, ge=0)
-    """Slot isthmus height [m]"""
     H1: float = Field(default=0.0015, ge=0)
-    """Slot wedge radial height or wedge angle [m or rad]"""
     W1: float = Field(default=0.014, ge=0)
-    """Slot wedge width [m]"""
     H2: float = Field(default=0.0325, ge=0)
-    """Slot height below wedge [m]"""
     W2: float = Field(default=0.0122, ge=0)
-    """Slot bottom width [m]"""
     H1_is_rad: bool = False
-    """H1 unit, False for m, True for rad"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

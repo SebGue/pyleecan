@@ -1,5 +1,3 @@
-"""Page to set the Slot Type 62."""
-
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pole_page import PolePage
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.ui_pw_slot62 import Ui_PWSlot62
 from pyleecan.slot.slot_w62 import SlotW62

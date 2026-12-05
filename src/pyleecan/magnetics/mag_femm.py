@@ -1,5 +1,3 @@
-"""Magnetic module: Finite Element model with FEMM."""
-
 from __future__ import annotations
 
 import os
@@ -105,42 +103,23 @@ class MagFEMM(Magnetics):
     ("A_z"). FEMM 4.2: mu_y and the energy density NaN"""
 
     Kmesh_fineness: float = 1
-    """Global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     Kgeo_fineness: float = 1
-    """Global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     type_calc_leakage: int = Field(default=0, ge=0, le=1)
-    """0 no leakage calculation / 1 calculation using single slot"""
     file_name: str = ""
-    """Name of the file to save the FEMM model"""
     FEMM_dict_enforced: dict[str, Any] = Field(default_factory=dict)
-    """To enforce user-defined values for FEMM main parameters"""
     is_save_meshsolution_as_file: bool = False
-    """To save FEA and mesh as h5 files to save memory"""
     is_sliding_band: bool = True
-    """False to desactivate the sliding band"""
     transform_list: list[Any] = Field(default_factory=list)
-    """List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)"""
     rotor_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
     stator_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
     import_file: str | None = None
-    """To import an existing femm file"""
     is_close_femm: bool = True
-    """To close femm automatically after the simulation"""
     is_show_window: bool = False
-    """True to start FEMM with its window (to follow the drawing and the solving), else without"""
     nb_worker: int = 1
-    """To run FEMM in parallel (the parallelization is on the time loop)"""
     Rag_enforced: float | None = None
-    """To enforce a different radius value for air-gap outputs [m]"""
     is_set_previous: bool = True
-    """True set previous .ans result file in current .fem to use it as initialization and speed up calculation time"""
     is_fast_draw: bool = True
-    """True to use the symetry of the lamination to draw the machine faster"""
     solution_list: list[FEMMSolutionLabel] = ["B", "A_z^{element}"]
-    """Labels of the solutions kept in the mesh solution (``is_get_meshsolution``), among ``SOLUTIONS``; by default
-    the ones of the loss models: flux density and vector potential of the elements"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("file_name",)
     """Fields whose None (files of v1) is their default"""

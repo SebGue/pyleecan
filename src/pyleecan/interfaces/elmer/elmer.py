@@ -1,5 +1,3 @@
-"""Abstract parent class for all Elmer related convienence classes."""
-
 from __future__ import annotations
 
 from typing import ClassVar
@@ -28,4 +26,3 @@ class Elmer(PyleecanModel):
     """Keyword closing a section"""
 
     logger_name: str = "Pyleecan.Elmer"
-    """Name of the logger to use"""

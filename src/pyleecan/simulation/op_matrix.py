@@ -1,5 +1,3 @@
-"""Define the Operating Point of a variable speed simulation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -47,27 +45,16 @@ class OPMatrix(PyleecanModel):
     """
 
     N0: NDArray | None = None
-    """Rotor speed [rpm]"""
     Id_ref: NDArray | None = None
-    """D-axis current rms value [Arms]"""
     Iq_ref: NDArray | None = None
-    """Q-axis current rms value [Arms]"""
     Ud_ref: NDArray | None = None
-    """D-axis voltage rms value [Vrms]"""
     Uq_ref: NDArray | None = None
-    """Q-axis voltage rms value [Vrms]"""
     Tem_av_ref: NDArray | None = None
-    """Output average electromagnetic torque [N.m]"""
     Pem_av_ref: NDArray | None = None
-    """Output/Input average Electromagnetic Power [W]"""
     slip_ref: NDArray | None = None
-    """Rotor mechanical slip"""
     is_output_power: bool = True
-    """True if power given in OP_matrix is the output power, False if it is the input power"""
     If_ref: NDArray | None = None
-    """DC rotor current [Arms]"""
     col_names: list[Any] | None = None
-    """Name of the columns from set_OP_matrix"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("is_output_power",)
     """Fields whose None (files of v1) is their default"""

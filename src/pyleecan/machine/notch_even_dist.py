@@ -1,5 +1,3 @@
-"""Class for evenly distributed notches (according to Zs)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -28,9 +26,7 @@ class NotchEvenDist(Notch):
     """
 
     alpha: float = 0
-    """Angular positon of the first notch (0 is middle of first tooth) [rad]"""
     notch_shape: Slot = Field(default_factory=lambda: Slot())
-    """Shape of the Notch"""
 
     def build_geometry_key(
         self,

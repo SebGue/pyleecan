@@ -1,6 +1,3 @@
-"""Dialog of the options of the GUI."""
-
-
 from PySide6.QtWidgets import QDialog
 
 from pyleecan.gui.widgets.gui_option.ui_gui_option import Ui_GUIOption

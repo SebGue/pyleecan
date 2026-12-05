@@ -1,5 +1,3 @@
-"""Short-circuit winding (e.g. squirrel cage type)."""
-
 from __future__ import annotations
 
 

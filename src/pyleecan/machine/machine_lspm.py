@@ -1,5 +1,3 @@
-"""Line Start Permanent Magnet Machine."""
-
 from __future__ import annotations
 
 from pydantic import Field
@@ -22,9 +20,7 @@ class MachineLSPM(MachineSync):
     """
 
     rotor: LamSquirrelCageMag = Field(default_factory=lambda: LamSquirrelCageMag())
-    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Stator"""
 
     def check(self) -> None:
         """Check that the Machine object is correct.

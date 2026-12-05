@@ -1,5 +1,3 @@
-"""A study defined once, the engine of the use cases."""
-
 from __future__ import annotations
 
 import itertools
@@ -61,25 +59,15 @@ class UseCase(PyleecanModel):
     """
 
     name: str = ""
-    """Name of the use case (and of its simulation)"""
     description: str = ""
-    """What the use case studies"""
     machines: list[Machine | str] = Field(default_factory=list)
-    """Machines (objects, or names of machines of the library: "Toyota_Prius"); several: an axis of comparison"""
     axes: dict[str, dict[str, dict[str, Any]]] = Field(default_factory=dict)
-    """Other comparisons: by axis name, the changes of the simulation by variant label ({"mesh": {"coarse": {"mag": {"Kmesh_fineness": 0.5}}, "fine": {"mag": {"Kmesh_fineness": 2}}}})"""
     simu_changes: dict[str, Any] = Field(default_factory=dict)
-    """Changes of the simulation of every variant, after the ones of the variant ({"input": {"Nrev": 2}})"""
     fast: dict[str, Any] = Field(default_factory=dict)
-    """Changes of the use case at the fidelity "fast" ({"n_Id": 2, "simu_changes": {"mag": {...}}})"""
     results: dict[str, str] = Field(default_factory=dict)
-    """Other values asked, by name: their path in the output ("mag.Tem_av", "xoutput_dict.Tem_av.result")"""
     references: list[Reference] = Field(default_factory=list)
-    """Expected values of the results, with their tolerance and source"""
     save_path: str = ""
-    """File of the output (JSON); at the fidelity "fast", with "_fast" before the extension; "": not saved"""
     is_reuse_output: bool = False
-    """True to load the output of save_path when the file exists instead of running the simulation"""
 
     def __call__(self, fidelity: Literal["full", "fast"] = "full") -> UseCaseResult:
         """Run the use case: a copy at the fidelity, its dependencies, its simulation, its values.

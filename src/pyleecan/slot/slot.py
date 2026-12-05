@@ -1,5 +1,3 @@
-"""Generic class for slot (abstract)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -67,11 +65,8 @@ class Slot(PyleecanModel):
     """Color of the slot wedges in the plots"""
 
     Zs: int = Field(default=36, ge=0)
-    """Slot number"""
     wedge_mat: Material | None = None
-    """Material for the wedge, if None no wedge"""
     is_bore: bool = True
-    """True if the Slot is on the bore radius, False for yoke"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

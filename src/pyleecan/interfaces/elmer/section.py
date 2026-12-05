@@ -1,5 +1,3 @@
-"""Sections of an Elmer Solver Input File, and the values written in them."""
-
 from __future__ import annotations
 
 from io import StringIO
@@ -29,16 +27,11 @@ class Section(Elmer):
     """
 
     section: str = ""
-    """Name of the section"""
     id: int | None = None
-    """Index of a numbered section"""
     comment: str = ""
-    """Section global comment"""
 
     statements: dict[str, Any] = Field(alias="_statements", default_factory=dict)
-    """Internal dict to store the sections statements"""
     comments: dict[str, Any] = Field(alias="_comments", default_factory=dict)
-    """Internal dict to store comments on single statements"""
 
     def __delitem__(self, key) -> None:
         """Called to implement deletion of self[key]."""

@@ -1,5 +1,3 @@
-"""Arc Hole for SyRM."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -56,13 +54,9 @@ class HoleM54(Hole):
     """
 
     H0: float = Field(default=0.003, ge=0)
-    """Hole depth [m]"""
     H1: float = Field(default=0, ge=0)
-    """Hole width [m]"""
     W0: float = Field(default=0.013, ge=0)
-    """Hole angular width [rad]"""
     R1: float = Field(default=0.02, ge=0)
-    """Hole radius [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

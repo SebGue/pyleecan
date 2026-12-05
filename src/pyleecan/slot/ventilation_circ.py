@@ -1,5 +1,3 @@
-"""Circular axial ventilation duct."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,9 +47,7 @@ class VentilationCirc(Hole):
     """
 
     D0: float = Field(default=1, ge=0)
-    """Hole diameters [m]"""
     H0: float = Field(default=1, ge=0)
-    """Radius of the hole centers [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.

@@ -1,5 +1,3 @@
-"""Page to set the Hole from DXF."""
-
 from typing import Any
 
 from PySide6.QtCore import Qt, Signal

@@ -1,5 +1,3 @@
-"""Loss module object that contain the loss models."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -40,17 +38,11 @@ class Loss(PyleecanModel):
     """
 
     logger_name: str = "Pyleecan.Loss"
-    """Name of the logger to use"""
     model_dict: dict[str, LossModel] = Field(default_factory=dict)
-    """Dict of loss model whose key is a lamination and value is the associated loss model (alternative to model_index/model_list)"""
     Tsta: float = 20
-    """Average stator temperature for Loss calculation [deg Celsius]"""
     Trot: float = 20
-    """Average rotor temperature for Loss calculation [deg Celsius]"""
     is_get_meshsolution: bool = False
-    """True to save loss density map as meshsolution"""
     is_clean_magmesh: bool = False
-    """True to clean meshsolution from OutMag after loss calculation"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("model_dict",)
     """Fields whose None (files of v1) is their default"""

@@ -1,5 +1,3 @@
-"""Step to set the lamination pole (for WRSM)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

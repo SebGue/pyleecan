@@ -1,5 +1,3 @@
-"""Multi-objectives optimization problem with some constraints."""
-
 from __future__ import annotations
 
 import random
@@ -53,7 +51,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     """
 
     toolbox: Any = None
-    """DEAP toolbox"""
 
     def check_cstr(self, indiv: Any) -> bool:
         """Check the number of constraints violations of the individual.

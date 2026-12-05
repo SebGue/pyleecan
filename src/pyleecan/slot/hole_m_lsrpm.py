@@ -1,5 +1,3 @@
-"""V shape slot for buried magnet."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -60,21 +58,13 @@ class HoleMLSRPM(HoleMag):
     """
 
     H1: float = Field(default=0.002373479, ge=0)
-    """Magnet depth [m]"""
     W0: float = Field(default=0.00388, ge=0)
-    """Magnet top width [m]"""
     W1: float = Field(default=0.219911482, ge=0)
-    """Magnet width angular 1 [rad]"""
     W2: float = Field(default=0.0007, ge=0)
-    """Small distance [m]"""
     R1: float = Field(default=0.0003, ge=0)
-    """Rounding radius [m]"""
     R2: float = 0.019327
-    """Radius 2 [m]"""
     R3: float = 0.0165
-    """Radius 3 [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Magnet of the hole"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

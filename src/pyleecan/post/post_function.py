@@ -1,5 +1,3 @@
-"""Post-processing from a user-defined function."""
-
 from __future__ import annotations
 
 from typing import Any, Callable
@@ -17,4 +15,3 @@ class PostFunction(Post):
     """
 
     run: Callable[..., Any] | None = None
-    """Post-processing that takes an output in argument"""

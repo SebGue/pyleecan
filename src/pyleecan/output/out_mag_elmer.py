@@ -1,5 +1,3 @@
-"""Class to store outputs related to MagElmer magnetic model."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -17,7 +15,6 @@ class OutMagElmer(OutInternal):
     """
 
     FEA_dict: dict[int | str, Any] | None = None
-    """Dictionary containing the main FEA parameters"""
 
     def clean(self, clean_level: int = 1) -> None:
         """Clean MagElmer outputs depending on cleaning level.

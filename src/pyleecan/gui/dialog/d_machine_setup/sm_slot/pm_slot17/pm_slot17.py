@@ -1,5 +1,3 @@
-"""Page to set the Slot Magnet Type 17 (no field: the length of the magnet)."""
-
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.mag_page import MagPage
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.ui_pm_slot17 import Ui_PMSlot17
 from pyleecan.gui.utils.draft import Draft, missing_fields, missing_message

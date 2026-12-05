@@ -1,5 +1,3 @@
-"""Setup of QGroupBox for output for Winding Conductor."""
-
 from typing import Any
 
 from PySide6.QtCore import QSize

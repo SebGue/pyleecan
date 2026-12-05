@@ -1,5 +1,3 @@
-"""Store segment elements for 2D mesh."""
-
 from __future__ import annotations
 
 from typing import Optional, Tuple

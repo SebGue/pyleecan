@@ -1,5 +1,3 @@
-"""XOutput object: gather all the outputs of all the modules for multiple simulations."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -60,17 +58,11 @@ class XOutput(Output):
     """Font size of the legends"""
 
     paramexplorer_list: list[ParamExplorer] = Field(default_factory=list)
-    """List containing ParamExplorer"""
     output_list: list[Output | None] = Field(default_factory=list)
-    """List containing Output (or Xoutput) for each simulation"""
     xoutput_dict: dict[str, DataKeeper] = Field(default_factory=dict)
-    """Dictionary containing DataKeeper"""
     nb_simu: int = Field(default=0, ge=0)
-    """Number of simulations excluding reference simulation"""
     xoutput_ref: Output | None = None
-    """Xoutput (or Output) of the reference simulation (only if is_keep_all_output is True and not included in output_list)"""
     xoutput_ref_index: int | None = None
-    """Index of the Xoutput (or Output) of the reference simulation in the output_list (only if is_keep_all_output is True)"""
 
     def __delitem__(self, key):
         """Called to implement deletion of self[key]."""

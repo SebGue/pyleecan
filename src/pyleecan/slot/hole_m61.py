@@ -1,5 +1,3 @@
-"""U-shaped hole in two symmetric halves, with up to four rectangular magnets."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -75,27 +73,16 @@ class HoleM61(HoleMag):
     """
 
     W0: float = Field(ge=0)
-    """Distance beetween two Hole [m]"""
     W1: float | None = Field(default=None, ge=0)
-    """Magnet width [m]"""
     W2: float | None = Field(default=None, ge=0)
-    """Magnet width [m]"""
     W3: float = Field(ge=0)
-    """Tooth width [m]"""
     H0: float = Field(ge=0)
-    """Distance from the lamination bore [m]"""
     H1: float = Field(ge=0)
-    """Magnet height [m]"""
     H2: float = Field(ge=0)
-    """Distance beetween the lamination bore and top of the slot [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Second Magnet"""
     magnet_2: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Third Magnet"""
     magnet_3: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Fourth Magnet"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

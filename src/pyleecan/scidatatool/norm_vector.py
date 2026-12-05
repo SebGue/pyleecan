@@ -1,5 +1,3 @@
-"""Normalization by a given vector."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,7 +22,6 @@ class NormVector(Normalization):
     """
 
     vector: NDArray
-    """Vector to replace axis values"""
 
     def normalize(
         self,

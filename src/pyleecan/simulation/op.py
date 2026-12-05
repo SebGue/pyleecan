@@ -1,5 +1,3 @@
-"""Define the Operating Point of the simulation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -31,17 +29,11 @@ class OP(PyleecanModel):
     """
 
     N0: float | None = None
-    """Rotor speed [rpm]"""
     felec: float | None = None
-    """Electrical Frequency [Hz]"""
     Tem_av_ref: float | None = None
-    """Output average electromagnetic torque [N.m]"""
     Pem_av_ref: float | None = None
-    """Output average Electromagnetic Power [W]"""
     Pem_av_in: float | None = None
-    """Input average power (e.g. for generator mode) [W]"""
     efficiency: float | None = None
-    """Efficiency"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

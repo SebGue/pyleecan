@@ -1,5 +1,3 @@
-"""Magnetic model of a PMSM from a look-up table on a grid of dq currents."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,7 +28,6 @@ class MagLUTdq(MagLUT):
     """
 
     LUT_enforced: LUTdq | None = None  # ty: ignore[invalid-mutable-override]
-    """Look-up table on a grid of dq currents with the outputs of its simulations (``UseCaseLUTdq``)"""
 
     def comp_weights(self, output: Output, *, Time: Data) -> dict[int, np.ndarray]:
         """Weights of the simulations of the table at the time steps of the simulation: bilinear on the grid at the

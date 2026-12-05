@@ -1,5 +1,3 @@
-"""Electric module: Electrical Equivalent Circuit for Squirrel Cage Induction Machine."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
@@ -59,35 +57,20 @@ class EEC_SCIM(EEC):
     """
 
     Rfe: float | None = None
-    """Iron loss resistance [Ohm]"""
     L1: float | None = None
-    """Stator phase inductance [H]"""
     R2: float | None = None
-    """Rotor phase resistance [Ohm]"""
     L2: float | None = None
-    """Rotor phase inductance [H]"""
     K21Z: float | None = None
-    """Transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance"""
     K21I: float | None = None
-    """Transformation ratio from secondary (2, rotor) to primary (1, stator) for current"""
     Im_table: NDArray | None = None
-    """Array of magnetizing current [Arms]"""
     Lm_table: NDArray | None = None
-    """Array of magnetizing inductance function of Im_table [H]"""
     I1: Complex | None = None
-    """Stator phase current (after solve) [Arms]"""
     I2: Complex | None = None
-    """Rotor phase current (after solve) [Arms]"""
     U1: Complex | None = None
-    """Stator phase voltage (after solve) [Vrms]"""
     U2: Complex | None = None
-    """Rotor phase voltage (after solve) [Vrms]"""
     If: Complex | None = None
-    """Iron loss current (after solve) [Arms]"""
     Lm: float | None = None
-    """Magnetizing inductance (after solve) [H]"""
     Im: Complex | None = None
-    """Magnetizing current (after solve) [Arms]"""
 
     def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
         """Calculate magnetizing flux (not used).

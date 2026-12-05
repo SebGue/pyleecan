@@ -1,5 +1,3 @@
-"""Matplotlib figure with its toolbar."""
-
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 

@@ -1,5 +1,3 @@
-"""Page to set the Slot Type 21."""
-
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot21.ui_pw_slot21 import Ui_PWSlot21
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import H1_UNITS, SlotPage
 from pyleecan.slot.slot_w21 import SlotW21

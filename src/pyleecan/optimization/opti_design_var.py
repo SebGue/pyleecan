@@ -1,5 +1,3 @@
-"""Abstract class for OptiDesignVar (Optimization)."""
-
 from __future__ import annotations
 
 from copy import deepcopy
@@ -23,6 +21,4 @@ class OptiDesignVar(ParamExplorer):
     """
 
     space: list[Any] = Field(default_factory=partial(deepcopy, [0, 1]))
-    """Space of the variable"""
     get_value: Callable[..., Any] | None = None
-    """Function of the space to initiate the variable"""

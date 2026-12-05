@@ -1,5 +1,3 @@
-"""Abstract class whose childs enable to store outputs related to a specific model."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

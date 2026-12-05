@@ -1,5 +1,3 @@
-"""Input to skip the electrical module and start with the magnetic one."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -36,11 +34,8 @@ class InputCurrent(InputVoltage):
     """
 
     Is: ImportMatrix | None = None
-    """Stator currents as a function of time (each column correspond to one phase) to import [A]"""
     Ir: ImportMatrix | None = None
-    """Rotor currents as a function of time (each column correspond to one phase) to import [A]"""
     Is_harm: ImportData | None = None
-    """Stator harmonic currents [A]"""
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the magnetic module (electrical output).

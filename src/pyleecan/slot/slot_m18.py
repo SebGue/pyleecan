@@ -1,5 +1,3 @@
-"""Polar Ring magnet."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -51,7 +49,6 @@ class SlotM18(Slot):
     """
 
     H0: float = Field(default=0.001, ge=0)
-    """Magnet Height [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

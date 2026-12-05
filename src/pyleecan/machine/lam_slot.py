@@ -1,5 +1,3 @@
-"""Lamination with empty Slot."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,7 +28,6 @@ class LamSlot(Lamination):
     """
 
     slot: Slot = Field(default_factory=lambda: Slot())
-    """Lamination Slot"""
 
     def check(self) -> None:
         """Check that the Lamination object is correct.

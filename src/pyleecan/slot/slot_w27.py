@@ -1,5 +1,3 @@
-"""Semi-closed trapezoidal without fillet without wedge (flat bottom)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -66,21 +64,13 @@ class SlotW27(Slot):
     """
 
     H0: float = Field(default=0.003, ge=0)
-    """Slot isthmus height [m]"""
     H1: float = Field(default=0, ge=0)
-    """Slot first part height [m]"""
     H2: float = Field(default=0.02, ge=0)
-    """Slot second part height [m]"""
     W0: float = Field(default=0.003, ge=0)
-    """Slot isthmus width [m]"""
     W1: float = Field(default=0.013, ge=0)
-    """Slot top width [m]"""
     W2: float = Field(default=0.01, ge=0)
-    """Slot middle width [m]"""
     W3: float = Field(default=0.003, ge=0)
-    """Slot bottom width [m]"""
     is_trap_wind: bool = False
-    """If True, split the winding on the trapezium bases. Else split at the middle height as usual"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

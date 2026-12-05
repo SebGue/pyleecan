@@ -1,5 +1,3 @@
-"""Electric module object for electrical equivalent circuit simulation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -47,19 +45,12 @@ class Electrical(PyleecanModel):
     """
 
     eec: EEC | None = None
-    """Electrical Equivalent Circuit"""
     logger_name: str = "Pyleecan.Electrical"
-    """Name of the logger to use"""
     freq_max: float = 40000
-    """Maximum frequency to calculate voltage and current harmonics [Hz]"""
     Tsta: float = 20
-    """Average stator temperature for Electrical calculation [deg Celsius]"""
     Trot: float = 20
-    """Average rotor temperature for Electrical calculation [deg Celsius]"""
     type_skin_effect: int = 1
-    """Skin effect for resistance and inductance"""
     is_skin_effect_inductance: bool = True
-    """True to include skin effect on inductance if type_skin_effect != False"""
 
     def comp_power(self, out_dict: dict, machine):
         """Compute the electrical average power.

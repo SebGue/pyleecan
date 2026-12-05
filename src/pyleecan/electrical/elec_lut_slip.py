@@ -1,5 +1,3 @@
-"""Electrical model of a SCIM from a look-up table."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -26,7 +24,6 @@ class ElecLUTslip(Electrical):
     """
 
     LUT_enforced: LUTslip | None = None
-    """Look-up table of the machine (its equivalent circuit with the magnetizing tables Lm_table, Im_table)"""
 
     def set_eec_parameters(self, eec: EEC, *, machine: Machine) -> None:
         """Set the parameters of the equivalent circuit at its operating point from the look-up table.

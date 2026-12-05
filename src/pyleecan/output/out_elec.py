@@ -1,5 +1,3 @@
-"""Gather the electric module outputs."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -70,43 +68,24 @@ class OutElec(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Electrical"""
     Is: DataND | None = None
-    """Stator currents DataTime object [A]"""
     Ir: DataND | None = None
-    """Rotor currents as a function of time (each column correspond to one phase) [A]"""
     logger_name: str = "pyleecan.Electrical"
-    """Name of the logger to use"""
     Pj_losses: float | None = None
-    """Electrical Joule losses [W]"""
     Us: DataND | None = None
-    """Stator voltage as a function of time (each column correspond to one phase) [V]"""
     internal: OutInternal | None = None
-    """OutInternal object containg outputs related to a specific model"""
     OP: _field_type_OP | None = None
-    """Operating Point"""
     Pem_av: float | None = None
-    """Average Electromagnetic power [W]"""
     Tem_av: float | None = None
-    """Average Electromagnetic torque [N.m]"""
     phase_dir: int | None = Field(default=None, ge=-1, le=1)
-    """Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
     current_dir: int | None = Field(default=None, ge=-1, le=1)
-    """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     PWM: ImportGenPWM | None = None
-    """Object to generate PWM signal"""
     eec: EEC | None = None
-    """Electric Equivalent Circuit used for OP resolution"""
     P_out: float | None = None
-    """Output power [W]"""
     Jrms: float | None = Field(default=None, ge=0)
-    """RMS current density in slots [A/m2]"""
     P_in: float | None = None
-    """Input power [W]"""
     Arms: float | None = None
-    """RMS linear current density along airgap [A/m]"""
     Erms: float | None = None
-    """RMS back-emf [V]"""
 
     def comp_PWM_theoretical_frequencies(
         self, freq_max: float = 50e3

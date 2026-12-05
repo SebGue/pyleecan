@@ -1,5 +1,3 @@
-"""Abstract class for BH curve model."""
-
 from __future__ import annotations
 
 from pydantic import Field
@@ -19,6 +17,4 @@ class ModelBH_arctangent(ModelBH):
     """
 
     k: float | None = None
-    """BH curve parameter [T]"""
     mu_a: float | None = None
-    """Saturation permeability parameter"""

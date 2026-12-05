@@ -1,5 +1,3 @@
-"""Widget to select the path to a file or a folder (Vertical layout)."""
-
 from PySide6.QtWidgets import (
     QPushButton,
     QLineEdit,

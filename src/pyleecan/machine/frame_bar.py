@@ -1,5 +1,3 @@
-"""Machine frame with polar structural bars between frame and outer lamination."""
-
 from __future__ import annotations
 
 from copy import deepcopy
@@ -31,9 +29,7 @@ class FrameBar(Frame):
     """
 
     Nbar: int = Field(default=8, ge=1)
-    """Number of bars [m]"""
     wbar: float = Field(default=0.01, ge=0)
-    """Width of bars [m]"""
 
     def build_geometry(
         self,

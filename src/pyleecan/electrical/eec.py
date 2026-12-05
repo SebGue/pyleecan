@@ -1,5 +1,3 @@
-"""Equivalent Electrical Circuit abstract class."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -50,25 +48,15 @@ class EEC(PyleecanModel):
     """
 
     type_skin_effect: int = 1
-    """Skin effect for resistance and inductance"""
     OP: _field_type_OP | None = None
-    """Operating Point"""
     Tsta: float = 20
-    """Average stator temperature for operational EEC calculation [deg Celsius]"""
     Trot: float = 20
-    """Average rotor temperature for operational EEC calculation [deg Celsius]"""
     Xkr_skinS: float = 1
-    """Skin effect coefficient for resistances at stator side"""
     Xke_skinS: float = 1
-    """Skin effect coefficient for inductances at stator side"""
     Xkr_skinR: float = 1
-    """Skin effect coefficient for resistances at rotor side"""
     Xke_skinR: float = 1
-    """Skin effect coefficient for inductances at rotor side"""
     R1: float | None = None
-    """Stator phase resistance [Ohm]"""
     fluxlink: Magnetics | None = None
-    """Magnetic model for flux linkage calculation"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

@@ -1,5 +1,3 @@
-"""Gather the loss module outputs."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal, cast
@@ -42,21 +40,13 @@ class OutLoss(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Magnetics"""
     loss_dict: dict[str, OutLossModel] = Field(default_factory=dict)
-    """Dict containing OutLossModel objects for each type of loss"""
     logger_name: str = "Pyleecan.Loss"
-    """Name of the logger to use"""
     meshsolution: MeshSolution | None = None
-    """FEA software mesh and solution"""
     P_in: float | None = None
-    """Input electric power used to calculate efficiency [W]"""
     P_out: float | None = None
-    """Output mechanical power used to calculate efficiency [W]"""
     efficiency: float | None = None
-    """Efficiency (p.u)"""
     Tmech_av: float | None = None
-    """Average mechanical torque [Nm]"""
 
     def __getitem__(self, idx):
         """Method to behave like a dict and iterate in the object."""

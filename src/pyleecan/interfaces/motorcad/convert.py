@@ -1,5 +1,3 @@
-"""Conversion of a machine between pyleecan and another software (abstract)."""
-
 from __future__ import annotations
 
 import os
@@ -66,15 +64,10 @@ class Convert(PyleecanModel):
     """
 
     other_unit_dict: dict[str, Any] = Field(default_factory=dict)
-    """Convertion unit file .mot into unit_dict"""
     other_dict: dict[str, Any] = Field(default_factory=dict)
-    """Convertion file .mot in dict"""
     machine: Machine | None = None
-    """Machine pyleecan"""
     rules_list: list[Any] = Field(default_factory=list)
-    """List differents rules"""
     is_P_to_other: bool = False
-    """Booleen to select the direction of conversion"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

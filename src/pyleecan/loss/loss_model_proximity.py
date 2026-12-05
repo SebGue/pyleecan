@@ -1,5 +1,3 @@
-"""Proximity Loss Model Class."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -27,7 +25,6 @@ class LossModelProximity(LossModel):
     """
 
     k_p: float | None = None
-    """Proximity loss coefficient [W/kg]"""
 
     def comp_coeff(self, *, Tsta: float, simu: Simulation) -> float:
         """Compute the Proximity loss coefficient [W/kg].

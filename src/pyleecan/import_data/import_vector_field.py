@@ -1,5 +1,3 @@
-"""Abstract class for Data Import/Generation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -28,11 +26,8 @@ class ImportVectorField(PyleecanModel):
     """
 
     components: dict[str, ImportData] = Field(default_factory=dict)
-    """Dict of components (e.g. {"radial": ImportData})"""
     name: str = ""
-    """Name of the vector field"""
     symbol: str = ""
-    """Symbol of the vector field"""
 
     def get_data(self) -> VectorField:
         """Generate VectorField object.

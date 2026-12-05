@@ -1,5 +1,3 @@
-"""Lamination with Slot for Magnets."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -31,9 +29,7 @@ class LamSlotM(LamSlot):
     """
 
     mur_lin_matrix: NDArray | None = None
-    """Matrix to enforce a different relative magnetic permeability for each magnet layer (shape: [Nrad, Ntan, Zs])"""
     Brm20_matrix: NDArray | None = None
-    """Matrix to enforce a different magnet remanence induction at 20degC for each magnet layer (shape: [Nrad, Ntan, Zs])"""
 
     def _magnets(self) -> list:
         """Magnets of the lamination (the north one first)."""

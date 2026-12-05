@@ -1,5 +1,3 @@
-"""Input to start with the mechanical one."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,7 +22,6 @@ class InputForce(Input):
     """
 
     P: ImportVectorField | None = None
-    """Magnetic air-gap surface force [N.m^2]"""
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the mechanical model (skip force computation).

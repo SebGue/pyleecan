@@ -1,5 +1,3 @@
-"""Class to hande slices in magnetics model."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -46,21 +44,13 @@ class SliceModel(PyleecanModel):
     """
 
     type_distribution: str | None = None
-    """Type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")"""
     Nslices: int = 5
-    """Number of slices"""
     z_list: list[Any] | None = None
-    """List of slice positions [m]"""
     angle_rotor: NDArray | None = None
-    """Array of rotor skew angles in case of skew [rad]"""
     angle_stator: NDArray | None = None
-    """Array of stator skew angles in case of skew [rad]"""
     L: float | None = None
-    """Machine length (mean of rotor/stator lengths) [m]"""
     is_step: bool | None = None
-    """True to define slices as steps"""
     is_skew: bool | None = None
-    """True if slices account for skew"""
 
     def get_data(self) -> DataPattern:
         """Return the slice data object.

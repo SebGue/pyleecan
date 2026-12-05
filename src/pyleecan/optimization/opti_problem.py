@@ -1,5 +1,3 @@
-"""Multi-objectives optimization problem with some constraints."""
-
 from __future__ import annotations
 
 from typing import Any, Callable
@@ -36,16 +34,9 @@ class OptiProblem(PyleecanModel):
     """
 
     simu: Simulation = Field(default_factory=lambda: Simulation())
-    """Default simulation"""
     design_var: list[OptiDesignVar] = Field(default_factory=list)
-    """List of design variables"""
     obj_func: list[OptiObjective] = Field(default_factory=list)
-    """List of objective functions"""
     eval_func: Callable[..., Any] | None = None
-    """Function to evaluate before computing obj function and constraints"""
     constraint: list[OptiConstraint] = Field(default_factory=list)
-    """List containing the constraints"""
     preprocessing: Callable[..., Any] | None = None
-    """Function to execute a preprocessing on the simulation right before it is run"""
     datakeeper_list: list[DataKeeper] = Field(default_factory=list)
-    """List of DataKeepers to run on every output"""

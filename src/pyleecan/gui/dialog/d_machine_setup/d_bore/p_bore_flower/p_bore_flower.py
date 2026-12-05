@@ -1,5 +1,3 @@
-"""Page to set the BoreFlower."""
-
 from pyleecan.gui.dialog.d_machine_setup.d_bore.bore_page import BorePage
 from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.ui_p_bore_flower import Ui_PBoreFlower
 from pyleecan.machine.bore_flower import BoreFlower

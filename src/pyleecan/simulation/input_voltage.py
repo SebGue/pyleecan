@@ -1,5 +1,3 @@
-"""Input to start the electrical module with voltage input."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -47,21 +45,13 @@ class InputVoltage(Input):
     """
 
     rot_dir: int = Field(default=ROT_DIR_REF, ge=-1, le=1)
-    """Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)"""
     angle_rotor_initial: float = 0
-    """Initial angular position of the rotor at t=0"""
     PWM: ImportGenPWM | None = None
-    """Object to generate PWM signal"""
     phase_dir: int = Field(default=PHASE_DIR_REF, ge=-1, le=1)
-    """Rotation direction of the stator phase (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
     current_dir: int = Field(default=CURRENT_DIR_REF, ge=-1, le=1)
-    """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     is_periodicity_t: bool = False
-    """True to compute voltage/currents only on one time periodicity (use periodicities defined in axes_dict[time])"""
     is_periodicity_a: bool = False
-    """True to compute voltage/currents only on one angle periodicity (use periodicities defined in axes_dict[angle])"""
     is_generator: bool = False
-    """True if machine is used as a generator"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = (
         "rot_dir",

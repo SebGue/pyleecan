@@ -1,5 +1,3 @@
-"""Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
@@ -48,21 +46,13 @@ class EEC_PMSM(EEC):
     """
 
     Ld: float | None = None
-    """Stator winding secant inductance along d-axis [H]"""
     Lq: float | None = None
-    """Stator winding secant inductance along q-axis [H]"""
     Phid: float | None = None
-    """Stator winding flux along d-axis [Wb]"""
     Phiq: float | None = None
-    """Stator winding flux along q-axis [Wb]"""
     Phid_mag: float | None = None
-    """Stator winding flux along d-axis in open-circuit (rotor flux linkage) [Wb]"""
     Phiq_mag: float | None = None
-    """Stator winding flux along q-axis in open-circuit (rotor flux linkage) [Wb]"""
     Ld_inc: float | None = None
-    """Stator winding incremental inductance along d-axis [H]"""
     Lq_inc: float | None = None
-    """Stator winding incremental inductance along q-axis [H]"""
 
     def clear_parameters(self) -> None:
         """Clear all the parameters of an EEC_PMSM.

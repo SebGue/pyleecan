@@ -1,5 +1,3 @@
-"""Lamination with list of Slot."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -36,11 +34,8 @@ class LamSlotMulti(Lamination):
     """
 
     slot_list: list[Slot] = Field(default_factory=list)
-    """List of lamination Slot"""
     alpha: NDArray = Field(default_factory=lambda: np.array([]))
-    """Angular position of the Slots [rad]"""
     sym_dict_enforced: dict[str, Any] | None = None
-    """Dictionary to enforce the lamination symmetry"""
 
     def check(self) -> None:
         """Check that the Lamination object is correct.

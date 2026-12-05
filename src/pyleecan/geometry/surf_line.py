@@ -1,5 +1,3 @@
-"""SurfLine defined by list of lines that delimit it, label and point reference."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -28,7 +26,6 @@ class SurfLine(Surface):
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """List of Lines"""
 
     def check(self) -> None:
         """Assert the Surface is correct.

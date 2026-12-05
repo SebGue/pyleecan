@@ -1,5 +1,3 @@
-"""User defined hole from list of surface."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -31,11 +29,8 @@ class HoleUD(HoleMag):
     """
 
     surf_list: list[Surface] = Field(default_factory=list)
-    """List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes"""
     magnet_dict: dict[str, Magnet | None] = Field(default_factory=dict)
-    """Dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)"""
     name: str = ""
-    """Name of the hole (for save)"""
 
     def build_geometry(
         self,

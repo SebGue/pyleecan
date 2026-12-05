@@ -1,5 +1,3 @@
-"""Abstract class for normalizations."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -16,7 +14,6 @@ class Normalization(PyleecanModel):
     """
 
     unit: str = "SI"
-    """Normalization must be applied on axis values in this unit"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

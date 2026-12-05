@@ -1,5 +1,3 @@
-"""Semi-closed slot with constant tooth width (W3), rounded top corners (radius R1) and rounded bottom."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -61,15 +59,10 @@ class SlotW28(Slot):
     """
 
     W0: float = Field(default=0.0122, ge=0)
-    """Slot isthmus width [m]"""
     H0: float = Field(default=0.001, ge=0)
-    """Slot isthmus height [m]"""
     R1: float = Field(default=0.003, ge=0)
-    """Slot edge radius [m]"""
     W3: float = Field(default=0.005, ge=0)
-    """Tooth width [m]"""
     H3: float = Field(default=0.003, ge=0)
-    """Tooth height [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

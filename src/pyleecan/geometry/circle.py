@@ -1,5 +1,3 @@
-"""Circle define by the center of circle(point_ref), the label and the radius."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -32,11 +30,8 @@ class Circle(Surface):
     """
 
     radius: float = Field(default=1, ge=0)
-    """Radius of the circle"""
     center: Complex = 0j
-    """Center of the Circle"""
     prop_dict: dict[str, Any] = Field(default_factory=dict)
-    """Property dict to apply on the lines"""
 
     def check(self) -> None:
         """Assert the Circle is correct (the radius > 0).

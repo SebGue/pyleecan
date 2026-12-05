@@ -1,5 +1,3 @@
-"""Handle Optimization multisimulation by varying parameters."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -43,11 +41,8 @@ class VarOpti(VarParam):
     """Name of the multi-simulation in the messages and outputs"""
 
     objective_list: list[OptiObjective] = Field(default_factory=list)
-    """List containing OptiObjective objects"""
     constraint_list: list[OptiConstraint] = Field(default_factory=list)
-    """List containing OptiConstraint objects"""
     solver: OptiSolver | None = None
-    """Object that solve an OptiProblem"""
 
     def check(self, *, simu: Simulation) -> None:
         """Check VarOpti parameters validity.

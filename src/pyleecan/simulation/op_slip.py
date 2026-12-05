@@ -1,5 +1,3 @@
-"""Operating Point defined with slip, I0."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -27,15 +25,10 @@ class OPslip(OP):
     """
 
     I0_ref: float | None = None
-    """Current rms value [Arms]"""
     IPhi0_ref: float | None = None
-    """Current phase [rad]"""
     slip_ref: float = 0
-    """Rotor mechanical slip"""
     U0_ref: float | None = None
-    """Stator voltage (phase to neutral) [Vrms]"""
     UPhi0_ref: float | None = None
-    """Voltage phase [rad]"""
 
     def _get_load(self) -> dict[str, float | None]:
         """Current and slip of the operating point, or its voltage when the current is not given."""

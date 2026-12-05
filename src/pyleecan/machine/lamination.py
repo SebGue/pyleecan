@@ -1,5 +1,3 @@
-"""Abstract class for lamination."""
-
 from __future__ import annotations
 
 from math import gcd
@@ -103,33 +101,19 @@ class Lamination(PyleecanModel):
     """Face color with transparency (RGBA) of the patch of the notches in the legend"""
 
     L1: float = Field(default=0.35, ge=0)
-    """Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets [m]"""
     mat_type: Material = Field(default_factory=lambda: Material())
-    """Lamination's material"""
     Nrvd: int | None = Field(default=0, ge=0)
-    """Number of radial air ventilation ducts in lamination"""
     Wrvd: float | None = Field(default=0, ge=0)
-    """Axial width of ventilation ducts in lamination [m]"""
     Kf1: float = Field(default=0.95, ge=0, le=1)
-    """Lamination stacking / packing factor"""
     is_internal: bool = True
-    """True for internal lamination topology, False for external lamination"""
     Rint: float = Field(default=0, ge=0)
-    """To fill [m]"""
     Rext: float = Field(default=1, ge=0)
-    """To fill [m]"""
     is_stator: bool = True
-    """To fill"""
     axial_vent: list[Hole] = Field(default_factory=list)
-    """Axial ventilation ducts"""
     notch: list[Notch] = Field(default_factory=list)
-    """Lamination bore notches"""
     skew: Skew | None = None
-    """Skew object"""
     bore: Bore | None = None
-    """Bore Shape"""
     yoke: Bore | None = None
-    """Yoke Shape"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

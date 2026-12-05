@@ -1,5 +1,3 @@
-"""Joule loss model."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -25,7 +23,6 @@ class LossModelJoule(LossModel):
     """
 
     type_skin_effect: int = 1
-    """0 to ignore skin effect, 1 to consider it"""
 
     def comp_coeff(
         self, T_op: float = 20, T_ref: float = 20, *, output: Output

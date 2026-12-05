@@ -1,5 +1,3 @@
-"""Squirrel Cage Induction Machine."""
-
 from __future__ import annotations
 
 from pyleecan.machine.machine import Machine

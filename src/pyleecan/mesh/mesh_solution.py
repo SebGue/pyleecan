@@ -1,5 +1,3 @@
-"""Abstract class to associate a mesh with one or several solutions."""
-
 from __future__ import annotations
 
 import os
@@ -57,17 +55,11 @@ class MeshSolution(PyleecanModel):
     """Fields whose None (files of v1) is their default"""
 
     label: str = ""
-    """(Optional) Descriptive name of the mesh"""
     mesh: Mesh = Field(default_factory=lambda: Mesh())
-    """A Mesh object"""
     solution_dict: dict[str, Solution] = Field(default_factory=dict)
-    """A dictionary of Solution objects"""
     group: dict[str, Any] = Field(default_factory=dict)
-    """Dict sorted by groups name with list of elements indices"""
     dimension: int = Field(default=2, ge=1, le=3)
-    """Dimension of the physical problem"""
     path: str | None = None
-    """Path where the MeshSolution is stored as a file"""
 
     def __getitem__(self, label: str) -> Solution:
         """Mimic dict behaviour.

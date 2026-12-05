@@ -1,5 +1,3 @@
-"""Dialog to show and edit a table."""
-
 from typing import cast
 
 from numpy import ndarray, zeros, savetxt

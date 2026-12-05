@@ -1,5 +1,3 @@
-"""Rule of conversion: a function converting several parameters."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -27,11 +25,8 @@ class RuleComplex(Rule):
     """
 
     fct_name: str | None = None
-    """Fonction name to convert"""
     folder: str | None = None
-    """Name source"""
     param_dict: dict[str, Any] = Field(default_factory=dict)
-    """Dict to pass param"""
 
     def _set_fct_name(self, value: str) -> None:
         """Find the path of a function.

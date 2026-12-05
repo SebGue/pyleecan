@@ -1,5 +1,3 @@
-"""Magnetic module abstract object."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Literal, cast
@@ -74,51 +72,27 @@ class Magnetics(PyleecanModel):
     """
 
     is_remove_slotS: bool = False
-    """True to artificially remove stator slotting effects in permeance mmf calculations"""
     is_remove_slotR: bool = False
-    """True to artificially remove rotor slotting effects in permeance mmf calculations"""
     is_remove_ventS: bool = False
-    """True to artificially remove the ventilations duct of the stator"""
     is_remove_ventR: bool = False
-    """True to artificially remove the ventilations duct of the rotor"""
     is_mmfs: bool = True
-    """True to compute the stator magnetomotive force / stator armature magnetic field"""
     is_mmfr: bool = True
-    """True to compute the rotor magnetomotive force / rotor magnetic field"""
     type_BH_stator: int = Field(default=0, ge=0, le=2)
-    """0 to use the B(H) curve, 1 to use linear B(H) curve according to mur_lin, 2 to enforce infinite permeability (mur_lin =100000)"""
     type_BH_rotor: int = Field(default=0, ge=0, le=2)
-    """0 to use the B(H) curve, 1 to use linear B(H) curve according to mur_lin, 2 to enforce infinite permeability (mur_lin =100000)"""
     is_periodicity_t: bool = False
-    """True to compute only on one time periodicity (use periodicities defined in axes_dict[time])"""
     is_periodicity_a: bool = False
-    """True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle])"""
     angle_stator_shift: float = 0
-    """Shift angle to appy to the stator in magnetic model [rad]"""
     angle_rotor_shift: float = 0
-    """Shift angle to appy to the rotor in magnetic model [rad]"""
     logger_name: str = "Pyleecan.Magnetics"
-    """Name of the logger to use"""
     Slice_enforced: SliceModel | None = None
-    """Enforce slice model to account for skew"""
     Nslices_enforced: int | None = None
-    """To enforce number of slices in slice model"""
     type_distribution_enforced: str | None = None
-    """To enforce type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")"""
     is_current_harm: bool = True
-    """False To compute only the airgap flux from fundamental current harmonics"""
     T_mag: float = 20
-    """Permanent magnet temperature to adapt magnet remanent flux density [deg Celsius]"""
     is_periodicity_rotor: bool = False
-    """True to consider rotor periodicity over time instead of stator"""
     is_get_meshsolution: bool = False
-    """To save FEA and mesh for latter post-procesing """
     type_torque: Literal["MST", "model"] = "MST"
-    """Torque: "MST" the Maxwell stress tensor in the air gap, from the air gap flux density
-    (``OutMag.comp_torque_MT``, every model), "model" the one of the solver (FEMM: weighted stress tensor on the rotor;
-    Elmer: torque of the rotor group)"""
     loss_dict: dict[LossName, LossModel] = Field(default_factory=dict)
-    """Loss models of the losses computed from the magnetic fields ("stator core", "rotor core", "rotor magnets", "stator proximity") by name, after the models of the simulation (``comp_losses``, in ``OutLoss.loss_dict``); they need the mesh solution: computed, kept with ``is_get_meshsolution``"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

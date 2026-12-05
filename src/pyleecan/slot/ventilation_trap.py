@@ -1,5 +1,3 @@
-"""Trapezoidal axial ventilation ducts."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -53,13 +51,9 @@ class VentilationTrap(Hole):
     """
 
     D0: float = Field(default=1, ge=0)
-    """Hole height [m]"""
     H0: float = Field(default=1, ge=0)
-    """Radius of the hole bottom [m]"""
     W1: float = Field(default=1, ge=0)
-    """Hole small basis [m]"""
     W2: float = Field(default=1, ge=0)
-    """Hole large basis [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.

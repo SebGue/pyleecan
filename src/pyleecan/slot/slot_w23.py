@@ -1,5 +1,3 @@
-"""Semi-closed trapezoidal without fillet without wedge (rounded bottom)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -70,23 +68,14 @@ class SlotW23(Slot):
     """
 
     W0: float = Field(ge=0)
-    """Slot isthmus width [m]"""
     H0: float = Field(ge=0)
-    """Slot isthmus height [m]"""
     H1: float = Field(ge=0)
-    """Height or angle (See Schematics) [m or rad]"""
     W1: float | None = Field(default=None, ge=0)
-    """Slot top width [m]"""
     H2: float = Field(ge=0)
-    """Slot height below wedge [m]"""
     W2: float | None = Field(default=None, ge=0)
-    """Slot bottom width [m]"""
     H1_is_rad: bool = False
-    """H1 unit, False for m, True for rad"""
     is_cstt_tooth: bool = False
-    """True: use W3 to define the slot, False: use W2 and W1"""
     W3: float | None = Field(default=None, ge=0)
-    """Tooth width [m]"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("W3",)
     """Fields set by a custom setter (_set_<field>)"""

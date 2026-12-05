@@ -1,5 +1,3 @@
-"""Define a Solution with SciDataTool objects."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -28,7 +26,6 @@ class SolutionVector(Solution):
     """
 
     field: VectorField
-    """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example"""
 
     @staticmethod
     def build_solution_vector(

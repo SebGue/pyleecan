@@ -1,5 +1,3 @@
-"""Look-up table of a machine on a grid of dq currents, as a use case."""
-
 from __future__ import annotations
 
 from typing import Any, Literal
@@ -77,43 +75,25 @@ class UseCaseLUTdq(UseCase):
     """
 
     N0: float = Field(default=1000, gt=0)
-    """Speed of the simulations [rpm]"""
     Id: NDArray | None = None
-    """D-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id [Arms]"""
     Id_min: float | None = None
-    """Minimum d-axis RMS current of the grid (with Id_max and n_Id) [Arms]"""
     Id_max: float | None = None
-    """Maximum d-axis RMS current of the grid [Arms]"""
     n_Id: int | None = Field(default=None, ge=1)
-    """Number of d-axis currents of the grid, from Id_min to Id_max"""
     Iq: NDArray | None = None
-    """Q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq [Arms]"""
     Iq_min: float | None = None
-    """Minimum q-axis RMS current of the grid (with Iq_max and n_Iq) [Arms]"""
     Iq_max: float | None = None
-    """Maximum q-axis RMS current of the grid [Arms]"""
     n_Iq: int | None = Field(default=None, ge=1)
-    """Number of q-axis currents of the grid, from Iq_min to Iq_max"""
     Nt_tot: int = Field(default=120, ge=1)
-    """Number of time steps of each simulation"""
     Na_tot: int = Field(default=2048, ge=1)
-    """Number of angular steps of each simulation"""
     is_periodicity_t: bool = True
-    """True to use the time periodicity of the machine"""
     is_periodicity_a: bool = True
-    """True to use the angular periodicity of the machine"""
     magnetic_models: list[MagneticModel] = Field(
         default_factory=_default_magnetic_models, min_length=1
     )
-    """Magnetic models ("MagFEMM", "MagElmer"); several: a table for each, compared"""
     Kmesh_fineness: float = 1
-    """Fineness of the mesh of the magnetic models (1: default mesh)"""
     nb_worker: int = Field(default=1, ge=1)
-    """Number of processes of the magnetic models"""
     is_get_meshsolution: bool = False
-    """True to keep the magnetic fields on the mesh of each simulation (needed by the loss models on the mesh)"""
     loss: Loss | None = None
-    """Loss model computed at each operating point of the grid (efficiency maps: ElecLUTdq interpolates the losses); None: no losses"""
 
     def convert_output(self, output: Output) -> LUTdq:
         """The look-up table of the simulations of a variant, with its grid.

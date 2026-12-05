@@ -1,5 +1,3 @@
-"""Squirrel cages lamination."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -57,11 +55,8 @@ class LamSquirrelCage(LamSlotWind):
     """Color of the bars in the plots"""
 
     Hscr: float = Field(default=0.03, ge=0)
-    """Short circuit ring section radial height [m]"""
     Lscr: float = Field(default=0.015, ge=0)
-    """Short circuit ring section axial length [m]"""
     ring_mat: Material = Field(default_factory=lambda: Material())
-    """Material of the Rotor short circuit ring"""
 
     def build_geometry(
         self,

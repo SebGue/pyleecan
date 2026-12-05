@@ -1,5 +1,3 @@
-"""Parallel stranded conductor consisting of at least a single rectangular wire."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -53,21 +51,13 @@ class CondType11(Conductor):
     """
 
     Hwire: float = Field(default=0.01, ge=0)
-    """Single strand height without insulation (see schematics) [m]"""
     Wwire: float = Field(default=0.01, ge=0)
-    """Single strand width without insulation (see schematics) [m]"""
     Nwppc_rad: int = Field(default=1, ge=1)
-    """Number of form wound strands in parallel per conductor along radial (vertical) direction"""
     Nwppc_tan: int = Field(default=1, ge=1)
-    """Number of form wound strands in parallel per conductor along tangential (horizontal) direction"""
     Wins_wire: float = Field(default=0, ge=0)
-    """(advanced) cf schematics, winding strand insulation thickness [m]"""
     Wins_coil: float | None = Field(default=0, ge=0)
-    """(advanced) cf schematics, winding coil insulation thickness [m]"""
     type_winding_shape: int = Field(default=0, ge=0, le=1)
-    """Type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings"""
     alpha_ew: float = Field(default=58, ge=0, le=180)
-    """Angle of winding overhang hairpin coils [deg]"""
 
     def comp_height(self) -> float:
         """Compute the height of the conductor.

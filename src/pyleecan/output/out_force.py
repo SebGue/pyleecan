@@ -1,5 +1,3 @@
-"""Gather the structural module outputs."""
-
 from __future__ import annotations
 
 
@@ -30,15 +28,10 @@ class OutForce(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Force"""
     AGSF: VectorField | None = None
-    """Air Gap Surface Force (mainly computed with Maxwell stress tensor) [N.m^2]"""
     logger_name: str = "Pyleecan.Force"
-    """Name of the logger to use"""
     Rag: float | None = None
-    """Radius value for air-gap computation"""
     meshsolution: MeshSolution | None = None
-    """Force computed on a mesh"""
 
     def store(self, out_dict: dict, axes_dict: dict[str, Data]) -> None:
         """Store the standard outputs of Force that are temporarily in out_dict as arrays into OutForce as Data object.

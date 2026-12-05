@@ -1,5 +1,3 @@
-"""Abstract class for the multi-simulation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Callable, ClassVar
@@ -29,15 +27,10 @@ class ParamExplorer(PyleecanModel):
     """
 
     name: str = ""
-    """Parameter name"""
     symbol: str = ""
-    """Parameter symbol"""
     unit: str = ""
-    """Parameter unit"""
     setter: Callable[..., Any] | None = None
-    """Function that takes a Simulation and a value in argument and modifiers the simulation"""
     getter: Callable[..., Any] | None = None
-    """Function to return the reference value (simulation as argument)"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("getter", "setter")
     """Fields set by a custom setter (_set_<field>)"""

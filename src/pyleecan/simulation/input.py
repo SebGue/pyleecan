@@ -1,5 +1,3 @@
-"""Starting data of the simulation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -55,19 +53,12 @@ class Input(PyleecanModel):
     """
 
     time: ImportMatrix | None = None
-    """Electrical time vector (no symmetry) to import [s]"""
     angle: ImportMatrix | None = None
-    """Electrical position vector (no symmetry) to import [rad]"""
     Nt_tot: int = Field(default=2048, ge=1)
-    """Time discretization"""
     Nrev: float | None = Field(default=None, ge=0)
-    """Number of rotor revolution (to compute the final time)"""
     Na_tot: int = Field(default=2048, ge=1)
-    """Angular discretization"""
     OP: _field_type_OP | None = None
-    """Operating Point"""
     t_final: float | None = None
-    """To enforce final time"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

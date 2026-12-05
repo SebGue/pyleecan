@@ -1,5 +1,3 @@
-"""Page to set the Conductor Type 11."""
-
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import CondPage
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.ui_p_cond_type11 import (
     Ui_PCondType11,

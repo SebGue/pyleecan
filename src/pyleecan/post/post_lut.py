@@ -1,5 +1,3 @@
-"""Class to generate a LUT after the corresponding simulation."""
-
 from __future__ import annotations
 
 import os
@@ -30,9 +28,7 @@ class PostLUT(PostMethod):
     """
 
     is_save_LUT: bool = True
-    """True to save LUT in PostLUT"""
     file_name: str = "LUT"
-    """File name of the file created if is_save_LUT is True"""
 
     def run(self, LUT: LUT) -> None:  # ty: ignore[invalid-method-override]
         """PostProcessing to clean a LUT from un-necessary output

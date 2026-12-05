@@ -1,5 +1,3 @@
-"""Lamination with Hole with or without magnet or winding."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -29,7 +27,6 @@ class LamHole(LamH):
     """
 
     hole: list[Hole] = Field(default_factory=list)
-    """Lamination Hole"""
 
     def _plot_arrow_mag(
         self,

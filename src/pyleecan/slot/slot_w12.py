@@ -1,5 +1,3 @@
-"""Open slot with parallel sides, two round wedge notches (radius R1) and a rounded bottom (radius R2)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -58,13 +56,9 @@ class SlotW12(Slot):
     """
 
     H0: float = Field(default=0.003, ge=0)
-    """Slot isthmus height [m]"""
     H1: float = Field(default=0, ge=0)
-    """Slot middle height [m]"""
     R1: float = Field(default=0.001, ge=0)
-    """Wedges radius [m]"""
     R2: float = Field(default=0.001, ge=0)
-    """Slot bottom radius [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

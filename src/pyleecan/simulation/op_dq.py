@@ -1,5 +1,3 @@
-"""Operating Point defined in DQH frame."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -25,13 +23,9 @@ class OPdq(OP):
     """
 
     Id_ref: float | None = None
-    """D-axis current rms value [Arms]"""
     Iq_ref: float | None = None
-    """Q-axis current rms value [Arms]"""
     Ud_ref: float | None = None
-    """D-axis voltage rms value [Vrms]"""
     Uq_ref: float | None = None
-    """Q-axis voltage rms value [Vrms]"""
 
     def _get_load(self) -> dict[str, float | None]:
         """Currents of the operating point, or its voltages when they are not given."""

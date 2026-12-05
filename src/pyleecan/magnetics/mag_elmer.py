@@ -1,5 +1,3 @@
-"""Magnetic module: Finite Element model with Elmer."""
-
 from __future__ import annotations
 
 import os
@@ -116,30 +114,17 @@ class MagElmer(Magnetics):
     of the elements)"""
 
     Kmesh_fineness: float = 1
-    """Global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)"""
     Kgeo_fineness: float = 1
-    """Global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)"""
     file_name: str = ""
-    """Name of the file to save the Elmer model"""
     FEA_dict: dict[str, Any] = Field(default_factory=dict)
-    """To enforce user-defined values for Elmer main parameters"""
     is_get_mesh: bool = False
-    """To save FEA mesh for latter post-procesing"""
     is_save_FEA: bool = False
-    """To save FEA mesh and solution in a file"""
     transform_list: list[Any] = Field(default_factory=list)
-    """List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)"""
     rotor_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
     stator_dxf: DXFImport | None = None
-    """To use a dxf version of the rotor instead of build_geometry"""
     import_file: str = ""
-    """To import an existing simulation file"""
     nb_worker: int = 1
-    """To run Elmer in parallel (the parallelization is on the time loop)"""
     solution_list: list[ElmerSolutionLabel] = ["B", "A", "H", "J"]
-    """Labels of the solutions kept in the mesh solution (``is_get_mesh`` and ``is_save_FEA``), among the ones
-    Elmer gives (``MagElmer.SOLUTIONS``, values of the elements)"""
 
     @staticmethod
     def _get_BP_dict():

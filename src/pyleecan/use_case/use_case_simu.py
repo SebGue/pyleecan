@@ -1,5 +1,3 @@
-"""Generic study: a simulation of the objects given, for the studies without a class of their own."""
-
 from __future__ import annotations
 
 from pyleecan.electrical.electrical import Electrical
@@ -35,19 +33,12 @@ class UseCaseSimu(UseCase):
     """
 
     input: Input | None = None
-    """Input of the simulation (InputCurrent...)"""
     elec: Electrical | None = None
-    """Electrical model"""
     mag: Magnetics | None = None
-    """Magnetic model (MagFEMM, MagLUT...)"""
     force: Force | None = None
-    """Force model"""
     mech: Mechanics | None = None
-    """Mechanical model"""
     loss: Loss | None = None
-    """Loss model (LossFEA...)"""
     var_simu: VarSimu | None = None
-    """Multi-simulation of the study (VarLoadCurrent...)"""
 
     def get_simu(self) -> Simu1:
         """Simulation of the objects given (copies).

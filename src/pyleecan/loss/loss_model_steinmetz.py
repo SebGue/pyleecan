@@ -1,5 +1,3 @@
-"""Steinmetz Loss Model Class."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -36,15 +34,10 @@ class LossModelSteinmetz(LossModel):
     """
 
     k_hy: float | None = None
-    """Hysteresis loss coefficient [W/kg]"""
     k_ed: float | None = None
-    """Eddy current loss coefficient [W/kg]"""
     alpha_f: float | None = None
-    """Hysteresis loss power coefficient for the frequency"""
     alpha_B: float | None = None
-    """Hysteresis loss power coefficient for the flux density magnitude"""
     is_stacking_factor: bool = False
-    """True to consider lamination stacking factor when calculating core losses"""
 
     def comp_coeff(self, material: Material) -> tuple[float, float, float, float]:
         """Enables to compute the coefficients of the loss model with a curve fitting

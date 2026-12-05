@@ -1,5 +1,3 @@
-"""Single rectangular conductor, to be used for the conductor of LamSquirrelCage."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,11 +30,8 @@ class CondType21(Conductor):
     """
 
     Hbar: float = Field(default=0.01, ge=0)
-    """Bar height [m]"""
     Wbar: float = Field(default=0.01, ge=0)
-    """Bar width [m]"""
     Wins: float = Field(default=0, ge=0)
-    """Width of insulation [m]"""
 
     def comp_height(self) -> float:
         """Compute the height of the conductor.

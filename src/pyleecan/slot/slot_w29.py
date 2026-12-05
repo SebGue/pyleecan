@@ -1,5 +1,3 @@
-"""Semi-closed stepped slot: isthmus, then two rectangular parts (W1 and H1, W2 and H2)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -63,19 +61,12 @@ class SlotW29(Slot):
     """
 
     W0: float = Field(default=0.05, ge=0)
-    """Slot isthmus width [m]"""
     H0: float = Field(default=0.001, ge=0)
-    """Slot isthmus height [m]"""
     H1: float = Field(default=0.0015, ge=0)
-    """Slot middle height [m]"""
     W1: float = Field(default=0.015, ge=0)
-    """Slot middle width [m]"""
     wedge_type: int = Field(default=0, ge=0)
-    """Selection type wedge"""
     H2: float = Field(default=0.03, ge=0)
-    """Slot bottom height [m]"""
     W2: float = Field(default=0.2, ge=0)
-    """Slot bottom width [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

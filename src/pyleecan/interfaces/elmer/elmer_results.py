@@ -1,5 +1,3 @@
-"""Class to get 'SaveScalars' and 'SaveLine' data."""
-
 from __future__ import annotations
 
 import os
@@ -30,15 +28,10 @@ class ElmerResults(Elmer):
     """
 
     data: dict[str, Any] = Field(default_factory=dict)
-    """Dict with simulation results"""
     file: str = ""
-    """Filename of the results data file"""
     usecols: list[Any] = Field(default_factory=list)
-    """List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded"""
     columns: list[Any] = Field(default_factory=list)
-    """List of columns data names"""
     is_scalars: bool = False
-    """Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed"""
 
     def get_data(self) -> None:
         """Method to return the Elmer simulation results.

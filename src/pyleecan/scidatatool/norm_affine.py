@@ -1,5 +1,3 @@
-"""Affine function normalization (slope x axis + offset)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,9 +20,7 @@ class NormAffine(Normalization):
     """
 
     slope: float = 1
-    """Slope of the axis function"""
     offset: float = 0
-    """Offset of the axis function"""
 
     def normalize(
         self,

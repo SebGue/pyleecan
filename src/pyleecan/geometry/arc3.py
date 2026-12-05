@@ -1,5 +1,3 @@
-"""Half circle define by two points."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -30,11 +28,8 @@ class Arc3(Arc):
     """
 
     begin: Complex = 0j
-    """Begin point of the arc"""
     end: Complex = 0j
-    """End of the arc"""
     is_trigo_direction: bool = True
-    """Rotation direction of the arc"""
 
     def check(self) -> None:
         """Assert that the arc is correct (begin != end).

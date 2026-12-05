@@ -1,5 +1,3 @@
-"""Page to setup the Ventilation Polar."""
-
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.ui_p_vent_polar import Ui_PVentPolar
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.vent_page import VentPage
 from pyleecan.slot.ventilation_polar import VentilationPolar

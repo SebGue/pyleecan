@@ -1,5 +1,3 @@
-"""Page to set the Slot Magnet Type 11."""
-
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.mag_page import KeyPage
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.ui_pm_slot11 import Ui_PMSlot11
 from pyleecan.slot.slot_m11 import SlotM11

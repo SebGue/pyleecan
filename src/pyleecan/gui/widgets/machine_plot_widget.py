@@ -1,5 +1,3 @@
-"""Box with the plot of the machine."""
-
 from PySide6 import QtWidgets
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.pyplot import subplots

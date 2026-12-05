@@ -1,5 +1,3 @@
-"""Table to edit the fields of an object."""
-
 from PySide6.QtWidgets import (
     QTableView,
     QLabel,

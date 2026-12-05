@@ -1,5 +1,3 @@
-"""Rule of conversion: a parameter copied, with a scaling."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -26,13 +24,9 @@ class RuleSimple(Rule):
     """
 
     other_key_list: list[Any]
-    """Parameter"""
     P_obj_path: str
-    """Path pyleecan parameter in object machine"""
     scaling_to_P: float = 1
-    """Conversion paramter to pyleecan"""
     file_name: str | None = None
-    """Use just to debug, give name of file"""
 
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict

@@ -1,5 +1,3 @@
-"""To generate a Sinus matrix."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -25,7 +23,6 @@ class ImportGenMatrixSin(ImportMatrix):
     """
 
     sin_list: list[ImportGenVectSin] = Field(default_factory=list)
-    """List of sinus vector to generate the matrix lines"""
 
     def get_data(self) -> np.ndarray:
         """Generate the sinus matrix.

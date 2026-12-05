@@ -1,5 +1,3 @@
-"""Dialog to create SlotUD objects from DXF files."""
-
 from logging import getLogger
 from os.path import dirname, isfile, basename, splitext
 

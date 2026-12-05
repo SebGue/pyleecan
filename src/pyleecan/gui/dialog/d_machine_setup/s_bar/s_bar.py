@@ -1,5 +1,3 @@
-"""Step to setup the Rotor Bar for SCIM machine."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

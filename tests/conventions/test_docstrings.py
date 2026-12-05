@@ -1,8 +1,10 @@
 """Docstrings: one for each class, function and method, which matches the signature.
 
 A one-line docstring is enough when it says everything. A section, when there is one, is
-complete: every parameter, and no other one. Every module has a docstring (``__init__.py`` apart),
-and the summary of a class describes it, not only its name. A summary starts with a capital letter
+complete: every parameter, and no other one. A module without classes has a docstring
+(``__init__.py`` apart; a class module is described by its class), and the summary of a class
+describes it, not only its name. The fields are described in the Attributes section of their
+class, not below them. A summary starts with a capital letter
 (PEP 257; an identifier kept as written) and ends with a period (ruff D400 and D403 check the
 functions and the periods, this test the capitals of the modules and classes).
 """
@@ -13,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from pyleecan._core.docstring_sections import attribute_descriptions
 from pyleecan.definitions import MAIN_DIR
 from tests.conventions.modules import package_modules
 
@@ -156,7 +159,7 @@ def test_docstrings(name, path):
     tree = ast.parse(path.read_text(encoding="utf-8"))
     found = []
     classes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)]
-    if not ast.get_docstring(tree) and path.name != "__init__.py":
+    if not (classes or ast.get_docstring(tree)) and path.name != "__init__.py":
         found.append("module: no docstring")
     if starts_lowercase(ast.get_docstring(tree)):
         found.append("module: summary without a capital letter")
@@ -189,8 +192,12 @@ NOT_CONSTANTS = {"TypeVar", "ContextVar"}
 """Calls whose result is not an attribute to document"""
 
 
-def undocumented_attributes(body, owner=""):
-    """(name, line) of the attributes of a module or class without a docstring below them."""
+def undocumented_attributes(body, owner="", in_section=frozenset()):
+    """(name, line) of the attributes of a module or class without a docstring below them.
+
+    The fields of a class are described in the Attributes section of its docstring
+    (``in_section``), not below them.
+    """
     for i, node in enumerate(body):
         if isinstance(node, ast.Assign):
             names = [t.id for t in node.targets if isinstance(t, ast.Name)]
@@ -209,12 +216,18 @@ def undocumented_attributes(body, owner=""):
             and isinstance(following.value.value, str)
         )
         for name in names:
-            if name not in NOT_ATTRIBUTES and is_constant and not is_documented:
+            if (
+                name not in NOT_ATTRIBUTES
+                and name not in in_section
+                and is_constant
+                and not is_documented
+            ):
                 yield owner + name, node.lineno
         if isinstance(node, ast.ClassDef):
-            yield from undocumented_attributes(node.body, node.name + ".")
+            section = frozenset(attribute_descriptions(ast.get_docstring(node)))
+            yield from undocumented_attributes(node.body, node.name + ".", section)
         elif isinstance(node, (ast.If, ast.Try)):
-            yield from undocumented_attributes(node.body, owner)
+            yield from undocumented_attributes(node.body, owner, in_section)
 
 
 def test_undocumented_attributes():
@@ -229,12 +242,28 @@ if True:
     _HIDDEN = 4
 
 class A:
+    """A.
+
+    Attributes
+    ----------
+    width : float
+        Width
+    """
+
     COLOR: ClassVar = "r"
     NAME: ClassVar = "a"
     """Name"""
+    width: float = 1.0
+    height: float = 1.0
 '''
     found = list(undocumented_attributes(ast.parse(code).body))
-    assert found == [("LIMIT", 4), ("value", 6), ("_HIDDEN", 8), ("A.COLOR", 11)]
+    assert found == [
+        ("LIMIT", 4),
+        ("value", 6),
+        ("_HIDDEN", 8),
+        ("A.COLOR", 19),
+        ("A.height", 23),
+    ]
 
 
 def test_problems():

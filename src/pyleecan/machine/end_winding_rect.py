@@ -1,5 +1,3 @@
-"""Class of the machine's end winding assuming a rectangular shape."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,11 +28,8 @@ class EndWindingRect(EndWinding):
     """
 
     coil_pitch: float | None = None
-    """Effective coil pitch (override) for length calculation"""
     lambda_length: float = Field(default=0, ge=0)
-    """Permeance factor related to end winding length"""
     lambda_width: float = Field(default=0, ge=0)
-    """Permeance factor related to end winding width"""
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding inductance based on permeance coefficient stored in EndWindingRect object

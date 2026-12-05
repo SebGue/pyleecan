@@ -1,5 +1,3 @@
-"""Define a parameter set (for parameter sweep) from a list."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -19,7 +17,6 @@ class ParamExplorerSet(ParamExplorer):
     """
 
     value: list[Any] = Field(default_factory=list)
-    """List containing the different parameter values to explore"""
 
     def get_max(self) -> float | None:
         """Return the maximum value of the ParamExplorer.

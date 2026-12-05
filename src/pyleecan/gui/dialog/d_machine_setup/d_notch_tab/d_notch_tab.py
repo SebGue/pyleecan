@@ -1,5 +1,3 @@
-"""Step to set several notches."""
-
 from typing import cast
 
 from logging import getLogger

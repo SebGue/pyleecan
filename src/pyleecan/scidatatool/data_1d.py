@@ -1,5 +1,3 @@
-"""Class for axes defined as vectors."""
-
 from __future__ import annotations
 
 from importlib import import_module
@@ -40,21 +38,13 @@ class Data1D(Data):
     """
 
     values: NDArray
-    """List or ndarray of the axis values"""
     is_components: bool = False
-    """True if the axis values are strings"""
     symmetries: dict[str, Any] = Field(default_factory=dict)
-    """Dictionary of the symmetries along each axis, used to reduce storage"""
     is_overlay: bool = False
-    """True if axis must be used to overlay curves in plots"""
     delimiter: str | None = None
-    """Character used to separate attributes in string case (e.g. "r=0, stator, radial")"""
     sort_indices: list[Any] | None = None
-    """List of indices to use to sort axis"""
     filter: dict[str, Any] | None = None
-    """Dict of filter keys"""
     char_to_rm: list[Any] | None = None
-    """List of characters to remove in filter table"""
 
     def check_filter(self) -> list:
         """Check if filter is correctly defined.

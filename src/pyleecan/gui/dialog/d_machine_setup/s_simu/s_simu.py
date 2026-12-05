@@ -1,5 +1,3 @@
-"""Step to define and run a simulation."""
-
 from typing import Any
 
 from pyleecan._core.logger_context import get_logger

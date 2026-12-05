@@ -1,5 +1,3 @@
-"""Abstract geometry class (A line between two points)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -22,7 +20,6 @@ class Line(PyleecanModel):
     """Default number of points added inside a line in discretize"""
 
     prop_dict: dict[str, Any] | None = None
-    """Property dictionary"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

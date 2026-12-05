@@ -1,5 +1,3 @@
-"""Function normalization (lambda x: function(axis))."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Callable
@@ -20,7 +18,6 @@ class NormFunc(Normalization):
     """
 
     function: Callable[..., Any]
-    """Function to apply"""
 
     def normalize(
         self,

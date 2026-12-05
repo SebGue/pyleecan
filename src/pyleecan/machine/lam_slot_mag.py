@@ -1,5 +1,3 @@
-"""Lamination with Slot for Magnets."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -38,7 +36,6 @@ class LamSlotMag(LamSlotM):
     """
 
     magnet: Magnet = Field(default_factory=lambda: import_class("Magnet")())
-    """Magnet of the lamination"""
 
     def build_geometry(
         self,

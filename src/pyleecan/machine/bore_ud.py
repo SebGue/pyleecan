@@ -1,5 +1,3 @@
-"""User Defined Bore shape."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -27,11 +25,8 @@ class BoreUD(Bore):
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """List of line to draw the full bore"""
     sym: int = Field(default=1, ge=1)
-    """Symmetry factor (1= full machine, 2= half of the machine...)"""
     name: str = ""
-    """Name of the bore (for save)"""
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore.

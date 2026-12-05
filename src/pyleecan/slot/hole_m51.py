@@ -1,5 +1,3 @@
-"""3 magnets V hole."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -80,33 +78,19 @@ class HoleM51(HoleMag):
     """
 
     H0: float = Field(default=0.003, ge=0)
-    """Hole depth [m]"""
     H1: float = Field(default=0, ge=0)
-    """Distance from the lamination Bore [m]"""
     H2: float = Field(default=0.02, ge=0)
-    """Hole width [m]"""
     W0: float = Field(default=0.01, ge=0)
-    """Hole bottom width [m]"""
     W1: float = Field(default=0, ge=0)
-    """Hole angular width [rad]"""
     W2: float = Field(default=0.01, ge=0)
-    """magnet_1 position [m]"""
     W3: float = Field(default=0, ge=0)
-    """magnet_1 width [m]"""
     W4: float = Field(default=0.01, ge=0)
-    """magnet_2 position [m]"""
     W5: float = Field(default=0.01, ge=0)
-    """magnet_2 width [m]"""
     W6: float = Field(default=0, ge=0)
-    """magnet_0 position [m]"""
     W7: float = Field(default=0, ge=0)
-    """magnet_0 width [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Second Magnet"""
     magnet_2: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Third Magnet"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

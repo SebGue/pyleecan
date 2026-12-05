@@ -1,5 +1,3 @@
-"""A segment between two points."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
@@ -41,9 +39,7 @@ class Segment(Line):
     """
 
     begin: Complex = 0j
-    """Begin point of the line"""
     end: Complex = 0j
-    """End point of the line"""
 
     def check(self) -> None:
         """Assert that the line is correct (begin != end).

@@ -1,5 +1,3 @@
-"""Abstract class for machines."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -77,17 +75,11 @@ class Machine(PyleecanModel):
     """Face color with transparency (RGBA) of the patches of the legend"""
 
     frame: Frame | None = Field(default_factory=lambda: Frame())
-    """Machine's Frame"""
     shaft: Shaft | None = Field(default_factory=lambda: Shaft())
-    """Machine's Shaft"""
     name: str = "default_machine"
-    """Name of the machine"""
     desc: str = ""
-    """Machine description"""
     type_machine: int = 1
-    """Integer to store the machine type (for the GUI, should be replaced by a test of the object type)"""
     logger_name: str = "Pyleecan.Machine"
-    """Name of the logger to use"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

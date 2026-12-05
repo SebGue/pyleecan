@@ -1,5 +1,3 @@
-"""Open slot with constant tooth width (W3) and tooth tips (width W4, height H1)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -56,13 +54,9 @@ class SlotW25(Slot):
     """
 
     W3: float = Field(default=0.003, ge=0)
-    """Teeth bottom width [m]"""
     H2: float = Field(default=0.003, ge=0)
-    """Slot bottom height [m]"""
     W4: float = Field(default=0.003, ge=0)
-    """Teeth top width [m]"""
     H1: float = Field(default=0.003, ge=0)
-    """Slot top height [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

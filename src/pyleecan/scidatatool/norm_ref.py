@@ -1,5 +1,3 @@
-"""Normalization with a reference value (values/ref)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +18,6 @@ class NormRef(Normalization):
     """
 
     ref: float = 1
-    """Reference value"""
 
     def normalize(
         self,

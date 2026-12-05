@@ -1,5 +1,3 @@
-"""Shaft of the rotor."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -47,11 +45,8 @@ class Shaft(PyleecanModel):
     """Color of the shaft in the plots"""
 
     Lshaft: float | None = Field(default=0.442, ge=0)
-    """Length of the rotor shaft (used for weight & cost estimation only) [m]"""
     mat_type: Material = Field(default_factory=lambda: Material())
-    """Shaft's Material"""
     Drsh: float = Field(default=0.045, ge=0)
-    """Diameter of the rotor shaft, used to estimate bearing diameter for friction losses [m]"""
 
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0

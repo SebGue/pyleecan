@@ -1,5 +1,3 @@
-"""Abstract class for BH curve model."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -24,11 +22,8 @@ class ModelBH(PyleecanModel):
     """
 
     Bmax: float | None = 2.31
-    """Max value of B for extrapolation [T]"""
     Hmax: float | None = None
-    """Max value of H for extrapolation [A/m]"""
     delta: float | None = 100
-    """Step value for H [A/m]"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

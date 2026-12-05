@@ -1,5 +1,3 @@
-"""Magnetic model reading its results in a look-up table."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal
@@ -41,9 +39,7 @@ class MagLUT(Magnetics):
     """
 
     LUT_enforced: LUT | None = None
-    """Look-up table with the outputs of its simulations (computed with ``is_keep_all_output=True``)"""
     type_loss_interp: Literal["mesh", "coeff"] = "mesh"
-    """Losses of ``loss_dict``: "mesh" computed by its loss models on the mesh solution of the table interpolated (the most accurate), "coeff" the coefficients of the losses of the table (``OutLoss.loss_dict``, computed with the table) interpolated with the same weights"""
 
     def _interp_meshsolution(
         self,

@@ -1,5 +1,3 @@
-"""PolarArc defined by the center of object(point_ref), the label, the angle and the height."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -24,9 +22,7 @@ class PolarArc(Surface):
     """
 
     angle: float = Field(default=1, ge=0)
-    """Polar angle"""
     height: float = Field(default=1, ge=0)
-    """The Heigth of the PolarAngle [m]"""
 
     def check(self) -> None:
         """Check if the PolarArc object is correct.

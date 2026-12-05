@@ -1,5 +1,3 @@
-"""Abstract class for BH curve model."""
-
 from __future__ import annotations
 
 from math import isnan
@@ -26,13 +24,9 @@ class ModelBH_Langevin(ModelBH):
     """
 
     Bs: float | None = None
-    """To enforc Saturation flux density [T]"""
     a: float | None = None
-    """To enforce Saturation parameter a"""
     param1: float = 1.89
-    """Init value for Bs for fitting algorithm"""
     param2: float = 240
-    """Init value for a for fitting algorithm"""
 
     def BH_func(self, H: float | np.ndarray, Bs: float, a: float) -> float | np.ndarray:
         """

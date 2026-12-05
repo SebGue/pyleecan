@@ -1,5 +1,3 @@
-"""Wound Rotor Synchronous Machine."""
-
 from __future__ import annotations
 
 from pydantic import Field
@@ -21,9 +19,7 @@ class MachineWRSM(MachineSync):
     """
 
     rotor: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
-    """Machine's Stator"""
 
     def check(self) -> None:
         """Check that the Machine object is correct.

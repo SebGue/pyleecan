@@ -244,10 +244,13 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Docstrings after PEP 257**: summaries start with a capital letter and end with a period (ruff D400, D403,
   D415, a test for the modules and classes); field descriptions are short phrases, capital letter, no final period,
   the unit last.
-- **Units in the descriptions**: the unit of a field ends the docstring below it, `"""Slot isthmus width [m]"""`
-  (`[m or rad]` when a boolean field chooses it, `SlotW11.H1_is_rad`), shown by the editors when hovering the
-  field and in the `Attributes` section; read at run time from the description (`description_unit`), no longer in
-  `json_schema_extra`. The user classes converted by `pyleecan-migrate` follow it.
+- **Fields described in the `Attributes` section** of the class docstring only, shown by the editors when hovering
+  the field (Pylance) and read at run time (GUI help texts, also in an executable); `tools/docs/write_attributes.py`
+  writes the type, default and limits of each field there.
+- **Units in the descriptions**: the unit of a field ends its description, `Slot isthmus width [m]` (`[m or rad]`
+  when a boolean field chooses it, `SlotW11.H1_is_rad`); read at run time from the description
+  (`description_unit`), no longer in `json_schema_extra`. The user classes converted by `pyleecan-migrate` follow
+  it.
 - **Pydantic**: the validation, copy, dump and errors are those of a library; a user class is
   a normal Python class, without generation.
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
@@ -338,9 +341,8 @@ v2 is faster.
 - **Unmaintained libraries in the package**: SciDataTool (now a sub-package with the same class
   system), SWAT-EM and SMOOT (`pyleecan._vendor`, licenses and local changes listed). One
   repository, one release, no version to keep compatible.
-- **Docstrings** for every module, class, function, method and attribute (labels, colors, delays, signals...),
-  checked with the signatures by a test. A class module starts with the summary of its class; a class summary
-  describes it (the slots, holes and poles described by their shape, not by their name: `SlotW11`: "Semi-closed
+- **Docstrings** for every class, function, method and attribute (labels, colors, delays, signals...), and every
+  module without classes, checked with the signatures by a test. A class summary describes it (the slots, holes and poles described by their shape, not by their name: `SlotW11`: "Semi-closed
   trapezoidal slot with wedge and rounded bottom corners (radius R1)"), the errors say when they are raised.
 - **FEMM commands of pyfemm** (official): the 610 copied wrappers of the handler are replaced by the
   functions of pyfemm, sending through the connection of each handler (`femm_handler.py`: 2800 -> 230 lines).

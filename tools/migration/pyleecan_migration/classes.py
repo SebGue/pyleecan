@@ -319,8 +319,8 @@ class _Fields:
             value = default
         else:
             value = f"{self.use('Field')}({', '.join([f'{key}={default}', *options])})"
-        # Described below the field (hover of the editors) and in the Attributes section of the
-        # class docstring (read at run time, also without the source), as the classes of pyleecan
+        # Described in the Attributes section of the class docstring (hover of the editors, read
+        # at run time, also without the source), as the classes of pyleecan
         details = [doc_type(annotation)]
         details.append(f"default {doc_default(key, default)}")
         for bound, word in (("ge", "minimum"), ("le", "maximum")):
@@ -333,7 +333,6 @@ class _Fields:
             desc = f"{desc.removesuffix('.')} [{prop['unit']}]".strip()
         if desc:
             self.section.append("    " + desc)
-            return [f"{name}: {annotation} = {value}", docstring(desc)]
         return [f"{name}: {annotation} = {value}"]
 
 

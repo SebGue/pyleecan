@@ -1,5 +1,3 @@
-"""Trapezoidal slot with rounded bottom."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,13 +30,9 @@ class Slot19(Slot):
     """
 
     W0: float = Field(default=0.013, ge=0)
-    """Slot top width [m]"""
     H0: float = Field(default=0.02, ge=0)
-    """Slot height [m]"""
     W1: float = Field(default=0.01, ge=0)
-    """Slot bottom width [m]"""
     Wx_is_rad: bool = False
-    """Wx unit, False for m, True for rad"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> list:
         """Compute the point coordinates needed to plot the Slot.

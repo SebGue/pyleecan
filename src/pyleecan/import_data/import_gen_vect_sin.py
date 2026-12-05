@@ -1,5 +1,3 @@
-"""To generate a Sinus vector."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -26,15 +24,10 @@ class ImportGenVectSin(ImportMatrix):
     """
 
     f: float = Field(default=100, ge=0)
-    """Frequency of the sinus to generate [Hz]"""
     A: float = 1
-    """Amplitude of the sinus to generate"""
     Phi: float = Field(default=0, ge=-6.29, le=6.29)
-    """Phase of the sinus to generate"""
     N: int = Field(default=1024, ge=0)
-    """Length of the vector to generate"""
     Tf: float = Field(default=1, ge=0)
-    """End time of the sinus generation [s]"""
 
     def get_data(self) -> np.ndarray:
         """Generate the sinus vector.

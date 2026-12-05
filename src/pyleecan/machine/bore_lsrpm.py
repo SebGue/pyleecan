@@ -1,5 +1,3 @@
-"""Class for Bore LSRPM."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -29,11 +27,8 @@ class BoreLSRPM(Bore):
     """
 
     N: int = Field(default=8, ge=0)
-    """Number of flower arc"""
     Rarc: float = Field(default=0.0375, ge=0)
-    """Radius of the flower arc [m]"""
     W1: float = 0.0035
-    """Width of segement [m]"""
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore.

@@ -1,5 +1,3 @@
-"""To generate a PWM voltage matrix."""
-
 from __future__ import annotations
 
 from typing import ClassVar
@@ -55,41 +53,23 @@ class ImportGenPWM(ImportMatrix):
     """
 
     fs: float = Field(default=96000, ge=0)
-    """Sample frequency [Hz]"""
     duration: float = Field(default=10, ge=0)
-    """Duration [s]"""
     f: float = Field(default=50, ge=0)
-    """Fundamental frequency [Hz]"""
     fmax: float = Field(default=0, ge=0)
-    """Maximal fundamental frequency [Hz]"""
     fmode: int = Field(default=0, ge=0)
-    """Speed mode: 0: Fixed speed, 1: Variable speed"""
     fswimode: int = 0
-    """Switch mode: 0:Fixed fswi, 1:Variable fswi"""
     fswi: float = 1000
-    """Switching frequency [Hz]"""
     fswi_max: float = 3000
-    """Maximal switching frequency [Hz]"""
     typePWM: int = 8
-    """0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM"""
     Vdc1: float = 2
-    """DC BUS voltage [V]"""
     U0: float | None = None
-    """Reference voltage amplitude (rms) [V]"""
     type_carrier: int = 0
-    """1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier"""
     var_amp: int = 20
-    """Percentage of variation of carrier amplitude [%]"""
     qs: int = 3
-    """Number of phase"""
     is_star: bool = True
-    """True if star coupling, False if triangle coupling"""
     phase_dir: int = Field(default=-1, ge=-1, le=1)
-    """Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
     current_dir: int = Field(default=-1, ge=-1, le=1)
-    """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     Phi0: float | None = 0
-    """Reference voltage phase (rad)"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("Vdc1",)
     """Fields whose None (files of v1) is their default"""

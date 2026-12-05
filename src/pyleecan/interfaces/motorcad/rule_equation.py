@@ -1,5 +1,3 @@
-"""Rule of conversion: parameters linked by an equation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -26,11 +24,8 @@ class RuleEquation(Rule):
     """
 
     param: list[Any]
-    """Dict all parameters"""
     equation: str
-    """Conversion paramter to pyleecan (Y are always on other side"""
     file_name: str | None = None
-    """Use just to debug, give name of file"""
 
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict

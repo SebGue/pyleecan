@@ -21,12 +21,14 @@ with FEMM, forces, losses, mechanics, optimization, GUI in PySide6).
   paths of before the switch; old and new paths: `tools/migration/name_map.csv`.
 - Documentation: Sphinx in `docs/` (`conf.py`, pages in Markdown, API generated from the docstrings by
   `autosummary`; `docs/v2` is not a page), `uv run --group docs sphinx-build -W -j auto docs docs/_build/html`
-  (no warning; CI `docs.yml`, GitHub Pages at a release). A field is described by hand in the docstring below it
-  (the hover of the editors), ending with its unit in brackets when it has one (`"""Slot isthmus width [m]"""`,
-  `[m or rad]` when a boolean field chooses it; no unit in `json_schema_extra`, read by `description_unit`); `tools/docs/write_attributes.py` copies it into the `Attributes` section of the class
-  docstring with the type, default and limits (`attributes_section`, `_core/class_info.py`; checked by
-  `tests/conventions/test_attributes_sections.py`). At run time the descriptions (GUI help texts, `ClassInfo`) are
-  read from this section (`_core/docstring_sections.py`), not from the source. Pages written by hand: `user_guide/`,
+  (no warning; CI `docs.yml`, GitHub Pages at a release). A field is described by hand in the `Attributes` section
+  of the class docstring only (no docstring below the field: Pylance shows the section when hovering the field, a
+  docstring below would show twice), ending with its unit in brackets when it has one (`Slot isthmus width [m]`,
+  `[m or rad]` when a boolean field chooses it; no unit in `json_schema_extra`, read by `description_unit`);
+  `tools/docs/write_attributes.py` writes the line of the field (type, default, limits: `attributes_section`,
+  `_core/class_info.py`) and keeps the descriptions (checked by `tests/conventions/test_attributes_sections.py`).
+  At run time the descriptions (GUI help texts, `ClassInfo`) are read from this section
+  (`_core/docstring_sections.py`), not from the source. Pages written by hand: `user_guide/`,
   `how_to/`, `developer/`; their code runs in `tests/docs/test_pages.py`.
 
 ## Package layout (`src/pyleecan/`)
@@ -108,9 +110,11 @@ the v1 imports, `_core/v1_imports.py`; `tests/src_pyleecan/core/test_v1_imports.
 - Docstrings (numpy style, PEP 257): one line is enough; a summary starts with a capital letter (an identifier
   kept as written) and ends with a period (ruff D400, D403, D415; capitals of modules and classes:
   `tests/conventions/test_docstrings.py`); a section, if any, follows a blank line, is complete and matches the
-  signature. A field description is a short phrase: capital letter, no final period, the unit last
-  (`"""Slot isthmus width [m]"""`, `tests/conventions/test_attributes_sections.py`). Every module has one (a class module: the summary of its class); a
-  class summary describes the class, not only its name (`SlotW11`: its shape). An attribute (of a module or class, constants included) has a docstring on the line below (hover text of the editors).
+  signature. A field description (`Attributes` section) is a short phrase: capital letter, no final period, the
+  unit last (`Slot isthmus width [m]`, `tests/conventions/test_attributes_sections.py`). A module without classes
+  has a docstring; a class module has none (its class describes it, no duplicate); a class summary describes the
+  class, not only its name (`SlotW11`: its shape). Another attribute (of a module or class, constants included) has
+  a docstring on the line below (hover text of the editors).
 - A test for each fix or feature; CHANGELOG and `docs/v2` up to date.
 - White space or renames of whole files: commit apart, listed in
   `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).

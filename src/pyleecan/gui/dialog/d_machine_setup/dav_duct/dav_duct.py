@@ -1,5 +1,3 @@
-"""Dialog to setup the ventilations."""
-
 from typing import cast
 
 from PySide6.QtCore import Qt

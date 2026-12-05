@@ -1,5 +1,3 @@
-"""Lamination with Slot for Magnets with uneven north/south."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -43,11 +41,8 @@ class LamSlotMagNS(LamSlotM):
     """
 
     magnet_north: Magnet = Field(default_factory=lambda: import_class("Magnet")())
-    """North Magnet of the lamination"""
     magnet_south: Magnet = Field(default_factory=lambda: import_class("Magnet")())
-    """South Magnet of the lamination"""
     slot_south: Slot = Field(default_factory=lambda: Slot())
-    """South slot of the lamination"""
 
     def build_geometry(
         self,

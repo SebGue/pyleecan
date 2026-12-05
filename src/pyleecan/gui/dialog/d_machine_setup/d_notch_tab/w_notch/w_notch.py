@@ -1,5 +1,3 @@
-"""Widget to Setup a single notch in a list."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

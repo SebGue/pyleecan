@@ -1,5 +1,3 @@
-"""Generate a multisimulation with InputCurrent at variable operating point."""
-
 from __future__ import annotations
 
 

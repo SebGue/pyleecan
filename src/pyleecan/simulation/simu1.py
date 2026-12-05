@@ -1,5 +1,3 @@
-"""Five sequential weak coupling multi physics simulation."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -34,15 +32,10 @@ class Simu1(Simulation):
     """
 
     elec: Electrical | None = None
-    """Electrical module"""
     mag: Magnetics | None = None
-    """Magnetic module"""
     mech: Mechanics | None = None
-    """Mechanical model"""
     force: Force | None = None
-    """Force moduale"""
     loss: Loss | None = None
-    """Loss moduale"""
 
     def run_single(self, *, output: Output) -> None:
         """Run the simulation.

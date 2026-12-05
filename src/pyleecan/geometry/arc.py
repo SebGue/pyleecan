@@ -1,5 +1,3 @@
-"""Abstract class for arc."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, cast

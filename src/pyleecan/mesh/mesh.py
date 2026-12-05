@@ -1,5 +1,3 @@
-"""Abstract Class for mesh related classes."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Optional
@@ -20,7 +18,6 @@ class Mesh(PyleecanModel):
     """
 
     dimension: int = Field(default=2, ge=1, le=3)
-    """Dimension of the physical problem"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

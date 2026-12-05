@@ -1,5 +1,3 @@
-"""Look-up table on a grid of dq currents."""
-
 from __future__ import annotations
 
 from typing import Any, ClassVar
@@ -67,31 +65,18 @@ class LUTdq(LUT):
     """Quantities given on the grid (``interp``)"""
 
     Phi_dqh_mean: NDArray | None = None
-    """RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh) [Wbrms]"""
     Phi_dqh_mag: DataND | None = None
-    """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets) [Wbrms]"""
     Id: NDArray | None = None
-    """D-axis RMS currents of the grid, increasing (Nd,) [Arms]"""
     Iq: NDArray | None = None
-    """Q-axis RMS currents of the grid, increasing (Nq,) [Arms]"""
     phid: NDArray | None = None
-    """D-axis flux linkage, magnets included (Nd, Nq) [Wbrms]"""
     phiq: NDArray | None = None
-    """Q-axis flux linkage (Nd, Nq) [Wbrms]"""
     phidm: float | None = None
-    """D-axis flux linkage of the magnets (open circuit) [Wbrms]"""
     Lds: NDArray | None = None
-    """D-axis secant inductance, (phid - phidm) / Id (Nd, Nq) [H]"""
     Lqs: NDArray | None = None
-    """Q-axis secant inductance, phiq / Iq (Nd, Nq) [H]"""
     Ldi: NDArray | None = None
-    """D-axis incremental inductance, d(phid) / d(Id) (Nd, Nq) [H]"""
     Lqi: NDArray | None = None
-    """Q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq) [H]"""
     Tem_av: NDArray | None = None
-    """Average electromagnetic torque (Nd, Nq) [N.m]"""
     Tem_rip_pp: NDArray | None = None
-    """Peak to peak torque ripple (Nd, Nq) [N.m]"""
 
     def _get_OP_values(self, name: str) -> np.ndarray | None:
         """Values of a quantity of the magnetic outputs for each operating point: its data keeper, or the outputs

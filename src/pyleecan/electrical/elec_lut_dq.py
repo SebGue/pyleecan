@@ -1,5 +1,3 @@
-"""Electrical model of a PMSM from a look-up table on a grid of dq currents."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -28,7 +26,6 @@ class ElecLUTdq(Electrical):
     """
 
     LUT_enforced: LUTdq | None = None
-    """Look-up table of the machine on a grid of dq currents (UseCaseLUTdq)"""
 
     def set_eec_parameters(self, eec: EEC, *, machine: Machine) -> None:
         """Set the parameters of the equivalent circuit at its operating point, interpolated in the look-up table.

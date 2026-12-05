@@ -1,5 +1,3 @@
-"""TreeEdit widget is to show and edit all of the pyleecan objects data."""
-
 # from numpy import ndarray
 
 from PySide6 import QtGui

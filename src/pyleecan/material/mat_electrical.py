@@ -1,5 +1,3 @@
-"""Material electrical properties."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -22,11 +20,8 @@ class MatElectrical(PyleecanModel):
     """
 
     rho: float | None = Field(default=0, ge=0)
-    """Resistivity at 20 deg C [ohm.m]"""
     epsr: float | None = Field(default=1, ge=0)
-    """Relative dielectric constant"""
     alpha: float | None = Field(default=0, ge=0)
-    """Thermal resistivity coefficient [1/K]"""
 
     def get_conductivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get conductivity for given temperature T_op.

@@ -1,5 +1,3 @@
-"""To generate a toothsaw vector."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -28,17 +26,11 @@ class ImportGenToothSaw(ImportMatrix):
     """
 
     type_signal: int = Field(default=0, ge=0, le=2)
-    """0: Forward toothsaw, 1: Backwards toothsaw, 2: symmetrical toothsaw"""
     f: float = Field(default=100, ge=0)
-    """Frequency of the signal to generate [Hz]"""
     A: float = 1
-    """Amplitude of the signal to generate"""
     N: int = Field(default=1024, ge=0)
-    """Length of the signal to generate"""
     Tf: float = Field(default=1, ge=0)
-    """End time of the signal generation [s]"""
     Dt: float = 0
-    """Time offset [s]"""
 
     def get_data(self) -> np.ndarray:
         """Generate the toothsaw vector.

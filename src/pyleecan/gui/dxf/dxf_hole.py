@@ -1,5 +1,3 @@
-"""Dialog to create HoleUD objects from DXF files."""
-
 from typing import cast
 from logging import getLogger
 from os.path import dirname, isfile, splitext, basename

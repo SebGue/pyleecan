@@ -1,5 +1,3 @@
-"""Store shape functions definition in the reference element."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -19,7 +17,6 @@ class RefElement(PyleecanModel):
     """
 
     epsilon: float = Field(default=0.05, ge=0.0)
-    """Precision criterion"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

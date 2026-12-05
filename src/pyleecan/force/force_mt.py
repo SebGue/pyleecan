@@ -1,5 +1,3 @@
-"""Force Maxwell tensor model for radial flux machines."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

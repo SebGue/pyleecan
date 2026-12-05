@@ -1,5 +1,3 @@
-"""Slot with two rods (for double squirrel cage)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -42,21 +40,13 @@ class SlotDC(Slot):
     """
 
     W1: float = Field(default=0.0122, ge=0)
-    """Slot isthmus width [m]"""
     H1: float = Field(default=0.0122, ge=0)
-    """Distance upper rod center to bore [m]"""
     D1: float = Field(default=0.001, ge=0)
-    """Diameter upper rod [m]"""
     W2: float = Field(default=0.0122, ge=0)
-    """Middle connection width [m]"""
     H2: float = Field(default=0.001, ge=0)
-    """Height between the first and second center [m]"""
     D2: float = Field(default=0.001, ge=0)
-    """Diameter upper section lower rod [m]"""
     H3: float = Field(default=0.001, ge=0)
-    """Length of lower rod [m]"""
     R3: float = Field(default=0.001, ge=0)
-    """Radius lower section lower rod [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> list:
         """Compute the point coordinates needed to plot the Slot.

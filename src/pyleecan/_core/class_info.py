@@ -170,23 +170,20 @@ def _build_class_dict(package):
     return class_dict
 
 
-def attributes_section(cls, descriptions=None):
+def attributes_section(cls):
     """Lines of the NumPy Attributes section of a model, built from its own fields.
 
     One entry per field defined in the class body: a line with the name, the type (``or None``
     when it can be None), the default and the limits, from the annotation and ``Field``
-    (``W0 : float, default 0.01, minimum 0``), then the description, ending with the unit in
-    brackets (``Slot isthmus width [m]``): the docstring written by hand below the field
-    (``descriptions``, read from the source by ``tools/docs/write_attributes.py``), else the
-    description of the field (read from the section at run time). The description has its
-    lines of its own: the hovers of the editors join the lines of a paragraph.
+    (``W0 : float, default 0.01, minimum 0``), then the description, written by hand in the
+    section, ending with the unit in brackets (``Slot isthmus width [m]``; read from the section at
+    run time). The description has its lines of its own: the hovers of the editors join the lines
+    of a paragraph.
 
     Parameters
     ----------
     cls : type
         Pyleecan model
-    descriptions : dict or None
-        {field name: docstring below the field}; None: the descriptions of the fields
 
     Returns
     -------
@@ -211,8 +208,7 @@ def attributes_section(cls, descriptions=None):
             elif isinstance(item, Le):
                 details.append(f"maximum {item.le!r}")
         lines.append(f"{name} : {', '.join(details)}")
-        desc = info.description if descriptions is None else descriptions.get(name)
-        desc = " ".join((desc or "").split())
+        desc = " ".join((info.description or "").split())
         if desc:
             lines.append("    " + desc)
     if not lines:

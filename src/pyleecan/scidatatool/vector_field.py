@@ -1,5 +1,3 @@
-"""Class for 2D or 3D vector fields (time or frequency domain)."""
-
 from __future__ import annotations
 
 from copy import copy
@@ -43,11 +41,8 @@ class VectorField(PyleecanModel):
     """
 
     name: str = ""
-    """Name of the vector field"""
     symbol: str = ""
-    """Symbol of the vector field"""
     components: dict[str, DataND] = Field(default_factory=dict)
-    """Dict of the components"""
 
     def change_periodicity(
         self,

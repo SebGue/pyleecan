@@ -1,5 +1,3 @@
-"""Rotor lamination for LSPM."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
@@ -32,7 +30,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
     """
 
     hole: list[Hole] = Field(default_factory=list)
-    """Lamination Hole"""
 
     def build_geometry(
         self,

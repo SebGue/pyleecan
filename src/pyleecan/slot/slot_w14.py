@@ -1,5 +1,3 @@
-"""Semi-closed slot with constant tooth width (W3) and wedge."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -64,19 +62,12 @@ class SlotW14(Slot):
     """
 
     W0: float = Field(default=0.0122, ge=0)
-    """Slot isthmus width [m]"""
     H0: float = Field(default=0.001, ge=0)
-    """Slot isthmus height [m]"""
     H1: float = Field(default=0, ge=0)
-    """Height or angle (See Schematics) [m or rad]"""
     H3: float = Field(default=0.0122, ge=0)
-    """Tooth height [m]"""
     wedge_type: int = Field(default=0, ge=0)
-    """Selection type wedge"""
     W3: float = Field(default=0.0122, ge=0)
-    """Tooth width [m]"""
     H1_is_rad: bool = False
-    """H1 unit, False for m, True for rad"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

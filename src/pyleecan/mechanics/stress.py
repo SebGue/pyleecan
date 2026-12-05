@@ -1,5 +1,3 @@
-"""Stress model of the mechanical model (abstract): the deformations and stresses of the machine."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -22,7 +20,6 @@ class Stress(PyleecanModel):
     """
 
     logger_name: str = "Pyleecan.Mechanics"
-    """Name of the logger to use"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

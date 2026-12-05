@@ -1,5 +1,3 @@
-"""Gather the magnetic module outputs."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, cast
@@ -71,41 +69,23 @@ class OutMag(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Magnetics"""
     B: VectorField | None = None
-    """Airgap flux density VectorField object [H]"""
     Tem: DataND | None = None
-    """Electromagnetic torque DataTime object [N.m]"""
     Tem_av: float | None = None
-    """Average Electromagnetic torque [N.m]"""
     Tem_rip_norm: float | None = None
-    """Peak to Peak Torque ripple normalized according to average torque (None if average torque=0)"""
     Tem_rip_pp: float | None = None
-    """Peak to Peak Torque ripple [N.m]"""
     Phi_wind_stator: DataND | None = None
-    """Stator winding flux DataTime object [Wb]"""
     Phi_wind: dict[str, DataND] | None = None
-    """Dict of lamination winding fluxlinkage DataTime objects [Wb]"""
     emf: DataND | None = None
-    """Electromotive force DataTime object [V]"""
     meshsolution: MeshSolution | None = None
-    """FEA software mesh and solution"""
     logger_name: str = "Pyleecan.Magnetics"
-    """Name of the logger to use"""
     internal: OutInternal | None = None
-    """OutInternal object containg outputs related to a specific model"""
     Rag: float | None = None
-    """Radius value for air-gap computation"""
     Pem_av: float | None = None
-    """Average Electromagnetic power [W]"""
     Slice: SliceModel | None = None
-    """Slice model to account for skew"""
     Tem_slice: DataND | None = None
-    """Electromagnetic torque DataTime object including torque per slice [N]"""
     Phi_wind_slice: dict[str, DataND] | None = None
-    """Dict of lamination winding fluxlinkage DataTime objects per slice [Wb/m]"""
     Tem_norm: float = 0.001
-    """Torque normalization [N.m]"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("Tem_norm",)
     """Fields whose None (files of v1) is their default"""

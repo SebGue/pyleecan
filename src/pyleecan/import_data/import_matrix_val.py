@@ -1,5 +1,3 @@
-"""Import directly the value from the object."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,7 +21,6 @@ class ImportMatrixVal(ImportMatrix):
     """
 
     value: NDArray | None = None
-    """The matrix to return"""
 
     def get_data(self) -> np.ndarray:
         """Return the object's matrix.

@@ -1,5 +1,3 @@
-"""Material related widget: a Label, a Combobox to select a material and a Button to edit a material library."""
-
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 

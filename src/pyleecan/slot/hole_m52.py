@@ -1,5 +1,3 @@
-"""V shape slot for buried magnet."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -62,17 +60,11 @@ class HoleM52(HoleMag):
     """
 
     H0: float = Field(default=0.003, ge=0)
-    """Slot depth [m]"""
     W0: float = Field(default=0.003, ge=0)
-    """Magnet width [m]"""
     H1: float = Field(default=0, ge=0)
-    """Magnet height [m]"""
     W3: float = Field(default=0.013, ge=0)
-    """Tooth width [m]"""
     H2: float = Field(default=0.02, ge=0)
-    """Additional depth for the magnet [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """Magnet of the hole"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

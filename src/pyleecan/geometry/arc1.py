@@ -1,5 +1,3 @@
-"""An arc between two points (defined by a radius)."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -31,13 +29,9 @@ class Arc1(Arc):
     """
 
     begin: Complex = 0j
-    """Begin point of the arc"""
     end: Complex = 0j
-    """End point of the arc"""
     radius: float = 0
-    """Radius of the arc (can be + or -)"""
     is_trigo_direction: bool = True
-    """Rotation direction of the arc"""
 
     def check(self) -> None:
         """Assert that the arc is correct (begin != end; radius !=0).

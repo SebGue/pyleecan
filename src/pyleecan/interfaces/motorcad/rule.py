@@ -1,5 +1,3 @@
-"""Rule of conversion of a machine parameter (abstract)."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -20,7 +18,6 @@ class Rule(PyleecanModel):
     """
 
     unit_type: str = "m"
-    """Unit"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

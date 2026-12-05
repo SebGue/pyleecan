@@ -1,5 +1,3 @@
-"""Gather the mesh storage format."""
-
 from __future__ import annotations
 
 import copy
@@ -42,16 +40,11 @@ class MeshMat(Mesh):
     """
 
     element_dict: dict[str, ElementMat] = Field(default_factory=dict)
-    """Storing connectivity"""
     node: NodeMat = Field(default_factory=lambda: NodeMat())
-    """Storing nodes"""
     sym: int = 1
-    """Spatial symmetry factor"""
     is_antiper_a: bool = False
-    """True if there is a spatial antiperiod"""
 
     is_renum: bool = Field(default=False, alias="_is_renum")
-    """True if renumering the nodes and elements is useful when renum method is called (saving calculation time)"""
 
     @staticmethod
     def _check_element_name(

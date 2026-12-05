@@ -1,5 +1,3 @@
-"""Widget to select the path to a file or a folder."""
-
 from pyleecan.gui.widgets.w_path_selector.ui_w_path_selector import Ui_WPathSelector
 from PySide6.QtWidgets import QWidget, QFileDialog
 from os.path import isfile, isdir

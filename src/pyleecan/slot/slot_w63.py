@@ -1,5 +1,3 @@
-"""Slot between two salient poles with a rectangular pole shoe, the coils filling the slot."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -64,17 +62,11 @@ class SlotW63(Slot):
     """
 
     W0: float = Field(default=0.314, ge=0)
-    """Pole bottom width [m]"""
     W1: float = Field(default=0.02, ge=0)
-    """Pole top width [m]"""
     H0: float = Field(default=0.003, ge=0)
-    """Pole bottom height [m]"""
     H1: float = Field(default=0.05, ge=0)
-    """Pole top height [rad]"""
     H2: float = Field(default=0.0, ge=0)
-    """Heigh Ploe [m]"""
     W2: float = Field(default=0.0, ge=0)
-    """Width Ploe [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

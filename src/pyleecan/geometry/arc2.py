@@ -1,5 +1,3 @@
-"""An arc between two points (defined by the begin point and a center and angle)."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -30,11 +28,8 @@ class Arc2(Arc):
     """
 
     begin: Complex = 0j
-    """Begin point of the arc"""
     center: Complex = 0j
-    """Center of the arc"""
     angle: float = Field(default=1.57079633, ge=-6.283185308, le=6.283185308)
-    """Opening angle of the arc [rad]"""
 
     def check(self) -> None:
         """Assert that the arc is correct (begin != center).

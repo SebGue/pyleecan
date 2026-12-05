@@ -1,5 +1,3 @@
-"""Hole under the bore with one magnet, with a curved or flat top."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -55,15 +53,10 @@ class HoleM63(HoleMag):
     """
 
     W0: float = Field(ge=0)
-    """Length or Angle Opening [m]"""
     H0: float = Field(ge=0)
-    """Distance from the lamination bore [m]"""
     H1: float = Field(ge=0)
-    """Magnet height [m]"""
     top_flat: bool = False
-    """Top flat = True, if curve top_flat = False"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
-    """First Magnet"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

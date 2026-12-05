@@ -1,5 +1,3 @@
-"""Gather the geometrical and the global outputs."""
-
 from __future__ import annotations
 
 from pydantic import Field
@@ -49,34 +47,18 @@ class OutGeo(PyleecanModel):
     """
 
     stator: OutGeoLam | None = None
-    """Geometry output of the stator"""
     rotor: OutGeoLam | None = None
-    """Geometry output of the rotor"""
     Wgap_mec: float | None = None
-    """Mechanical airgap width (minimal distance between the lamination including magnet) [m]"""
     Wgap_mag: float | None = None
-    """The magnetic airgap width (distance beetween the two Laminations bore radius) [m]"""
     Rgap_mec: float | None = None
-    """Radius of the center of the mecanical airgap [m]"""
     Lgap: float | None = None
-    """Airgap active length [m]"""
     logger_name: str = "Pyleecan.OutGeo"
-    """Name of the logger to use"""
     angle_rotor_initial: float | None = None
-    """Difference between the d axis angle of the stator and the rotor [rad]"""
     rot_dir: int | None = Field(default=None, ge=-1, le=1)
-    """Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)"""
     per_a: int | None = None
-    """Number of spatial periodicities of the machine"""
     is_antiper_a: bool | None = None
-    """True if an spatial anti-periodicity is possible after the periodicities"""
     per_t_S: int | None = None
-    """Number of time periodicities of the machine in static referential"""
     is_antiper_t_S: bool | None = None
-    """True if an time anti-periodicity is possible after the periodicities in static referential"""
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data without periodicities used for plots and to have simulation full time/angle vectors"""
     per_t_R: int | None = None
-    """Number of time periodicities of the machine in rotating referential"""
     is_antiper_t_R: bool | None = None
-    """True if an time anti-periodicity is possible after the periodicities in rotating referential"""

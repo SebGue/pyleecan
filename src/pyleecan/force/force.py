@@ -1,5 +1,3 @@
-"""Forces module abstract object."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -38,17 +36,11 @@ class Force(PyleecanModel):
     """
 
     is_periodicity_t: bool | None = None
-    """True to compute only on one time periodicity (use periodicities defined in axes_dict[time]). If None, automatically calculated based on Magnetics periodicities"""
     is_periodicity_a: bool | None = None
-    """True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle]). If None, automatically calculated based on Magnetics periodicities"""
     is_agsf_transfer: bool = False
-    """True to compute the AGSF transfer from air-gap to stator bore radius"""
     max_wavenumber_transfer: int | None = None
-    """Maximum value to apply agsf transfer (to be used with FEA to avoid numerical noise amplification)"""
     Rsbo_enforced_transfer: float | None = None
-    """To enforce the value of the radius for AGSF transfer"""
     logger_name: str = "Pyleecan.Force"
-    """Name of the logger to use"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

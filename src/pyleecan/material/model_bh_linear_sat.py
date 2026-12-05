@@ -1,5 +1,3 @@
-"""Abstract class for BH curve model."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -24,13 +22,9 @@ class ModelBH_linear_sat(ModelBH):
     """
 
     Bs: float | None = None
-    """Saturation flux density [T]"""
     mu_a: float | None = None
-    """Linear permeability"""
     param1: float = 1.89
-    """Init value for Bs for fitting algorithm"""
     param2: float = 240
-    """Init value for mu_a for fitting algorithm"""
 
     def BH_func(
         self, H: float | np.ndarray, Bs: float, mu_a: float

@@ -1,5 +1,3 @@
-"""Abstract class for the simulation."""
-
 from __future__ import annotations
 
 import os
@@ -55,27 +53,16 @@ class Simulation(PyleecanModel):
     """
 
     name: str = ""
-    """Name of the simulation"""
     desc: str = ""
-    """Simulation description"""
     machine: Machine = Field(default_factory=lambda: Machine())
-    """Machine to simulate"""
     input: Input = Field(default_factory=lambda: Input())
-    """Input of the simulation"""
     logger_name: str = "Pyleecan.Simulation"
-    """Name of the logger to use"""
     var_simu: VarSimu | None = None
-    """Multi-simulation definition"""
     postproc_list: list[Post] = Field(default_factory=list)
-    """List of postprocessings to run on Output after the simulation"""
     index: int | None = Field(default=None, ge=0)
-    """Index of the simulation (if part of a multi-simulation)"""
     path_result: str | None = None
-    """Path to the Result folder to use (None to use default one)"""
     layer: int = Field(default=0, ge=0)
-    """Layer of the simulation in a multi-simulation (0 is top simulation)"""
     layer_log_warn: int | None = Field(default=None, ge=0)
-    """Enable to set the log console_handler to warning starting from a particular layer. layer_log_warn=2 => layer 0 and 1 info, layer 2 warning"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("layer",)
     """Fields whose None (files of v1) is their default"""
