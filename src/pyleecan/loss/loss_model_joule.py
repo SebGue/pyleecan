@@ -42,7 +42,7 @@ class LossModelJoule(LossModel):
             Output of the simulation
 
         Returns
-        ----------
+        -------
         kr_skin : float
             skin effect coeff for resistance at given frequency and temperature
         """

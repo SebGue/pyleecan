@@ -173,6 +173,7 @@ class Lamination(PyleecanModel):
             Machine holding the lamination
 
         Returns
+        -------
         surf_list : list
             list of surfaces needed to draw the lamination
         machine : Machine, optional
@@ -695,6 +696,7 @@ class Lamination(PyleecanModel):
         None
 
         Raises
+        ------
         _______
         LC_VentYokeIn
             The ventilation ducts cross the yoke internal radius
@@ -972,6 +974,7 @@ class Lamination(PyleecanModel):
             Symmetry factor (1= full machine, 2= half of the machine...)
 
         Returns
+        -------
         point_ref : complex
             Reference point of the lamination
 

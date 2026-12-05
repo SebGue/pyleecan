@@ -720,7 +720,7 @@ class LUTdq(LUT):
         """Get magnet flux linkage over time in DQH frame.
 
         Returns
-        ----------
+        -------
         Phi_dqh_mag : DataND
             magnets flux linkage in dqh frame (Nt_tot, 3)
         """
@@ -765,7 +765,7 @@ class LUTdq(LUT):
         """Get the mean magnets flux linkage in DQH frame.
 
         Returns
-        ----------
+        -------
         Phi_dqh_mag_mean : ndarray
             mean magnets flux linkage in dqh frame (3,)
         """
@@ -807,7 +807,7 @@ class LUTdq(LUT):
         """Get the mean value of stator flux along dqh axes.
 
         Returns
-        ----------
+        -------
         Phi_dqh_mean : ndarray
             mean flux linkage in dqh frame (N_dq, 3)
         """
@@ -908,7 +908,8 @@ class LUTdq(LUT):
 
     def _get_OP_values(self, name: str) -> np.ndarray | None:
         """Values of a quantity of the magnetic outputs for each operating point: its data keeper, or the outputs
-        of the simulations (None when they do not have it)."""
+        of the simulations (None when they do not have it).
+        """
         N_OP = self.get_OP_array("Id").shape[0]
         keeper = self.xoutput_dict.get(name)
         if keeper is not None and len(keeper.result) == N_OP:
@@ -947,7 +948,8 @@ class _Grid:
 
 def _secant(flux: np.ndarray, current: np.ndarray, axis: int) -> np.ndarray:
     """Flux / current along an axis; at a zero current, the mean of the values at the neighbouring currents
-    (NaN for a single current of 0)."""
+    (NaN for a single current of 0).
+    """
     shape = [1, 1]
     shape[axis] = -1
     is_zero = current == 0
@@ -964,7 +966,8 @@ def _secant(flux: np.ndarray, current: np.ndarray, axis: int) -> np.ndarray:
 
 def _cell(values: np.ndarray, x: np.ndarray, name: str):
     """Cell of increasing grid values holding each x: indices of its bounds and position in it (0 to 1); a single
-    value is a cell of its own."""
+    value is a cell of its own.
+    """
     tol = 1e-9 * max(1.0, float(np.max(np.abs(values))))
     if np.any(x < values[0] - tol) or np.any(x > values[-1] + tol):
         raise ValueError(
@@ -1016,7 +1019,8 @@ def _interp_losses(
     exclude_models: list[str] | None = None,
 ) -> np.ndarray:
     """Losses of the simulations of the table at the speed N0, interpolated on its grid at (Id, Iq) (N, 5):
-    joule, stator core, magnets, rotor core, proximity (meant for LossFEA, its model names)."""
+    joule, stator core, magnets, rotor core, proximity (meant for LossFEA, its model names).
+    """
     if exclude_models is None:
         exclude_models = []
     name_list = ["joule", "stator core", "magnets", "rotor core", "proximity"]
@@ -1053,7 +1057,8 @@ def _search_grid(
     LUT: LUTdq, n_interp: int
 ) -> tuple[float, float, float, float, int, int]:
     """Bounds of the currents of the table and numbers of currents of the search grid along d and q (n_interp shared
-    in proportion to the currents of the table, the grid computed if needed)."""
+    in proportion to the currents of the table, the grid computed if needed).
+    """
     if LUT.Id is None or LUT.Iq is None:
         LUT.comp_grid()
     assert LUT.Id is not None and LUT.Iq is not None  # Set by comp_grid

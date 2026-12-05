@@ -23,6 +23,7 @@ class MachineSCIM(MachineDFIM):
         None
 
         Raises
+        ------
         _______
         M1C_WrongRotor
             The Rotor of a MachineSCIM must be a LamSquirrelCage

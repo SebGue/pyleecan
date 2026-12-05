@@ -8,7 +8,7 @@ from pyleecan._core.optional_module import missing_module
 
 try:
     import pyvista as pv
-    import pyvista.plotting  # noqa: F401 (loaded on demand)
+    import pyvista.plotting  # Loaded on demand
 except ImportError as error:
     raise missing_module("pyvista", "mesh") from error
 

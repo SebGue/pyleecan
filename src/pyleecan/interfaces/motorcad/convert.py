@@ -208,7 +208,7 @@ class Convert(PyleecanModel):
             A pyleecan machine
 
         Returns
-        ---------
+        -------
         other_dict : dict
             A dict with the conversion obj machine
         """
@@ -251,7 +251,7 @@ class Convert(PyleecanModel):
             A path to "other" file to convert
 
         Returns
-        ---------
+        -------
         machine : Machine
             The converted pyleecan machine
         """
@@ -531,7 +531,6 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-
         is_stator : bool
             True lam is stator, False lam is rotor
         """

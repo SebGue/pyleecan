@@ -472,6 +472,7 @@ class HoleM61(HoleMag):
         None
 
         Raises
+        ------
         _______
         S61_WCheckError
             You must have H1 < H0

@@ -130,7 +130,8 @@ def run_parallel(mag, output, tmp_path, Nt, solve):
 def test_steps(tmp_path, nb_worker, Nt):
     """Each time step is solved once, the fields are in the order of the steps; worker 0 is
     the open FEMM, the others new ones; each on its copy of the drawn file (not changed); the
-    worker of the last step moves its results next to the drawn file."""
+    worker of the last step moves its results next to the drawn file.
+    """
     workers = {}
 
     def solve(self, femm, file, indices, steps, id_worker, result_ans):
@@ -255,7 +256,8 @@ def test_slices_same_results(monkeypatch, tmp_path, version):
 @pytest.mark.parametrize("version", VERSIONS)
 def test_drawn_file_reused(monkeypatch, tmp_path, version):
     """Without sliding band, the drawn file is not replaced by the last time step (rotor
-    turned): reused, it gives the same results."""
+    turned): reused, it gives the same results.
+    """
     monkeypatch.setenv("PYLEECAN_FEMM", version)
     first = simulation(tmp_path / "a", 1, is_sliding_band=False).run()
     path = tmp_path / "drawn.fem"

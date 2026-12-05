@@ -323,7 +323,8 @@ def test_fct_Hmag_Wmag():
 
 def test_struct_to_mech():
     """Structural model of the old files: simu.struct -> simu.mech (Mechanics holding the stress model),
-    output.struct -> output.mech; the struct of a material (its mechanical properties) kept."""
+    output.struct -> output.mech; the struct of a material (its mechanical properties) kept.
+    """
     data = {
         "__class__": "Simu1",
         "__version__": "pyleecan_1.5.2",

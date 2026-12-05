@@ -27,7 +27,8 @@ is_show_fig = False
 @pytest.mark.femm
 def test_EM_Railway_Traction_maxwell_current_enforced():
     """Validation of pmmf / linear femm for Railway_Traction machine with current enforced and
-    comparison with Maxwell linear transient."""
+    comparison with Maxwell linear transient.
+    """
 
     # Prepare simulation
     Railway_Traction = load_machine("Railway_Traction")
@@ -140,7 +141,8 @@ def test_EM_Railway_Traction_maxwell_current_enforced():
 @pytest.mark.femm
 def test_EM_Railway_Traction_varslip():
     """Validation of pmmf / linear femm for Railway_Traction machine
-    with current calculated with fundamental EEC."""
+    with current calculated with fundamental EEC.
+    """
 
     # Prepare simulation
     Railway_Traction = load_machine("Railway_Traction")

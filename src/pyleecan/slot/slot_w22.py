@@ -246,7 +246,7 @@ class SlotW22(Slot):
         None
 
         Raises
-        -------
+        ------
         S22_A02CheckError
             You must have W0 <= W2
         S22_SpCheckError

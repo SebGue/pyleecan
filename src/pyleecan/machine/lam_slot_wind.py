@@ -224,6 +224,7 @@ class LamSlotWind(LamSlot):
         None
 
         Raises
+        ------
         _______
         LWC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)
@@ -260,6 +261,7 @@ class LamSlotWind(LamSlot):
             True to plot d axis position regarding unit mmf
         machine : Machine
             Machine holding the lamination
+
         Returns
         -------
         d_angle : float
@@ -982,6 +984,7 @@ class LamSlotWind(LamSlot):
             True to display winding connections on phase A only
         machine : Machine, optional
             Machine holding the lamination
+
         Returns
         -------
         patches : list
@@ -1443,6 +1446,7 @@ class LamSlotWind(LamSlot):
             Window title
         machine : Machine, optional
             Machine holding the lamination
+
         Returns
         -------
         None

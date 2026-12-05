@@ -231,7 +231,6 @@ class PolarArc(Surface):
 
         Parameters
         ----------
-
         Zt : complex
             Complex value for translation
 

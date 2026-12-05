@@ -19,7 +19,6 @@ def load_array(file: str, sep: str = ":", delimiter: str = ",") -> np.ndarray | 
 
     Parameters
     ----------
-
     file: str
         the file that should be loaded
 
@@ -31,7 +30,6 @@ def load_array(file: str, sep: str = ":", delimiter: str = ",") -> np.ndarray | 
 
     Returns
     -------
-
     data: ndarray
         the loaded numpy array
     """

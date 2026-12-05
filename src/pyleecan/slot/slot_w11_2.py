@@ -136,7 +136,7 @@ class SlotW11_2(Slot):
         None
 
         Raises
-        -------
+        ------
         S11_W01CheckError
             You must have W0 <= W1
         S11_RWCheckError
@@ -144,7 +144,8 @@ class SlotW11_2(Slot):
         S11_RHCheckError
             You must have R1 <= H2
         S11_H1rCheckError
-            With H1 in radian, you must have H1 < pi/2"""
+            With H1 in radian, you must have H1 < pi/2
+        """
 
         names = ["W0", "H0", "H1", "H2", "R1"]
         names += ["W3"] if self.is_cstt_tooth else ["W1", "W2"]

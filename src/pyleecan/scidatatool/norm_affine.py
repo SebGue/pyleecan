@@ -32,6 +32,7 @@ class NormAffine(Normalization):
         ----------
         values: ndarray
             axis values
+
         Returns
         -------
         Vector of axis values

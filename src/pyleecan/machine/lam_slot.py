@@ -37,6 +37,7 @@ class LamSlot(Lamination):
         None
 
         Raises
+        ------
         _______
         LSC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)

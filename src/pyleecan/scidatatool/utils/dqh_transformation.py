@@ -284,7 +284,7 @@ def get_phase_dir(Z_n: np.ndarray, current_dir: int) -> int:
         direction of current waveform: +/-1 (-1 clockwise) to enforce
 
     Returns
-    ----------
+    -------
     phase_dir : int
         rotating direction of phases +/-1
     """
@@ -557,7 +557,7 @@ def get_phase_dir_freq(Z_n: np.ndarray, current_dir: int) -> int:
         direction of current waveform: +/-1 (-1 clockwise) to enforce
 
     Returns
-    ----------
+    -------
     phase_dir : int
         rotating direction of phases +/-1
     """

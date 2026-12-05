@@ -10,7 +10,8 @@ class WMatSelect(Ui_WMatSelect, QWidget):
     """Selection of a material: a label, a combobox of the materials and a button to edit the library.
 
     WMatSelect is instantiated to empty material data, so it has to be referenced
-    to actual material data with the update method prior to its first usage."""
+    to actual material data with the update method prior to its first usage.
+    """
 
     # Signal to W_MachineSetup to know that the save popup is needed
     saveNeeded = Signal()

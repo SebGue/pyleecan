@@ -222,7 +222,7 @@ class HoleM52R(HoleMag):
         None
 
         Raises
-        -------
+        ------
         S52R_H12CheckError
             You must have H2 < H1
         S52R_alphaCheckError

@@ -295,10 +295,6 @@ class SlotWLSRPM(Slot):
         Returns
         -------
         None
-
-        Raises
-        -------
-
         """
 
         if not self.is_outwards(lam=lam):

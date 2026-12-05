@@ -344,6 +344,7 @@ class VectorField(PyleecanModel):
         ----------
         args : list
             list of axes names
+
         Returns
         -------
         axes_list : list of axes (Data)
@@ -384,6 +385,7 @@ class VectorField(PyleecanModel):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -561,6 +563,7 @@ class VectorField(PyleecanModel):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -807,6 +810,7 @@ class VectorField(PyleecanModel):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1004,6 +1008,7 @@ class VectorField(PyleecanModel):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values

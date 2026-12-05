@@ -32,7 +32,8 @@ def test_pydantic_objects_have_no_parent(prius):
 
 def test_set_W3_without_lamination_clears_W1_W2(prius):
     """The constant tooth widths are recomputed by the next method given the
-    lamination (the setter has none)."""
+    lamination (the setter has none).
+    """
     lam = prius.stator
     lam.slot = SlotW11(
         Zs=48, W0=2e-3, H0=1e-3, H1=1e-3, H2=30e-3, R1=1e-3, W3=4e-3,

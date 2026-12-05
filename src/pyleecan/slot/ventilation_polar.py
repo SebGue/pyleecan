@@ -80,6 +80,7 @@ class VentilationPolar(Hole):
             A list of PolarArc
 
         Raises
+        ------
         _______
         PolarArcBuildGeometryError
             The parameter 'sym' must be an integer > 0
@@ -131,6 +132,7 @@ class VentilationPolar(Hole):
         None
 
         Raises
+        ------
         _______
         VentilationPolarInstanceError
             Zh must be a integer

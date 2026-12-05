@@ -239,7 +239,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-
         angle : float
             the angle of rotation [rad]
 
@@ -346,7 +345,6 @@ class Arc3(Arc):
 
         Parameters
         ----------
-
         Zt : complex
             Complex value for translation
 

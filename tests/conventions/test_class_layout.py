@@ -1,6 +1,7 @@
 """Layout of the class modules (slot_w11.py: SlotW11): the class first, its body then its methods (the special
 ones, the public ones, then the private ones, each group in alphabetical order), then the internal functions and
-classes of the module (before the class only when its definition uses them)."""
+classes of the module (before the class only when its definition uses them).
+"""
 
 import ast
 

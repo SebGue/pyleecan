@@ -31,6 +31,7 @@ class MachineSRM(MachineSync):
 
 
         Raises
+        ------
         _______
         SRM_WrongRotor
             The Rotor of a MachineSRM must be a LamSlot

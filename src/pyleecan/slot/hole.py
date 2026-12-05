@@ -218,6 +218,7 @@ class Hole(PyleecanModel):
         ----------
         index : int
             Index of the magnet to return
+
         Returns
         -------
         magnet : Magnet

@@ -208,6 +208,7 @@ def convert(values: np.ndarray, unit1: str, unit2: str):
         start unit
     unit2: str
         final unit
+
     Returns
     -------
     ndarray of the converted field
@@ -268,6 +269,7 @@ def to_dB(values: np.ndarray, unit: str, ref_value: float = 1.0):
         Unit
     ref_value: float
         Reference value
+
     Returns
     -------
     ndarray of the converted field
@@ -303,6 +305,7 @@ def to_dBA(values: np.ndarray, freqs: np.ndarray, unit: str, ref_value: float = 
         Unit
     ref_value: float
         Reference value
+
     Returns
     -------
     ndarray of the converted field
@@ -429,6 +432,7 @@ def to_noct(values: np.ndarray, freqs: np.ndarray, noct: int = 3):
         Frequency vector
     noct: int
         Requested octave band
+
     Returns
     -------
     ndarray of the converted field
@@ -474,6 +478,7 @@ def xyz_to_rphiz(values: np.ndarray):
     ----------
     values: array
         Values of the axis to convert (Nx3)
+
     Returns
     -------
     ndarray of the axis (Nx3)
@@ -497,6 +502,7 @@ def rphiz_to_xyz(values: np.ndarray):
     ----------
     values: array
         Values of the axis to convert (Nx3)
+
     Returns
     -------
     ndarray of the axis (Nx3)
@@ -526,6 +532,7 @@ def xyz_to_rphiz_field(values: np.ndarray, phi: np.ndarray):
         Values of the field to convert (Nx2 without axial component, or Nx3)
     phi: array
         Values of the angle axis (N)
+
     Returns
     -------
     ndarray of the field (Nx2 without axial component, or Nx3)
@@ -552,6 +559,7 @@ def rphiz_to_xyz_field(values: np.ndarray, phi: np.ndarray):
         Values of the field to convert (Nx2 without axial component, or Nx3)
     phi: array
         Values of the angle axis (N)
+
     Returns
     -------
     ndarray of the field (Nx2 without axial component, or Nx3)
@@ -660,6 +668,7 @@ def rphiz_to_xyz_3d(values: np.ndarray):
     ----------
     values: array
         Values of the axis to convert (Nx3)
+
     Returns
     -------
     ndarray of the axis (Nx3)

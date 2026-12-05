@@ -3463,7 +3463,7 @@ class ConvertMC(Convert):
         """Selects correct hole and implements it in dict.
 
         Returns
-        ---------
+        -------
         len_hole : int
             The number of hole
         """
@@ -3527,7 +3527,7 @@ class ConvertMC(Convert):
         """Selects correct hole and implements it in obj machine.
 
         Returns
-        ---------
+        -------
         len_hole : int
             The number of hole
         """
@@ -3817,7 +3817,7 @@ class ConvertMC(Convert):
             Path of the material in the machine ("machine.stator.mat_type")
 
         Returns
-        ---------
+        -------
         material_path : string
             Path to select material in file .mot
         """
@@ -3943,7 +3943,7 @@ class ConvertMC(Convert):
             Path to the file to convert
 
         Returns
-        ----------
+        -------
         other_dict: dict
             dict with param present in file .mot without unit
         other_unit_dict : dict

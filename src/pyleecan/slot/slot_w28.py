@@ -107,7 +107,7 @@ class SlotW28(Slot):
         None
 
         Raises
-        -------
+        ------
         S28_RboW0CheckError
             You must have W0/2 < Rbo
         S28_R1W3CheckError

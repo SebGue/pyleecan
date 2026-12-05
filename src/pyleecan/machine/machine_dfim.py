@@ -29,6 +29,7 @@ class MachineDFIM(MachineAsync):
         None
 
         Raises
+        ------
         _______
         M4C_WrongRotor
             The Rotor of a MachineDFIM must be a LamSlotWind

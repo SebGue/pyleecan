@@ -23,6 +23,7 @@ def rebuild_symmetries(values: np.ndarray, axis_index: int, symmetries: dict):
         Index of the axis along which the symmetry is made
     symmetries: dict
         Dictionary of the symmetries along one axis
+
     Returns
     -------
     ndarray of the reconstructed field
@@ -48,6 +49,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
         ndarray of a the axis values
     symmetries: dict
         Dictionary of the symmetries along the axis
+
     Returns
     -------
     ndarray of the reconstructed axis

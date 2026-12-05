@@ -147,7 +147,7 @@ class SlotW60(Slot):
             List of surface delimiting the winding zone
 
         Raises
-        -------
+        ------
         S60_WindError
             Slot 60 can use only for winding with Nrad=1 and Ntan=2
 
@@ -219,7 +219,7 @@ class SlotW60(Slot):
         None
 
         Raises
-        -------
+        ------
         S60_InnerCheckError
            Slot 60 is for inner lamination only
         S60_W21CheckError

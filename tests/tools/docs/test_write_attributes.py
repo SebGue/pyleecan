@@ -6,9 +6,9 @@ from tests.data import REPO_DIR
 
 sys.path.insert(0, str(REPO_DIR / "tools" / "docs"))
 
-from write_attributes import render, updated_doc  # noqa: E402
+from write_attributes import render, updated_doc
 
-from pyleecan.slot.slot_w11 import SlotW11  # noqa: E402
+from pyleecan.slot.slot_w11 import SlotW11
 
 
 def test_updated_doc():

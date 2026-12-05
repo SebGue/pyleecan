@@ -54,6 +54,7 @@ class EndWinding(PyleecanModel):
             Winding holding the object
         lam : Lamination
             Lamination of the winding
+
         Returns
         -------
         end_wind_length : float

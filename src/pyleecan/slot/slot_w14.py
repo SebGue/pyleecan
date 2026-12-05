@@ -113,7 +113,7 @@ class SlotW14(Slot):
         None
 
         Raises
-        -------
+        ------
         S14_Rbo0CheckError
             You must have W0/2 < Rbo
         S14_Rbo1CheckError

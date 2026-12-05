@@ -9,7 +9,7 @@ from tests.data import REPO_DIR
 
 sys.path.insert(0, str(REPO_DIR / "tools" / "release"))
 
-from release_notes import changelog_section, check_tag, main  # noqa: E402
+from release_notes import changelog_section, check_tag, main
 
 CHANGELOG = """# Changelog
 

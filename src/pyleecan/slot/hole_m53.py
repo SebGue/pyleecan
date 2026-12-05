@@ -419,7 +419,7 @@ class HoleM53(HoleMag):
         None
 
         Raises
-        -------
+        ------
         S53_Rext0CheckError
             You must have H0 < Rext
         S53_Rext1CheckError
@@ -575,8 +575,9 @@ class HoleM53(HoleMag):
         -------
         W5: float
             Cf schematics [m]
+
         Raises
-        --------
+        ------
         Slot53InterError
             ERROR: Slot 53, Can't find Z11 coordinates
 

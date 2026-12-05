@@ -74,6 +74,7 @@ class VarLoadVoltage(VarLoad):
             True for multi-simulation of multi-simulation
         simu : Simulation
             Simulation of the object
+
         Returns
         -------
         dk_list: list

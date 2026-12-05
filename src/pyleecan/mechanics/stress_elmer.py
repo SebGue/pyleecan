@@ -417,7 +417,6 @@ class StressElmer(Stress):
 
         Parameters
         ----------
-
         output : Output
             Output object that contains the StressElmer simulation
 
@@ -540,7 +539,7 @@ class StressElmer(Stress):
         output : Output
             an Output object
 
-            Returns
+        Returns
         -------
         save_path: str
             Path to save the .fem file
@@ -970,7 +969,6 @@ class StressElmer(Stress):
 
         Parameters
         ----------
-
         gmsh :
             gmsh object
 

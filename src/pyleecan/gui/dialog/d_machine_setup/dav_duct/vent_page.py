@@ -49,7 +49,8 @@ class VentPage(DraftPage):
 
     def check(self):
         """Message of what is wrong in the ventilation (None if it is valid), when the user
-        wants to go on."""
+        wants to go on.
+        """
         return self.problem()
 
     def check_draft(self):

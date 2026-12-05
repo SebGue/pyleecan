@@ -225,7 +225,7 @@ class SlotW10(Slot):
         None
 
         Raises
-        -------
+        ------
         S10_W01CheckError
             You must have W0 <= W1
         S10_W02CheckError

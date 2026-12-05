@@ -121,6 +121,7 @@ class DataDual(DataND):
         ----------
         args : list
             list of axes names
+
         Returns
         -------
         axes_list : list of axes (Data)

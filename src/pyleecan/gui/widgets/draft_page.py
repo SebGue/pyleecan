@@ -152,7 +152,8 @@ class DraftPage(QWidget):
 
     def problem(self):
         """Message of what is wrong in the page (None if it is valid), when the user wants
-        to go on: the missing fields are shown from then on."""
+        to go on: the missing fields are shown from then on.
+        """
         self.read_fields()  # Text being typed
         problem = self.find_problem()
         if problem is not None:

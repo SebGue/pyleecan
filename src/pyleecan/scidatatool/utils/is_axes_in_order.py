@@ -19,6 +19,7 @@ def is_axes_in_order(axes_selected: list, data: Data):
         List of axes selected as str
     data : Data
         Data object reference that store the axes
+
     Returns
     -------
     boolean stating if the axes are in order or not

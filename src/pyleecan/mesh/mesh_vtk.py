@@ -100,7 +100,7 @@ class MeshVTK(Mesh):
         scale : float
             scale factor
 
-            Returns
+        Returns
         -------
         new_mesh : Mesh
             a Mesh object

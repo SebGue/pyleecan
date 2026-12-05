@@ -226,7 +226,7 @@ class SlotW13(Slot):
         None
 
         Raises
-        -------
+        ------
         S13_W01CheckError
             You must have W0 <= W1
         S13_W12CheckError

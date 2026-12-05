@@ -6,7 +6,7 @@ from tests.data import REPO_DIR
 
 sys.path.insert(0, str(REPO_DIR / "tools" / "docs"))
 
-from write_attributes import outdated_docstrings  # noqa: E402
+from write_attributes import outdated_docstrings
 
 
 def own_fields():

@@ -128,6 +128,7 @@ def is_uniform(vect_a: np.ndarray, rtol: float = 1e-05, atol: float = 1e-8) -> b
         Relative tolerance parameter
     atol: float
         Absolut tolerance parameter
+
     Returns
     -------
     y: boolean

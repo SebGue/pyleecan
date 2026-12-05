@@ -225,7 +225,6 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-
         angle : float
             the angle of rotation [rad]
 
@@ -248,7 +247,6 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-
         Zt : complex
             Complex value for translation
 

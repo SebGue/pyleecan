@@ -266,9 +266,9 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
     def comp_connection(self):
         """Calculate connection matrices:
-            - line2point: start point id and end point id for each line (ndarray[Nline, 2])
-            - point2lines: lines id connected to each point (list[Npoints, n])
-            - point_coord: matrix of points coordinates (ndarray[Npoint, 2]).
+        - line2point: start point id and end point id for each line (ndarray[Nline, 2])
+        - point2lines: lines id connected to each point (list[Npoints, n])
+        - point_coord: matrix of points coordinates (ndarray[Npoint, 2]).
         """
 
         line2point = np.zeros((len(self.line_list), 2), dtype=int)

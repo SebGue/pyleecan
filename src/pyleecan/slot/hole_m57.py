@@ -352,6 +352,7 @@ class HoleM57(HoleMag):
         None
 
         Raises
+        ------
         _______
         """
         # Check that everything is set

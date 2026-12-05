@@ -30,7 +30,7 @@ def other_to_P(
         dict with unit to make conversion (key: unit family, value: factor)
 
     Returns
-    ---------
+    -------
     machine : Machine
         A pyleecan machine
     """
@@ -110,7 +110,7 @@ def P_to_other(
 
 
     Returns
-    ---------
+    -------
     other_dict : dict
         A dict with the conversion obj machine
     """

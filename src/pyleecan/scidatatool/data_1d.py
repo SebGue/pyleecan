@@ -139,6 +139,7 @@ class Data1D(Data):
         ----------
         filter_dict: dict
             a dict of the values to filter (keep values defined in filter_dict)
+
         Returns
         -------
         indices: list

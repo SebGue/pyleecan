@@ -234,7 +234,7 @@ class SlotW25(Slot):
         None
 
         Raises
-        -------
+        ------
         S25_W4CheckError
             The teeth are too wide, reduce Zs or W4
         S25_HWCheckError

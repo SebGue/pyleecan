@@ -42,7 +42,7 @@ class LossModelWinding(LossModel):
             Simulation of the loss model
 
         Returns
-        ----------
+        -------
         kr_skin : float
             skin effect coeff for resistance at given frequency and temperature
         """

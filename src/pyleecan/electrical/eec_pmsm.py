@@ -249,7 +249,7 @@ class EEC_PMSM(EEC):
             a Machine object
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """
@@ -466,12 +466,11 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-
         machine : Machine
             Machine of the equivalent circuit
 
         Returns
-        ------
+        -------
         Tem_sync : float or ndarray
             Synchronous torque [N.m]
         Tem_rel : float or ndarray

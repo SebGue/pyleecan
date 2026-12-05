@@ -156,7 +156,7 @@ class SlotW30(Slot):
         None
 
         Raises
-        -------
+        ------
         S30_W0Error
             wrong definition of W0
         S30_W3Error

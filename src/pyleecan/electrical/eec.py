@@ -87,7 +87,7 @@ class EEC(PyleecanModel):
             Number of time steps for magnetic calculation
 
         Returns
-        ----------
+        -------
         Phi_dqh_mean: ndarray
             Flux linkage in dqh frame
         Phi_wind: DataND
@@ -149,7 +149,7 @@ class EEC(PyleecanModel):
             a Machine object
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """
@@ -248,7 +248,7 @@ class EEC(PyleecanModel):
         """Compute the parameters dict for the equivalent electrical circuit.
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """

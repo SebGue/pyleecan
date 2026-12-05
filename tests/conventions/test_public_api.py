@@ -8,8 +8,8 @@ from tests.data import REPO_DIR
 sys.path.insert(0, str(REPO_DIR / "tools" / "api"))
 sys.path.insert(0, str(REPO_DIR / "tools" / "release"))
 
-from check_wheel import PACKAGES  # noqa: E402
-from public_api import (  # noqa: E402
+from check_wheel import PACKAGES
+from public_api import (
     PUBLIC_MODULES,
     RECORD,
     public_api,

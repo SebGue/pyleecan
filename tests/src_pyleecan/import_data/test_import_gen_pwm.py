@@ -9,7 +9,8 @@ from pyleecan.import_data.import_gen_pwm import ImportGenPWM
 
 def testSPWM(tmp_path, is_save_fig=False):
     """Every mode of frequency, of switching frequency and of carrier: voltages of a three-phase
-    inverter (levels of Vdc1 / 3, sum of the phases 0)."""
+    inverter (levels of Vdc1 / 3, sum of the phases 0).
+    """
     # fs, duration, f,fmax,fmode, fswimode,fswi, fswi_max,typePWM, Vdc1, U0, type_carrier
     for ii in range(2):
         for jj in range(5):

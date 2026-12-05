@@ -6,10 +6,10 @@ import numpy as np
 
 from pyleecan._core.lazy_modules import scipy_fft
 from pyleecan._core.optional_module import OptionalModule
+from pyleecan.scidatatool.data_1d import Data1D
 
 linear_model = OptionalModule("sklearn.linear_model", "omp")
 """sklearn.linear_model, imported when it is used (extra omp)"""
-from pyleecan.scidatatool.data_1d import Data1D
 
 
 def comp_DST(n: int) -> np.ndarray:

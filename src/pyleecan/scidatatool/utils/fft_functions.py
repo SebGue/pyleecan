@@ -99,6 +99,7 @@ def comp_nthoctave_axis(noct: int, freqmin: float, freqmax: float):
         minimum frequency
     freqmax: float
         maximum frequency
+
     Returns
     -------
     Frequency vector

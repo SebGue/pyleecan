@@ -18,7 +18,8 @@ IQ = np.array([0.0, 100.0, 200.0])
 
 def linear_LUTdq(Id, Iq):
     """LUTdq of a linear machine at the operating points (Id, Iq), in the order given: the flux linkages and
-    torques of its simulations (without their outputs)."""
+    torques of its simulations (without their outputs).
+    """
     simu = Simu1(elec=Electrical(eec=EEC_PMSM(Phid_mag=PHIM, Phiq_mag=0)))
     simu.var_simu = VarLoadCurrent()
     OP = np.column_stack([np.full(Id.size, 1000.0), Id, Iq])
@@ -150,7 +151,8 @@ def LUT_Prius(LUT):
 
 def test_comp_MTPA(LUT_Prius):
     """Maximum torque at 100 A (voltage not limiting), the one of the linear machine: Id = -50 A, Iq = 86.6 A
-    (dT/dId = 0 on the circle: Id = (PHIM - sqrt(PHIM^2 + 8 (LQ - LD)^2 I^2)) / (4 (LQ - LD)))."""
+    (dT/dId = 0 on the circle: Id = (PHIM - sqrt(PHIM^2 + 8 (LQ - LD)^2 I^2)) / (4 (LQ - LD))).
+    """
     out = LUT_Prius.comp_MTPA(N0=1000, Rs=0.05, Urms_max=1e4, Irms_max=100, n_interp=40)
     Id, Iq = -50, np.sqrt(100**2 - 50**2)
     expected = 3 * 4 * ((PHIM + LD * Id) * Iq - LQ * Iq * Id)

@@ -1152,6 +1152,7 @@ class femm_pyleecan:
         lam_machine: Machine, optional
             Machine holding lam, for its label (default: machine; draw_machine
             draws the laminations of an edited copy of the machine)
+
         Returns
         -------
         FEMM_dict : dict
@@ -1564,6 +1565,7 @@ class femm_pyleecan:
             1 to set BC of the yoke only, 0 to set all
         is_draw : bool
             1 to draw the list of surfaces given
+
         Returns
         -------
         FEMM_dict : dict
@@ -1709,6 +1711,7 @@ class femm_pyleecan:
             Decoded label of the surface to assign (decode_label)
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
+
         Returns
         -------
         mesh_dict : dict

@@ -65,6 +65,7 @@ class CondType12(Conductor):
         None
 
         Raises
+        ------
         _______
         C12_WireDontFit
             The wire is too big to fit in the conductor
@@ -248,6 +249,7 @@ class CondType12(Conductor):
             Axis containing the plot
 
         Raises
+        ------
         _______
         NotPlotableError
             You can't plot a coil with Nwppc>4

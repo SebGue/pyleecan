@@ -194,7 +194,7 @@ class HoleM52(HoleMag):
         None
 
         Raises
-        -------
+        ------
         S52_H12CheckError
             You must have H2 < H1
         S52_alphaCheckError

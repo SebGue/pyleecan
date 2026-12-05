@@ -102,7 +102,7 @@ class SlotW16(Slot):
         None
 
         Raises
-        -------
+        ------
         S16OutterError
             Slot 16 must be on internal lamination only
         """

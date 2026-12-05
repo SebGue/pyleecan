@@ -124,7 +124,7 @@ class SlotW23(Slot):
         None
 
         Raises
-        -------
+        ------
         S23_W01CheckError
             You must have W0 <= W1
         S23_H1rCheckError

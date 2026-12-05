@@ -64,7 +64,7 @@ MAP = json.loads(
 )
 def test_message(statement, expected):
     with pytest.raises(V1ImportError) as error:
-        exec(statement, {})  # noqa: S102
+        exec(statement, {})
     message = str(error.value)
     assert expected in message
     assert "pyleecan-migrate" in message

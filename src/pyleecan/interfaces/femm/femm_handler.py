@@ -45,7 +45,8 @@ class _FEMMHandler:
 
     def __getattr__(self, name: str) -> Callable[..., Any]:
         """Command of FEMM not defined here: the function of pyfemm (official), sending through
-        this handler."""
+        this handler.
+        """
         if name.startswith("__"):
             raise AttributeError(name)
         try:

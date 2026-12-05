@@ -121,7 +121,7 @@ class MeshMat(Mesh):
         scale : float
             scale factor
 
-            Returns
+        Returns
         -------
         Mesh
             a Mesh object
@@ -384,6 +384,7 @@ class MeshMat(Mesh):
             list of the element indices to extract (optional)
         element_name : list | str
             Name(s) of the element to extract
+
         Returns
         -------
         areas: ndarray

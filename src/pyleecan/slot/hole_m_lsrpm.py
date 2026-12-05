@@ -248,10 +248,6 @@ class HoleMLSRPM(HoleMag):
         Returns
         -------
         None
-
-        Raises
-        -------
-
         """
 
         # Check that everything is set

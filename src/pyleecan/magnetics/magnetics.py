@@ -183,7 +183,7 @@ class Magnetics(PyleecanModel):
                     Time_R = Time_S.get_axis_periodic(Nper=pert_R, is_aper=False)
                     Time = Time_R.model_copy(deep=True)
                     get_logger(self).debug(
-                        f"""In {self.__class__.__name__}, calculating magnetic mesh quantities in stator and rotor frames (is_get_meshsolution=True) : 
+                        f"""In {self.__class__.__name__}, calculating magnetic mesh quantities in stator and rotor frames (is_get_meshsolution=True) :
                 setting time periodicity from stator frame (period={pert_S}, is_antiper={str(is_apert_S)}) to rotor frame (period={pert_R}, is_antiper=False)"""
                     )
 

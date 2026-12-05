@@ -33,6 +33,7 @@ class MachineIPMSM(MachineSync):
 
 
         Raises
+        ------
         _______
         M3C_WrongRotor
             The Rotor of a Machine_Type_3 must be a LamHole

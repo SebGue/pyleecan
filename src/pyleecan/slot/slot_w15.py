@@ -110,7 +110,7 @@ class SlotW15(Slot):
         None
 
         Raises
-        -------
+        ------
         S15InnerError
             Slot Type 15 can't be used on inner lamination
         """

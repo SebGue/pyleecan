@@ -137,6 +137,6 @@ class ElmerResults(Elmer):
             Bt_list.append(cs_t(theta_fine))
             theta_list.append(theta_fine)
 
-    
+
         """
         return True

@@ -259,6 +259,19 @@ select = [
     "D400",  # Docstring summary ending with a period (PEP 257)
     "D403",  # Docstring summary starting with a capital letter
     "D415",  # Docstring summary ending with a punctuation mark
+    # numpy sections of the docstrings, read by napoleon (Sphinx): dashed underline of the section length, blank lines
+    # around them, no empty section, indentation
+    "D208",
+    "D209",
+    "D214",
+    "D406",
+    "D407",
+    "D409",
+    "D410",
+    "D411",
+    "D412",
+    "D414",
+    "W",  # Invalid escape sequences (an error in a future Python), trailing white space
     # Names of functions, arguments and variables in lowercase (PEP 8), in the modules new in v2 only (per-file-ignores):
     # the modules of v1 keep their names (Id, OP, LUT...), not to differ too much from v1 in 2.0
     "N802",
@@ -282,6 +295,8 @@ select = [
     "I",  # Imports sorted: standard library, third party, pyleecan (isort)
     "B904",  # raise ... from error in an except block (the cause kept in the traceback)
     "TRY002",  # No raise Exception(...): the class of the error, which a caller can catch
+    "E402",  # Imports at the top of the module (after its docstring and constants of the imports only with a reason)
+    "RUF100",  # No noqa without effect
     "E711",  # Comparison to None with == (is None)
     "E712",  # Comparison to True or False with ==
     "E721",  # Comparison of types with == (is)

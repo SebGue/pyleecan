@@ -239,8 +239,9 @@ class SlotW63(Slot):
         Returns
         -------
         None
+
         Raises
-        -------
+        ------
         S63_InnerCheckError
             Slot 63 is for inner lamination only
 

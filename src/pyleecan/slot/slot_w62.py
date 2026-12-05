@@ -211,8 +211,9 @@ class SlotW62(Slot):
         Returns
         -------
         None
+
         Raises
-        -------
+        ------
         S62_InnerCheckError
             Slot 62 is for inner lamination only
 

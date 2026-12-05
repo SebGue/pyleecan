@@ -83,7 +83,6 @@ class Surface(PyleecanModel):
 
         Parameters
         ----------
-
         element_size : float
             The size of each element on the mesh [m]
         prefix: str

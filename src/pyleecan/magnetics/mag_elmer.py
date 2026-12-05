@@ -260,7 +260,7 @@ class MagElmer(Magnetics):
         output : Output
             an Output object
 
-            Returns
+        Returns
         -------
         save_path: str
             Path to save the Elmer simulation
@@ -282,7 +282,7 @@ class MagElmer(Magnetics):
         output : Output
             an Output object
 
-            Returns
+        Returns
         -------
         save_path: str
             Path to save the .fem file

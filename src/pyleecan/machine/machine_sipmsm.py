@@ -36,6 +36,7 @@ class MachineSIPMSM(MachineSync):
         None
 
         Raises
+        ------
         _______
         M2C_WrongRotor
             The Rotor of a Machine_Type_2 must be a LamSlotM

@@ -235,7 +235,7 @@ class SlotW21(Slot):
         None
 
         Raises
-        -------
+        ------
         S21_W01CheckError
             You must have W0 <= W1
         S21_H1rCheckError

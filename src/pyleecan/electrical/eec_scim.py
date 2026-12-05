@@ -96,7 +96,7 @@ class EEC_SCIM(EEC):
             a Machine object
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """
@@ -370,7 +370,7 @@ class EEC_SCIM(EEC):
                       Us
 
         Returns
-        ----------
+        -------
         out_dict: dict
             Output dict containing EEC values
         """
@@ -419,7 +419,7 @@ class EEC_SCIM(EEC):
         magnetizing inductance.
 
         Returns
-        ----------
+        -------
         delta_Lm: float
             convergence criterion for magnetizing inductance calculation,
             i.e. relative difference between the recalculated magnetizing inductance
@@ -599,7 +599,7 @@ class EEC_SCIM(EEC):
             An Output object
 
         Returns
-        ------
+        -------
         Phi_s : float
             Stator flux linkage [Wb]
         Phi_r : float
@@ -694,7 +694,7 @@ class EEC_SCIM(EEC):
             Skin effect on stator inductance
 
         Returns
-        ------
+        -------
         Phi_s : float
             Stator magnetizing flux [Wb]
         I_m : float

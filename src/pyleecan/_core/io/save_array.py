@@ -17,7 +17,6 @@ def save_array(
 
     Parameters
     ----------
-
     file: str
         the save filename
     data : ndarray
@@ -39,7 +38,6 @@ def save_array(
 
     Returns
     -------
-
     None
     """
     # Write the array to disk

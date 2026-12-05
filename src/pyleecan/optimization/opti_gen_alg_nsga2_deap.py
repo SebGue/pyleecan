@@ -250,8 +250,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         design_var_list : list
             Design variables
 
-        Returns:
-        --------
+        Returns
+        -------
         indiv : list
             individual
         """
@@ -327,7 +327,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-
         indiv1 : individual
             first individual to modify
         indiv2 : individual

@@ -159,6 +159,7 @@ class HoleM63(HoleMag):
         None
 
         Raises
+        ------
         _______
         S63_WCheckError
         """

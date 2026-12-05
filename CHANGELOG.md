@@ -351,6 +351,12 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
     so a winding file with a non-ASCII character written on Windows was not read the same on Linux.
   - `TID252`: absolute imports. `N999`: modules in lowercase.
   - `D400`, `D403`, `D415`: docstring summaries starting with a capital letter and ending with a period (PEP 257).
+  - `D208`, `D209`, `D214`, `D406`, `D407`, `D409` to `D412`, `D414`: the numpy sections of the docstrings as
+    napoleon reads them (Sphinx): the dashed underline of the length of the name, blank lines around, no empty
+    section (about 400 fixes).
+  - `E402`: imports at the top of the module (the GUI package checks PySide6 first: kept with its reason).
+  - `W`: no invalid escape sequence (`"\("`: an error in a future Python), no trailing white space.
+  - `RUF100`: no `noqa` comment without effect.
   - `N802`, `N803`, `N806`: names of functions, arguments and variables in lowercase (PEP 8), in the modules new in
     v2 (`use_case` and its tests); the modules of v1 keep their names in 2.0, not to differ too much from v1.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by

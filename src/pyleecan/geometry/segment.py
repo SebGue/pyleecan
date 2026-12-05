@@ -481,7 +481,6 @@ class Segment(Line):
 
         Parameters
         ----------
-
         angle : float
             the angle of rotation [rad]
 
@@ -632,7 +631,6 @@ class Segment(Line):
 
         Parameters
         ----------
-
         Zt : complex
             Complex value for translation
 

@@ -105,7 +105,7 @@ class SlotW26(Slot):
         None
 
         Raises
-        -------
+        ------
         S26_WCheckError
             You must have W0 < 2*R1
         """

@@ -101,7 +101,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-
         Npoint : int
             Number of point on each line (Default value = -1 => use the line default discretization)
 
@@ -203,7 +202,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-
         angle : float
             the angle of rotation [rad]
 
@@ -212,7 +210,7 @@ class Circle(Surface):
         None
 
         Raises
-        -------
+        ------
         AngleRotationCircleError
             The angle must be a float or int
         """
@@ -234,7 +232,6 @@ class Circle(Surface):
 
         Parameters
         ----------
-
         Zt : complex
             Complex value for translation
 
@@ -244,7 +241,7 @@ class Circle(Surface):
         None
 
         Raises
-        -------
+        ------
         PointTranslateCircleError
             The point must be a complex number or int or float
 

@@ -103,7 +103,7 @@ class SlotW12(Slot):
         None
 
         Raises
-        -------
+        ------
         S12_R20CheckError
             You must have R2 > 0
         S12_RboCheckError

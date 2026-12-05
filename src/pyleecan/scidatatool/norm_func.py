@@ -30,6 +30,7 @@ class NormFunc(Normalization):
         ----------
         values: ndarray
             axis values
+
         Returns
         -------
         Vector of axis values

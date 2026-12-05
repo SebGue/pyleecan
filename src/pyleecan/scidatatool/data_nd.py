@@ -391,6 +391,7 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
+
         Returns
         -------
         list of 1Darray of axis values, ndarrays of fields
@@ -467,6 +468,7 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
+
         Returns
         -------
         list of 1Darray of axis values, ndarrays of fields
@@ -543,6 +545,7 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
+
         Returns
         -------
         list of 1Darray of axis values, ndarrays of fields
@@ -1164,6 +1167,7 @@ class DataND(Data):
         ----------
         args : list
             list of axes names
+
         Returns
         -------
         axes_list : list of axes (Data)
@@ -1201,6 +1205,7 @@ class DataND(Data):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+
         Returns
         -------
         a DataND object
@@ -1330,6 +1335,7 @@ class DataND(Data):
             Values of the axes given by the user, by axis name
         is_flat: bool
             Boolean if the output data remains flattened (for 2D cases)
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of magnitude of FT
@@ -1691,6 +1697,7 @@ class DataND(Data):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of magnitude values
@@ -3703,6 +3710,7 @@ class DataND(Data):
         ----------
         values: ndarray
             array of the field
+
         Returns
         -------
         values: ndarray
@@ -3805,6 +3813,7 @@ class DataND(Data):
         ----------
         axes_list: list
             a list of RequestedAxis objects
+
         Returns
         -------
         list of RequestedAxis objects + transformations
@@ -3886,6 +3895,7 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
+
         Returns
         -------
         values: ndarray
@@ -3970,6 +3980,7 @@ class DataND(Data):
             array of the field
         axes_list: list
             a list of RequestedAxis objects
+
         Returns
         -------
         values: ndarray
@@ -4003,6 +4014,7 @@ class DataND(Data):
             array of the field
         axes_list: list
             a list of RequestedAxis objects
+
         Returns
         -------
         values: ndarray
@@ -4031,6 +4043,7 @@ class DataND(Data):
         ----------
         axes_list: list
             a list of RequestedAxis objects
+
         Returns
         -------
         values: ndarray
@@ -4147,6 +4160,7 @@ class DataND(Data):
             array of the field
         axes_list: list
             a list of RequestedAxis objects
+
         Returns
         -------
         values: ndarray
@@ -4187,6 +4201,7 @@ class DataND(Data):
             ndarray of a field
         axes_list: list
             a list of RequestedAxis objects
+
         Returns
         -------
         ndarray of the reconstructed field

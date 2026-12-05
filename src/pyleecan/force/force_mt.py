@@ -111,7 +111,6 @@ class ForceMT(Force):
 
         Parameters
         ----------
-
         output : Output
             an Output object (to update)
         """

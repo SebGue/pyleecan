@@ -270,7 +270,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-
         angle : float
             the angle of rotation [rad]
 
@@ -311,7 +310,6 @@ class SurfLine(Surface):
 
         Parameters
         ----------
-
         Zt : complex
             Complex value for translation
 

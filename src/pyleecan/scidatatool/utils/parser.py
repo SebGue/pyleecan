@@ -15,6 +15,7 @@ def read_input_strings(args: list | tuple, axis_data: dict | None):
         list of string describing the requested axes
     axis_data: ndarray
         user-input values for the axes
+
     Returns
     -------
     list of axes data (axes_list)

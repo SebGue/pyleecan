@@ -172,6 +172,7 @@ class VarSimu(PyleecanModel):
             True for multi-simulation of multi-simulation
         simu : Simulation
             Simulation of the object (not used here, see VarLoadCurrent)
+
         Returns
         -------
         dk_list: list

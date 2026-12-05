@@ -251,7 +251,7 @@ class SlotW29(Slot):
         None
 
         Raises
-        -------
+        ------
         S29_W01CheckError
             You must have W0 <= W1
 

@@ -224,7 +224,8 @@ def _can_be_none(annotation):
 
 def _doc_type_name(annotation):
     """Type of a field in a docstring: the Pyleecan type string, ``Any``, the choices of a Literal
-    (also in a list: ``list of {'B', 'A'}``)."""
+    (also in a list: ``list of {'B', 'A'}``).
+    """
     if get_origin(annotation) in (Union, UnionType):
         not_none = [arg for arg in get_args(annotation) if arg is not NoneType]
         if len(not_none) == 1:

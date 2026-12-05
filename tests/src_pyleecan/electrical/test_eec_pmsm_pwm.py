@@ -63,7 +63,8 @@ def harmonics(out):
 @pytest.mark.parametrize("current_dir", [-1, 1])
 def test_harmonics_per_phase(current_dir):
     """Each harmonic current is the one of the phase circuit (the direction of the currents was not taken into
-    account: each harmonic got the impedance of the one 2 * felec away)."""
+    account: each harmonic got the impedance of the one 2 * felec away).
+    """
     _, out = run(current_dir=current_dir)
     freqs, U, current = harmonics(out)
     assert freqs.size > 10  # Sidebands of 1, 2 and 3 times the switching frequency
@@ -89,7 +90,8 @@ def test_fundamental():
 
 def test_incremental_inductance():
     """The harmonics use the incremental inductances, the fundamental the secant ones: half the incremental
-    inductances, about twice the harmonic currents (the coupling terms keep the secant inductances)."""
+    inductances, about twice the harmonic currents (the coupling terms keep the secant inductances).
+    """
     _, out = run()
     _, out_inc = run(L_inc=L / 2)
     freqs, U, current = harmonics(out_inc)
@@ -113,7 +115,8 @@ def test_time_axis():
 
 def test_input_operating_point_kept():
     """Current driven: the electrical model stores the currents of the PWM in the operating point of the
-    output, not in the one of the input."""
+    output, not in the one of the input.
+    """
     simu, out = run(input_class=InputCurrent)
     assert out.elec.OP is not simu.input.OP
     assert simu.input.OP.Id_ref == -50

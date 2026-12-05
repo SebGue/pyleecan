@@ -658,7 +658,8 @@ MECHANICS_CLASS_NAMES = {
 
 def is_struct_dict(obj_dict):
     """Check if the object is a simulation or an output with the field struct of the structural model
-    (not the struct of a material: its mechanical properties)."""
+    (not the struct of a material: its mechanical properties).
+    """
     if "struct" not in obj_dict or obj_dict.get("__class__") == "Material":
         return False
     value = obj_dict["struct"]
@@ -669,7 +670,8 @@ def is_struct_dict(obj_dict):
 
 def convert_struct(obj_dict):
     """Field struct renamed mech (in place): OutStruct -> OutMech, a structural model ->
-    Mechanics(stress=StressElmer(...)) (Structural: Mechanics())."""
+    Mechanics(stress=StressElmer(...)) (Structural: Mechanics()).
+    """
     value = obj_dict.pop("struct")
     if isinstance(value, dict):
         class_name = value["__class__"]

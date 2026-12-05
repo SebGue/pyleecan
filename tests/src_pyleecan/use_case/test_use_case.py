@@ -1,5 +1,6 @@
 """UseCase, the engine of the use cases: simulation of the study, fidelities, variants compared, dependencies, files
-(UseCaseSimu with an electrical model given by a look-up table: no FEMM, exact values)."""
+(UseCaseSimu with an electrical model given by a look-up table: no FEMM, exact values).
+"""
 
 import numpy as np
 import pytest
@@ -119,7 +120,8 @@ def test_simu_changes():
 
 def test_variants():
     """An axis of comparison: a parameter sweep of the variants, the first one the reference simulation (run
-    once), simu_changes applied to each."""
+    once), simu_changes applied to each.
+    """
     case = use_case(
         axes={
             "current": {

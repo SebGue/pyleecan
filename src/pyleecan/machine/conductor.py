@@ -144,7 +144,7 @@ class Conductor(PyleecanModel):
             Lamination of the winding
 
         Returns
-        ----------
+        -------
         kl_skin : float
             skin effect coeff for inductance at given frequency and temperature
         """
@@ -237,7 +237,7 @@ class Conductor(PyleecanModel):
             Lamination of the winding
 
         Returns
-        ----------
+        -------
         kr_skin : float
             skin effect coeff for resistance at given frequency and temperature
         """
@@ -319,7 +319,7 @@ class Conductor(PyleecanModel):
             Conductor reference temperature [degC]
 
         Returns
-        ----------
+        -------
         Tfact : float
             temperature effect coeff for resistance at T_op
         """

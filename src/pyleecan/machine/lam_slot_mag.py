@@ -186,6 +186,7 @@ class LamSlotMag(LamSlotM):
         None
 
         Raises
+        ------
         _______
         LMC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)

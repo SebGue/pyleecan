@@ -116,7 +116,7 @@ class SlotW27(Slot):
         None
 
         Raises
-        -------
+        ------
         S27_W01CheckError
             You must have W0 <= W1
         S27_W12CheckError

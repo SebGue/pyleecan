@@ -1,5 +1,6 @@
 """UseCaseLUTdq: look-up table of the Toyota Prius computed with FEMM, at the fidelity "fast" (2 x 2 grid); the
-simulation, the grid and the comparisons without FEMM."""
+simulation, the grid and the comparisons without FEMM.
+"""
 
 import numpy as np
 import pytest
@@ -65,7 +66,8 @@ def test_fast(tmp_path):
 
 def test_get_simu():
     """The simulation of the grid: InputCurrent, the magnetic model, VarLoadCurrent with every (Id, Iq) at N0, all
-    the outputs kept."""
+    the outputs kept.
+    """
     simu = USE_CASE.get_simu()
     assert isinstance(simu.input, InputCurrent) and simu.input.Nt_tot == 120
     assert isinstance(simu.mag, MagFEMM) and simu.mag.nb_worker == 4

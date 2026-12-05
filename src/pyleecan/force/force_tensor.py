@@ -74,7 +74,6 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-
         output : Output
             an Output object (to update)
         axes_dict : dict
@@ -219,7 +218,6 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-
         M : array
             Magnetization vector in the elements, field, material, ...
 
@@ -274,7 +272,8 @@ class ForceTensor(Force):
     @staticmethod
     def cross2d(a, b):
         """Z component of the cross product of two 2-D vectors
-        (np.cross no longer accepts 2-D vectors since numpy 2.0)."""
+        (np.cross no longer accepts 2-D vectors since numpy 2.0).
+        """
         return a[0] * b[1] - a[1] * b[0]
 
     def element_loop(

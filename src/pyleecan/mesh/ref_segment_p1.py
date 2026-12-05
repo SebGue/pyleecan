@@ -77,7 +77,7 @@ class RefSegmentP1(RefElement):
         point : ndarray
             coordinates of a point
 
-            Returns
+        Returns
         -------
         pt1_ref : ndarray
             coordinates of the ref point
@@ -137,7 +137,7 @@ class RefSegmentP1(RefElement):
         normal_t : ndarray
             normal of another element. Additional facultative criterion.
 
-            Returns
+        Returns
         -------
         is_inside : bool
             true if the point is inside the element

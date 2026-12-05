@@ -29,6 +29,7 @@ class MachineWRSM(MachineSync):
         None
 
         Raises
+        ------
         _______
         M4C_WrongRotor
             The Rotor of a MachineWRSM must be a LamSlotWind

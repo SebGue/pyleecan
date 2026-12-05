@@ -116,7 +116,8 @@ def test_grid(LUT):
 @pytest.mark.femm
 def test_losses(LUT):
     """Losses at 2000 rpm: on the mesh solution of the table (mesh solution removed then), from its coefficients;
-    the same as the ones of the table at the frequency of the simulation."""
+    the same as the ones of the table at the frequency of the simulation.
+    """
     out_mesh = simulation(2000, -50, 100, mag_lut(LUT, loss_dict=loss_dict())).run()
     assert out_mesh.mag.meshsolution is None  # Not asked
     out_coeff = simulation(

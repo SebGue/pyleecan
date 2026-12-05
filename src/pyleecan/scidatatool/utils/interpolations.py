@@ -30,6 +30,7 @@ def get_common_base(
         Boolean indicating if we want to keep the widest vector and extrapolate the other one
     is_downsample: bool
         Boolean indicating if we want to keep the smallest number of points and downsample the other one
+
     Returns
     -------
     list of the common axis values
@@ -78,6 +79,7 @@ def get_interpolation(
         values of the new axis
     index : int
         index of the axis
+
     Returns
     -------
     ndarray of the interpolated field

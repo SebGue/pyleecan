@@ -161,6 +161,7 @@ class HoleM62(HoleMag):
         None
 
         Raises
+        ------
         _______
         S62_WCheckError
         """

@@ -20,7 +20,7 @@ class LUT(XOutput):
         """Get the Electrical Equivalent Circuit.
 
         Returns
-        ----------
+        -------
         eec : EEC
             Electrical Equivalent Circuit
         """
@@ -63,7 +63,7 @@ class LUT(XOutput):
             Names of the columns ("N0", "Id", "Iq"...)
 
         Returns
-        ----------
+        -------
         OP_array : ndarray
             Operating Point Matrix object
         """
@@ -79,7 +79,7 @@ class LUT(XOutput):
         """Get the Operating Point Matrix.
 
         Returns
-        ----------
+        -------
         OP_matrix : OPMatrix
             Operating Point Matrix object
         """

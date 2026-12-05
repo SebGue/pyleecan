@@ -591,7 +591,8 @@ if __name__ == "__main__":
 @pytest.mark.parametrize("phase", [0, np.pi / 2, 1])
 def test_get_data_along_antiderivate_antiperiod(phase):
     """Anti-periodic time axis (half period stored): the antiderivative is anti-periodic too,
-    without the offset of the mean over half a period nor a wrong first value (v1)."""
+    without the offset of the mean over half a period nor a wrong first value (v1).
+    """
     f = 50
     omega = 2 * np.pi * f
     Time = DataLinspace(

@@ -516,10 +516,6 @@ class Winding(PyleecanModel):
         -------
         angle_vec: numpy.ndarray
             Phasor Angle Vector (qs)
-
-        Raises
-        ------
-
         """
         if Zs is None:
             if lam is None:
@@ -571,10 +567,6 @@ class Winding(PyleecanModel):
         -------
         xi: numpy.ndarray
             winding factor
-
-        Raises
-        ------
-
         """
 
         if Harmonics is None:

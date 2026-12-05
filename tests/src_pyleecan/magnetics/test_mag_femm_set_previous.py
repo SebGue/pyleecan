@@ -15,7 +15,8 @@ is_show_fig = False
 @pytest.mark.femm
 def test_FEMM_set_previous(tmp_path):
     """Test to validate set previous .ans result file in current .fem to use it as initialization
-    and speed up calculation time."""
+    and speed up calculation time.
+    """
 
     Toyota_Prius = load_machine("Toyota_Prius")
 

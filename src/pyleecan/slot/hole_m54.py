@@ -140,7 +140,7 @@ class HoleM54(Hole):
         None
 
         Raises
-        -------
+        ------
         H54_W0CheckError
             You must have W0 < 2*pi/Zh
         H54_R1CheckError

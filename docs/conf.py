@@ -16,7 +16,7 @@ project = "pyleecan"
 """Name of the project"""
 author = "Pyleecan Developers"
 """Authors"""
-copyright = "2018-2026, Pyleecan Developers"  # noqa: A001 (name read by Sphinx)
+copyright = "2018-2026, Pyleecan Developers"  # Name read by Sphinx (the builtin copyright shadowed)
 """Copyright line of the pages"""
 release = pyleecan.__version__
 """Version shown"""

@@ -219,6 +219,7 @@ class HoleM58(HoleMag):
         None
 
         Raises
+        ------
         _______
         S58_WCheckError
             You must have W1+W2 <= W0

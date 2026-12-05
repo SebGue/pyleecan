@@ -12,8 +12,8 @@ from pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items import (
     UnknownItem,
 )
 
-""" from QAbstractItemModel doc: 
-When subclassing QAbstractItemModel, at the very least you must implement index(), 
+""" from QAbstractItemModel doc:
+When subclassing QAbstractItemModel, at the very least you must implement index(),
 parent(), rowCount(), columnCount(), and data(). ... in all read-only models ...
 """
 

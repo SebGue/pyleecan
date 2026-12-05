@@ -1,17 +1,19 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-
-def cross2d(a, b):
-    """Z component of the cross product of two 2-D vectors
-    (np.cross no longer accepts 2-D vectors since numpy 2.0)."""
-    return a[0] * b[1] - a[1] * b[0]
-
-
 from pyleecan.force.force_tensor import ForceTensor
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
+
+
+def cross2d(a, b):
+    """Z component of the cross product of two 2-D vectors
+    (np.cross no longer accepts 2-D vectors since numpy 2.0).
+    """
+    return a[0] * b[1] - a[1] * b[0]
+
+
 
 
 def test_element_loop_1element():

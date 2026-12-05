@@ -117,6 +117,7 @@ class LamSquirrelCage(LamSlotWind):
         None
 
         Raises
+        ------
         _______
         SCC_NotARotor
             A LamSquirrelCage Lamination can't be a stator

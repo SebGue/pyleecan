@@ -33,7 +33,8 @@ is_show_fig = True
 def test_efficiency_map():
     """Validation of the efficiency map of the Toyota Prius motor, based on the one presented in
     "Electromagnetic Analysis and Design Methodology for Permanent Magnet Motors Using MotorAnalysis-PM Software",
-    available at https://www.mdpi.com/2075-1702/7/4/75."""
+    available at https://www.mdpi.com/2075-1702/7/4/75.
+    """
 
     Toyota_Prius = load_machine("Toyota_Prius")
     LUT_file_name = "LUT_eff_Toyota_Prius.json"

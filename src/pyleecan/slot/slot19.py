@@ -75,7 +75,7 @@ class Slot19(Slot):
         None
 
         Raises
-        -------
+        ------
         S19_H2CheckError
             H1 must be > 0
 

@@ -209,7 +209,7 @@ class SlotW24(Slot):
         None
 
         Raises
-        -------
+        ------
         S24_W3CheckError
             The teeth are too wide, reduce Zs or W3
         S24_HWCheckError

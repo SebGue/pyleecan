@@ -212,8 +212,9 @@ class SlotW61(Slot):
         Returns
         -------
         None
+
         Raises
-        -------
+        ------
         S61_InnerCheckError
            Slot 61 is for inner lamination only
         S61_W21CheckError

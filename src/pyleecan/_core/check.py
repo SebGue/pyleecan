@@ -356,9 +356,11 @@ def check_dimensions(values, axes):
         values array
     axes : [Data]
         list of Data objects
+
     Returns
     -------
     None
+
     Raises
     ------
     CheckDimError

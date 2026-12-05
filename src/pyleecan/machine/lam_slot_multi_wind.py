@@ -552,7 +552,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-
         r_max : int
             Not used (same arguments for all the laminations)
         fig : Matplotlib.figure.Figure

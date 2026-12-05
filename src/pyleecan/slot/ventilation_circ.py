@@ -124,6 +124,7 @@ class VentilationCirc(Hole):
         None
 
         Raises
+        ------
         _______
         VentilationCircInstanceError
             Zh must be an integer

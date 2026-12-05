@@ -3,7 +3,9 @@ import sys
 from os.path import isfile, join
 from unittest import mock  # for unittest of raw_input
 
+import pytest
 from PySide6 import QtWidgets
+from PySide6.QtCore import Qt
 
 from pyleecan._core.io.load import load_matlib
 from pyleecan.definitions import DATA_DIR
@@ -38,12 +40,9 @@ load_test.append(
     {"type": "SRM", "index": 6, "name": "SRM_test_load", "p": None, "count": 11}
 )
 load_test.append({"type": "LSPM", "index": 7, "name": "LSPM_001", "p": 2, "count": 13})
-from PySide6.QtCore import Qt
 
 ENABLE_ITEM = Qt.ItemIsSelectable | Qt.ItemIsEnabled
 
-
-import pytest
 
 matlib_path = join(DATA_DIR, "material")
 

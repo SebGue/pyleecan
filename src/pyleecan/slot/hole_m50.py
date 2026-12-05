@@ -557,6 +557,7 @@ class HoleM50(HoleMag):
         None
 
         Raises
+        ------
         _______
         S50_W01CheckError
             You must have W1 < W0

@@ -1,5 +1,6 @@
 """Step 14 geometry review: default edge colors of get_patches, empty SurfLine,
-missing FEMM_dict of Surface.draw_FEMM."""
+missing FEMM_dict of Surface.draw_FEMM.
+"""
 
 from unittest import mock
 

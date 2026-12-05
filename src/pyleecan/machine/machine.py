@@ -177,6 +177,7 @@ class Machine(PyleecanModel):
         None
 
         Raises
+        ------
         _______
         MC_AbstractError
             Machine is an abstract class
@@ -803,7 +804,6 @@ class Machine(PyleecanModel):
 
         Parameters
         ----------
-
         label : str
             Label of the lamination
 

@@ -1,5 +1,6 @@
 """EEC_PMSM.update_from_ref: the parameters of the equivalent circuit interpolated in a LUTdq reduced to its grid
-(ElecLUTdq; a linear machine: exact values), the resistance given or computed."""
+(ElecLUTdq; a linear machine: exact values), the resistance given or computed.
+"""
 
 import numpy as np
 import pytest

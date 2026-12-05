@@ -33,6 +33,7 @@ class NormVector(Normalization):
         ----------
         values: ndarray
             axis values
+
         Returns
         -------
         Vector of axis values

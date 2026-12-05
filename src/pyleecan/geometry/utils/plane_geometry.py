@@ -202,8 +202,8 @@ def inter_circle_circle(Zc1: complex, R1: float, Zc2: complex, R2: float) -> lis
 def circle_from_3_points(Z1, Z2, Z3):
     """Return the center and radius of a circle defined by 3 points.
 
-    Parameters:
-    -----------
+    Parameters
+    ----------
     Z1 : complex
         First point coordinates
     Z2 : complex
@@ -211,8 +211,8 @@ def circle_from_3_points(Z1, Z2, Z3):
     Z3 : complex
         Third point coordinates
 
-    Returns:
-    --------
+    Returns
+    -------
     R : float
         Radius of the circle [m]
     Zc : complex

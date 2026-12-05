@@ -19,7 +19,8 @@ from pyleecan.simulation.var_load_current import VarLoadCurrent
 @pytest.mark.skip(reason="MTPA: to be handled by its own use case (docs/v2, Step 14)")
 def test_ElecLUTdq_solve_power():
     """Test to calculate Id/Iq in Toyota_Prius using solve_power
-    to get requested power while minimizing losses."""
+    to get requested power while minimizing losses.
+    """
 
     machine = load_machine("Toyota_Prius_loss")
 

@@ -6,7 +6,7 @@ from tests.data import REPO_DIR
 
 sys.path.insert(0, str(REPO_DIR / "docs"))
 
-from conf import list_defaults_in_description  # noqa: E402
+from conf import list_defaults_in_description
 
 
 def test_list_defaults_in_description():

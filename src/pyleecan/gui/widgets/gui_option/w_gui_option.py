@@ -15,7 +15,8 @@ class WGuiOption(Ui_GUIOption, QDialog):
             - units
             - material library folder.
 
-        Parameters:
+        Parameters
+        ----------
         machine_setup: DMachineSetup
             Machine widget
         matlib : DMatLib

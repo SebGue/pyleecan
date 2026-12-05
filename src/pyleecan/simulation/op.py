@@ -195,5 +195,6 @@ class OP(PyleecanModel):
 
     def _get_load(self) -> dict[str, float | None]:
         """Quantities defining the load of the operating point (currents, or voltages when they are not given), the
-        speed apart."""
+        speed apart.
+        """
         return {}

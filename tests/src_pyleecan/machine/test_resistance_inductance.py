@@ -10,7 +10,8 @@ from pyleecan.machine.end_winding_rect import EndWindingRect
 def test_resistance_inductance():
     """Validation of resistance and inductance calculation in comparison with
     "Electromagnetic Analysis and Design Methodology
-    for Permanent Magnet Motors Using MotorAnalysis-PM Software". """
+    for Permanent Magnet Motors Using MotorAnalysis-PM Software".
+    """
 
     # T_ref = 20s
     # T_op = 100

@@ -256,6 +256,7 @@ class HoleM60(HoleMag):
         None
 
         Raises
+        ------
         _______
         S60_WCheckError
             You must have W1+H0 <= W2

@@ -241,6 +241,7 @@ class DataTime(DataND):
         ----------
         datafreq : DataFreq
             a DataFreq object
+
         Returns
         -------
         a DataDual object

@@ -116,7 +116,8 @@ class Recorder(Handler):
 
 def test_set_logger(tmp_path):
     """A logger of a simulation: console and log file, set up again without duplicate; the handlers of the
-    application neither closed nor removed."""
+    application neither closed nor removed.
+    """
     application = Recorder()
     getLogger("application").addHandler(application)
     try:

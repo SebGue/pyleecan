@@ -158,7 +158,6 @@ class Trapeze(Surface):
 
         Parameters
         ----------
-
         color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
         edgecolor : str, optional
@@ -217,7 +216,6 @@ class Trapeze(Surface):
 
         Parameters
         ----------
-
         angle : float
             angle for rotation [rad]
 
@@ -237,7 +235,6 @@ class Trapeze(Surface):
 
         Parameters
         ----------
-
         Zt : complex
             Complex value for translation
 

@@ -96,7 +96,8 @@ def test_copy_and_compare_removed(import_class):
 
 def test_custom_setter(import_class):
     """Assigning W3 runs the legacy setter SlotW11._set_W3: W1 and W2 cleared
-    (the setter has no lamination), recomputed by the next method given it."""
+    (the setter has no lamination), recomputed by the next method given it.
+    """
     slot = import_class("SlotW11")(
         W3=0.01, is_cstt_tooth=True, Zs=12, H0=1e-3, W0=2e-3, H1=1e-3, H2=0.02, R1=1e-3
     )

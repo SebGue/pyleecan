@@ -112,7 +112,7 @@ class RefTriangle3(RefElement):
         point : ndarray
             coordinates of a point
 
-            Returns
+        Returns
         -------
         pt1_ref : ndarray
             coordinates of the ref point

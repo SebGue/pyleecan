@@ -272,7 +272,6 @@ class Arc1(Arc):
 
         Parameters
         ----------
-
         angle : float
             the angle of rotation [rad]
 
@@ -360,7 +359,6 @@ class Arc1(Arc):
 
         Parameters
         ----------
-
         Zt : complex
             Complex value for translation
 
