@@ -106,6 +106,14 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - Figures in marimo notebooks: the plots of pyleecan (`machine.plot()`), and every matplotlib figure or axes
   ending a cell once pyleecan is imported, are shown in the interactive viewer of marimo (pan, zoom,
   coordinates) in place of a static image; out of a notebook, in their window as before (`show_fig`).
+- API policy (`docs/developer/api_policy.md`): semantic versioning on the public API (the `__all__` of the
+  packages, the errors, the fields and public methods of their classes, the files); a name to remove is deprecated
+  in a minor version (it works and raises a `DeprecationWarning`), removed in the next major version at the
+  earliest. The public API is recorded (`tests/data/public_api.txt`) and tested, so that a change is made on
+  purpose. v1 had no such policy.
+- Release by a tag (`.github/workflows/release.yml`, `docs/developer/release.md`): version and CHANGELOG checked,
+  tests, the wheel installed alone and checked without the extras, published on PyPI by Trusted Publishing, GitHub
+  release with the section of the CHANGELOG (archived by Zenodo).
 - Installation extras `gui` (PySide6, openpyxl, xlrd), `femm` (pyfemm), `mesh` (PyVista, meshio, pyuff),
   `excel` (openpyxl, xlrd), `gif` (imageio), `motorcad` (sympy), `gmsh`, `optimization`, `omp`, `all`. These
   libraries were required in v1: `pip install pyleecan` is now enough to compute and plot with matplotlib in

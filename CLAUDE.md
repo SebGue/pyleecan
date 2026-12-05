@@ -59,6 +59,11 @@ with FEMM, forces, losses, mechanics, optimization, GUI in PySide6).
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - Heavy libraries: `from pyleecan._core.lazy_modules import plt` (`pv`, `pd`, `scipy_optimize`...), loaded when
   they are used (`tests/conventions/test_imports.py`). Another import inside a function says why in a comment.
+- Public API (`docs/developer/api_policy.md`): the `__all__` of the public packages, recorded with their fields and
+  methods in `tests/data/public_api.txt` (`python tools/api/public_api.py`, checked by
+  `tests/conventions/test_public_api.py`); a change of it is said in the CHANGELOG; after 2.0 a removal or rename
+  is deprecated first (`_core/deprecation.py`: `deprecated`, `warn_deprecated`), removed at the next major version.
+  Release: a tag `v<version>` (`.github/workflows/release.yml`, `docs/developer/release.md`, `tools/release/`).
 - Optional dependencies (extras of `pyproject.toml`: `gui`, `femm`, `mesh`, `excel`, `gif`, `motorcad`, `gmsh`,
   `optimization`, `omp`): `OptionalModule` (`_core/optional_module.py`, also in `lazy_modules`), or `missing_module` /
   `check_module`; a missing one names its extra. Only the GUI, FEMM and PyVista modules need theirs to be imported

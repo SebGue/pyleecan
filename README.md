@@ -121,6 +121,10 @@ a missing one is named by the error):
 | `omp` | scikit-learn | the orthogonal matching pursuit of the data |
 | `all` | all of them | |
 
+Versions: semantic versioning from 2.0.0 on the public API (the classes and functions imported from the packages:
+`from pyleecan.slot import SlotW11`). A minor version adds and deprecates (the old names keep working and warn), a
+major version removes; the files saved by a version load in the later ones. Details: `docs/developer/api_policy.md`.
+
 uv creates the environment of the project in `my_study/.venv`. A first script, `my_study/main.py`:
 
 ```python

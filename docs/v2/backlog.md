@@ -236,10 +236,6 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
 - [ ] Pre-commit (`.pre-commit-config.yaml`): ruff version kept equal to the one of the dev group (0.17.3 against
       `>=0.17.1`; a test compares them), hooks `check-toml`, `check-yaml`, `end-of-file-fixer`; the convention tests
       in a manual stage.
-- [ ] Public API and its stability after 2.0: the public names (imports of the packages, `pyleecan.errors`,
-      `load`...) listed (`__all__` of the packages) and recorded by a test, so that a rename is a decision; semantic
-      versioning on them; a removal preceded by a `DeprecationWarning` for at least one minor version (a helper in
-      `_core`); the policy written in the documentation (developer guide) and the README.
 - [ ] Support policy of the Python versions in the README: 3.11 kept for the industrial users, against SPEC 0
       (which drops 3.11 and 3.12); when a version is dropped.
 
@@ -260,11 +256,10 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
         optimization creating thousands of machines, the GUI): kept if it matters there, else removed.
       - Same computer, medians of several runs, versions of the libraries recorded; the CHANGELOG table and text
         updated with the results.
-- [ ] Release workflow (`.github/workflows/release.yml`, none today), started by a tag `v*`: build of the sdist and
-      the wheel (`uv build`), install of the wheel in a clean environment and `import pyleecan` without the extras,
-      publication on PyPI by Trusted Publishing (OIDC, no token stored; the project to configure on PyPI), GitHub
-      release with the section of the CHANGELOG; Zenodo archives the release (with `CITATION.cff`). The version of
-      the tag tested equal to the one of `pyproject.toml`.
+- [ ] Release workflow ready (`.github/workflows/release.yml`, 2026-12-05); left to the maintainer, once
+      (`docs/developer/release.md`): the trusted publisher of `pyleecan` on PyPI (workflow `release.yml`,
+      environment `pypi`), the environment `pypi` on GitHub, the repository enabled on Zenodo; a first pre-release
+      tag (`v2.0.0a1`) to try the workflow.
 - [ ] Metadata of `pyproject.toml`: `keywords`, URLs `Documentation` (GitHub Pages) and `Changelog`, classifiers
       `Typing :: Typed` (`py.typed` is shipped) and `Operating System` (Windows, Linux, macOS once its CI ran).
 - [ ] Dependabot (`.github/dependabot.yml`): GitHub Actions and `uv.lock` every week; the job `lowest` keeps the

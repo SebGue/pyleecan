@@ -10,4 +10,6 @@ setup
 package
 new_class
 tests
+api_policy
+release
 ```

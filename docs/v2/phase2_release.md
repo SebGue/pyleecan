@@ -285,9 +285,10 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
       the DOI of each release; title, version and date of the release, license, repository, authors (names and
       ORCID to ask the maintainer), the reference article of pyleecan as `preferred-citation`. Checked by
       `cffconvert --validate` (a test or the CI), the version kept equal to the one of `pyproject.toml` (test).
-- [ ] Release workflow (tag `v*`): sdist and wheel built, wheel installed in a clean environment and imported
+- [x] Release workflow (tag `v*`, 2026-12-05, `docs/developer/release.md`): sdist and wheel built, wheel installed in a clean environment and imported
       without the extras, published on PyPI by Trusted Publishing (OIDC), GitHub release with the section of the
       CHANGELOG, archived by Zenodo (`CITATION.cff`); version of the tag equal to the one of `pyproject.toml`.
+      Left to the maintainer: the trusted publisher on PyPI, the environment `pypi`, Zenodo (once).
 - [ ] Metadata of `pyproject.toml`: `keywords`, URLs `Documentation` and `Changelog`, classifiers `Typing :: Typed`
       and `Operating System`.
 - [ ] Dependabot: GitHub Actions and `uv.lock` every week (the job `lowest` keeps the minimum versions tested).
@@ -691,8 +692,9 @@ package; numpydoc without `self`; class summaries on one line). Left, details an
       through its logger), then `I001` and `UP` (automatic, commits listed in `.git-blame-ignore-revs`). Not
       planned: `PTH`, complexity, `E501`, `ERA001` (with the cleanup of Steps 16 and 17).
 - [ ] Coverage floor (`fail_under`), pre-commit hooks in step with the dev group.
-- [ ] Public API recorded by a test, semantic versioning on it, deprecation for one minor version before a
-      removal; the policy in the documentation.
+- [x] Public API recorded by a test (`tests/data/public_api.txt`, `tools/api/public_api.py`), semantic versioning
+      on it, deprecation (`_core/deprecation.py`) for at least one minor version, removal at the next major version;
+      the policy in `docs/developer/api_policy.md` (2026-12-05).
 - [ ] Support policy of the Python versions in the README (3.11 kept, against SPEC 0).
 - [ ] Summaries of the functions on one line (456), then checked as those of the classes.
 
