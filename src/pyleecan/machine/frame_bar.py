@@ -24,16 +24,16 @@ class FrameBar(Frame):
 
     Attributes
     ----------
-    Nbar : int, unit m, default 8, minimum 1
-        Number of bars
-    wbar : float, unit m, default 0.01, minimum 0
-        Width of bars
+    Nbar : int, default 8, minimum 1
+        Number of bars [m]
+    wbar : float, default 0.01, minimum 0
+        Width of bars [m]
     """
 
-    Nbar: int = Field(default=8, ge=1, json_schema_extra={"unit": "m"})
-    """Number of bars"""
-    wbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Width of bars"""
+    Nbar: int = Field(default=8, ge=1)
+    """Number of bars [m]"""
+    wbar: float = Field(default=0.01, ge=0)
+    """Width of bars [m]"""
 
     def build_geometry(
         self,

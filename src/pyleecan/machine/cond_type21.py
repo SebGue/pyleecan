@@ -23,20 +23,20 @@ class CondType21(Conductor):
 
     Attributes
     ----------
-    Hbar : float, unit m, default 0.01, minimum 0
-        Bar height
-    Wbar : float, unit m, default 0.01, minimum 0
-        Bar width
-    Wins : float, unit m, default 0, minimum 0
-        Width of insulation
+    Hbar : float, default 0.01, minimum 0
+        Bar height [m]
+    Wbar : float, default 0.01, minimum 0
+        Bar width [m]
+    Wins : float, default 0, minimum 0
+        Width of insulation [m]
     """
 
-    Hbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Bar height"""
-    Wbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Bar width"""
-    Wins: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Width of insulation"""
+    Hbar: float = Field(default=0.01, ge=0)
+    """Bar height [m]"""
+    Wbar: float = Field(default=0.01, ge=0)
+    """Bar width [m]"""
+    Wins: float = Field(default=0, ge=0)
+    """Width of insulation [m]"""
 
     def comp_height(self) -> float:
         """Compute the height of the conductor

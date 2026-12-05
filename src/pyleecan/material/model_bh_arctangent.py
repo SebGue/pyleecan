@@ -12,13 +12,13 @@ class ModelBH_arctangent(ModelBH):
 
     Attributes
     ----------
-    k : float or None, unit T, default None
-        BH curve parameter
+    k : float or None, default None
+        BH curve parameter [T]
     mu_a : float or None, default None
         Saturation permeability parameter
     """
 
-    k: float | None = Field(default=None, json_schema_extra={"unit": "T"})
-    """BH curve parameter"""
+    k: float | None = None
+    """BH curve parameter [T]"""
     mu_a: float | None = None
     """Saturation permeability parameter"""

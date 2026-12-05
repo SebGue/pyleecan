@@ -51,32 +51,32 @@ class SlotW30(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.0122, minimum 0
-        Slot isthmus width.
-    W3 : float, unit m, default 0.0122, minimum 0
-        Tooth width
-    H0 : float, unit m, default 0.001, minimum 0
-        Slot isthmus height.
-    H1 : float, unit m, default 0.006, minimum 0
-        Slot active height.
-    R1 : float, unit m, default 0.001, minimum 0
-        Top radius
-    R2 : float, unit m, default 0.001, minimum 0
-        Bottom radius
+    W0 : float, default 0.0122, minimum 0
+        Slot isthmus width [m]
+    W3 : float, default 0.0122, minimum 0
+        Tooth width [m]
+    H0 : float, default 0.001, minimum 0
+        Slot isthmus height [m]
+    H1 : float, default 0.006, minimum 0
+        Slot active height [m]
+    R1 : float, default 0.001, minimum 0
+        Top radius [m]
+    R2 : float, default 0.001, minimum 0
+        Bottom radius [m]
     """
 
-    W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    W3: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
-    H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    H1: float = Field(default=0.006, ge=0, json_schema_extra={"unit": "m"})
-    """Slot active height."""
-    R1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Top radius"""
-    R2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Bottom radius"""
+    W0: float = Field(default=0.0122, ge=0)
+    """Slot isthmus width [m]"""
+    W3: float = Field(default=0.0122, ge=0)
+    """Tooth width [m]"""
+    H0: float = Field(default=0.001, ge=0)
+    """Slot isthmus height [m]"""
+    H1: float = Field(default=0.006, ge=0)
+    """Slot active height [m]"""
+    R1: float = Field(default=0.001, ge=0)
+    """Top radius [m]"""
+    R2: float = Field(default=0.001, ge=0)
+    """Bottom radius [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

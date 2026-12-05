@@ -40,8 +40,8 @@ class InputFlux(InputCurrent):
         Dict of Import objects or lists for each component of the flux
     unit : str or None, default None
         Unit of the flux if not T
-    slice : ndarray or None, unit m, default None
-        Slice axis values
+    slice : ndarray or None, default None
+        Slice axis values [m]
     B_enforced : VectorField or None, default None
         Airgap flux density as VectorField object
     """
@@ -58,8 +58,8 @@ class InputFlux(InputCurrent):
     """Dict of Import objects or lists for each component of the flux"""
     unit: str | None = None
     """Unit of the flux if not T"""
-    slice: NDArray | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """Slice axis values"""
+    slice: NDArray | None = None
+    """Slice axis values [m]"""
     B_enforced: VectorField | None = None
     """Airgap flux density as VectorField object"""
 

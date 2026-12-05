@@ -39,12 +39,12 @@ class BoreSinePole(Bore):
         Number of Poles
     k : float, default 1, minimum 0
         pole width modifier
-    delta_d : float, unit m, default 0.001, minimum 0
-        d-axis air gap width
-    delta_q : float, unit m, minimum 0
-        q-axis air gap width
-    W0 : float or None, unit m, default None, minimum 0
-        Width of the pole
+    delta_d : float, default 0.001, minimum 0
+        d-axis air gap width [m]
+    delta_q : float, minimum 0
+        q-axis air gap width [m]
+    W0 : float or None, default None, minimum 0
+        Width of the pole [m]
     """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
@@ -54,12 +54,12 @@ class BoreSinePole(Bore):
     """Number of Poles"""
     k: float = Field(default=1, ge=0)
     """pole width modifier"""
-    delta_d: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """d-axis air gap width"""
-    delta_q: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """q-axis air gap width"""
-    W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
-    """Width of the pole"""
+    delta_d: float = Field(default=0.001, ge=0)
+    """d-axis air gap width [m]"""
+    delta_q: float = Field(ge=0)
+    """q-axis air gap width [m]"""
+    W0: float | None = Field(default=None, ge=0)
+    """Width of the pole [m]"""
 
     @staticmethod
     def _get_phi(obj: BoreSinePole, w, *, lam: Lamination) -> float:

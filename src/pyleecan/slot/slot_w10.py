@@ -47,34 +47,34 @@ class SlotW10(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.0122, minimum 0
-        Slot isthmus width.
-    H0 : float, unit m, default 0.001, minimum 0
-        Slot isthmus height.
-    H1 : float, unit m/rad, default 0.0015, minimum 0
-        Slot wedge radial height or wedge angle .
-    W1 : float, unit m, default 0.014, minimum 0
-        Slot wedge width.
-    H2 : float, unit m, default 0.0325, minimum 0
-        Slot height below wedge
-    W2 : float, unit m, default 0.0122, minimum 0
-        Slot bottom width.
+    W0 : float, default 0.0122, minimum 0
+        Slot isthmus width [m]
+    H0 : float, default 0.001, minimum 0
+        Slot isthmus height [m]
+    H1 : float, default 0.0015, minimum 0
+        Slot wedge radial height or wedge angle [m or rad]
+    W1 : float, default 0.014, minimum 0
+        Slot wedge width [m]
+    H2 : float, default 0.0325, minimum 0
+        Slot height below wedge [m]
+    W2 : float, default 0.0122, minimum 0
+        Slot bottom width [m]
     H1_is_rad : bool, default False
         H1 unit, False for m, True for rad
     """
 
-    W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    H1: float = Field(default=0.0015, ge=0, json_schema_extra={"unit": "m/rad"})
-    """Slot wedge radial height or wedge angle ."""
-    W1: float = Field(default=0.014, ge=0, json_schema_extra={"unit": "m"})
-    """Slot wedge width."""
-    H2: float = Field(default=0.0325, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height below wedge"""
-    W2: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom width."""
+    W0: float = Field(default=0.0122, ge=0)
+    """Slot isthmus width [m]"""
+    H0: float = Field(default=0.001, ge=0)
+    """Slot isthmus height [m]"""
+    H1: float = Field(default=0.0015, ge=0)
+    """Slot wedge radial height or wedge angle  [m or rad]"""
+    W1: float = Field(default=0.014, ge=0)
+    """Slot wedge width [m]"""
+    H2: float = Field(default=0.0325, ge=0)
+    """Slot height below wedge [m]"""
+    W2: float = Field(default=0.0122, ge=0)
+    """Slot bottom width [m]"""
     H1_is_rad: bool = False
     """H1 unit, False for m, True for rad"""
 

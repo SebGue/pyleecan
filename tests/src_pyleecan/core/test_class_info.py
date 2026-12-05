@@ -32,11 +32,12 @@ def test_attributes_section():
     assert lines[:4] == [
         "Attributes",
         "----------",
-        "W0 : float, unit m, minimum 0",
-        "    Slot isthmus width.",
+        "W0 : float, minimum 0",
+        "    Slot isthmus width [m]",  # The unit at the end of the description
     ]
     assert not any(line.startswith("Zs : ") for line in lines)  # Field of Slot
-    assert "W1 : float or None, unit m, default None, minimum 0" in lines
+    assert "W1 : float or None, default None, minimum 0" in lines
+    assert "    height or angle (See Schematics) [m or rad]" in lines  # H1, H1_is_rad
     assert "H1_is_rad : bool, default False" in lines
     lines = attributes_section(LamSlotWind)
     assert "Ksfill : float or None, default None, minimum 0, maximum 1" in lines

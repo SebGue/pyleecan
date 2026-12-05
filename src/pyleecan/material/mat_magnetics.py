@@ -24,16 +24,16 @@ class MatMagnetics(PyleecanModel):
     ----------
     mur_lin : float or None, default 1, minimum 0
         Relative magnetic permeability
-    Brm20 : float or None, unit T, default 0
-        magnet remanence induction at 20degC
+    Brm20 : float or None, default 0
+        magnet remanence induction at 20degC [T]
     alpha_Br : float or None, default 0
         temperature coefficient for remanent flux density
-    Wlam : float or None, unit m, default 0, minimum 0
-        lamination sheet width without insulation [m] (0 == not laminated)
+    Wlam : float or None, default 0, minimum 0
+        lamination sheet width without insulation (0 == not laminated) [m]
     BH_curve : ImportMatrix or None, default ImportMatrix()
         nonlinear B(H) curve (two columns matrix, H and B(H))
-    LossData : ImportMatrix, unit W/kg, default ImportMatrix()
-        specific loss data value triplets, i.e. B, f, P
+    LossData : ImportMatrix, default ImportMatrix()
+        specific loss data value triplets, i.e. B, f, P [W/kg]
     ModelBH : ModelBH, default ModelBH()
         a model of BH curve with an analytical expression
     is_BH_extrapolate : bool, default False
@@ -42,18 +42,16 @@ class MatMagnetics(PyleecanModel):
 
     mur_lin: float | None = Field(default=1, ge=0)
     """Relative magnetic permeability"""
-    Brm20: float | None = Field(default=0, json_schema_extra={"unit": "T"})
-    """magnet remanence induction at 20degC"""
+    Brm20: float | None = 0
+    """magnet remanence induction at 20degC [T]"""
     alpha_Br: float | None = 0
     """temperature coefficient for remanent flux density"""
-    Wlam: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """lamination sheet width without insulation [m] (0 == not laminated)"""
+    Wlam: float | None = Field(default=0, ge=0)
+    """lamination sheet width without insulation (0 == not laminated) [m]"""
     BH_curve: ImportMatrix | None = Field(default_factory=lambda: ImportMatrix())
     """nonlinear B(H) curve (two columns matrix, H and B(H))"""
-    LossData: ImportMatrix = Field(
-        default_factory=lambda: ImportMatrix(), json_schema_extra={"unit": "W/kg"}
-    )
-    """specific loss data value triplets, i.e. B, f, P"""
+    LossData: ImportMatrix = Field(default_factory=lambda: ImportMatrix())
+    """specific loss data value triplets, i.e. B, f, P [W/kg]"""
     ModelBH: _field_type_ModelBH = Field(default_factory=lambda: _field_type_ModelBH())
     """a model of BH curve with an analytical expression"""
     is_BH_extrapolate: bool = False

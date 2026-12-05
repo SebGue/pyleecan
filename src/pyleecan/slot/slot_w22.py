@@ -46,24 +46,24 @@ class SlotW22(Slot):
 
     Attributes
     ----------
-    W0 : float, unit rad, default 0.043633, minimum 0
-        Slot isthmus orthoradial angular width.
-    H0 : float, unit m, default 0.006, minimum 0
-        Slot isthmus radial height.
-    H2 : float, unit m, default 0.04, minimum 0
-        Slot radial height below wedge
-    W2 : float, unit rad, default 0.08725, minimum 0
-        Angle between slot edges
+    W0 : float, default 0.043633, minimum 0
+        Slot isthmus orthoradial angular width [rad]
+    H0 : float, default 0.006, minimum 0
+        Slot isthmus radial height [m]
+    H2 : float, default 0.04, minimum 0
+        Slot radial height below wedge [m]
+    W2 : float, default 0.08725, minimum 0
+        Angle between slot edges [rad]
     """
 
-    W0: float = Field(default=0.043633, ge=0, json_schema_extra={"unit": "rad"})
-    """Slot isthmus orthoradial angular width."""
-    H0: float = Field(default=0.006, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus radial height."""
-    H2: float = Field(default=0.04, ge=0, json_schema_extra={"unit": "m"})
-    """Slot radial height below wedge"""
-    W2: float = Field(default=0.08725, ge=0, json_schema_extra={"unit": "rad"})
-    """Angle between slot edges"""
+    W0: float = Field(default=0.043633, ge=0)
+    """Slot isthmus orthoradial angular width [rad]"""
+    H0: float = Field(default=0.006, ge=0)
+    """Slot isthmus radial height [m]"""
+    H2: float = Field(default=0.04, ge=0)
+    """Slot radial height below wedge [m]"""
+    W2: float = Field(default=0.08725, ge=0)
+    """Angle between slot edges [rad]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

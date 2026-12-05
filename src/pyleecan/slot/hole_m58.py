@@ -46,42 +46,42 @@ class HoleM58(HoleMag):
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot depth
-    W0 : float, unit m, default 0.003, minimum 0
-        Slot width
-    H1 : float, unit m, default 0, minimum 0
-        Distance from the lamination Bore
-    W1 : float, unit m, default 0.013, minimum 0
-        Magnet width
-    H2 : float, unit m, default 0.02, minimum 0
-        Magnet Height
-    W2 : float, unit m, default 0.01, minimum 0
-        Distance Magnet to side of the notch
-    W3 : float, unit rad, default 0.01, minimum 0
-        Tooth angular opening width
-    R0 : float, unit m, default 0.01, minimum 0
-        Notch radius
+    H0 : float, default 0.003, minimum 0
+        Slot depth [m]
+    W0 : float, default 0.003, minimum 0
+        Slot width [m]
+    H1 : float, default 0, minimum 0
+        Distance from the lamination Bore [m]
+    W1 : float, default 0.013, minimum 0
+        Magnet width [m]
+    H2 : float, default 0.02, minimum 0
+        Magnet Height [m]
+    W2 : float, default 0.01, minimum 0
+        Distance Magnet to side of the notch [m]
+    W3 : float, default 0.01, minimum 0
+        Tooth angular opening width [rad]
+    R0 : float, default 0.01, minimum 0
+        Notch radius [m]
     magnet_0 : Magnet or None, default Magnet()
         Magnet
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot depth"""
-    W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot width"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination Bore"""
-    W1: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet width"""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Height"""
-    W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Distance Magnet to side of the notch"""
-    W3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "rad"})
-    """Tooth angular opening width"""
-    R0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Notch radius"""
+    H0: float = Field(default=0.003, ge=0)
+    """Slot depth [m]"""
+    W0: float = Field(default=0.003, ge=0)
+    """Slot width [m]"""
+    H1: float = Field(default=0, ge=0)
+    """Distance from the lamination Bore [m]"""
+    W1: float = Field(default=0.013, ge=0)
+    """Magnet width [m]"""
+    H2: float = Field(default=0.02, ge=0)
+    """Magnet Height [m]"""
+    W2: float = Field(default=0.01, ge=0)
+    """Distance Magnet to side of the notch [m]"""
+    W3: float = Field(default=0.01, ge=0)
+    """Tooth angular opening width [rad]"""
+    R0: float = Field(default=0.01, ge=0)
+    """Notch radius [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """Magnet"""
 

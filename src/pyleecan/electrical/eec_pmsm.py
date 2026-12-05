@@ -29,40 +29,40 @@ class EEC_PMSM(EEC):
 
     Attributes
     ----------
-    Ld : float or None, unit H, default None
-        Stator winding secant inductance along d-axis
-    Lq : float or None, unit H, default None
-        Stator winding secant inductance along q-axis
-    Phid : float or None, unit Wb, default None
-        Stator winding flux along d-axis
-    Phiq : float or None, unit Wb, default None
-        Stator winding flux along q-axis
-    Phid_mag : float or None, unit Wb, default None
-        Stator winding flux along d-axis in open-circuit (rotor flux linkage)
-    Phiq_mag : float or None, unit Wb, default None
-        Stator winding flux along q-axis in open-circuit (rotor flux linkage)
-    Ld_inc : float or None, unit H, default None
-        Stator winding incremental inductance along d-axis
-    Lq_inc : float or None, unit H, default None
-        Stator winding incremental inductance along q-axis
+    Ld : float or None, default None
+        Stator winding secant inductance along d-axis [H]
+    Lq : float or None, default None
+        Stator winding secant inductance along q-axis [H]
+    Phid : float or None, default None
+        Stator winding flux along d-axis [Wb]
+    Phiq : float or None, default None
+        Stator winding flux along q-axis [Wb]
+    Phid_mag : float or None, default None
+        Stator winding flux along d-axis in open-circuit (rotor flux linkage) [Wb]
+    Phiq_mag : float or None, default None
+        Stator winding flux along q-axis in open-circuit (rotor flux linkage) [Wb]
+    Ld_inc : float or None, default None
+        Stator winding incremental inductance along d-axis [H]
+    Lq_inc : float or None, default None
+        Stator winding incremental inductance along q-axis [H]
     """
 
-    Ld: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding secant inductance along d-axis"""
-    Lq: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding secant inductance along q-axis"""
-    Phid: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
-    """Stator winding flux along d-axis"""
-    Phiq: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
-    """Stator winding flux along q-axis"""
-    Phid_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
-    """Stator winding flux along d-axis in open-circuit (rotor flux linkage)"""
-    Phiq_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
-    """Stator winding flux along q-axis in open-circuit (rotor flux linkage)"""
-    Ld_inc: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding incremental inductance along d-axis"""
-    Lq_inc: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding incremental inductance along q-axis"""
+    Ld: float | None = None
+    """Stator winding secant inductance along d-axis [H]"""
+    Lq: float | None = None
+    """Stator winding secant inductance along q-axis [H]"""
+    Phid: float | None = None
+    """Stator winding flux along d-axis [Wb]"""
+    Phiq: float | None = None
+    """Stator winding flux along q-axis [Wb]"""
+    Phid_mag: float | None = None
+    """Stator winding flux along d-axis in open-circuit (rotor flux linkage) [Wb]"""
+    Phiq_mag: float | None = None
+    """Stator winding flux along q-axis in open-circuit (rotor flux linkage) [Wb]"""
+    Ld_inc: float | None = None
+    """Stator winding incremental inductance along d-axis [H]"""
+    Lq_inc: float | None = None
+    """Stator winding incremental inductance along q-axis [H]"""
 
     def clear_parameters(self) -> None:
         """Clear all the parameters of an EEC_PMSM

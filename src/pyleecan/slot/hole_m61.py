@@ -50,20 +50,20 @@ class HoleM61(HoleMag):
 
     Attributes
     ----------
-    W0 : float, unit m, minimum 0
-        Distance beetween two Hole
-    W1 : float or None, unit m, default None, minimum 0
-        Magnet width
-    W2 : float or None, unit m, default None, minimum 0
-        Magnet width
-    W3 : float, unit m, minimum 0
-        Tooth width
-    H0 : float, unit m, minimum 0
-        Distance from the lamination bore
-    H1 : float, unit m, minimum 0
-        Magnet height
-    H2 : float, unit m, minimum 0
-        Distance beetween the lamination bore and top of the slot
+    W0 : float, minimum 0
+        Distance beetween two Hole [m]
+    W1 : float or None, default None, minimum 0
+        Magnet width [m]
+    W2 : float or None, default None, minimum 0
+        Magnet width [m]
+    W3 : float, minimum 0
+        Tooth width [m]
+    H0 : float, minimum 0
+        Distance from the lamination bore [m]
+    H1 : float, minimum 0
+        Magnet height [m]
+    H2 : float, minimum 0
+        Distance beetween the lamination bore and top of the slot [m]
     magnet_0 : Magnet or None, default Magnet()
         First Magnet
     magnet_1 : Magnet or None, default Magnet()
@@ -74,20 +74,20 @@ class HoleM61(HoleMag):
         Fourth Magnet
     """
 
-    W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Distance beetween two Hole"""
-    W1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet width"""
-    W2: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet width"""
-    W3: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
-    H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination bore"""
-    H1: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Magnet height"""
-    H2: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Distance beetween the lamination bore and top of the slot"""
+    W0: float = Field(ge=0)
+    """Distance beetween two Hole [m]"""
+    W1: float | None = Field(default=None, ge=0)
+    """Magnet width [m]"""
+    W2: float | None = Field(default=None, ge=0)
+    """Magnet width [m]"""
+    W3: float = Field(ge=0)
+    """Tooth width [m]"""
+    H0: float = Field(ge=0)
+    """Distance from the lamination bore [m]"""
+    H1: float = Field(ge=0)
+    """Magnet height [m]"""
+    H2: float = Field(ge=0)
+    """Distance beetween the lamination bore and top of the slot [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())

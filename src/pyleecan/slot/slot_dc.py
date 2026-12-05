@@ -23,40 +23,40 @@ class SlotDC(Slot):
 
     Attributes
     ----------
-    W1 : float, unit m, default 0.0122, minimum 0
-        Slot isthmus width.
-    H1 : float, unit m, default 0.0122, minimum 0
-        Distance upper rod center to bore
-    D1 : float, unit m, default 0.001, minimum 0
-        Diameter upper rod
-    W2 : float, unit m, default 0.0122, minimum 0
-        Middle connection width
-    H2 : float, unit m, default 0.001, minimum 0
-        Height between the first and second center
-    D2 : float, unit m, default 0.001, minimum 0
-        Diameter upper section lower rod
-    H3 : float, unit m, default 0.001, minimum 0
-        Length of lower rod
-    R3 : float, unit m, default 0.001, minimum 0
-        Radius lower section lower rod
+    W1 : float, default 0.0122, minimum 0
+        Slot isthmus width [m]
+    H1 : float, default 0.0122, minimum 0
+        Distance upper rod center to bore [m]
+    D1 : float, default 0.001, minimum 0
+        Diameter upper rod [m]
+    W2 : float, default 0.0122, minimum 0
+        Middle connection width [m]
+    H2 : float, default 0.001, minimum 0
+        Height between the first and second center [m]
+    D2 : float, default 0.001, minimum 0
+        Diameter upper section lower rod [m]
+    H3 : float, default 0.001, minimum 0
+        Length of lower rod [m]
+    R3 : float, default 0.001, minimum 0
+        Radius lower section lower rod [m]
     """
 
-    W1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Distance upper rod center to bore"""
-    D1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Diameter upper rod"""
-    W2: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Middle connection width"""
-    H2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Height between the first and second center"""
-    D2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Diameter upper section lower rod"""
-    H3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Length of lower rod"""
-    R3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Radius lower section lower rod"""
+    W1: float = Field(default=0.0122, ge=0)
+    """Slot isthmus width [m]"""
+    H1: float = Field(default=0.0122, ge=0)
+    """Distance upper rod center to bore [m]"""
+    D1: float = Field(default=0.001, ge=0)
+    """Diameter upper rod [m]"""
+    W2: float = Field(default=0.0122, ge=0)
+    """Middle connection width [m]"""
+    H2: float = Field(default=0.001, ge=0)
+    """Height between the first and second center [m]"""
+    D2: float = Field(default=0.001, ge=0)
+    """Diameter upper section lower rod [m]"""
+    H3: float = Field(default=0.001, ge=0)
+    """Length of lower rod [m]"""
+    R3: float = Field(default=0.001, ge=0)
+    """Radius lower section lower rod [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> list:
         """Compute the point coordinates needed to plot the Slot.

@@ -21,22 +21,22 @@ class Slot19(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.013, minimum 0
-        Slot top width
-    H0 : float, unit m, default 0.02, minimum 0
-        Slot height
-    W1 : float, unit m, default 0.01, minimum 0
-        Slot bottom width.
+    W0 : float, default 0.013, minimum 0
+        Slot top width [m]
+    H0 : float, default 0.02, minimum 0
+        Slot height [m]
+    W1 : float, default 0.01, minimum 0
+        Slot bottom width [m]
     Wx_is_rad : bool, default False
         Wx unit, False for m, True for rad
     """
 
-    W0: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Slot top width"""
-    H0: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height"""
-    W1: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom width."""
+    W0: float = Field(default=0.013, ge=0)
+    """Slot top width [m]"""
+    H0: float = Field(default=0.02, ge=0)
+    """Slot height [m]"""
+    W1: float = Field(default=0.01, ge=0)
+    """Slot bottom width [m]"""
     Wx_is_rad: bool = False
     """Wx unit, False for m, True for rad"""
 

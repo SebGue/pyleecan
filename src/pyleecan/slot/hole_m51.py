@@ -49,28 +49,28 @@ class HoleM51(HoleMag):
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Hole depth
-    H1 : float, unit m, default 0, minimum 0
-        Distance from the lamination Bore
-    H2 : float, unit m, default 0.02, minimum 0
-        Hole width
-    W0 : float, unit m, default 0.01, minimum 0
-        Hole bottom width
-    W1 : float, unit rad, default 0, minimum 0
-        Hole angular width
-    W2 : float, unit m, default 0.01, minimum 0
-        magnet_1 position
-    W3 : float, unit m, default 0, minimum 0
-        magnet_1 width
-    W4 : float, unit m, default 0.01, minimum 0
-        magnet_2 position
-    W5 : float, unit m, default 0.01, minimum 0
-        magnet_2 width
-    W6 : float, unit m, default 0, minimum 0
-        magnet_0 position
-    W7 : float, unit m, default 0, minimum 0
-        magnet_0 width
+    H0 : float, default 0.003, minimum 0
+        Hole depth [m]
+    H1 : float, default 0, minimum 0
+        Distance from the lamination Bore [m]
+    H2 : float, default 0.02, minimum 0
+        Hole width [m]
+    W0 : float, default 0.01, minimum 0
+        Hole bottom width [m]
+    W1 : float, default 0, minimum 0
+        Hole angular width [rad]
+    W2 : float, default 0.01, minimum 0
+        magnet_1 position [m]
+    W3 : float, default 0, minimum 0
+        magnet_1 width [m]
+    W4 : float, default 0.01, minimum 0
+        magnet_2 position [m]
+    W5 : float, default 0.01, minimum 0
+        magnet_2 width [m]
+    W6 : float, default 0, minimum 0
+        magnet_0 position [m]
+    W7 : float, default 0, minimum 0
+        magnet_0 width [m]
     magnet_0 : Magnet or None, default Magnet()
         First Magnet
     magnet_1 : Magnet or None, default Magnet()
@@ -79,28 +79,28 @@ class HoleM51(HoleMag):
         Third Magnet
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Hole depth"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination Bore"""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Hole width"""
-    W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Hole bottom width"""
-    W1: float = Field(default=0, ge=0, json_schema_extra={"unit": "rad"})
-    """Hole angular width"""
-    W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """magnet_1 position"""
-    W3: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """magnet_1 width"""
-    W4: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """magnet_2 position"""
-    W5: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """magnet_2 width"""
-    W6: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """magnet_0 position"""
-    W7: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """magnet_0 width"""
+    H0: float = Field(default=0.003, ge=0)
+    """Hole depth [m]"""
+    H1: float = Field(default=0, ge=0)
+    """Distance from the lamination Bore [m]"""
+    H2: float = Field(default=0.02, ge=0)
+    """Hole width [m]"""
+    W0: float = Field(default=0.01, ge=0)
+    """Hole bottom width [m]"""
+    W1: float = Field(default=0, ge=0)
+    """Hole angular width [rad]"""
+    W2: float = Field(default=0.01, ge=0)
+    """magnet_1 position [m]"""
+    W3: float = Field(default=0, ge=0)
+    """magnet_1 width [m]"""
+    W4: float = Field(default=0.01, ge=0)
+    """magnet_2 position [m]"""
+    W5: float = Field(default=0.01, ge=0)
+    """magnet_2 width [m]"""
+    W6: float = Field(default=0, ge=0)
+    """magnet_0 position [m]"""
+    W7: float = Field(default=0, ge=0)
+    """magnet_0 width [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())

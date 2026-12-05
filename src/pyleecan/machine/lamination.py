@@ -61,22 +61,22 @@ class Lamination(PyleecanModel):
 
     Attributes
     ----------
-    L1 : float, unit m, default 0.35, minimum 0
-        Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets
+    L1 : float, default 0.35, minimum 0
+        Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets [m]
     mat_type : Material, default Material()
         Lamination's material
     Nrvd : int or None, default 0, minimum 0
         number of radial air ventilation ducts in lamination
-    Wrvd : float or None, unit m, default 0, minimum 0
-        axial width of ventilation ducts in lamination
+    Wrvd : float or None, default 0, minimum 0
+        axial width of ventilation ducts in lamination [m]
     Kf1 : float, default 0.95, minimum 0, maximum 1
         lamination stacking / packing factor
     is_internal : bool, default True
         True for internal lamination topology, False for external lamination
-    Rint : float, unit m, default 0, minimum 0
-        To fill
-    Rext : float, unit m, default 1, minimum 0
-        To fill
+    Rint : float, default 0, minimum 0
+        To fill [m]
+    Rext : float, default 1, minimum 0
+        To fill [m]
     is_stator : bool, default True
         To fill
     axial_vent : [Hole], default []
@@ -102,22 +102,22 @@ class Lamination(PyleecanModel):
     PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
     """Face color with transparency (RGBA) of the patch of the notches in the legend"""
 
-    L1: float = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
-    """Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets"""
+    L1: float = Field(default=0.35, ge=0)
+    """Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets [m]"""
     mat_type: Material = Field(default_factory=lambda: Material())
     """Lamination's material"""
     Nrvd: int | None = Field(default=0, ge=0)
     """number of radial air ventilation ducts in lamination"""
-    Wrvd: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """axial width of ventilation ducts in lamination"""
+    Wrvd: float | None = Field(default=0, ge=0)
+    """axial width of ventilation ducts in lamination [m]"""
     Kf1: float = Field(default=0.95, ge=0, le=1)
     """lamination stacking / packing factor"""
     is_internal: bool = True
     """True for internal lamination topology, False for external lamination"""
-    Rint: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """To fill"""
-    Rext: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """To fill"""
+    Rint: float = Field(default=0, ge=0)
+    """To fill [m]"""
+    Rext: float = Field(default=1, ge=0)
+    """To fill [m]"""
     is_stator: bool = True
     """To fill"""
     axial_vent: list[Hole] = Field(default_factory=list)

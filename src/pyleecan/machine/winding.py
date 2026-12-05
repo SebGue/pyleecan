@@ -47,8 +47,8 @@ class Winding(PyleecanModel):
         Winding connection : 0 star (Y), 1 triangle (delta), -1 no connection
     p : int, default 3, minimum 1
         pole pairs number
-    Lewout : float, unit m, default 0.015, minimum 0
-        straight length of the conductors outside the lamination before the curved part of winding overhang [m] - can be negative to tune the average turn length (only used in voltage driven simulations)
+    Lewout : float, default 0.015, minimum 0
+        straight length of the conductors outside the lamination before the curved part of winding overhang - can be negative to tune the average turn length (only used in voltage driven simulations) [m]
     conductor : Conductor, default Conductor()
         Winding's conductor
     coil_pitch : int or None, default 1
@@ -69,8 +69,8 @@ class Winding(PyleecanModel):
         True to change the layer from radial to tangential or tangential to radial
     is_permute_B_C : bool, default False
         True to permute phase B and phase C
-    dual_tri_phase_shift : float or None, unit rad, default None
-        Phase shift between both tri-phase systems in dual-tri-phase case
+    dual_tri_phase_shift : float or None, default None
+        Phase shift between both tri-phase systems in dual-tri-phase case [rad]
     is_wye : bool, default True
         True if the alimentation is wye (else delta)
     """
@@ -96,8 +96,8 @@ class Winding(PyleecanModel):
     """Winding connection : 0 star (Y), 1 triangle (delta), -1 no connection"""
     p: int = Field(default=3, ge=1)
     """pole pairs number"""
-    Lewout: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    """straight length of the conductors outside the lamination before the curved part of winding overhang [m] - can be negative to tune the average turn length (only used in voltage driven simulations)"""
+    Lewout: float = Field(default=0.015, ge=0)
+    """straight length of the conductors outside the lamination before the curved part of winding overhang - can be negative to tune the average turn length (only used in voltage driven simulations) [m]"""
     conductor: Conductor = Field(default_factory=lambda: Conductor())
     """Winding's conductor"""
     coil_pitch: int | None = 1
@@ -118,10 +118,8 @@ class Winding(PyleecanModel):
     """True to change the layer from radial to tangential or tangential to radial"""
     is_permute_B_C: bool = False
     """True to permute phase B and phase C"""
-    dual_tri_phase_shift: float | None = Field(
-        default=None, json_schema_extra={"unit": "rad"}
-    )
-    """Phase shift between both tri-phase systems in dual-tri-phase case"""
+    dual_tri_phase_shift: float | None = None
+    """Phase shift between both tri-phase systems in dual-tri-phase case [rad]"""
     is_wye: bool = True
     """True if the alimentation is wye (else delta)"""
 

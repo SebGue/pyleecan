@@ -14,28 +14,28 @@ class OPslip(OP):
 
     Attributes
     ----------
-    I0_ref : float or None, unit Arms, default None
-        Current rms value
-    IPhi0_ref : float or None, unit rad, default None
-        Current phase
+    I0_ref : float or None, default None
+        Current rms value [Arms]
+    IPhi0_ref : float or None, default None
+        Current phase [rad]
     slip_ref : float, default 0
         Rotor mechanical slip
-    U0_ref : float or None, unit Vrms, default None
-        stator voltage (phase to neutral)
-    UPhi0_ref : float or None, unit rad, default None
-        Voltage phase
+    U0_ref : float or None, default None
+        stator voltage (phase to neutral) [Vrms]
+    UPhi0_ref : float or None, default None
+        Voltage phase [rad]
     """
 
-    I0_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Current rms value"""
-    IPhi0_ref: float | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Current phase"""
+    I0_ref: float | None = None
+    """Current rms value [Arms]"""
+    IPhi0_ref: float | None = None
+    """Current phase [rad]"""
     slip_ref: float = 0
     """Rotor mechanical slip"""
-    U0_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """stator voltage (phase to neutral)"""
-    UPhi0_ref: float | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Voltage phase"""
+    U0_ref: float | None = None
+    """stator voltage (phase to neutral) [Vrms]"""
+    UPhi0_ref: float | None = None
+    """Voltage phase [rad]"""
 
     def _get_load(self) -> dict[str, float | None]:
         """Current and slip of the operating point, or its voltage when the current is not given"""

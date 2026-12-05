@@ -311,8 +311,6 @@ class _Fields:
                     if number is not None:
                         options.append(f"{option}={number}")
         extra = {}
-        if prop["unit"] not in ("", "-"):
-            extra["unit"] = prop["unit"]
         if prop["as_dict"] not in ("", "0"):
             extra["as_dict"] = prop["as_dict"]
         if extra:
@@ -324,8 +322,6 @@ class _Fields:
         # Described below the field (hover of the editors) and in the Attributes section of the
         # class docstring (read at run time, also without the source), as the classes of pyleecan
         details = [doc_type(annotation)]
-        if "unit" in extra:
-            details.append(f"unit {extra['unit']}")
         details.append(f"default {doc_default(key, default)}")
         for bound, word in (("ge", "minimum"), ("le", "maximum")):
             for option in options:
@@ -333,9 +329,11 @@ class _Fields:
                     details.append(f"{word} {option[len(bound) + 1 :]}")
         self.section.append(f"{name} : {', '.join(details)}")
         desc = " ".join(prop["desc"].split())
+        if prop["unit"] not in ("", "-"):  # At the end of the description: W0 width [m]
+            desc = f"{desc.removesuffix('.')} [{prop['unit']}]".strip()
         if desc:
             self.section.append("    " + desc)
-            return [f"{name}: {annotation} = {value}", docstring(prop["desc"])]
+            return [f"{name}: {annotation} = {value}", docstring(desc)]
         return [f"{name}: {annotation} = {value}"]
 
 
@@ -345,7 +343,7 @@ def docstring(text):
 
 
 def class_docstring(desc, section):
-    """Lines of the docstring of a class, with its Attributes section (``W0 : float, unit m``)."""
+    """Lines of the docstring of a class, with its Attributes section (``W0 : float, minimum 0``)."""
     if not section:
         return [docstring(desc)]
     lines = [desc, "", "Attributes", "----------", *section]

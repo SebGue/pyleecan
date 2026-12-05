@@ -25,21 +25,16 @@ class Arc2(Arc):
         begin point of the arc
     center : complex, default 0j
         center of the arc
-    angle : float, unit rad, default 1.57079633, minimum -6.283185308, maximum 6.283185308
-        opening angle of the arc
+    angle : float, default 1.57079633, minimum -6.283185308, maximum 6.283185308
+        opening angle of the arc [rad]
     """
 
     begin: Complex = 0j
     """begin point of the arc"""
     center: Complex = 0j
     """center of the arc"""
-    angle: float = Field(
-        default=1.57079633,
-        ge=-6.283185308,
-        le=6.283185308,
-        json_schema_extra={"unit": "rad"},
-    )
-    """opening angle of the arc"""
+    angle: float = Field(default=1.57079633, ge=-6.283185308, le=6.283185308)
+    """opening angle of the arc [rad]"""
 
     def check(self) -> None:
         """assert that the arc is correct (begin != center)

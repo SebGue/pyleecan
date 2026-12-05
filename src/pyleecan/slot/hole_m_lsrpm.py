@@ -41,38 +41,38 @@ class HoleMLSRPM(HoleMag):
 
     Attributes
     ----------
-    H1 : float, unit m, default 0.002373479, minimum 0
-        Magnet depth
-    W0 : float, unit m, default 0.00388, minimum 0
-        Magnet top width
-    W1 : float, unit rad, default 0.219911482, minimum 0
-        Magnet width angular 1
-    W2 : float, unit m, default 0.0007, minimum 0
-        Small distance
-    R1 : float, unit m, default 0.0003, minimum 0
-        Rounding radius
-    R2 : float, unit m, default 0.019327
-        Radius 2
-    R3 : float, unit m, default 0.0165
-        Radius 3
+    H1 : float, default 0.002373479, minimum 0
+        Magnet depth [m]
+    W0 : float, default 0.00388, minimum 0
+        Magnet top width [m]
+    W1 : float, default 0.219911482, minimum 0
+        Magnet width angular 1 [rad]
+    W2 : float, default 0.0007, minimum 0
+        Small distance [m]
+    R1 : float, default 0.0003, minimum 0
+        Rounding radius [m]
+    R2 : float, default 0.019327
+        Radius 2 [m]
+    R3 : float, default 0.0165
+        Radius 3 [m]
     magnet_0 : Magnet or None, default Magnet()
         Magnet of the hole
     """
 
-    H1: float = Field(default=0.002373479, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet depth"""
-    W0: float = Field(default=0.00388, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet top width"""
-    W1: float = Field(default=0.219911482, ge=0, json_schema_extra={"unit": "rad"})
-    """Magnet width angular 1"""
-    W2: float = Field(default=0.0007, ge=0, json_schema_extra={"unit": "m"})
-    """Small distance"""
-    R1: float = Field(default=0.0003, ge=0, json_schema_extra={"unit": "m"})
-    """Rounding radius"""
-    R2: float = Field(default=0.019327, json_schema_extra={"unit": "m"})
-    """Radius 2"""
-    R3: float = Field(default=0.0165, json_schema_extra={"unit": "m"})
-    """Radius 3"""
+    H1: float = Field(default=0.002373479, ge=0)
+    """Magnet depth [m]"""
+    W0: float = Field(default=0.00388, ge=0)
+    """Magnet top width [m]"""
+    W1: float = Field(default=0.219911482, ge=0)
+    """Magnet width angular 1 [rad]"""
+    W2: float = Field(default=0.0007, ge=0)
+    """Small distance [m]"""
+    R1: float = Field(default=0.0003, ge=0)
+    """Rounding radius [m]"""
+    R2: float = 0.019327
+    """Radius 2 [m]"""
+    R3: float = 0.0165
+    """Radius 3 [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """Magnet of the hole"""
 

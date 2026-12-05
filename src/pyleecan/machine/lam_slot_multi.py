@@ -29,18 +29,16 @@ class LamSlotMulti(Lamination):
     ----------
     slot_list : [Slot], default []
         List of lamination Slot
-    alpha : ndarray, unit [rad], default array([], dtype=float64)
-        Angular position of the Slots
+    alpha : ndarray, default array([], dtype=float64)
+        Angular position of the Slots [rad]
     sym_dict_enforced : dict or None, default None
         Dictionary to enforce the lamination symmetry
     """
 
     slot_list: list[Slot] = Field(default_factory=list)
     """List of lamination Slot"""
-    alpha: NDArray = Field(
-        default_factory=lambda: np.array([]), json_schema_extra={"unit": "[rad]"}
-    )
-    """Angular position of the Slots"""
+    alpha: NDArray = Field(default_factory=lambda: np.array([]))
+    """Angular position of the Slots [rad]"""
     sym_dict_enforced: dict[str, Any] | None = None
     """Dictionary to enforce the lamination symmetry"""
 

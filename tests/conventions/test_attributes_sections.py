@@ -35,3 +35,18 @@ def test_every_field_documented():
             if field in cls.model_fields and not documented.get(field)
         ]
     assert not missing, f"Fields without a docstring below them: {missing}"
+
+
+def test_units_in_the_docstrings():
+    """The unit of a field ends its docstring (``Slot isthmus width [m]``), not in json_schema_extra"""
+    from pyleecan._core.class_info import ClassInfo
+
+    found = [
+        f"{name}.{field}"
+        for name, info in ClassInfo().get_dict().items()
+        for field, field_info in info["class"].model_fields.items()
+        if "unit" in (field_info.json_schema_extra or {})
+    ]
+    assert not found, (
+        f"Units to write at the end of the docstring of the field: {found}"
+    )

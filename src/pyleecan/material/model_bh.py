@@ -15,20 +15,20 @@ class ModelBH(PyleecanModel):
 
     Attributes
     ----------
-    Bmax : float or None, unit T, default 2.31
-        Max value of B for extrapolation
-    Hmax : float or None, unit A/m, default None
-        Max value of H for extrapolation
-    delta : float or None, unit A/m, default 100
-        Step value for H
+    Bmax : float or None, default 2.31
+        Max value of B for extrapolation [T]
+    Hmax : float or None, default None
+        Max value of H for extrapolation [A/m]
+    delta : float or None, default 100
+        Step value for H [A/m]
     """
 
-    Bmax: float | None = Field(default=2.31, json_schema_extra={"unit": "T"})
-    """Max value of B for extrapolation"""
-    Hmax: float | None = Field(default=None, json_schema_extra={"unit": "A/m"})
-    """Max value of H for extrapolation"""
-    delta: float | None = Field(default=100, json_schema_extra={"unit": "A/m"})
-    """Step value for H"""
+    Bmax: float | None = 2.31
+    """Max value of B for extrapolation [T]"""
+    Hmax: float | None = None
+    """Max value of H for extrapolation [A/m]"""
+    delta: float | None = 100
+    """Step value for H [A/m]"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

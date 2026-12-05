@@ -16,30 +16,30 @@ class OP(PyleecanModel):
 
     Attributes
     ----------
-    N0 : float or None, unit rpm, default None
-        Rotor speed
-    felec : float or None, unit Hz, default None
-        Electrical Frequency
-    Tem_av_ref : float or None, unit N.m, default None
-        Output average electromagnetic torque
-    Pem_av_ref : float or None, unit W, default None
-        Output average Electromagnetic Power
-    Pem_av_in : float or None, unit W, default None
-        Input average power (e.g. for generator mode)
+    N0 : float or None, default None
+        Rotor speed [rpm]
+    felec : float or None, default None
+        Electrical Frequency [Hz]
+    Tem_av_ref : float or None, default None
+        Output average electromagnetic torque [N.m]
+    Pem_av_ref : float or None, default None
+        Output average Electromagnetic Power [W]
+    Pem_av_in : float or None, default None
+        Input average power (e.g. for generator mode) [W]
     efficiency : float or None, default None
         Efficiency
     """
 
-    N0: float | None = Field(default=None, json_schema_extra={"unit": "rpm"})
-    """Rotor speed"""
-    felec: float | None = Field(default=None, json_schema_extra={"unit": "Hz"})
-    """Electrical Frequency"""
-    Tem_av_ref: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Output average electromagnetic torque"""
-    Pem_av_ref: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Output average Electromagnetic Power"""
-    Pem_av_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Input average power (e.g. for generator mode)"""
+    N0: float | None = None
+    """Rotor speed [rpm]"""
+    felec: float | None = None
+    """Electrical Frequency [Hz]"""
+    Tem_av_ref: float | None = None
+    """Output average electromagnetic torque [N.m]"""
+    Pem_av_ref: float | None = None
+    """Output average Electromagnetic Power [W]"""
+    Pem_av_in: float | None = None
+    """Input average power (e.g. for generator mode) [W]"""
     efficiency: float | None = None
     """Efficiency"""
 

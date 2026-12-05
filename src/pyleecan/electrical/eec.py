@@ -31,10 +31,10 @@ class EEC(PyleecanModel):
         Skin effect for resistance and inductance
     OP : OP or None, default None
         Operating Point
-    Tsta : float or None, unit deg Celsius, default 20
-        Average stator temperature for operational EEC calculation
-    Trot : float or None, unit deg Celsius, default 20
-        Average rotor temperature for operational EEC calculation
+    Tsta : float or None, default 20
+        Average stator temperature for operational EEC calculation [deg Celsius]
+    Trot : float or None, default 20
+        Average rotor temperature for operational EEC calculation [deg Celsius]
     Xkr_skinS : float, default 1
         Skin effect coefficient for resistances at stator side
     Xke_skinS : float, default 1
@@ -43,8 +43,8 @@ class EEC(PyleecanModel):
         Skin effect coefficient for resistances at rotor side
     Xke_skinR : float, default 1
         Skin effect coefficient for inductances at rotor side
-    R1 : float or None, unit Ohm, default None
-        Stator phase resistance
+    R1 : float or None, default None
+        Stator phase resistance [Ohm]
     fluxlink : Magnetics or None, default None
         Magnetic model for flux linkage calculation
     """
@@ -53,10 +53,10 @@ class EEC(PyleecanModel):
     """Skin effect for resistance and inductance"""
     OP: _field_type_OP | None = None
     """Operating Point"""
-    Tsta: float | None = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average stator temperature for operational EEC calculation"""
-    Trot: float | None = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average rotor temperature for operational EEC calculation"""
+    Tsta: float | None = 20
+    """Average stator temperature for operational EEC calculation [deg Celsius]"""
+    Trot: float | None = 20
+    """Average rotor temperature for operational EEC calculation [deg Celsius]"""
     Xkr_skinS: float = 1
     """Skin effect coefficient for resistances at stator side"""
     Xke_skinS: float = 1
@@ -65,8 +65,8 @@ class EEC(PyleecanModel):
     """Skin effect coefficient for resistances at rotor side"""
     Xke_skinR: float = 1
     """Skin effect coefficient for inductances at rotor side"""
-    R1: float | None = Field(default=None, json_schema_extra={"unit": "Ohm"})
-    """Stator phase resistance"""
+    R1: float | None = None
+    """Stator phase resistance [Ohm]"""
     fluxlink: Magnetics | None = None
     """Magnetic model for flux linkage calculation"""
 

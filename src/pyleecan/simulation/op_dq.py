@@ -14,24 +14,24 @@ class OPdq(OP):
 
     Attributes
     ----------
-    Id_ref : float or None, unit Arms, default None
-        d-axis current rms value
-    Iq_ref : float or None, unit Arms, default None
-        q-axis current rms value
-    Ud_ref : float or None, unit Vrms, default None
-        d-axis voltage rms value
-    Uq_ref : float or None, unit Vrms, default None
-        q-axis voltage rms value
+    Id_ref : float or None, default None
+        d-axis current rms value [Arms]
+    Iq_ref : float or None, default None
+        q-axis current rms value [Arms]
+    Ud_ref : float or None, default None
+        d-axis voltage rms value [Vrms]
+    Uq_ref : float or None, default None
+        q-axis voltage rms value [Vrms]
     """
 
-    Id_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """d-axis current rms value"""
-    Iq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """q-axis current rms value"""
-    Ud_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """d-axis voltage rms value"""
-    Uq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """q-axis voltage rms value"""
+    Id_ref: float | None = None
+    """d-axis current rms value [Arms]"""
+    Iq_ref: float | None = None
+    """q-axis current rms value [Arms]"""
+    Ud_ref: float | None = None
+    """d-axis voltage rms value [Vrms]"""
+    Uq_ref: float | None = None
+    """q-axis voltage rms value [Vrms]"""
 
     def _get_load(self) -> dict[str, float | None]:
         """Currents of the operating point, or its voltages when they are not given"""

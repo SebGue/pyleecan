@@ -17,8 +17,8 @@
   type. Unknown keys are rejected, except when loading (``loading``).
 - Metadata: the fields are described in the Attributes section of the class docstring,
   read at run time (``docstring_sections``): no source needed. Bounds are
-  ``annotated_types.Ge``/``Le`` and the unit is in ``json_schema_extra``: everything is in
-  ``model_fields``.
+  ``annotated_types.Ge``/``Le`` and the unit ends the description (``Slot isthmus width [m]``,
+  ``description_unit``): everything is in ``model_fields``.
 """
 
 from copy import deepcopy

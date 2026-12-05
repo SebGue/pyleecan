@@ -15,8 +15,8 @@ class ModelBH_Langevin(ModelBH):
 
     Attributes
     ----------
-    Bs : float or None, unit T, default None
-        To enforc Saturation flux density
+    Bs : float or None, default None
+        To enforc Saturation flux density [T]
     a : float or None, default None
         To enforce Saturation parameter a
     param1 : float, default 1.89
@@ -25,8 +25,8 @@ class ModelBH_Langevin(ModelBH):
         Init value for a for fitting algorithm
     """
 
-    Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})
-    """To enforc Saturation flux density"""
+    Bs: float | None = None
+    """To enforc Saturation flux density [T]"""
     a: float | None = None
     """To enforce Saturation parameter a"""
     param1: float = 1.89

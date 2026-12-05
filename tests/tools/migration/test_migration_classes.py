@@ -111,7 +111,8 @@ def test_fields(user):
     source = convert(user)[0]["slot_mine.py"]
     for line in (
         "class SlotMine(Slot):",
-        "W0: float = Field(default=0.01, ge=0, json_schema_extra={'unit': 'm'})",
+        "W0: float = Field(default=0.01, ge=0)",
+        '"""Slot opening [m]"""',  # The unit at the end of the description
         'name: str = "mine"',
         "is_open: bool = True",
         'code: int = Field(default=2, alias="_code", ge=0, le=5)',
@@ -134,12 +135,14 @@ def test_fields_described(user):
     from pyleecan._core.docstring_sections import section_span
 
     source = convert(user)[0]["my_bore.py"]
-    assert "    D : float or None, unit m, default None\n        Size\n" in source
-    assert '"""Size"""' in source  # Docstring below the field (hover of the editors)
+    assert "    D : float or None, default None\n        Size [m]\n" in source
+    assert (
+        '"""Size [m]"""' in source
+    )  # Docstring below the field (hover of the editors)
     namespace = {"__name__": "my_package.my_bore"}
     exec(compile(source, "<no source>", "exec"), namespace)  # inspect finds no source
     cls = namespace["MyBore"]
-    assert cls.model_fields["D"].description == "Size"
+    assert cls.model_fields["D"].description == "Size [m]"
     lines = cleandoc(cls.__doc__).splitlines()
     start, end = section_span(lines, "Attributes")
     assert lines[start:end] == attributes_section(cls)

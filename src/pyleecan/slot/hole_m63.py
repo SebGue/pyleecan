@@ -42,24 +42,24 @@ class HoleM63(HoleMag):
 
     Attributes
     ----------
-    W0 : float, unit m, minimum 0
-        Length or Angle Opening
-    H0 : float, unit m, minimum 0
-        Distance from the lamination bore
-    H1 : float, unit m, minimum 0
-        Magnet height
+    W0 : float, minimum 0
+        Length or Angle Opening [m]
+    H0 : float, minimum 0
+        Distance from the lamination bore [m]
+    H1 : float, minimum 0
+        Magnet height [m]
     top_flat : bool, default False
         top flat = True, if curve top_flat = False
     magnet_0 : Magnet or None, default Magnet()
         First Magnet
     """
 
-    W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Length or Angle Opening"""
-    H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination bore"""
-    H1: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Magnet height"""
+    W0: float = Field(ge=0)
+    """Length or Angle Opening [m]"""
+    H0: float = Field(ge=0)
+    """Distance from the lamination bore [m]"""
+    H1: float = Field(ge=0)
+    """Magnet height [m]"""
     top_flat: bool = False
     """top flat = True, if curve top_flat = False"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())

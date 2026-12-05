@@ -45,24 +45,24 @@ class SlotW25(Slot):
 
     Attributes
     ----------
-    W3 : float, unit m, default 0.003, minimum 0
-        Teeth bottom width
-    H2 : float, unit m, default 0.003, minimum 0
-        Slot bottom height
-    W4 : float, unit m, default 0.003, minimum 0
-        Teeth top width
-    H1 : float, unit m, default 0.003, minimum 0
-        Slot top height
+    W3 : float, default 0.003, minimum 0
+        Teeth bottom width [m]
+    H2 : float, default 0.003, minimum 0
+        Slot bottom height [m]
+    W4 : float, default 0.003, minimum 0
+        Teeth top width [m]
+    H1 : float, default 0.003, minimum 0
+        Slot top height [m]
     """
 
-    W3: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Teeth bottom width"""
-    H2: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom height"""
-    W4: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Teeth top width"""
-    H1: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot top height"""
+    W3: float = Field(default=0.003, ge=0)
+    """Teeth bottom width [m]"""
+    H2: float = Field(default=0.003, ge=0)
+    """Slot bottom height [m]"""
+    W4: float = Field(default=0.003, ge=0)
+    """Teeth top width [m]"""
+    H1: float = Field(default=0.003, ge=0)
+    """Slot top height [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

@@ -47,34 +47,34 @@ class SlotW14(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.0122, minimum 0
-        Slot isthmus width.
-    H0 : float, unit m, default 0.001, minimum 0
-        Slot isthmus height.
-    H1 : float, unit m/rad, default 0, minimum 0
-        height or angle (See Schematics)
-    H3 : float, unit m, default 0.0122, minimum 0
-        Tooth height
+    W0 : float, default 0.0122, minimum 0
+        Slot isthmus width [m]
+    H0 : float, default 0.001, minimum 0
+        Slot isthmus height [m]
+    H1 : float, default 0, minimum 0
+        height or angle (See Schematics) [m or rad]
+    H3 : float, default 0.0122, minimum 0
+        Tooth height [m]
     wedge_type : int, default 0, minimum 0
         selection type wedge
-    W3 : float, unit m, default 0.0122, minimum 0
-        Tooth width
+    W3 : float, default 0.0122, minimum 0
+        Tooth width [m]
     H1_is_rad : bool, default False
         H1 unit, False for m, True for rad
     """
 
-    W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m/rad"})
-    """height or angle (See Schematics)"""
-    H3: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth height"""
+    W0: float = Field(default=0.0122, ge=0)
+    """Slot isthmus width [m]"""
+    H0: float = Field(default=0.001, ge=0)
+    """Slot isthmus height [m]"""
+    H1: float = Field(default=0, ge=0)
+    """height or angle (See Schematics) [m or rad]"""
+    H3: float = Field(default=0.0122, ge=0)
+    """Tooth height [m]"""
     wedge_type: int = Field(default=0, ge=0)
     """selection type wedge"""
-    W3: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
+    W3: float = Field(default=0.0122, ge=0)
+    """Tooth width [m]"""
     H1_is_rad: bool = False
     """H1 unit, False for m, True for rad"""
 

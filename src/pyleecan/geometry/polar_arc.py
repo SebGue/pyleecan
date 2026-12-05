@@ -19,14 +19,14 @@ class PolarArc(Surface):
     ----------
     angle : float, default 1, minimum 0
         Polar angle
-    height : float, unit m, default 1, minimum 0
-        The Heigth of the PolarAngle
+    height : float, default 1, minimum 0
+        The Heigth of the PolarAngle [m]
     """
 
     angle: float = Field(default=1, ge=0)
     """Polar angle"""
-    height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """The Heigth of the PolarAngle"""
+    height: float = Field(default=1, ge=0)
+    """The Heigth of the PolarAngle [m]"""
 
     def check(self) -> None:
         """check if the PolarArc object is correct

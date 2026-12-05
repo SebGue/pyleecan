@@ -1,5 +1,6 @@
 """Link between a FloatEdit and a field of a draft."""
 
+from pyleecan._core.docstring_sections import description_text, description_unit
 from pyleecan.gui import gui_option
 
 ERROR_STYLE = "QLineEdit { border: 2px solid #d03030; }"
@@ -49,12 +50,12 @@ class FloatField:
         self.is_missing_shown = False
         self.edit = edit
         info = type(draft.obj).model_fields[name]
-        self.edit.unit = unit or (info.json_schema_extra or {}).get("unit", "")
+        self.edit.unit = unit or description_unit(info.description)
         if unit_label is not None and self.edit.unit == "m":
             unit_label.setText(f"[{gui_option.unit.get_m_name()}]")
         limits = self._limits(info)
         # tr of the page, whose translation files have the help texts
-        text = help_text or edit.parentWidget().tr((info.description or "").strip())
+        text = help_text or edit.parentWidget().tr(description_text(info.description))
         self.help = "\n".join(line for line in (text, limits) if line)
         for widget in (edit, label):
             if widget is not None:

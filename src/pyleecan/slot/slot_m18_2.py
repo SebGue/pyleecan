@@ -47,16 +47,16 @@ class SlotM18_2(Slot):
 
     Attributes
     ----------
-    H0_bore : float, unit m, default 0.001, minimum 0
-        Height of the magnet near the bore
-    H0_gap : float, unit m, default 0.001, minimum 0
-        Height of the magnet near the airgap
+    H0_bore : float, default 0.001, minimum 0
+        Height of the magnet near the bore [m]
+    H0_gap : float, default 0.001, minimum 0
+        Height of the magnet near the airgap [m]
     """
 
-    H0_bore: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Height of the magnet near the bore"""
-    H0_gap: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Height of the magnet near the airgap"""
+    H0_bore: float = Field(default=0.001, ge=0)
+    """Height of the magnet near the bore [m]"""
+    H0_gap: float = Field(default=0.001, ge=0)
+    """Height of the magnet near the airgap [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

@@ -31,7 +31,11 @@ from pydantic_core import PydanticUndefined
 
 from pyleecan._core.base import PyleecanBase, is_pyleecan_class
 from pyleecan._core.class_lookup import ClassLookup, class_module_name
-from pyleecan._core.docstring_sections import section_span
+from pyleecan._core.docstring_sections import (
+    description_text,
+    description_unit,
+    section_span,
+)
 
 BASE_TYPES = (bool, complex, float, int, str)
 """Python types reported by their plain name"""
@@ -170,12 +174,12 @@ def attributes_section(cls, descriptions=None):
     """Lines of the NumPy Attributes section of a model, built from its own fields.
 
     One entry per field defined in the class body: a line with the name, the type (``or None``
-    when it can be None), the unit, the default and the limits, from the annotation and
-    ``Field`` (``W0 : float, unit m, default 0.01, minimum 0``), then the description: the
-    docstring written by hand below the field (``descriptions``, read from the source by
-    ``tools/docs/write_attributes.py``), else the description of the field (read from the
-    section at run time). The description has its lines of its own: the hovers of the editors
-    join the lines of a paragraph.
+    when it can be None), the default and the limits, from the annotation and ``Field``
+    (``W0 : float, default 0.01, minimum 0``), then the description, ending with the unit in
+    brackets (``Slot isthmus width [m]``): the docstring written by hand below the field
+    (``descriptions``, read from the source by ``tools/docs/write_attributes.py``), else the
+    description of the field (read from the section at run time). The description has its
+    lines of its own: the hovers of the editors join the lines of a paragraph.
 
     Parameters
     ----------
@@ -197,12 +201,7 @@ def attributes_section(cls, descriptions=None):
         type_name = _doc_type_name(info.annotation)
         if _can_be_none(info.annotation) and type_name != "Any":
             type_name += " or None"
-        extra = (
-            info.json_schema_extra if isinstance(info.json_schema_extra, dict) else {}
-        )
         details = [type_name]
-        if extra.get("unit"):
-            details.append(f"unit {extra['unit']}")
         default = _doc_default(info)
         if default is not None:
             details.append(f"default {default}")
@@ -304,7 +303,9 @@ def _class_info(cls):
     )
     own_names = set(_own_annotations(cls))
     properties = [
-        _prop_info(cls, field, getattr(field.field, "description", None) or "")
+        _prop_info(
+            cls, field, description_text(getattr(field.field, "description", None))
+        )
         for field in _class_fields(cls)
         if field.name in own_names or field.name not in mother_fields
     ]
@@ -396,6 +397,7 @@ def _class_fields(cls):
         for name, info in cls.model_fields.items():
             extra = info.json_schema_extra
             metadata = dict(extra) if isinstance(extra, dict) else {}
+            metadata["unit"] = description_unit(info.description)
             for item in info.metadata:  # Field(ge=..., le=...)
                 if isinstance(item, Ge):
                     metadata["min"] = item.ge

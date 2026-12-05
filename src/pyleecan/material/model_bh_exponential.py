@@ -12,13 +12,13 @@ class ModelBH_exponential(PyleecanModel):
 
     Attributes
     ----------
-    Bs : float or None, unit T, default None
-        BH curve parameter
+    Bs : float or None, default None
+        BH curve parameter [T]
     mu_a : float or None, default None
         Saturation permeability parameter
     """
 
-    Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})
-    """BH curve parameter"""
+    Bs: float | None = None
+    """BH curve parameter [T]"""
     mu_a: float | None = None
     """Saturation permeability parameter"""

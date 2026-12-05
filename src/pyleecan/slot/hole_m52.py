@@ -47,30 +47,30 @@ class HoleM52(HoleMag):
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot depth
-    W0 : float, unit m, default 0.003, minimum 0
-        Magnet width
-    H1 : float, unit m, default 0, minimum 0
-        Magnet height
-    W3 : float, unit m, default 0.013, minimum 0
-        Tooth width
-    H2 : float, unit m, default 0.02, minimum 0
-        Additional depth for the magnet
+    H0 : float, default 0.003, minimum 0
+        Slot depth [m]
+    W0 : float, default 0.003, minimum 0
+        Magnet width [m]
+    H1 : float, default 0, minimum 0
+        Magnet height [m]
+    W3 : float, default 0.013, minimum 0
+        Tooth width [m]
+    H2 : float, default 0.02, minimum 0
+        Additional depth for the magnet [m]
     magnet_0 : Magnet or None, default Magnet()
         Magnet of the hole
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot depth"""
-    W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet width"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet height"""
-    W3: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Additional depth for the magnet"""
+    H0: float = Field(default=0.003, ge=0)
+    """Slot depth [m]"""
+    W0: float = Field(default=0.003, ge=0)
+    """Magnet width [m]"""
+    H1: float = Field(default=0, ge=0)
+    """Magnet height [m]"""
+    W3: float = Field(default=0.013, ge=0)
+    """Tooth width [m]"""
+    H2: float = Field(default=0.02, ge=0)
+    """Additional depth for the magnet [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """Magnet of the hole"""
 

@@ -21,14 +21,14 @@ class NotchEvenDist(Notch):
 
     Attributes
     ----------
-    alpha : float, unit rad, default 0
-        angular positon of the first notch (0 is middle of first tooth)
+    alpha : float, default 0
+        angular positon of the first notch (0 is middle of first tooth) [rad]
     notch_shape : Slot, default Slot()
         Shape of the Notch
     """
 
-    alpha: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """angular positon of the first notch (0 is middle of first tooth)"""
+    alpha: float = 0
+    """angular positon of the first notch (0 is middle of first tooth) [rad]"""
     notch_shape: Slot = Field(default_factory=lambda: Slot())
     """Shape of the Notch"""
 

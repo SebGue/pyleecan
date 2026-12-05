@@ -19,12 +19,12 @@ class CondType22(Conductor):
 
     Attributes
     ----------
-    Sbar : float, unit m, default 0.01, minimum 0
-        Surface of the Slot
+    Sbar : float, default 0.01, minimum 0
+        Surface of the Slot [m]
     """
 
-    Sbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Surface of the Slot"""
+    Sbar: float = Field(default=0.01, ge=0)
+    """Surface of the Slot [m]"""
 
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None

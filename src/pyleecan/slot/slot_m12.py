@@ -41,24 +41,24 @@ class SlotM12(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.0122, minimum 0
-        Slot isthmus width.
-    H0 : float, unit m, default 0.001, minimum 0
-        Slot isthmus height.
-    W1 : float, unit m, default 0.0122, minimum 0
-        Magnet width
-    H1 : float, unit m, default 0.001, minimum 0
-        Magnet Height
+    W0 : float, default 0.0122, minimum 0
+        Slot isthmus width [m]
+    H0 : float, default 0.001, minimum 0
+        Slot isthmus height [m]
+    W1 : float, default 0.0122, minimum 0
+        Magnet width [m]
+    H1 : float, default 0.001, minimum 0
+        Magnet Height [m]
     """
 
-    W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    W1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet width"""
-    H1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Height"""
+    W0: float = Field(default=0.0122, ge=0)
+    """Slot isthmus width [m]"""
+    H0: float = Field(default=0.001, ge=0)
+    """Slot isthmus height [m]"""
+    W1: float = Field(default=0.0122, ge=0)
+    """Magnet width [m]"""
+    H1: float = Field(default=0.001, ge=0)
+    """Magnet Height [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

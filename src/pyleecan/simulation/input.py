@@ -38,10 +38,10 @@ class Input(PyleecanModel):
 
     Attributes
     ----------
-    time : ImportMatrix or None, unit s, default None
-        Electrical time vector (no symmetry) to import
-    angle : ImportMatrix or None, unit rad, default None
-        Electrical position vector (no symmetry) to import
+    time : ImportMatrix or None, default None
+        Electrical time vector (no symmetry) to import [s]
+    angle : ImportMatrix or None, default None
+        Electrical position vector (no symmetry) to import [rad]
     Nt_tot : int, default 2048, minimum 1
         Time discretization
     Nrev : float or None, default None, minimum 0
@@ -54,10 +54,10 @@ class Input(PyleecanModel):
         To enforce final time
     """
 
-    time: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "s"})
-    """Electrical time vector (no symmetry) to import"""
-    angle: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Electrical position vector (no symmetry) to import"""
+    time: ImportMatrix | None = None
+    """Electrical time vector (no symmetry) to import [s]"""
+    angle: ImportMatrix | None = None
+    """Electrical position vector (no symmetry) to import [rad]"""
     Nt_tot: int = Field(default=2048, ge=1)
     """Time discretization"""
     Nrev: float | None = Field(default=None, ge=0)

@@ -34,12 +34,12 @@ class Electrical(PyleecanModel):
         Electrical Equivalent Circuit
     logger_name : str, default "Pyleecan.Electrical"
         Name of the logger to use
-    freq_max : float, unit Hz, default 40000
-        Maximum frequency to calculate voltage and current harmonics
-    Tsta : float, unit deg Celsius, default 20
-        Average stator temperature for Electrical calculation
-    Trot : float, unit deg Celsius, default 20
-        Average rotor temperature for Electrical calculation
+    freq_max : float, default 40000
+        Maximum frequency to calculate voltage and current harmonics [Hz]
+    Tsta : float, default 20
+        Average stator temperature for Electrical calculation [deg Celsius]
+    Trot : float, default 20
+        Average rotor temperature for Electrical calculation [deg Celsius]
     type_skin_effect : int, default 1
         Skin effect for resistance and inductance
     is_skin_effect_inductance : bool, default True
@@ -50,12 +50,12 @@ class Electrical(PyleecanModel):
     """Electrical Equivalent Circuit"""
     logger_name: str = "Pyleecan.Electrical"
     """Name of the logger to use"""
-    freq_max: float = Field(default=40000, json_schema_extra={"unit": "Hz"})
-    """Maximum frequency to calculate voltage and current harmonics"""
-    Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average stator temperature for Electrical calculation"""
-    Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Average rotor temperature for Electrical calculation"""
+    freq_max: float = 40000
+    """Maximum frequency to calculate voltage and current harmonics [Hz]"""
+    Tsta: float = 20
+    """Average stator temperature for Electrical calculation [deg Celsius]"""
+    Trot: float = 20
+    """Average rotor temperature for Electrical calculation [deg Celsius]"""
     type_skin_effect: int = 1
     """Skin effect for resistance and inductance"""
     is_skin_effect_inductance: bool = True

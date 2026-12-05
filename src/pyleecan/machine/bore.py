@@ -30,8 +30,8 @@ class Bore(PyleecanModel):
     ----------
     type_merge_slot : int, default 1, minimum 0, maximum 2
         how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)
-    alpha : float, unit rad, default 0
-        Angular offset for the bore shape
+    alpha : float, default 0
+        Angular offset for the bore shape [rad]
     """
 
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
@@ -41,8 +41,8 @@ class Bore(PyleecanModel):
 
     type_merge_slot: int = Field(default=1, ge=0, le=2)
     """how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)"""
-    alpha: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """Angular offset for the bore shape"""
+    alpha: float = 0
+    """Angular offset for the bore shape [rad]"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

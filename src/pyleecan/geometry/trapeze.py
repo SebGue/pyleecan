@@ -16,20 +16,20 @@ class Trapeze(Surface):
 
     Attributes
     ----------
-    height : float, unit m, default 1, minimum 0
-        the height of the Trapeze
-    W2 : float, unit m, default 1, minimum 0
-        the big base of Trapeze
-    W1 : float, unit m, default 1, minimum 0
-        the small base of the Trapeze
+    height : float, default 1, minimum 0
+        the height of the Trapeze [m]
+    W2 : float, default 1, minimum 0
+        the big base of Trapeze [m]
+    W1 : float, default 1, minimum 0
+        the small base of the Trapeze [m]
     """
 
-    height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the height of the Trapeze"""
-    W2: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the big base of Trapeze"""
-    W1: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """the small base of the Trapeze"""
+    height: float = Field(default=1, ge=0)
+    """the height of the Trapeze [m]"""
+    W2: float = Field(default=1, ge=0)
+    """the big base of Trapeze [m]"""
+    W1: float = Field(default=1, ge=0)
+    """the small base of the Trapeze [m]"""
 
     def check(self) -> None:
         """Check if the Trapeze object is correct

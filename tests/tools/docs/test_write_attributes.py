@@ -20,8 +20,8 @@ def test_updated_doc():
         "",
         "Attributes",
         "----------",
-        "W0 : float, unit m, minimum 0",
-        "    Slot isthmus width.",
+        "W0 : float, minimum 0",
+        "    Slot isthmus width [m]",
     ]
     assert new[-3:] == ["Notes", "-----", "Kept"]
     assert (

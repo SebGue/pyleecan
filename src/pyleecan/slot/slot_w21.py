@@ -46,36 +46,36 @@ class SlotW21(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.003, minimum 0
-        Slot isthmus width.
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot isthmus height.
-    H1 : float, unit m/rad, default 0, minimum 0
-        height or angle (See Schematics)
+    W0 : float, default 0.003, minimum 0
+        Slot isthmus width [m]
+    H0 : float, default 0.003, minimum 0
+        Slot isthmus height [m]
+    H1 : float, default 0, minimum 0
+        height or angle (See Schematics) [m or rad]
     H1_is_rad : bool, default False
         H1 unit, False for m, True for rad
-    W1 : float, unit m, default 0.013, minimum 0
-        Slot top width.
-    H2 : float, unit m, default 0.02, minimum 0
-        Slot height below wedge
-    W2 : float, unit m, default 0.01, minimum 0
-        Slot bottom width.
+    W1 : float, default 0.013, minimum 0
+        Slot top width [m]
+    H2 : float, default 0.02, minimum 0
+        Slot height below wedge [m]
+    W2 : float, default 0.01, minimum 0
+        Slot bottom width [m]
     """
 
-    W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m/rad"})
-    """height or angle (See Schematics)"""
+    W0: float = Field(default=0.003, ge=0)
+    """Slot isthmus width [m]"""
+    H0: float = Field(default=0.003, ge=0)
+    """Slot isthmus height [m]"""
+    H1: float = Field(default=0, ge=0)
+    """height or angle (See Schematics) [m or rad]"""
     H1_is_rad: bool = False
     """H1 unit, False for m, True for rad"""
-    W1: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Slot top width."""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height below wedge"""
-    W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom width."""
+    W1: float = Field(default=0.013, ge=0)
+    """Slot top width [m]"""
+    H2: float = Field(default=0.02, ge=0)
+    """Slot height below wedge [m]"""
+    W2: float = Field(default=0.01, ge=0)
+    """Slot bottom width [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

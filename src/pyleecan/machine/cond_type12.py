@@ -33,14 +33,14 @@ class CondType12(Conductor):
 
     Attributes
     ----------
-    Wwire : float, unit m, default 0.015, minimum 0
-        cf schematics, single strand diameter without insulation
-    Wins_cond : float or None, unit m, default 0.015, minimum 0
-        (advanced) cf schematics, conductor diameter
+    Wwire : float, default 0.015, minimum 0
+        cf schematics, single strand diameter without insulation [m]
+    Wins_cond : float or None, default 0.015, minimum 0
+        (advanced) cf schematics, conductor diameter [m]
     Nwppc : int, default 1, minimum 1
         number of strands in parallel per conductor
-    Wins_wire : float or None, unit m, default 0, minimum 0
-        (advanced) cf schematics, winding strand insulation thickness
+    Wins_wire : float or None, default 0, minimum 0
+        (advanced) cf schematics, winding strand insulation thickness [m]
     Kwoh : float or None, default 0.5, minimum 0
         winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
     """
@@ -48,16 +48,14 @@ class CondType12(Conductor):
     COND_INS_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 2)
     """Color of the insulation of the conductors in the plots"""
 
-    Wwire: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    """cf schematics, single strand diameter without insulation"""
-    Wins_cond: float | None = Field(
-        default=0.015, ge=0, json_schema_extra={"unit": "m"}
-    )
-    """(advanced) cf schematics, conductor diameter"""
+    Wwire: float = Field(default=0.015, ge=0)
+    """cf schematics, single strand diameter without insulation [m]"""
+    Wins_cond: float | None = Field(default=0.015, ge=0)
+    """(advanced) cf schematics, conductor diameter [m]"""
     Nwppc: int = Field(default=1, ge=1)
     """number of strands in parallel per conductor"""
-    Wins_wire: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding strand insulation thickness"""
+    Wins_wire: float | None = Field(default=0, ge=0)
+    """(advanced) cf schematics, winding strand insulation thickness [m]"""
     Kwoh: float | None = Field(default=0.5, ge=0)
     """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 

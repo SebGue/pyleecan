@@ -16,32 +16,32 @@ class ImportGenPWM(ImportMatrix):
 
     Attributes
     ----------
-    fs : float, unit Hz, default 96000, minimum 0
-        sample frequency
-    duration : float, unit s, default 10, minimum 0
-        duration
-    f : float, unit Hz, default 50, minimum 0
-        fundamental frequency
-    fmax : float, unit Hz, default 0, minimum 0
-        maximal fundamental frequency
+    fs : float, default 96000, minimum 0
+        sample frequency [Hz]
+    duration : float, default 10, minimum 0
+        duration [s]
+    f : float, default 50, minimum 0
+        fundamental frequency [Hz]
+    fmax : float, default 0, minimum 0
+        maximal fundamental frequency [Hz]
     fmode : int, default 0, minimum 0
         speed mode: 0: Fixed speed, 1: Variable speed
     fswimode : int, default 0
         switch mode: 0:Fixed fswi, 1:Variable fswi
-    fswi : float, unit Hz, default 1000
-        switching frequency
-    fswi_max : float, unit Hz, default 3000
-        maximal switching frequency
+    fswi : float, default 1000
+        switching frequency [Hz]
+    fswi_max : float, default 3000
+        maximal switching frequency [Hz]
     typePWM : int, default 8
         0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM
-    Vdc1 : float, unit V, default 2
-        DC BUS voltage
-    U0 : float or None, unit V, default None
-        reference voltage amplitude (rms)
+    Vdc1 : float, default 2
+        DC BUS voltage [V]
+    U0 : float or None, default None
+        reference voltage amplitude (rms) [V]
     type_carrier : int, default 0
         1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier
-    var_amp : int, unit %, default 20
-        percentage of variation of carrier amplitude
+    var_amp : int, default 20
+        percentage of variation of carrier amplitude [%]
     qs : int, default 3
         number of phase
     is_star : bool, default True
@@ -54,32 +54,32 @@ class ImportGenPWM(ImportMatrix):
         reference voltage phase (rad)
     """
 
-    fs: float = Field(default=96000, ge=0, json_schema_extra={"unit": "Hz"})
-    """sample frequency"""
-    duration: float = Field(default=10, ge=0, json_schema_extra={"unit": "s"})
-    """duration"""
-    f: float = Field(default=50, ge=0, json_schema_extra={"unit": "Hz"})
-    """fundamental frequency"""
-    fmax: float = Field(default=0, ge=0, json_schema_extra={"unit": "Hz"})
-    """maximal fundamental frequency"""
+    fs: float = Field(default=96000, ge=0)
+    """sample frequency [Hz]"""
+    duration: float = Field(default=10, ge=0)
+    """duration [s]"""
+    f: float = Field(default=50, ge=0)
+    """fundamental frequency [Hz]"""
+    fmax: float = Field(default=0, ge=0)
+    """maximal fundamental frequency [Hz]"""
     fmode: int = Field(default=0, ge=0)
     """speed mode: 0: Fixed speed, 1: Variable speed"""
     fswimode: int = 0
     """switch mode: 0:Fixed fswi, 1:Variable fswi"""
-    fswi: float = Field(default=1000, json_schema_extra={"unit": "Hz"})
-    """switching frequency"""
-    fswi_max: float = Field(default=3000, json_schema_extra={"unit": "Hz"})
-    """maximal switching frequency"""
+    fswi: float = 1000
+    """switching frequency [Hz]"""
+    fswi_max: float = 3000
+    """maximal switching frequency [Hz]"""
     typePWM: int = 8
     """0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM"""
-    Vdc1: float = Field(default=2, json_schema_extra={"unit": "V"})
-    """DC BUS voltage"""
-    U0: float | None = Field(default=None, json_schema_extra={"unit": "V"})
-    """reference voltage amplitude (rms)"""
+    Vdc1: float = 2
+    """DC BUS voltage [V]"""
+    U0: float | None = None
+    """reference voltage amplitude (rms) [V]"""
     type_carrier: int = 0
     """1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier"""
-    var_amp: int = Field(default=20, json_schema_extra={"unit": "%"})
-    """percentage of variation of carrier amplitude"""
+    var_amp: int = 20
+    """percentage of variation of carrier amplitude [%]"""
     qs: int = 3
     """number of phase"""
     is_star: bool = True

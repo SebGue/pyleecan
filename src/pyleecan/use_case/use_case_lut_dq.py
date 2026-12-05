@@ -38,22 +38,22 @@ class UseCaseLUTdq(UseCase):
 
     Attributes
     ----------
-    N0 : float, unit rpm, default 1000
-        Speed of the simulations
-    Id : ndarray or None, unit Arms, default None
-        d-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id
-    Id_min : float or None, unit Arms, default None
-        Minimum d-axis RMS current of the grid (with Id_max and n_Id)
-    Id_max : float or None, unit Arms, default None
-        Maximum d-axis RMS current of the grid
+    N0 : float, default 1000
+        Speed of the simulations [rpm]
+    Id : ndarray or None, default None
+        d-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id [Arms]
+    Id_min : float or None, default None
+        Minimum d-axis RMS current of the grid (with Id_max and n_Id) [Arms]
+    Id_max : float or None, default None
+        Maximum d-axis RMS current of the grid [Arms]
     n_Id : int or None, default None, minimum 1
         Number of d-axis currents of the grid, from Id_min to Id_max
-    Iq : ndarray or None, unit Arms, default None
-        q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq
-    Iq_min : float or None, unit Arms, default None
-        Minimum q-axis RMS current of the grid (with Iq_max and n_Iq)
-    Iq_max : float or None, unit Arms, default None
-        Maximum q-axis RMS current of the grid
+    Iq : ndarray or None, default None
+        q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq [Arms]
+    Iq_min : float or None, default None
+        Minimum q-axis RMS current of the grid (with Iq_max and n_Iq) [Arms]
+    Iq_max : float or None, default None
+        Maximum q-axis RMS current of the grid [Arms]
     n_Iq : int or None, default None, minimum 1
         Number of q-axis currents of the grid, from Iq_min to Iq_max
     Nt_tot : int, default 120, minimum 1
@@ -76,22 +76,22 @@ class UseCaseLUTdq(UseCase):
         Loss model computed at each operating point of the grid (efficiency maps: ElecLUTdq interpolates the losses); None: no losses
     """
 
-    N0: float = Field(default=1000, gt=0, json_schema_extra={"unit": "rpm"})
-    """Speed of the simulations"""
-    Id: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """d-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id"""
-    Id_min: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Minimum d-axis RMS current of the grid (with Id_max and n_Id)"""
-    Id_max: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Maximum d-axis RMS current of the grid"""
+    N0: float = Field(default=1000, gt=0)
+    """Speed of the simulations [rpm]"""
+    Id: NDArray | None = None
+    """d-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id [Arms]"""
+    Id_min: float | None = None
+    """Minimum d-axis RMS current of the grid (with Id_max and n_Id) [Arms]"""
+    Id_max: float | None = None
+    """Maximum d-axis RMS current of the grid [Arms]"""
     n_Id: int | None = Field(default=None, ge=1)
     """Number of d-axis currents of the grid, from Id_min to Id_max"""
-    Iq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq"""
-    Iq_min: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Minimum q-axis RMS current of the grid (with Iq_max and n_Iq)"""
-    Iq_max: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Maximum q-axis RMS current of the grid"""
+    Iq: NDArray | None = None
+    """q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq [Arms]"""
+    Iq_min: float | None = None
+    """Minimum q-axis RMS current of the grid (with Iq_max and n_Iq) [Arms]"""
+    Iq_max: float | None = None
+    """Maximum q-axis RMS current of the grid [Arms]"""
     n_Iq: int | None = Field(default=None, ge=1)
     """Number of q-axis currents of the grid, from Iq_min to Iq_max"""
     Nt_tot: int = Field(default=120, ge=1)

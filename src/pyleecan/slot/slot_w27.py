@@ -47,38 +47,38 @@ class SlotW27(Slot):
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot isthmus height.
-    H1 : float, unit m, default 0, minimum 0
-        Slot first part height
-    H2 : float, unit m, default 0.02, minimum 0
-        Slot second part height
-    W0 : float, unit m, default 0.003, minimum 0
-        Slot isthmus width.
-    W1 : float, unit m, default 0.013, minimum 0
-        Slot top width.
-    W2 : float, unit m, default 0.01, minimum 0
-        Slot middle width
-    W3 : float, unit m, default 0.003, minimum 0
-        Slot bottom width.
+    H0 : float, default 0.003, minimum 0
+        Slot isthmus height [m]
+    H1 : float, default 0, minimum 0
+        Slot first part height [m]
+    H2 : float, default 0.02, minimum 0
+        Slot second part height [m]
+    W0 : float, default 0.003, minimum 0
+        Slot isthmus width [m]
+    W1 : float, default 0.013, minimum 0
+        Slot top width [m]
+    W2 : float, default 0.01, minimum 0
+        Slot middle width [m]
+    W3 : float, default 0.003, minimum 0
+        Slot bottom width [m]
     is_trap_wind : bool, default False
         If True, split the winding on the trapezium bases. Else split at the middle height as usual
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot first part height"""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Slot second part height"""
-    W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    W1: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Slot top width."""
-    W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Slot middle width"""
-    W3: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom width."""
+    H0: float = Field(default=0.003, ge=0)
+    """Slot isthmus height [m]"""
+    H1: float = Field(default=0, ge=0)
+    """Slot first part height [m]"""
+    H2: float = Field(default=0.02, ge=0)
+    """Slot second part height [m]"""
+    W0: float = Field(default=0.003, ge=0)
+    """Slot isthmus width [m]"""
+    W1: float = Field(default=0.013, ge=0)
+    """Slot top width [m]"""
+    W2: float = Field(default=0.01, ge=0)
+    """Slot middle width [m]"""
+    W3: float = Field(default=0.003, ge=0)
+    """Slot bottom width [m]"""
     is_trap_wind: bool = False
     """If True, split the winding on the trapezium bases. Else split at the middle height as usual"""
 

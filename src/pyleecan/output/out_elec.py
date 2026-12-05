@@ -31,24 +31,24 @@ class OutElec(PyleecanModel):
     ----------
     axes_dict : {Data} or None, default None
         Dict containing axes data used for Electrical
-    Is : DataND or None, unit A, default None
-        Stator currents DataTime object
-    Ir : DataND or None, unit A, default None
-        Rotor currents as a function of time (each column correspond to one phase)
+    Is : DataND or None, default None
+        Stator currents DataTime object [A]
+    Ir : DataND or None, default None
+        Rotor currents as a function of time (each column correspond to one phase) [A]
     logger_name : str, default "pyleecan.Electrical"
         Name of the logger to use
-    Pj_losses : float or None, unit W, default None
-        Electrical Joule losses
-    Us : DataND or None, unit V, default None
-        Stator voltage as a function of time (each column correspond to one phase)
+    Pj_losses : float or None, default None
+        Electrical Joule losses [W]
+    Us : DataND or None, default None
+        Stator voltage as a function of time (each column correspond to one phase) [V]
     internal : OutInternal or None, default None
         OutInternal object containg outputs related to a specific model
     OP : OP or None, default None
         Operating Point
-    Pem_av : float or None, unit W, default None
-        Average Electromagnetic power
-    Tem_av : float or None, unit N.m, default None
-        Average Electromagnetic torque
+    Pem_av : float or None, default None
+        Average Electromagnetic power [W]
+    Tem_av : float or None, default None
+        Average Electromagnetic torque [N.m]
     phase_dir : int or None, default None, minimum -1, maximum 1
         Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
     current_dir : int or None, default None, minimum -1, maximum 1
@@ -57,38 +57,38 @@ class OutElec(PyleecanModel):
         Object to generate PWM signal
     eec : EEC or None, default None
         Electric Equivalent Circuit used for OP resolution
-    P_out : float or None, unit W, default None
-        Output power
-    Jrms : float or None, unit A/m2, default None, minimum 0
-        RMS current density in slots
-    P_in : float or None, unit W, default None
-        Input power
-    Arms : float or None, unit A/m, default None
-        RMS linear current density along airgap
-    Erms : float or None, unit V, default None
-        RMS back-emf
+    P_out : float or None, default None
+        Output power [W]
+    Jrms : float or None, default None, minimum 0
+        RMS current density in slots [A/m2]
+    P_in : float or None, default None
+        Input power [W]
+    Arms : float or None, default None
+        RMS linear current density along airgap [A/m]
+    Erms : float or None, default None
+        RMS back-emf [V]
     """
 
     axes_dict: dict[str, Data] | None = None
     """Dict containing axes data used for Electrical"""
-    Is: DataND | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Stator currents DataTime object"""
-    Ir: DataND | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Rotor currents as a function of time (each column correspond to one phase)"""
+    Is: DataND | None = None
+    """Stator currents DataTime object [A]"""
+    Ir: DataND | None = None
+    """Rotor currents as a function of time (each column correspond to one phase) [A]"""
     logger_name: str = "pyleecan.Electrical"
     """Name of the logger to use"""
-    Pj_losses: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Electrical Joule losses"""
-    Us: DataND | None = Field(default=None, json_schema_extra={"unit": "V"})
-    """Stator voltage as a function of time (each column correspond to one phase)"""
+    Pj_losses: float | None = None
+    """Electrical Joule losses [W]"""
+    Us: DataND | None = None
+    """Stator voltage as a function of time (each column correspond to one phase) [V]"""
     internal: OutInternal | None = None
     """OutInternal object containg outputs related to a specific model"""
     OP: _field_type_OP | None = None
     """Operating Point"""
-    Pem_av: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Average Electromagnetic power"""
-    Tem_av: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Average Electromagnetic torque"""
+    Pem_av: float | None = None
+    """Average Electromagnetic power [W]"""
+    Tem_av: float | None = None
+    """Average Electromagnetic torque [N.m]"""
     phase_dir: int | None = Field(default=None, ge=-1, le=1)
     """Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
     current_dir: int | None = Field(default=None, ge=-1, le=1)
@@ -97,16 +97,16 @@ class OutElec(PyleecanModel):
     """Object to generate PWM signal"""
     eec: EEC | None = None
     """Electric Equivalent Circuit used for OP resolution"""
-    P_out: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Output power"""
-    Jrms: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "A/m2"})
-    """RMS current density in slots"""
-    P_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Input power"""
-    Arms: float | None = Field(default=None, json_schema_extra={"unit": "A/m"})
-    """RMS linear current density along airgap"""
-    Erms: float | None = Field(default=None, json_schema_extra={"unit": "V"})
-    """RMS back-emf"""
+    P_out: float | None = None
+    """Output power [W]"""
+    Jrms: float | None = Field(default=None, ge=0)
+    """RMS current density in slots [A/m2]"""
+    P_in: float | None = None
+    """Input power [W]"""
+    Arms: float | None = None
+    """RMS linear current density along airgap [A/m]"""
+    Erms: float | None = None
+    """RMS back-emf [V]"""
 
     def comp_PWM_theoretical_frequencies(
         self, freq_max: float = 50e3

@@ -236,6 +236,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **One module per class**, written by hand, with its fields and methods: 265 CSV files, the
   generator and the generated code are deleted; the methods (1924 files in v1) are in their
   class. One definition of a field: type, limits, unit and description.
+- **Units in the descriptions**: the unit of a field ends the docstring below it, `"""Slot isthmus width [m]"""`
+  (`[m or rad]` when a boolean field chooses it, `SlotW11.H1_is_rad`), shown by the editors when hovering the
+  field and in the `Attributes` section; read at run time from the description (`description_unit`), no longer in
+  `json_schema_extra`. The user classes converted by `pyleecan-migrate` follow it.
 - **Pydantic**: the validation, copy, dump and errors are those of a library; a user class is
   a normal Python class, without generation.
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.

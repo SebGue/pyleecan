@@ -31,14 +31,14 @@ class OutLoss(PyleecanModel):
         Name of the logger to use
     meshsolution : MeshSolution or None, default None
         FEA software mesh and solution
-    P_in : float or None, unit W, default None
-        Input electric power used to calculate efficiency
-    P_out : float or None, unit W, default None
-        Output mechanical power used to calculate efficiency
+    P_in : float or None, default None
+        Input electric power used to calculate efficiency [W]
+    P_out : float or None, default None
+        Output mechanical power used to calculate efficiency [W]
     efficiency : float or None, default None
         Efficiency (p.u)
-    Tmech_av : float or None, unit Nm, default None
-        Average mechanical torque
+    Tmech_av : float or None, default None
+        Average mechanical torque [Nm]
     """
 
     axes_dict: dict[str, Data] | None = None
@@ -49,14 +49,14 @@ class OutLoss(PyleecanModel):
     """Name of the logger to use"""
     meshsolution: MeshSolution | None = None
     """FEA software mesh and solution"""
-    P_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Input electric power used to calculate efficiency"""
-    P_out: float | None = Field(default=None, json_schema_extra={"unit": "W"})
-    """Output mechanical power used to calculate efficiency"""
+    P_in: float | None = None
+    """Input electric power used to calculate efficiency [W]"""
+    P_out: float | None = None
+    """Output mechanical power used to calculate efficiency [W]"""
     efficiency: float | None = None
     """Efficiency (p.u)"""
-    Tmech_av: float | None = Field(default=None, json_schema_extra={"unit": "Nm"})
-    """Average mechanical torque"""
+    Tmech_av: float | None = None
+    """Average mechanical torque [Nm]"""
 
     def __getitem__(self, idx):
         """Method to behave like a dict and iterate in the object"""

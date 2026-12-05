@@ -42,16 +42,16 @@ class VentilationCirc(Hole):
 
     Attributes
     ----------
-    D0 : float, unit m, default 1, minimum 0
-        Hole diameters
-    H0 : float, unit m, default 1, minimum 0
-        Radius of the hole centers
+    D0 : float, default 1, minimum 0
+        Hole diameters [m]
+    H0 : float, default 1, minimum 0
+        Radius of the hole centers [m]
     """
 
-    D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Hole diameters"""
-    H0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Radius of the hole centers"""
+    D0: float = Field(default=1, ge=0)
+    """Hole diameters [m]"""
+    H0: float = Field(default=1, ge=0)
+    """Radius of the hole centers [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.

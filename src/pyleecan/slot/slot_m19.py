@@ -41,20 +41,20 @@ class SlotM19(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0, minimum 0
-        Slot/magnet width. (top)
-    W1 : float, unit m, default 0, minimum 0
-        Slot/magnet width. (bottom)
-    H0 : float, unit m, default 0, minimum 0
-        Magnet Height
+    W0 : float, default 0, minimum 0
+        Slot/magnet width. (top) [m]
+    W1 : float, default 0, minimum 0
+        Slot/magnet width. (bottom) [m]
+    H0 : float, default 0, minimum 0
+        Magnet Height [m]
     """
 
-    W0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot/magnet width. (top)"""
-    W1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot/magnet width. (bottom)"""
-    H0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Height"""
+    W0: float = Field(default=0, ge=0)
+    """Slot/magnet width. (top) [m]"""
+    W1: float = Field(default=0, ge=0)
+    """Slot/magnet width. (bottom) [m]"""
+    H0: float = Field(default=0, ge=0)
+    """Magnet Height [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

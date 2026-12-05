@@ -82,8 +82,8 @@ class MagFEMM(Magnetics):
         True to start FEMM with its window (to follow the drawing and the solving), else without
     nb_worker : int, default 1
         To run FEMM in parallel (the parallelization is on the time loop)
-    Rag_enforced : float or None, unit m, default None
-        To enforce a different radius value for air-gap outputs
+    Rag_enforced : float or None, default None
+        To enforce a different radius value for air-gap outputs [m]
     is_set_previous : bool, default True
         True set previous .ans result file in current .fem to use it as initialization and speed up calculation time
     is_fast_draw : bool, default True
@@ -132,8 +132,8 @@ class MagFEMM(Magnetics):
     """True to start FEMM with its window (to follow the drawing and the solving), else without"""
     nb_worker: int = 1
     """To run FEMM in parallel (the parallelization is on the time loop)"""
-    Rag_enforced: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """To enforce a different radius value for air-gap outputs"""
+    Rag_enforced: float | None = None
+    """To enforce a different radius value for air-gap outputs [m]"""
     is_set_previous: bool = True
     """True set previous .ans result file in current .fem to use it as initialization and speed up calculation time"""
     is_fast_draw: bool = True

@@ -45,24 +45,24 @@ class HoleM54(Hole):
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Hole depth
-    H1 : float, unit m, default 0, minimum 0
-        Hole width
-    W0 : float, unit rad, default 0.013, minimum 0
-        Hole angular width
-    R1 : float, unit m, default 0.02, minimum 0
-        Hole radius
+    H0 : float, default 0.003, minimum 0
+        Hole depth [m]
+    H1 : float, default 0, minimum 0
+        Hole width [m]
+    W0 : float, default 0.013, minimum 0
+        Hole angular width [rad]
+    R1 : float, default 0.02, minimum 0
+        Hole radius [m]
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Hole depth"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Hole width"""
-    W0: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "rad"})
-    """Hole angular width"""
-    R1: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Hole radius"""
+    H0: float = Field(default=0.003, ge=0)
+    """Hole depth [m]"""
+    H1: float = Field(default=0, ge=0)
+    """Hole width [m]"""
+    W0: float = Field(default=0.013, ge=0)
+    """Hole angular width [rad]"""
+    R1: float = Field(default=0.02, ge=0)
+    """Hole radius [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

@@ -49,44 +49,44 @@ class SlotW23(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, minimum 0
-        Slot isthmus width.
-    H0 : float, unit m, minimum 0
-        Slot isthmus height.
-    H1 : float, unit m/rad, minimum 0
-        height or angle (See Schematics)
-    W1 : float or None, unit m, default None, minimum 0
-        Slot top width.
-    H2 : float, unit m, minimum 0
-        Slot height below wedge
-    W2 : float or None, unit m, default None, minimum 0
-        Slot bottom width.
+    W0 : float, minimum 0
+        Slot isthmus width [m]
+    H0 : float, minimum 0
+        Slot isthmus height [m]
+    H1 : float, minimum 0
+        height or angle (See Schematics) [m or rad]
+    W1 : float or None, default None, minimum 0
+        Slot top width [m]
+    H2 : float, minimum 0
+        Slot height below wedge [m]
+    W2 : float or None, default None, minimum 0
+        Slot bottom width [m]
     H1_is_rad : bool, default False
         H1 unit, False for m, True for rad
     is_cstt_tooth : bool, default False
         True: use W3 to define the slot, False: use W2 and W1
-    W3 : float or None, unit m, default None, minimum 0
-        Tooth width
+    W3 : float or None, default None, minimum 0
+        Tooth width [m]
     """
 
-    W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    H1: float = Field(ge=0, json_schema_extra={"unit": "m/rad"})
-    """height or angle (See Schematics)"""
-    W1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
-    """Slot top width."""
-    H2: float = Field(ge=0, json_schema_extra={"unit": "m"})
-    """Slot height below wedge"""
-    W2: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom width."""
+    W0: float = Field(ge=0)
+    """Slot isthmus width [m]"""
+    H0: float = Field(ge=0)
+    """Slot isthmus height [m]"""
+    H1: float = Field(ge=0)
+    """height or angle (See Schematics) [m or rad]"""
+    W1: float | None = Field(default=None, ge=0)
+    """Slot top width [m]"""
+    H2: float = Field(ge=0)
+    """Slot height below wedge [m]"""
+    W2: float | None = Field(default=None, ge=0)
+    """Slot bottom width [m]"""
     H1_is_rad: bool = False
     """H1 unit, False for m, True for rad"""
     is_cstt_tooth: bool = False
     """True: use W3 to define the slot, False: use W2 and W1"""
-    W3: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
+    W3: float | None = Field(default=None, ge=0)
+    """Tooth width [m]"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("W3",)
     """Fields set by a custom setter (_set_<field>)"""

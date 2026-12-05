@@ -27,20 +27,20 @@ class InputCurrent(InputVoltage):
 
     Attributes
     ----------
-    Is : ImportMatrix or None, unit A, default None
-        Stator currents as a function of time (each column correspond to one phase) to import
-    Ir : ImportMatrix or None, unit A, default None
-        Rotor currents as a function of time (each column correspond to one phase) to import
-    Is_harm : ImportData or None, unit A, default None
-        Stator harmonic currents
+    Is : ImportMatrix or None, default None
+        Stator currents as a function of time (each column correspond to one phase) to import [A]
+    Ir : ImportMatrix or None, default None
+        Rotor currents as a function of time (each column correspond to one phase) to import [A]
+    Is_harm : ImportData or None, default None
+        Stator harmonic currents [A]
     """
 
-    Is: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Stator currents as a function of time (each column correspond to one phase) to import"""
-    Ir: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Rotor currents as a function of time (each column correspond to one phase) to import"""
-    Is_harm: ImportData | None = Field(default=None, json_schema_extra={"unit": "A"})
-    """Stator harmonic currents"""
+    Is: ImportMatrix | None = None
+    """Stator currents as a function of time (each column correspond to one phase) to import [A]"""
+    Ir: ImportMatrix | None = None
+    """Rotor currents as a function of time (each column correspond to one phase) to import [A]"""
+    Is_harm: ImportData | None = None
+    """Stator harmonic currents [A]"""
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the magnetic module (electrical output)

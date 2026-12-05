@@ -19,8 +19,8 @@ class OutForce(PyleecanModel):
     ----------
     axes_dict : {Data} or None, default None
         Dict containing axes data used for Force
-    AGSF : VectorField or None, unit N.m^2, default None
-        Air Gap Surface Force (mainly computed with Maxwell stress tensor)
+    AGSF : VectorField or None, default None
+        Air Gap Surface Force (mainly computed with Maxwell stress tensor) [N.m^2]
     logger_name : str, default "Pyleecan.Force"
         Name of the logger to use
     Rag : float or None, default None
@@ -31,8 +31,8 @@ class OutForce(PyleecanModel):
 
     axes_dict: dict[str, Data] | None = None
     """Dict containing axes data used for Force"""
-    AGSF: VectorField | None = Field(default=None, json_schema_extra={"unit": "N.m^2"})
-    """Air Gap Surface Force (mainly computed with Maxwell stress tensor)"""
+    AGSF: VectorField | None = None
+    """Air Gap Surface Force (mainly computed with Maxwell stress tensor) [N.m^2]"""
     logger_name: str = "Pyleecan.Force"
     """Name of the logger to use"""
     Rag: float | None = None

@@ -50,52 +50,52 @@ class HoleM50(HoleMag):
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot depth
-    W0 : float, unit m, default 0.003, minimum 0
-        Slot opening
-    H1 : float, unit m, default 0, minimum 0
-        Distance from the lamination Bore
-    W1 : float, unit m, default 0.013, minimum 0
-        Tooth width (at V bottom)
-    H2 : float, unit m, default 0.02, minimum 0
-        Additional depth for the magnet
-    W2 : float, unit m, default 0.01, minimum 0
-        Distance Magnet to bottom of the V
-    H3 : float, unit m, default 0.01, minimum 0
-        Magnet Height
-    W3 : float, unit m, default 0.01, minimum 0
-        Tooth width (at V top)
-    H4 : float, unit m, default 0, minimum 0
-        Slot top height
-    W4 : float, unit m, default 0.01, minimum 0
-        Magnet Width
+    H0 : float, default 0.003, minimum 0
+        Slot depth [m]
+    W0 : float, default 0.003, minimum 0
+        Slot opening [m]
+    H1 : float, default 0, minimum 0
+        Distance from the lamination Bore [m]
+    W1 : float, default 0.013, minimum 0
+        Tooth width (at V bottom) [m]
+    H2 : float, default 0.02, minimum 0
+        Additional depth for the magnet [m]
+    W2 : float, default 0.01, minimum 0
+        Distance Magnet to bottom of the V [m]
+    H3 : float, default 0.01, minimum 0
+        Magnet Height [m]
+    W3 : float, default 0.01, minimum 0
+        Tooth width (at V top) [m]
+    H4 : float, default 0, minimum 0
+        Slot top height [m]
+    W4 : float, default 0.01, minimum 0
+        Magnet Width [m]
     magnet_0 : Magnet or None, default Magnet()
         First Magnet
     magnet_1 : Magnet or None, default Magnet()
         Second Magnet
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot depth"""
-    W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot opening"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Distance from the lamination Bore"""
-    W1: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width (at V bottom)"""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Additional depth for the magnet"""
-    W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Distance Magnet to bottom of the V"""
-    H3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Height"""
-    W3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width (at V top)"""
-    H4: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot top height"""
-    W4: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Width"""
+    H0: float = Field(default=0.003, ge=0)
+    """Slot depth [m]"""
+    W0: float = Field(default=0.003, ge=0)
+    """Slot opening [m]"""
+    H1: float = Field(default=0, ge=0)
+    """Distance from the lamination Bore [m]"""
+    W1: float = Field(default=0.013, ge=0)
+    """Tooth width (at V bottom) [m]"""
+    H2: float = Field(default=0.02, ge=0)
+    """Additional depth for the magnet [m]"""
+    W2: float = Field(default=0.01, ge=0)
+    """Distance Magnet to bottom of the V [m]"""
+    H3: float = Field(default=0.01, ge=0)
+    """Magnet Height [m]"""
+    W3: float = Field(default=0.01, ge=0)
+    """Tooth width (at V top) [m]"""
+    H4: float = Field(default=0, ge=0)
+    """Slot top height [m]"""
+    W4: float = Field(default=0.01, ge=0)
+    """Magnet Width [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())

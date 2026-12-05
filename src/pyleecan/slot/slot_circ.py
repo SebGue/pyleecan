@@ -42,18 +42,18 @@ class SlotCirc(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.01, minimum 0
-        Slot isthmus width.
-    H0 : float, unit m, default 0.03, minimum 0
-        Slot height
+    W0 : float, default 0.01, minimum 0
+        Slot isthmus width [m]
+    H0 : float, default 0.03, minimum 0
+        Slot height [m]
     is_H0_bore : bool, default True
         True to define H0 from top of arc to bore radius, False top arc to middle of W0 segment
     """
 
-    W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H0: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height"""
+    W0: float = Field(default=0.01, ge=0)
+    """Slot isthmus width [m]"""
+    H0: float = Field(default=0.03, ge=0)
+    """Slot height [m]"""
     is_H0_bore: bool = True
     """True to define H0 from top of arc to bore radius, False top arc to middle of W0 segment"""
 

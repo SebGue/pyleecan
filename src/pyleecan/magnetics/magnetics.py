@@ -47,10 +47,10 @@ class Magnetics(PyleecanModel):
         True to compute only on one time periodicity (use periodicities defined in axes_dict[time])
     is_periodicity_a : bool, default False
         True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle])
-    angle_stator_shift : float, unit rad, default 0
-        Shift angle to appy to the stator in magnetic model
-    angle_rotor_shift : float, unit rad, default 0
-        Shift angle to appy to the rotor in magnetic model
+    angle_stator_shift : float, default 0
+        Shift angle to appy to the stator in magnetic model [rad]
+    angle_rotor_shift : float, default 0
+        Shift angle to appy to the rotor in magnetic model [rad]
     logger_name : str, default "Pyleecan.Magnetics"
         Name of the logger to use
     Slice_enforced : SliceModel or None, default None
@@ -61,8 +61,8 @@ class Magnetics(PyleecanModel):
         To enforce type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")
     is_current_harm : bool, default True
         False To compute only the airgap flux from fundamental current harmonics
-    T_mag : float, unit deg Celsius, default 20
-        Permanent magnet temperature to adapt magnet remanent flux density
+    T_mag : float, default 20
+        Permanent magnet temperature to adapt magnet remanent flux density [deg Celsius]
     is_periodicity_rotor : bool, default False
         True to consider rotor periodicity over time instead of stator
     is_get_meshsolution : bool, default False
@@ -93,10 +93,10 @@ class Magnetics(PyleecanModel):
     """True to compute only on one time periodicity (use periodicities defined in axes_dict[time])"""
     is_periodicity_a: bool = False
     """True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle])"""
-    angle_stator_shift: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """Shift angle to appy to the stator in magnetic model"""
-    angle_rotor_shift: float = Field(default=0, json_schema_extra={"unit": "rad"})
-    """Shift angle to appy to the rotor in magnetic model"""
+    angle_stator_shift: float = 0
+    """Shift angle to appy to the stator in magnetic model [rad]"""
+    angle_rotor_shift: float = 0
+    """Shift angle to appy to the rotor in magnetic model [rad]"""
     logger_name: str = "Pyleecan.Magnetics"
     """Name of the logger to use"""
     Slice_enforced: SliceModel | None = None
@@ -107,8 +107,8 @@ class Magnetics(PyleecanModel):
     """To enforce type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")"""
     is_current_harm: bool = True
     """False To compute only the airgap flux from fundamental current harmonics"""
-    T_mag: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
-    """Permanent magnet temperature to adapt magnet remanent flux density"""
+    T_mag: float = 20
+    """Permanent magnet temperature to adapt magnet remanent flux density [deg Celsius]"""
     is_periodicity_rotor: bool = False
     """True to consider rotor periodicity over time instead of stator"""
     is_get_meshsolution: bool = False

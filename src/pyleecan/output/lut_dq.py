@@ -26,32 +26,32 @@ class LUTdq(LUT):
 
     Attributes
     ----------
-    Phi_dqh_mean : ndarray or None, unit Wbrms, default None
-        RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh)
-    Phi_dqh_mag : DataND or None, unit Wbrms, default None
-        RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)
-    Id : ndarray or None, unit Arms, default None
-        d-axis RMS currents of the grid, increasing (Nd,)
-    Iq : ndarray or None, unit Arms, default None
-        q-axis RMS currents of the grid, increasing (Nq,)
-    phid : ndarray or None, unit Wbrms, default None
-        d-axis flux linkage, magnets included (Nd, Nq)
-    phiq : ndarray or None, unit Wbrms, default None
-        q-axis flux linkage (Nd, Nq)
-    phidm : float or None, unit Wbrms, default None
-        d-axis flux linkage of the magnets (open circuit)
-    Lds : ndarray or None, unit H, default None
-        d-axis secant inductance, (phid - phidm) / Id (Nd, Nq)
-    Lqs : ndarray or None, unit H, default None
-        q-axis secant inductance, phiq / Iq (Nd, Nq)
-    Ldi : ndarray or None, unit H, default None
-        d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq)
-    Lqi : ndarray or None, unit H, default None
-        q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq)
-    Tem_av : ndarray or None, unit N.m, default None
-        Average electromagnetic torque (Nd, Nq)
-    Tem_rip_pp : ndarray or None, unit N.m, default None
-        Peak to peak torque ripple (Nd, Nq)
+    Phi_dqh_mean : ndarray or None, default None
+        RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh) [Wbrms]
+    Phi_dqh_mag : DataND or None, default None
+        RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets) [Wbrms]
+    Id : ndarray or None, default None
+        d-axis RMS currents of the grid, increasing (Nd,) [Arms]
+    Iq : ndarray or None, default None
+        q-axis RMS currents of the grid, increasing (Nq,) [Arms]
+    phid : ndarray or None, default None
+        d-axis flux linkage, magnets included (Nd, Nq) [Wbrms]
+    phiq : ndarray or None, default None
+        q-axis flux linkage (Nd, Nq) [Wbrms]
+    phidm : float or None, default None
+        d-axis flux linkage of the magnets (open circuit) [Wbrms]
+    Lds : ndarray or None, default None
+        d-axis secant inductance, (phid - phidm) / Id (Nd, Nq) [H]
+    Lqs : ndarray or None, default None
+        q-axis secant inductance, phiq / Iq (Nd, Nq) [H]
+    Ldi : ndarray or None, default None
+        d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq) [H]
+    Lqi : ndarray or None, default None
+        q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq) [H]
+    Tem_av : ndarray or None, default None
+        Average electromagnetic torque (Nd, Nq) [N.m]
+    Tem_rip_pp : ndarray or None, default None
+        Peak to peak torque ripple (Nd, Nq) [N.m]
     """
 
     GRID_QUANTITIES: ClassVar[tuple[str, ...]] = (
@@ -66,36 +66,32 @@ class LUTdq(LUT):
     )
     """Quantities given on the grid (``interp``)"""
 
-    Phi_dqh_mean: NDArray | None = Field(
-        default=None, json_schema_extra={"unit": "Wbrms"}
-    )
-    """RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh)"""
-    Phi_dqh_mag: DataND | None = Field(
-        default=None, json_schema_extra={"unit": "Wbrms"}
-    )
-    """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)"""
-    Id: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """d-axis RMS currents of the grid, increasing (Nd,)"""
-    Iq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """q-axis RMS currents of the grid, increasing (Nq,)"""
-    phid: NDArray | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
-    """d-axis flux linkage, magnets included (Nd, Nq)"""
-    phiq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
-    """q-axis flux linkage (Nd, Nq)"""
-    phidm: float | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
-    """d-axis flux linkage of the magnets (open circuit)"""
-    Lds: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """d-axis secant inductance, (phid - phidm) / Id (Nd, Nq)"""
-    Lqs: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """q-axis secant inductance, phiq / Iq (Nd, Nq)"""
-    Ldi: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq)"""
-    Lqi: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq)"""
-    Tem_av: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Average electromagnetic torque (Nd, Nq)"""
-    Tem_rip_pp: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
-    """Peak to peak torque ripple (Nd, Nq)"""
+    Phi_dqh_mean: NDArray | None = None
+    """RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh) [Wbrms]"""
+    Phi_dqh_mag: DataND | None = None
+    """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets) [Wbrms]"""
+    Id: NDArray | None = None
+    """d-axis RMS currents of the grid, increasing (Nd,) [Arms]"""
+    Iq: NDArray | None = None
+    """q-axis RMS currents of the grid, increasing (Nq,) [Arms]"""
+    phid: NDArray | None = None
+    """d-axis flux linkage, magnets included (Nd, Nq) [Wbrms]"""
+    phiq: NDArray | None = None
+    """q-axis flux linkage (Nd, Nq) [Wbrms]"""
+    phidm: float | None = None
+    """d-axis flux linkage of the magnets (open circuit) [Wbrms]"""
+    Lds: NDArray | None = None
+    """d-axis secant inductance, (phid - phidm) / Id (Nd, Nq) [H]"""
+    Lqs: NDArray | None = None
+    """q-axis secant inductance, phiq / Iq (Nd, Nq) [H]"""
+    Ldi: NDArray | None = None
+    """d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq) [H]"""
+    Lqi: NDArray | None = None
+    """q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq) [H]"""
+    Tem_av: NDArray | None = None
+    """Average electromagnetic torque (Nd, Nq) [N.m]"""
+    Tem_rip_pp: NDArray | None = None
+    """Peak to peak torque ripple (Nd, Nq) [N.m]"""
 
     def _get_OP_values(self, name: str) -> np.ndarray | None:
         """Values of a quantity of the magnetic outputs for each operating point: its data keeper, or the outputs

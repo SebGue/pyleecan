@@ -182,11 +182,12 @@ class SlotMine(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.01, minimum 0
-        Slot opening
+    W0 : float, default 0.01, minimum 0
+        Slot opening [m]
     """
 
-    W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    W0: float = Field(default=0.01, ge=0)
+    """Slot opening [m]"""
 
     _package: ClassVar[str] = "Slot"
 
@@ -201,8 +202,8 @@ first: the class is then known by its name.
 | property name, type | annotation (`float`, `int`, `str`, `Slot`, `list[Hole]`) |
 | default value | `Field(default=...)`, a mutable one `Field(default_factory=list)` |
 | min, max | `Field(ge=..., le=...)` |
-| unit | `Field(json_schema_extra={"unit": "m"})` |
-| description | `Attributes` section of the class docstring: `W0 : float, unit m, default 0.01, minimum 0`, the description on the line below (shown by the GUI, read without the source); also a docstring below the field (shown by the editors when hovering it) |
+| unit | at the end of the description, in brackets: `Slot opening [m]` (read by the GUI) |
+| description | docstring below the field (shown by the editors when hovering it), copied in the `Attributes` section of the class docstring: `W0 : float, default 0.01, minimum 0`, the description on the line below (read at run time, also without the source) |
 | mother class | base class |
 | methods | methods in the class (first parameter `self`, containers as arguments) |
 | constants | `NAME: ClassVar = value` |

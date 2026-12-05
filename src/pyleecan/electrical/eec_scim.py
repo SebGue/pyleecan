@@ -26,68 +26,68 @@ class EEC_SCIM(EEC):
 
     Attributes
     ----------
-    Rfe : float or None, unit Ohm, default None
-        Iron loss resistance
-    L1 : float or None, unit H, default None
-        Stator phase inductance
-    R2 : float or None, unit Ohm, default None
-        Rotor phase resistance
-    L2 : float or None, unit H, default None
-        Rotor phase inductance
+    Rfe : float or None, default None
+        Iron loss resistance [Ohm]
+    L1 : float or None, default None
+        Stator phase inductance [H]
+    R2 : float or None, default None
+        Rotor phase resistance [Ohm]
+    L2 : float or None, default None
+        Rotor phase inductance [H]
     K21Z : float or None, default None
         transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance
     K21I : float or None, default None
         transformation ratio from secondary (2, rotor) to primary (1, stator) for current
-    Im_table : ndarray or None, unit Arms, default None
-        Array of magnetizing current
-    Lm_table : ndarray or None, unit H, default None
-        Array of magnetizing inductance function of Im_table
-    I1 : complex or None, unit Arms, default None
-        Stator phase current (after solve)
-    I2 : complex or None, unit Arms, default None
-        Rotor phase current (after solve)
-    U1 : complex or None, unit Vrms, default None
-        Stator phase voltage (after solve)
-    U2 : complex or None, unit Vrms, default None
-        Rotor phase voltage (after solve)
-    If : complex or None, unit Arms, default None
-        Iron loss current (after solve)
-    Lm : float or None, unit H, default None
-        Magnetizing inductance (after solve)
-    Im : complex or None, unit Arms, default None
-        Magnetizing current (after solve)
+    Im_table : ndarray or None, default None
+        Array of magnetizing current [Arms]
+    Lm_table : ndarray or None, default None
+        Array of magnetizing inductance function of Im_table [H]
+    I1 : complex or None, default None
+        Stator phase current (after solve) [Arms]
+    I2 : complex or None, default None
+        Rotor phase current (after solve) [Arms]
+    U1 : complex or None, default None
+        Stator phase voltage (after solve) [Vrms]
+    U2 : complex or None, default None
+        Rotor phase voltage (after solve) [Vrms]
+    If : complex or None, default None
+        Iron loss current (after solve) [Arms]
+    Lm : float or None, default None
+        Magnetizing inductance (after solve) [H]
+    Im : complex or None, default None
+        Magnetizing current (after solve) [Arms]
     """
 
-    Rfe: float | None = Field(default=None, json_schema_extra={"unit": "Ohm"})
-    """Iron loss resistance"""
-    L1: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator phase inductance"""
-    R2: float | None = Field(default=None, json_schema_extra={"unit": "Ohm"})
-    """Rotor phase resistance"""
-    L2: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Rotor phase inductance"""
+    Rfe: float | None = None
+    """Iron loss resistance [Ohm]"""
+    L1: float | None = None
+    """Stator phase inductance [H]"""
+    R2: float | None = None
+    """Rotor phase resistance [Ohm]"""
+    L2: float | None = None
+    """Rotor phase inductance [H]"""
     K21Z: float | None = None
     """transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance"""
     K21I: float | None = None
     """transformation ratio from secondary (2, rotor) to primary (1, stator) for current"""
-    Im_table: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Array of magnetizing current"""
-    Lm_table: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Array of magnetizing inductance function of Im_table"""
-    I1: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Stator phase current (after solve)"""
-    I2: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Rotor phase current (after solve)"""
-    U1: Complex | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """Stator phase voltage (after solve)"""
-    U2: Complex | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
-    """Rotor phase voltage (after solve)"""
-    If: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Iron loss current (after solve)"""
-    Lm: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Magnetizing inductance (after solve)"""
-    Im: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Magnetizing current (after solve)"""
+    Im_table: NDArray | None = None
+    """Array of magnetizing current [Arms]"""
+    Lm_table: NDArray | None = None
+    """Array of magnetizing inductance function of Im_table [H]"""
+    I1: Complex | None = None
+    """Stator phase current (after solve) [Arms]"""
+    I2: Complex | None = None
+    """Rotor phase current (after solve) [Arms]"""
+    U1: Complex | None = None
+    """Stator phase voltage (after solve) [Vrms]"""
+    U2: Complex | None = None
+    """Rotor phase voltage (after solve) [Vrms]"""
+    If: Complex | None = None
+    """Iron loss current (after solve) [Arms]"""
+    Lm: float | None = None
+    """Magnetizing inductance (after solve) [H]"""
+    Im: Complex | None = None
+    """Magnetizing current (after solve) [Arms]"""
 
     def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
         """Calculate magnetizing flux (not used)

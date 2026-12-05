@@ -13,20 +13,20 @@ class MatElectrical(PyleecanModel):
 
     Attributes
     ----------
-    rho : float or None, unit ohm.m, default 0, minimum 0
-        Resistivity at 20 deg C
+    rho : float or None, default 0, minimum 0
+        Resistivity at 20 deg C [ohm.m]
     epsr : float or None, default 1, minimum 0
         Relative dielectric constant
-    alpha : float or None, unit 1/K, default 0, minimum 0
-        Thermal resistivity coefficient
+    alpha : float or None, default 0, minimum 0
+        Thermal resistivity coefficient [1/K]
     """
 
-    rho: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "ohm.m"})
-    """Resistivity at 20 deg C"""
+    rho: float | None = Field(default=0, ge=0)
+    """Resistivity at 20 deg C [ohm.m]"""
     epsr: float | None = Field(default=1, ge=0)
     """Relative dielectric constant"""
-    alpha: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "1/K"})
-    """Thermal resistivity coefficient"""
+    alpha: float | None = Field(default=0, ge=0)
+    """Thermal resistivity coefficient [1/K]"""
 
     def get_conductivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get conductivity for given temperature T_op

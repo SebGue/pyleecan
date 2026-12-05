@@ -48,28 +48,28 @@ class SlotW28(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.0122, minimum 0
-        Slot isthmus width.
-    H0 : float, unit m, default 0.001, minimum 0
-        Slot isthmus height.
-    R1 : float, unit m, default 0.003, minimum 0
-        Slot edge radius
-    W3 : float, unit m, default 0.005, minimum 0
-        Tooth width
-    H3 : float, unit m, default 0.003, minimum 0
-        Tooth height
+    W0 : float, default 0.0122, minimum 0
+        Slot isthmus width [m]
+    H0 : float, default 0.001, minimum 0
+        Slot isthmus height [m]
+    R1 : float, default 0.003, minimum 0
+        Slot edge radius [m]
+    W3 : float, default 0.005, minimum 0
+        Tooth width [m]
+    H3 : float, default 0.003, minimum 0
+        Tooth height [m]
     """
 
-    W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus width."""
-    H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    R1: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot edge radius"""
-    W3: float = Field(default=0.005, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth width"""
-    H3: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Tooth height"""
+    W0: float = Field(default=0.0122, ge=0)
+    """Slot isthmus width [m]"""
+    H0: float = Field(default=0.001, ge=0)
+    """Slot isthmus height [m]"""
+    R1: float = Field(default=0.003, ge=0)
+    """Slot edge radius [m]"""
+    W3: float = Field(default=0.005, ge=0)
+    """Tooth width [m]"""
+    H3: float = Field(default=0.003, ge=0)
+    """Tooth height [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

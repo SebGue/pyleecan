@@ -36,14 +36,14 @@ class Skew(PyleecanModel):
         True to define skew as steps
     function : function or None, default None
         Function which describes skew pattern
-    angle_list : list or None, unit rad, default None
-        List of skew angles
-    z_list : list or None, unit m, default None
-        List of z axis positions for which skew angles are given
+    angle_list : list or None, default None
+        List of skew angles [rad]
+    z_list : list or None, default None
+        List of z axis positions for which skew angles are given [m]
     Nstep : int or None, default None, minimum 2
         Number of steps if step skew
-    angle_overall : float or None, unit rad, default None, minimum 0
-        Overall skewing angle
+    angle_overall : float or None, default None, minimum 0
+        Overall skewing angle [rad]
     """
 
     type_skew: str | None = None
@@ -54,18 +54,14 @@ class Skew(PyleecanModel):
     """True to define skew as steps"""
     function: Callable[..., Any] | None = None
     """Function which describes skew pattern"""
-    angle_list: list[Any] | None = Field(
-        default=None, json_schema_extra={"unit": "rad"}
-    )
-    """List of skew angles"""
-    z_list: list[Any] | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """List of z axis positions for which skew angles are given"""
+    angle_list: list[Any] | None = None
+    """List of skew angles [rad]"""
+    z_list: list[Any] | None = None
+    """List of z axis positions for which skew angles are given [m]"""
     Nstep: int | None = Field(default=None, ge=2)
     """Number of steps if step skew"""
-    angle_overall: float | None = Field(
-        default=None, ge=0, json_schema_extra={"unit": "rad"}
-    )
-    """Overall skewing angle"""
+    angle_overall: float | None = Field(default=None, ge=0)
+    """Overall skewing angle [rad]"""
 
     def comp_angle(self, *, lam: Lamination, machine: Machine) -> tuple[list, list]:
         """Compute skew angles and positions, stored in angle_list and z_list

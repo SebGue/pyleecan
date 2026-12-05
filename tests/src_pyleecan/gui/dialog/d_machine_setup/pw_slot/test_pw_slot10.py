@@ -211,9 +211,9 @@ class TestPWSlot10(object):
         edit.editingFinished.emit()
 
     def test_help(self):
-        """Unit, help text and limits come from the class"""
-        assert self.widget.in_W0.toolTip() == "Slot isthmus width.\nW0 >= 0"
-        assert self.widget.lf_W0.toolTip() == "Slot isthmus width.\nW0 >= 0"
+        """Unit, help text and limits come from the class (the unit apart, not in the help)"""
+        assert self.widget.in_W0.toolTip() == "Slot isthmus width\nW0 >= 0"
+        assert self.widget.lf_W0.toolTip() == "Slot isthmus width\nW0 >= 0"
         assert self.widget.unit_W0.text() == "[m]"
 
     def test_not_edited(self):

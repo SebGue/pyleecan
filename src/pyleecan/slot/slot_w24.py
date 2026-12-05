@@ -45,16 +45,16 @@ class SlotW24(Slot):
 
     Attributes
     ----------
-    W3 : float, unit m, default 0.003, minimum 0
-        Teeth width
-    H2 : float, unit m, default 0.003, minimum 0
-        Slot height
+    W3 : float, default 0.003, minimum 0
+        Teeth width [m]
+    H2 : float, default 0.003, minimum 0
+        Slot height [m]
     """
 
-    W3: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Teeth width"""
-    H2: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot height"""
+    W3: float = Field(default=0.003, ge=0)
+    """Teeth width [m]"""
+    H2: float = Field(default=0.003, ge=0)
+    """Slot height [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

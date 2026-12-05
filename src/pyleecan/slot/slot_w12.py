@@ -47,24 +47,24 @@ class SlotW12(Slot):
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot isthmus height.
-    H1 : float, unit m, default 0, minimum 0
-        Slot middle height
-    R1 : float, unit m, default 0.001, minimum 0
-        Wedges radius
-    R2 : float, unit m, default 0.001, minimum 0
-        Slot bottom radius
+    H0 : float, default 0.003, minimum 0
+        Slot isthmus height [m]
+    H1 : float, default 0, minimum 0
+        Slot middle height [m]
+    R1 : float, default 0.001, minimum 0
+        Wedges radius [m]
+    R2 : float, default 0.001, minimum 0
+        Slot bottom radius [m]
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot middle height"""
-    R1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Wedges radius"""
-    R2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Slot bottom radius"""
+    H0: float = Field(default=0.003, ge=0)
+    """Slot isthmus height [m]"""
+    H1: float = Field(default=0, ge=0)
+    """Slot middle height [m]"""
+    R1: float = Field(default=0.001, ge=0)
+    """Wedges radius [m]"""
+    R2: float = Field(default=0.001, ge=0)
+    """Slot bottom radius [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

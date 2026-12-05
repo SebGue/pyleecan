@@ -41,27 +41,27 @@ class SlotM11(Slot):
 
     Attributes
     ----------
-    W0 : float, unit rad, default 0, minimum 0
-        Slot isthmus angular width.
-    H0 : float, unit m, default 0, minimum 0
-        Slot isthmus height.
-    W1 : float, unit rad, default 0, minimum 0
-        Magnet angular width
-    H1 : float, unit m, default 0, minimum 0
-        Magnet Height
+    W0 : float, default 0, minimum 0
+        Slot isthmus angular width [rad]
+    H0 : float, default 0, minimum 0
+        Slot isthmus height [m]
+    W1 : float, default 0, minimum 0
+        Magnet angular width [rad]
+    H1 : float, default 0, minimum 0
+        Magnet Height [m]
     """
 
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR", default="y")
     """Color of the keys in the plots"""
 
-    W0: float = Field(default=0, ge=0, json_schema_extra={"unit": "rad"})
-    """Slot isthmus angular width."""
-    H0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Slot isthmus height."""
-    W1: float = Field(default=0, ge=0, json_schema_extra={"unit": "rad"})
-    """Magnet angular width"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet Height"""
+    W0: float = Field(default=0, ge=0)
+    """Slot isthmus angular width [rad]"""
+    H0: float = Field(default=0, ge=0)
+    """Slot isthmus height [m]"""
+    W1: float = Field(default=0, ge=0)
+    """Magnet angular width [rad]"""
+    H1: float = Field(default=0, ge=0)
+    """Magnet Height [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

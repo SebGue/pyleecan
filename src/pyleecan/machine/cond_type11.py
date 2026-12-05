@@ -34,39 +34,39 @@ class CondType11(Conductor):
 
     Attributes
     ----------
-    Hwire : float, unit m, default 0.01, minimum 0
-        cf schematics, single strand height without insulation
-    Wwire : float, unit m, default 0.01, minimum 0
-        cf schematics, single strand width without insulation
+    Hwire : float, default 0.01, minimum 0
+        cf schematics, single strand height without insulation [m]
+    Wwire : float, default 0.01, minimum 0
+        cf schematics, single strand width without insulation [m]
     Nwppc_rad : int, default 1, minimum 1
         number of form wound strands in parallel per conductor along radial (vertical) direction
     Nwppc_tan : int, default 1, minimum 1
         number of form wound strands in parallel per conductor along tangential (horizontal) direction
-    Wins_wire : float, unit m, default 0, minimum 0
-        (advanced) cf schematics, winding strand insulation thickness
-    Wins_coil : float or None, unit m, default 0, minimum 0
-        (advanced) cf schematics, winding coil insulation thickness
+    Wins_wire : float, default 0, minimum 0
+        (advanced) cf schematics, winding strand insulation thickness [m]
+    Wins_coil : float or None, default 0, minimum 0
+        (advanced) cf schematics, winding coil insulation thickness [m]
     type_winding_shape : int, default 0, minimum 0, maximum 1
         type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings
-    alpha_ew : float, unit deg, default 58, minimum 0, maximum 180
+    alpha_ew : float, default 58, minimum 0, maximum 180
         angle of winding overhang hairpin coils [deg]
     """
 
-    Hwire: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """cf schematics, single strand height without insulation"""
-    Wwire: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
-    """cf schematics, single strand width without insulation"""
+    Hwire: float = Field(default=0.01, ge=0)
+    """cf schematics, single strand height without insulation [m]"""
+    Wwire: float = Field(default=0.01, ge=0)
+    """cf schematics, single strand width without insulation [m]"""
     Nwppc_rad: int = Field(default=1, ge=1)
     """number of form wound strands in parallel per conductor along radial (vertical) direction"""
     Nwppc_tan: int = Field(default=1, ge=1)
     """number of form wound strands in parallel per conductor along tangential (horizontal) direction"""
-    Wins_wire: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding strand insulation thickness"""
-    Wins_coil: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """(advanced) cf schematics, winding coil insulation thickness"""
+    Wins_wire: float = Field(default=0, ge=0)
+    """(advanced) cf schematics, winding strand insulation thickness [m]"""
+    Wins_coil: float | None = Field(default=0, ge=0)
+    """(advanced) cf schematics, winding coil insulation thickness [m]"""
     type_winding_shape: int = Field(default=0, ge=0, le=1)
     """type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings"""
-    alpha_ew: float = Field(default=58, ge=0, le=180, json_schema_extra={"unit": "deg"})
+    alpha_ew: float = Field(default=58, ge=0, le=180)
     """angle of winding overhang hairpin coils [deg]"""
 
     def comp_height(self) -> float:

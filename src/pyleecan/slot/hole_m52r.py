@@ -48,36 +48,36 @@ class HoleM52R(HoleMag):
 
     Attributes
     ----------
-    H0 : float, unit m, default 0.003, minimum 0
-        Slot depth
-    W0 : float, unit m, default 0.003, minimum 0
-        Magnet width
-    H1 : float, unit m, default 0, minimum 0
-        Magnet height
-    W1 : float, unit m, default 0.001, minimum 0
-        Void width
-    H2 : float, unit m, default 0.02, minimum 0
-        Additional depth for the magnet
+    H0 : float, default 0.003, minimum 0
+        Slot depth [m]
+    W0 : float, default 0.003, minimum 0
+        Magnet width [m]
+    H1 : float, default 0, minimum 0
+        Magnet height [m]
+    W1 : float, default 0.001, minimum 0
+        Void width [m]
+    H2 : float, default 0.02, minimum 0
+        Additional depth for the magnet [m]
     magnet_0 : Magnet or None, default Magnet()
         Magnet of the hole
-    R0 : float, unit m, default 0, minimum 0
-        Void corner radius
+    R0 : float, default 0, minimum 0
+        Void corner radius [m]
     """
 
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Slot depth"""
-    W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet width"""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Magnet height"""
-    W1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    """Void width"""
-    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Additional depth for the magnet"""
+    H0: float = Field(default=0.003, ge=0)
+    """Slot depth [m]"""
+    W0: float = Field(default=0.003, ge=0)
+    """Magnet width [m]"""
+    H1: float = Field(default=0, ge=0)
+    """Magnet height [m]"""
+    W1: float = Field(default=0.001, ge=0)
+    """Void width [m]"""
+    H2: float = Field(default=0.02, ge=0)
+    """Additional depth for the magnet [m]"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """Magnet of the hole"""
-    R0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
-    """Void corner radius"""
+    R0: float = Field(default=0, ge=0)
+    """Void corner radius [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

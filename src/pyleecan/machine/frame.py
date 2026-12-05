@@ -31,12 +31,12 @@ class Frame(PyleecanModel):
 
     Attributes
     ----------
-    Lfra : float or None, unit m, default 0.35, minimum 0
+    Lfra : float or None, default 0.35, minimum 0
         frame length [m]
-    Rint : float, unit m, default 0.2, minimum 0
-        frame internal radius
-    Rext : float, unit m, default 0.2, minimum 0
-        Frame external radius
+    Rint : float, default 0.2, minimum 0
+        frame internal radius [m]
+    Rext : float, default 0.2, minimum 0
+        Frame external radius [m]
     mat_type : Material, default Material()
         Frame material
     """
@@ -44,12 +44,12 @@ class Frame(PyleecanModel):
     FRAME_COLOR: ClassVar = PlotValue("COLOR_DICT", "FRAME_COLOR")
     """Color of the frame in the plots"""
 
-    Lfra: float | None = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
+    Lfra: float | None = Field(default=0.35, ge=0)
     """frame length [m]"""
-    Rint: float = Field(default=0.2, ge=0, json_schema_extra={"unit": "m"})
-    """frame internal radius"""
-    Rext: float = Field(default=0.2, ge=0, json_schema_extra={"unit": "m"})
-    """Frame external radius"""
+    Rint: float = Field(default=0.2, ge=0)
+    """frame internal radius [m]"""
+    Rext: float = Field(default=0.2, ge=0)
+    """Frame external radius [m]"""
     mat_type: Material = Field(default_factory=lambda: Material())
     """Frame material"""
 

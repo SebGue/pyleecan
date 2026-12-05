@@ -42,20 +42,20 @@ class VentilationPolar(Hole):
 
     Attributes
     ----------
-    D0 : float, unit m, default 1, minimum 0
-        Height of the hole
-    H0 : float, unit m, default 1, minimum 0
-        Radius of the bottom of Hole
-    W1 : float, unit rad, default 1, minimum 0, maximum 6.29
-        Hole angular width
+    D0 : float, default 1, minimum 0
+        Height of the hole [m]
+    H0 : float, default 1, minimum 0
+        Radius of the bottom of Hole [m]
+    W1 : float, default 1, minimum 0, maximum 6.29
+        Hole angular width [rad]
     """
 
-    D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Height of the hole"""
-    H0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
-    """Radius of the bottom of Hole"""
-    W1: float = Field(default=1, ge=0, le=6.29, json_schema_extra={"unit": "rad"})
-    """Hole angular width"""
+    D0: float = Field(default=1, ge=0)
+    """Height of the hole [m]"""
+    H0: float = Field(default=1, ge=0)
+    """Radius of the bottom of Hole [m]"""
+    W1: float = Field(default=1, ge=0, le=6.29)
+    """Hole angular width [rad]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.

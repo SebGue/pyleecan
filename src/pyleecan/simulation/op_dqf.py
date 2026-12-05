@@ -12,12 +12,12 @@ class OPdqf(OPdq):
 
     Attributes
     ----------
-    If_ref : float or None, unit Arms, default None
-        DC rotor current
+    If_ref : float or None, default None
+        DC rotor current [Arms]
     """
 
-    If_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """DC rotor current"""
+    If_ref: float | None = None
+    """DC rotor current [Arms]"""
 
     def _get_load(self) -> dict[str, float | None]:
         """Currents of the operating point (rotor current included), or its voltages when they are not given"""

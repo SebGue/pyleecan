@@ -18,15 +18,15 @@ class EndWinding(PyleecanModel):
 
     Attributes
     ----------
-    Lew_enforced : float, unit H, default 0, minimum 0
-        Enforced end-winding lekage inductance (None in a file: 0)
+    Lew_enforced : float, default 0, minimum 0
+        Enforced end-winding lekage inductance (None in a file: 0) [H]
     """
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("Lew_enforced",)
     """Fields whose None in a file means their default value"""
 
-    Lew_enforced: float = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
-    """Enforced end-winding lekage inductance (None in a file: 0)"""
+    Lew_enforced: float = Field(default=0, ge=0)
+    """Enforced end-winding lekage inductance (None in a file: 0) [H]"""
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Return the enforced end winding inductance

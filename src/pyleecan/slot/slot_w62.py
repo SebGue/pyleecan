@@ -52,40 +52,40 @@ class SlotW62(Slot):
 
     Attributes
     ----------
-    W0 : float, unit m, default 0.314, minimum 0
-        Pole bottom width
-    W1 : float, unit m, default 0.02, minimum 0
-        Pole top width
-    H0 : float, unit m, default 0.003, minimum 0
-        Pole bottom height
-    H1 : float, unit m, default 0.05, minimum 0
-        Pole top height
-    W2 : float, unit m, default 0.0, minimum 0
-        Width Ploe
-    H2 : float, unit m, default 0.0, minimum 0
-        Heigh Ploe
-    W3 : float, unit m, default 0.0, minimum 0
-        Distance Ploe-coil
-    H3 : float, unit m, default 0.0, minimum 0
-        Top Distance Ploe-coil
+    W0 : float, default 0.314, minimum 0
+        Pole bottom width [m]
+    W1 : float, default 0.02, minimum 0
+        Pole top width [m]
+    H0 : float, default 0.003, minimum 0
+        Pole bottom height [m]
+    H1 : float, default 0.05, minimum 0
+        Pole top height [m]
+    W2 : float, default 0.0, minimum 0
+        Width Ploe [m]
+    H2 : float, default 0.0, minimum 0
+        Heigh Ploe [m]
+    W3 : float, default 0.0, minimum 0
+        Distance Ploe-coil [m]
+    H3 : float, default 0.0, minimum 0
+        Top Distance Ploe-coil [m]
     """
 
-    W0: float = Field(default=0.314, ge=0, json_schema_extra={"unit": "m"})
-    """Pole bottom width"""
-    W1: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
-    """Pole top width"""
-    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
-    """Pole bottom height"""
-    H1: float = Field(default=0.05, ge=0, json_schema_extra={"unit": "m"})
-    """Pole top height"""
-    W2: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
-    """Width Ploe"""
-    H2: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
-    """Heigh Ploe"""
-    W3: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
-    """Distance Ploe-coil"""
-    H3: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
-    """Top Distance Ploe-coil"""
+    W0: float = Field(default=0.314, ge=0)
+    """Pole bottom width [m]"""
+    W1: float = Field(default=0.02, ge=0)
+    """Pole top width [m]"""
+    H0: float = Field(default=0.003, ge=0)
+    """Pole bottom height [m]"""
+    H1: float = Field(default=0.05, ge=0)
+    """Pole top height [m]"""
+    W2: float = Field(default=0.0, ge=0)
+    """Width Ploe [m]"""
+    H2: float = Field(default=0.0, ge=0)
+    """Heigh Ploe [m]"""
+    W3: float = Field(default=0.0, ge=0)
+    """Distance Ploe-coil [m]"""
+    H3: float = Field(default=0.0, ge=0)
+    """Top Distance Ploe-coil [m]"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

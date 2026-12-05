@@ -31,14 +31,14 @@ class SliceModel(PyleecanModel):
         Type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")
     Nslices : int, default 5
         Number of slices
-    z_list : list or None, unit m, default None
-        List of slice positions
-    angle_rotor : ndarray or None, unit rad, default None
-        Array of rotor skew angles in case of skew
-    angle_stator : ndarray or None, unit rad, default None
-        Array of stator skew angles in case of skew
-    L : float or None, unit m, default None
-        Machine length (mean of rotor/stator lengths)
+    z_list : list or None, default None
+        List of slice positions [m]
+    angle_rotor : ndarray or None, default None
+        Array of rotor skew angles in case of skew [rad]
+    angle_stator : ndarray or None, default None
+        Array of stator skew angles in case of skew [rad]
+    L : float or None, default None
+        Machine length (mean of rotor/stator lengths) [m]
     is_step : bool or None, default None
         True to define slices as steps
     is_skew : bool or None, default None
@@ -49,16 +49,14 @@ class SliceModel(PyleecanModel):
     """Type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")"""
     Nslices: int = 5
     """Number of slices"""
-    z_list: list[Any] | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """List of slice positions"""
-    angle_rotor: NDArray | None = Field(default=None, json_schema_extra={"unit": "rad"})
-    """Array of rotor skew angles in case of skew"""
-    angle_stator: NDArray | None = Field(
-        default=None, json_schema_extra={"unit": "rad"}
-    )
-    """Array of stator skew angles in case of skew"""
-    L: float | None = Field(default=None, json_schema_extra={"unit": "m"})
-    """Machine length (mean of rotor/stator lengths)"""
+    z_list: list[Any] | None = None
+    """List of slice positions [m]"""
+    angle_rotor: NDArray | None = None
+    """Array of rotor skew angles in case of skew [rad]"""
+    angle_stator: NDArray | None = None
+    """Array of stator skew angles in case of skew [rad]"""
+    L: float | None = None
+    """Machine length (mean of rotor/stator lengths) [m]"""
     is_step: bool | None = None
     """True to define slices as steps"""
     is_skew: bool | None = None
