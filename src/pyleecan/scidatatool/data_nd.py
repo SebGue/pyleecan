@@ -2665,8 +2665,10 @@ class DataND(Data):
                     ].tolist()
                     if len(overall_axes) != 0:
                         annot.insert(0, "Overall")
-                except Exception:
-                    pass
+                except Exception:  # noqa: BLE001 (annotations without the overall values)
+                    get_logger(self).debug(
+                        "Annotations without the overall values", exc_info=True
+                    )
 
             if is_export:
                 return Xdatas, Ydatas, title, xlabel, ylabel, legends
@@ -4263,7 +4265,7 @@ class DataND(Data):
         if type(value) is list:
             try:
                 value = np.array(value)
-            except Exception:
+            except ValueError:  # Ragged list: kept as it is
                 pass
         check_var("values", value, "ndarray")
 

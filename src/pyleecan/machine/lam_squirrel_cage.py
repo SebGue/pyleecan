@@ -31,6 +31,7 @@ from pyleecan.scidatatool.plot.figure import (
     show_fig,
 )
 from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -386,8 +387,8 @@ class LamSquirrelCage(LamSlotWind):
                         color=self.SCR_COLOR,
                     )
                 )  # Full ring
-            except Exception:
-                pass
+            except Exception:  # noqa: BLE001 (the plot without the ring)
+                get_logger(self).debug("The plot without the ring", exc_info=True)
 
         # Display the result
         ax.set_xlabel("(m)")

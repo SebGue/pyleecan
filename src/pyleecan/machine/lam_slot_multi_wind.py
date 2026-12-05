@@ -18,6 +18,7 @@ from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -95,7 +96,10 @@ class LamSlotMultiWind(LamSlotMulti):
             else:
                 try:
                     Nrad, Ntan = self.winding.get_dim_wind(lam=self)
-                except Exception:
+                except Exception:  # noqa: BLE001 (conductors not drawn in their layers)
+                    get_logger(self).debug(
+                        "Conductors not drawn in their layers", exc_info=True
+                    )
                     Nrad, Ntan = 1, 1
 
                 for ii in range(int(len(angle) / sym)):  # for each slot
@@ -407,7 +411,10 @@ class LamSlotMultiWind(LamSlotMulti):
                 try:
                     wind_mat = self.winding.get_connection_mat(self.get_Zs(), lam=self)
                     qs = self.winding.qs
-                except Exception:
+                except Exception:  # noqa: BLE001 (summary without the winding matrix)
+                    get_logger(self).debug(
+                        "Summary without the winding matrix", exc_info=True
+                    )
                     wind_mat = None
                     qs = 1
         else:

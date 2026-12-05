@@ -198,7 +198,7 @@ def load_matlib_folder(matlib_path: str) -> list:
                     # Keep only the materials
                     if isinstance(mat, Material):
                         material_list.append(mat)
-                except Exception as error:
+                except Exception as error:  # noqa: BLE001 (a material file which does not load is skipped, logged)
                     get_logger().warning(
                         f"When loading matlib, unable to load file {file_path}: {error}"
                     )

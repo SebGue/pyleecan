@@ -48,6 +48,7 @@ from pyleecan.scidatatool.plot.figure import (
     remove_legend,
     show_fig,
 )
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -337,7 +338,10 @@ class Machine(PyleecanModel):
         # Stator winding resistance
         try:
             Rwind = self.stator.comp_resistance_wind()
-        except Exception:
+        except Exception:  # noqa: BLE001 (summary without the winding resistance)
+            get_logger(self).debug(
+                "Summary without the winding resistance", exc_info=True
+            )
             Rwind = None
         desc_dict.append(
             dict(
@@ -357,7 +361,8 @@ class Machine(PyleecanModel):
         try:
             M_dict = self.comp_masses()
             Mmach = M_dict["All"]
-        except Exception:
+        except Exception:  # noqa: BLE001 (summary without the masses)
+            get_logger(self).debug("Summary without the masses", exc_info=True)
             M_dict = None
             Mmach = None
         desc_dict.append(

@@ -453,7 +453,7 @@ def main():
         try:
             times[name] = function(args.runs)
             print(f"{name:25} {show(times[name])}", flush=True)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001 (a case which fails is recorded, the others run)
             times[name] = None
             print(f"{name:25} {type(error).__name__}: {str(error)[-300:]}", flush=True)
     if args.json:

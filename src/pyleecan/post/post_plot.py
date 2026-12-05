@@ -101,7 +101,7 @@ class PostPlot(PostMethod):
                 **self.param_dict,
             )
 
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 (a post-processing of the user may raise anything, logged)
             get_logger(output).error(
                 "Error while running Post-processing: " + self.name + "\n" + str(e)
             )

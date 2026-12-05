@@ -56,7 +56,7 @@ def other_to_P(
 
             skew_list.append(skew_value)
 
-        except Exception:
+        except KeyError:  # No angle for this slice
             pass
 
     # add skew in obj machine

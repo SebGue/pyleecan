@@ -46,6 +46,7 @@ from pyleecan.output.out_geo_lam import OutGeoLam
 from pyleecan.scidatatool.plot.figure import add_patch, init_fig, show_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.slot.hole import Hole
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -1153,8 +1154,8 @@ class Lamination(PyleecanModel):
                 try:
                     lam_list = machine.get_lam_list(is_int_to_ext=True, key=label)
                     label += "-" + str(lam_list.index(self))
-                except Exception:
-                    pass
+                except Exception:  # noqa: BLE001 (the label without index)
+                    get_logger(self).debug("The label without index", exc_info=True)
             # else:
             #     raise ParentMissingError("Error: The slot is not inside a Lamination")
 

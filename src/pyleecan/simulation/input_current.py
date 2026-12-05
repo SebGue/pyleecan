@@ -158,7 +158,7 @@ class InputCurrent(InputVoltage):
                             + " to comply with input current"
                         )
                         outelec.phase_dir = phase_dir
-                except Exception:
+                except Exception:  # noqa: BLE001 (phase_dir not computed, logged)
                     # Cannot calculate phase_dir
                     get_logger(self).warning(
                         "phase_dir cannot be calculated, please make sure that input.phase_dir="

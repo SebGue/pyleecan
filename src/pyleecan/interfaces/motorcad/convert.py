@@ -280,7 +280,7 @@ class Convert(PyleecanModel):
                 self.machine = rule.convert_to_P(
                     self.other_dict, self.machine, self.other_unit_dict
                 )
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 (a rule which fails is skipped, logged)
                 get_logger(self).info(
                     f"Error while running rule {rule.get_name()}:\n{e}"
                 )

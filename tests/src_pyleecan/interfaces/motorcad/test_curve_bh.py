@@ -332,11 +332,10 @@ class TestComplexRulecurve_B_H(object):
         if curve_B_H is None:
             if isinstance(machine.stator.mat_type.mag.BH_curve, ImportMatrixVal):
                 raise Exception("BH_curve.value should not be defined")
-            try:
-                tab_curve = machine.stator.mat_type.mag.BH_curve.value
-                raise Exception("BH_curve.value should not be defined")
-            except Exception:
-                pass
+            # The exception raised here was caught by a catch-all: the check never failed
+            assert not hasattr(machine.stator.mat_type.mag.BH_curve, "value"), (
+                "BH_curve.value should not be defined"
+            )
 
         else:
             msg = f"{machine.stator.mat_type.mag.BH_curve.__class__.__name__} exepected {ImportMatrixVal}"

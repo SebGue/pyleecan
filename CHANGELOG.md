@@ -325,6 +325,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   - `T201`: the package writes through its logger, not `print` (40 calls: the optimizers, Elmer, the loaders, the
     data warnings), so that an application gets them and they reach the log file; kept where printing is asked
     (`is_print`, the `pyleecan workspace` command, the progress bar of the console).
+  - `BLE001`: no `except Exception` hiding an error, out of the GUI (which shows the error of any computation
+    instead of stopping): the exception expected is named (`KeyError`, `UnitError`...), or the catch-all stays with
+    its reason and the error goes to the debug log (summaries, plots, the functions given by the user). A Motor-CAD
+    test caught its own assertion: its check could never fail.
   - `B904`: an error raised while handling another one keeps it as its cause (`raise ... from error`: the traceback
     shows the original error, not "During handling of the above exception, another exception occurred").
   - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.

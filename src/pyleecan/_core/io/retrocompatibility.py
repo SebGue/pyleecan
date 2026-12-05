@@ -15,6 +15,7 @@ from pyleecan._core.errors import RetroCompatibilityError
 from pyleecan._core.io.encoding import object_data
 from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
+from pyleecan._core.logger_context import get_logger
 
 _IMPORT_CLASS: ContextVar[Callable[[str], type] | None] = ContextVar(
     "import_class", default=None
@@ -445,8 +446,11 @@ def convert_Winding(wind_dict):
                 elif old_class == "WindingDW2L":
                     new_wind.init_as_DWL(Zs=wind_dict["Zs"], nlay=2)
                 return new_wind
-            except Exception:
+            except Exception:  # noqa: BLE001 (v1 winding without its matrix: star of slots)
                 # Not able to generate winding matrix => Star of Slot
+                get_logger().debug(
+                    "V1 winding without its matrix: star of slots", exc_info=True
+                )
                 return {**wind_dict_new, "__class__": "Winding"}
 
     else:

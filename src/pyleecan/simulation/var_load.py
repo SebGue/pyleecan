@@ -145,7 +145,7 @@ class VarLoad(VarSimu):
         if isinstance(value, str):  # Load from file
             try:
                 value = Loader.load(value)
-            except Exception:
+            except Exception:  # noqa: BLE001 (a file which does not load gives None, logged)
                 get_logger(self).error(
                     "Error while loading " + value + ", setting None instead"
                 )

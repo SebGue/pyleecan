@@ -36,6 +36,7 @@ from pyleecan.machine.utils.schematics import (
     plot_quote,
 )
 from pyleecan.scidatatool.plot.figure import remove_legend, show_fig
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -1494,8 +1495,8 @@ class SlotW11(Slot):
         if lam is not None:
             try:
                 self._comp_W(lam=lam)
-            except Exception:
-                pass
+            except Exception:  # noqa: BLE001 (W1 and W2 computed later)
+                get_logger(self).debug("W1 and W2 computed later", exc_info=True)
         elif self.is_cstt_tooth and previous is not None and previous != value:
             self.W1 = None
             self.W2 = None

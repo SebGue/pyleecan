@@ -14,6 +14,7 @@ from pyleecan.scidatatool.norm_affine import NormAffine
 from pyleecan.scidatatool.norm_indices import NormIndices
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.simulation.op import OP as _field_type_OP
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from pyleecan.machine.lamination import Lamination
@@ -211,7 +212,11 @@ class Input(PyleecanModel):
             # Airgap radius
             try:
                 Rag = machine.comp_Rgap_mec()
-            except Exception:  # Case where rotor is not defined yet (Rag is only used for angle axis normalization)
+            except Exception:  # noqa: BLE001 (machine incomplete: angle axis normalized with Rag = 1; Case where rotor is not defined yet (Rag is only used for angle axis normalization))
+                get_logger(self).debug(
+                    "Machine incomplete: angle axis normalized with Rag = 1",
+                    exc_info=True,
+                )
                 Rag = 1
 
             # Check if Angle is already in input dict of axes

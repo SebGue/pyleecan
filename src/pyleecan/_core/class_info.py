@@ -253,7 +253,7 @@ def _doc_default(info):
     if info.default_factory is not None:
         try:
             value = info.default_factory()
-        except Exception:  # A factory needing the validated data
+        except TypeError:  # A factory needing the validated data
             return None
         if isinstance(value, PyleecanBase):
             return type(value).__name__ + "()"

@@ -44,7 +44,7 @@ def load_array(file: str, sep: str = ":", delimiter: str = ",") -> np.ndarray | 
             tup_str = first_line.split(sep)[1][1:-1]
             shape = tuple(int(x) for x in tup_str.split(",") if x != "")
             data = np.loadtxt(file, delimiter=delimiter).reshape(shape)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001 (not an array file: None, logged)
             get_logger().warning(f"load_array: {file} not read: {error}")
 
     return data

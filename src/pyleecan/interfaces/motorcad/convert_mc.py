@@ -3853,7 +3853,7 @@ class ConvertMC(Convert):
         if material_path != "":
             try:
                 material_path = self.other_dict["[Material]"][material_path]
-            except Exception:
+            except KeyError:
                 material_path = ""
 
         return material_path

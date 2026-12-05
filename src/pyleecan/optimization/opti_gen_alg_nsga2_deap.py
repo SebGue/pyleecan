@@ -418,7 +418,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     raise KeyboardInterrupt from error
 
                 # Except error and try to compute the error_keeper
-                except Exception as err:
+                except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                     logger.warning(
                         "Objectiv computation " + obj_func.name + " failed:" + str(err)
                     )
@@ -431,7 +431,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                         except KeyboardInterrupt as error:
                             raise KeyboardInterrupt from error
                         # Set the fitness value as infinity
-                        except Exception as err:
+                        except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                             logger.warning(
                                 "Objectiv error computation "
                                 + obj_func.name
@@ -453,7 +453,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     datakeeper.result.append(datakeeper.keeper(indiv.output))
                 except KeyboardInterrupt as error:
                     raise KeyboardInterrupt("Stopped by the user.") from error
-                except Exception as err:
+                except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                     logger.warning(
                         "DataKeeper"
                         + datakeeper.name
@@ -467,7 +467,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                             )
                         except KeyboardInterrupt as error:
                             raise KeyboardInterrupt("Stopped by the user.") from error
-                        except Exception as err:
+                        except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                             logger.warning(
                                 "DataKeeper"
                                 + datakeeper.name
@@ -485,7 +485,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         except KeyboardInterrupt as error:
             raise KeyboardInterrupt("Stopped by the user.") from error
 
-        except Exception:
+        except Exception:  # noqa: BLE001 (a simulation which fails is recorded, logged)
             # Logging
             print("The following simulation failed :", file=tb)
 
@@ -513,7 +513,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                         )
                     except KeyboardInterrupt as error:
                         raise KeyboardInterrupt("Stopped by the user.") from error
-                    except Exception as err:
+                    except Exception as err:  # noqa: BLE001 (a function of the user may raise anything, logged)
                         logger.warning(
                             "DataKeeper"
                             + datakeeper.name

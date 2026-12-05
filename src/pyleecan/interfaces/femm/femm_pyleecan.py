@@ -533,7 +533,10 @@ class femm_pyleecan:
                     Kphi = 1
                 # flux linkage of phase q in Wb=Vs=HA
                 Phi_wind[0, q] = sym * PropCirc[2] * Kphi / Npcp
-            except Exception:
+            except Exception:  # noqa: BLE001 (flux linkage not available: None)
+                get_logger(self).debug(
+                    "Flux linkage not available: None", exc_info=True
+                )
                 Phi_wind[0, q] = None
         return Phi_wind
 

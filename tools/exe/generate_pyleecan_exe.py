@@ -259,8 +259,8 @@ def generate_executable(
         try:
             cmd = '"' + iscc_path + '" ' + install_path_2
             if os.system(cmd) != 0:
-                raise ("Error while running " + cmd + "\nPlease install Inno Setup")
-        except Exception as e:
+                raise RuntimeError("Error while running " + cmd)
+        except (OSError, RuntimeError) as e:
             print("Please install Inno Setup\n" + str(e))
         # Rename exe
         exe_name = "Pyleecan v" + version + " installer.exe"

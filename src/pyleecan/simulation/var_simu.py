@@ -629,7 +629,7 @@ class VarSimu(PyleecanModel):
             else:
                 try:
                     data_str = format(value, ".8g")
-                except Exception:
+                except (TypeError, ValueError):  # Not a number
                     data_str = "'NA'"
                 msg += param_exp.symbol
                 msg += "="
@@ -856,7 +856,7 @@ class VarSimu(PyleecanModel):
             try:
                 result = simulation.run()
                 is_error = False
-            except Exception as err:
+            except Exception as err:  # noqa: BLE001 (a simulation which fails is recorded, logged)
                 get_logger(simulation).error(f"Simulation failed: {err}")
                 is_error = True
                 result = None

@@ -283,7 +283,7 @@ def to_dB(values: np.ndarray, unit: str, ref_value: float = 1.0):
         values_dB = 10.0 * np.where(
             mask, np.log10(values / ref_value, where=mask, out=None), 0
         )
-    except Exception:
+    except UnitError:  # Not a power: a field quantity (20 log10)
         values_dB = 20.0 * np.where(
             mask, np.log10(values / ref_value, where=mask, out=None), 0
         )

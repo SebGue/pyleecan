@@ -428,7 +428,10 @@ class MeshSolution(PyleecanModel):
                 field_name=field_name,
                 is_normal=True,
             )
-        except Exception:
+        except Exception:  # noqa: BLE001 (field without normal component: its amplitude)
+            get_logger(self).debug(
+                "Field without normal component: its amplitude", exc_info=True
+            )
             mesh_pv, field_normal_amp, field_name = self.get_mesh_field_pv(
                 *args,
                 label=label,

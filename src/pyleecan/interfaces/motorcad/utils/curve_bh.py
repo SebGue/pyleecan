@@ -55,7 +55,7 @@ def other_to_P(
             idx_BH += 1
             curve_BH.append([H_value, B_value])
 
-        except Exception:
+        except KeyError:  # After the last point of the curve
             is_BH = False
 
     if len(curve_BH) == 0:

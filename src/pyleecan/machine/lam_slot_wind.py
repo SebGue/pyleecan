@@ -46,6 +46,7 @@ from pyleecan.simulation.input import (
 )
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -122,7 +123,10 @@ class LamSlotWind(LamSlot):
             else:
                 try:
                     Nrad, Ntan = self.winding.get_dim_wind(lam=self)
-                except Exception:
+                except Exception:  # noqa: BLE001 (conductors not drawn in their layers)
+                    get_logger(self).debug(
+                        "Conductors not drawn in their layers", exc_info=True
+                    )
                     Nrad, Ntan = 1, 1
 
                 surf_Wind = self.slot.build_geometry_active(
@@ -1027,7 +1031,10 @@ class LamSlotWind(LamSlot):
                             w=self.winding.coil_pitch,
                         )
                         head = wdg.get_wdg_overhang(optimize_overhang=False)
-                except Exception:
+                except Exception:  # noqa: BLE001 (summary without the winding matrix)
+                    get_logger(self).debug(
+                        "Summary without the winding matrix", exc_info=True
+                    )
                     wind_mat = None
                     qs = 1
         else:
