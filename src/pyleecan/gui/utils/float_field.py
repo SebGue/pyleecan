@@ -63,19 +63,6 @@ class FloatField:
                 widget.setToolTip(self.help)
         self.show_value()
 
-    def _limits(self, info):
-        """Text of the limits, in the unit of the widget."""
-        label = self.draft.labels.get(self.name, self.name)
-        texts = []
-        for item in info.metadata:
-            for key, sign in (("ge", ">="), ("gt", ">"), ("le", "<="), ("lt", "<")):
-                value = getattr(item, key, None)
-                if value is not None:
-                    if self.edit.unit == "m":
-                        value = gui_option.unit.get_m(value)
-                    texts.append(f"{label} {sign} {value:g}")
-        return ", ".join(texts)
-
     def read(self, force=False):
         """Put the value of the widget in the draft, if the user changed it (a value not
         edited is not rounded to the digits of the widget).
@@ -114,3 +101,16 @@ class FloatField:
         self.edit.setValue(None if is_hidden else getattr(self.draft.obj, self.name))
         self._shown = self.edit.text()
         self.show_state()
+
+    def _limits(self, info):
+        """Text of the limits, in the unit of the widget."""
+        label = self.draft.labels.get(self.name, self.name)
+        texts = []
+        for item in info.metadata:
+            for key, sign in (("ge", ">="), ("gt", ">"), ("le", "<="), ("lt", "<")):
+                value = getattr(item, key, None)
+                if value is not None:
+                    if self.edit.unit == "m":
+                        value = gui_option.unit.get_m(value)
+                    texts.append(f"{label} {sign} {value:g}")
+        return ", ".join(texts)

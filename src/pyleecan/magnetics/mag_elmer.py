@@ -126,34 +126,6 @@ class MagElmer(Magnetics):
     nb_worker: int = 1
     solution_list: list[ElmerSolutionLabel] = ["B", "A", "H", "J"]
 
-    @staticmethod
-    def _get_BP_dict():
-        """Build the mapping of Pyleecan labels to magnetic Elmer boundaries."""
-        rotor_label = ROTOR_LAB + "-0_"
-        stator_label = STATOR_LAB + "-0_"
-        return {
-            AS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
-            AS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            SBS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
-            SBS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            SBR_B_LAB: "SB_ROTOR_BOUNDARY",
-            rotor_label + YSR_LAB: "MASTER_ROTOR_BOUNDARY",
-            rotor_label + YSL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            stator_label + YSR_LAB: "MASTER_STATOR_BOUNDARY",
-            stator_label + YSL_LAB: "SLAVE_STATOR_BOUNDARY",
-            SHAFTSR_LAB: "MASTER_ROTOR_BOUNDARY",
-            SHAFTSL_LAB: "SLAVE_ROTOR_BOUNDARY",
-            AS_TR_LAB: "MASTER_STATOR_BOUNDARY",
-            AS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
-            AR_T_LAB: "AIRGAP_ARC_BOUNDARY",
-            SBS_TR_LAB: "MASTER_STATOR_BOUNDARY",
-            SBS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
-            SBR_T_LAB: "SB_STATOR_BOUNDARY",
-            AIRBOX_SR_LAB: "MASTER_STATOR_BOUNDARY",
-            AIRBOX_SL_LAB: "SLAVE_STATOR_BOUNDARY",
-            AIRBOX_R_LAB: "VP0_BOUNDARY",
-        }
-
     def gen_elmer_mesh(self, output: Output) -> bool:
         """Call ElmerGrid process to convert mesh from Gmsh format to Elmer's compatible.
 
@@ -1465,3 +1437,31 @@ class MagElmer(Magnetics):
         # TODO store other Elmer outputs in out_dict
 
         return out_dict
+
+    @staticmethod
+    def _get_BP_dict():
+        """Build the mapping of Pyleecan labels to magnetic Elmer boundaries."""
+        rotor_label = ROTOR_LAB + "-0_"
+        stator_label = STATOR_LAB + "-0_"
+        return {
+            AS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
+            AS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            SBS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
+            SBS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            SBR_B_LAB: "SB_ROTOR_BOUNDARY",
+            rotor_label + YSR_LAB: "MASTER_ROTOR_BOUNDARY",
+            rotor_label + YSL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            stator_label + YSR_LAB: "MASTER_STATOR_BOUNDARY",
+            stator_label + YSL_LAB: "SLAVE_STATOR_BOUNDARY",
+            SHAFTSR_LAB: "MASTER_ROTOR_BOUNDARY",
+            SHAFTSL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            AS_TR_LAB: "MASTER_STATOR_BOUNDARY",
+            AS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
+            AR_T_LAB: "AIRGAP_ARC_BOUNDARY",
+            SBS_TR_LAB: "MASTER_STATOR_BOUNDARY",
+            SBS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
+            SBR_T_LAB: "SB_STATOR_BOUNDARY",
+            AIRBOX_SR_LAB: "MASTER_STATOR_BOUNDARY",
+            AIRBOX_SL_LAB: "SLAVE_STATOR_BOUNDARY",
+            AIRBOX_R_LAB: "VP0_BOUNDARY",
+        }

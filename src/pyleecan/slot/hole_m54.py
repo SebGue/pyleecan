@@ -58,42 +58,6 @@ class HoleM54(Hole):
     W0: float = Field(default=0.013, ge=0)
     R1: float = Field(default=0.02, ge=0)
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleM54
-            A HoleM54 object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rext = self.get_Rext(lam=lam)
-
-        # Compute point coordinates
-        Zc0 = Rext - self.H0 + self.R1
-        Z0 = Rext - self.H0
-        Z1 = (self.R1 * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
-        Z2 = (self.R1 * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
-        Z4 = ((self.R1 + self.H1) * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
-        Z3 = ((self.R1 + self.H1) * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
-
-        point_dict = {}
-        point_dict["Z0"] = Z0
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Zc0"] = Zc0
-
-        return point_dict
-
     def build_geometry(
         self,
         alpha: float = 0,
@@ -533,3 +497,39 @@ class HoleM54(Hole):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : HoleM54
+            A HoleM54 object
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rext = self.get_Rext(lam=lam)
+
+        # Compute point coordinates
+        Zc0 = Rext - self.H0 + self.R1
+        Z0 = Rext - self.H0
+        Z1 = (self.R1 * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
+        Z2 = (self.R1 * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
+        Z4 = ((self.R1 + self.H1) * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
+        Z3 = ((self.R1 + self.H1) * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
+
+        point_dict = {}
+        point_dict["Z0"] = Z0
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Zc0"] = Zc0
+
+        return point_dict

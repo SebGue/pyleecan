@@ -97,28 +97,6 @@ class XOutput(Output):
         else:
             return self.xoutput_dict.__setitem__(key, value)
 
-    def _get_symbol_data_(self, symbol, index):
-        """Helper function to get data and label by symbol to avoid duplicate code."""
-        if symbol in self.keys():
-            data = self[symbol]
-            values = np.array(data.result)[index]
-        elif symbol in [pe.symbol for pe in self.paramexplorer_list]:
-            data = self.get_paramexplorer(symbol)
-            values = np.array(data.value)[index]
-        else:
-            symbol_ = next(iter(self.keys()))
-            get_logger(self).warning(
-                f"XOutput.plot_pareto(): Symbol '{symbol}' not found. "
-                + f"Using symbol '{symbol_}' instead."
-            )
-            symbol = symbol_
-            data = self[symbol]
-            values = np.array(data.result)[index]
-        label = symbol
-        if data.unit not in ["", None]:
-            label += " [{}]".format(data.unit)
-        return (values, label)
-
     def append(self, elem):
         """Method to behave like a list and access quickly to output_list."""
         return self.output_list.append(elem)
@@ -640,3 +618,25 @@ class XOutput(Output):
         It raises a ValueError if there is no such item.
         """
         return self.output_list.remove(x)
+
+    def _get_symbol_data_(self, symbol, index):
+        """Helper function to get data and label by symbol to avoid duplicate code."""
+        if symbol in self.keys():
+            data = self[symbol]
+            values = np.array(data.result)[index]
+        elif symbol in [pe.symbol for pe in self.paramexplorer_list]:
+            data = self.get_paramexplorer(symbol)
+            values = np.array(data.value)[index]
+        else:
+            symbol_ = next(iter(self.keys()))
+            get_logger(self).warning(
+                f"XOutput.plot_pareto(): Symbol '{symbol}' not found. "
+                + f"Using symbol '{symbol_}' instead."
+            )
+            symbol = symbol_
+            data = self[symbol]
+            values = np.array(data.result)[index]
+        label = symbol
+        if data.unit not in ["", None]:
+            label += " [{}]".format(data.unit)
+        return (values, label)

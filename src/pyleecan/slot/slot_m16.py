@@ -53,57 +53,6 @@ class SlotM16(Slot):
     W1: float = Field(default=0.0122, ge=0)
     H1: float = Field(default=0.001, ge=0)
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotM16
-            A SlotM16 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-
-        """
-        Rbo = self.get_Rbo(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z12|| = W0
-        alpha = np.arcsin(self.W0 / (2 * Rbo))
-
-        Z0 = Rbo * np.exp(1j * 0)
-        Z1 = Z0 * np.exp(1j * -alpha)
-
-        if self.is_outwards(lam=lam):
-            Z2 = Z1 + self.H0
-            Z3 = Z2 - (self.W1 - self.W0) * 1j / 2.0
-            Z4 = Z3 + self.H1
-        else:
-            Z2 = Z1 - self.H0
-            Z3 = Z2 - (self.W1 - self.W0) * 1j / 2.0
-            Z4 = Z3 - self.H1
-
-        # symetry
-        Z5 = Z4.conjugate()
-        Z6 = Z3.conjugate()
-        Z7 = Z2.conjugate()
-        Z8 = Z1.conjugate()
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        point_dict["Z7"] = Z7
-        point_dict["Z8"] = Z8
-
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -571,3 +520,54 @@ class SlotM16(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotM16
+            A SlotM16 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+
+        """
+        Rbo = self.get_Rbo(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z12|| = W0
+        alpha = np.arcsin(self.W0 / (2 * Rbo))
+
+        Z0 = Rbo * np.exp(1j * 0)
+        Z1 = Z0 * np.exp(1j * -alpha)
+
+        if self.is_outwards(lam=lam):
+            Z2 = Z1 + self.H0
+            Z3 = Z2 - (self.W1 - self.W0) * 1j / 2.0
+            Z4 = Z3 + self.H1
+        else:
+            Z2 = Z1 - self.H0
+            Z3 = Z2 - (self.W1 - self.W0) * 1j / 2.0
+            Z4 = Z3 - self.H1
+
+        # symetry
+        Z5 = Z4.conjugate()
+        Z6 = Z3.conjugate()
+        Z7 = Z2.conjugate()
+        Z8 = Z1.conjugate()
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        point_dict["Z7"] = Z7
+        point_dict["Z8"] = Z8
+
+        return point_dict

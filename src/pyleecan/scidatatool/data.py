@@ -62,32 +62,6 @@ class Data(PyleecanModel):
 
         def get_axes(self, *args: Any, **kwargs: Any) -> Any: ...
 
-    def _set_normalizations(self, value) -> None:
-        """Setter of normalizations (None: no normalization)."""
-        if value is None:
-            value = {}
-        if type(value) is dict:
-            for key, obj in value.items():
-                if type(obj) is dict:
-                    class_obj = import_class(obj.get("__class__"), "normalizations")
-                    value[key] = class_obj.model_validate(obj)
-                elif isinstance(
-                    obj, (float, int, np.int32, np.int64, np.float32, np.float64)
-                ):
-                    # Local import: avoids circular imports
-                    from pyleecan.scidatatool.norm_ref import NormRef
-
-                    value[key] = NormRef(ref=obj)
-                elif isinstance(obj, (np.ndarray, list)):
-                    # Local import: avoids circular imports
-                    from pyleecan.scidatatool.norm_vector import (
-                        NormVector,
-                    )
-
-                    value[key] = NormVector(vector=np.asarray(obj))
-        check_var("normalizations", value, "{Normalization}")
-        self.normalizations = value
-
     @staticmethod
     def animate_as_gif(
         func: Callable,
@@ -192,3 +166,29 @@ class Data(PyleecanModel):
 
         for file in glob(save_path + "\\temp_*"):
             os.remove(file)
+
+    def _set_normalizations(self, value) -> None:
+        """Setter of normalizations (None: no normalization)."""
+        if value is None:
+            value = {}
+        if type(value) is dict:
+            for key, obj in value.items():
+                if type(obj) is dict:
+                    class_obj = import_class(obj.get("__class__"), "normalizations")
+                    value[key] = class_obj.model_validate(obj)
+                elif isinstance(
+                    obj, (float, int, np.int32, np.int64, np.float32, np.float64)
+                ):
+                    # Local import: avoids circular imports
+                    from pyleecan.scidatatool.norm_ref import NormRef
+
+                    value[key] = NormRef(ref=obj)
+                elif isinstance(obj, (np.ndarray, list)):
+                    # Local import: avoids circular imports
+                    from pyleecan.scidatatool.norm_vector import (
+                        NormVector,
+                    )
+
+                    value[key] = NormVector(vector=np.asarray(obj))
+        check_var("normalizations", value, "{Normalization}")
+        self.normalizations = value

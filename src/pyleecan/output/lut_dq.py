@@ -79,20 +79,6 @@ class LUTdq(LUT):
     Tem_av: NDArray | None = None
     Tem_rip_pp: NDArray | None = None
 
-    def _get_OP_values(self, name: str) -> np.ndarray | None:
-        """Values of a quantity of the magnetic outputs for each operating point: its data keeper, or the outputs
-        of the simulations (None when they do not have it)."""
-        N_OP = self.get_OP_array("Id").shape[0]
-        keeper = self.xoutput_dict.get(name)
-        if keeper is not None and len(keeper.result) == N_OP:
-            return np.array(keeper.result, dtype=float)
-        if len(self.output_list) != N_OP:
-            return None
-        values = [getattr(self.get_output(ii).mag, name) for ii in range(N_OP)]
-        if any(value is None for value in values):
-            return None
-        return np.array(values, dtype=float)
-
     def comp_grid(self) -> None:
         """Compute the grid from the simulations of the table: flux linkages, secant and incremental inductances,
         torque.
@@ -958,6 +944,20 @@ class LUTdq(LUT):
         )
         value = interpolant((Id, Iq))
         return float(value) if np.ndim(value) == 0 else value
+
+    def _get_OP_values(self, name: str) -> np.ndarray | None:
+        """Values of a quantity of the magnetic outputs for each operating point: its data keeper, or the outputs
+        of the simulations (None when they do not have it)."""
+        N_OP = self.get_OP_array("Id").shape[0]
+        keeper = self.xoutput_dict.get(name)
+        if keeper is not None and len(keeper.result) == N_OP:
+            return np.array(keeper.result, dtype=float)
+        if len(self.output_list) != N_OP:
+            return None
+        values = [getattr(self.get_output(ii).mag, name) for ii in range(N_OP)]
+        if any(value is None for value in values):
+            return None
+        return np.array(values, dtype=float)
 
 
 class _Grid:

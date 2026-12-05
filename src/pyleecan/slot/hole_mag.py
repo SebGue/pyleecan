@@ -19,27 +19,6 @@ class HoleMag(Hole):
 
         def remove_magnet(self, *args: Any, **kwargs: Any) -> None: ...
 
-    def _without_magnet(self, lam: Lamination) -> tuple[Self, Lamination]:
-        """Copy of the hole and of its lamination, without the magnets of the hole.
-
-        Parameters
-        ----------
-        self : HoleMag
-            A HoleMag object
-        lam : Lamination
-            Lamination of the hole
-
-        Returns
-        -------
-        hole, lam : HoleMag, Lamination
-            The hole without magnet, in the copy of the lamination
-        """
-        index = [hole is self for hole in lam.get_hole_list()].index(True)
-        lam = lam.model_copy(deep=True)
-        hole = cast("Self", lam.get_hole_list()[index])
-        hole.remove_magnet()
-        return hole, lam
-
     def comp_mass_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the mass of the hole magnet of the corresponding index.
 
@@ -182,3 +161,24 @@ class HoleMag(Hole):
         """
 
         return True
+
+    def _without_magnet(self, lam: Lamination) -> tuple[Self, Lamination]:
+        """Copy of the hole and of its lamination, without the magnets of the hole.
+
+        Parameters
+        ----------
+        self : HoleMag
+            A HoleMag object
+        lam : Lamination
+            Lamination of the hole
+
+        Returns
+        -------
+        hole, lam : HoleMag, Lamination
+            The hole without magnet, in the copy of the lamination
+        """
+        index = [hole is self for hole in lam.get_hole_list()].index(True)
+        lam = lam.model_copy(deep=True)
+        hole = cast("Self", lam.get_hole_list()[index])
+        hole.remove_magnet()
+        return hole, lam

@@ -28,26 +28,6 @@ class RuleComplex(Rule):
     folder: str | None = None
     param_dict: dict[str, Any] = Field(default_factory=dict)
 
-    def _set_fct_name(self, value: str) -> None:
-        """Find the path of a function.
-
-        Parameters
-        ----------
-        self : RuleComplex
-            A RuleComplex object
-        value : str
-            name of file for complex rule
-
-        """
-
-        # Check that value is a str
-        check_var("_fct_name", value, "str")
-
-        # The rule functions are found from the name when the rule runs
-        # (convert_to_P / convert_to_other call rule_function_module): the legacy
-        # other_to_P / P_to_other attributes are not set
-        self._fct_name = value
-
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict
     ):
@@ -109,3 +89,23 @@ class RuleComplex(Rule):
         )
 
         return machine
+
+    def _set_fct_name(self, value: str) -> None:
+        """Find the path of a function.
+
+        Parameters
+        ----------
+        self : RuleComplex
+            A RuleComplex object
+        value : str
+            name of file for complex rule
+
+        """
+
+        # Check that value is a str
+        check_var("_fct_name", value, "str")
+
+        # The rule functions are found from the name when the rule runs
+        # (convert_to_P / convert_to_other call rule_function_module): the legacy
+        # other_to_P / P_to_other attributes are not set
+        self._fct_name = value

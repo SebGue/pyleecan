@@ -27,12 +27,6 @@ class OPdq(OP):
     Ud_ref: float | None = None
     Uq_ref: float | None = None
 
-    def _get_load(self) -> dict[str, float | None]:
-        """Currents of the operating point, or its voltages when they are not given."""
-        if self.Id_ref is not None or self.Iq_ref is not None:
-            return {"Id": self.Id_ref, "Iq": self.Iq_ref}
-        return {"Ud": self.Ud_ref, "Uq": self.Uq_ref}
-
     def get_felec(self, p: int | None = None) -> float:
         """Returns the electrical frequency.
 
@@ -253,3 +247,9 @@ class OPdq(OP):
 
         self.Ud_ref = Ud
         self.Uq_ref = Uq
+
+    def _get_load(self) -> dict[str, float | None]:
+        """Currents of the operating point, or its voltages when they are not given."""
+        if self.Id_ref is not None or self.Iq_ref is not None:
+            return {"Id": self.Id_ref, "Iq": self.Iq_ref}
+        return {"Ud": self.Ud_ref, "Uq": self.Uq_ref}

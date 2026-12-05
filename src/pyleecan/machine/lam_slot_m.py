@@ -31,11 +31,6 @@ class LamSlotM(LamSlot):
     mur_lin_matrix: NDArray | None = None
     Brm20_matrix: NDArray | None = None
 
-    def _magnets(self) -> list:
-        """Magnets of the lamination (the north one first)."""
-        names = ("magnet", "magnet_north", "magnet_south")
-        return [getattr(self, name) for name in names if hasattr(self, name)]
-
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
@@ -287,3 +282,8 @@ class LamSlotM(LamSlot):
         if is_show_fig:
             fig.show()
         return fig, ax
+
+    def _magnets(self) -> list:
+        """Magnets of the lamination (the north one first)."""
+        names = ("magnet", "magnet_north", "magnet_south")
+        return [getattr(self, name) for name in names if hasattr(self, name)]

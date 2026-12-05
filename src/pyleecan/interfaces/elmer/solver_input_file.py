@@ -23,6 +23,21 @@ class SolverInputFile(Elmer):
 
     sections: list[Any] = Field(default_factory=list)
 
+    def write(self, stream=None):
+        """Write the Elmer Solver Input File. If no stream is given, the method
+        will return a StringIO.
+        """
+        if not stream:
+            stream = StringIO()
+
+        # write SIF header
+        self._write_header(stream)
+
+        for section in self.sections:
+            section.write(stream)
+
+        return stream
+
     @staticmethod
     def _write_header(f) -> None:
         """Write the header of the file."""
@@ -45,18 +60,3 @@ class SolverInputFile(Elmer):
         f.write(SolverInputFile.NEWLINE + SolverInputFile.INDENT)
         f.write(f'Results Directory ""')
         f.write(SolverInputFile.NEWLINE + SolverInputFile.END + SolverInputFile.NEWLINE)
-
-    def write(self, stream=None):
-        """Write the Elmer Solver Input File. If no stream is given, the method
-        will return a StringIO.
-        """
-        if not stream:
-            stream = StringIO()
-
-        # write SIF header
-        self._write_header(stream)
-
-        for section in self.sections:
-            section.write(stream)
-
-        return stream

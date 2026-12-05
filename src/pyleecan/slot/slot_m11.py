@@ -57,49 +57,6 @@ class SlotM11(Slot):
     W1: float = Field(default=0, ge=0)
     H1: float = Field(default=0, ge=0)
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotM11
-            A SlotM11 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
-
-        if self.is_outwards(lam=lam):
-            Z2 = (Rbo + self.H0) * np.exp(-1j * self.W0 / 2)
-            ZM1 = (Rbo + self.H0) * np.exp(-1j * self.W1 / 2)
-            ZM2 = (Rbo + self.H0 - self.H1) * np.exp(-1j * self.W1 / 2)
-        else:  # inward slot
-            Z2 = (Rbo - self.H0) * np.exp(-1j * self.W0 / 2)
-            ZM1 = (Rbo - self.H0) * np.exp(-1j * self.W1 / 2)
-            ZM2 = (Rbo - self.H0 + self.H1) * np.exp(-1j * self.W1 / 2)
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["ZM1"] = ZM1
-        point_dict["ZM2"] = ZM2
-        # symetry
-
-        point_dict["Z3"] = Z2.conjugate()
-        point_dict["Z4"] = Z1.conjugate()
-        point_dict["ZM3"] = ZM2.conjugate()
-        point_dict["ZM4"] = ZM1.conjugate()
-
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -714,3 +671,46 @@ class SlotM11(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotM11
+            A SlotM11 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
+
+        if self.is_outwards(lam=lam):
+            Z2 = (Rbo + self.H0) * np.exp(-1j * self.W0 / 2)
+            ZM1 = (Rbo + self.H0) * np.exp(-1j * self.W1 / 2)
+            ZM2 = (Rbo + self.H0 - self.H1) * np.exp(-1j * self.W1 / 2)
+        else:  # inward slot
+            Z2 = (Rbo - self.H0) * np.exp(-1j * self.W0 / 2)
+            ZM1 = (Rbo - self.H0) * np.exp(-1j * self.W1 / 2)
+            ZM2 = (Rbo - self.H0 + self.H1) * np.exp(-1j * self.W1 / 2)
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["ZM1"] = ZM1
+        point_dict["ZM2"] = ZM2
+        # symetry
+
+        point_dict["Z3"] = Z2.conjugate()
+        point_dict["Z4"] = Z1.conjugate()
+        point_dict["ZM3"] = ZM2.conjugate()
+        point_dict["ZM4"] = ZM1.conjugate()
+
+        return point_dict

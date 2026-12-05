@@ -69,132 +69,6 @@ class SlotW14(Slot):
     W3: float = Field(default=0.0122, ge=0)
     H1_is_rad: bool = False
 
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
-
-        Parameters
-        ----------
-        self : SlotW14
-            A SlotW14 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-
-        point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
-        Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
-        Z5 = point_dict["Z5"]
-        Z6 = point_dict["Z6"]
-        Z7 = point_dict["Z7"]
-        Z8 = point_dict["Z8"]
-        Z9 = point_dict["Z9"]
-
-        # Creation of curve
-        line_dict = {}
-        if self.H0 > 0:
-            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
-        else:
-            line_dict["1-2"] = None
-
-        line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
-        line_dict["4-5"] = Segment(begin=Z4, end=Z5)
-        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
-        line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
-        if self.H0 > 0:
-            line_dict["8-9"] = Segment(begin=Z8, end=Z9)
-        else:
-            line_dict["8-9"] = None
-
-        # Closing Arc (Rbo)
-        line_dict["9-1"] = Arc1(
-            begin=Z9, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
-        )
-
-        # Closing Active part
-        line_dict["3-7"] = Segment(begin=Z3, end=Z7)
-        line_dict["7-3"] = Segment(begin=Z7, end=Z3)
-        line_dict["8-2"] = Segment(begin=Z8, end=Z2)
-
-        # closing wedge
-        line_dict["8-2"] = Segment(begin=Z8, end=Z2)
-        line_dict["2-8"] = Segment(begin=Z2, end=Z8)
-
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotW14
-            A SlotW14 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-        """
-        Rbo = self.get_Rbo(lam=lam)
-        hssp = np.pi / self.Zs
-
-        # alpha is the angle to rotate P0 so ||P1,P9|| = W0
-        alpha = np.arcsin(self.W0 / (2 * Rbo))
-        Harc = float(Rbo * (1 - np.cos(alpha)))
-        H1 = self.get_H1(lam=lam)
-
-        Z1 = Rbo * np.exp(-1j * alpha)
-        if self.is_outwards(lam=lam):
-            R1 = Rbo - Harc + self.H0 + H1
-            Z2 = Z1 + self.H0
-        else:
-            R1 = Rbo - Harc - self.H0 - H1
-            Z2 = Z1 - self.H0
-        # In the slot ref: Z3=x7+j*y7 with x7 = R1
-        # In the tooth ref: Zt7 = xt7 + j*yt7 with yt7 = W3/2
-        # Zt7 = Z3 * exp(1j*hsp) = (x7+jy7)*(cos(hsp)+1j*sin(hsp))
-        # yt7 = W3/2 = x7*sin(hsp)+y7*cos(hsp)
-        Z3 = R1 + 1j * (self.W3 / 2 - R1 * np.sin(hssp)) / np.cos(hssp)
-
-        # Z3t is Z3 in tooth ref
-        Z3t = Z3 * np.exp(1j * hssp)
-        if self.is_outwards(lam=lam):
-            Z4t = Z3t + self.H3
-        else:
-            Z4t = Z3t - self.H3
-        # In the slot ref: Z5=x5+j*y5 with y5 = 0
-        # In the tooth ref: Zt5 = xt5 + j*yt5 with xt5 = xt6
-        # Zt5 = Z5 * exp(1j*hsp) = x5*cos(hsp)+1j*x5*sin(hsp)
-        # x5 = real(Z4t)/cos(hsp)
-
-        Z5 = Z4t.real / np.cos(hssp)
-        Z4 = Z4t * np.exp(-1j * hssp)
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z4.conjugate()
-        point_dict["Z7"] = Z3.conjugate()
-        point_dict["Z8"] = Z2.conjugate()
-        point_dict["Z9"] = Z1.conjugate()
-
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Segment) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -1151,3 +1025,129 @@ class SlotW14(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        self : SlotW14
+            A SlotW14 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Z1 = point_dict["Z1"]
+        Z2 = point_dict["Z2"]
+        Z3 = point_dict["Z3"]
+        Z4 = point_dict["Z4"]
+        Z5 = point_dict["Z5"]
+        Z6 = point_dict["Z6"]
+        Z7 = point_dict["Z7"]
+        Z8 = point_dict["Z8"]
+        Z9 = point_dict["Z9"]
+
+        # Creation of curve
+        line_dict = {}
+        if self.H0 > 0:
+            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
+        else:
+            line_dict["1-2"] = None
+
+        line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
+        line_dict["4-5"] = Segment(begin=Z4, end=Z5)
+        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
+        line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
+        if self.H0 > 0:
+            line_dict["8-9"] = Segment(begin=Z8, end=Z9)
+        else:
+            line_dict["8-9"] = None
+
+        # Closing Arc (Rbo)
+        line_dict["9-1"] = Arc1(
+            begin=Z9, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
+        )
+
+        # Closing Active part
+        line_dict["3-7"] = Segment(begin=Z3, end=Z7)
+        line_dict["7-3"] = Segment(begin=Z7, end=Z3)
+        line_dict["8-2"] = Segment(begin=Z8, end=Z2)
+
+        # closing wedge
+        line_dict["8-2"] = Segment(begin=Z8, end=Z2)
+        line_dict["2-8"] = Segment(begin=Z2, end=Z8)
+
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotW14
+            A SlotW14 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+        """
+        Rbo = self.get_Rbo(lam=lam)
+        hssp = np.pi / self.Zs
+
+        # alpha is the angle to rotate P0 so ||P1,P9|| = W0
+        alpha = np.arcsin(self.W0 / (2 * Rbo))
+        Harc = float(Rbo * (1 - np.cos(alpha)))
+        H1 = self.get_H1(lam=lam)
+
+        Z1 = Rbo * np.exp(-1j * alpha)
+        if self.is_outwards(lam=lam):
+            R1 = Rbo - Harc + self.H0 + H1
+            Z2 = Z1 + self.H0
+        else:
+            R1 = Rbo - Harc - self.H0 - H1
+            Z2 = Z1 - self.H0
+        # In the slot ref: Z3=x7+j*y7 with x7 = R1
+        # In the tooth ref: Zt7 = xt7 + j*yt7 with yt7 = W3/2
+        # Zt7 = Z3 * exp(1j*hsp) = (x7+jy7)*(cos(hsp)+1j*sin(hsp))
+        # yt7 = W3/2 = x7*sin(hsp)+y7*cos(hsp)
+        Z3 = R1 + 1j * (self.W3 / 2 - R1 * np.sin(hssp)) / np.cos(hssp)
+
+        # Z3t is Z3 in tooth ref
+        Z3t = Z3 * np.exp(1j * hssp)
+        if self.is_outwards(lam=lam):
+            Z4t = Z3t + self.H3
+        else:
+            Z4t = Z3t - self.H3
+        # In the slot ref: Z5=x5+j*y5 with y5 = 0
+        # In the tooth ref: Zt5 = xt5 + j*yt5 with xt5 = xt6
+        # Zt5 = Z5 * exp(1j*hsp) = x5*cos(hsp)+1j*x5*sin(hsp)
+        # x5 = real(Z4t)/cos(hsp)
+
+        Z5 = Z4t.real / np.cos(hssp)
+        Z4 = Z4t * np.exp(-1j * hssp)
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z4.conjugate()
+        point_dict["Z7"] = Z3.conjugate()
+        point_dict["Z8"] = Z2.conjugate()
+        point_dict["Z9"] = Z1.conjugate()
+
+        return point_dict

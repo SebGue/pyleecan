@@ -68,146 +68,6 @@ class SlotW29(Slot):
     H2: float = Field(default=0.03, ge=0)
     W2: float = Field(default=0.2, ge=0)
 
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
-
-        Parameters
-        ----------
-        self : SlotW29
-            A SlotW29 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-
-        point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
-        Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
-        Z5 = point_dict["Z5"]
-        Z6 = point_dict["Z6"]
-        Z7 = point_dict["Z7"]
-        Z8 = point_dict["Z8"]
-        Z9 = point_dict["Z9"]
-        Z10 = point_dict["Z10"]
-        Z11 = point_dict["Z11"]
-        Z12 = point_dict["Z12"]
-
-        # Creation of curve
-        line_dict = {}
-        if self.H0 > 0:
-            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
-        else:
-            line_dict["1-2"] = None
-
-        if self.W0 != self.W1:
-            line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-        else:
-            line_dict["2-3"] = None
-
-        if self.H1 > 0:
-            line_dict["3-4"] = Segment(begin=Z3, end=Z4)
-        else:
-            line_dict["3-4"] = None
-        if self.W1 != self.W2:
-            line_dict["4-5"] = Segment(begin=Z4, end=Z5)
-        else:
-            line_dict["4-5"] = None
-        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
-        line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
-        if self.W1 != self.W2:
-            line_dict["8-9"] = Segment(begin=Z8, end=Z9)
-        else:
-            line_dict["8-9"] = None
-        if self.H1 > 0:
-            line_dict["9-10"] = Segment(begin=Z9, end=Z10)
-        else:
-            line_dict["9-10"] = None
-
-        if self.W0 != self.W1:
-            line_dict["10-11"] = Segment(begin=Z10, end=Z11)
-        else:
-            line_dict["10-11"] = None
-
-        if self.H0 > 0:
-            line_dict["11-12"] = Segment(begin=Z11, end=Z12)
-        else:
-            line_dict["11-12"] = None
-
-        # Closing Arc (Rbo)
-        line_dict["12-1"] = Arc1(
-            begin=Z12, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
-        )
-
-        # Closing Active part
-        line_dict["4-9"] = Segment(begin=Z4, end=Z9)
-        line_dict["9-4"] = Segment(begin=Z9, end=Z4)
-
-        line_dict["11-2"] = Segment(begin=Z11, end=Z2)
-        line_dict["2-11"] = Segment(begin=Z2, end=Z11)
-
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotW29
-            A SlotW29 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-        """
-        Rbo = self.get_Rbo(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z12|| = W0
-        alpha = np.arcsin(self.W0 / (2 * Rbo))
-
-        Z0 = Rbo * np.exp(1j * 0)
-        Z1 = Z0 * np.exp(-1j * alpha)
-
-        if self.is_outwards(lam=lam):
-            Z2 = Z1 + self.H0
-            Z3 = Z2 - (self.W1 - self.W0) * 1j / 2.0
-            Z4 = Z3 + self.H1
-            Z5 = Z4 - (self.W2 - self.W1) * 1j / 2.0
-            Z6 = Z5 + self.H2
-        else:
-            Z2 = Z1 - self.H0
-            Z3 = Z2 - (self.W1 - self.W0) * 1j / 2.0
-            Z4 = Z3 - self.H1
-            Z5 = Z4 - (self.W2 - self.W1) * 1j / 2.0
-            Z6 = Z5 - self.H2
-
-        point_dict = {}
-
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        # symetry
-        point_dict["Z7"] = Z6.conjugate()
-        point_dict["Z8"] = Z5.conjugate()
-        point_dict["Z9"] = Z4.conjugate()
-        point_dict["Z10"] = Z3.conjugate()
-        point_dict["Z11"] = Z2.conjugate()
-        point_dict["Z12"] = Z1.conjugate()
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -1118,3 +978,143 @@ class SlotW29(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        self : SlotW29
+            A SlotW29 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Z1 = point_dict["Z1"]
+        Z2 = point_dict["Z2"]
+        Z3 = point_dict["Z3"]
+        Z4 = point_dict["Z4"]
+        Z5 = point_dict["Z5"]
+        Z6 = point_dict["Z6"]
+        Z7 = point_dict["Z7"]
+        Z8 = point_dict["Z8"]
+        Z9 = point_dict["Z9"]
+        Z10 = point_dict["Z10"]
+        Z11 = point_dict["Z11"]
+        Z12 = point_dict["Z12"]
+
+        # Creation of curve
+        line_dict = {}
+        if self.H0 > 0:
+            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
+        else:
+            line_dict["1-2"] = None
+
+        if self.W0 != self.W1:
+            line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+        else:
+            line_dict["2-3"] = None
+
+        if self.H1 > 0:
+            line_dict["3-4"] = Segment(begin=Z3, end=Z4)
+        else:
+            line_dict["3-4"] = None
+        if self.W1 != self.W2:
+            line_dict["4-5"] = Segment(begin=Z4, end=Z5)
+        else:
+            line_dict["4-5"] = None
+        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
+        line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
+        if self.W1 != self.W2:
+            line_dict["8-9"] = Segment(begin=Z8, end=Z9)
+        else:
+            line_dict["8-9"] = None
+        if self.H1 > 0:
+            line_dict["9-10"] = Segment(begin=Z9, end=Z10)
+        else:
+            line_dict["9-10"] = None
+
+        if self.W0 != self.W1:
+            line_dict["10-11"] = Segment(begin=Z10, end=Z11)
+        else:
+            line_dict["10-11"] = None
+
+        if self.H0 > 0:
+            line_dict["11-12"] = Segment(begin=Z11, end=Z12)
+        else:
+            line_dict["11-12"] = None
+
+        # Closing Arc (Rbo)
+        line_dict["12-1"] = Arc1(
+            begin=Z12, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
+        )
+
+        # Closing Active part
+        line_dict["4-9"] = Segment(begin=Z4, end=Z9)
+        line_dict["9-4"] = Segment(begin=Z9, end=Z4)
+
+        line_dict["11-2"] = Segment(begin=Z11, end=Z2)
+        line_dict["2-11"] = Segment(begin=Z2, end=Z11)
+
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotW29
+            A SlotW29 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+        """
+        Rbo = self.get_Rbo(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z12|| = W0
+        alpha = np.arcsin(self.W0 / (2 * Rbo))
+
+        Z0 = Rbo * np.exp(1j * 0)
+        Z1 = Z0 * np.exp(-1j * alpha)
+
+        if self.is_outwards(lam=lam):
+            Z2 = Z1 + self.H0
+            Z3 = Z2 - (self.W1 - self.W0) * 1j / 2.0
+            Z4 = Z3 + self.H1
+            Z5 = Z4 - (self.W2 - self.W1) * 1j / 2.0
+            Z6 = Z5 + self.H2
+        else:
+            Z2 = Z1 - self.H0
+            Z3 = Z2 - (self.W1 - self.W0) * 1j / 2.0
+            Z4 = Z3 - self.H1
+            Z5 = Z4 - (self.W2 - self.W1) * 1j / 2.0
+            Z6 = Z5 - self.H2
+
+        point_dict = {}
+
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        # symetry
+        point_dict["Z7"] = Z6.conjugate()
+        point_dict["Z8"] = Z5.conjugate()
+        point_dict["Z9"] = Z4.conjugate()
+        point_dict["Z10"] = Z3.conjugate()
+        point_dict["Z11"] = Z2.conjugate()
+        point_dict["Z12"] = Z1.conjugate()
+        return point_dict

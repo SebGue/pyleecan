@@ -58,13 +58,6 @@ class _FEMMHandler(object):
         if is_windows_os:
             pythoncom.CoInitialize()
 
-    def _pyfemm(self) -> dict[str, Callable[..., Any]]:
-        """Functions of pyfemm sending through this handler (made once)."""
-        commands = self.__dict__.get("_commands")
-        if commands is None:
-            commands = self.__dict__["_commands"] = _bind_pyfemm(self)
-        return commands
-
     def callfemm(self, myString):
         """Send a command, and return its values."""
         HandleToFEMM: Any = self.HandleToFEMM
@@ -153,6 +146,13 @@ class _FEMMHandler(object):
             file.write(script)
         self.callfemm(f'dofile("{path}")')
         os.remove(path)
+
+    def _pyfemm(self) -> dict[str, Callable[..., Any]]:
+        """Functions of pyfemm sending through this handler (made once)."""
+        commands = self.__dict__.get("_commands")
+        if commands is None:
+            commands = self.__dict__["_commands"] = _bind_pyfemm(self)
+        return commands
 
 
 def _read_result(text):

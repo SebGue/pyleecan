@@ -34,21 +34,6 @@ class TreeEditModel(QAbstractItemModel):
 
         self.objChanged.connect(self.updateItem)
 
-    def _get_object(self, item):
-        """
-        Get the object that is referenced by the 'item' indirecly, i.e. from its parent.
-        """
-        parent = item.parent().object()
-
-        if item.parent().name() == "root":
-            ref_obj = self._obj
-        elif isinstance(parent, (list, dict)):
-            ref_obj = parent[item.index()]
-        else:
-            ref_obj = getattr(parent, item.name())
-
-        return ref_obj
-
     def columnCount(self, parent=QModelIndex()):
         """Get the number of columns of the model."""
         if self.rootItem is not None:
@@ -324,3 +309,18 @@ class TreeEditModel(QAbstractItemModel):
 
         self.layoutChanged.emit()
         self.dataChanged.emit(QModelIndex(), QModelIndex())
+
+    def _get_object(self, item):
+        """
+        Get the object that is referenced by the 'item' indirecly, i.e. from its parent.
+        """
+        parent = item.parent().object()
+
+        if item.parent().name() == "root":
+            ref_obj = self._obj
+        elif isinstance(parent, (list, dict)):
+            ref_obj = parent[item.index()]
+        else:
+            ref_obj = getattr(parent, item.name())
+
+        return ref_obj

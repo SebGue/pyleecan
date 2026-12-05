@@ -49,34 +49,6 @@ class VentilationCirc(Hole):
     D0: float = Field(default=1, ge=0)
     H0: float = Field(default=1, ge=0)
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Hole.
-
-        Parameters
-        ----------
-        self : VentilationCirc
-            A VentilationCirc object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-        """
-        Rbo = self.get_Rbo(lam=lam)
-
-        Z1 = (self.H0 - self.D0 / 2) * np.exp(1j * self.Alpha0)
-        Z2 = (self.H0 + self.D0 / 2) * np.exp(1j * self.Alpha0)
-        Zc = (self.H0) * np.exp(1j * self.Alpha0)
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Zc"] = Zc
-        return point_dict
-
     def build_geometry(
         self,
         alpha: float = 0,
@@ -457,3 +429,31 @@ class VentilationCirc(Hole):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Hole.
+
+        Parameters
+        ----------
+        self : VentilationCirc
+            A VentilationCirc object
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+        """
+        Rbo = self.get_Rbo(lam=lam)
+
+        Z1 = (self.H0 - self.D0 / 2) * np.exp(1j * self.Alpha0)
+        Z2 = (self.H0 + self.D0 / 2) * np.exp(1j * self.Alpha0)
+        Zc = (self.H0) * np.exp(1j * self.Alpha0)
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Zc"] = Zc
+        return point_dict

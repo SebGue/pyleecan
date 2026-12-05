@@ -72,6 +72,58 @@ class Section(Elmer):
             self._statements.__setitem__(key, value)
             self._comments.__setitem__(key, None)
 
+    def keys(self):
+        """Return keys to behave like a dict."""
+        return self._statements.keys()
+
+    def pop(self, key):
+        """
+        Remove the item with the given key and return it.
+        """
+        if key not in self.keys():
+            raise ElmerSectionError("Key doesn't exist.")
+
+        value = self._statements.pop(key)
+        comment = self._comments.pop(key)
+
+        return (value, comment)
+
+    def write(self, stream=None):
+        """Write the Elmer SIF section to a stream. If no stream is given, the method
+        will return a StringIO.
+        """
+        if not stream:
+            stream = StringIO()
+
+        # if section has an 'id' write a numbered sections
+        if self.id:
+            nbr = str(self.id)
+        else:
+            nbr = ""
+
+        # write section header
+        stream.write(self.NEWLINE)
+        if self.comment:
+            stream.write("! " + self.comment)
+            stream.write(self.NEWLINE)
+        stream.write(self.section + " " + nbr)
+
+        # write section entries
+        for key in self.keys():
+            n = ""
+            value, comment = self[key]
+            if isinstance(value, list) and len(value) > 1:
+                n = "(" + str(len(value)) + ")"
+            stream.write(self.NEWLINE + self.INDENT)
+            stream.write(key + n + " = " + self._convert(value))
+            if comment:
+                stream.write(self.INDENT + "! " + comment)
+
+        # end section
+        stream.write(self.NEWLINE + self.END + self.NEWLINE)
+
+        return stream
+
     @property
     def _comments(self):
         """Legacy name of comments."""
@@ -126,58 +178,6 @@ class Section(Elmer):
     @_statements.setter
     def _statements(self, value):
         self.statements = value
-
-    def keys(self):
-        """Return keys to behave like a dict."""
-        return self._statements.keys()
-
-    def pop(self, key):
-        """
-        Remove the item with the given key and return it.
-        """
-        if key not in self.keys():
-            raise ElmerSectionError("Key doesn't exist.")
-
-        value = self._statements.pop(key)
-        comment = self._comments.pop(key)
-
-        return (value, comment)
-
-    def write(self, stream=None):
-        """Write the Elmer SIF section to a stream. If no stream is given, the method
-        will return a StringIO.
-        """
-        if not stream:
-            stream = StringIO()
-
-        # if section has an 'id' write a numbered sections
-        if self.id:
-            nbr = str(self.id)
-        else:
-            nbr = ""
-
-        # write section header
-        stream.write(self.NEWLINE)
-        if self.comment:
-            stream.write("! " + self.comment)
-            stream.write(self.NEWLINE)
-        stream.write(self.section + " " + nbr)
-
-        # write section entries
-        for key in self.keys():
-            n = ""
-            value, comment = self[key]
-            if isinstance(value, list) and len(value) > 1:
-                n = "(" + str(len(value)) + ")"
-            stream.write(self.NEWLINE + self.INDENT)
-            stream.write(key + n + " = " + self._convert(value))
-            if comment:
-                stream.write(self.INDENT + "! " + comment)
-
-        # end section
-        stream.write(self.NEWLINE + self.END + self.NEWLINE)
-
-        return stream
 
 
 class File(str):

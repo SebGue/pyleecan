@@ -52,10 +52,6 @@ class CondType12(Conductor):
     Wins_wire: float | None = Field(default=0, ge=0)
     Kwoh: float | None = Field(default=0.5, ge=0)
 
-    def _Wins_wire(self) -> float:
-        """Thickness of the strand insulation (None: no insulation)."""
-        return 0 if self.Wins_wire is None else self.Wins_wire
-
     def check(self) -> None:
         """Check that the Conductor object is correct.
 
@@ -560,3 +556,7 @@ class CondType12(Conductor):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _Wins_wire(self) -> float:
+        """Thickness of the strand insulation (None: no insulation)."""
+        return 0 if self.Wins_wire is None else self.Wins_wire

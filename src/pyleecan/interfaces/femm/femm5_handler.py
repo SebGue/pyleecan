@@ -46,48 +46,6 @@ class _FEMM5Handler(_FEMMHandler):
         self.process: subprocess.Popen | None = None
         self.port: int | None = None
 
-    def _send(self, command):
-        """Text given by FEMM for a command."""
-        sock: Any = self.HandleToFEMM
-        if sock is None:
-            raise FEMMError("FEMM is not open (HandleToFEMM)")
-        try:
-            # Escaped: FEMM reads the command as Python code
-            sock.sendall((command.replace("\\", "\\\\") + "\n").encode("utf-8"))
-            line = self.file.readline()
-        except OSError as error:
-            raise FEMMError(f"Connection to FEMM lost: {error}") from error
-        if not line:
-            raise FEMMError("Connection to FEMM lost")
-        text = line.decode("utf-8").rstrip("\r\n")
-        if text.startswith("error:"):
-            raise FEMMError(text)
-        return text
-
-    def _start(self, path):
-        """Start the process and connect to it, True if it works."""
-        self.port = _free_port()
-        self.process = subprocess.Popen(
-            [path, "--port", str(self.port)],
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        end = time.monotonic() + START_DELAY
-        while time.monotonic() < end and self.process.poll() is None:
-            try:
-                sock = socket.create_connection((HOST, self.port), timeout=0.2)
-            except OSError:
-                time.sleep(0.01)
-                continue
-            sock.settimeout(None)  # A computation can be long
-            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-            self.HandleToFEMM = sock
-            self.file = sock.makefile("rb")
-            return True
-        self.closefemm()
-        return False
-
     def call_array(self, command, size):
         """Array (n, size) of the numbers given by a command (the whole mesh in one call)."""
         values = self._send(command).split("\t")
@@ -156,6 +114,48 @@ class _FEMM5Handler(_FEMMHandler):
         self.callfemm(
             "setcurrentdirectory(" + self.quote(self.fixpath(os.getcwd())) + ")"
         )
+
+    def _send(self, command):
+        """Text given by FEMM for a command."""
+        sock: Any = self.HandleToFEMM
+        if sock is None:
+            raise FEMMError("FEMM is not open (HandleToFEMM)")
+        try:
+            # Escaped: FEMM reads the command as Python code
+            sock.sendall((command.replace("\\", "\\\\") + "\n").encode("utf-8"))
+            line = self.file.readline()
+        except OSError as error:
+            raise FEMMError(f"Connection to FEMM lost: {error}") from error
+        if not line:
+            raise FEMMError("Connection to FEMM lost")
+        text = line.decode("utf-8").rstrip("\r\n")
+        if text.startswith("error:"):
+            raise FEMMError(text)
+        return text
+
+    def _start(self, path):
+        """Start the process and connect to it, True if it works."""
+        self.port = _free_port()
+        self.process = subprocess.Popen(
+            [path, "--port", str(self.port)],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        end = time.monotonic() + START_DELAY
+        while time.monotonic() < end and self.process.poll() is None:
+            try:
+                sock = socket.create_connection((HOST, self.port), timeout=0.2)
+            except OSError:
+                time.sleep(0.01)
+                continue
+            sock.settimeout(None)  # A computation can be long
+            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            self.HandleToFEMM = sock
+            self.file = sock.makefile("rb")
+            return True
+        self.closefemm()
+        return False
 
 
 def find_femm5(is_window: bool = False) -> str | None:

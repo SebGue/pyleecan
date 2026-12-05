@@ -57,63 +57,6 @@ class SlotM15(Slot):
     H1: float = Field(default=0.001, ge=0)
     Rtopm: float = Field(default=0.001, ge=0)
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotM15
-            A SlotM15 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
-
-        # alpha_lim = 2 * arcsin(self.W1 * 0.5 / self.Rtopm)  # Angle of the top arc
-        # H_top_arc = self.Rtopm * (1 - cos(alpha_lim / 2))  # Height of the top arc
-        if self.is_outwards(lam=lam):
-            Z2 = (Rbo + self.H0) * np.exp(-1j * self.W0 / 2)
-        else:  # inward slot
-            Z2 = (Rbo - self.H0) * np.exp(-1j * self.W0 / 2)
-
-        alpha_M = float(np.arcsin(self.W1 / (2 * abs(Z2))))
-        ZM1 = abs(Z2) * np.exp(-1j * alpha_M)
-        if self.is_outwards(lam=lam):
-            ZM0 = abs(Z2) - self.H1
-            Zc = ZM0 + self.Rtopm
-        else:  # inward slot
-            ZM0 = abs(Z2) + self.H1
-            Zc = ZM0 - self.Rtopm
-
-        sign = -1 if self.is_outwards(lam=lam) else 1
-        x = abs(Z2) - sign * (
-            -self.H1 + self.Rtopm - (self.Rtopm**2 - self.W1**2 / 4) ** 0.5
-        )
-        ZM2 = x - 1j * self.W1 / 2
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["ZM1"] = ZM1
-        point_dict["ZM2"] = ZM2
-        point_dict["ZM0"] = ZM0
-        point_dict["Zc"] = Zc
-        # symetry
-        point_dict["Z3"] = Z2.conjugate()
-        point_dict["Z4"] = Z1.conjugate()
-        point_dict["ZM3"] = ZM2.conjugate()
-        point_dict["ZM4"] = ZM1.conjugate()
-
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -662,3 +605,60 @@ class SlotM15(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotM15
+            A SlotM15 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
+
+        # alpha_lim = 2 * arcsin(self.W1 * 0.5 / self.Rtopm)  # Angle of the top arc
+        # H_top_arc = self.Rtopm * (1 - cos(alpha_lim / 2))  # Height of the top arc
+        if self.is_outwards(lam=lam):
+            Z2 = (Rbo + self.H0) * np.exp(-1j * self.W0 / 2)
+        else:  # inward slot
+            Z2 = (Rbo - self.H0) * np.exp(-1j * self.W0 / 2)
+
+        alpha_M = float(np.arcsin(self.W1 / (2 * abs(Z2))))
+        ZM1 = abs(Z2) * np.exp(-1j * alpha_M)
+        if self.is_outwards(lam=lam):
+            ZM0 = abs(Z2) - self.H1
+            Zc = ZM0 + self.Rtopm
+        else:  # inward slot
+            ZM0 = abs(Z2) + self.H1
+            Zc = ZM0 - self.Rtopm
+
+        sign = -1 if self.is_outwards(lam=lam) else 1
+        x = abs(Z2) - sign * (
+            -self.H1 + self.Rtopm - (self.Rtopm**2 - self.W1**2 / 4) ** 0.5
+        )
+        ZM2 = x - 1j * self.W1 / 2
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["ZM1"] = ZM1
+        point_dict["ZM2"] = ZM2
+        point_dict["ZM0"] = ZM0
+        point_dict["Zc"] = Zc
+        # symetry
+        point_dict["Z3"] = Z2.conjugate()
+        point_dict["Z4"] = Z1.conjugate()
+        point_dict["ZM3"] = ZM2.conjugate()
+        point_dict["ZM4"] = ZM1.conjugate()
+
+        return point_dict

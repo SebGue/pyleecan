@@ -72,123 +72,6 @@ class EEC_SCIM(EEC):
     Lm: float | None = None
     Im: Complex | None = None
 
-    def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
-        """Calculate magnetizing flux (not used).
-
-        Parameters
-        ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
-        out: Output
-            An Output object
-
-        Returns
-        ------
-        Phi_s : float
-            Stator flux linkage [Wb]
-        Phi_r : float
-            Rotor flux linkage [Wb]
-        """
-
-        # TODO add fix for single time value
-        # TODO add option to calculate RMS instead of mean fluxlinkage
-
-        # some readability
-        logger = get_logger(self)
-        machine = out.simu.machine
-        p = machine.rotor.winding.p
-        qsr = machine.rotor.winding.qs
-        sym, is_anti_per = machine.comp_periodicity_spatial()
-        sym = sym
-
-        # get the fluxlinkages
-        if not out.mag.Phi_wind:
-            raise FieldMissingError(
-                "OutMag.Phi_wind is empty: the simulation stored no winding flux linkage"
-            )
-        if out.simu.mag is None:
-            raise FieldMissingError(
-                "Simulation.mag is None: the simulation has no magnetic model"
-            )
-        Phi = out.mag.Phi_wind[ROTOR_LAB + "-0"].get_along("time", "phase")[
-            "Phi_{wind}"
-        ]
-
-        # reconstruct fluxlinkage in case of (anti) periodicity
-        if out.simu.mag.is_periodicity_a:
-            # reconstruct anti periodicity
-            if is_anti_per:
-                qsr_eff = qsr // (sym * (1 + is_anti_per))
-                for ii in range(qsr_eff):
-                    if not all(np.isnan(Phi[:, ii + qsr_eff]).tolist()):
-                        logger.warning(
-                            f"{type(self).__name__}: "
-                            + f"Rotor fluxlinkage of bar {ii + qsr_eff} will be overridden."
-                        )
-                    Phi[:, ii + qsr_eff] = -Phi[:, ii]
-            # reconstruct periodicity
-            if sym != 1:
-                qsr_eff = qsr // sym
-                if not all(np.isnan(Phi[:, qsr_eff:]).tolist()):
-                    logger.warning(
-                        f"{type(self).__name__}: "
-                        + f"Rotor fluxlinkage of bar "
-                        + "starting with {qsr_eff} will be overridden."
-                    )
-                for ii in range(sym - 1):
-                    id0 = qsr_eff * (ii + 1)
-                    id1 = qsr_eff * (ii + 2)
-                    Phi[:, id0:id1] = Phi[:, :qsr_eff]
-
-            # rescale
-            Phi = Phi / (sym * (1 + is_anti_per))
-
-        # compute mean value of periodic bar flux linkage
-        Phi_ab = np.zeros([Phi.shape[0], 2])
-        if (qsr % p) == 0:
-            qsr_per_pole = qsr // p
-            for ii in range(p):
-                id0 = qsr_per_pole * ii
-                id1 = qsr_per_pole * (ii + 1)
-                Phi_ab += n2abc(Phi[:, id0:id1]) / p
-        else:
-            logger.warning(f"{type(self).__name__}: " + "Not Implemented Yet")
-
-        # compute rotor and stator flux linkage
-        Phi_r = abs(Phi_ab[:, 0] + 1j * Phi_ab[:, 1]).mean() / np.sqrt(2)
-        Phi_ab = n2abc(
-            out.mag.Phi_wind[STATOR_LAB + "-0"].get_along("time", "phase")["Phi_{wind}"]
-        )
-        Phi_s = abs(Phi_ab[:, 0] + 1j * Phi_ab[:, 1]).mean() / np.sqrt(2)
-
-        return Phi_s, Phi_r
-
-    def _comp_Lm_FEA(
-        self, machine: Machine, K21Z: float, Xke_skinS: float
-    ) -> tuple[float, float]:
-        """Calculate magnetizing flux (not used).
-
-        Parameters
-        ----------
-        self : EEC_SCIM
-            an EEC_SCIM object
-        machine: Machine
-            A Machine object
-        K21Z: float
-            Stator to rotor impedance ratio
-        Xke_skinS: float
-            Skin effect on stator inductance
-
-        Returns
-        ------
-        Phi_s : float
-            Stator magnetizing flux [Wb]
-        I_m : float
-            Stator magnetizing current [A]
-        """
-
-        raise NotImplementedError("EEC_SCIM._comp_Lm_FEA is not finished (as in v1)")
-
     def clear_parameters(self) -> None:
         """Clear all the parameters of an EEC_SCIM.
 
@@ -735,3 +618,120 @@ class EEC_SCIM(EEC):
             raise Exception("LUT must contains Lm/Im tables to solve EEC_SCIM")
         self.Lm_table = eec_ref.Lm_table / Xke_skinS_ref * self.Xke_skinS
         self.Im_table = eec_ref.Im_table
+
+    def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
+        """Calculate magnetizing flux (not used).
+
+        Parameters
+        ----------
+        self : EEC_SCIM
+            an EEC_SCIM object
+        out: Output
+            An Output object
+
+        Returns
+        ------
+        Phi_s : float
+            Stator flux linkage [Wb]
+        Phi_r : float
+            Rotor flux linkage [Wb]
+        """
+
+        # TODO add fix for single time value
+        # TODO add option to calculate RMS instead of mean fluxlinkage
+
+        # some readability
+        logger = get_logger(self)
+        machine = out.simu.machine
+        p = machine.rotor.winding.p
+        qsr = machine.rotor.winding.qs
+        sym, is_anti_per = machine.comp_periodicity_spatial()
+        sym = sym
+
+        # get the fluxlinkages
+        if not out.mag.Phi_wind:
+            raise FieldMissingError(
+                "OutMag.Phi_wind is empty: the simulation stored no winding flux linkage"
+            )
+        if out.simu.mag is None:
+            raise FieldMissingError(
+                "Simulation.mag is None: the simulation has no magnetic model"
+            )
+        Phi = out.mag.Phi_wind[ROTOR_LAB + "-0"].get_along("time", "phase")[
+            "Phi_{wind}"
+        ]
+
+        # reconstruct fluxlinkage in case of (anti) periodicity
+        if out.simu.mag.is_periodicity_a:
+            # reconstruct anti periodicity
+            if is_anti_per:
+                qsr_eff = qsr // (sym * (1 + is_anti_per))
+                for ii in range(qsr_eff):
+                    if not all(np.isnan(Phi[:, ii + qsr_eff]).tolist()):
+                        logger.warning(
+                            f"{type(self).__name__}: "
+                            + f"Rotor fluxlinkage of bar {ii + qsr_eff} will be overridden."
+                        )
+                    Phi[:, ii + qsr_eff] = -Phi[:, ii]
+            # reconstruct periodicity
+            if sym != 1:
+                qsr_eff = qsr // sym
+                if not all(np.isnan(Phi[:, qsr_eff:]).tolist()):
+                    logger.warning(
+                        f"{type(self).__name__}: "
+                        + f"Rotor fluxlinkage of bar "
+                        + "starting with {qsr_eff} will be overridden."
+                    )
+                for ii in range(sym - 1):
+                    id0 = qsr_eff * (ii + 1)
+                    id1 = qsr_eff * (ii + 2)
+                    Phi[:, id0:id1] = Phi[:, :qsr_eff]
+
+            # rescale
+            Phi = Phi / (sym * (1 + is_anti_per))
+
+        # compute mean value of periodic bar flux linkage
+        Phi_ab = np.zeros([Phi.shape[0], 2])
+        if (qsr % p) == 0:
+            qsr_per_pole = qsr // p
+            for ii in range(p):
+                id0 = qsr_per_pole * ii
+                id1 = qsr_per_pole * (ii + 1)
+                Phi_ab += n2abc(Phi[:, id0:id1]) / p
+        else:
+            logger.warning(f"{type(self).__name__}: " + "Not Implemented Yet")
+
+        # compute rotor and stator flux linkage
+        Phi_r = abs(Phi_ab[:, 0] + 1j * Phi_ab[:, 1]).mean() / np.sqrt(2)
+        Phi_ab = n2abc(
+            out.mag.Phi_wind[STATOR_LAB + "-0"].get_along("time", "phase")["Phi_{wind}"]
+        )
+        Phi_s = abs(Phi_ab[:, 0] + 1j * Phi_ab[:, 1]).mean() / np.sqrt(2)
+
+        return Phi_s, Phi_r
+
+    def _comp_Lm_FEA(
+        self, machine: Machine, K21Z: float, Xke_skinS: float
+    ) -> tuple[float, float]:
+        """Calculate magnetizing flux (not used).
+
+        Parameters
+        ----------
+        self : EEC_SCIM
+            an EEC_SCIM object
+        machine: Machine
+            A Machine object
+        K21Z: float
+            Stator to rotor impedance ratio
+        Xke_skinS: float
+            Skin effect on stator inductance
+
+        Returns
+        ------
+        Phi_s : float
+            Stator magnetizing flux [Wb]
+        I_m : float
+            Stator magnetizing current [A]
+        """
+
+        raise NotImplementedError("EEC_SCIM._comp_Lm_FEA is not finished (as in v1)")

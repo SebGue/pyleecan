@@ -102,10 +102,6 @@ class Magnetics(PyleecanModel):
 
         def build_MS_sliced(self, *args: Any, **kwargs: Any) -> Any: ...
 
-    def _is_mesh_needed(self) -> bool:
-        """True if the mesh solution is computed: asked (``is_get_meshsolution``) or needed by the losses."""
-        return self.is_get_meshsolution or bool(self.loss_dict)
-
     def comp_axes(self, output: Output) -> dict[str, Data]:
         """Compute the axes required in any Magnetics module.
 
@@ -663,3 +659,7 @@ class Magnetics(PyleecanModel):
                 self.solve_slice(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
             )
         return out_dict_list
+
+    def _is_mesh_needed(self) -> bool:
+        """True if the mesh solution is computed: asked (``is_get_meshsolution``) or needed by the losses."""
+        return self.is_get_meshsolution or bool(self.loss_dict)

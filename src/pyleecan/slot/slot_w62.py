@@ -77,154 +77,6 @@ class SlotW62(Slot):
     W3: float = Field(default=0.0, ge=0)
     H3: float = Field(default=0.0, ge=0)
 
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
-
-        Parameters
-        ----------
-        self : SlotW62
-            A SlotW62 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-        point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
-        Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
-        Z5 = point_dict["Z5"]
-        Z6 = point_dict["Z6"]
-        Z7 = point_dict["Z7"]
-        Z8 = point_dict["Z8"]
-
-        Zw1 = point_dict["Zw1"]
-        Zw2 = point_dict["Zw2"]
-        Zw3 = point_dict["Zw3"]
-        Zw4 = point_dict["Zw4"]
-
-        Zw1s = point_dict["Zw1s"]
-        Zw2s = point_dict["Zw2s"]
-        Zw3s = point_dict["Zw3s"]
-        Zw4s = point_dict["Zw4s"]
-
-        # Creation of curve
-        line_dict = {}
-        line_dict["1-2"] = Segment(begin=Z1, end=Z2)
-        if Z2 != Z3:
-            line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-        else:
-            line_dict["2-3"] = None
-        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
-        line_dict["4-5"] = Arc1(begin=Z4, end=Z5, radius=abs(Z4))
-        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
-        if Z6 != Z7:
-            line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-        else:
-            line_dict["6-7"] = None
-
-        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
-        line_dict["8-1"] = Arc1(begin=Z8, end=Z1, radius=-Rbo, is_trigo_direction=False)
-
-        # Winding lines
-        line_dict["w3-w4"] = Segment(begin=Zw3, end=Zw4)
-        line_dict["w4-w1"] = Segment(begin=Zw4, end=Zw1)
-        line_dict["w1-w2"] = Segment(begin=Zw1, end=Zw2)
-        line_dict["w2-w3"] = Segment(begin=Zw2, end=Zw3)
-
-        line_dict["w3s-w4s"] = Segment(begin=Zw3s, end=Zw4s)
-        line_dict["w4s-w1s"] = Segment(begin=Zw4s, end=Zw1s)
-        line_dict["w1s-w2s"] = Segment(begin=Zw1s, end=Zw2s)
-        line_dict["w2s-w3s"] = Segment(begin=Zw2s, end=Zw3s)
-
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinate needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotW62
-            A SlotW62 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-        hsp = np.pi / self.Zs  # Half slot pitch
-
-        alpha2 = np.arcsin(self.W1 / (2 * Rbo))
-
-        # Point used to define geometry of slot
-        Z1 = Rbo * np.exp(-1j * hsp)
-        Z1 = Z1 * np.exp(1j * hsp)
-        Z1 = Z1 * np.exp(1j * alpha2)
-
-        Z2 = Z1 - self.H1
-        Z3 = Z2 - ((self.W1 - self.W0) / 2) * 1j
-        Z4 = Z3 - self.H0
-
-        # Zw are points used to define geometry of winding
-        Zw1 = Z3 + self.W3 * 1j - self.H3
-        Zw2 = Zw1 - self.H2
-        Zw3 = Zw2 + self.W2 * 1j
-        Zw4 = Zw1 + self.W2 * 1j
-
-        # Set points in correct base with a rotation
-        Z1 = Z1 * np.exp(-1j * hsp)
-        Z2 = Z2 * np.exp(-1j * hsp)
-        Z3 = Z3 * np.exp(-1j * hsp)
-        Z4 = Z4 * np.exp(-1j * hsp)
-        Zw1 = Zw1 * np.exp(-1j * hsp)
-        Zw2 = Zw2 * np.exp(-1j * hsp)
-        Zw3 = Zw3 * np.exp(-1j * hsp)
-        Zw4 = Zw4 * np.exp(-1j * hsp)
-
-        # symetry
-        Z5 = Z4.conjugate()
-        Z6 = Z3.conjugate()
-        Z7 = Z2.conjugate()
-        Z8 = Z1.conjugate()
-
-        Zw1s = Zw1.conjugate()
-        Zw2s = Zw2.conjugate()
-        Zw3s = Zw3.conjugate()
-        Zw4s = Zw4.conjugate()
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        point_dict["Z7"] = Z7
-        point_dict["Z8"] = Z8
-
-        point_dict["Zw1"] = Zw1
-        point_dict["Zw2"] = Zw2
-        point_dict["Zw3"] = Zw3
-        point_dict["Zw4"] = Zw4
-        point_dict["Zw1s"] = Zw1s
-        point_dict["Zw2s"] = Zw2s
-        point_dict["Zw3s"] = Zw3s
-        point_dict["Zw4s"] = Zw4s
-
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -963,3 +815,151 @@ class SlotW62(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        self : SlotW62
+            A SlotW62 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Z1 = point_dict["Z1"]
+        Z2 = point_dict["Z2"]
+        Z3 = point_dict["Z3"]
+        Z4 = point_dict["Z4"]
+        Z5 = point_dict["Z5"]
+        Z6 = point_dict["Z6"]
+        Z7 = point_dict["Z7"]
+        Z8 = point_dict["Z8"]
+
+        Zw1 = point_dict["Zw1"]
+        Zw2 = point_dict["Zw2"]
+        Zw3 = point_dict["Zw3"]
+        Zw4 = point_dict["Zw4"]
+
+        Zw1s = point_dict["Zw1s"]
+        Zw2s = point_dict["Zw2s"]
+        Zw3s = point_dict["Zw3s"]
+        Zw4s = point_dict["Zw4s"]
+
+        # Creation of curve
+        line_dict = {}
+        line_dict["1-2"] = Segment(begin=Z1, end=Z2)
+        if Z2 != Z3:
+            line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+        else:
+            line_dict["2-3"] = None
+        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
+        line_dict["4-5"] = Arc1(begin=Z4, end=Z5, radius=abs(Z4))
+        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
+        if Z6 != Z7:
+            line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+        else:
+            line_dict["6-7"] = None
+
+        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
+        line_dict["8-1"] = Arc1(begin=Z8, end=Z1, radius=-Rbo, is_trigo_direction=False)
+
+        # Winding lines
+        line_dict["w3-w4"] = Segment(begin=Zw3, end=Zw4)
+        line_dict["w4-w1"] = Segment(begin=Zw4, end=Zw1)
+        line_dict["w1-w2"] = Segment(begin=Zw1, end=Zw2)
+        line_dict["w2-w3"] = Segment(begin=Zw2, end=Zw3)
+
+        line_dict["w3s-w4s"] = Segment(begin=Zw3s, end=Zw4s)
+        line_dict["w4s-w1s"] = Segment(begin=Zw4s, end=Zw1s)
+        line_dict["w1s-w2s"] = Segment(begin=Zw1s, end=Zw2s)
+        line_dict["w2s-w3s"] = Segment(begin=Zw2s, end=Zw3s)
+
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinate needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotW62
+            A SlotW62 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+        hsp = np.pi / self.Zs  # Half slot pitch
+
+        alpha2 = np.arcsin(self.W1 / (2 * Rbo))
+
+        # Point used to define geometry of slot
+        Z1 = Rbo * np.exp(-1j * hsp)
+        Z1 = Z1 * np.exp(1j * hsp)
+        Z1 = Z1 * np.exp(1j * alpha2)
+
+        Z2 = Z1 - self.H1
+        Z3 = Z2 - ((self.W1 - self.W0) / 2) * 1j
+        Z4 = Z3 - self.H0
+
+        # Zw are points used to define geometry of winding
+        Zw1 = Z3 + self.W3 * 1j - self.H3
+        Zw2 = Zw1 - self.H2
+        Zw3 = Zw2 + self.W2 * 1j
+        Zw4 = Zw1 + self.W2 * 1j
+
+        # Set points in correct base with a rotation
+        Z1 = Z1 * np.exp(-1j * hsp)
+        Z2 = Z2 * np.exp(-1j * hsp)
+        Z3 = Z3 * np.exp(-1j * hsp)
+        Z4 = Z4 * np.exp(-1j * hsp)
+        Zw1 = Zw1 * np.exp(-1j * hsp)
+        Zw2 = Zw2 * np.exp(-1j * hsp)
+        Zw3 = Zw3 * np.exp(-1j * hsp)
+        Zw4 = Zw4 * np.exp(-1j * hsp)
+
+        # symetry
+        Z5 = Z4.conjugate()
+        Z6 = Z3.conjugate()
+        Z7 = Z2.conjugate()
+        Z8 = Z1.conjugate()
+
+        Zw1s = Zw1.conjugate()
+        Zw2s = Zw2.conjugate()
+        Zw3s = Zw3.conjugate()
+        Zw4s = Zw4.conjugate()
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        point_dict["Z7"] = Z7
+        point_dict["Z8"] = Z8
+
+        point_dict["Zw1"] = Zw1
+        point_dict["Zw2"] = Zw2
+        point_dict["Zw3"] = Zw3
+        point_dict["Zw4"] = Zw4
+        point_dict["Zw1s"] = Zw1s
+        point_dict["Zw2s"] = Zw2s
+        point_dict["Zw3s"] = Zw3s
+        point_dict["Zw4s"] = Zw4s
+
+        return point_dict

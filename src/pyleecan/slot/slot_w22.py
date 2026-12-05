@@ -59,120 +59,6 @@ class SlotW22(Slot):
     H2: float = Field(default=0.04, ge=0)
     W2: float = Field(default=0.08725, ge=0)
 
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
-
-        Parameters
-        ----------
-        self : SlotW22
-            A SlotW22 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-
-        point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
-        Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
-        Z5 = point_dict["Z5"]
-        Z6 = point_dict["Z6"]
-        Z7 = point_dict["Z7"]
-        Z8 = point_dict["Z8"]
-        Zc = 0
-
-        # Creation of curve
-        line_dict = {}
-        if self.H0 > 0:
-            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
-        else:
-            line_dict["1-2"] = None
-
-        if self.W2 != self.W0:
-            line_dict["2-3"] = Arc2(begin=Z2, center=Zc, angle=-(self.W2 - self.W0) / 2)
-        else:
-            line_dict["2-3"] = None
-        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
-        line_dict["4-5"] = Arc2(begin=Z4, center=Zc, angle=self.W2)
-        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
-        if self.W2 != self.W0:
-            line_dict["6-7"] = Arc2(begin=Z6, center=Zc, angle=-(self.W2 - self.W0) / 2)
-        else:
-            line_dict["6-7"] = None
-
-        if self.H0 > 0:
-            line_dict["7-8"] = Segment(begin=Z7, end=Z8)
-        else:
-            line_dict["7-8"] = None
-
-        # Closing Arc (Rbo)
-        line_dict["8-1"] = Arc1(
-            begin=Z8, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
-        )
-
-        # Closing Active part
-        line_dict["2-7"] = Arc1(
-            begin=Z2,
-            end=Z7,
-            radius=abs(Z7),
-            is_trigo_direction=True,
-        )
-        line_dict["7-2"] = Arc1(
-            begin=Z7,
-            end=Z2,
-            radius=-abs(Z7),
-            is_trigo_direction=False,
-        )
-
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotW22
-            A SlotW22 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-        """
-        Rbo = self.get_Rbo(lam=lam)
-
-        # comp point coordinate (in complex)
-        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
-        if self.is_outwards(lam=lam):
-            R1 = Rbo + self.H0
-            R2 = Rbo + self.H0 + self.H2
-        else:  # inward slot
-            R1 = Rbo - self.H0
-            R2 = Rbo - self.H0 - self.H2
-        Z2 = R1 * np.exp(-1j * self.W0 / 2.0)
-        Z3 = R1 * np.exp(-1j * self.W2 / 2.0)
-        Z4 = R2 * np.exp(-1j * self.W2 / 2.0)
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z4.conjugate()
-        point_dict["Z6"] = Z3.conjugate()
-        point_dict["Z7"] = Z2.conjugate()
-        point_dict["Z8"] = Z1.conjugate()
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination):
         """Compute the curve (Segment) needed to plot the object.
         The ending point of a curve is the starting point of the next curve in
@@ -972,3 +858,117 @@ class SlotW22(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        self : SlotW22
+            A SlotW22 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Z1 = point_dict["Z1"]
+        Z2 = point_dict["Z2"]
+        Z3 = point_dict["Z3"]
+        Z4 = point_dict["Z4"]
+        Z5 = point_dict["Z5"]
+        Z6 = point_dict["Z6"]
+        Z7 = point_dict["Z7"]
+        Z8 = point_dict["Z8"]
+        Zc = 0
+
+        # Creation of curve
+        line_dict = {}
+        if self.H0 > 0:
+            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
+        else:
+            line_dict["1-2"] = None
+
+        if self.W2 != self.W0:
+            line_dict["2-3"] = Arc2(begin=Z2, center=Zc, angle=-(self.W2 - self.W0) / 2)
+        else:
+            line_dict["2-3"] = None
+        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
+        line_dict["4-5"] = Arc2(begin=Z4, center=Zc, angle=self.W2)
+        line_dict["5-6"] = Segment(begin=Z5, end=Z6)
+        if self.W2 != self.W0:
+            line_dict["6-7"] = Arc2(begin=Z6, center=Zc, angle=-(self.W2 - self.W0) / 2)
+        else:
+            line_dict["6-7"] = None
+
+        if self.H0 > 0:
+            line_dict["7-8"] = Segment(begin=Z7, end=Z8)
+        else:
+            line_dict["7-8"] = None
+
+        # Closing Arc (Rbo)
+        line_dict["8-1"] = Arc1(
+            begin=Z8, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
+        )
+
+        # Closing Active part
+        line_dict["2-7"] = Arc1(
+            begin=Z2,
+            end=Z7,
+            radius=abs(Z7),
+            is_trigo_direction=True,
+        )
+        line_dict["7-2"] = Arc1(
+            begin=Z7,
+            end=Z2,
+            radius=-abs(Z7),
+            is_trigo_direction=False,
+        )
+
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotW22
+            A SlotW22 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+        """
+        Rbo = self.get_Rbo(lam=lam)
+
+        # comp point coordinate (in complex)
+        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
+        if self.is_outwards(lam=lam):
+            R1 = Rbo + self.H0
+            R2 = Rbo + self.H0 + self.H2
+        else:  # inward slot
+            R1 = Rbo - self.H0
+            R2 = Rbo - self.H0 - self.H2
+        Z2 = R1 * np.exp(-1j * self.W0 / 2.0)
+        Z3 = R1 * np.exp(-1j * self.W2 / 2.0)
+        Z4 = R2 * np.exp(-1j * self.W2 / 2.0)
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z4.conjugate()
+        point_dict["Z6"] = Z3.conjugate()
+        point_dict["Z7"] = Z2.conjugate()
+        point_dict["Z8"] = Z1.conjugate()
+        return point_dict

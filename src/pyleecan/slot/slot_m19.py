@@ -51,47 +51,6 @@ class SlotM19(Slot):
     W1: float = Field(default=0, ge=0)
     H0: float = Field(default=0, ge=0)
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotM19
-            A SlotM19 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z4|| = W1
-        alpha = float(np.arcsin(self.W1 / (2 * Rbo)))
-
-        Z1 = Rbo * np.exp(-1j * alpha)
-
-        if self.is_outwards(lam=lam):
-            Zmid = Rbo + self.H0
-
-        else:  # inward slot
-            Zmid = Rbo - self.H0
-
-        Z2 = Zmid - 1j * (self.W0 / 2)
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Zmid"] = Zmid
-        # symetry
-        point_dict["Z3"] = Z2.conjugate()
-        point_dict["Z4"] = Z1.conjugate()
-
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -567,3 +526,44 @@ class SlotM19(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotM19
+            A SlotM19 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z4|| = W1
+        alpha = float(np.arcsin(self.W1 / (2 * Rbo)))
+
+        Z1 = Rbo * np.exp(-1j * alpha)
+
+        if self.is_outwards(lam=lam):
+            Zmid = Rbo + self.H0
+
+        else:  # inward slot
+            Zmid = Rbo - self.H0
+
+        Z2 = Zmid - 1j * (self.W0 / 2)
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Zmid"] = Zmid
+        # symetry
+        point_dict["Z3"] = Z2.conjugate()
+        point_dict["Z4"] = Z1.conjugate()
+
+        return point_dict

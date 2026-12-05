@@ -217,49 +217,6 @@ class PyleecanModel(BaseModel, PyleecanBase):
         """Size of the object with its fields."""
         return object.__sizeof__(self) + sum(map(size_of, self.__dict__.values()))
 
-    @field_validator("*", mode="before")
-    @classmethod
-    def _convert_value(cls, value, info):
-        return convert_value(cls, info.field_name, value)
-
-    @model_serializer(mode="wrap")
-    def _dump_class(self, handler):
-        data = handler(self)
-        if not isinstance(data, dict):
-            # None in a field typed with a class (incomplete object)
-            return data
-        data["__class__"] = type(self).__name__
-        return data
-
-    @model_validator(mode="wrap")
-    @classmethod
-    def _load_class(cls, data, handler):
-        """A dict with "__class__" builds that class (a subclass of cls)."""
-        if not (isinstance(data, dict) and "__class__" in data):
-            return handler(data)
-        target = _import_model(data["__class__"])
-        empty, items = (), {}
-        if is_loading():
-            data = read_files(target, known_values(target, data))
-            data, empty = pop_empty(target, data)
-            data, items = pop_empty_items(target, data)
-        else:
-            data = {key: value for key, value in data.items() if key != "__class__"}
-        if target is cls:
-            obj = handler(data)
-        elif issubclass(target, cls):
-            obj = target.model_validate(data)
-        else:
-            raise PydanticCustomError(
-                "class_type",
-                "{target} is not a subclass of {expected}",
-                {"target": target.__name__, "expected": cls.__name__},
-            )
-        for name in empty:
-            set_empty(obj, name)
-        put_empty_items(obj, items)
-        return obj
-
     def copy(self, *args, **kwargs):
         """The copy of pydantic is shallow, the one of v1 was deep."""
         raise AttributeError(
@@ -317,6 +274,49 @@ class PyleecanModel(BaseModel, PyleecanBase):
         from pyleecan._core.io.saver import save
 
         save(self, save_path, is_folder=is_folder, type_handle_old=type_handle_old)
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _convert_value(cls, value, info):
+        return convert_value(cls, info.field_name, value)
+
+    @model_serializer(mode="wrap")
+    def _dump_class(self, handler):
+        data = handler(self)
+        if not isinstance(data, dict):
+            # None in a field typed with a class (incomplete object)
+            return data
+        data["__class__"] = type(self).__name__
+        return data
+
+    @model_validator(mode="wrap")
+    @classmethod
+    def _load_class(cls, data, handler):
+        """A dict with "__class__" builds that class (a subclass of cls)."""
+        if not (isinstance(data, dict) and "__class__" in data):
+            return handler(data)
+        target = _import_model(data["__class__"])
+        empty, items = (), {}
+        if is_loading():
+            data = read_files(target, known_values(target, data))
+            data, empty = pop_empty(target, data)
+            data, items = pop_empty_items(target, data)
+        else:
+            data = {key: value for key, value in data.items() if key != "__class__"}
+        if target is cls:
+            obj = handler(data)
+        elif issubclass(target, cls):
+            obj = target.model_validate(data)
+        else:
+            raise PydanticCustomError(
+                "class_type",
+                "{target} is not a subclass of {expected}",
+                {"target": target.__name__, "expected": cls.__name__},
+            )
+        for name in empty:
+            set_empty(obj, name)
+        put_empty_items(obj, items)
+        return obj
 
 
 def _import_model(class_name):

@@ -90,321 +90,6 @@ class SlotW11_2(Slot):
     _custom_setters: ClassVar[tuple[str, ...]] = ("W3",)
     """Fields set by a custom setter (_set_<field>)"""
 
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
-
-        Parameters
-        ----------
-        self : SlotW11_2
-            A SlotW11_2 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-        W1, W2 = self._get_W1_W2(lam=lam)
-
-        point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
-        Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
-        Z5 = point_dict["Z5"]
-        Z6 = point_dict["Z6"]
-        Z7 = point_dict["Z7"]
-        Z8 = point_dict["Z8"]
-        Z9 = point_dict["Z9"]
-        Z10 = point_dict["Z10"]
-
-        if self.is_outwards(lam=lam):
-            rot_sign = 1  # Rotation direction for Arc1
-        else:  # inward slot
-            rot_sign = -1  # Rotation direction for Arc1
-
-        # Creation of curve
-        line_dict = {}
-        if self.H0 > 0:
-            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
-        else:
-            line_dict["1-2"] = None
-
-        H1 = self.get_H1(lam=lam)
-        if H1 == 0 and W1 == self.W0:
-            line_dict["2-3"] = None
-        else:
-            line_dict["2-3"] = Segment(begin=Z2, end=Z3)
-        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
-
-        if self.R1 * 2 < W2:
-            line_dict["4-5"] = Arc1(
-                begin=Z4,
-                end=Z5,
-                radius=rot_sign * self.R1,
-                is_trigo_direction=self.is_outwards(lam=lam),
-            )
-            line_dict["5-6"] = Segment(begin=Z5, end=Z6)
-            line_dict["6-7"] = Arc1(
-                begin=Z6,
-                end=Z7,
-                radius=rot_sign * self.R1,
-                is_trigo_direction=self.is_outwards(lam=lam),
-            )
-        else:
-            line_dict["4-5"] = None
-            line_dict["5-6"] = Arc3(
-                begin=Z4, end=Z7, is_trigo_direction=self.is_outwards(lam=lam)
-            )
-            line_dict["6-7"] = None
-
-        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
-        if H1 == 0 and W1 == self.W0:
-            line_dict["8-9"] = None
-        else:
-            line_dict["8-9"] = Segment(begin=Z8, end=Z9)
-
-        if self.H0 > 0:
-            line_dict["9-10"] = Segment(begin=Z9, end=Z10)
-        else:
-            line_dict["9-10"] = None
-
-        # Closing Arc
-        line_dict["10-1"] = Arc1(
-            begin=Z10, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
-        )
-
-        # Closing Active part
-        line_dict["3-8"] = Segment(begin=Z3, end=Z8)
-        line_dict["8-3"] = Segment(begin=Z8, end=Z3)
-        line_dict["9-2"] = Segment(begin=Z9, end=Z2)
-
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotW11_2
-            A SlotW11_2 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        W1, W2 = self._get_W1_W2(lam=lam)
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        H1 = self.get_H1(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z8|| = W0
-        alpha = float(np.arcsin(self.W0 / (2 * Rbo)))
-
-        # comp point coordinate (in complex)
-        Z0 = Rbo * np.exp(1j * 0)
-        Z1 = Z0 * np.exp(-1j * alpha)
-
-        if self.is_outwards(lam=lam):
-            Z2 = Z1 + self.H0
-            Z3 = Z2.real + H1 + -1j * W1 / 2.0
-            Z4 = Z3.real + (self.H2 - self.R1) - 1j * W2 / 2.0
-            Z5 = Z4 + self.R1 + self.R1 * 1j
-            Zc1 = Z4 + 1j * self.R1
-            Z4c = Z4
-
-        else:  # inward slot
-            Z2 = Z1 - self.H0
-            Z3 = Z2.real - H1 + -1j * W1 / 2.0
-            Z4 = Z3.real - (self.H2 - self.R1) - 1j * W2 / 2.0
-            Z4c = Z4
-
-            c = (Z4.imag - Z3.imag) / (Z4.real - Z3.real)
-            b = Z4.imag - c * Z4.real
-
-            # straight equation
-            y = c * 0.5 + b
-            Zl2 = y * 1j + 0.5
-
-            Zct1 = Z1 - self.H2 - H1 - self.H0 + self.R1 - 1j
-            Zct2 = Zct1 + 2j
-
-            Zi = inter_line_line(Z3, Zl2, Zct1, Zct2)
-            Zc1 = Zi[0] + self.R1 * 1j
-
-            if abs(2 * self.R1 - W2) < 1e-6:
-                Zc1 = Z4c + self.R1 * 1j
-                Z5 = Zc1 - self.R1
-
-            else:
-                Z4 = inter_line_circle(Z3, Zl2, self.R1, Zc1)
-                Z4 = Z4[0]
-
-                Zct1 = Z1 - self.H2 - H1 - self.H0 - 1j
-                Zct2 = Zct1 + 2j
-
-                Z5 = inter_line_circle(Zct1, Zct2, self.R1, Zc1)
-
-                if len(Z5) == 0:
-                    Z5 = inter_line_circle(Zct1, Zct2, self.R1, Zc1 - 0.0000001)
-                Z5 = Z5[0]
-
-        point_dict = {}
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z4c"] = Z4c
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z5.conjugate()
-        point_dict["Z7"] = Z4.conjugate()
-        point_dict["Z7c"] = Z4c.conjugate()
-        point_dict["Z8"] = Z3.conjugate()
-        point_dict["Z9"] = Z2.conjugate()
-        point_dict["Z10"] = Z1.conjugate()
-
-        point_dict["Zc1"] = Zc1
-        point_dict["Zc2"] = Zc1.conjugate()
-
-        return point_dict
-
-    def _comp_W(self, *, lam: Lamination) -> None:
-        """Compute W1 and W2 method (cste tooth compatibility).
-
-        Parameters
-        ----------
-        self : SlotW11_2
-            A SlotW11_2 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        None
-
-        """
-        W3 = self._get_W3()
-        Rbo = self.get_Rbo(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z10|| = W0
-        alpha = float(np.abs(self.W0 / (2 * Rbo)))
-
-        # comp point coordinate (in complex)
-        Z0 = Rbo * np.exp(1j * 0)
-        Z1 = Z0 * np.exp(-1j * alpha)
-
-        Harc = Rbo - abs(Z1.real)
-
-        # To compute the slot width we use the fact that
-        # alpha_tooth + alpha_slot = slot_pitch
-        slot_pitch = 2 * np.pi / self.Zs
-
-        # H0 and H1 are radial
-        if self.is_outwards(lam=lam):
-            radius = Rbo + self.get_H1(lam=lam) + self.H0
-        else:
-            radius = Rbo - self.get_H1(lam=lam) - self.H0
-
-        alpha_T1 = float(np.abs(W3 / (2 * radius)))
-        alpha_S1 = slot_pitch - 2 * alpha_T1
-        self.W1 = 2 * np.tan(alpha_S1 / 2) * radius
-
-        # define W2
-        if self.is_outwards(lam=lam):
-            self.W2 = (
-                2
-                * np.tan(slot_pitch / 2)
-                * (
-                    Rbo
-                    - Harc
-                    + self.H0
-                    + self.get_H1(lam=lam)
-                    + self.H2
-                    - self.R1
-                    - W3 / (2 * np.tan(slot_pitch / 2) * np.cos(slot_pitch / 2))
-                )
-            )
-
-        else:
-            self.W2 = (
-                2
-                * np.tan(slot_pitch / 2)
-                * (
-                    Rbo
-                    - Harc
-                    - self.H0
-                    - self.get_H1(lam=lam)
-                    - self.H2
-                    + self.R1
-                    - W3 / (2 * np.tan(slot_pitch / 2) * np.cos(slot_pitch / 2))
-                )
-            )
-
-    def _get_W1_W2(self, *, lam: Lamination) -> tuple[float, float]:
-        """W1 and W2, computed first from W3 with a constant tooth.
-
-        Parameters
-        ----------
-        self : SlotW11_2
-            A SlotW11_2 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        W1, W2 : float, float
-            Slot widths [m]
-        """
-        if self.is_cstt_tooth and (self.W1 is None or self.W2 is None):
-            self._comp_W(lam=lam)
-        if self.W1 is None or self.W2 is None:
-            raise SlotCheckError("You must set W1 and W2, or W3 (constant tooth)")
-        return self.W1, self.W2
-
-    def _get_W3(self) -> float:
-        """Tooth width, needed with a constant tooth."""
-        if self.W3 is None:
-            raise SlotCheckError("In constant tooth mode, you must set W3 !")
-        return self.W3
-
-    def _set_W3(self, value: float, lam: Lamination | None = None) -> None:
-        """Setter of W3.
-
-        Parameters
-        ----------
-        self : SlotW11_2
-            A SlotW11_2 object
-        value : float
-            value of W3
-        lam : Lamination, optional
-            Lamination holding the slot (None on an assignment)
-        """
-
-        check_var("W3", value, "float", Vmin=0)
-        previous = self.W3
-        self.W3 = value
-
-        # Compute W1 and W2 to match W3 tooth constraint, with the lamination
-        # given. On an assignment (no lamination: no parent links), a changed W3
-        # clears W1 and W2, recomputed from W3 by the next method given the
-        # lamination (as for a slot built without them)
-        if lam is not None:
-            try:
-                self._comp_W(lam=lam)
-            except Exception:
-                pass
-        elif self.is_cstt_tooth and previous is not None and previous != value:
-            self.W1 = None
-            self.W2 = None
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
@@ -1549,3 +1234,318 @@ class SlotW11_2(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        self : SlotW11_2
+            A SlotW11_2 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+        W1, W2 = self._get_W1_W2(lam=lam)
+
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Z1 = point_dict["Z1"]
+        Z2 = point_dict["Z2"]
+        Z3 = point_dict["Z3"]
+        Z4 = point_dict["Z4"]
+        Z5 = point_dict["Z5"]
+        Z6 = point_dict["Z6"]
+        Z7 = point_dict["Z7"]
+        Z8 = point_dict["Z8"]
+        Z9 = point_dict["Z9"]
+        Z10 = point_dict["Z10"]
+
+        if self.is_outwards(lam=lam):
+            rot_sign = 1  # Rotation direction for Arc1
+        else:  # inward slot
+            rot_sign = -1  # Rotation direction for Arc1
+
+        # Creation of curve
+        line_dict = {}
+        if self.H0 > 0:
+            line_dict["1-2"] = Segment(begin=Z1, end=Z2)
+        else:
+            line_dict["1-2"] = None
+
+        H1 = self.get_H1(lam=lam)
+        if H1 == 0 and W1 == self.W0:
+            line_dict["2-3"] = None
+        else:
+            line_dict["2-3"] = Segment(begin=Z2, end=Z3)
+        line_dict["3-4"] = Segment(begin=Z3, end=Z4)
+
+        if self.R1 * 2 < W2:
+            line_dict["4-5"] = Arc1(
+                begin=Z4,
+                end=Z5,
+                radius=rot_sign * self.R1,
+                is_trigo_direction=self.is_outwards(lam=lam),
+            )
+            line_dict["5-6"] = Segment(begin=Z5, end=Z6)
+            line_dict["6-7"] = Arc1(
+                begin=Z6,
+                end=Z7,
+                radius=rot_sign * self.R1,
+                is_trigo_direction=self.is_outwards(lam=lam),
+            )
+        else:
+            line_dict["4-5"] = None
+            line_dict["5-6"] = Arc3(
+                begin=Z4, end=Z7, is_trigo_direction=self.is_outwards(lam=lam)
+            )
+            line_dict["6-7"] = None
+
+        line_dict["7-8"] = Segment(begin=Z7, end=Z8)
+        if H1 == 0 and W1 == self.W0:
+            line_dict["8-9"] = None
+        else:
+            line_dict["8-9"] = Segment(begin=Z8, end=Z9)
+
+        if self.H0 > 0:
+            line_dict["9-10"] = Segment(begin=Z9, end=Z10)
+        else:
+            line_dict["9-10"] = None
+
+        # Closing Arc
+        line_dict["10-1"] = Arc1(
+            begin=Z10, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
+        )
+
+        # Closing Active part
+        line_dict["3-8"] = Segment(begin=Z3, end=Z8)
+        line_dict["8-3"] = Segment(begin=Z8, end=Z3)
+        line_dict["9-2"] = Segment(begin=Z9, end=Z2)
+
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotW11_2
+            A SlotW11_2 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        W1, W2 = self._get_W1_W2(lam=lam)
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        H1 = self.get_H1(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z8|| = W0
+        alpha = float(np.arcsin(self.W0 / (2 * Rbo)))
+
+        # comp point coordinate (in complex)
+        Z0 = Rbo * np.exp(1j * 0)
+        Z1 = Z0 * np.exp(-1j * alpha)
+
+        if self.is_outwards(lam=lam):
+            Z2 = Z1 + self.H0
+            Z3 = Z2.real + H1 + -1j * W1 / 2.0
+            Z4 = Z3.real + (self.H2 - self.R1) - 1j * W2 / 2.0
+            Z5 = Z4 + self.R1 + self.R1 * 1j
+            Zc1 = Z4 + 1j * self.R1
+            Z4c = Z4
+
+        else:  # inward slot
+            Z2 = Z1 - self.H0
+            Z3 = Z2.real - H1 + -1j * W1 / 2.0
+            Z4 = Z3.real - (self.H2 - self.R1) - 1j * W2 / 2.0
+            Z4c = Z4
+
+            c = (Z4.imag - Z3.imag) / (Z4.real - Z3.real)
+            b = Z4.imag - c * Z4.real
+
+            # straight equation
+            y = c * 0.5 + b
+            Zl2 = y * 1j + 0.5
+
+            Zct1 = Z1 - self.H2 - H1 - self.H0 + self.R1 - 1j
+            Zct2 = Zct1 + 2j
+
+            Zi = inter_line_line(Z3, Zl2, Zct1, Zct2)
+            Zc1 = Zi[0] + self.R1 * 1j
+
+            if abs(2 * self.R1 - W2) < 1e-6:
+                Zc1 = Z4c + self.R1 * 1j
+                Z5 = Zc1 - self.R1
+
+            else:
+                Z4 = inter_line_circle(Z3, Zl2, self.R1, Zc1)
+                Z4 = Z4[0]
+
+                Zct1 = Z1 - self.H2 - H1 - self.H0 - 1j
+                Zct2 = Zct1 + 2j
+
+                Z5 = inter_line_circle(Zct1, Zct2, self.R1, Zc1)
+
+                if len(Z5) == 0:
+                    Z5 = inter_line_circle(Zct1, Zct2, self.R1, Zc1 - 0.0000001)
+                Z5 = Z5[0]
+
+        point_dict = {}
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z4c"] = Z4c
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z5.conjugate()
+        point_dict["Z7"] = Z4.conjugate()
+        point_dict["Z7c"] = Z4c.conjugate()
+        point_dict["Z8"] = Z3.conjugate()
+        point_dict["Z9"] = Z2.conjugate()
+        point_dict["Z10"] = Z1.conjugate()
+
+        point_dict["Zc1"] = Zc1
+        point_dict["Zc2"] = Zc1.conjugate()
+
+        return point_dict
+
+    def _comp_W(self, *, lam: Lamination) -> None:
+        """Compute W1 and W2 method (cste tooth compatibility).
+
+        Parameters
+        ----------
+        self : SlotW11_2
+            A SlotW11_2 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        None
+
+        """
+        W3 = self._get_W3()
+        Rbo = self.get_Rbo(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z10|| = W0
+        alpha = float(np.abs(self.W0 / (2 * Rbo)))
+
+        # comp point coordinate (in complex)
+        Z0 = Rbo * np.exp(1j * 0)
+        Z1 = Z0 * np.exp(-1j * alpha)
+
+        Harc = Rbo - abs(Z1.real)
+
+        # To compute the slot width we use the fact that
+        # alpha_tooth + alpha_slot = slot_pitch
+        slot_pitch = 2 * np.pi / self.Zs
+
+        # H0 and H1 are radial
+        if self.is_outwards(lam=lam):
+            radius = Rbo + self.get_H1(lam=lam) + self.H0
+        else:
+            radius = Rbo - self.get_H1(lam=lam) - self.H0
+
+        alpha_T1 = float(np.abs(W3 / (2 * radius)))
+        alpha_S1 = slot_pitch - 2 * alpha_T1
+        self.W1 = 2 * np.tan(alpha_S1 / 2) * radius
+
+        # define W2
+        if self.is_outwards(lam=lam):
+            self.W2 = (
+                2
+                * np.tan(slot_pitch / 2)
+                * (
+                    Rbo
+                    - Harc
+                    + self.H0
+                    + self.get_H1(lam=lam)
+                    + self.H2
+                    - self.R1
+                    - W3 / (2 * np.tan(slot_pitch / 2) * np.cos(slot_pitch / 2))
+                )
+            )
+
+        else:
+            self.W2 = (
+                2
+                * np.tan(slot_pitch / 2)
+                * (
+                    Rbo
+                    - Harc
+                    - self.H0
+                    - self.get_H1(lam=lam)
+                    - self.H2
+                    + self.R1
+                    - W3 / (2 * np.tan(slot_pitch / 2) * np.cos(slot_pitch / 2))
+                )
+            )
+
+    def _get_W1_W2(self, *, lam: Lamination) -> tuple[float, float]:
+        """W1 and W2, computed first from W3 with a constant tooth.
+
+        Parameters
+        ----------
+        self : SlotW11_2
+            A SlotW11_2 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        W1, W2 : float, float
+            Slot widths [m]
+        """
+        if self.is_cstt_tooth and (self.W1 is None or self.W2 is None):
+            self._comp_W(lam=lam)
+        if self.W1 is None or self.W2 is None:
+            raise SlotCheckError("You must set W1 and W2, or W3 (constant tooth)")
+        return self.W1, self.W2
+
+    def _get_W3(self) -> float:
+        """Tooth width, needed with a constant tooth."""
+        if self.W3 is None:
+            raise SlotCheckError("In constant tooth mode, you must set W3 !")
+        return self.W3
+
+    def _set_W3(self, value: float, lam: Lamination | None = None) -> None:
+        """Setter of W3.
+
+        Parameters
+        ----------
+        self : SlotW11_2
+            A SlotW11_2 object
+        value : float
+            value of W3
+        lam : Lamination, optional
+            Lamination holding the slot (None on an assignment)
+        """
+
+        check_var("W3", value, "float", Vmin=0)
+        previous = self.W3
+        self.W3 = value
+
+        # Compute W1 and W2 to match W3 tooth constraint, with the lamination
+        # given. On an assignment (no lamination: no parent links), a changed W3
+        # clears W1 and W2, recomputed from W3 by the next method given the
+        # lamination (as for a slot built without them)
+        if lam is not None:
+            try:
+                self._comp_W(lam=lam)
+            except Exception:
+                pass
+        elif self.is_cstt_tooth and previous is not None and previous != value:
+            self.W1 = None
+            self.W2 = None

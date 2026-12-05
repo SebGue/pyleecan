@@ -38,20 +38,6 @@ class SlotUD2(Slot):
     _custom_setters: ClassVar[tuple[str, ...]] = ("split_active_surf_dict",)
     """Fields set by a custom setter (_set_<field>)"""
 
-    def _set_split_active_surf_dict(self, value) -> None:
-        """Setter of split_active_surf_dict."""
-        if type(value) is dict:
-            for key, obj_list in value.items():
-                if type(obj_list) is list:
-                    for ii, obj in enumerate(obj_list):
-                        if isinstance(obj, dict) and "__class__" in obj:
-                            class_obj = import_class(
-                                obj["__class__"], "split_active_surf_dict"
-                            )
-                            value[key][ii] = class_obj.model_validate(obj)
-        check_var("split_active_surf_dict", value, "dict")
-        self.split_active_surf_dict = value
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
@@ -205,3 +191,17 @@ class SlotUD2(Slot):
         surface.translate(delta)
 
         return surface
+
+    def _set_split_active_surf_dict(self, value) -> None:
+        """Setter of split_active_surf_dict."""
+        if type(value) is dict:
+            for key, obj_list in value.items():
+                if type(obj_list) is list:
+                    for ii, obj in enumerate(obj_list):
+                        if isinstance(obj, dict) and "__class__" in obj:
+                            class_obj = import_class(
+                                obj["__class__"], "split_active_surf_dict"
+                            )
+                            value[key][ii] = class_obj.model_validate(obj)
+        check_var("split_active_surf_dict", value, "dict")
+        self.split_active_surf_dict = value

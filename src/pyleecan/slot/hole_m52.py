@@ -66,59 +66,6 @@ class HoleM52(HoleMag):
     H2: float = Field(default=0.02, ge=0)
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleM52
-            A HoleM52 object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rext = self.get_Rext(lam=lam)
-
-        alpha1 = self.comp_alpha(lam=lam)
-        Z1 = (Rext - self.H0) * np.exp(1j * alpha1 / 2)
-        Z9 = (Rext - self.H0) * np.exp(-1j * alpha1 / 2)
-
-        Z0 = (Z1 + Z9) / 2
-        Z5 = Z0 - self.H1
-
-        Z4 = Z5 + 1j * self.W0 / 2
-        Z6 = Z4.conjugate()
-
-        Z3 = Z4 + self.H2
-        Z7 = Z3.conjugate()
-
-        W1 = self.comp_W1(lam=lam)
-        Z2 = Z3 + 1j * W1
-        Z8 = Z2.conjugate()
-
-        Z11 = Z3 + (self.H1 - self.H2)
-        Z10 = Z7 + (self.H1 - self.H2)
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z6
-        point_dict["Z7"] = Z7
-        point_dict["Z8"] = Z8
-        point_dict["Z9"] = Z9
-        point_dict["Z10"] = Z10
-        point_dict["Z11"] = Z11
-
-        return point_dict
-
     def build_geometry(
         self,
         alpha: float = 0,
@@ -810,3 +757,56 @@ class HoleM52(HoleMag):
         """
 
         self.magnet_0 = None
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : HoleM52
+            A HoleM52 object
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rext = self.get_Rext(lam=lam)
+
+        alpha1 = self.comp_alpha(lam=lam)
+        Z1 = (Rext - self.H0) * np.exp(1j * alpha1 / 2)
+        Z9 = (Rext - self.H0) * np.exp(-1j * alpha1 / 2)
+
+        Z0 = (Z1 + Z9) / 2
+        Z5 = Z0 - self.H1
+
+        Z4 = Z5 + 1j * self.W0 / 2
+        Z6 = Z4.conjugate()
+
+        Z3 = Z4 + self.H2
+        Z7 = Z3.conjugate()
+
+        W1 = self.comp_W1(lam=lam)
+        Z2 = Z3 + 1j * W1
+        Z8 = Z2.conjugate()
+
+        Z11 = Z3 + (self.H1 - self.H2)
+        Z10 = Z7 + (self.H1 - self.H2)
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z6
+        point_dict["Z7"] = Z7
+        point_dict["Z8"] = Z8
+        point_dict["Z9"] = Z9
+        point_dict["Z10"] = Z10
+        point_dict["Z11"] = Z11
+
+        return point_dict

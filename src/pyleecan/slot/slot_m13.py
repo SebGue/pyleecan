@@ -57,60 +57,6 @@ class SlotM13(Slot):
     H1: float = Field(default=0.001, ge=0)
     Rtopm: float = Field(default=0.001, ge=0)
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotM13
-            A SlotM13 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        # alpha is the angle to rotate Z0 so ||Z1,Z10|| = W0
-        alpha = float(np.arcsin(self.W0 / (2 * Rbo)))
-
-        Z1 = Rbo * np.exp(-1j * alpha)
-
-        alpha_lim = 2 * np.arcsin(self.W1 * 0.5 / self.Rtopm)  # Angle of the top arc
-        H_top_arc = self.Rtopm * (1 - np.cos(alpha_lim / 2))  # Heiht of the top arc
-        if self.is_outwards(lam=lam):
-            Z2 = Z1 + self.H0
-        else:  # inward slot
-            Z2 = Z1 - self.H0
-        ZM1 = Z2.real - 1j * self.W1 / 2
-        if self.is_outwards(lam=lam):
-            ZM0 = Z2.real - self.H1
-            Zc = ZM0 + self.Rtopm
-            ZM2 = ZM1 - self.H1 + H_top_arc
-        else:  # inward slot
-            ZM0 = Z2.real + self.H1
-            Zc = ZM0 - self.Rtopm
-            ZM2 = ZM1 + self.H1 - H_top_arc
-
-        point_dict = {}
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["ZM1"] = ZM1
-        point_dict["ZM2"] = ZM2
-        point_dict["ZM0"] = ZM0
-        point_dict["Zc"] = Zc
-        # symetry
-        point_dict["Z3"] = Z2.conjugate()
-        point_dict["Z4"] = Z1.conjugate()
-        point_dict["ZM3"] = ZM2.conjugate()
-        point_dict["ZM4"] = ZM1.conjugate()
-
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -651,3 +597,57 @@ class SlotM13(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotM13
+            A SlotM13 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        # alpha is the angle to rotate Z0 so ||Z1,Z10|| = W0
+        alpha = float(np.arcsin(self.W0 / (2 * Rbo)))
+
+        Z1 = Rbo * np.exp(-1j * alpha)
+
+        alpha_lim = 2 * np.arcsin(self.W1 * 0.5 / self.Rtopm)  # Angle of the top arc
+        H_top_arc = self.Rtopm * (1 - np.cos(alpha_lim / 2))  # Heiht of the top arc
+        if self.is_outwards(lam=lam):
+            Z2 = Z1 + self.H0
+        else:  # inward slot
+            Z2 = Z1 - self.H0
+        ZM1 = Z2.real - 1j * self.W1 / 2
+        if self.is_outwards(lam=lam):
+            ZM0 = Z2.real - self.H1
+            Zc = ZM0 + self.Rtopm
+            ZM2 = ZM1 - self.H1 + H_top_arc
+        else:  # inward slot
+            ZM0 = Z2.real + self.H1
+            Zc = ZM0 - self.Rtopm
+            ZM2 = ZM1 + self.H1 - H_top_arc
+
+        point_dict = {}
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["ZM1"] = ZM1
+        point_dict["ZM2"] = ZM2
+        point_dict["ZM0"] = ZM0
+        point_dict["Zc"] = Zc
+        # symetry
+        point_dict["Z3"] = Z2.conjugate()
+        point_dict["Z4"] = Z1.conjugate()
+        point_dict["ZM3"] = ZM2.conjugate()
+        point_dict["ZM4"] = ZM1.conjugate()
+
+        return point_dict

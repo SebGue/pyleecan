@@ -58,49 +58,6 @@ class HoleM63(HoleMag):
     top_flat: bool = False
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
 
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : HoleM63
-            A HoleM63 object
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-        point_dict = {}
-        # comp point coordinate (in complex)
-
-        if self.top_flat:
-            Z6 = Rbo - self.H1 - 1j * self.W0 / 2
-            Z7 = Rbo - self.H1 + 1j * self.W0 / 2
-            Z5 = Z6 - self.H0
-            Z8 = Z7 - self.H0
-            point_dict["Z1"] = Z5
-            point_dict["Z2"] = Z6
-            point_dict["Z3"] = Z7
-            point_dict["Z4"] = Z8
-        else:
-            Zc1 = ((Rbo - self.H1) ** 2) - ((self.W0 / 2) ** 2)
-            Zc = np.sqrt(Zc1)
-            Z3 = Zc + 1j * self.W0 / 2
-            Z2 = Zc - 1j * self.W0 / 2
-            Z4 = Z3 - self.H0
-            Z1 = Z2 - self.H0
-            point_dict["Z1"] = Z1
-            point_dict["Z2"] = Z2
-            point_dict["Z3"] = Z3
-            point_dict["Z4"] = Z4
-
-        return point_dict
-
     def build_geometry(
         self,
         alpha: float = 0,
@@ -834,3 +791,46 @@ class HoleM63(HoleMag):
         """
 
         self.magnet_0 = None
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : HoleM63
+            A HoleM63 object
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+        point_dict = {}
+        # comp point coordinate (in complex)
+
+        if self.top_flat:
+            Z6 = Rbo - self.H1 - 1j * self.W0 / 2
+            Z7 = Rbo - self.H1 + 1j * self.W0 / 2
+            Z5 = Z6 - self.H0
+            Z8 = Z7 - self.H0
+            point_dict["Z1"] = Z5
+            point_dict["Z2"] = Z6
+            point_dict["Z3"] = Z7
+            point_dict["Z4"] = Z8
+        else:
+            Zc1 = ((Rbo - self.H1) ** 2) - ((self.W0 / 2) ** 2)
+            Zc = np.sqrt(Zc1)
+            Z3 = Zc + 1j * self.W0 / 2
+            Z2 = Zc - 1j * self.W0 / 2
+            Z4 = Z3 - self.H0
+            Z1 = Z2 - self.H0
+            point_dict["Z1"] = Z1
+            point_dict["Z2"] = Z2
+            point_dict["Z3"] = Z3
+            point_dict["Z4"] = Z4
+
+        return point_dict

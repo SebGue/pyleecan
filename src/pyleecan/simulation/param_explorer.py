@@ -50,40 +50,6 @@ class ParamExplorer(PyleecanModel):
 
         get_value: Any = Field(init=False)
 
-    def _set_getter(self, value) -> None:
-        """Setter of getter.
-
-        A callable, the source of a lambda, the path to a python file (with a
-        wildcard: "<PARAM_DIR>/getter_rotor.py") or a path in the simulation
-        ("simu.machine.rotor.slot.W0": the lambda reading it). The field keeps the
-        function with its source (SourceFunction, saved by its source).
-
-        Parameters
-        ----------
-        self : ParamExplorer
-            A ParamExplorer object
-        value : callable or str or None
-            Getter of the parameter
-        """
-        self.getter = legacy_function_source(value, "getter")
-
-    def _set_setter(self, value) -> None:
-        """Setter of setter.
-
-        A callable, the source of a lambda, the path to a python file (with a
-        wildcard: "<PARAM_DIR>/setter_rotor.py") or a path in the simulation
-        ("simu.machine.rotor.slot.W0": the lambda setting it). The field keeps the
-        function with its source (SourceFunction, saved by its source).
-
-        Parameters
-        ----------
-        self : ParamExplorer
-            A ParamExplorer object
-        value : callable or str or None
-            Setter of the parameter
-        """
-        self.setter = legacy_function_source(value, "setter")
-
     def get_desc(self, simu: Simulation | None = None, is_print: bool = False) -> str:
         """Generate a string description of the ParamExplorer.
 
@@ -124,3 +90,37 @@ class ParamExplorer(PyleecanModel):
         if is_print:
             print(desc)
         return desc
+
+    def _set_getter(self, value) -> None:
+        """Setter of getter.
+
+        A callable, the source of a lambda, the path to a python file (with a
+        wildcard: "<PARAM_DIR>/getter_rotor.py") or a path in the simulation
+        ("simu.machine.rotor.slot.W0": the lambda reading it). The field keeps the
+        function with its source (SourceFunction, saved by its source).
+
+        Parameters
+        ----------
+        self : ParamExplorer
+            A ParamExplorer object
+        value : callable or str or None
+            Getter of the parameter
+        """
+        self.getter = legacy_function_source(value, "getter")
+
+    def _set_setter(self, value) -> None:
+        """Setter of setter.
+
+        A callable, the source of a lambda, the path to a python file (with a
+        wildcard: "<PARAM_DIR>/setter_rotor.py") or a path in the simulation
+        ("simu.machine.rotor.slot.W0": the lambda setting it). The field keeps the
+        function with its source (SourceFunction, saved by its source).
+
+        Parameters
+        ----------
+        self : ParamExplorer
+            A ParamExplorer object
+        value : callable or str or None
+            Setter of the parameter
+        """
+        self.setter = legacy_function_source(value, "setter")

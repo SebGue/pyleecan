@@ -33,6 +33,44 @@ class Saver:
         is_object = isinstance(obj, PyleecanBase)
         self.logger = get_logger(obj) if is_object else getLogger("Pyleecan")
 
+    def save(self, path="", is_folder=False, type_handle_old=2):
+        """Save the object.
+
+        Parameters
+        ----------
+        path : str
+            Path of the file, or of the folder in folder mode (default: the path of the
+            object, else its name in the current folder)
+        is_folder : bool
+            True to save the simulation, the machine and the materials in their own files
+        type_handle_old : int
+            Old files in folder mode: 0 nothing, 1 deleted, 2 moved to "Backup"
+        """
+        path = self._path(path, is_folder)
+        data = encode(self.obj)
+        folder, name = os.path.split(path)
+        if is_folder:
+            folder = path.removesuffix(".json")
+            name = os.path.basename(folder) + ".json"
+            os.makedirs(folder, exist_ok=True)
+            self._clean(folder, type_handle_old)
+        elif folder:
+            os.makedirs(folder, exist_ok=True)
+        data = self._with_header(data)
+        contents = {name: data}
+        if is_folder:
+            contents[name] = {
+                key: self._split(value, _split_classes(), folder, contents)
+                for key, value in data.items()
+            }
+        kind = type(self.obj).__name__
+        where = (
+            f"folder '{folder}' ({len(contents)} files)" if is_folder else f"'{path}'"
+        )
+        self.logger.info("Saving %s to %s.", kind, where)
+        for file_name, content in contents.items():
+            _write(os.path.join(folder, file_name), content)
+
     def _clean(self, folder, type_handle_old):
         """Delete or move the old files of a folder."""
         if type_handle_old == 0:
@@ -104,44 +142,6 @@ class Saver:
             "__save_date__": datetime.now().strftime("%Y_%m_%d %Hh%Mmin%Ss"),
             **data,
         }
-
-    def save(self, path="", is_folder=False, type_handle_old=2):
-        """Save the object.
-
-        Parameters
-        ----------
-        path : str
-            Path of the file, or of the folder in folder mode (default: the path of the
-            object, else its name in the current folder)
-        is_folder : bool
-            True to save the simulation, the machine and the materials in their own files
-        type_handle_old : int
-            Old files in folder mode: 0 nothing, 1 deleted, 2 moved to "Backup"
-        """
-        path = self._path(path, is_folder)
-        data = encode(self.obj)
-        folder, name = os.path.split(path)
-        if is_folder:
-            folder = path.removesuffix(".json")
-            name = os.path.basename(folder) + ".json"
-            os.makedirs(folder, exist_ok=True)
-            self._clean(folder, type_handle_old)
-        elif folder:
-            os.makedirs(folder, exist_ok=True)
-        data = self._with_header(data)
-        contents = {name: data}
-        if is_folder:
-            contents[name] = {
-                key: self._split(value, _split_classes(), folder, contents)
-                for key, value in data.items()
-            }
-        kind = type(self.obj).__name__
-        where = (
-            f"folder '{folder}' ({len(contents)} files)" if is_folder else f"'{path}'"
-        )
-        self.logger.info("Saving %s to %s.", kind, where)
-        for file_name, content in contents.items():
-            _write(os.path.join(folder, file_name), content)
 
 
 def _split_classes():

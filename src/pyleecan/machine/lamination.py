@@ -148,18 +148,6 @@ class Lamination(PyleecanModel):
 
         def set_pole_pair_number(self, *args: Any, **kwargs: Any) -> None: ...
 
-    def _comp_vent_radius(self) -> tuple[float, float]:
-        """Radius between which the ventilation ducts must be (the yoke).
-
-        Returns
-        -------
-        Rin, Rout : float
-            Minimum and maximum radius [m]
-        """
-        if self.is_internal:
-            return self.Rint, self.Rint + self.comp_height_yoke()
-        return self.Rint + self.comp_height_yoke(), self.Rext
-
     def build_geometry(
         self,
         sym: int = 1,
@@ -1774,3 +1762,15 @@ class Lamination(PyleecanModel):
         ax.legend(patch_leg, label_leg)
 
         return fig, ax
+
+    def _comp_vent_radius(self) -> tuple[float, float]:
+        """Radius between which the ventilation ducts must be (the yoke).
+
+        Returns
+        -------
+        Rin, Rout : float
+            Minimum and maximum radius [m]
+        """
+        if self.is_internal:
+            return self.Rint, self.Rint + self.comp_height_yoke()
+        return self.Rint + self.comp_height_yoke(), self.Rext

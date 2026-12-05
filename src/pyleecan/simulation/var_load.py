@@ -33,40 +33,6 @@ class VarLoad(VarSimu):
     _custom_setters: ClassVar[tuple[str, ...]] = ("OP_matrix",)
     """Fields set by a custom setter (_set_<field>)"""
 
-    def _set_OP_matrix(self, value) -> None:
-        """Setter of OP_matrix."""
-        if isinstance(value, list):
-            value = np.array(value)
-        if isinstance(value, str):  # Load from file
-            try:
-                value = Loader.load(value)
-            except Exception as e:
-                get_logger(self).error(
-                    "Error while loading " + value + ", setting None instead"
-                )
-                value = None
-        if isinstance(value, dict) and "__class__" in value:
-            class_obj = import_class(value.get("__class__"), "OP_matrix")
-            value = class_obj.model_validate(value)
-        elif isinstance(value, np.ndarray):
-            # Conver matrix to OP_matrix object
-            # Local import: avoids circular imports
-            from pyleecan.simulation.op_matrix import (
-                OPMatrix as class_obj,
-            )
-
-            value_obj = class_obj()
-            # N0, Id, Iq, Tem, Pem is the most commun OP_matrix format
-            if value.shape[1] == 5:
-                value_obj.set_OP_array(value, "N0", "Id", "Iq", "Tem", "Pem")
-            elif value.shape[1] == 4:
-                value_obj.set_OP_array(value, "N0", "Id", "Iq", "Tem")
-            else:
-                value_obj.set_OP_array(value, "N0", "Id", "Iq")
-            value = value_obj
-        # Validated and stored by the field
-        self.OP_matrix = value
-
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Return the OP matrix.
 
@@ -177,3 +143,37 @@ class VarLoad(VarSimu):
             )
             input_index = 0
         Sinput.OP = self.OP_matrix.get_OP(input_index)
+
+    def _set_OP_matrix(self, value) -> None:
+        """Setter of OP_matrix."""
+        if isinstance(value, list):
+            value = np.array(value)
+        if isinstance(value, str):  # Load from file
+            try:
+                value = Loader.load(value)
+            except Exception as e:
+                get_logger(self).error(
+                    "Error while loading " + value + ", setting None instead"
+                )
+                value = None
+        if isinstance(value, dict) and "__class__" in value:
+            class_obj = import_class(value.get("__class__"), "OP_matrix")
+            value = class_obj.model_validate(value)
+        elif isinstance(value, np.ndarray):
+            # Conver matrix to OP_matrix object
+            # Local import: avoids circular imports
+            from pyleecan.simulation.op_matrix import (
+                OPMatrix as class_obj,
+            )
+
+            value_obj = class_obj()
+            # N0, Id, Iq, Tem, Pem is the most commun OP_matrix format
+            if value.shape[1] == 5:
+                value_obj.set_OP_array(value, "N0", "Id", "Iq", "Tem", "Pem")
+            elif value.shape[1] == 4:
+                value_obj.set_OP_array(value, "N0", "Id", "Iq", "Tem")
+            else:
+                value_obj.set_OP_array(value, "N0", "Id", "Iq")
+            value = value_obj
+        # Validated and stored by the field
+        self.OP_matrix = value

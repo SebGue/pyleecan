@@ -57,158 +57,6 @@ class SlotW16(Slot):
     H2: float = Field(default=0.0122, ge=0)
     R1: float = Field(default=0.001, ge=0)
 
-    def _comp_line_dict(self, *, lam: Lamination) -> dict:
-        """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
-
-        Parameters
-        ----------
-        self : SlotW16
-            A SlotW16 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        line_dict: dict
-            Dictionnary of the slot lines (key: line name, value: line object)
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        point_dict = self._comp_point_coordinate(lam=lam)
-        Z1 = point_dict["Z1"]
-        Z2 = point_dict["Z2"]
-        Z3 = point_dict["Z3"]
-        Z4 = point_dict["Z4"]
-        Z5 = point_dict["Z5"]
-        Z6 = point_dict["Z6"]
-        Z7 = point_dict["Z7"]
-        Z8 = point_dict["Z8"]
-        Z9 = point_dict["Z9"]
-        Z10 = point_dict["Z10"]
-
-        # Creation of curve
-        line_dict = {}
-        line_dict["1-2"] = Segment(begin=Z1, end=Z2)
-        line_dict["2-3"] = Arc1(
-            begin=Z2, end=Z3, radius=-Rbo + self.H0, is_trigo_direction=False
-        )
-        line_dict["3-4"] = Arc1(
-            begin=Z3, end=Z4, radius=-self.R1, is_trigo_direction=False
-        )
-        line_dict["4-5"] = Segment(begin=Z4, end=Z5)
-        line_dict["5-6"] = Arc1(
-            begin=Z5, end=Z6, radius=Rbo - self.H0 - self.H2, is_trigo_direction=True
-        )
-        line_dict["6-7"] = Segment(begin=Z6, end=Z7)
-        line_dict["7-8"] = Arc1(
-            begin=Z7, end=Z8, radius=-self.R1, is_trigo_direction=False
-        )
-        line_dict["8-9"] = Arc1(
-            begin=Z8, end=Z9, radius=-Rbo + self.H0, is_trigo_direction=False
-        )
-        line_dict["9-10"] = Segment(begin=Z9, end=Z10)
-
-        # Closing Arc (Rbo)
-        line_dict["10-1"] = Arc1(
-            begin=Z10, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
-        )
-
-        # Closing Active part
-        line_dict["9-2"] = Arc1(
-            begin=Z9,
-            end=Z2,
-            radius=-abs(Z9),
-            is_trigo_direction=False,
-        )
-        line_dict["2-9"] = Arc1(
-            begin=Z2,
-            end=Z9,
-            radius=abs(Z9),
-            is_trigo_direction=True,
-        )
-
-        return line_dict
-
-    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
-        """Compute the point coordinates needed to plot the Slot.
-
-        Parameters
-        ----------
-        self : SlotW16
-            A SlotW16 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        point_dict: dict
-            A dict of the slot point coordinates
-        """
-
-        Rbo = self.get_Rbo(lam=lam)
-
-        hsp = np.pi / self.Zs  # Half slot pitch
-
-        if self.is_outwards(lam=lam):
-            raise S16OutterError("Slot Type 16 can't be used on outer lamination")
-
-        # ZXt => Complex coordinate in the tooth ref
-        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
-        Z2 = (Rbo - self.H0) * np.exp(-1j * self.W0 / 2)
-
-        # Tooth angular width
-
-        alphaT = 2 * np.arcsin(self.W3 * 0.5 / (Rbo - self.H0 - self.H2))
-        Z5 = (Rbo - self.H0 - self.H2) * np.exp(-1j * (hsp - alphaT / 2))
-        R2 = Rbo - self.H0
-        R3 = Rbo - self.H0 - self.R1
-
-        #  In the ref: O-tooth as axis
-        # Z3 on cercle O and radius R2 => (x3t**2+y3t**2) = R2**2
-        # Zc on cercle O and radius R3 => (xct**2+yct**2) = R3**2
-        # Z3 on cercle Zc => (xct-x3t)**2+(yct-y3t)**2 = R1**2
-        # y4t = y5t = yct - R1
-        # x4t = xct
-        # O, Z3, Zc align => -y3t*xct+x3t*yct = 0
-
-        y5t = -self.W3 / 2
-        y4t = y5t
-        yct = y5t - self.R1
-
-        # xct = sqrt(R3**2-yct**2) and yct = y5t + R1
-
-        xct = np.sqrt(R3**2 - yct**2)
-        x4t = xct
-        Z4t = x4t + 1j * y4t
-        Zct = xct + 1j * yct
-        # The circles are tangent (R3 + R1 = R2): their intersection would depend on
-        # the rounding (no point or two)
-        Z3t = Zct * R2 / abs(Zct)
-        Z4 = Z4t * np.exp(-1j * hsp)
-        Z3 = Z3t * np.exp(-1j * hsp)
-
-        point_dict = {}
-
-        # symetry
-        point_dict["Z1"] = Z1
-        point_dict["Z2"] = Z2
-        point_dict["Z3"] = Z3
-        point_dict["Z4"] = Z4
-        point_dict["Z5"] = Z5
-        point_dict["Z6"] = Z5.conjugate()
-        point_dict["Z7"] = Z4.conjugate()
-        point_dict["Z8"] = Z3.conjugate()
-        point_dict["Z9"] = Z2.conjugate()
-        point_dict["Z10"] = Z1.conjugate()
-
-        # Compute center
-        point_dict["Zc1"] = Zct * np.exp(-1j * hsp)
-        point_dict["Zc2"] = point_dict["Zc1"].conjugate()
-
-        return point_dict
-
     def build_geometry(self, *, lam: Lamination):
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -831,3 +679,155 @@ class SlotW16(Slot):
             if is_show_fig:
                 fig.show()
             return fig, ax
+
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
+        """Define a dictionnary of the lines to draw the slot
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
+
+        Parameters
+        ----------
+        self : SlotW16
+            A SlotW16 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        line_dict: dict
+            Dictionnary of the slot lines (key: line name, value: line object)
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Z1 = point_dict["Z1"]
+        Z2 = point_dict["Z2"]
+        Z3 = point_dict["Z3"]
+        Z4 = point_dict["Z4"]
+        Z5 = point_dict["Z5"]
+        Z6 = point_dict["Z6"]
+        Z7 = point_dict["Z7"]
+        Z8 = point_dict["Z8"]
+        Z9 = point_dict["Z9"]
+        Z10 = point_dict["Z10"]
+
+        # Creation of curve
+        line_dict = {}
+        line_dict["1-2"] = Segment(begin=Z1, end=Z2)
+        line_dict["2-3"] = Arc1(
+            begin=Z2, end=Z3, radius=-Rbo + self.H0, is_trigo_direction=False
+        )
+        line_dict["3-4"] = Arc1(
+            begin=Z3, end=Z4, radius=-self.R1, is_trigo_direction=False
+        )
+        line_dict["4-5"] = Segment(begin=Z4, end=Z5)
+        line_dict["5-6"] = Arc1(
+            begin=Z5, end=Z6, radius=Rbo - self.H0 - self.H2, is_trigo_direction=True
+        )
+        line_dict["6-7"] = Segment(begin=Z6, end=Z7)
+        line_dict["7-8"] = Arc1(
+            begin=Z7, end=Z8, radius=-self.R1, is_trigo_direction=False
+        )
+        line_dict["8-9"] = Arc1(
+            begin=Z8, end=Z9, radius=-Rbo + self.H0, is_trigo_direction=False
+        )
+        line_dict["9-10"] = Segment(begin=Z9, end=Z10)
+
+        # Closing Arc (Rbo)
+        line_dict["10-1"] = Arc1(
+            begin=Z10, end=Z1, radius=-self.get_Rbo(lam=lam), is_trigo_direction=False
+        )
+
+        # Closing Active part
+        line_dict["9-2"] = Arc1(
+            begin=Z9,
+            end=Z2,
+            radius=-abs(Z9),
+            is_trigo_direction=False,
+        )
+        line_dict["2-9"] = Arc1(
+            begin=Z2,
+            end=Z9,
+            radius=abs(Z9),
+            is_trigo_direction=True,
+        )
+
+        return line_dict
+
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
+        """Compute the point coordinates needed to plot the Slot.
+
+        Parameters
+        ----------
+        self : SlotW16
+            A SlotW16 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        point_dict: dict
+            A dict of the slot point coordinates
+        """
+
+        Rbo = self.get_Rbo(lam=lam)
+
+        hsp = np.pi / self.Zs  # Half slot pitch
+
+        if self.is_outwards(lam=lam):
+            raise S16OutterError("Slot Type 16 can't be used on outer lamination")
+
+        # ZXt => Complex coordinate in the tooth ref
+        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
+        Z2 = (Rbo - self.H0) * np.exp(-1j * self.W0 / 2)
+
+        # Tooth angular width
+
+        alphaT = 2 * np.arcsin(self.W3 * 0.5 / (Rbo - self.H0 - self.H2))
+        Z5 = (Rbo - self.H0 - self.H2) * np.exp(-1j * (hsp - alphaT / 2))
+        R2 = Rbo - self.H0
+        R3 = Rbo - self.H0 - self.R1
+
+        #  In the ref: O-tooth as axis
+        # Z3 on cercle O and radius R2 => (x3t**2+y3t**2) = R2**2
+        # Zc on cercle O and radius R3 => (xct**2+yct**2) = R3**2
+        # Z3 on cercle Zc => (xct-x3t)**2+(yct-y3t)**2 = R1**2
+        # y4t = y5t = yct - R1
+        # x4t = xct
+        # O, Z3, Zc align => -y3t*xct+x3t*yct = 0
+
+        y5t = -self.W3 / 2
+        y4t = y5t
+        yct = y5t - self.R1
+
+        # xct = sqrt(R3**2-yct**2) and yct = y5t + R1
+
+        xct = np.sqrt(R3**2 - yct**2)
+        x4t = xct
+        Z4t = x4t + 1j * y4t
+        Zct = xct + 1j * yct
+        # The circles are tangent (R3 + R1 = R2): their intersection would depend on
+        # the rounding (no point or two)
+        Z3t = Zct * R2 / abs(Zct)
+        Z4 = Z4t * np.exp(-1j * hsp)
+        Z3 = Z3t * np.exp(-1j * hsp)
+
+        point_dict = {}
+
+        # symetry
+        point_dict["Z1"] = Z1
+        point_dict["Z2"] = Z2
+        point_dict["Z3"] = Z3
+        point_dict["Z4"] = Z4
+        point_dict["Z5"] = Z5
+        point_dict["Z6"] = Z5.conjugate()
+        point_dict["Z7"] = Z4.conjugate()
+        point_dict["Z8"] = Z3.conjugate()
+        point_dict["Z9"] = Z2.conjugate()
+        point_dict["Z10"] = Z1.conjugate()
+
+        # Compute center
+        point_dict["Zc1"] = Zct * np.exp(-1j * hsp)
+        point_dict["Zc2"] = point_dict["Zc1"].conjugate()
+
+        return point_dict

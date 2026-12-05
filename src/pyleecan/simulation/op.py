@@ -64,11 +64,6 @@ class OP(PyleecanModel):
 
         def get_slip(self, *args: Any, **kwargs: Any) -> float: ...
 
-    def _get_load(self) -> dict[str, float | None]:
-        """Quantities defining the load of the operating point (currents, or voltages when they are not given), the
-        speed apart."""
-        return {}
-
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
@@ -201,3 +196,8 @@ class OP(PyleecanModel):
             elif not np.isclose(value, value_OP, rtol=rtol, atol=atol):
                 return False
         return True
+
+    def _get_load(self) -> dict[str, float | None]:
+        """Quantities defining the load of the operating point (currents, or voltages when they are not given), the
+        speed apart."""
+        return {}
