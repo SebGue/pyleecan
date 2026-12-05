@@ -90,7 +90,7 @@ if TYPE_CHECKING:
 
 
 class femm_pyleecan:
-    """Interface of pyleecan with FEMM: the FEMM handler and the FEMM functions
+    """Interface of pyleecan with FEMM: the FEMM handler and the FEMM functions.
 
     One object per FEMM instance (per parallel worker of MagFEMM, see
     OutMagFEMM.handler_list). The FEMM commands are sent with self.handler.
@@ -115,7 +115,7 @@ class femm_pyleecan:
     def _get_radius_boundary(
         sym: int, lam_int: Lamination, lam_ext: Lamination
     ) -> tuple[float, float]:
-        """Returns the radii of the laminations on the x axis
+        """Returns the radii of the laminations on the x axis.
 
         Parameters
         ----------
@@ -168,7 +168,7 @@ class femm_pyleecan:
         return Rint, Rext
 
     def add_BH_curve(self, BH: np.ndarray, mat_name: str) -> None:
-        """Add the BH curve of a lamination on femm
+        """Add the BH curve of a lamination on femm.
 
         Parameters
         ----------
@@ -186,7 +186,8 @@ class femm_pyleecan:
     def assign_surface(
         self, surf: Surface, prop: str, FEMM_dict: dict, machine: Machine
     ) -> None:
-        """Assign the property given in parameter to surface having the label given
+        """Assign the property given in parameter to surface having the label given.
+
         Parameters
         ----------
         self : femm_pyleecan
@@ -355,7 +356,7 @@ class femm_pyleecan:
         type_calc_leakage: int = 0,
         sym: int = 1,
     ) -> dict:
-        """Compute the parameters needed for FEMM simulations
+        """Compute the parameters needed for FEMM simulations.
 
         Parameters
         ----------
@@ -551,7 +552,7 @@ class femm_pyleecan:
         sym: int,
         is_rescale_flux: bool = True,
     ) -> np.ndarray:
-        """Compute the total flux linkage of the winding phases
+        """Compute the total flux linkage of the winding phases.
 
         Parameters
         ----------
@@ -601,7 +602,8 @@ class femm_pyleecan:
         return Phi_wind
 
     def comp_torque(self, rotor_groups: list, sym: int = 1) -> float:
-        """Compute the torque of the current FEMM simulation result
+        """Compute the torque of the current FEMM simulation result.
+
         Parameters
         ----------
         self : femm_pyleecan
@@ -632,7 +634,7 @@ class femm_pyleecan:
         return femm_pyleecan(handler=self.handler.copy())
 
     def create_boundary_conditions(self, line_label: str, BC_dict: dict) -> None:
-        """Create the boundary conditions in FEMM
+        """Create the boundary conditions in FEMM.
 
         Parameters
         ----------
@@ -763,7 +765,7 @@ class femm_pyleecan:
         j_t0: int,
         materials: list,
     ) -> tuple[str, list, list]:
-        """Set in FEMM circuits property
+        """Set in FEMM circuits property.
 
         Parameters
         ----------
@@ -849,7 +851,7 @@ class femm_pyleecan:
         mag_obj: Magnet,
         T_mag: float,
     ) -> tuple[str, list]:
-        """Set the material of the magnet in FEMM
+        """Set the material of the magnet in FEMM.
 
         Parameters
         ----------
@@ -917,7 +919,7 @@ class femm_pyleecan:
         is_eddies: bool,
         j_t0: int,
     ) -> tuple[dict, dict]:
-        """Add materials in FEMM
+        """Add materials in FEMM.
 
         Parameters
         ----------
@@ -1190,7 +1192,7 @@ class femm_pyleecan:
         is_fast_draw: bool = False,
         lam_machine: Machine | None = None,
     ) -> dict:
-        """Draw a Lamination in FEMM
+        """Draw a Lamination in FEMM.
 
         Parameters
         ----------
@@ -1370,7 +1372,7 @@ class femm_pyleecan:
         T_mag: float = 20,
         is_show_window: bool = False,
     ) -> dict:
-        """Draws and assigns the property of the machine in FEMM
+        """Draws and assigns the property of the machine in FEMM.
 
         Parameters
         ----------
@@ -1607,7 +1609,7 @@ class femm_pyleecan:
         type_set_BC: int = 0,
         is_draw: bool = True,
     ) -> dict:
-        """Draw a list of surfaces in FEMM
+        """Draw a list of surfaces in FEMM.
 
         Parameters
         ----------
@@ -1700,7 +1702,7 @@ class femm_pyleecan:
     def get_airgap_surface(
         lam_int: Lamination, lam_ext: Lamination, sym: int = 1
     ) -> tuple[list, complex]:
-        """Returns a list of surface in the airgap without sliding band surface
+        """Returns a list of surface in the airgap without sliding band surface.
 
         Parameters
         ----------
@@ -1755,7 +1757,7 @@ class femm_pyleecan:
         return surf_list, point_ref
 
     def get_BC_propname(self, line_label: str, BC_dict: dict) -> str:
-        """Get/create the Boundary coundition corresponding the line
+        """Get/create the Boundary coundition corresponding the line.
 
         Parameters
         ----------
@@ -1778,7 +1780,8 @@ class femm_pyleecan:
 
     @staticmethod
     def get_mesh_param(label_dict: dict, FEMM_dict: dict) -> dict:
-        """Returns main mesh parameters corresponding to a surface label
+        """Returns main mesh parameters corresponding to a surface label.
+
         Parameters
         ----------
         label_dict : dict
@@ -1915,7 +1918,7 @@ class femm_pyleecan:
         lam_ext: Lamination,
         machine: Machine | None = None,
     ) -> list:
-        """Returns  a list of surface in the airgap including the sliding band surface
+        """Returns  a list of surface in the airgap including the sliding band surface.
 
         Parameters
         ----------
@@ -2048,7 +2051,7 @@ class femm_pyleecan:
         return self.handler.model_dump(**kwargs)
 
     def read_airgap_flux(self, name: str, degrees: np.ndarray, base: str) -> np.ndarray:
-        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg]
+        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg].
 
         All the points are read together: FEMM 5.0 by Python commands (blocks of BLOCK_SIZE
         angles), FEMM 4.2 by a Lua script writing in files named after base.
@@ -2098,7 +2101,7 @@ class femm_pyleecan:
         self, base: str
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Mesh and solution of FEMM: nodes (x, y, A), elements (3 nodes, center, area, group),
-        results of the elements at their center (Bx, By, Hx, Hy, mu_x, A, mu_y, energy density)
+        results of the elements at their center (Bx, By, Hx, Hy, mu_x, A, mu_y, energy density).
 
         FEMM 5.0 by Python commands, FEMM 4.2 by a Lua script writing in files named after base (its 6 first
         columns only: mu_y and the energy density NaN).
@@ -2143,7 +2146,7 @@ class femm_pyleecan:
     def set_circuit_prop(
         self, circuits: list, Clabel: str, I: np.ndarray | None = None
     ) -> list:
-        """Create or update the property of a circuit
+        """Create or update the property of a circuit.
 
         Parameters
         ----------
@@ -2187,7 +2190,7 @@ class femm_pyleecan:
         Cduct: float | None = None,
         dwire: float | None = None,
     ) -> list:
-        """Create or update the property of a winding material
+        """Create or update the property of a winding material.
 
         Parameters
         ----------
@@ -2243,7 +2246,8 @@ class femm_pyleecan:
         ii: int,
     ) -> None:
         """Update the simulation by changing the rotor position and
-        updating the currents
+        updating the currents.
+
         Parameters
         ----------
         self : femm_pyleecan

@@ -134,7 +134,7 @@ def test_bore(qapp, bore_lam):
 
 
 def test_impossible_bore(qapp, bore_lam):
-    """Errors of the geometry"""
+    """Errors of the geometry."""
     dialog = DBore(bore_lam)
     type_text(dialog.w_bore, "Rarc", "0.001")
     assert dialog.check() is not None
@@ -143,7 +143,7 @@ def test_impossible_bore(qapp, bore_lam):
 
 
 def test_remove_bore(qapp):
-    """Bore removed by its own checkbox"""
+    """Bore removed by its own checkbox."""
     machine = load_machine("Toyota_Prius")
     machine.rotor.bore = BoreFlower(N=8, Rarc=0.06, alpha=0.39)
     step = SLamShape(machine, load_matlib(join(DATA_DIR, "material")))

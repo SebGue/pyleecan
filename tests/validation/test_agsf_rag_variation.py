@@ -21,8 +21,9 @@ DELTA = 1e-6
 @pytest.mark.very_slow
 @pytest.mark.skip(reason="Parameter study with FEMM, without any check")
 def test_Benchmark_AGSF_Rag(tmp_path):
-    """Comparison of AGSF at different radius for the 12s10p benchmark
-    machine from publication:
+    """Comparison of AGSF at different radius for the 12s10p benchmark machine.
+
+    Machine from publication:
 
     DEVILLERS, Emile, HECQUET, Michel, CIMETIERE,
     Xavier, et al. Experimental benchmark for magnetic noise and vibrations

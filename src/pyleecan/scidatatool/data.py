@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class Data(PyleecanModel):
-    """Abstract class for all kinds of data
+    """Abstract class for all kinds of data.
 
     Attributes
     ----------
@@ -83,7 +83,7 @@ class Data(PyleecanModel):
         def get_axes(self, *args: Any, **kwargs: Any) -> Any: ...
 
     def _set_normalizations(self, value) -> None:
-        """setter of normalizations (None: no normalization)"""
+        """Setter of normalizations (None: no normalization)."""
         if value is None:
             value = {}
         if type(value) is dict:
@@ -120,7 +120,7 @@ class Data(PyleecanModel):
         component_list: list | None = None,
         **kwargs,
     ) -> None:
-        """Animate an existing plot command as a gif: animate
+        """Animate an existing plot command as a gif: animate.
 
         Parameters
         ----------

@@ -127,7 +127,7 @@ def import_simulation(runs):
 
 
 def import_all_classes(runs):
-    """Every class of pyleecan (v2 only)"""
+    """Every class of pyleecan (v2 only)."""
     if IS_V1:
         raise NotImplementedError("v2 only")
     return new_process(
@@ -137,7 +137,7 @@ def import_all_classes(runs):
 
 
 def class_info(runs):
-    """Information on every class (field descriptions: GUI, documentation), v2 only"""
+    """Information on every class (field descriptions: GUI, documentation), v2 only."""
     if IS_V1:
         raise NotImplementedError("v2 only")
     return new_process(

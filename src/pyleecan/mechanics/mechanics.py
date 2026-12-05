@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class Mechanics(PyleecanModel):
-    """Mechanical model: its sub-models (stress, later the modal analysis, vibrations and noise) and its losses
+    """Mechanical model: its sub-models (stress, later the modal analysis, vibrations and noise) and its losses.
 
     Attributes
     ----------
@@ -28,7 +28,7 @@ class Mechanics(PyleecanModel):
     """Stress model (StressElmer...): deformations and stresses of the machine; None: not computed"""
 
     def run(self, *, output: Output) -> None:
-        """Run the sub-models of the mechanical model
+        """Run the sub-models of the mechanical model.
 
         Parameters
         ----------

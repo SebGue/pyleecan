@@ -22,7 +22,7 @@ from tests.data.windings import wind_mat
 
 class Test_Slot_27_plot(object):
     def test_Lam_Wind_27_wind_22(self, tmp_path):
-        """Test machine plot with Slot 27 and winding rad=2, tan=2"""
+        """Test machine plot with Slot 27 and winding rad=2, tan=2."""
         print("\nTest plot Slot 27")
         plt.close("all")
         test_obj = MachineDFIM()

@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 def other_to_P(
     rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
 ) -> Machine:
-    """Conversion of the slot salient_pole (motor-cad) into the slotW62 (pyleecan)
+    """Conversion of the slot salient_pole (motor-cad) into the slotW62 (pyleecan).
 
     Parameters
     ----------
@@ -65,7 +65,7 @@ def P_to_other(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> dict:
-    """conversion obj machine into dict
+    """Conversion obj machine into dict.
 
     Parameters
     ----------

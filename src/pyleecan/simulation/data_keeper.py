@@ -11,7 +11,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class DataKeeper(PyleecanModel):
-    """Class for defining data to keep on a multi-simulation
+    """Class for defining data to keep on a multi-simulation.
 
     Attributes
     ----------
@@ -54,7 +54,7 @@ class DataKeeper(PyleecanModel):
     """Fields set by a custom setter (_set_<field>)"""
 
     def _set_keeper(self, value) -> None:
-        """setter of keeper
+        """Setter of keeper.
 
         A callable, the source of a lambda (numpy usable as np, sqrt and pi), the
         path to a python file (with a wildcard: "<PARAM_DIR>/keeper.py") or a path

@@ -17,11 +17,11 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSl
 
 
 class TestPWSlot10(object):
-    """Test that the widget PWSlot10 behave like it should"""
+    """Test that the widget PWSlot10 behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPWSlot10")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -30,11 +30,11 @@ class TestPWSlot10(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         self.material_dict = {LIB_KEY: list(), MACH_KEY: list()}
         self.mat1 = Material(name="Mat1")
@@ -64,7 +64,7 @@ class TestPWSlot10(object):
         self.widget = PWSlot10(self.test_obj, self.material_dict)
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_H0.value() == 0.001
         assert self.widget.lf_H1.value() == 0.002
@@ -100,7 +100,7 @@ class TestPWSlot10(object):
         assert self.widget.c_H1_unit.currentIndex() == 1
 
     def test_set_W0(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         self.widget.lf_W0.clear()
         QTest.keyClicks(self.widget.lf_W0, "0.011")
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
@@ -109,7 +109,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.W0 == 0.011
 
     def test_set_W1(self):
-        """Check that the Widget allow to update W1"""
+        """Check that the Widget allow to update W1."""
         self.widget.lf_W1.clear()
         QTest.keyClicks(self.widget.lf_W1, str(0.013))
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
@@ -118,7 +118,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.W1 == 0.013
 
     def test_set_W2(self):
-        """Check that the Widget allow to update W2"""
+        """Check that the Widget allow to update W2."""
         self.widget.lf_W2.clear()
         QTest.keyClicks(self.widget.lf_W2, "0.016")
         self.widget.lf_W2.editingFinished.emit()  # To trigger the slot
@@ -127,7 +127,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.W2 == 0.016
 
     def test_set_H0(self):
-        """Check that the Widget allow to update H0"""
+        """Check that the Widget allow to update H0."""
         self.widget.lf_H0.clear()
         QTest.keyClicks(self.widget.lf_H0, "0.003")
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
@@ -136,7 +136,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.H0 == 0.003
 
     def test_set_H1(self):
-        """Check that the Widget allow to update H1"""
+        """Check that the Widget allow to update H1."""
         self.widget.lf_H1.clear()
         QTest.keyClicks(self.widget.lf_H1, "0.004")
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
@@ -155,7 +155,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.H1_is_rad
 
     def test_set_H1_is_rad(self):
-        """Check that the Widget allow to update H1_is_rad"""
+        """Check that the Widget allow to update H1_is_rad."""
         assert not self.test_obj.slot.H1_is_rad
 
         self.widget.c_H1_unit.setCurrentIndex(1)  # Index 1 is rad
@@ -163,7 +163,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.H1_is_rad
 
     def test_set_H2(self):
-        """Check that the Widget allow to update H2"""
+        """Check that the Widget allow to update H2."""
         self.widget.lf_H2.clear()
         QTest.keyClicks(self.widget.lf_H2, "0.021")
         self.widget.lf_H2.editingFinished.emit()  # To trigger the slot
@@ -172,7 +172,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.H2 == 0.021
 
     def test_set_wedge(self):
-        """Check that the GUI enables to edit the wedges"""
+        """Check that the GUI enables to edit the wedges."""
         assert self.test_obj.slot.wedge_mat is None
         assert not self.widget.g_wedge.isChecked()
         # Add new wedge
@@ -196,7 +196,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.wedge_mat.name == "M400-50A"
 
     def test_output_txt(self):
-        """Check that the Output text is computed and correct"""
+        """Check that the Output text is computed and correct."""
         self.test_obj.slot = SlotW10(
             H0=0.005, H1=0.005, H2=0.02, W0=0.01, W1=0.02, W2=0.01, H1_is_rad=False
         )
@@ -204,20 +204,20 @@ class TestPWSlot10(object):
         assert self.widget.w_out.out_slot_height.text() == "Slot height: 0.03006 [m]"
 
     def type_text(self, name, text):
-        """Type a text in the widget of a field"""
+        """Type a text in the widget of a field."""
         edit = getattr(self.widget, "lf_" + name)
         edit.clear()
         QTest.keyClicks(edit, text)
         edit.editingFinished.emit()
 
     def test_help(self):
-        """Unit, help text and limits come from the class (the unit apart, not in the help)"""
+        """Unit, help text and limits come from the class (the unit apart, not in the help)."""
         assert self.widget.in_W0.toolTip() == "Slot isthmus width\nW0 >= 0"
         assert self.widget.lf_W0.toolTip() == "Slot isthmus width\nW0 >= 0"
         assert self.widget.unit_W0.text() == "[m]"
 
     def test_not_edited(self):
-        """The slot of the lamination is not touched without an edit"""
+        """The slot of the lamination is not touched without an edit."""
         self.test_obj.slot.W0 = 0.01234567890123  # More digits than the widget
         slot = self.test_obj.slot
         self.widget = PWSlot10(self.test_obj, self.material_dict)
@@ -230,7 +230,7 @@ class TestPWSlot10(object):
 
     @pytest.mark.parametrize("name", ["W0", "W1", "W2", "H0", "H1", "H2"])
     def test_missing(self, name):
-        """An empty field is shown, and the lamination keeps the last valid slot"""
+        """An empty field is shown, and the lamination keeps the last valid slot."""
         before = self.test_obj.slot
         self.type_text(name, "")
         # Shown after the first try to leave the page only
@@ -247,7 +247,7 @@ class TestPWSlot10(object):
 
     @pytest.mark.parametrize("name", ["W0", "W1", "W2", "H0", "H1", "H2"])
     def test_refused_value(self, name):
-        """The message of the class is shown on the field"""
+        """The message of the class is shown on the field."""
         before = self.test_obj.slot
         self.type_text(name, "-1")
         assert self.widget.problem() == f"{name} must be >= 0"
@@ -258,7 +258,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot is before
 
     def test_text_being_typed(self):
-        """Text without editingFinished (not a number: Qt does not emit it)"""
+        """Text without editingFinished (not a number: Qt does not emit it)."""
         self.widget.lf_W0.setText("1e")
         assert self.widget.problem() == 'W0: "1e" is not a number'
         self.widget.lf_W0.setText("0,011")
@@ -266,7 +266,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.W0 == 0.011
 
     def test_design_rule(self):
-        """The lamination gets the slot when the design rules are fulfilled"""
+        """The lamination gets the slot when the design rules are fulfilled."""
         before = self.test_obj.slot
         self.type_text("W0", "0.0145")  # > W1
         assert self.widget.problem() == "You must have W0 <= W1"
@@ -279,7 +279,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.W0 == 0.0145
 
     def test_unfinished(self, tmp_path):
-        """The lamination gets an unfinished slot when the user leaves the page"""
+        """The lamination gets an unfinished slot when the user leaves the page."""
         self.type_text("W0", "")
         self.widget.apply_draft()
         assert self.test_obj.slot.W0 is None
@@ -298,7 +298,7 @@ class TestPWSlot10(object):
         assert self.test_obj.slot.W0 == 0.01
 
     def test_check(self):
-        """Check that the check is working correctly"""
+        """Check that the check is working correctly."""
         assert PWSlot10.check(self.test_obj) is None
         for name in PWSlot10.fields:
             slot = self.test_obj.slot.model_copy()

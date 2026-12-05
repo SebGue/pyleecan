@@ -26,7 +26,7 @@ is_show_fig = False
 
 @pytest.mark.parametrize("param_dict", param_list)
 def test_dqh_transformation(param_dict):
-    """Check that the dqh transformations can return a correct output"""
+    """Check that the dqh transformations can return a correct output."""
 
     Nt = 100
     f_elec = 1  # assume unit frequency

@@ -1,4 +1,4 @@
-"""Mechanics: the mechanical model holding the stress model"""
+"""Mechanics: the mechanical model holding the stress model."""
 
 from pyleecan import load
 from pyleecan.mechanics import Mechanics, Stress, StressElmer
@@ -6,7 +6,7 @@ from pyleecan.simulation import Simu1
 
 
 class StressCalled(Stress):
-    """Stress model recording its runs"""
+    """Stress model recording its runs."""
 
     calls: int = 0
     """Number of runs"""
@@ -16,7 +16,7 @@ class StressCalled(Stress):
 
 
 def test_run_stress():
-    """The stress model runs with the mechanical model; without it, nothing to run"""
+    """The stress model runs with the mechanical model; without it, nothing to run."""
     mech = Mechanics(stress=StressCalled())
     mech.run(output=None)
     assert mech.stress.calls == 1
@@ -24,7 +24,7 @@ def test_run_stress():
 
 
 def test_simu_mech(tmp_path):
-    """simu.mech holds the stress model, saved and loaded"""
+    """simu.mech holds the stress model, saved and loaded."""
     simu = Simu1(name="mech", mech=Mechanics(stress=StressElmer(include_magnets=False)))
     simu.save(tmp_path / "simu.json")
     loaded = load(tmp_path / "simu.json")

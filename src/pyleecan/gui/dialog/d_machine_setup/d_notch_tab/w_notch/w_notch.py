@@ -23,7 +23,7 @@ from pyleecan._core.config.loggers import GUI_LOG_NAME
 
 
 class WNotch(Ui_WNotch, QWidget):
-    """Widget to Setup a single notch in a list"""
+    """Widget to Setup a single notch in a list."""
 
     if TYPE_CHECKING:
         # Page of the notch (of wid_list), for the type checkers
@@ -35,7 +35,7 @@ class WNotch(Ui_WNotch, QWidget):
     """Signal: the machine changed (to save)"""
 
     def __init__(self, parent, index, material_dict=None):
-        """Initialize the GUI according to lamination
+        """Initialize the GUI according to lamination.
 
         Parameters
         ----------
@@ -133,12 +133,12 @@ class WNotch(Ui_WNotch, QWidget):
         self.b_plot.clicked.connect(self.preview_notch)
 
     def apply_draft(self):
-        """Put the shape being edited in the notch, even if it is not finished"""
+        """Put the shape being edited in the notch, even if it is not finished."""
         if isinstance(self.w_notch, SlotPage):
             self.w_notch.apply_draft()
 
     def check(self):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -156,18 +156,18 @@ class WNotch(Ui_WNotch, QWidget):
         return self.w_notch.check(self.lam_notch)
 
     def connect_notch(self):
-        """Connect the signals of the page giving the shape of the notch"""
+        """Connect the signals of the page giving the shape of the notch."""
         if isinstance(self.w_notch, PWSlotUD):  # Update Zs
             self.w_notch.ZsChanged.connect(self.set_Zs_UD)
         else:
             self.w_notch.draftApplied.connect(self.update_shape)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def preview_notch(self):
-        """Preview the notch on the lamination"""
+        """Preview the notch on the lamination."""
         self.err_msg = None
         error = self.check()
         if error:  # Error => Display it
@@ -180,7 +180,7 @@ class WNotch(Ui_WNotch, QWidget):
             set_plot_gui_icon()
 
     def set_alpha(self):
-        """Set alpha value according to widgets"""
+        """Set alpha value according to widgets."""
         if self.lf_alpha.value() == None:
             self.lf_alpha.setValue(0)
         if self.c_alpha_unit.currentIndex() == 0:  # rad
@@ -191,7 +191,7 @@ class WNotch(Ui_WNotch, QWidget):
             self.w_notch.update_graph()
 
     def set_alpha_unit(self):
-        """Change the current unit of alpha"""
+        """Change the current unit of alpha."""
         self.lf_alpha.blockSignals(True)
         if self.c_alpha_unit.currentIndex() == 0:  # rad
             self.lf_alpha.setValue(self.obj.notch[self.index].alpha)
@@ -200,7 +200,7 @@ class WNotch(Ui_WNotch, QWidget):
         self.lf_alpha.blockSignals(False)
 
     def set_notch_type(self, c_index):
-        """Initialize self.obj with the notch corresponding to index
+        """Initialize self.obj with the notch corresponding to index.
 
         Parameters
         ----------
@@ -243,7 +243,7 @@ class WNotch(Ui_WNotch, QWidget):
         self.saveNeeded.emit()
 
     def set_Zn(self):
-        """Set the value of Zn"""
+        """Set the value of Zn."""
         self.lam_notch.slot.Zs = self.si_Zn.value()
         if isinstance(self.w_notch, PWSlotUD):
             self.w_notch.update_graph()
@@ -252,12 +252,12 @@ class WNotch(Ui_WNotch, QWidget):
             self.w_notch.draft_changed()
 
     def set_Zs_UD(self):
-        """Update the number of slots from the user-defined slot"""
+        """Update the number of slots from the user-defined slot."""
         self.si_Zn.blockSignals(True)
         self.si_Zn.setValue(self.w_notch.slot.Zs)
         self.obj.notch[self.index].notch_shape = self.w_notch.slot  # Update pointer
         self.si_Zn.blockSignals(False)
 
     def update_shape(self):
-        """The notch gets the shape being edited"""
+        """The notch gets the shape being edited."""
         self.obj.notch[self.index].notch_shape = self.lam_notch.slot

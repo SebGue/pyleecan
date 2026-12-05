@@ -2,7 +2,7 @@
 """
 @date Created on Wed Jan 13 17:45:15 2016
 @copyright (C) 2015-2016 EOMYS ENGINEERING.
-@author pierre_b
+@author pierre_b.
 """
 
 from os.path import join
@@ -21,10 +21,10 @@ from pyleecan.slot.hole_m57 import HoleM57
 
 
 class Test_Hole_57_plot(object):
-    """pytest for Machine with Hole 57 plot"""
+    """Pytest for Machine with Hole 57 plot."""
 
     def setup_method(self, method):
-        """Run at the begining of every test to setup the machine"""
+        """Run at the begining of every test to setup the machine."""
         plt.close("all")
         test_obj = MachineIPMSM()
         test_obj.rotor = LamHole(
@@ -52,7 +52,7 @@ class Test_Hole_57_plot(object):
         self.test_obj = test_obj
 
     def test_Lam_Hole_57_W01(self, tmp_path):
-        """Test machine plot hole 57 with W1 > 0 and both magnets"""
+        """Test machine plot hole 57 with W1 > 0 and both magnets."""
         self.test_obj.rotor.plot(is_show_fig=False, machine=self.test_obj)
         fig = plt.gcf()
         fig.savefig(join(tmp_path, "test_Lam_Hole_57_s57_Rotor_W01.png"))
@@ -60,7 +60,7 @@ class Test_Hole_57_plot(object):
         assert len(fig.axes[0].patches) == 50
 
     def test_Lam_Hole_57_N01(self, tmp_path):
-        """Test machine plot hole 57 with W1 = 0 and both magnets"""
+        """Test machine plot hole 57 with W1 = 0 and both magnets."""
         self.test_obj.rotor.hole[0].W1 = 0
         self.test_obj.rotor.hole[0].magnet_0 = Magnet()
         self.test_obj.rotor.hole[0].magnet_1 = Magnet()

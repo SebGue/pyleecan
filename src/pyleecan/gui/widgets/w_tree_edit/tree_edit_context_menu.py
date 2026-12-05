@@ -12,7 +12,7 @@ FILE_TYPES = "Json (*.json)"
 
 
 class TreeEditContextMenu(QMenu):
-    """Menu of an item of the tree of an object"""
+    """Menu of an item of the tree of an object."""
 
     def __init__(self, obj_dict, parent):
         super(TreeEditContextMenu, self).__init__()

@@ -20,16 +20,16 @@ if TYPE_CHECKING:
 
 
 class LamHole(LamH):
-    """Lamination with Hole with or without magnet or winding
+    """Lamination with Hole with or without magnet or winding.
 
     Attributes
     ----------
     hole : [Hole], default []
-        lamination Hole
+        Lamination Hole
     """
 
     hole: list[Hole] = Field(default_factory=list)
-    """lamination Hole"""
+    """Lamination Hole"""
 
     def _plot_arrow_mag(
         self,
@@ -39,7 +39,7 @@ class LamHole(LamH):
         delta: complex = 0,
     ) -> None:
         """Plot the magnetization direction as arrow on top of the lamination
-        (meant to be called by LamHole.plot)
+        (meant to be called by LamHole.plot).
 
         Parameters
         ----------
@@ -110,7 +110,7 @@ class LamHole(LamH):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build the geometry of the LamHole object
+        """Build the geometry of the LamHole object.
 
         Parameters
         ----------
@@ -167,7 +167,7 @@ class LamHole(LamH):
         return surf_list
 
     def get_hole_list(self) -> list[Hole]:
-        """Return the list of all the holes
+        """Return the list of all the holes.
 
         Parameters
         ----------
@@ -184,7 +184,7 @@ class LamHole(LamH):
         return self.hole
 
     def get_magnet_number(self, sym: int = 1) -> int:
-        """Return the number of magnet on the Lamination
+        """Return the number of magnet on the Lamination.
 
         Parameters
         ----------

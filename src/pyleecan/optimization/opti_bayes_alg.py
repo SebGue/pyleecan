@@ -8,7 +8,7 @@ from pyleecan.optimization.opti_solver import OptiSolver
 
 
 class OptiBayesAlg(OptiSolver):
-    """Bayesian algorithm class
+    """Bayesian algorithm class.
 
     Attributes
     ----------

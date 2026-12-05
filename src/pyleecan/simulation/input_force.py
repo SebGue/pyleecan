@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 class InputForce(Input):
-    """Input to start with the mechanical one
+    """Input to start with the mechanical one.
 
     Attributes
     ----------
@@ -27,7 +27,7 @@ class InputForce(Input):
     """Magnetic air-gap surface force [N.m^2]"""
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
-        """Generate the input for the mechanical model (skip force computation)
+        """Generate the input for the mechanical model (skip force computation).
 
         Parameters
         ----------

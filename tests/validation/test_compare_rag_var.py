@@ -19,7 +19,7 @@ from pyleecan.definitions import dict_2D
 @pytest.mark.very_slow
 @pytest.mark.skip(reason="Parameter study with FEMM, without any check")
 def test_compare_Rag_variation(tmp_path):
-    """Validation of the AGSF transfer algorithm for SIPMSM benchmark machine"""
+    """Validation of the AGSF transfer algorithm for SIPMSM benchmark machine."""
 
     # Load machine
     Benchmark = load_machine("Benchmark")
@@ -122,7 +122,7 @@ def test_compare_Rag_variation(tmp_path):
 @pytest.mark.slow
 @pytest.mark.very_slow
 def test_compare_Rag_variation_Nmax_sensitivity(tmp_path):
-    """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers"""
+    """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers."""
 
     # Load machine
     Benchmark = load_machine("Benchmark")

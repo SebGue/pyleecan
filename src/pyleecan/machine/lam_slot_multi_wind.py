@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotMultiWind(LamSlotMulti):
-    """Lamination with list of Slot filled with winding
+    """Lamination with list of Slot filled with winding.
 
     Attributes
     ----------
@@ -53,7 +53,7 @@ class LamSlotMultiWind(LamSlotMulti):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build the geometry of the LamSlotMulti with winding in slots
+        """Build the geometry of the LamSlotMulti with winding in slots.
 
         Parameters
         ----------
@@ -131,7 +131,7 @@ class LamSlotMultiWind(LamSlotMulti):
 
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
-        By convention a "Tooth" is centered on the X axis
+        By convention a "Tooth" is centered on the X axis.
 
         Parameters
         ----------
@@ -165,7 +165,7 @@ class LamSlotMultiWind(LamSlotMulti):
         *,
         machine: Machine,
     ) -> int:
-        """Compute the rotation direction of the fundamental magnetomotive force induced by the winding
+        """Compute the rotation direction of the fundamental magnetomotive force induced by the winding.
 
         Parameters
         ----------
@@ -205,7 +205,7 @@ class LamSlotMultiWind(LamSlotMulti):
         *,
         machine: Machine,
     ) -> tuple[DataND, DataND]:
-        """Compute the winding Unit magnetomotive force
+        """Compute the winding Unit magnetomotive force.
 
         Parameters
         ----------
@@ -256,7 +256,7 @@ class LamSlotMultiWind(LamSlotMulti):
         per_a: int = 1,
     ) -> np.ndarray:
         """Computation of the winding function for the lamination.
-        By convention a tooth is centered on the X axis
+        By convention a tooth is centered on the X axis.
 
         Parameters
         ----------
@@ -335,7 +335,7 @@ class LamSlotMultiWind(LamSlotMulti):
         return wf
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
+        """Return the number of pair of pole of the Lamination.
 
         Parameters
         ----------
@@ -370,7 +370,7 @@ class LamSlotMultiWind(LamSlotMulti):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> list | tuple[Figure, Axes]:
-        """Plot the Lamination with empty Slots in a matplotlib fig
+        """Plot the Lamination with empty Slots in a matplotlib fig.
 
         Parameters
         ----------
@@ -577,7 +577,8 @@ class LamSlotMultiWind(LamSlotMulti):
         *,
         machine: Machine,
     ) -> Figure:
-        """Plot the winding unit mmf as a function of space
+        """Plot the winding unit mmf as a function of space.
+
         Parameters
         ----------
 

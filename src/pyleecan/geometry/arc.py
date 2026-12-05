@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 
 class Arc(Line):
-    """Abstract class for arc"""
+    """Abstract class for arc."""
 
     ARC_NPOINT_D: ClassVar = 99
     """Default number of points of an arc in discretize"""
@@ -37,7 +37,7 @@ class Arc(Line):
         def get_angle(self, *args: Any, **kwargs: Any) -> float: ...
 
     def comp_distance(self, Z: complex) -> float:
-        """Compute the distance of a point to the Arc
+        """Compute the distance of a point to the Arc.
 
         Parameters
         ----------
@@ -73,7 +73,7 @@ class Arc(Line):
     ) -> float:
         """
         Computes the number of segments per arc degrees in
-        function of the elementsize of the region
+        function of the elementsize of the region.
 
         Parameters
         ----------
@@ -127,7 +127,7 @@ class Arc(Line):
         group=None,
         is_draw: bool = True,
     ) -> None:
-        """Draw the Arc object in FEMM and assign the property
+        """Draw the Arc object in FEMM and assign the property.
 
         Parameters
         ----------
@@ -221,7 +221,7 @@ class Arc(Line):
 
     def intersect_line(self, Z1, Z2) -> list:
         """Return a list (0, 1 or 2 complex) of coordinates of the
-        intersection of the arc with a line defined by two complex
+        intersection of the arc with a line defined by two complex.
 
         Parameters
         ----------
@@ -273,7 +273,7 @@ class Arc(Line):
 
     def intersect_obj(self, other: Line, is_on_line: bool = True) -> list:
         """Find the intersection points between this line
-        and another line object
+        and another line object.
 
         Parameters
         ----------
@@ -323,7 +323,7 @@ class Arc(Line):
         return Z_list
 
     def is_arc(self) -> bool:
-        """Check if the line is an Arc
+        """Check if the line is an Arc.
 
         Parameters
         ----------
@@ -339,7 +339,7 @@ class Arc(Line):
         return True
 
     def is_on_line(self, Z: complex) -> bool:
-        """Check is a point defined by its complex coordinate is on the arc
+        """Check is a point defined by its complex coordinate is on the arc.
 
         Parameters
         ----------
@@ -396,7 +396,7 @@ class Arc(Line):
         offset_label: complex = 0,
         fontsize: int = 12,
     ) -> tuple[Figure, Axes]:
-        """Plot the Arc
+        """Plot the Arc.
 
         Parameters
         ----------
@@ -463,7 +463,7 @@ class Arc(Line):
         DELTA=1e-07,
     ):
         """Cut the Arc according to a line defined by two complex
-        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis
+        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis.
 
         Parameters
         ----------

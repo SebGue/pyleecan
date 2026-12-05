@@ -146,11 +146,11 @@ idq_test.append({"Id": sqrt(2), "Iq": sqrt(2)})
 
 
 class Test_InCurrent_meth(object):
-    """unittest for InputCurrent object methods"""
+    """Unittest for InputCurrent object methods."""
 
     @pytest.mark.parametrize("test_dict", InputCurrent_Error_test)
     def test_InputCurrent_Error_test(self, test_dict):
-        """Check that the input current raises the correct errors"""
+        """Check that the input current raises the correct errors."""
         output = Output(simu=test_dict["test_obj"])
         with pytest.raises(InputError) as context:
             output.simu.input.gen_input(output=output, simu=output.simu)
@@ -158,7 +158,7 @@ class Test_InCurrent_meth(object):
 
     @pytest.mark.parametrize("test_dict", idq_test)
     def test_InputCurrent_DQ(self, test_dict, tmp_path):
-        """Enforce Id/Iq, check Is then enforce Is, check Id/Iq"""
+        """Enforce Id/Iq, check Is then enforce Is, check Id/Iq."""
         test_obj = Simulation(machine=Toyota_Prius)
         output = Output(simu=test_obj)
         Nt_tot = 70
@@ -294,7 +294,7 @@ class Test_InCurrent_meth(object):
 
 
 def test_input_without_operating_point():
-    """InputCurrent.OP is optional: the methods needing it say so"""
+    """InputCurrent.OP is optional: the methods needing it say so."""
     import pytest
 
     from pyleecan._core.errors import InputError

@@ -9,10 +9,10 @@ from numpy import pi
 
 
 class Test_SurfLine_meth(object):
-    """Unittest for SurfLine methods"""
+    """Unittest for SurfLine methods."""
 
     def test_comp_length(self, monkeypatch):
-        """Check that you can compute the length of the Surface"""
+        """Check that you can compute the length of the Surface."""
         line1 = Arc1(begin=1, end=1j, radius=1)
         length1 = MagicMock(return_value=1)
         monkeypatch.setattr(Arc1, "comp_length", length1)
@@ -31,7 +31,7 @@ class Test_SurfLine_meth(object):
         assert round(abs(abs(length - 3) - 0), 7) == 0
 
     def test_rotate(self):
-        """Check that you can rotate the surface"""
+        """Check that you can rotate the surface."""
         line1 = Arc1(begin=1, end=1j, radius=1)
         line2 = Arc2(begin=1, center=0, angle=pi / 2)
         line3 = Segment(begin=1j, end=0)
@@ -45,7 +45,7 @@ class Test_SurfLine_meth(object):
         assert round(abs(line3.end - 0), 7) == 0
 
     def test_translate(self):
-        """Check that you can rotate the surface"""
+        """Check that you can rotate the surface."""
         line1 = Arc1(begin=1, end=1j, radius=1)
         line2 = Arc2(begin=1, center=0, angle=pi / 2)
         line3 = Segment(begin=1j, end=0)

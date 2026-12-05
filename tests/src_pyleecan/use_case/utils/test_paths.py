@@ -1,4 +1,4 @@
-"""Values read by their path in an object"""
+"""Values read by their path in an object."""
 
 import numpy as np
 import pytest

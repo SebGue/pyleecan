@@ -41,7 +41,7 @@ param_list_Audi_eTron = [
 
 
 def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
-    """Validation of the Railway Traction SCIM electrical equivalent circuits"""
+    """Validation of the Railway Traction SCIM electrical equivalent circuits."""
 
     # Load reference results
     matlab_path = TEST_DIR + "/data/ELUT_Railway_Traction.mat"
@@ -150,7 +150,7 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
 
 @pytest.mark.parametrize("param_dict", param_list_Audi_eTron)
 def test_EEC_ELUT_SCIM_Audi_eTron(param_dict, is_run=True, is_linear=False):
-    """Validation of the Audi eTron SCIM electrical equivalent circuits"""
+    """Validation of the Audi eTron SCIM electrical equivalent circuits."""
 
     Audi_eTron = load_machine("AUDI_eTron")
     Audi_eTron.stator.winding.Lewout = 0.05

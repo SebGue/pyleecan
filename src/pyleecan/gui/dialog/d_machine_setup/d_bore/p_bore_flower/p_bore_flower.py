@@ -6,7 +6,7 @@ from pyleecan.machine.bore_flower import BoreFlower
 
 
 class PBoreFlower(Ui_PBoreFlower, BorePage):
-    """Page to set the BoreFlower"""
+    """Page to set the BoreFlower."""
 
     # Information for bore combobox
     bore_name = "Bore Flower"

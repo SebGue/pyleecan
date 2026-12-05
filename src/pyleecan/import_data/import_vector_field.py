@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 class ImportVectorField(PyleecanModel):
-    """Abstract class for Data Import/Generation
+    """Abstract class for Data Import/Generation.
 
     Attributes
     ----------
@@ -35,7 +35,7 @@ class ImportVectorField(PyleecanModel):
     """Symbol of the vector field"""
 
     def get_data(self) -> VectorField:
-        """Generate VectorField object
+        """Generate VectorField object.
 
         Parameters
         ----------

@@ -46,11 +46,11 @@ slotW12_test.append(
 
 
 class Test_SlotW12_meth(object):
-    """pytest for SlotW12 methods"""
+    """Pytest for SlotW12 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW12_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
@@ -89,7 +89,7 @@ class Test_SlotW12_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW12_test)
     def test_build_geometry_active(self, test_dict):
-        """Check that the active geometry is correctly split"""
+        """Check that the active geometry is correctly split."""
         test_obj = test_dict["test_obj"]
         surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
@@ -125,7 +125,7 @@ class Test_SlotW12_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW12_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -140,7 +140,7 @@ class Test_SlotW12_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW12_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -155,7 +155,7 @@ class Test_SlotW12_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW12_test)
     def test_comp_surface_opening(self, test_dict):
-        """Check that the computation of the opening surface is correct"""
+        """Check that the computation of the opening surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
@@ -171,7 +171,7 @@ class Test_SlotW12_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW12_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -186,7 +186,7 @@ class Test_SlotW12_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW12_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == 2 * arcsin(2 * test_obj.slot.R2 / (2 * 0.1325))
@@ -197,7 +197,7 @@ class Test_SlotW12_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW12_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
@@ -207,7 +207,7 @@ class Test_SlotW12_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
     def test_build_geometry(self):
-        """Check if the build_geometry of the slot is correct"""
+        """Check if the build_geometry of the slot is correct."""
         test_obj = SlotW12(H0=1e-3, H1=6e-3, R1=0.5e-3, R2=2e-3)
         lam = LamSlot(is_internal=True, slot=test_obj, Rext=1)
 
@@ -244,7 +244,7 @@ class Test_SlotW12_meth(object):
             assert abs((a - b) / a - 0) < DELTA
 
     def test_check_error(self):
-        """Check that the check method is correctly raising an error"""
+        """Check that the check method is correctly raising an error."""
         lam = LamSlot(is_internal=True, Rext=0.1325)
         lam.slot = SlotW12(Zs=69, R2=0)
 

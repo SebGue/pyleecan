@@ -18,24 +18,24 @@ if TYPE_CHECKING:
 
 
 class MatMagnetics(PyleecanModel):
-    """magnetic material properties
+    """Magnetic material properties.
 
     Attributes
     ----------
     mur_lin : float or None, default 1, minimum 0
         Relative magnetic permeability
     Brm20 : float or None, default 0
-        magnet remanence induction at 20degC [T]
+        Magnet remanence induction at 20degC [T]
     alpha_Br : float or None, default 0
-        temperature coefficient for remanent flux density
+        Temperature coefficient for remanent flux density
     Wlam : float or None, default 0, minimum 0
-        lamination sheet width without insulation (0 == not laminated) [m]
+        Lamination sheet width without insulation (0 == not laminated) [m]
     BH_curve : ImportMatrix or None, default ImportMatrix()
-        nonlinear B(H) curve (two columns matrix, H and B(H))
+        Nonlinear B(H) curve (two columns matrix, H and B(H))
     LossData : ImportMatrix, default ImportMatrix()
-        specific loss data value triplets, i.e. B, f, P [W/kg]
+        Specific loss data value triplets, i.e. B, f, P [W/kg]
     ModelBH : ModelBH, default ModelBH()
-        a model of BH curve with an analytical expression
+        A model of BH curve with an analytical expression
     is_BH_extrapolate : bool, default False
         True to use ModelBH to fit input data and extrapolate BH curve
     """
@@ -43,17 +43,17 @@ class MatMagnetics(PyleecanModel):
     mur_lin: float | None = Field(default=1, ge=0)
     """Relative magnetic permeability"""
     Brm20: float | None = 0
-    """magnet remanence induction at 20degC [T]"""
+    """Magnet remanence induction at 20degC [T]"""
     alpha_Br: float | None = 0
-    """temperature coefficient for remanent flux density"""
+    """Temperature coefficient for remanent flux density"""
     Wlam: float | None = Field(default=0, ge=0)
-    """lamination sheet width without insulation (0 == not laminated) [m]"""
+    """Lamination sheet width without insulation (0 == not laminated) [m]"""
     BH_curve: ImportMatrix | None = Field(default_factory=lambda: ImportMatrix())
-    """nonlinear B(H) curve (two columns matrix, H and B(H))"""
+    """Nonlinear B(H) curve (two columns matrix, H and B(H))"""
     LossData: ImportMatrix = Field(default_factory=lambda: ImportMatrix())
-    """specific loss data value triplets, i.e. B, f, P [W/kg]"""
+    """Specific loss data value triplets, i.e. B, f, P [W/kg]"""
     ModelBH: _field_type_ModelBH = Field(default_factory=lambda: _field_type_ModelBH())
-    """a model of BH curve with an analytical expression"""
+    """A model of BH curve with an analytical expression"""
     is_BH_extrapolate: bool = False
     """True to use ModelBH to fit input data and extrapolate BH curve"""
 
@@ -99,7 +99,7 @@ class MatMagnetics(PyleecanModel):
         return BH
 
     def get_Brm(self, T_op: float | None = None, T_ref: float = 20) -> float:
-        """Get magnetic remanent flux density
+        """Get magnetic remanent flux density.
 
         Parameters
         ----------
@@ -135,7 +135,7 @@ class MatMagnetics(PyleecanModel):
         return Brm
 
     def get_Hc(self, T_op: float | None = None, T_ref: float = 20) -> float:
-        """Get magnetic excitation coercitivity
+        """Get magnetic excitation coercitivity.
 
         Parameters
         ----------
@@ -177,7 +177,7 @@ class MatMagnetics(PyleecanModel):
         color: str = "r",
         is_show_fig: bool = True,
     ) -> Figure:
-        """Plot the curve B(H) at the specified frequency
+        """Plot the curve B(H) at the specified frequency.
 
         Parameters
         ----------

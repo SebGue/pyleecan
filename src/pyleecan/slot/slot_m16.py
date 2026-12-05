@@ -36,7 +36,7 @@ if TYPE_CHECKING:
 
 
 class SlotM16(Slot):
-    """Rectangular Slot with isthmus for Rectangular magnet
+    """Rectangular Slot with isthmus for Rectangular magnet.
 
     Attributes
     ----------
@@ -113,7 +113,7 @@ class SlotM16(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -148,7 +148,7 @@ class SlotM16(Slot):
         return curve_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotM16 object is correct
+        """Check that the SlotM16 object is correct.
 
         Parameters
         ----------
@@ -171,7 +171,7 @@ class SlotM16(Slot):
             raise S16_W01CheckError("You must have W0 < W1")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -192,7 +192,7 @@ class SlotM16(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -221,7 +221,7 @@ class SlotM16(Slot):
             return Rbo - abs((Z4 + Z5) / 2)
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
@@ -255,7 +255,7 @@ class SlotM16(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -288,7 +288,7 @@ class SlotM16(Slot):
             return S0 + S1 + Sarc
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner surface for winding (by analytical computation)
+        """Compute the Slot inner surface for winding (by analytical computation).
 
         Parameters
         ----------
@@ -316,7 +316,7 @@ class SlotM16(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
@@ -376,7 +376,7 @@ class SlotM16(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

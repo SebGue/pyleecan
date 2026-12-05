@@ -58,36 +58,36 @@ class WTreeEdit(QWidget):
         self.treeView.resizeColumnToContents(0)
 
     def isDictType(self, typ):
-        """True for a type dict of pyleecan objects"""
+        """True for a type dict of pyleecan objects."""
         if not typ:
             return False
         return typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self.class_dict
 
     def isListType(self, typ):
-        """True for a type list of pyleecan objects"""
+        """True for a type list of pyleecan objects."""
         if not typ:
             return False
         return typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self.class_dict
 
     def onDataChanged(self, first=None, last=None):
-        """Slot for changed data"""
+        """Slot for changed data."""
         self.dataChanged.emit()
         self.onSelectionChanged(self.selectionModel.selection())
 
     def onItemCollapse(self, index):
-        """Slot for item collapsed"""
+        """Slot for item collapsed."""
         # dynamic resize
         for ii in range(3):
             self.treeView.resizeColumnToContents(ii)
 
     def onItemExpand(self, index):
-        """Slot for item expand"""
+        """Slot for item expand."""
         # dynamic resize
         for ii in range(3):
             self.treeView.resizeColumnToContents(ii)
 
     def onSelectionChanged(self, itemSelection):
-        """Slot for changed item selection"""
+        """Slot for changed item selection."""
         # get the index
         if itemSelection.indexes():
             index = itemSelection.indexes()[0]
@@ -165,12 +165,12 @@ class WTreeEdit(QWidget):
         self.onSelectionChanged(self.selectionModel.selection())
 
     def setSaveNeeded(self, state=True):
-        """Show whether the object has to be saved"""
+        """Show whether the object has to be saved."""
         self.is_save_needed = state
         self.saveLabel.setVisible(state)
 
     def setupUi(self):
-        """Setup the UI"""
+        """Setup the UI."""
         # === Widgets ===
         # TreeView
         self.treeView = QTreeView()

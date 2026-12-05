@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 
 
 class HoleM60(HoleMag):
-    """V shape slot for buried magnet
+    """V shape slot for buried magnet.
 
     Attributes
     ----------
@@ -207,7 +207,7 @@ class HoleM60(HoleMag):
     ) -> list:
         """Compute the curve (Segment) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -371,7 +371,7 @@ class HoleM60(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM60 object is correct
+        """Check that the HoleM60 object is correct.
 
         Parameters
         ----------
@@ -408,7 +408,7 @@ class HoleM60(HoleMag):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
@@ -445,7 +445,7 @@ class HoleM60(HoleMag):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the slot
+        """Compute the radius of the min and max circle that contains the slot.
 
         Parameters
         ----------
@@ -479,7 +479,7 @@ class HoleM60(HoleMag):
         return (Rmin, Rmax)
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
@@ -503,7 +503,7 @@ class HoleM60(HoleMag):
         return 0
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
+        """Return if the Hole has magnets.
 
         Parameters
         ----------
@@ -532,7 +532,7 @@ class HoleM60(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
@@ -861,7 +861,7 @@ class HoleM60(HoleMag):
         return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
+        """Remove the magnet (set to None) of the Hole.
 
         Parameters
         ----------

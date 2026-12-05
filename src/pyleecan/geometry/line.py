@@ -10,7 +10,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Line(PyleecanModel):
-    """Abstract geometry class (A line between two points)
+    """Abstract geometry class (A line between two points).
 
     Attributes
     ----------
@@ -66,7 +66,7 @@ class Line(PyleecanModel):
 
     def comp_normal(self) -> float:
         """Compute the normal direction of the Line
-        Normal point is "on top" (begin=O and end on Ox)
+        Normal point is "on top" (begin=O and end on Ox).
 
         Parameters
         ----------

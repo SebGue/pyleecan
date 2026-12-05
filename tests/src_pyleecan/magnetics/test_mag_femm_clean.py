@@ -10,7 +10,7 @@ from pyleecan.simulation.simu1 import Simu1
 
 @pytest.mark.femm
 def test_FEMM_clean():
-    """test clean of MagFEMM"""
+    """Test clean of MagFEMM."""
 
     Toyota_Prius = load_machine("Toyota_Prius")
 

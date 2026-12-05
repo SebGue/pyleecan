@@ -34,7 +34,7 @@ _lock = Lock()
 
 
 class _FEMM5Handler(_FEMMHandler):
-    """Object to handle FEMM 5.0: one process and one connection for each object"""
+    """Object to handle FEMM 5.0: one process and one connection for each object."""
 
     def __deepcopy__(self, memo=None):
         return _FEMM5Handler()
@@ -122,11 +122,11 @@ class _FEMM5Handler(_FEMMHandler):
             self.port = None
 
     def copy(self):
-        """New handler, not connected to FEMM"""
+        """New handler, not connected to FEMM."""
         return _FEMM5Handler()
 
     def doargs(self, *arg):
-        """Text of the arguments of a command (None and False: 0, as for FEMM 4.2)"""
+        """Text of the arguments of a command (None and False: 0, as for FEMM 4.2)."""
         return super().doargs(*(0 if x is None or x is False else x for x in arg))
 
     def mi_readdxf2(self, docname, tol):
@@ -138,7 +138,7 @@ class _FEMM5Handler(_FEMMHandler):
         self.callfemm(f"mi_savedxf({self.quote(docname)}, {tol})")
 
     def num(self, n):
-        """Text of a number (None and False: 0, as for FEMM 4.2)"""
+        """Text of a number (None and False: 0, as for FEMM 4.2)."""
         return super().num(0 if n is None or n is False else n)
 
     def openfemm(self, *arg, femmpath=""):

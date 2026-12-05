@@ -15,7 +15,7 @@ def other_to_P(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> Machine:
-    """Converts the pole pair number
+    """Converts the pole pair number.
 
     Parameters
     ----------
@@ -45,7 +45,7 @@ def P_to_other(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> dict:
-    """conversion obj machine in dict
+    """Conversion obj machine in dict.
 
     Parameters
     ----------

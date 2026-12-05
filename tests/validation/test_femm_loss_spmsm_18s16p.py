@@ -18,7 +18,7 @@ is_show_fig = False
 @pytest.mark.slow
 @pytest.mark.very_slow
 def test_LossFEA_SPMSM():
-    """Test to calculate losses in SPMSM using LossFEA model from https://www.femm.info/wiki/SPMLoss"""
+    """Test to calculate losses in SPMSM using LossFEA model from https://www.femm.info/wiki/SPMLoss."""
 
     machine = load_machine("SPMSM_18s16p_loss")
 

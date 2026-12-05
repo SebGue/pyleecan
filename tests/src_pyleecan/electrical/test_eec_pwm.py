@@ -20,7 +20,7 @@ param_list = [
 ]
 @pytest.mark.parametrize("param_dict", param_list)
 def test_EEC_PWM(param_dict):
-    """Validate that voltage amplitudes are consistent with modulation index"""
+    """Validate that voltage amplitudes are consistent with modulation index."""
 
     Toyota_Prius = load_machine("Toyota_Prius")
 

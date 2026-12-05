@@ -51,7 +51,7 @@ else:
 
 
 class MeshVTK(Mesh):
-    """Gather the mesh storage format
+    """Gather the mesh storage format.
 
     Attributes
     ----------
@@ -323,7 +323,7 @@ class MeshVTK(Mesh):
         self, indices: np.typing.ArrayLike | None = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
-        If indices is not specified, returns every node coordinates
+        If indices is not specified, returns every node coordinates.
 
         Parameters
         ----------
@@ -384,7 +384,7 @@ class MeshVTK(Mesh):
             return normals[indices, :]
 
     def get_path(self, name: str | None = None, file_format: str = "vtk") -> str:
-        """return the path to the file to save the mesh
+        """Return the path to the file to save the mesh.
 
         Parameters
         ----------
@@ -455,7 +455,7 @@ class MeshVTK(Mesh):
         perm_coord_list: list = [0, 1, 2],
         path_meshVTK: str | None = None,
     ) -> MeshVTK:
-        """Returns the current MeshVTK object with permuted coordinates
+        """Returns the current MeshVTK object with permuted coordinates.
 
         Parameters
         ----------
@@ -512,7 +512,7 @@ class MeshVTK(Mesh):
         return self
 
     def save_vtk(self, save_path: str) -> None:
-        """Copy file vtk use for object meshVTK into path give by save_path
+        """Copy file vtk use for object meshVTK into path give by save_path.
 
         Parameters
         ----------

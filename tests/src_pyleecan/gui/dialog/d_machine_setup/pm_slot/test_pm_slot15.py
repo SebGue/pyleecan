@@ -17,7 +17,7 @@ import pytest
 
 
 class TestPMSlot15(object):
-    """Test that the widget PMSlot15 behave like it should"""
+    """Test that the widget PMSlot15 behave like it should."""
 
     def setup_method(self):
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
@@ -39,7 +39,7 @@ class TestPMSlot15(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPMSlot15")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -48,11 +48,11 @@ class TestPMSlot15(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_H0.value() == 0.10
         assert self.widget.lf_H1.value() == 0.15
@@ -61,7 +61,7 @@ class TestPMSlot15(object):
         assert self.widget.lf_Rtopm.value() == 0.16
 
     def test_set_W0(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         # Check Unit
         assert self.widget.unit_W0.text() == "[rad]"
         # Change value in GUI
@@ -74,7 +74,7 @@ class TestPMSlot15(object):
         assert self.test_obj.slot.W0 == 0.31
 
     def test_set_W1(self):
-        """Check that the Widget allow to update W1"""
+        """Check that the Widget allow to update W1."""
         # Check Unit
         assert self.widget.unit_W1.text() == "[m]"
         # Change value in GUI
@@ -87,7 +87,7 @@ class TestPMSlot15(object):
         assert self.test_obj.slot.W1 == 0.33
 
     def test_set_H0(self):
-        """Check that the Widget allow to update H0"""
+        """Check that the Widget allow to update H0."""
         # Check Unit
         assert self.widget.unit_H0.text() == "[m]"
         # Change value in GUI
@@ -100,7 +100,7 @@ class TestPMSlot15(object):
         assert self.test_obj.slot.H0 == 0.34
 
     def test_set_H1(self):
-        """Check that the Widget allow to update H1"""
+        """Check that the Widget allow to update H1."""
         # Check Unit
         assert self.widget.unit_H1.text() == "[m]"
         # Change value in GUI
@@ -113,7 +113,7 @@ class TestPMSlot15(object):
         assert self.test_obj.slot.H1 == pytest.approx(0.36)
 
     def test_set_Rtopm(self):
-        """Check that the Widget allow to update Rtopm"""
+        """Check that the Widget allow to update Rtopm."""
         # Check Unit
         assert self.widget.unit_Rtopm.text() == "[m]"
         # Change value in GUI
@@ -126,13 +126,13 @@ class TestPMSlot15(object):
         assert self.test_obj.slot.Rtopm == 0.34
 
     def test_output_txt(self):
-        """Check that the Output text is computed and correct"""
+        """Check that the Output text is computed and correct."""
         self.test_obj.slot = SlotM15(H0=0.005, H1=0.005, W0=0.1, W1=0.01, Rtopm=0.02)
         self.widget = PMSlot15(self.test_obj, self.material_dict)
         assert self.widget.w_out.out_slot_height.text() == "Slot height: 0.005 [m]"
 
     def test_check(self):
-        """Check that the check is working correctly"""
+        """Check that the check is working correctly."""
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
         # H0
         self.test_obj.slot = incomplete(SlotM15, H0=None, H1=0.10, W0=0.10, W1=0.10, Rtopm=0.1)
@@ -158,7 +158,7 @@ class TestPMSlot15(object):
         assert self.widget.check(self.test_obj) == "You must have W1 <= 2*Rtopm"
 
     def test_set_material(self):
-        """Check that you can change the material"""
+        """Check that you can change the material."""
         self.widget.w_mag.w_mat.c_mat_type.setCurrentIndex(0)
         assert self.test_obj.magnet.mat_type.name == "test1"
         assert self.test_obj.magnet.mat_type.elec.rho == 0.31
@@ -167,7 +167,7 @@ class TestPMSlot15(object):
         assert self.test_obj.magnet.mat_type.elec.rho == 0.33
 
     def test_set_type_magnetization(self):
-        """Check that you can change tha magnetization"""
+        """Check that you can change tha magnetization."""
         # type_magnetization set test
         self.widget.w_mag.c_type_magnetization.setCurrentIndex(2)
         assert self.test_obj.magnet.type_magnetization == 2

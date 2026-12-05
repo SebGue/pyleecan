@@ -11,7 +11,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class ModelBH(PyleecanModel):
-    """Abstract class for BH curve model
+    """Abstract class for BH curve model.
 
     Attributes
     ----------

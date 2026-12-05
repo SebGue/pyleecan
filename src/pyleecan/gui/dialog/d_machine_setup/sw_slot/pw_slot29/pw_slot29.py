@@ -6,7 +6,7 @@ from pyleecan.slot.slot_w29 import SlotW29
 
 
 class PWSlot29(Ui_PWSlot29, WedgeTypePage):
-    """Page to set the Slot Type 29"""
+    """Page to set the Slot Type 29."""
 
     # Information for Slot combobox
     slot_name = "Slot Type 29"

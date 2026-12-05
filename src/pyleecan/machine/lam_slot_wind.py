@@ -50,7 +50,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotWind(LamSlot):
-    """Lamination with Slot filled with winding
+    """Lamination with Slot filled with winding.
 
     Attributes
     ----------
@@ -76,7 +76,7 @@ class LamSlotWind(LamSlot):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build the geometry of the Lamination with winding in slots
+        """Build the geometry of the Lamination with winding in slots.
 
         Parameters
         ----------
@@ -212,7 +212,7 @@ class LamSlotWind(LamSlot):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
+        """Check that the Lamination object is correct.
 
         Parameters
         ----------
@@ -252,7 +252,8 @@ class LamSlotWind(LamSlot):
 
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
-        By convention a "Tooth" is centered on the X axis
+        By convention a "Tooth" is centered on the X axis.
+
         Parameters
         ----------
         self : LamSlotWind
@@ -318,7 +319,7 @@ class LamSlotWind(LamSlot):
         return d_angle
 
     def comp_fill_factor(self) -> float:
-        """Compute the fill factor of the winding
+        """Compute the fill factor of the winding.
 
         Parameters
         ----------
@@ -355,7 +356,8 @@ class LamSlotWind(LamSlot):
         radial ventilation ducts [m].
         - Lewt : total end-winding length [m].
         - Lew : end-winding length on one side for a half-turn
-        - Lwvent : length of lamination winding in the radial ventilation ducts [m]
+        - Lwvent : length of lamination winding in the radial ventilation ducts [m].
+
         Parameters
         ----------
         self: LamSlotWind
@@ -405,7 +407,7 @@ class LamSlotWind(LamSlot):
         }
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses
+        """Compute the Lamination masses.
 
         Parameters
         ----------
@@ -449,7 +451,7 @@ class LamSlotWind(LamSlot):
         *,
         machine: Machine,
     ) -> int:
-        """Compute the rotation direction of the fundamental magnetomotive force induced by the winding
+        """Compute the rotation direction of the fundamental magnetomotive force induced by the winding.
 
         Parameters
         ----------
@@ -513,7 +515,7 @@ class LamSlotWind(LamSlot):
         *,
         machine: Machine,
     ) -> tuple[DataTime, DataTime]:
-        """Compute the winding unit magnetomotive force for given inputs
+        """Compute the winding unit magnetomotive force for given inputs.
 
         Parameters
         ----------
@@ -673,7 +675,7 @@ class LamSlotWind(LamSlot):
         return MMF_U, WF
 
     def comp_number_phase_eq(self) -> float:
-        """Compute the equivalent number of phase
+        """Compute the equivalent number of phase.
 
         Parameters
         ----------
@@ -689,7 +691,7 @@ class LamSlotWind(LamSlot):
         return float(self.winding.qs)
 
     def comp_output_geo(self) -> OutGeoLam:
-        """Compute the main geometry output
+        """Compute the main geometry output.
 
         Parameters
         ----------
@@ -716,7 +718,7 @@ class LamSlotWind(LamSlot):
         return output
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
+        """Compute the periodicity factor of the lamination.
 
         Parameters
         ----------
@@ -748,7 +750,7 @@ class LamSlotWind(LamSlot):
         return int(per_a), bool(is_antiper_a)
 
     def comp_resistance_wind(self, T: float = 20) -> float:
-        """Compute the DC winding resistance per phase without skin effect at average temperature T degC
+        """Compute the DC winding resistance per phase without skin effect at average temperature T degC.
 
         Parameters
         ----------
@@ -788,7 +790,7 @@ class LamSlotWind(LamSlot):
         return R
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces (Slam, Svent, Sslot, Swind)
+        """Compute the Lamination surfaces (Slam, Svent, Sslot, Swind).
 
         Parameters
         ----------
@@ -814,7 +816,7 @@ class LamSlotWind(LamSlot):
         return S_dict
 
     def comp_volumes(self) -> dict:
-        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vwind)
+        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vwind).
 
         Parameters
         ----------
@@ -850,7 +852,7 @@ class LamSlotWind(LamSlot):
         per_a: int = 1,
     ) -> np.ndarray:
         """Computation of the winding function for the lamination.
-        By convention a tooth is centered on the X axis
+        By convention a tooth is centered on the X axis.
 
         Parameters
         ----------
@@ -925,7 +927,7 @@ class LamSlotWind(LamSlot):
         return wf
 
     def get_polar_eq(self) -> LamSlotWind:
-        """Returns a polar equivalent of the lamination
+        """Returns a polar equivalent of the lamination.
 
         Parameters
         ----------
@@ -957,7 +959,7 @@ class LamSlotWind(LamSlot):
         return polar_eq
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
+        """Return the number of pair of pole of the Lamination.
 
         Parameters
         ----------
@@ -995,7 +997,7 @@ class LamSlotWind(LamSlot):
         is_winding_connection_phase_A: bool = False,
         machine: Machine | None = None,
     ) -> list | tuple[Figure, Axes]:
-        """Plot the Lamination in a matplotlib fig
+        """Plot the Lamination in a matplotlib fig.
 
         Parameters
         ----------
@@ -1412,7 +1414,7 @@ class LamSlotWind(LamSlot):
         *,
         machine: Machine,
     ) -> Figure:
-        """Plot the winding unit mmf as a function of space
+        """Plot the winding unit mmf as a function of space.
 
         Parameters
         ----------
@@ -1491,7 +1493,7 @@ class LamSlotWind(LamSlot):
         win_title: str | None = None,
         machine: Machine | None = None,
     ):
-        """Plot the Winding in a matplotlib fig
+        """Plot the Winding in a matplotlib fig.
 
         Parameters
         ----------
@@ -1653,7 +1655,7 @@ class LamSlotWind(LamSlot):
         return fig, ax
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pair of pole of the Lamination
+        """Set the number of pair of pole of the Lamination.
 
         Parameters
         ----------

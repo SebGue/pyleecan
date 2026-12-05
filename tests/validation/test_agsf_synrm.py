@@ -26,7 +26,7 @@ from pyleecan.definitions import dict_2D, dict_3D
 def test_AGSF_SynRM(tmp_path, nb_worker=int(cpu_count() / 2)):
     """Validation of a SynRM machine from Syr-e r29 open source software
     https://sourceforge.net/projects/syr-e/
-    Test compute air-gap surface force with Maxwell Tensor and load the results
+    Test compute air-gap surface force with Maxwell Tensor and load the results.
     """
     # The aim of this validation test is to compute the torque as a function of Phi0
     # As (for now) there is no electrical model, we will compute the current for each Phi0 here

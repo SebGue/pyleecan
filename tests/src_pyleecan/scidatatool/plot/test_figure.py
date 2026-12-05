@@ -29,7 +29,7 @@ def limits(add, patches):
 
 @pytest.mark.parametrize("name", PATCHES)
 def test_add_patch(name):
-    """Same limits and patches as matplotlib"""
+    """Same limits and patches as matplotlib."""
     for first in ((), (Circle((0, 0), 0.5),)):
         patches = [*first, PATCHES[name]()]
         expected = limits(lambda ax, patch: ax.add_patch(patch), patches)

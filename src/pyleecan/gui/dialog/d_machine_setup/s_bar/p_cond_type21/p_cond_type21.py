@@ -6,7 +6,7 @@ from pyleecan.machine.cond_type21 import CondType21
 
 
 class PCondType21(Ui_PCondType21, BarPage):
-    """Page to setup Conductor Type 21"""
+    """Page to setup Conductor Type 21."""
 
     # Information for SBar combobox
     cond_name = "Rectangular bar"

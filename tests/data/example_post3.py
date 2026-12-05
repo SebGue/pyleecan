@@ -4,7 +4,7 @@ from pyleecan.slot.hole_m53 import HoleM53
 
 
 def example_post3(xoutput):
-    """var_simu post_proc"""
+    """var_simu post_proc."""
 
     if xoutput.simu.machine.stator.slot.W0 == 3:
         xoutput.simu.machine.rotor.hole = [HoleM51()]

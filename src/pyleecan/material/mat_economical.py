@@ -8,7 +8,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class MatEconomical(PyleecanModel):
-    """material ecomomical properties
+    """Material ecomomical properties.
 
     Attributes
     ----------

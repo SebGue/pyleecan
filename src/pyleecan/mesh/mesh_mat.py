@@ -25,7 +25,7 @@ from pyleecan.mesh.ref_triangle6 import RefTriangle6
 
 
 class MeshMat(Mesh):
-    """Gather the mesh storage format
+    """Gather the mesh storage format.
 
     Attributes
     ----------
@@ -57,7 +57,7 @@ class MeshMat(Mesh):
     def _check_element_name(
         element_mat_dict: Dict[str, ElementMat], element_name: Union[List[str], str]
     ) -> List[str]:
-        """Check if the element names provided are in the element dictionnary
+        """Check if the element names provided are in the element dictionnary.
 
         Parameters
         ----------
@@ -91,7 +91,7 @@ class MeshMat(Mesh):
 
     @property
     def _is_renum(self):
-        """Legacy name of is_renum"""
+        """Legacy name of is_renum."""
         return self.is_renum
 
     @_is_renum.setter
@@ -256,7 +256,7 @@ class MeshMat(Mesh):
         return mesh_vtk
 
     def find_element(self, points: np.ndarray, normal_t=None) -> tuple[list, list]:
-        """Return the elements containing the target point(s)
+        """Return the elements containing the target point(s).
 
         Parameters
         ----------
@@ -373,7 +373,7 @@ class MeshMat(Mesh):
         element_indices: Optional[Union[int, List[int]]] = None,
         element_name: Union[List[str], str] = [],
     ) -> Tuple[Dict[str, Any], int, Dict[str, Any]]:
-        """Return the connectivity for one selected element
+        """Return the connectivity for one selected element.
 
         Parameters
         ----------
@@ -444,7 +444,8 @@ class MeshMat(Mesh):
     ) -> np.ndarray:
         """
         Return the area of the elements on the outer surface.
-        #TODO address multiple element type issue, i.e. distracted indices
+        #TODO address multiple element type issue, i.e. distracted indices.
+
         Parameters
         ----------
         self : MeshMat
@@ -532,7 +533,7 @@ class MeshMat(Mesh):
         return node_coordinates
 
     def get_element_nb(self) -> int:
-        """Return the total number of element of all kind
+        """Return the total number of element of all kind.
 
         Parameters
         ----------
@@ -627,7 +628,7 @@ class MeshMat(Mesh):
         self, indices: Optional[np.typing.ArrayLike] = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
-        If indices is not specified, returns every node coordinates
+        If indices is not specified, returns every node coordinates.
 
         Parameters
         ----------
@@ -793,7 +794,7 @@ class MeshMat(Mesh):
             self._is_renum = False
 
     def save_vtk(self, save_path: str) -> None:
-        """Save mesh to a .vtk file
+        """Save mesh to a .vtk file.
 
         Parameters
         ----------

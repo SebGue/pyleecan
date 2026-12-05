@@ -25,7 +25,7 @@ DELTA = 1e-6
 
 @pytest.mark.femm
 def test_IPMSM_AGSF_spectrum_no_sym():
-    """Validation of the AGSF spectrum calculation for IPMSM machine"""
+    """Validation of the AGSF spectrum calculation for IPMSM machine."""
 
     # Load machine
     Toyota_Prius = load_machine("Toyota_Prius")
@@ -114,7 +114,7 @@ def test_IPMSM_AGSF_spectrum_no_sym():
 
 @pytest.mark.femm
 def test_IPMSM_AGSF_spectrum_sym():
-    """Validation of the AGSF spectrum calculation for IPMSM machine with symmetries"""
+    """Validation of the AGSF spectrum calculation for IPMSM machine with symmetries."""
     # Test 2 : With sym
 
     # Load machine

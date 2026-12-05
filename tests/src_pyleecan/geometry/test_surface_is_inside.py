@@ -55,7 +55,7 @@ inside_test.append(
 
 @pytest.mark.parametrize("test_dict", inside_test)
 def test_is_inside(test_dict):
-    "Check if the method is_inside is working correctly"
+    "Check if the method is_inside is working correctly."
     surf = test_dict["surf"]
     Z = test_dict["Z"]
     result = test_dict["result"]

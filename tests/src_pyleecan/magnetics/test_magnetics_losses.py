@@ -1,4 +1,4 @@
-"""Losses of the magnetic model: loss_dict computed after the models of the simulation, power balance"""
+"""Losses of the magnetic model: loss_dict computed after the models of the simulation, power balance."""
 
 import numpy as np
 import pytest
@@ -23,7 +23,7 @@ FELEC = 100.0
 
 
 class LossModelFixed(LossModel):
-    """Loss model giving fixed losses, recording the temperatures"""
+    """Loss model giving fixed losses, recording the temperatures."""
 
     temperatures: tuple[float, float] | None = None
     """Temperatures of the last computation (Tsta, Trot)"""
@@ -36,7 +36,7 @@ class LossModelFixed(LossModel):
 
 
 def output(loss_dict, **kwargs):
-    """Output of a simulation after its magnetic model (mesh solution, electromagnetic power)"""
+    """Output of a simulation after its magnetic model (mesh solution, electromagnetic power)."""
     simu = Simu1(
         name="losses",
         elec=Electrical(Tsta=80),
@@ -50,7 +50,7 @@ def output(loss_dict, **kwargs):
 
 
 def test_comp_losses():
-    """Losses by name in OutLoss, temperatures of the windings and magnets, mesh solution removed unless asked"""
+    """Losses by name in OutLoss, temperatures of the windings and magnets, mesh solution removed unless asked."""
     out = output({"stator core": LossModelFixed(group="stator core")})
     out.simu.mag.comp_losses(output=out)
     loss = out.loss.loss_dict["stator core"]
@@ -65,7 +65,7 @@ def test_comp_losses():
 
 
 def test_mesh_needed():
-    """The mesh solution is computed when the losses need it"""
+    """The mesh solution is computed when the losses need it."""
     assert not MagFEMM()._is_mesh_needed()
     assert MagFEMM(is_get_meshsolution=True)._is_mesh_needed()
     assert MagFEMM(loss_dict={"rotor core": LossModelFixed()})._is_mesh_needed()
@@ -79,7 +79,7 @@ def test_comp_losses_without_mesh():
 
 
 def test_comp_power():
-    """Overall losses and power balance: the input power without Joule losses is the electromagnetic one"""
+    """Overall losses and power balance: the input power without Joule losses is the electromagnetic one."""
     out = output(
         {
             "stator core": LossModelFixed(group="stator core"),
@@ -100,7 +100,7 @@ def test_comp_power():
 
 
 def test_save_load(tmp_path):
-    """The loss models of the magnetic model are saved"""
+    """The loss models of the magnetic model are saved."""
     mag = MagFEMM(loss_dict={"stator core": LossModelSteinmetz(group="stator core")})
     mag.save(tmp_path / "mag.json")
     assert load(tmp_path / "mag.json") == mag
@@ -108,7 +108,7 @@ def test_save_load(tmp_path):
 
 @pytest.mark.femm
 def test_femm_same_as_loss_fea():
-    """Losses of MagFEMM: the same as LossFEA on the same mesh solution"""
+    """Losses of MagFEMM: the same as LossFEA on the same mesh solution."""
     simu = Simu1(name="losses", machine=load_machine("Toyota_Prius"))
     simu.input = InputCurrent(
         OP=OPdq(N0=1200, Id_ref=-100, Iq_ref=150), Nt_tot=16, Na_tot=1024

@@ -16,7 +16,7 @@ from pyleecan.gui.utils.spin_info import set_spin_info
 
 
 class SMachineType(Ui_SMachineType, QWidget):
-    """First Step to setup the Machine Type"""
+    """First Step to setup the Machine Type."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -26,7 +26,7 @@ class SMachineType(Ui_SMachineType, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the widget according to machine
+        """Initialize the widget according to machine.
 
         Parameters
         ----------
@@ -111,7 +111,7 @@ class SMachineType(Ui_SMachineType, QWidget):
 
     @staticmethod
     def check(machine):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -136,7 +136,7 @@ class SMachineType(Ui_SMachineType, QWidget):
             return str(e)
 
     def s_set_name(self):
-        """Set the name of the machine
+        """Set the name of the machine.
 
         Parameters
         ----------
@@ -148,7 +148,7 @@ class SMachineType(Ui_SMachineType, QWidget):
         self.saveNeeded.emit()
 
     def set_desc(self):
-        """Set the description of the machine
+        """Set the description of the machine.
 
         Parameters
         ----------
@@ -159,7 +159,7 @@ class SMachineType(Ui_SMachineType, QWidget):
         self.saveNeeded.emit()
 
     def set_inner_rotor(self):
-        """Signal to update the value of is_internal according to the widget
+        """Signal to update the value of is_internal according to the widget.
 
         Parameters
         ----------
@@ -176,7 +176,7 @@ class SMachineType(Ui_SMachineType, QWidget):
         self.saveNeeded.emit()
 
     def set_machine_type(self, index):
-        """Change the machine type according to the combobox
+        """Change the machine type according to the combobox.
 
         Parameters
         ----------
@@ -201,7 +201,7 @@ class SMachineType(Ui_SMachineType, QWidget):
             parent.main_layout.removeWidget(self)
 
     def set_p(self):
-        """Signal to update the value of p according to the spinbox
+        """Signal to update the value of p according to the spinbox.
 
         Parameters
         ----------

@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotMulti(Lamination):
-    """Lamination with list of Slot
+    """Lamination with list of Slot.
 
     Attributes
     ----------
@@ -43,7 +43,7 @@ class LamSlotMulti(Lamination):
     """Dictionary to enforce the lamination symmetry"""
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
+        """Check that the Lamination object is correct.
 
         Parameters
         ----------
@@ -83,7 +83,7 @@ class LamSlotMulti(Lamination):
             )
 
     def comp_height_yoke(self) -> float:
-        """Compute the yoke height
+        """Compute the yoke height.
 
         Parameters
         ----------
@@ -102,7 +102,7 @@ class LamSlotMulti(Lamination):
         return self.Rext - self.Rint - H
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
+        """Compute the periodicity factor of the lamination.
 
         Parameters
         ----------
@@ -155,7 +155,7 @@ class LamSlotMulti(Lamination):
         return S_dict
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
+        """Return the number of pair of pole of the Lamination.
 
         Parameters
         ----------
@@ -172,7 +172,7 @@ class LamSlotMulti(Lamination):
         return self.get_Zs() // 2
 
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
-        """Returns an ordered description of the slot
+        """Returns an ordered description of the slot.
 
         Parameters
         ----------
@@ -214,7 +214,7 @@ class LamSlotMulti(Lamination):
         return slot_list
 
     def get_Zs(self) -> int:
-        """Return the number of Slot of the Lamination
+        """Return the number of Slot of the Lamination.
 
         Parameters
         ----------
@@ -232,7 +232,7 @@ class LamSlotMulti(Lamination):
 
     def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
-        (notches not taken into account, cf has_notch)
+        (notches not taken into account, cf has_notch).
 
         Parameters
         ----------
@@ -273,7 +273,7 @@ class LamSlotMulti(Lamination):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> list | tuple[Figure, Axes]:
-        """Plot the Lamination with empty Slots in a matplotlib fig
+        """Plot the Lamination with empty Slots in a matplotlib fig.
 
         Parameters
         ----------

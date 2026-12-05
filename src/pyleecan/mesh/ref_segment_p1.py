@@ -10,7 +10,7 @@ from pyleecan.mesh.ref_element import RefElement
 
 
 class RefSegmentP1(RefElement):
-    """Store segment elements for 2D mesh"""
+    """Store segment elements for 2D mesh."""
 
     def get_normal(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the normal vector.
@@ -76,7 +76,7 @@ class RefSegmentP1(RefElement):
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray:
-        """Return the coordinate of the equivalent point in the ref element (-1,0) -- (1,0)
+        """Return the coordinate of the equivalent point in the ref element (-1,0) -- (1,0).
 
         Parameters
         ----------
@@ -120,7 +120,7 @@ class RefSegmentP1(RefElement):
         return point_in_ref_elem
 
     def grad_shape_function(self, points: np.ndarray):
-        """Return the values of linear shape functions in reference triangle for a given point"""
+        """Return the values of linear shape functions in reference triangle for a given point."""
 
         values = np.zeros([2, 2], dtype=float)
         [x, y] = points
@@ -214,7 +214,7 @@ class RefSegmentP1(RefElement):
         return jacob, det_jacob
 
     def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
-        """Return the values of linear shape functions in reference 2 node segment for a given point
+        """Return the values of linear shape functions in reference 2 node segment for a given point.
 
         Parameters
         ----------

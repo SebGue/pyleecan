@@ -1,5 +1,5 @@
 """ElecLUTslip: the parameters of the equivalent circuit of a SCIM taken from its look-up table (the table itself in
-tests/validation: test_eec_elut_scim, test_em_scim_006)"""
+tests/validation: test_eec_elut_scim, test_em_scim_006)."""
 
 import pytest
 
@@ -10,7 +10,7 @@ from pyleecan.output import LUTslip
 
 
 def test_LUT_required():
-    """No table: the model says what to give"""
+    """No table: the model says what to give."""
     with pytest.raises(FieldMissingError, match="ElecLUTslip.LUT_enforced"):
         ElecLUTslip().set_eec_parameters(EEC_SCIM(), machine=load_machine("SCIM_006"))
 

@@ -4,7 +4,7 @@ import string
 
 
 def gen_name(N: int, is_add_phase: bool = False) -> list:
-    """Generate a list of phase name
+    """Generate a list of phase name.
 
     Parameters
     ----------

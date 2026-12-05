@@ -57,7 +57,7 @@ is_show_fig = False
 
 @pytest.mark.parametrize("val_dict", val_list)
 def test_conv(val_dict):
-    """Test to validate convolution with direct comparaison to fft"""
+    """Test to validate convolution with direct comparaison to fft."""
 
     # Init first DataFreq
     Freqs1 = Data1D(name="freqs", unit="Hz", values=val_dict["f1"])
@@ -105,7 +105,7 @@ def test_conv(val_dict):
 
 @pytest.mark.parametrize("val_dict", val_list)
 def test_sum(val_dict):
-    """Test to validate convolution and to_Datatime method to rebuild signal in time / space domain"""
+    """Test to validate convolution and to_Datatime method to rebuild signal in time / space domain."""
 
     # Init first DataFreq
     Freqs1 = Data1D(name="freqs", unit="Hz", values=val_dict["f1"])

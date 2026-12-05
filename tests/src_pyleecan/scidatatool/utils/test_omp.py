@@ -9,7 +9,7 @@ from pyleecan.scidatatool.utils.omp import omp
 
 def test_omp_SMV():
     """
-    Test the recovery of a sparse undersampled signal in the SMV (1D) situation
+    Test the recovery of a sparse undersampled signal in the SMV (1D) situation.
     """
 
     def f_1d(t: np.ndarray) -> np.ndarray:
@@ -17,7 +17,7 @@ def test_omp_SMV():
         Create a 1D function with the following Fourier transform coefficients:
         - 2 at 0 Hz
         - 4 at 12 Hz
-        - 1 at 20 Hz
+        - 1 at 20 Hz.
         """
 
         return (
@@ -72,7 +72,7 @@ def test_omp_SMV():
 
 def test_comp_undersampled_axe():
     """
-    Test if comp_undersampled_axe is able to recover the observations - samples indices array M
+    Test if comp_undersampled_axe is able to recover the observations - samples indices array M.
     """
 
     n = 100
@@ -94,7 +94,7 @@ def test_comp_undersampled_axe():
 def test_omp_dataND():
     """
     Test the recovery of a sparse undersampled signal in the MMV situation
-    using the method DataND.orthogonal_mp
+    using the method DataND.orthogonal_mp.
     """
 
     def f_2d(theta: np.ndarray, t: np.ndarray) -> np.ndarray:
@@ -104,7 +104,7 @@ def test_omp_dataND():
         - 3 at 10 Hz
         Wavenumber:
         - 20 {°}
-        - 40 {°}
+        - 40 {°}.
         """
 
         return (
@@ -165,7 +165,7 @@ def test_omp_dataND():
 
 def test_comp_undersampling():
     """
-    Test the undersampling function and that we can recover the undersampled indices
+    Test the undersampling function and that we can recover the undersampled indices.
     """
     Time = Data1D(
         name="time",
@@ -187,7 +187,7 @@ def test_comp_undersampling():
 
 
 def test_omp_dictionary():
-    """The dictionaries given are used"""
+    """The dictionaries given are used."""
     pytest.importorskip("sklearn")
     time = np.linspace(0, 1, 50, endpoint=False)
     kept = np.arange(0, 50, 2)

@@ -1,4 +1,4 @@
-"""Test modules of tests/src_pyleecan named after the module they test: test_<module>[_<feature>].py"""
+"""Test modules of tests/src_pyleecan named after the module they test: test_<module>[_<feature>].py."""
 
 from pathlib import Path
 
@@ -38,7 +38,7 @@ TO_RENAME = {
 
 
 def test_names():
-    """Each test module (GUI apart) starts with the name of a module of the package"""
+    """Each test module (GUI apart) starts with the name of a module of the package."""
     modules = {path.stem for path in Path(MAIN_DIR).rglob("*.py")}
     wrong = set()
     for path in TESTS.rglob("test_*.py"):

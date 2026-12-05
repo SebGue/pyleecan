@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class Mode(SolutionMat):
-    """Mechanical model: Mode object
+    """Mechanical model: Mode object.
 
     Attributes
     ----------

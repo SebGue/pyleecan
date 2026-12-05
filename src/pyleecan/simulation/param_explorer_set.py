@@ -10,7 +10,7 @@ from pyleecan.simulation.param_explorer import ParamExplorer
 
 
 class ParamExplorerSet(ParamExplorer):
-    """Define a parameter set (for parameter sweep) from a list
+    """Define a parameter set (for parameter sweep) from a list.
 
     Attributes
     ----------
@@ -22,7 +22,7 @@ class ParamExplorerSet(ParamExplorer):
     """List containing the different parameter values to explore"""
 
     def get_max(self) -> float | None:
-        """Return the maximum value of the ParamExplorer
+        """Return the maximum value of the ParamExplorer.
 
         Parameters
         ----------
@@ -41,7 +41,7 @@ class ParamExplorerSet(ParamExplorer):
             return None
 
     def get_min(self) -> float | None:
-        """Return the minimum value of the ParamExplorer
+        """Return the minimum value of the ParamExplorer.
 
         Parameters
         ----------
@@ -60,7 +60,7 @@ class ParamExplorerSet(ParamExplorer):
             return None
 
     def get_N(self) -> int:
-        """Return the number of value of the ParamExplorer
+        """Return the number of value of the ParamExplorer.
 
         Parameters
         ----------
@@ -76,5 +76,5 @@ class ParamExplorerSet(ParamExplorer):
         return len(self.value)
 
     def get_value(self):
-        """Return parameters values"""
+        """Return parameters values."""
         return self.value

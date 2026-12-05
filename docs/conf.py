@@ -81,13 +81,13 @@ html_theme_options = {
 
 
 def remember_class(app, what, name, obj, options, lines):
-    """Class being documented: its members come next (``skip_field``)"""
+    """Class being documented: its members come next (``skip_field``)."""
     if what == "class":
         app.env.temp_data["pyleecan_class"] = obj
 
 
 def add_attributes(app, what, name, obj, options, lines):
-    """Attributes section of a model built from its fields (description, type, unit, default, limits)
+    """Attributes section of a model built from its fields (description, type, unit, default, limits).
 
     Replaces the section written in the class docstring, if any; runs before napoleon.
     """
@@ -104,7 +104,7 @@ def add_attributes(app, what, name, obj, options, lines):
 
 
 def skip_field(app, what, name, obj, skip, options):
-    """Fields of a model: in its Attributes section (``add_attributes``)"""
+    """Fields of a model: in its Attributes section (``add_attributes``)."""
     cls = app.env.temp_data.get("pyleecan_class")
     if what == "class" and (
         name == "model_config" or name in getattr(cls, "model_fields", ())
@@ -114,7 +114,7 @@ def skip_field(app, what, name, obj, skip, options):
 
 
 def setup(app):
-    """Hooks of autodoc"""
+    """Hooks of autodoc."""
     app.connect("autodoc-process-docstring", remember_class)
     app.connect(
         "autodoc-process-docstring", add_attributes, priority=400

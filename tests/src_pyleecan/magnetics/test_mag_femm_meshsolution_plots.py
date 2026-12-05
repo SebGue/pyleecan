@@ -16,7 +16,7 @@ from pyleecan._core.io.load import load
 @pytest.mark.femm
 def test_FEMM_meshsolution_plots_SPMSM(tmp_path):
     """Validation of a polar SIPMSM with surface magnet
-    Linear lamination material
+    Linear lamination material.
 
     From publication
     Lubin, S. Mezani, and A. Rezzoug,

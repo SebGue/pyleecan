@@ -47,11 +47,11 @@ DELTA = 1e-3
 
 
 class Test_HoleM58_meth(object):
-    """Test machine plot hole 58"""
+    """Test machine plot hole 58."""
 
     @pytest.mark.parametrize("test_dict", HoleM58_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
 
         point_dict = test_obj.hole[0]._comp_point_coordinate(lam=test_obj)
@@ -115,7 +115,7 @@ class Test_HoleM58_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM58_test)
     def test_magnet_None(self, test_dict):
-        """Magnet None"""
+        """Magnet None."""
 
         test_obj.hole[0].magnet_0 = None
         result = test_obj.hole[0].build_geometry(lam=test_obj)
@@ -123,7 +123,7 @@ class Test_HoleM58_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM58_test)
     def test_magnet_Parallel(self, test_dict):
-        """Type Magnetization Parallel"""
+        """Type Magnetization Parallel."""
 
         test_obj.hole[0].magnet_0 = Magnet(type_magnetization=1)
         result = test_obj.hole[0].build_geometry(lam=test_obj)
@@ -131,7 +131,7 @@ class Test_HoleM58_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM58_test)
     def test_comp_radius(self, test_dict):
-        """Check that comp_radius return the correct result (analytical+num)"""
+        """Check that comp_radius return the correct result (analytical+num)."""
         test_obj = test_dict["test_obj"]
         Rmin, Rmax = test_obj.hole[0].comp_radius(lam=test_obj)
 

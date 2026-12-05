@@ -16,7 +16,7 @@ def antiderivate(
     is_freqs: bool,
 ) -> np.ndarray:
     """Returns the anti-derivate of values along given axis
-    values is assumed to be periodic and axis is assumed to be a linspace
+    values is assumed to be periodic and axis is assumed to be a linspace.
 
     Parameters
     ----------
@@ -112,7 +112,7 @@ def integrate_local(
     is_phys: bool,
     is_freqs: bool,
 ) -> np.ndarray:
-    """Returns the local integral of values along given axis (does not change the axis)
+    """Returns the local integral of values along given axis (does not change the axis).
 
     Parameters
     ----------
@@ -161,7 +161,7 @@ def integrate_local(
 def integrate_local_pattern(
     values: np.ndarray, ax_val: np.ndarray, index: int
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Returns the local integral of values along given axis (does not change the axis)
+    """Returns the local integral of values along given axis (does not change the axis).
 
     Parameters
     ----------
@@ -217,7 +217,7 @@ def integrate(
     is_phys: bool,
     is_mean: bool = False,
 ) -> np.ndarray:
-    """Returns the integral of values along given axis
+    """Returns the integral of values along given axis.
 
     Parameters
     ----------
@@ -308,7 +308,7 @@ def derivate(
     is_freqs: bool,
 ) -> np.ndarray:
     """Returns the first derivate of values along given axis
-    values is assumed to be periodic and axis is assumed to be a linspace
+    values is assumed to be periodic and axis is assumed to be a linspace.
 
     Parameters
     ----------

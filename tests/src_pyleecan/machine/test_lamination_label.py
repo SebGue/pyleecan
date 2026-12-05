@@ -13,7 +13,7 @@ from pyleecan.machine.utils.schematics import P_FONT_SIZE, TEXT_BOX
 
 
 def test_MachineUD(tmp_path):
-    """Lamination label on MachineUD"""
+    """Lamination label on MachineUD."""
 
     file_path = join(tmp_path, "Lamination_label.png")
 

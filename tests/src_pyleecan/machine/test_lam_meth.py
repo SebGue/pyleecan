@@ -30,7 +30,7 @@ lam_list.append(lam3)
 
 @pytest.mark.parametrize("test_obj", lam_list)
 def test_lam_comp_surface(test_obj):
-    """Check that the Lamination surface is correctly computed"""
+    """Check that the Lamination surface is correctly computed."""
 
     # test_obj.notch[0].notch_shape.plot()
     # test_obj.plot()

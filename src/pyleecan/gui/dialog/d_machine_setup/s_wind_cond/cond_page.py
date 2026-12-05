@@ -11,7 +11,7 @@ from pyleecan.gui.utils.spin_info import set_spin_info
 
 
 class CondPage(DraftPage):
-    """Page to set the conductor of a winding, and the length of its end winding"""
+    """Page to set the conductor of a winding, and the length of its end winding."""
 
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
@@ -49,7 +49,7 @@ class CondPage(DraftPage):
     """Widget showing the schematics"""
 
     def __init__(self, lamination=None, material_dict=None, machine=None):
-        """Initialize the page according to the lamination
+        """Initialize the page according to the lamination.
 
         Parameters
         ----------
@@ -74,7 +74,7 @@ class CondPage(DraftPage):
 
     @classmethod
     def check(cls, lam):
-        """Check that the conductor of a lamination is set and valid
+        """Check that the conductor of a lamination is set and valid.
 
         Parameters
         ----------
@@ -96,37 +96,37 @@ class CondPage(DraftPage):
         return missing_message([labels.get(name, name) for name in missing])
 
     def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
+        """Message of what is wrong in the draft (None: valid)."""
         return self.check(self.lam)
 
     def comp_output(self):
-        """Update the output with the computed values"""
+        """Update the output with the computed values."""
         self.w_out.comp_output()
 
     @property
     def cond(self):
-        """Conductor being edited (draft)"""
+        """Conductor being edited (draft)."""
         return self.draft.obj
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         return self.single_image if self.is_single() else self.image
 
     def get_object(self):
-        """Object of the machine"""
+        """Object of the machine."""
         return self.edited_lam.winding.conductor
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         return self.w_out
 
     def init_draft(self):
-        """Values of the draft to set before the page shows them"""
+        """Values of the draft to set before the page shows them."""
         self.winding_draft = Draft(self.edited_lam.winding, ("Lewout",))
         self.drafts.append(self.winding_draft)
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         self.add_field(
             self.winding_draft,
             "Lewout",
@@ -161,39 +161,39 @@ class CondPage(DraftPage):
             widget.saveNeeded.connect(self.draft_changed)
 
     def is_single(self):
-        """True if the conductor has a single wire"""
+        """True if the conductor has a single wire."""
         return is_single(type(self), self.cond)
 
     def is_wire_required(self):
-        """True if the class needs a thickness (0: no insulation)"""
+        """True if the class needs a thickness (0: no insulation)."""
         return self.cond_type.model_fields["Wins_wire"].annotation is float
 
     @property
     def lam(self):
-        """Lamination with the conductor being edited (the output is computed on it)"""
+        """Lamination with the conductor being edited (the output is computed on it)."""
         update = {"conductor": self.cond, "Lewout": self.winding_draft.obj.Lewout}
         winding = self.edited_lam.winding.model_copy(update=update)
         return self.edited_lam.model_copy(update={"winding": winding})
 
     @classmethod
     def needed_insulation(cls, cond):
-        """Fields to fill with an insulation"""
+        """Fields to fill with an insulation."""
         return list(cls.insulation)
 
     def page_needed(self):
-        """Fields to fill, according to the widgets too"""
+        """Fields to fill, according to the widgets too."""
         needed = [name for name in self.fields if name not in self.insulation]
         if self.g_ins.isChecked():
             needed += self.needed_insulation(self.cond)
         return tuple(needed)
 
     def set_insulation(self):
-        """Signal to add or remove the insulation"""
+        """Signal to add or remove the insulation."""
         self.update_insulation()
         self.draft_changed()
 
     def set_object(self, obj):
-        """Put the object in the machine"""
+        """Put the object in the machine."""
         winding = self.edited_lam.winding
         winding.conductor = obj
         Lewout = self.winding_draft.obj.Lewout
@@ -203,14 +203,14 @@ class CondPage(DraftPage):
             winding.Lewout = Lewout
 
     def set_strands(self):
-        """Signal to update the numbers of strands"""
+        """Signal to update the numbers of strands."""
         for name, spin in self.strands.items():
             self.draft.set(name, getattr(self, "si_" + spin).value())
         self.update_insulation()
         self.draft_changed()
 
     def update_insulation(self):
-        """Values of the insulation in the draft: the ones of the widgets, if used"""
+        """Values of the insulation in the draft: the ones of the widgets, if used."""
         for name in self.insulation:
             if name in self.page_needed():
                 self.float_fields[name].read(force=True)
@@ -220,7 +220,7 @@ class CondPage(DraftPage):
                 self.draft.set(name, None if is_none else 0)
 
     def update_page(self):
-        """Show the state of the draft"""
+        """Show the state of the draft."""
         labels = get_labels(type(self), self.cond)
         self.draft.labels = self.winding_draft.labels = labels
         for name in self.strand_labels:
@@ -231,19 +231,19 @@ class CondPage(DraftPage):
 
 
 def is_single(page, cond):
-    """True if a conductor has one strand"""
+    """True if a conductor has one strand."""
     return all(getattr(cond, name) in (None, 1) for name in page.strands)
 
 
 def get_labels(page, cond):
-    """Name of the fields for the user"""
+    """Name of the fields for the user."""
     index = 1 if is_single(page, cond) else 0
     labels = {name: texts[index] for name, texts in page.strand_labels.items()}
     return {**labels, **page.labels}
 
 
 def empty_cond(page, cond_mat=None, ins_mat=None):
-    """New conductor for a page, with the fields to fill empty
+    """New conductor for a page, with the fields to fill empty.
 
     Parameters
     ----------

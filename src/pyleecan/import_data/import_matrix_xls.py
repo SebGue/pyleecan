@@ -15,7 +15,7 @@ from pyleecan._core.functions import resolve_wildcard_path
 
 
 class ImportMatrixXls(ImportMatrix):
-    """Import the data from an xls file
+    """Import the data from an xls file.
 
     Attributes
     ----------
@@ -26,7 +26,7 @@ class ImportMatrixXls(ImportMatrix):
     skiprows : int, default 0, minimum 0
         To skip some rows in the file (header)
     usecols : str or None, default None
-        list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")
+        List of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")
     axes_colrows : dict or None, default None
         To read axes in first line/column
     is_allsheets : bool, default False
@@ -40,7 +40,7 @@ class ImportMatrixXls(ImportMatrix):
     skiprows: int = Field(default=0, ge=0)
     """To skip some rows in the file (header)"""
     usecols: str | None = None
-    """list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")"""
+    """List of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")"""
     axes_colrows: dict[str, Any] | None = None
     """To read axes in first line/column"""
     is_allsheets: bool = False
@@ -49,7 +49,7 @@ class ImportMatrixXls(ImportMatrix):
     def get_data(  # ty: ignore[invalid-method-override]
         self,
     ) -> np.ndarray | tuple[np.ndarray, dict]:
-        """Return the object's matrix
+        """Return the object's matrix.
 
         Parameters
         ----------

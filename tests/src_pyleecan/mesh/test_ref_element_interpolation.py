@@ -14,7 +14,7 @@ from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 
 
 class unittest_real_nodes(TestCase):
-    """Tests for interpolation method"""
+    """Tests for interpolation method."""
 
     def test_line(self):
         DELTA = 1e-10

@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class ImportData(PyleecanModel):
-    """Abstract class for Data Import/Generation
+    """Abstract class for Data Import/Generation.
 
     Attributes
     ----------
@@ -54,7 +54,7 @@ class ImportData(PyleecanModel):
     """Dict of symmetries"""
 
     def get_data(self) -> DataND:
-        """Generate Data objects
+        """Generate Data objects.
 
         Parameters
         ----------

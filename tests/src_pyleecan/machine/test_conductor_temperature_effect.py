@@ -9,7 +9,7 @@ from pyleecan import load_machine
 
 
 def test_temperature_effect_magnet():
-    """Validation of temperature effects on magnet properties"""
+    """Validation of temperature effects on magnet properties."""
 
     T_ref = 20
     T_op = 100

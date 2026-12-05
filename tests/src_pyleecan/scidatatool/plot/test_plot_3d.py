@@ -1,4 +1,4 @@
-"""3D plots of the fields (plot_3D_Data)"""
+"""3D plots of the fields (plot_3D_Data)."""
 
 from os.path import join
 
@@ -29,7 +29,7 @@ from pyleecan.scidatatool.norm_affine import NormAffine as Norm_affine
     ],
 )
 def test_plot_3D(axis1, axis2, view_2D, plot_name, tmp_path):
-    """Test plot"""
+    """Test plot."""
     Time = DataLinspace(name="time", unit="s", initial=0, final=2, number=1001)
     Angle = DataLinspace(name="angle", unit="rad", initial=0, final=2 * pi, number=2001)
     angle, time = meshgrid(Angle.get_values(), Time.get_values())

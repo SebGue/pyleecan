@@ -1,4 +1,4 @@
-"""Abstact class for conductors."""
+"""Abstract class for conductors."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class Conductor(PyleecanModel):
-    """abstact class for conductors
+    """Abstract class for conductors.
 
     Attributes
     ----------
@@ -58,7 +58,7 @@ class Conductor(PyleecanModel):
         def comp_nb_radial_wire(self, *args: Any, **kwargs: Any) -> int: ...
 
     def check(self):
-        """Check that the Conductor object is correct
+        """Check that the Conductor object is correct.
 
         Parameters
         ----------
@@ -77,7 +77,7 @@ class Conductor(PyleecanModel):
         W0: float | np.ndarray,
         alpha_rad: np.ndarray,
     ) -> np.ndarray:
-        """Single conductor winding function for magnetomotive force calculation
+        """Single conductor winding function for magnetomotive force calculation.
 
         Parameters
         ----------
@@ -133,7 +133,7 @@ class Conductor(PyleecanModel):
         lam: Lamination | None = None,
     ) -> float:
         """Compute the skin effect factor on inductance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
-        All parameters bc, h4, z4, are defined in Fig(4.14) p.249
+        All parameters bc, h4, z4, are defined in Fig(4.14) p.249.
 
         Parameters
         ----------
@@ -230,7 +230,7 @@ class Conductor(PyleecanModel):
         lam: Lamination | None = None,
     ) -> float:
         """Compute the skin effect factor on resistance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
-        All parameters are defined p.270 / 271
+        All parameters are defined p.270 / 271.
 
         Parameters
         ----------
@@ -324,7 +324,7 @@ class Conductor(PyleecanModel):
         return kr_skin
 
     def comp_temperature_effect(self, T_op: float, T_ref: float = 20) -> float:
-        """Compute the temperature effect factor for the conductor
+        """Compute the temperature effect factor for the conductor.
 
         Parameters
         ----------

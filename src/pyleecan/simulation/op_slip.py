@@ -10,7 +10,7 @@ from pyleecan.simulation.op import OP
 
 
 class OPslip(OP):
-    """Operating Point defined with slip, I0
+    """Operating Point defined with slip, I0.
 
     Attributes
     ----------
@@ -21,7 +21,7 @@ class OPslip(OP):
     slip_ref : float, default 0
         Rotor mechanical slip
     U0_ref : float or None, default None
-        stator voltage (phase to neutral) [Vrms]
+        Stator voltage (phase to neutral) [Vrms]
     UPhi0_ref : float or None, default None
         Voltage phase [rad]
     """
@@ -33,18 +33,18 @@ class OPslip(OP):
     slip_ref: float = 0
     """Rotor mechanical slip"""
     U0_ref: float | None = None
-    """stator voltage (phase to neutral) [Vrms]"""
+    """Stator voltage (phase to neutral) [Vrms]"""
     UPhi0_ref: float | None = None
     """Voltage phase [rad]"""
 
     def _get_load(self) -> dict[str, float | None]:
-        """Current and slip of the operating point, or its voltage when the current is not given"""
+        """Current and slip of the operating point, or its voltage when the current is not given."""
         if self.I0_ref is not None:
             return {"I0": self.I0_ref, "IPhi0": self.IPhi0_ref, "slip": self.slip_ref}
         return {"U0": self.U0_ref, "UPhi0": self.UPhi0_ref, "slip": self.slip_ref}
 
     def get_felec(self, p: int | None = None) -> float:
-        """Returns the electrical frequency
+        """Returns the electrical frequency.
 
         Parameters
         ----------
@@ -81,7 +81,7 @@ class OPslip(OP):
         return self.felec
 
     def get_I0_Phi0(self) -> dict:
-        """Return I0 and Phi0
+        """Return I0 and Phi0.
 
         Parameters
         ----------
@@ -97,7 +97,7 @@ class OPslip(OP):
         return {"I0": self.I0_ref, "Phi0": self.IPhi0_ref}
 
     def get_Id_Iq(self) -> dict:
-        """Return Id and Iq
+        """Return Id and Iq.
 
         Parameters
         ----------
@@ -120,7 +120,7 @@ class OPslip(OP):
         return {"Id": Z.real, "Iq": Z.imag}
 
     def get_N0(self, p: int | None = None) -> float:
-        """Returns the Rotor speed
+        """Returns the Rotor speed.
 
         Parameters
         ----------
@@ -162,7 +162,7 @@ class OPslip(OP):
         return self.N0
 
     def get_slip(self) -> float:
-        """Returns the Rotor mechanical slip
+        """Returns the Rotor mechanical slip.
 
         Parameters
         ----------
@@ -178,7 +178,7 @@ class OPslip(OP):
         return self.slip_ref
 
     def get_U0_UPhi0(self) -> dict:
-        """Return U0 and UPhi0
+        """Return U0 and UPhi0.
 
         Parameters
         ----------
@@ -194,7 +194,7 @@ class OPslip(OP):
         return {"U0": self.U0_ref, "UPhi0": self.UPhi0_ref}
 
     def get_Ud_Uq(self) -> dict:
-        """Return Ud and Uq
+        """Return Ud and Uq.
 
         Parameters
         ----------
@@ -217,7 +217,7 @@ class OPslip(OP):
         return {"Ud": Z.real, "Uq": Z.imag}
 
     def set_I0_Phi0(self, I0: float, Phi0: float) -> None:
-        """Set the value for I0 and IPhi0
+        """Set the value for I0 and IPhi0.
 
         Parameters
         ----------
@@ -233,7 +233,7 @@ class OPslip(OP):
         self.IPhi0_ref = Phi0
 
     def set_Id_Iq(self, Id: float, Iq: float) -> None:
-        """Set the value for Id and Iq
+        """Set the value for Id and Iq.
 
         Parameters
         ----------
@@ -254,7 +254,7 @@ class OPslip(OP):
             self.IPhi0_ref = np.angle(Z)
 
     def set_U0_UPhi0(self, U0: float, UPhi0: float) -> None:
-        """Set the value for I0 and IPhi0
+        """Set the value for I0 and IPhi0.
 
         Parameters
         ----------
@@ -270,7 +270,7 @@ class OPslip(OP):
         self.UPhi0_ref = UPhi0
 
     def set_Ud_Uq(self, Ud: float, Uq: float) -> None:
-        """Set the value for Ud and Uq
+        """Set the value for Ud and Uq.
 
         Parameters
         ----------

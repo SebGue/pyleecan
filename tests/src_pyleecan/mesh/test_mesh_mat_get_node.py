@@ -7,7 +7,7 @@ import numpy as np
 
 
 class Test_get_node_coordinate(object):
-    """unittest for nodes getter methods"""
+    """Unittest for nodes getter methods."""
 
     @classmethod
     def setup_method(self, method):
@@ -20,7 +20,7 @@ class Test_get_node_coordinate(object):
         self.mesh.node.add_node(np.array([3, 3]))
 
     def test_MeshMat_triangle3(self):
-        """unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined"""
+        """Unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined."""
 
         nodes = self.mesh.get_node_coordinate(indices=[1, 2])
         solution = np.array([[1, 0], [1, 2]])

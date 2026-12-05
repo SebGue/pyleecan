@@ -37,7 +37,7 @@ from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 
 
 class TestWSlotMag(object):
-    """Test that the widget WSlotMag behave like it should (for SIPMSM)"""
+    """Test that the widget WSlotMag behave like it should (for SIPMSM)."""
 
     def setup_method(self):
         test_obj = MachineSIPMSM()
@@ -62,7 +62,7 @@ class TestWSlotMag(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestWSlotMag")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -71,11 +71,11 @@ class TestWSlotMag(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Check that the GUI initialize correctly"""
+        """Check that the GUI initialize correctly."""
         # To remember to update after adding a new type
         assert self.widget.c_slot_type.count() == 10
         assert (
@@ -84,21 +84,21 @@ class TestWSlotMag(object):
         )
 
     def test_set_type_10(self):
-        """Check that the Widget is able to set Magnet type 10"""
+        """Check that the Widget is able to set Magnet type 10."""
         self.widget.c_slot_type.setCurrentIndex(0)
         assert type(self.widget.w_slot) == PMSlot10
         assert self.widget.c_slot_type.currentText() == "Rectangular Magnet"
         assert type(self.test_obj.rotor.slot) == SlotM10
 
     def test_set_type_11(self):
-        """Check that the Widget is able to set Magnet type 11"""
+        """Check that the Widget is able to set Magnet type 11."""
         self.widget.c_slot_type.setCurrentIndex(1)
         assert type(self.widget.w_slot) == PMSlot11
         assert self.widget.c_slot_type.currentText() == "Polar Magnet"
         assert type(self.test_obj.rotor.slot) == SlotM11
 
     def test_set_type_12(self):
-        """Check that the Widget is able to set Magnet type 12"""
+        """Check that the Widget is able to set Magnet type 12."""
         self.widget.c_slot_type.setCurrentIndex(2)
         assert type(self.widget.w_slot) == PMSlot12
         assert (
@@ -107,7 +107,7 @@ class TestWSlotMag(object):
         assert type(self.test_obj.rotor.slot) == SlotM12
 
     def test_set_type_13(self):
-        """Check that the Widget is able to set Magnet type 13"""
+        """Check that the Widget is able to set Magnet type 13."""
         self.widget.c_slot_type.setCurrentIndex(3)
         assert type(self.widget.w_slot) == PMSlot13
         assert (
@@ -117,14 +117,14 @@ class TestWSlotMag(object):
         assert type(self.test_obj.rotor.slot) == SlotM13
 
     def test_set_type_14(self):
-        """Check that the Widget is able to set Magnet type 14"""
+        """Check that the Widget is able to set Magnet type 14."""
         self.widget.c_slot_type.setCurrentIndex(4)
         assert type(self.widget.w_slot) == PMSlot14
         assert self.widget.c_slot_type.currentText() == "Polar Magnet with curved top"
         assert type(self.test_obj.rotor.slot) == SlotM14
 
     def test_set_type_15(self):
-        """Check that the Widget is able to set Magnet type 15"""
+        """Check that the Widget is able to set Magnet type 15."""
         self.widget.c_slot_type.setCurrentIndex(5)
         assert type(self.widget.w_slot) == PMSlot15
         assert (
@@ -134,14 +134,14 @@ class TestWSlotMag(object):
         assert type(self.test_obj.rotor.slot) == SlotM15
 
     def test_set_type_16(self):
-        """Check that the Widget is able to set Magnet type 16"""
+        """Check that the Widget is able to set Magnet type 16."""
         self.widget.c_slot_type.setCurrentIndex(6)
         assert type(self.widget.w_slot) == PMSlot16
         assert self.widget.c_slot_type.currentText() == "Spoke Rectangular Magnet"
         assert type(self.test_obj.rotor.slot) == SlotM16
 
     def test_set_type_17(self):
-        """Check that the Widget is able to set Magnet type 17"""
+        """Check that the Widget is able to set Magnet type 17."""
         self.widget.c_slot_type.setCurrentIndex(7)
         assert type(self.widget.w_slot) == PMSlot17
         assert (
@@ -151,14 +151,14 @@ class TestWSlotMag(object):
         assert type(self.test_obj.rotor.slot) == SlotM17
 
     def test_set_type_18(self):
-        """Check that the Widget is able to set Magnet type 18"""
+        """Check that the Widget is able to set Magnet type 18."""
         self.widget.c_slot_type.setCurrentIndex(8)
         assert type(self.widget.w_slot) == PMSlot18
         assert self.widget.c_slot_type.currentText() == "Ring Magnet"
         assert type(self.test_obj.rotor.slot) == SlotM18
 
     def test_set_type_19(self):
-        """Check that the Widget is able to set Magnet type 19"""
+        """Check that the Widget is able to set Magnet type 19."""
         self.widget.c_slot_type.setCurrentIndex(9)
         assert type(self.widget.w_slot) == PMSlot19
         assert (

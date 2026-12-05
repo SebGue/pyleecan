@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class PostPlot(PostMethod):
-    """Post-processing to do a plot which is a method of Output or other class if attribute is not None
+    """Post-processing to do a plot which is a method of Output or other class if attribute is not None.
 
     Attributes
     ----------
@@ -27,11 +27,11 @@ class PostPlot(PostMethod):
     name : str, default "[]"
         Name of the plot to use when saving the figure after plotting
     param_list : list, default []
-        dictionary of parameters to pass to the plot method when executing it
+        Dictionary of parameters to pass to the plot method when executing it
     param_dict : dict, default {}
-        dictionary of parameters to pass to the plot method when executing it
+        Dictionary of parameters to pass to the plot method when executing it
     save_format : str, default "png"
-        File format extension ("png", "svg", "eps") in which to save the figure. The PostPlot automatically saves the figure in the results folder. The user can specify a different folder by specifying "save_path"=path_str or not save the figure by specifying "save_path"=None in param_dict, if the plot_method enables it.
+        File format extension ("png", "svg", "eps") in which to save the figure. The PostPlot automatically saves the figure in the results folder. The user can specify a different folder by specifying "save_path"=path_str or not save the figure by specifying "save_path"=None in param_dict, if the plot_method enables it
     quantity : str or None, default None
         Full path to the quantity to which apply the plot_method except Output (e.g. mag.B, elec.get_Is, mag.get_meshsolution)
     """
@@ -41,16 +41,16 @@ class PostPlot(PostMethod):
     name: str = "[]"
     """Name of the plot to use when saving the figure after plotting"""
     param_list: list[Any] = Field(default_factory=list)
-    """dictionary of parameters to pass to the plot method when executing it"""
+    """Dictionary of parameters to pass to the plot method when executing it"""
     param_dict: dict[str, Any] = Field(default_factory=dict)
-    """dictionary of parameters to pass to the plot method when executing it"""
+    """Dictionary of parameters to pass to the plot method when executing it"""
     save_format: str = "png"
-    """File format extension ("png", "svg", "eps") in which to save the figure. The PostPlot automatically saves the figure in the results folder. The user can specify a different folder by specifying "save_path"=path_str or not save the figure by specifying "save_path"=None in param_dict, if the plot_method enables it."""
+    """File format extension ("png", "svg", "eps") in which to save the figure. The PostPlot automatically saves the figure in the results folder. The user can specify a different folder by specifying "save_path"=path_str or not save the figure by specifying "save_path"=None in param_dict, if the plot_method enables it"""
     quantity: str | None = None
     """Full path to the quantity to which apply the plot_method except Output (e.g. mag.B, elec.get_Is, mag.get_meshsolution)"""
 
     def run(self, output: Output) -> None:
-        """Execute the plot contained in the PostPlot object and save it to save_path
+        """Execute the plot contained in the PostPlot object and save it to save_path.
 
         Parameters
         ----------

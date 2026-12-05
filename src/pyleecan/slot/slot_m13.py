@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
 
 class SlotM13(Slot):
-    """Rectangular Slot with Rectangular magnet with circular top
+    """Rectangular Slot with Rectangular magnet with circular top.
 
     Attributes
     ----------
@@ -121,7 +121,7 @@ class SlotM13(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -153,7 +153,7 @@ class SlotM13(Slot):
         return curve_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotM13 object is correct
+        """Check that the SlotM13 object is correct.
 
         Parameters
         ----------
@@ -172,7 +172,7 @@ class SlotM13(Slot):
             raise SlotCheckError("You must have W1 <= 2*Rtopm")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -194,7 +194,7 @@ class SlotM13(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -224,7 +224,7 @@ class SlotM13(Slot):
             return Rbo - abs((Z2 + Z3) / 2)
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the active area
+        """Compute the height of the active area.
 
         Parameters
         ----------
@@ -258,7 +258,7 @@ class SlotM13(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -291,7 +291,7 @@ class SlotM13(Slot):
             return S1 + Sarc
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot active inner surface (by analytical computation)
+        """Compute the Slot active inner surface (by analytical computation).
 
         Parameters
         ----------
@@ -326,7 +326,7 @@ class SlotM13(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full active surface
+        """Return the full active surface.
 
         Parameters
         ----------
@@ -397,7 +397,7 @@ class SlotM13(Slot):
         return surface
 
     def is_airgap_active(self, *, lam: Lamination) -> bool:
-        """Return True if a part or the full active surface is in the airgap
+        """Return True if a part or the full active surface is in the airgap.
 
         Parameters
         ----------
@@ -428,7 +428,7 @@ class SlotM13(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

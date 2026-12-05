@@ -33,7 +33,7 @@ if TYPE_CHECKING:
 
 
 class DataFreq(DataND):
-    """Class for fields defined in Fourier space"""
+    """Class for fields defined in Fourier space."""
 
     def conv(
         self,
@@ -46,7 +46,7 @@ class DataFreq(DataND):
         unit: str | None = None,
         normalizations: dict[str, Normalization] | None = None,
     ) -> DataFreq:
-        """Convolution of two DataFreq objects
+        """Convolution of two DataFreq objects.
 
         Parameters
         ----------
@@ -140,7 +140,7 @@ class DataFreq(DataND):
         is_n_rms: bool = False,
         phase_dir: int | None = None,
     ) -> DataFreq:
-        """dqh to n phase coordinate transformation of DataFreq object
+        """Dqh to n phase coordinate transformation of DataFreq object.
 
         Parameters
         ----------
@@ -217,6 +217,7 @@ class DataFreq(DataND):
 
     def freq_to_time(self):
         """Performs the inverse Fourier Transform and stores the resulting field in a DataTime object.
+
         Parameters
         ----------
         self : DataFreq
@@ -291,7 +292,7 @@ class DataFreq(DataND):
         is_dqh_rms: bool = True,
         phase_dir: int | None = None,
     ) -> DataFreq:
-        """n phases to dqh equivalent coordinate transformation of DataFreq/DataTime object
+        """N phases to dqh equivalent coordinate transformation of DataFreq/DataTime object.
 
         Parameters
         ----------
@@ -377,7 +378,7 @@ class DataFreq(DataND):
         unit: str | None = None,
         normalizations: dict[str, Normalization] | None = None,
     ):
-        """Merge two DataFreq objects
+        """Merge two DataFreq objects.
 
         Parameters
         ----------
@@ -459,6 +460,7 @@ class DataFreq(DataND):
 
     def to_datadual(self, datatime: DataTime | None = None):
         """Creates a DataDual object.
+
         Parameters
         ----------
         self : DataFreq

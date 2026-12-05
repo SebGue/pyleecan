@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class Simu1(Simulation):
-    """Five sequential weak coupling multi physics simulation
+    """Five sequential weak coupling multi physics simulation.
 
     Attributes
     ----------
@@ -45,7 +45,7 @@ class Simu1(Simulation):
     """Loss moduale"""
 
     def run_single(self, *, output: Output) -> None:
-        """Run the simulation
+        """Run the simulation.
 
         Parameters
         ----------

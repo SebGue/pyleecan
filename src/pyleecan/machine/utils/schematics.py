@@ -49,7 +49,7 @@ def plot_quote(
     ax: Axes | None = None,
     label=None,
 ) -> None:
-    """Function to plot a "quote" for the scematics"""
+    """Function to plot a "quote" for the scematics."""
     from pyleecan.geometry.segment import Segment
 
     line1 = Segment(begin=Z1, end=Zlim1)

@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 
 class CondType21(Conductor):
-    """single rectangular conductor, to be used for the conductor of LamSquirrelCage
+    """Single rectangular conductor, to be used for the conductor of LamSquirrelCage.
 
     Attributes
     ----------
@@ -39,7 +39,7 @@ class CondType21(Conductor):
     """Width of insulation [m]"""
 
     def comp_height(self) -> float:
-        """Compute the height of the conductor
+        """Compute the height of the conductor.
 
         Parameters
         ----------
@@ -58,7 +58,7 @@ class CondType21(Conductor):
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return bar height
+        """Return bar height.
 
         Parameters
         ----------
@@ -79,7 +79,7 @@ class CondType21(Conductor):
         return self.Hbar
 
     def comp_nb_circumferential_wire(self) -> int:
-        """Return number of adjacent wires in circumferential direction
+        """Return number of adjacent wires in circumferential direction.
 
         Parameters
         ----------
@@ -96,7 +96,7 @@ class CondType21(Conductor):
         return 1
 
     def comp_nb_radial_wire(self) -> int:
-        """Return number of adjacent wires in radial direction
+        """Return number of adjacent wires in radial direction.
 
         Parameters
         ----------
@@ -113,7 +113,7 @@ class CondType21(Conductor):
         return 1
 
     def comp_surface(self) -> float:
-        """Compute the surface of the conductor
+        """Compute the surface of the conductor.
 
         Parameters
         ----------
@@ -132,7 +132,7 @@ class CondType21(Conductor):
         return S
 
     def comp_surface_active(self) -> float:
-        """Compute the active surface of the conductor
+        """Compute the active surface of the conductor.
 
         Parameters
         ----------
@@ -151,7 +151,7 @@ class CondType21(Conductor):
         return Sact
 
     def comp_width(self) -> float:
-        """Compute the width of the conductor
+        """Compute the width of the conductor.
 
         Parameters
         ----------
@@ -170,7 +170,7 @@ class CondType21(Conductor):
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return bar width
+        """Return bar width.
 
         Parameters
         ----------
@@ -191,7 +191,7 @@ class CondType21(Conductor):
         return self.Wbar
 
     def is_round_wire(self) -> bool:
-        """Return if wire is round
+        """Return if wire is round.
 
         Parameters
         ----------
@@ -210,7 +210,7 @@ class CondType21(Conductor):
     def plot(
         self, fig: Figure | None = None, ax: Axes | None = None
     ) -> tuple[Figure, Axes]:
-        """Plot a Conductor in a matplotlib fig
+        """Plot a Conductor in a matplotlib fig.
 
         Parameters
         ----------

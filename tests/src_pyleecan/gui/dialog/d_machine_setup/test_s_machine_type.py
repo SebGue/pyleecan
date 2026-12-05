@@ -24,18 +24,18 @@ from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SM
 
 
 class TestSMachineType(object):
-    """Test that the widget SMachineType behave like it should"""
+    """Test that the widget SMachineType behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
         else:
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Create widget before each test"""
+        """Create widget before each test."""
         self.test_obj = MachineSCIM(name="test_machine", type_machine=1)
         self.test_obj.stator = LamSlotWind(
             is_stator=True, is_internal=False, Rint=0.21, Rext=0.22
@@ -51,11 +51,11 @@ class TestSMachineType(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.le_name.text() == "test_machine"
         assert self.widget.si_p.value() == 6
@@ -187,7 +187,7 @@ class TestSMachineType(object):
         assert self.widget.in_machine_desc.toPlainText() == "SCIM Machine"
 
     def test_set_name(self):
-        """Check that the Widget allow to update name"""
+        """Check that the Widget allow to update name."""
         # Clear the field before writing the new value
         self.widget.le_name.clear()
         value = round(uniform(0, 1), 4)
@@ -197,7 +197,7 @@ class TestSMachineType(object):
         assert self.test_obj.name == "test_" + str(value)
 
     def test_set_desc(self):
-        """Check if the machine description changes are updated into machine object"""
+        """Check if the machine description changes are updated into machine object."""
         self.widget.in_machine_desc.clear()
         value = round(uniform(0, 1), 4)
         QTest.keyClicks(self.widget.in_machine_desc, "My machine_" + str(value))
@@ -206,14 +206,14 @@ class TestSMachineType(object):
         assert self.test_obj.desc == "My machine_" + str(value)
 
     def test_set_is_inner_rotor(self):
-        """Check that the Widget allow to update is_inner_rotor"""
+        """Check that the Widget allow to update is_inner_rotor."""
         self.widget.c_topology.setCurrentIndex(0)
         assert self.test_obj.rotor.is_internal
         self.widget.c_topology.setCurrentIndex(1)
         assert not self.test_obj.rotor.is_internal
 
     def test_set_p_scim(self):
-        """Check that the Widget allow to update p"""
+        """Check that the Widget allow to update p."""
         # Clear the field before writing the new value
         self.widget.si_p.clear()
         value = int(uniform(3, 100))
@@ -225,7 +225,7 @@ class TestSMachineType(object):
         assert self.test_obj.rotor.winding.p == value
 
     def test_set_p_dfim(self):
-        """Check that the Widget allow to update p"""
+        """Check that the Widget allow to update p."""
         self.test_obj = MachineDFIM(name="test_machine_dfim", type_machine=4)
         self.test_obj.stator = LamSlotWind(
             is_stator=True, is_internal=True, Rint=0.21, Rext=0.22
@@ -248,7 +248,7 @@ class TestSMachineType(object):
         assert self.test_obj.rotor.winding.p == value
 
     def test_set_p_sipmsm(self):
-        """Check that the Widget allow to update p"""
+        """Check that the Widget allow to update p."""
         self.test_obj = MachineSIPMSM(name="test_machine_ipmsm", type_machine=7)
         self.test_obj.stator = LamSlotWind(
             is_stator=True, is_internal=True, Rint=0.21, Rext=0.22
@@ -271,7 +271,7 @@ class TestSMachineType(object):
         assert self.test_obj.rotor.slot.Zs == 2 * value
 
     def test_set_p_ipmsm(self):
-        """Check that the Widget allow to update p"""
+        """Check that the Widget allow to update p."""
         self.test_obj = MachineIPMSM(name="test_machine_ipmsm", type_machine=8)
         self.test_obj.stator = LamSlotWind(
             is_stator=True, is_internal=True, Rint=0.21, Rext=0.22
@@ -295,7 +295,7 @@ class TestSMachineType(object):
         assert self.test_obj.rotor.hole[0].Zh == 2 * value
 
     def test_set_p_syrm(self):
-        """Check that the Widget allow to update p"""
+        """Check that the Widget allow to update p."""
         self.test_obj = MachineSyRM(name="test_machine_ipmsm", type_machine=5)
         self.test_obj.stator = LamSlotWind(
             is_stator=True, is_internal=True, Rint=0.21, Rext=0.22
@@ -320,7 +320,7 @@ class TestSMachineType(object):
         assert self.test_obj.rotor.hole[0].Zh == 2 * value
 
     def test_set_p(self):
-        """Check that the Widget allow to update p when Winding is None"""
+        """Check that the Widget allow to update p when Winding is None."""
         self.test_obj = MachineSyRM(name="test_machine_ipmsm", type_machine=5)
         self.test_obj.stator = LamSlotWind(
             is_stator=True, is_internal=True, Rint=0.21, Rext=0.22, Ksfill=0.545

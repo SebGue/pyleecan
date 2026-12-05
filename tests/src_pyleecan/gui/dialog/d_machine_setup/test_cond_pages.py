@@ -77,7 +77,7 @@ def test_cond11(qapp, machine, materials):
 
 
 def test_insulation_of_11(qapp, machine, materials):
-    """No insulation: no thickness (it was None, the height could not be computed)"""
+    """No insulation: no thickness (it was None, the height could not be computed)."""
     winding = machine.stator.winding
     winding.conductor = CondType11(Wwire=2e-3, Hwire=3e-3, Wins_wire=1e-4)
     step = SWindCond(machine, materials, is_stator=True)
@@ -175,7 +175,7 @@ def test_bar(qapp, machine, materials):
 
 
 def test_winding(qapp, machine, materials):
-    """Limits and help of the spinboxes"""
+    """Limits and help of the spinboxes."""
     step = SWinding(machine, materials, is_stator=True)
     assert (step.si_Ntcoil.minimum(), step.si_qs.minimum()) == (1, 0)
     assert step.si_Nslot.minimum() < 0

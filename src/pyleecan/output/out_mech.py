@@ -12,7 +12,7 @@ from pyleecan.scidatatool.data import Data
 
 
 class OutMech(PyleecanModel):
-    """Gather the outputs of the mechanical model
+    """Gather the outputs of the mechanical model.
 
     Attributes
     ----------
@@ -23,7 +23,7 @@ class OutMech(PyleecanModel):
     meshsolution : MeshSolution or None, default MeshSolution()
         FEA software mesh and solution
     FEA_dict : dict or None, default None
-        dictionary containing the main FEA parameter
+        Dictionary containing the main FEA parameter
     """
 
     axes_dict: dict[str, Data] | None = None
@@ -33,4 +33,4 @@ class OutMech(PyleecanModel):
     meshsolution: MeshSolution | None = Field(default_factory=lambda: MeshSolution())
     """FEA software mesh and solution"""
     FEA_dict: dict[int | str, Any] | None = None
-    """dictionary containing the main FEA parameter"""
+    """Dictionary containing the main FEA parameter"""

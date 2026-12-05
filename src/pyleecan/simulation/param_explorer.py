@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class ParamExplorer(PyleecanModel):
-    """Abstract class for the multi-simulation
+    """Abstract class for the multi-simulation.
 
     Attributes
     ----------
@@ -58,7 +58,7 @@ class ParamExplorer(PyleecanModel):
         def get_value(self, value: Any) -> None: ...
 
     def _set_getter(self, value) -> None:
-        """setter of getter
+        """Setter of getter.
 
         A callable, the source of a lambda, the path to a python file (with a
         wildcard: "<PARAM_DIR>/getter_rotor.py") or a path in the simulation
@@ -75,7 +75,7 @@ class ParamExplorer(PyleecanModel):
         self.getter = legacy_function_source(value, "getter")
 
     def _set_setter(self, value) -> None:
-        """setter of setter
+        """Setter of setter.
 
         A callable, the source of a lambda, the path to a python file (with a
         wildcard: "<PARAM_DIR>/setter_rotor.py") or a path in the simulation
@@ -92,7 +92,7 @@ class ParamExplorer(PyleecanModel):
         self.setter = legacy_function_source(value, "setter")
 
     def get_desc(self, simu: Simulation | None = None, is_print: bool = False) -> str:
-        """Generate a string description of the ParamExplorer
+        """Generate a string description of the ParamExplorer.
 
         Parameters
         ----------

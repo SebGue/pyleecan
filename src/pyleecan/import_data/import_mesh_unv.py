@@ -9,7 +9,7 @@ from pyleecan.import_data.import_ import Import
 
 
 class ImportMeshUnv(Import):
-    """Import mesh data from an unv file
+    """Import mesh data from an unv file.
 
     Attributes
     ----------
@@ -21,7 +21,7 @@ class ImportMeshUnv(Import):
     """Path of the file to load"""
 
     def get_data(self) -> tuple[np.ndarray, dict]:
-        """Return mesh data (nodes and elements) from a .unv file
+        """Return mesh data (nodes and elements) from a .unv file.
 
         Parameters
         ----------

@@ -15,7 +15,7 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import dict_2D
 @pytest.mark.femm
 def test_FEMM_parallelization_mag(tmp_path):
-    """test parallelization of FEMM to get B, Tem, PhiWind"""
+    """Test parallelization of FEMM to get B, Tem, PhiWind."""
 
     Toyota_Prius = load_machine("Toyota_Prius")
 
@@ -115,7 +115,7 @@ def test_FEMM_parallelization_mag(tmp_path):
     return out, out2
 @pytest.mark.femm
 def test_FEMM_parallelization_meshsolution(tmp_path):
-    """test parallelization of FEMM to get meshsolution"""
+    """Test parallelization of FEMM to get meshsolution."""
 
     SPMSM_003 = load_machine("SPMSM_003")
     simu = Simu1(name="test_FEMM_parallelization_meshsolution", machine=SPMSM_003)

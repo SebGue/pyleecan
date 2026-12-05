@@ -1,4 +1,4 @@
-"""Machine.check: machines of the library, rules of the laminations, slots, conductors"""
+"""Machine.check: machines of the library, rules of the laminations, slots, conductors."""
 
 
 import pytest
@@ -33,7 +33,7 @@ def load_machine(name):
 
 @pytest.mark.parametrize("name", sorted(MACHINES))
 def test_library(name):
-    """Machines of the library: valid, or known to be refused"""
+    """Machines of the library: valid, or known to be refused."""
     machine = load_machine(name)
     if name in REFUSED:
         with pytest.raises(REFUSED[name]):
@@ -43,7 +43,7 @@ def test_library(name):
 
 
 def test_slot_lsrpm():
-    """The slot is drawn outwards (the check was inverted)"""
+    """The slot is drawn outwards (the check was inverted)."""
     lam = LamSlot(is_internal=False, Rint=0.0507, Rext=0.0725, slot=SlotWLSRPM())
     lam.slot.check(lam=lam)
     with pytest.raises(SLSRPMOutterError, match="inner lamination"):
@@ -52,7 +52,7 @@ def test_slot_lsrpm():
 
 
 def test_slot_w28_tolerance():
-    """The slots can fill the pitch, 0.1 % of tolerance"""
+    """The slots can fill the pitch, 0.1 % of tolerance."""
     lam = load_machine("SCIM_010").stator
     lam.slot.check(lam=lam)
     assert isinstance(lam.slot, SlotW28)
@@ -62,7 +62,7 @@ def test_slot_w28_tolerance():
 
 
 def test_ventilation_between_holes():
-    """Between the radius of a lamination with holes, in the yoke of the others"""
+    """Between the radius of a lamination with holes, in the yoke of the others."""
     machine = load_machine("Jaguar_I_Pace")
     rotor = machine.rotor
     assert isinstance(rotor, LamHole)
@@ -80,7 +80,7 @@ def test_ventilation_between_holes():
 
 
 def test_cond_type12():
-    """Diameter not given: nothing to check; same diameter as the wire: valid"""
+    """Diameter not given: nothing to check; same diameter as the wire: valid."""
     CondType12(Nwppc=7, Wwire=2e-4, Wins_wire=None, Wins_cond=None).check()
     CondType12(Nwppc=1, Wwire=1.1035756e-3, Wins_wire=1e-6, Wins_cond=None).check()
     CondType12(Nwppc=1, Wwire=1e-3, Wins_wire=1e-6, Wins_cond=1.002e-3).check()
@@ -91,7 +91,7 @@ def test_cond_type12():
 
 
 def test_lam_squirrel_cage_mag():
-    """One hole is enough (was an assertion)"""
+    """One hole is enough (was an assertion)."""
     rotor = load_machine("LSPM_001").rotor
     assert len(rotor.hole) == 1
     rotor.check()

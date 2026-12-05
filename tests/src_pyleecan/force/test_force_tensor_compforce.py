@@ -3,8 +3,8 @@ import numpy as np
 
 
 def cross2d(a, b):
-    """z component of the cross product of two 2-D vectors
-    (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
+    """Z component of the cross product of two 2-D vectors
+    (np.cross no longer accepts 2-D vectors since numpy 2.0)."""
     return a[0] * b[1] - a[1] * b[0]
 
 
@@ -128,7 +128,7 @@ def test_comp_normal_to_edge(tmp_path):
     dim = 2
 
     def cross2d(x, y):
-        """for numpy 2.0+ compatibility, np.cross doesn't support cross product in R2 anymore"""
+        """For numpy 2.0+ compatibility, np.cross doesn't support cross product in R2 anymore."""
         return x[..., 0] * y[..., 1] - x[..., 1] * y[..., 0]
 
     for key in mesh.element_dict:
@@ -224,7 +224,7 @@ def test_comp_normal_to_edge(tmp_path):
 
 
 def test_tensor_default():
-    """No magnetostriction by default, a None of a file loads as the default"""
+    """No magnetostriction by default, a None of a file loads as the default."""
     from pyleecan import load
 
     assert ForceTensor().tensor == {}

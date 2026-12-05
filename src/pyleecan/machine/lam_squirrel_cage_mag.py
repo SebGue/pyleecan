@@ -23,16 +23,16 @@ if TYPE_CHECKING:
 
 
 class LamSquirrelCageMag(LamSquirrelCage):
-    """Rotor lamination for LSPM
+    """Rotor lamination for LSPM.
 
     Attributes
     ----------
     hole : [Hole], default []
-        lamination Hole
+        Lamination Hole
     """
 
     hole: list[Hole] = Field(default_factory=list)
-    """lamination Hole"""
+    """Lamination Hole"""
 
     def build_geometry(
         self,
@@ -42,7 +42,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build geometry of the LamSquirrelCage
+        """Build geometry of the LamSquirrelCage.
 
         Parameters
         ----------
@@ -116,7 +116,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
+        """Check that the Lamination object is correct.
 
         Parameters
         ----------
@@ -148,7 +148,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
                 )
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces
+        """Compute the Lamination surfaces.
 
         Parameters
         ----------
@@ -191,7 +191,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         return S_dict
 
     def get_hole_list(self) -> list[Hole]:
-        """Return the list of all the holes
+        """Return the list of all the holes.
 
         Parameters
         ----------
@@ -208,7 +208,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         return self.hole
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
+        """Return the number of pair of pole of the Lamination.
 
         Parameters
         ----------
@@ -244,7 +244,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the Lamination in a matplotlib fig
+        """Plot the Lamination in a matplotlib fig.
 
         Parameters
         ----------
@@ -319,7 +319,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         return fig, ax
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pair of pole of the Lamination
+        """Set the number of pair of pole of the Lamination.
 
         Parameters
         ----------

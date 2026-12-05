@@ -1,4 +1,4 @@
-"""Data1D: the normalizations never None"""
+"""Data1D: the normalizations never None."""
 
 import numpy as np
 
@@ -8,7 +8,7 @@ from pyleecan.scidatatool.data_1d import Data1D
 
 
 def test_normalizations_none(tmp_path):
-    """None is accepted and stored as {}: constructor, assignment, file"""
+    """None is accepted and stored as {}: constructor, assignment, file."""
     values = np.arange(3.0)
     axis = Data1D(name="time", unit="s", values=values, normalizations=None)
     assert axis.normalizations == {}

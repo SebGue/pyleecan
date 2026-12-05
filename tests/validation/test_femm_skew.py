@@ -28,7 +28,7 @@ def test_FEMM_skew(tmp_path):
     pp. 664-674, Sept. 2013, doi: 10.1109/TEC.2013.2270871."""
 
     def comp_skew_angle(Zs, p, Nstep):
-        """Inspired from equation number 5 (page 3) to determine skew angle function of number of steps"""
+        """Inspired from equation number 5 (page 3) to determine skew angle function of number of steps."""
         return 2 * pi * (Nstep - 1) / (Nstep * lcm(Zs, 2 * p))
 
     SPMSM_skew = load_machine("SPMSM_skew")

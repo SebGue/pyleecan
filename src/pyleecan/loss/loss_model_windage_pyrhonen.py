@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 class LossModelWindagePyrhonen(LossModel):
-    """Windage loss model"""
+    """Windage loss model."""
 
     def comp_loss(
         self,
@@ -27,7 +27,7 @@ class LossModelWindagePyrhonen(LossModel):
         output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate Windage losses
-        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
+        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528.
 
         Parameters
         ----------
@@ -101,7 +101,7 @@ class LossModelWindagePyrhonen(LossModel):
         self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate Windage losses
-        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
+        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528.
 
         Parameters
         ----------
@@ -175,7 +175,7 @@ class LossModelWindagePyrhonen(LossModel):
         Trot: float,
         output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-        """Calculate windage losses and assume they are constant over time
+        """Calculate windage losses and assume they are constant over time.
 
         Parameters
         ----------
@@ -250,7 +250,7 @@ class LossModelWindagePyrhonen(LossModel):
 
     def comp_loss_value(self, *, output: Output) -> float:
         """Calculate Windage losses
-        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
+        Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528.
 
         Parameters
         ----------

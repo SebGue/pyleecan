@@ -13,7 +13,7 @@ from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class ElmerResults(Elmer):
-    """Class to get 'SaveScalars' and 'SaveLine' data
+    """Class to get 'SaveScalars' and 'SaveLine' data.
 
     Attributes
     ----------
@@ -22,7 +22,7 @@ class ElmerResults(Elmer):
     file : str, default ""
         Filename of the results data file
     usecols : list, default []
-        List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded.
+        List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded
     columns : list, default []
         List of columns data names
     is_scalars : bool, default False
@@ -34,14 +34,14 @@ class ElmerResults(Elmer):
     file: str = ""
     """Filename of the results data file"""
     usecols: list[Any] = Field(default_factory=list)
-    """List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded."""
+    """List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded"""
     columns: list[Any] = Field(default_factory=list)
     """List of columns data names"""
     is_scalars: bool = False
     """Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed"""
 
     def get_data(self) -> None:
-        """Method to return the Elmer simulation results
+        """Method to return the Elmer simulation results.
 
         Parameters
         ----------
@@ -59,7 +59,7 @@ class ElmerResults(Elmer):
             self.load_data()
 
     def load_columns(self):
-        """Method to load the names of the columns data of the Elmer simulation results
+        """Method to load the names of the columns data of the Elmer simulation results.
 
         Parameters
         ----------
@@ -70,7 +70,7 @@ class ElmerResults(Elmer):
         pass
 
     def load_data(self) -> bool:
-        """Method to load the Elmer simulation results (as an alternative for direct input)
+        """Method to load the Elmer simulation results (as an alternative for direct input).
 
         Parameters
         ----------

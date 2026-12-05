@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 
 class SlotDC(Slot):
-    """Slot with two rods (for double squirrel cage)
+    """Slot with two rods (for double squirrel cage).
 
     Attributes
     ----------
@@ -125,7 +125,7 @@ class SlotDC(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -198,7 +198,7 @@ class SlotDC(Slot):
         return curve_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotDC object is correct
+        """Check that the SlotDC object is correct.
 
         Parameters
         ----------
@@ -221,7 +221,7 @@ class SlotDC(Slot):
             raise SlotCheckError("Slot 17 must have D1/2 + D2/2 < H2")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -243,7 +243,7 @@ class SlotDC(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the top of the Slot is an Arc
+        Caution, the top of the Slot is an Arc.
 
         Parameters
         ----------
@@ -274,7 +274,7 @@ class SlotDC(Slot):
             return H + Harc
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
@@ -301,7 +301,7 @@ class SlotDC(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the top of the Slot is an Arc
+        Caution, the top of the Slot is an Arc.
 
         Parameters
         ----------
@@ -352,7 +352,7 @@ class SlotDC(Slot):
             return Swind + S6 + Sarc
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner surface for winding (by analytical computation)
+        """Compute the Slot inner surface for winding (by analytical computation).
 
         Parameters
         ----------
@@ -418,7 +418,7 @@ class SlotDC(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------

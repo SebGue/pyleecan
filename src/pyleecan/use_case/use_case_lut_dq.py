@@ -24,14 +24,14 @@ MagneticModel = Literal["MagFEMM", "MagElmer"]
 
 
 def _default_magnetic_models() -> list[MagneticModel]:
-    """MagFEMM only"""
+    """MagFEMM only."""
     return ["MagFEMM"]
 
 
 class UseCaseLUTdq(UseCase):
     """Look-up table of a machine on a grid of dq currents: one magnetic simulation per (Id, Iq) (InputCurrent,
     VarLoadCurrent), the outputs kept (for MagLUT), and its grid (flux linkages, inductances, torque), given to
-    ``ElecLUTdq.LUT_enforced``; values: "grid" (the table reduced to its grid) and the ``results``
+    ``ElecLUTdq.LUT_enforced``; values: "grid" (the table reduced to its grid) and the ``results``.
 
     The currents of each axis are given by their values (``Id``) or by their bounds and number (``Id_min``,
     ``Id_max``, ``n_Id``). Several magnetic models (``magnetic_models``) or machines: a table for each, compared.
@@ -41,7 +41,7 @@ class UseCaseLUTdq(UseCase):
     N0 : float, default 1000
         Speed of the simulations [rpm]
     Id : ndarray or None, default None
-        d-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id [Arms]
+        D-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id [Arms]
     Id_min : float or None, default None
         Minimum d-axis RMS current of the grid (with Id_max and n_Id) [Arms]
     Id_max : float or None, default None
@@ -49,7 +49,7 @@ class UseCaseLUTdq(UseCase):
     n_Id : int or None, default None, minimum 1
         Number of d-axis currents of the grid, from Id_min to Id_max
     Iq : ndarray or None, default None
-        q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq [Arms]
+        Q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq [Arms]
     Iq_min : float or None, default None
         Minimum q-axis RMS current of the grid (with Iq_max and n_Iq) [Arms]
     Iq_max : float or None, default None
@@ -79,7 +79,7 @@ class UseCaseLUTdq(UseCase):
     N0: float = Field(default=1000, gt=0)
     """Speed of the simulations [rpm]"""
     Id: NDArray | None = None
-    """d-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id [Arms]"""
+    """D-axis RMS currents of the grid; None: given by Id_min, Id_max and n_Id [Arms]"""
     Id_min: float | None = None
     """Minimum d-axis RMS current of the grid (with Id_max and n_Id) [Arms]"""
     Id_max: float | None = None
@@ -87,7 +87,7 @@ class UseCaseLUTdq(UseCase):
     n_Id: int | None = Field(default=None, ge=1)
     """Number of d-axis currents of the grid, from Id_min to Id_max"""
     Iq: NDArray | None = None
-    """q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq [Arms]"""
+    """Q-axis RMS currents of the grid; None: given by Iq_min, Iq_max and n_Iq [Arms]"""
     Iq_min: float | None = None
     """Minimum q-axis RMS current of the grid (with Iq_max and n_Iq) [Arms]"""
     Iq_max: float | None = None
@@ -116,7 +116,7 @@ class UseCaseLUTdq(UseCase):
     """Loss model computed at each operating point of the grid (efficiency maps: ElecLUTdq interpolates the losses); None: no losses"""
 
     def convert_output(self, output: Output) -> LUTdq:
-        """The look-up table of the simulations of a variant, with its grid
+        """The look-up table of the simulations of a variant, with its grid.
 
         Parameters
         ----------
@@ -135,7 +135,7 @@ class UseCaseLUTdq(UseCase):
         return LUT
 
     def get_axes(self) -> dict[str, dict[str, dict[str, Any]]]:
-        """Comparison axes: the machines, the magnetic models (several), the axes of ``axes``
+        """Comparison axes: the machines, the magnetic models (several), the axes of ``axes``.
 
         Parameters
         ----------
@@ -159,7 +159,7 @@ class UseCaseLUTdq(UseCase):
         return axes
 
     def get_currents(self) -> tuple[np.ndarray, np.ndarray]:
-        """RMS currents of the grid, along d and q: the values given, or their bounds and number
+        """RMS currents of the grid, along d and q: the values given, or their bounds and number.
 
         Parameters
         ----------
@@ -179,7 +179,7 @@ class UseCaseLUTdq(UseCase):
         )
 
     def get_magnetics(self, name: MagneticModel) -> MagFEMM | MagElmer:
-        """Magnetic model of the table, with the settings of the use case
+        """Magnetic model of the table, with the settings of the use case.
 
         Parameters
         ----------
@@ -204,7 +204,7 @@ class UseCaseLUTdq(UseCase):
 
     def get_simu(self) -> Simu1:
         """Simulation of the grid: the currents of the grid at N0 (VarLoadCurrent, all outputs kept), the first
-        magnetic model, the loss model
+        magnetic model, the loss model.
 
         Parameters
         ----------
@@ -235,7 +235,7 @@ class UseCaseLUTdq(UseCase):
 
     def get_values(self, *, output: Output) -> dict[str, Any]:
         """The table reduced to its grid ("grid": LUTdq without the outputs of its simulations; by variant when
-        there are several) and the values asked (``results``)
+        there are several) and the values asked (``results``).
 
         Parameters
         ----------
@@ -269,7 +269,7 @@ def _currents(
     maximum: float | None,
     number: int | None,
 ) -> np.ndarray:
-    """Currents of an axis of the grid: the values given, or their bounds and number (one or the other)"""
+    """Currents of an axis of the grid: the values given, or their bounds and number (one or the other)."""
     bounds = (minimum, maximum, number)
     if values is not None:
         if any(value is not None for value in bounds):

@@ -11,7 +11,7 @@ DELTA = 1e-10
 
 
 def test_MeshMat():
-    """Test for 1 group"""
+    """Test for 1 group."""
 
     mesh = MeshMat()
     mesh.element_dict["triangle"] = ElementMat(nb_node_per_element=3)

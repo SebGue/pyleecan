@@ -14,7 +14,7 @@ from pyleecan.machine.skew import Skew
 
 @pytest.mark.femm
 def test_SPMSM015_plot_contour_B_FEMM(tmp_path):
-    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
+    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules."""
 
     SPMSM_015 = load_machine("SPMSM_015")
 
@@ -64,7 +64,7 @@ def test_SPMSM015_plot_contour_B_FEMM(tmp_path):
 
 @pytest.mark.femm
 def test_Benchmark_plot_contour_B_FEMM(tmp_path):
-    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
+    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules."""
 
     Benchmark = load_machine("Benchmark")
     simu = Simu1(name="test_plot_contour_Benchmark", machine=Benchmark)
@@ -108,7 +108,7 @@ def test_Benchmark_plot_contour_B_FEMM(tmp_path):
 
 @pytest.mark.femm
 def test_Benchmark_skew_plot_contour_B_FEMM(tmp_path):
-    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
+    """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules."""
 
     Benchmark = load_machine("Benchmark")
     simu = Simu1(name="test_plot_contour_Benchmark", machine=Benchmark)

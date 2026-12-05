@@ -27,12 +27,12 @@ if TYPE_CHECKING:
 
 
 class DataTime(DataND):
-    """Class for fields defined in time space"""
+    """Class for fields defined in time space."""
 
     def dqh2n(
         self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
     ) -> DataTime:
-        """dqh to n phase coordinate transformation of DataTime object
+        """Dqh to n phase coordinate transformation of DataTime object.
 
         Parameters
         ----------
@@ -98,7 +98,7 @@ class DataTime(DataND):
         return data_n
 
     def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
-        """n phases to dqh equivalent coordinate transformation of DataTime object
+        """N phases to dqh equivalent coordinate transformation of DataTime object.
 
         Parameters
         ----------
@@ -169,6 +169,7 @@ class DataTime(DataND):
 
     def time_to_freq(self):
         """Performs the Fourier Transform and stores the resulting field in a DataFreq object.
+
         Parameters
         ----------
         self : DataTime
@@ -245,6 +246,7 @@ class DataTime(DataND):
 
     def to_datadual(self, datafreq: DataFreq | None = None):
         """Creates a DataDual object.
+
         Parameters
         ----------
         self : DataTime

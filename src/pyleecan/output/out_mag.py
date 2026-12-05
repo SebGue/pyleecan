@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
 
 class OutMag(PyleecanModel):
-    """Gather the magnetic module outputs
+    """Gather the magnetic module outputs.
 
     Attributes
     ----------
@@ -108,7 +108,7 @@ class OutMag(PyleecanModel):
     """Torque normalization [N.m]"""
 
     def clean(self, clean_level: int = 1) -> None:
-        """Clean Magnetics standard outputs depending on cleaning level
+        """Clean Magnetics standard outputs depending on cleaning level.
 
         Parameters
         ----------
@@ -161,7 +161,7 @@ class OutMag(PyleecanModel):
                 getattr(self.internal, "clean")(clean_level)
 
     def comp_emf(self, *, output: Output) -> None:
-        """Compute the Electromotive force [V]
+        """Compute the Electromotive force [V].
 
         Parameters
         ----------
@@ -190,7 +190,7 @@ class OutMag(PyleecanModel):
         self.emf = EMF
 
     def comp_power(self, output: Output | None = None) -> None:
-        """Compute the Ouput power
+        """Compute the Ouput power.
 
         Parameters
         ----------
@@ -278,7 +278,7 @@ class OutMag(PyleecanModel):
         return Tem_slice
 
     def get_demag(self, Hmax: float, group_name: str | None = None):
-        """Get the surface area of the magnets that exceed a given field strenght H
+        """Get the surface area of the magnets that exceed a given field strenght H.
 
         Parameters
         ----------
@@ -494,7 +494,7 @@ class OutMag(PyleecanModel):
     def store(
         self, out_dict: dict, axes_dict: dict[str, Data], *, output: Output
     ) -> None:
-        """Store the standard outputs of Magnetics that are temporarily in out_dict as arrays into OutMag as Data object
+        """Store the standard outputs of Magnetics that are temporarily in out_dict as arrays into OutMag as Data object.
 
         Parameters
         ----------

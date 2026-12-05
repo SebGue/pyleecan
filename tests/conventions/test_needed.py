@@ -13,7 +13,7 @@ ALLOWED = {"needed_fields", "needed_insulation"}
 
 
 def uses(tree):
-    """(line, name) of the calls of needed and of the needed_* functions and methods"""
+    """(line, name) of the calls of needed and of the needed_* functions and methods."""
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             name = node.name

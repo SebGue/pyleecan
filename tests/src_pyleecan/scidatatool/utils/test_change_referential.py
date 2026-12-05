@@ -12,7 +12,7 @@ rotation_list = [-60, 60]
 
 
 def test_change_referential_vf_waveform_per():
-    """Test change_referential_waveform function with periodic vectorfield"""
+    """Test change_referential_waveform function with periodic vectorfield."""
 
     tf = 1
     k = 2
@@ -113,7 +113,7 @@ def test_change_referential_vf_waveform_per():
 
 
 def test_change_referential_vf_waveform_aper():
-    """Test change_referential_waveform function with antiperiodic vectorfield"""
+    """Test change_referential_waveform function with antiperiodic vectorfield."""
 
     tf = 1
     k = 1
@@ -214,7 +214,7 @@ def test_change_referential_vf_waveform_aper():
 
 
 def test_change_referential_vf_spectrum():
-    """Test change_referential_spectrum function with periodic vectorfield"""
+    """Test change_referential_spectrum function with periodic vectorfield."""
 
     tf = 1
     k = 2

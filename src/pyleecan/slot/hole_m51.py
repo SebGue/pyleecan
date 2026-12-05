@@ -45,7 +45,7 @@ if TYPE_CHECKING:
 
 
 class HoleM51(HoleMag):
-    """3 magnets V hole
+    """3 magnets V hole.
 
     Attributes
     ----------
@@ -217,7 +217,7 @@ class HoleM51(HoleMag):
     ) -> list:
         """Compute the curve (Line) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -481,7 +481,7 @@ class HoleM51(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM51 object is correct
+        """Check that the HoleM51 object is correct.
 
         Parameters
         ----------
@@ -532,7 +532,7 @@ class HoleM51(HoleMag):
             raise S51_AlphaCheckError("You must have alpha < pi/2")
 
     def comp_alpha(self, *, lam: Lamination) -> float:
-        """Compute the angle of the Hole (cf schematics)
+        """Compute the angle of the Hole (cf schematics).
 
         Parameters
         ----------
@@ -568,7 +568,7 @@ class HoleM51(HoleMag):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
@@ -608,7 +608,7 @@ class HoleM51(HoleMag):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the hole
+        """Compute the radius of the min and max circle that contains the hole.
 
         Parameters
         ----------
@@ -632,7 +632,7 @@ class HoleM51(HoleMag):
         return (Rmin, Rmax)
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
@@ -658,7 +658,7 @@ class HoleM51(HoleMag):
         return 0
 
     def comp_width(self, *, lam: Lamination) -> float:
-        """Compute the width of the Hole (cf schematics)
+        """Compute the width of the Hole (cf schematics).
 
         Parameters
         ----------
@@ -678,7 +678,7 @@ class HoleM51(HoleMag):
         return 2 * np.sin(self.W1 / 2) * (Rext - self.H1)
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
+        """Return if the Hole has magnets.
 
         Parameters
         ----------
@@ -711,7 +711,7 @@ class HoleM51(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
@@ -1169,7 +1169,7 @@ class HoleM51(HoleMag):
             return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
+        """Remove the magnet (set to None) of the Hole.
 
         Parameters
         ----------

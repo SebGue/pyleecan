@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
 
 class VectorField(PyleecanModel):
-    """Class for 2D or 3D vector fields (time or frequency domain)
+    """Class for 2D or 3D vector fields (time or frequency domain).
 
     Attributes
     ----------
@@ -56,7 +56,7 @@ class VectorField(PyleecanModel):
         is_aper_a_new: bool | None = None,
         is_aper_t_new: bool = False,
     ) -> VectorField:
-        """Change (anti-)periodicities of vectorfield given input periodicities before changing referential
+        """Change (anti-)periodicities of vectorfield given input periodicities before changing referential.
 
         Parameters
         ----------
@@ -209,7 +209,7 @@ class VectorField(PyleecanModel):
         sym_t_new: dict = {},
         atol_freq: float = 1e-6,
     ) -> VectorField:
-        """Change referential of vectorfield given input rotation speed (algebric to include rotation direction)
+        """Change referential of vectorfield given input rotation speed (algebric to include rotation direction).
 
         Parameters
         ----------
@@ -292,7 +292,7 @@ class VectorField(PyleecanModel):
         return vf_new
 
     def filter_spectral_leakage(self, freqs_th: np.ndarray) -> VectorField:
-        """Filter spectral leakage from a SciDataTool VectorField object
+        """Filter spectral leakage from a SciDataTool VectorField object.
 
         Parameters
         ----------
@@ -334,6 +334,7 @@ class VectorField(PyleecanModel):
 
     def freq_to_time(self):
         """Performs the Fourier Transform and stores the resulting field in a VectorField of DataTime objects.
+
         Parameters
         ----------
         self : VectorField
@@ -351,6 +352,7 @@ class VectorField(PyleecanModel):
 
     def get_axes(self, *args):
         """Returns the list of axes.
+
         Parameters
         ----------
         self: VectorField
@@ -384,6 +386,7 @@ class VectorField(PyleecanModel):
         axis_data: dict | None = {},
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: VectorField
@@ -560,6 +563,7 @@ class VectorField(PyleecanModel):
         axis_data: dict | None = {},
     ):
         """Returns the list of the cartesian (x,y,z) components of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: VectorField
@@ -807,6 +811,7 @@ class VectorField(PyleecanModel):
         axis_data: dict | None = {},
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: VectorField
@@ -1003,6 +1008,7 @@ class VectorField(PyleecanModel):
         axis_data: dict | None = {},
     ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: VectorField
@@ -1204,6 +1210,7 @@ class VectorField(PyleecanModel):
         is_squeeze: bool = True,
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: VectorField
@@ -1450,6 +1457,7 @@ class VectorField(PyleecanModel):
         self, *args, unit="SI", is_norm: bool = False, axis_data: dict | None = {}
     ):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self : VectorField
@@ -1486,6 +1494,7 @@ class VectorField(PyleecanModel):
         is_squeeze: bool = True,
     ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: VectorField
@@ -1780,7 +1789,7 @@ class VectorField(PyleecanModel):
         is_outside_legend: bool = False,
         is_frame_legend: bool = True,
     ) -> None:
-        """Plots a field as a function of time
+        """Plots a field as a function of time.
 
         Parameters
         ----------
@@ -2148,7 +2157,7 @@ class VectorField(PyleecanModel):
         is_frame_legend: bool = True,
         is_plot_only: bool = False,
     ) -> None:
-        """Plots a field as a function of time
+        """Plots a field as a function of time.
 
         Parameters
         ----------
@@ -2462,7 +2471,7 @@ class VectorField(PyleecanModel):
         font_size_label=10,
         font_size_legend=8,
     ) -> None:
-        """Plots a field as a function of time
+        """Plots a field as a function of time.
 
         Parameters
         ----------
@@ -2580,6 +2589,7 @@ class VectorField(PyleecanModel):
 
     def time_to_freq(self):
         """Performs the Fourier Transform and stores the resulting field in a VectorField of DataFreq objects.
+
         Parameters
         ----------
         self : VectorField
@@ -2597,6 +2607,7 @@ class VectorField(PyleecanModel):
 
     def to_rphiz(self):
         """Performs the corrdinate change and stores the resulting field in a VectorField object.
+
         Parameters
         ----------
         self : VectorField
@@ -2651,6 +2662,7 @@ class VectorField(PyleecanModel):
 
     def to_xyz(self):
         """Performs the corrdinate change and stores the resulting field in a VectorField object.
+
         Parameters
         ----------
         self : VectorField

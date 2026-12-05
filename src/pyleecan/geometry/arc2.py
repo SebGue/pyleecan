@@ -17,27 +17,27 @@ from pyleecan.geometry.arc import Arc
 
 
 class Arc2(Arc):
-    """An arc between two points (defined by the begin  point and a center and angle)
+    """An arc between two points (defined by the begin  point and a center and angle).
 
     Attributes
     ----------
     begin : complex, default 0j
-        begin point of the arc
+        Begin point of the arc
     center : complex, default 0j
-        center of the arc
+        Center of the arc
     angle : float, default 1.57079633, minimum -6.283185308, maximum 6.283185308
-        opening angle of the arc [rad]
+        Opening angle of the arc [rad]
     """
 
     begin: Complex = 0j
-    """begin point of the arc"""
+    """Begin point of the arc"""
     center: Complex = 0j
-    """center of the arc"""
+    """Center of the arc"""
     angle: float = Field(default=1.57079633, ge=-6.283185308, le=6.283185308)
-    """opening angle of the arc [rad]"""
+    """Opening angle of the arc [rad]"""
 
     def check(self) -> None:
-        """assert that the arc is correct (begin != center)
+        """Assert that the arc is correct (begin != center).
 
         Parameters
         ----------
@@ -68,7 +68,7 @@ class Arc2(Arc):
             raise AngleArc2Error("You can't draw a circle with an Arc2")
 
     def comp_length(self) -> float:
-        """Compute the length of the arc
+        """Compute the length of the arc.
 
         Parameters
         ----------
@@ -89,7 +89,7 @@ class Arc2(Arc):
         return float(2 * np.pi * R * (abs(angle) / (2 * np.pi)))
 
     def comp_radius(self) -> float:
-        """Compute the radius of the arc
+        """Compute the radius of the arc.
 
         Parameters
         ----------
@@ -110,7 +110,7 @@ class Arc2(Arc):
 
     def discretize(self, nb_point: int = Arc.ARC_NPOINT_D) -> list:
         """Return the discretize version of the Arc.
-        Begin and end are always returned
+        Begin and end are always returned.
 
         Parameters
         ----------
@@ -153,7 +153,7 @@ class Arc2(Arc):
         return list_point
 
     def get_angle(self, is_deg: bool = False) -> float:
-        """Return the angle of the arc
+        """Return the angle of the arc.
 
         Parameters
         ----------
@@ -174,7 +174,7 @@ class Arc2(Arc):
             return self.angle
 
     def get_begin(self) -> complex:
-        """Return the begin point of the arc
+        """Return the begin point of the arc.
 
         Parameters
         ----------
@@ -190,7 +190,7 @@ class Arc2(Arc):
         return self.begin
 
     def get_center(self) -> complex:
-        """Return the center point of the arc
+        """Return the center point of the arc.
 
         Parameters
         ----------
@@ -206,7 +206,7 @@ class Arc2(Arc):
         return self.center
 
     def get_end(self) -> complex:
-        """Return the end of the arc
+        """Return the end of the arc.
 
         Parameters
         ----------
@@ -237,7 +237,7 @@ class Arc2(Arc):
         return z2
 
     def get_middle(self) -> complex:
-        """Return the point at the middle of the arc
+        """Return the point at the middle of the arc.
 
         Parameters
         ----------
@@ -272,7 +272,7 @@ class Arc2(Arc):
         return Zmid
 
     def reverse(self) -> None:
-        """Reverse the begin and end point of the Line
+        """Reverse the begin and end point of the Line.
 
         Parameters
         ----------
@@ -284,7 +284,7 @@ class Arc2(Arc):
         self.angle = -self.angle
 
     def rotate(self, angle: float) -> None:
-        """Rotation of the Arc2 of angle
+        """Rotation of the Arc2 of angle.
 
         Parameters
         ----------
@@ -309,7 +309,7 @@ class Arc2(Arc):
         self.center = self.center * np.exp(1j * angle)
 
     def scale(self, scale_factor: float) -> None:
-        """Scale the coordinates of the begin/end
+        """Scale the coordinates of the begin/end.
 
         Parameters
         ----------
@@ -327,7 +327,7 @@ class Arc2(Arc):
         self.center = self.center * scale_factor
 
     def split_half(self, is_begin: bool = True) -> None:
-        """Cut the line in half (modify the object)
+        """Cut the line in half (modify the object).
 
         Parameters
         ----------
@@ -342,7 +342,7 @@ class Arc2(Arc):
         self.angle = self.angle / 2
 
     def split_point(self, Z1: complex, is_begin: bool = True) -> None:
-        """Cut the Arc according to a point on the arc
+        """Cut the Arc according to a point on the arc.
 
         Parameters
         ----------
@@ -367,7 +367,7 @@ class Arc2(Arc):
             self.begin = Z1
 
     def translate(self, Zt: complex) -> None:
-        """Translate the Arc2 object with
+        """Translate the Arc2 object with.
 
         Parameters
         ----------

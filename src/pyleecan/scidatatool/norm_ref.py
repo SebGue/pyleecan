@@ -11,22 +11,23 @@ if TYPE_CHECKING:
 
 
 class NormRef(Normalization):
-    """Normalization with a reference value (values/ref)
+    """Normalization with a reference value (values/ref).
 
     Attributes
     ----------
     ref : float, default 1
-        reference value
+        Reference value
     """
 
     ref: float = 1
-    """reference value"""
+    """Reference value"""
 
     def normalize(
         self,
         values: np.ndarray,
     ):
-        """Normalizes axis values
+        """Normalizes axis values.
+
         Parameters
         ----------
         self: NormRef

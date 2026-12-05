@@ -72,7 +72,7 @@ def default_config() -> dict:
 
 
 def save_config_dict(config_dict: dict) -> None:
-    """Save the values differing from the default ones in the file of the user
+    """Save the values differing from the default ones in the file of the user.
 
     Parameters
     ----------
@@ -159,7 +159,7 @@ def _v1_config():
 
 
 def get_config_dict() -> dict:
-    """Return the config dict (default values, updated by the ones of the user)
+    """Return the config dict (default values, updated by the ones of the user).
 
     Returns
     -------
@@ -225,7 +225,7 @@ def _find_file(folders, name, library=""):
 
 
 def update_dict(source, update):
-    """Update a dict with the values of another one, level by level"""
+    """Update a dict with the values of another one, level by level."""
     for key, value in update.items():
         if isinstance(value, dict):
             source[key] = update_dict(source.get(key, {}), value)

@@ -11,7 +11,7 @@ from pyleecan.simulation.var_simu import VarSimu
 
 
 class VarParam(VarSimu):
-    """Handle multisimulation by varying parameters
+    """Handle multisimulation by varying parameters.
 
     Attributes
     ----------

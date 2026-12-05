@@ -40,7 +40,7 @@ def comp_undersampling(
     K: float, Time: Data1D, seed: int = 42
 ) -> tuple[np.ndarray, Data1D]:
     """
-    Compute an undersampled Data1D object with a percentage K of the initial samples
+    Compute an undersampled Data1D object with a percentage K of the initial samples.
 
     Parameters
     ----------
@@ -84,7 +84,7 @@ def comp_undersampling(
 
 def comp_dictionary(n: int, M: np.ndarray) -> np.ndarray:
     """
-    Construct the dictionary on which the signal is decomposed
+    Construct the dictionary on which the signal is decomposed.
 
     Parameters
     ----------
@@ -115,7 +115,7 @@ def comp_dictionary(n: int, M: np.ndarray) -> np.ndarray:
 def comp_undersampled_axe(Time: Data1D, Time_under: Data1D) -> np.ndarray:
     """
     Compute the ndarray M of indices of the undersampled signal such that:
-    Time_under.value = Time.value[M]
+    Time_under.value = Time.value[M].
 
     This funtion assumes the elements of Time_under.value are elements of Time.value
     """
@@ -144,7 +144,7 @@ def omp(
 ) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
     """
     Given Y of shape (len(M),n_targets), recover n_targets signals (of length len(M)) with joint sparsity.
-    Each signal - column of Y - is the signal's observation on the support M
+    Each signal - column of Y - is the signal's observation on the support M.
 
     Parameters
     ----------

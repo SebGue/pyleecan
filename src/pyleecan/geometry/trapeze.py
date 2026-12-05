@@ -12,27 +12,27 @@ from pyleecan.geometry.surface import Surface
 
 
 class Trapeze(Surface):
-    """Trapeze defined by  the center of symmetry(point_ref), the label, the polar angle, the height and the big and small weight
+    """Trapeze defined by  the center of symmetry(point_ref), the label, the polar angle, the height and the big and small weight.
 
     Attributes
     ----------
     height : float, default 1, minimum 0
-        the height of the Trapeze [m]
+        The height of the Trapeze [m]
     W2 : float, default 1, minimum 0
-        the big base of Trapeze [m]
+        The big base of Trapeze [m]
     W1 : float, default 1, minimum 0
-        the small base of the Trapeze [m]
+        The small base of the Trapeze [m]
     """
 
     height: float = Field(default=1, ge=0)
-    """the height of the Trapeze [m]"""
+    """The height of the Trapeze [m]"""
     W2: float = Field(default=1, ge=0)
-    """the big base of Trapeze [m]"""
+    """The big base of Trapeze [m]"""
     W1: float = Field(default=1, ge=0)
-    """the small base of the Trapeze [m]"""
+    """The small base of the Trapeze [m]"""
 
     def check(self) -> None:
-        """Check if the Trapeze object is correct
+        """Check if the Trapeze object is correct.
 
         Parameters
         ----------
@@ -59,7 +59,7 @@ class Trapeze(Surface):
             raise TrapezeError("the W2 base of Trapeze must be greater than 0")
 
     def comp_length(self) -> float:
-        """Returns the length of the Trapeze
+        """Returns the length of the Trapeze.
 
         Parameters
         ----------
@@ -82,7 +82,7 @@ class Trapeze(Surface):
         return length
 
     def comp_point_ref(self, is_set: bool = False) -> complex:
-        """Compute the point ref of the Surface
+        """Compute the point ref of the Surface.
 
         Parameters
         ----------
@@ -100,7 +100,7 @@ class Trapeze(Surface):
         return self.point_ref
 
     def comp_surface(self) -> float:
-        """Compute the Trapeze surface
+        """Compute the Trapeze surface.
 
         Parameters
         ----------
@@ -117,7 +117,7 @@ class Trapeze(Surface):
         return self.height * (self.W2 + self.W1) / 2
 
     def discretize(self, Npoint: int = -1) -> list:
-        """It returns the discretize version of the Trapeze
+        """It returns the discretize version of the Trapeze.
 
         Parameters
         ----------
@@ -144,7 +144,7 @@ class Trapeze(Surface):
         return point_list
 
     def get_lines(self) -> list:
-        """Returns the Lines that delimit the Trapeze
+        """Returns the Lines that delimit the Trapeze.
 
         Parameters
         ----------
@@ -186,7 +186,7 @@ class Trapeze(Surface):
         is_edge_only: bool = False,
         linestyle: str | None = None,
     ) -> list[mpl_patches.Polygon]:
-        """Returns the Trapeze Patch to be display in matplotlib
+        """Returns the Trapeze Patch to be display in matplotlib.
 
         Parameters
         ----------
@@ -247,7 +247,7 @@ class Trapeze(Surface):
         ]
 
     def rotate(self, angle: float) -> None:
-        """Rotate the surface
+        """Rotate the surface.
 
         Parameters
         ----------
@@ -269,7 +269,7 @@ class Trapeze(Surface):
         self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
-        """Translate the Trapeze
+        """Translate the Trapeze.
 
         Parameters
         ----------

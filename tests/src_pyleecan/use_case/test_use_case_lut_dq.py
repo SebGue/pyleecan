@@ -1,5 +1,5 @@
 """UseCaseLUTdq: look-up table of the Toyota Prius computed with FEMM, at the fidelity "fast" (2 x 2 grid); the
-simulation, the grid and the comparisons without FEMM"""
+simulation, the grid and the comparisons without FEMM."""
 
 import numpy as np
 import pytest
@@ -49,7 +49,7 @@ USE_CASE = UseCaseLUTdq(
 
 @pytest.mark.femm
 def test_fast(tmp_path):
-    """The table with the outputs of its simulations, its grid, saved and loaded"""
+    """The table with the outputs of its simulations, its grid, saved and loaded."""
     case = USE_CASE.model_copy(update={"save_path": str(tmp_path / "LUT.json")})
     result = case(fidelity="fast")
     result.check()
@@ -66,7 +66,7 @@ def test_fast(tmp_path):
 
 def test_get_simu():
     """The simulation of the grid: InputCurrent, the magnetic model, VarLoadCurrent with every (Id, Iq) at N0, all
-    the outputs kept"""
+    the outputs kept."""
     simu = USE_CASE.get_simu()
     assert isinstance(simu.input, InputCurrent) and simu.input.Nt_tot == 120
     assert isinstance(simu.mag, MagFEMM) and simu.mag.nb_worker == 4
@@ -82,7 +82,7 @@ def test_get_simu():
 
 
 def test_currents():
-    """The currents of an axis: their values, or their bounds and number"""
+    """The currents of an axis: their values, or their bounds and number."""
     case = UseCaseLUTdq(Id=np.array([-10.0, 0]), Iq_min=0, Iq_max=10, n_Iq=3)
     Id, Iq = case.get_currents()
     np.testing.assert_array_equal(Id, [-10, 0])
@@ -94,7 +94,7 @@ def test_currents():
 
 
 def test_magnetic_models():
-    """Several magnetic models: an axis of comparison, each model with the settings of the use case"""
+    """Several magnetic models: an axis of comparison, each model with the settings of the use case."""
     case = USE_CASE.model_copy(update={"magnetic_models": ["MagFEMM", "MagElmer"]})
     axes = case.get_axes()
     assert list(axes) == ["magnetics"]
@@ -108,7 +108,7 @@ def test_magnetic_models():
 
 
 def test_loss():
-    """A loss model computed at each operating point of the grid"""
+    """A loss model computed at each operating point of the grid."""
     case = USE_CASE.model_copy(update={"loss": Loss(Tsta=100)})
     simu = case.get_simu()
     assert isinstance(simu.loss, Loss) and simu.loss is not case.loss

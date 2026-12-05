@@ -47,11 +47,11 @@ matlib_path = join(DATA_DIR, "material")
 
 
 class TestNewMachineBenchmark(object):
-    """Test that you can create the Benchmark"""
+    """Test that you can create the Benchmark."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test NewMachineBenchmark")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -59,7 +59,7 @@ class TestNewMachineBenchmark(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -67,7 +67,7 @@ class TestNewMachineBenchmark(object):
         )
 
     def build_Benchmark(self, tmp_path):
-        """Create a new machine, return the folder of the results"""
+        """Create a new machine, return the folder of the results."""
         res_path = (tmp_path / "results").as_posix()
         makedirs(res_path)
         # Load data for readibility
@@ -658,12 +658,12 @@ class TestNewMachineBenchmark(object):
         return res_path
 
     def test_Benchmark(self, tmp_path):
-        """Machine set with the GUI, up to the definition of the simulation"""
+        """Machine set with the GUI, up to the definition of the simulation."""
         self.build_Benchmark(tmp_path)
 
     @pytest.mark.femm
     def test_Benchmark_femm(self, tmp_path):
-        """Simulation run from the GUI"""
+        """Simulation run from the GUI."""
         res_path = self.build_Benchmark(tmp_path)
         assert len(listdir(res_path)) == 0
         with mock.patch("PySide6.QtWidgets.QMessageBox.information", return_value=None):

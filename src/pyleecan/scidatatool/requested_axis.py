@@ -14,7 +14,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class RequestedAxis(PyleecanModel):
-    """Class to handle requested axes during get_along methods
+    """Class to handle requested axes during get_along methods.
 
     Attributes
     ----------
@@ -108,6 +108,7 @@ class RequestedAxis(PyleecanModel):
         ],
     ) -> None:
         """Computes the vector 'axis' in the unit required, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: RequestedAxis

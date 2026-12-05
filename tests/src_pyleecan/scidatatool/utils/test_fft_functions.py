@@ -870,8 +870,8 @@ def test_fft2_interp():
 
 
 def test_fft1d_non_uniform(per_a=2, is_apera=True, is_add_zero_freq=False):
-    """check non uniform fft1d
-    TODO: solve bug for a single frequency vector"""
+    """Check non uniform fft1d
+    TODO: solve bug for a single frequency vector."""
     # %%
     f = 50
     Na = 4 * 10
@@ -953,7 +953,7 @@ if __name__ == "__main__":
 @pytest.mark.parametrize("number", [8, 9])
 def test_fft_nyquist(number):
     """Even number of samples: the last frequency (Nyquist) is not doubled; the signal is rebuilt
-    from the spectrum (its Nyquist amplitude was doubled in v1)"""
+    from the spectrum (its Nyquist amplitude was doubled in v1)."""
     Time = DataLinspace(
         name="time", unit="s", initial=0, final=1, number=number, include_endpoint=False
     )
@@ -973,7 +973,7 @@ def test_fft_nyquist(number):
 
 
 def test_rect_window():
-    """Spectrum of M ones, sampled with dt"""
+    """Spectrum of M ones, sampled with dt."""
     freqs, n_samples, dt = np.array([-30.0, 0.0, 12.5, 1 / 0.001]), 20, 0.001
     times = dt * np.arange(n_samples)
     expected = np.exp(-2j * np.pi * np.outer(freqs, times)).mean(axis=1)

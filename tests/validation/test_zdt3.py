@@ -1,7 +1,7 @@
 # coding: utf-8
 
 """
-Test Pyleecan optimization module using Zitzler–Deb–Thiele's function N. 3
+Test Pyleecan optimization module using Zitzler–Deb–Thiele's function N. 3.
 """
 
 from os.path import join

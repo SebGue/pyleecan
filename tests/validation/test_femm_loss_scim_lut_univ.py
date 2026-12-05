@@ -24,7 +24,7 @@ is_show_fig = True
 @pytest.mark.femm
 @pytest.mark.skip(reason="LUT: to run again with UseCaseLUTdq (docs/v2, Step 13)")
 def test_FEMM_loss_SCIM():
-    """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
+    """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation."""
 
     machine = load_machine("SCIM_5kw_Zaheer")
 
@@ -143,7 +143,7 @@ def test_FEMM_loss_SCIM():
 @pytest.mark.femm
 @pytest.mark.skip(reason="LUT: to run again with UseCaseLUTdq (docs/v2, Step 13)")
 def test_FEMM_loss_SCIM_with_param():
-    """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
+    """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation."""
 
     machine = load_machine("SCIM_5kw_Zaheer")
     machine.rotor.skew = None

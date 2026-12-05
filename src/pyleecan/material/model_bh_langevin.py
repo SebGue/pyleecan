@@ -11,7 +11,7 @@ from pyleecan.material.model_bh import ModelBH
 
 
 class ModelBH_Langevin(ModelBH):
-    """Abstract class for BH curve model
+    """Abstract class for BH curve model.
 
     Attributes
     ----------

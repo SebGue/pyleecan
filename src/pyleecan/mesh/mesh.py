@@ -11,7 +11,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Mesh(PyleecanModel):
-    """Abstract Class for mesh related classes
+    """Abstract Class for mesh related classes.
 
     Attributes
     ----------
@@ -64,7 +64,7 @@ class Mesh(PyleecanModel):
         self, indices: Optional[np.typing.ArrayLike] = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
-        If indices is not specified, returns every node coordinates
+        If indices is not specified, returns every node coordinates.
 
         Parameters
         ----------

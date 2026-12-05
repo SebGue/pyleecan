@@ -8,7 +8,7 @@ from pyleecan.material.model_bh import ModelBH
 
 
 class ModelBH_arctangent(ModelBH):
-    """Abstract class for BH curve model
+    """Abstract class for BH curve model.
 
     Attributes
     ----------

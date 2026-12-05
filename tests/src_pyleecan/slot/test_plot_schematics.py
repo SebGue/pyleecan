@@ -268,7 +268,7 @@ plot_test.extend(hole_test)
 # python -m pytest ./tests/src_pyleecan/slot/test_plot_schematics.py
 class Test_plot_schematics(object):
     def test_BoreFlower(self, tmp_path):
-        """Bore Flower schematics"""
+        """Bore Flower schematics."""
         file_name = "BoreFlower.png"
         file_path = join(tmp_path, file_name)
         # Plot / Save schematics
@@ -283,7 +283,7 @@ class Test_plot_schematics(object):
         pass
 
     def test_BoreSinePole(self, tmp_path):
-        """Bore Flower schematics"""
+        """Bore Flower schematics."""
         file_name = "BoreSinePole.png"
         file_path = join(tmp_path, file_name)
         # Plot / Save schematics
@@ -298,7 +298,7 @@ class Test_plot_schematics(object):
         pass
 
     def get_schematics_name(self, test_dict):
-        """Genaration name for Slot/Hole schematics
+        """Genaration name for Slot/Hole schematics.
 
         Parameters
         ----------
@@ -406,7 +406,7 @@ class Test_plot_schematics(object):
 
     @pytest.mark.parametrize("test_dict", plot_test)
     def test_plot(self, test_dict, tmp_path):
-        """Generation Slot/Hole Schematics
+        """Generation Slot/Hole Schematics.
 
         Parameters
         ----------
@@ -506,7 +506,8 @@ class Test_plot_schematics(object):
 
     @pytest.mark.parametrize("test_dict", plot_test)
     def test_plot_point(self, test_dict, tmp_path):
-        """Genaration Slot/Hole Schematics with point
+        """Genaration Slot/Hole Schematics with point.
+
         Parameters
         ----------
         self : test_plot_schematics
@@ -539,7 +540,7 @@ class Test_plot_schematics(object):
         )
 
     def test_slotCirc_old(self, tmp_path):
-        """Slot Schematics for SlotCirc, old H0 definition"""
+        """Slot Schematics for SlotCirc, old H0 definition."""
         ## Empty
         test_obj = SlotCirc()
         file_name = "SlotCirc_empty_int_rot_old.png"

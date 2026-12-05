@@ -34,7 +34,7 @@ def test_unknown():
 
 
 def test_no_path_of_an_author():
-    """The files of the library do not hold folders of a computer"""
+    """The files of the library do not hold folders of a computer."""
     for path in Path(DATA_DIR).rglob("*.json"):
         text = path.read_text(encoding="utf-8")
         assert re.search(r'"(?:[A-Za-z]:[/\\]|/home/|/Users/)', text) is None, path.name
@@ -42,7 +42,7 @@ def test_no_path_of_an_author():
 
 @pytest.mark.parametrize("folder", ["machine", "material"])
 def test_subfolders(folder):
-    """Files in subfolders only (by type), each name once in the library"""
+    """Files in subfolders only (by type), each name once in the library."""
     paths = sorted(Path(DATA_DIR, folder).rglob("*.json"))
     assert not list(Path(DATA_DIR, folder).glob("*.json"))
     assert len({path.stem for path in paths}) == len(paths)
@@ -50,7 +50,7 @@ def test_subfolders(folder):
 
 
 def test_machine_folder_of_its_type():
-    """library/machine/<class without "Machine", in lowercase>/<name>.json"""
+    """library/machine/<class without "Machine", in lowercase>/<name>.json."""
     for name, path in library_files("machine").items():
         machine = load_machine(name)
         assert (

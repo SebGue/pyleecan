@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 
 class Stress(PyleecanModel):
-    """Stress model of the mechanical model (abstract): the deformations and stresses of the machine
+    """Stress model of the mechanical model (abstract): the deformations and stresses of the machine.
 
     Attributes
     ----------
@@ -34,7 +34,7 @@ class Stress(PyleecanModel):
         def init_mechanical_model(self, *args: Any, **kwargs: Any) -> None: ...
 
     def comp_axes(self, output: Output) -> None:
-        """Compute axes used for the stress model
+        """Compute axes used for the stress model.
 
         Parameters
         ----------
@@ -58,7 +58,7 @@ class Stress(PyleecanModel):
             output.mech.axes_dict[key] = val
 
     def run(self, *, output: Output) -> None:
-        """Run the stress model
+        """Run the stress model.
 
         Parameters
         ----------

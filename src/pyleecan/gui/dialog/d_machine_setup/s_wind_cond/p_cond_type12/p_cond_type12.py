@@ -8,7 +8,7 @@ from pyleecan.machine.cond_type12 import CondType12
 
 
 class PCondType12(Ui_PCondType12, CondPage):
-    """Page to set the Conductor Type 12"""
+    """Page to set the Conductor Type 12."""
 
     # Information for SWindCond combobox
     cond_type = CondType12
@@ -37,7 +37,7 @@ class PCondType12(Ui_PCondType12, CondPage):
 
     @classmethod
     def check(cls, lam):
-        """Message of what is wrong in the conductor (None: valid)"""
+        """Message of what is wrong in the conductor (None: valid)."""
         error = super().check(lam)
         cond = lam.winding.conductor
         if error is None and cond.Wins_cond is not None and cond.Wins_cond < cond.Wwire:
@@ -46,11 +46,11 @@ class PCondType12(Ui_PCondType12, CondPage):
 
     @classmethod
     def needed_insulation(cls, cond):
-        """Insulation fields to fill (the conductor has no insulation with a single wire)"""
+        """Insulation fields to fill (the conductor has no insulation with a single wire)."""
         return ["Wins_wire"] if is_single(cls, cond) else ["Wins_wire", "Wins_cond"]
 
     def update_page(self):
-        """Show the state of the draft"""
+        """Show the state of the draft."""
         is_single = self.is_single()
         for name in ("in_Wins_cond", "lf_Wins_cond", "unit_Wins_cond"):
             getattr(self, name).setHidden(is_single)

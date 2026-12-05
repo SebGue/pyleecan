@@ -338,16 +338,16 @@ split_half_test.append(
 
 
 class Test_Arc2_meth(object):
-    """unittest for Arc2 methods"""
+    """Unittest for Arc2 methods."""
 
     def test_check_Point(self):
-        """Check that you can detect a one point arc"""
+        """Check that you can detect a one point arc."""
         arc = Arc2(begin=0, center=0, angle=1)
         with pytest.raises(PointArc2Error):
             arc.check()
 
     def test_check_Angle(self):
-        """Check that you can detect null angle"""
+        """Check that you can detect null angle."""
         arc = Arc2(begin=0, center=1, angle=0)
         with pytest.raises(AngleArc2Error):
             arc.check()
@@ -357,7 +357,7 @@ class Test_Arc2_meth(object):
 
     @pytest.mark.parametrize("test_dict", discretize_test)
     def test_dicretize(self, test_dict):
-        """Check that you can discretize an arc2"""
+        """Check that you can discretize an arc2."""
         arc = Arc2(begin=test_dict["begin"], center=test_dict["center"], angle=test_dict["angle"])
 
         result = arc.discretize(test_dict["nb_point"])
@@ -369,32 +369,32 @@ class Test_Arc2_meth(object):
             assert abs((a - b) / a - 0) < DELTA
 
     def test_discretize_Point_error(self):
-        """Check that dicretize can detect a one point arc2"""
+        """Check that dicretize can detect a one point arc2."""
         arc = Arc2(begin=0, center=0, angle=2)
         with pytest.raises(PointArc2Error):
             arc.discretize(5)
 
     def test_discretize_Angle_error(self):
-        """Check that discretize can detect a null angle arc2"""
+        """Check that discretize can detect a null angle arc2."""
         arc = Arc2(begin=0, center=1, angle=0)
         with pytest.raises(AngleArc2Error):
             arc.discretize(5)
 
     def test_discretize_Nb_error(self):
-        """Check that discretize can detect a wrong arg"""
+        """Check that discretize can detect a wrong arg."""
         arc = Arc2(begin=0, center=1, angle=1)
         with pytest.raises(NbPointArc2DError):
             arc.discretize(-1)
 
     def test_discretize_Nb_Type_error(self):
-        """Check that discretize can detect a wrong arg"""
+        """Check that discretize can detect a wrong arg."""
         arc = Arc2(begin=0, center=1, angle=1)
         with pytest.raises(NbPointArc2DError):
             arc.discretize("test")
 
     @pytest.mark.parametrize("test_dict", comp_length_test)
     def test_comp_length(self, test_dict):
-        """Check that you the length return by comp_length is correct"""
+        """Check that you the length return by comp_length is correct."""
         arc = Arc2(begin=test_dict["begin"], center=test_dict["center"], angle=test_dict["angle"])
 
         a = float(arc.comp_length())
@@ -402,19 +402,19 @@ class Test_Arc2_meth(object):
         assert abs((a - b) / a - 0) < DELTA
 
     def test_comp_length_Point_error(self):
-        """Check that comp_length can detect a one point arc2"""
+        """Check that comp_length can detect a one point arc2."""
         arc = Arc2(begin=0, center=0, angle=2)
         with pytest.raises(PointArc2Error):
             arc.comp_length()
 
     def test_comp_length_angle_error(self):
-        """Check that comp_length can detect a null angle arc2"""
+        """Check that comp_length can detect a null angle arc2."""
         arc = Arc2(begin=0, center=1, angle=0)
         with pytest.raises(AngleArc2Error):
             arc.comp_length()
 
     def test_comp_radius(self):
-        """Check that the radius is correct"""
+        """Check that the radius is correct."""
         test_obj = Arc2(begin=1, center=0, angle=pi / 2)
         result = test_obj.comp_radius()
 
@@ -426,13 +426,13 @@ class Test_Arc2_meth(object):
         assert round(abs(result - 2), 7) == 0
 
     def test_get_center(self):
-        """Check that the center is returned correctly"""
+        """Check that the center is returned correctly."""
         test_obj = Arc2(begin=1, center=1 + 1j, angle=pi)
         result = test_obj.get_center()
         assert result == 1 + 1j
 
     def test_get_end(self):
-        """Check that the end is correct"""
+        """Check that the end is correct."""
         test_obj = Arc2(begin=1, center=0, angle=pi / 2)
         result = test_obj.get_end()
 
@@ -459,7 +459,7 @@ class Test_Arc2_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_mid_test)
     def test_get_middle(self, test_dict):
-        """Check that the middle is computed correctly"""
+        """Check that the middle is computed correctly."""
         arc = Arc2(
             begin=test_dict["begin"],
             center=test_dict["center"],
@@ -469,14 +469,14 @@ class Test_Arc2_meth(object):
         assert abs(abs(result - test_dict["expect"]) - 0) < 1e-3
 
     def test_get_middle_zero(self):
-        """Checking that get_middle() can return 0"""
+        """Checking that get_middle() can return 0."""
         arc = Arc2(begin=0.000000001, center=0.000000002, angle=pi)
         result = arc.get_middle()
         assert result == 0
 
     @pytest.mark.parametrize("test_dict", comp_rotate_test)
     def test_rotate(self, test_dict):
-        """Check that you can rotate the arc2"""
+        """Check that you can rotate the arc2."""
         arc = Arc2(
             begin=test_dict["begin"],
             center=test_dict["center"],
@@ -491,7 +491,7 @@ class Test_Arc2_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_translate_test)
     def test_translate(self, test_dict):
-        """Check that you can translate the arc2"""
+        """Check that you can translate the arc2."""
         arc = Arc2(
             begin=test_dict["begin"],
             center=test_dict["center"],
@@ -506,7 +506,7 @@ class Test_Arc2_meth(object):
 
     @pytest.mark.parametrize("test_dict", get_angle_test)
     def test_get_angle(self, test_dict):
-        """Check that the arc2 computed angle is correct"""
+        """Check that the arc2 computed angle is correct."""
         arc = Arc2(
             begin=test_dict["begin"],
             center=test_dict["center"],
@@ -517,7 +517,7 @@ class Test_Arc2_meth(object):
 
     @pytest.mark.parametrize("test_dict", split_half_test)
     def test_split_half(self, test_dict):
-        """Check that the arc2 split is correct"""
+        """Check that the arc2 split is correct."""
         arc = Arc2(
             begin=test_dict["begin"],
             center=test_dict["center"],
@@ -529,7 +529,7 @@ class Test_Arc2_meth(object):
         assert round(abs(arc.angle - test_dict["N_angle"]), 7) == 0
 
     def test_arc_rotate_error(self):
-        """Check that the arc3 rotate raise an error"""
+        """Check that the arc3 rotate raise an error."""
         arc = Arc2(
             begin=1 - 5j,
             center=3 + 2j,
@@ -539,7 +539,7 @@ class Test_Arc2_meth(object):
             arc.rotate("error")
 
     def test_translate_error(self):
-        """Check that you can't translate an arc2 when an error occurs"""
+        """Check that you can't translate an arc2 when an error occurs."""
         arc = Arc2(
             begin=1 - 5j,
             center=3 + 2j,

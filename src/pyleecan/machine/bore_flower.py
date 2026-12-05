@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 
 
 class BoreFlower(Bore):
-    """Class for Bore flower shape
+    """Class for Bore flower shape.
 
     Attributes
     ----------
@@ -50,7 +50,7 @@ class BoreFlower(Bore):
     """Radius of the flower arc [m]"""
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the Bore
+        """Compute the periodicity factor of the Bore.
 
         Parameters
         ----------
@@ -68,7 +68,7 @@ class BoreFlower(Bore):
         return self.N, False
 
     def get_bore_line(self, prop_dict: dict | None = None, *, lam: Lamination) -> list:
-        """Return the bore line description
+        """Return the bore line description.
 
         Parameters
         ----------
@@ -114,7 +114,7 @@ class BoreFlower(Bore):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

@@ -231,11 +231,11 @@ HoleM61_test.append(
 
 
 class Test_HoleM61_meth(object):
-    """pytest for HoleM61 methods"""
+    """Pytest for HoleM61 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM61_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
 
         point_dict = test_obj.hole[0]._comp_point_coordinate(lam=test_obj)
@@ -343,7 +343,7 @@ class Test_HoleM61_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM61_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = Hole.comp_surface(test_obj.hole[0], lam=test_obj)
 
@@ -354,7 +354,7 @@ class Test_HoleM61_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM61_test)
     def test_comp_surface_mag(self, test_dict):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface_magnets(lam=test_obj)
 
@@ -368,7 +368,7 @@ class Test_HoleM61_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM61_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the radius is correct"""
+        """Check that the computation of the radius is correct."""
         test_obj = test_dict["test_obj"]
         Rmin, Rmax = test_obj.hole[0].comp_radius(lam=test_obj)
 
@@ -390,7 +390,7 @@ class Test_HoleM61_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
     def test_comp_surface_magnet_id(self):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = LamHole(
             Rint=45e-3 / 2, Rext=81.5e-3, is_stator=False, is_internal=True, L1=0.9
         )
@@ -418,7 +418,7 @@ class Test_HoleM61_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM61_test)
     def test_has_magnet(self, test_dict):
-        """Check that the return of has_magnet if correct"""
+        """Check that the return of has_magnet if correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].has_magnet()
         a = result

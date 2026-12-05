@@ -15,7 +15,7 @@ from pyleecan.scidatatool.utils.conversions import convert
 
 
 class DataPattern(Data):
-    """Class for axes defined as vectors
+    """Class for axes defined as vectors.
 
     Attributes
     ----------
@@ -56,6 +56,7 @@ class DataPattern(Data):
 
     def get_length(self, is_pattern: bool = False, is_smallestperiod: bool = False):
         """Returns the length of the axis taking symmetries into account.
+
         Parameters
         ----------
         self: DataPattern
@@ -92,6 +93,7 @@ class DataPattern(Data):
         is_full: bool = False,
     ):
         """Returns the vector 'axis' taking symmetries into account.
+
         Parameters
         ----------
         self: DataPattern
@@ -167,6 +169,7 @@ class DataPattern(Data):
 
     def has_period(self):
         """Indicates if an axis has symmetries.
+
         Parameters
         ----------
         self: DataPattern

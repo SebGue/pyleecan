@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
 
 class XOutput(Output):
-    """XOutput object: gather all the outputs of all the modules for multiple simulations
+    """XOutput object: gather all the outputs of all the modules for multiple simulations.
 
     Attributes
     ----------
@@ -37,7 +37,7 @@ class XOutput(Output):
     output_list : [Output], default []
         List containing Output (or Xoutput) for each simulation
     xoutput_dict : {DataKeeper}, default {}
-        dictionary containing DataKeeper
+        Dictionary containing DataKeeper
     nb_simu : int, default 0, minimum 0
         Number of simulations excluding reference simulation
     xoutput_ref : Output or None, default None
@@ -64,7 +64,7 @@ class XOutput(Output):
     output_list: list[Output | None] = Field(default_factory=list)
     """List containing Output (or Xoutput) for each simulation"""
     xoutput_dict: dict[str, DataKeeper] = Field(default_factory=dict)
-    """dictionary containing DataKeeper"""
+    """Dictionary containing DataKeeper"""
     nb_simu: int = Field(default=0, ge=0)
     """Number of simulations excluding reference simulation"""
     xoutput_ref: Output | None = None
@@ -77,25 +77,25 @@ class XOutput(Output):
         return self.xoutput_dict.__delitem__(key)
 
     def __getitem__(self, idx):
-        """Method to behave like a list or a dict and iterate in the object"""
+        """Method to behave like a list or a dict and iterate in the object."""
         if isinstance(idx, int) or isinstance(idx, slice):
             return self.output_list.__getitem__(idx)
         else:
             return self.xoutput_dict.__getitem__(idx)
 
     def __iter__(self):
-        """Method to behave like a list and iterate in the object"""
+        """Method to behave like a list and iterate in the object."""
         return iter(self.output_list)
 
     def __len__(self) -> int:
-        """Method to behave like a list and iterate in the object"""
+        """Method to behave like a list and iterate in the object."""
         if self.nb_simu != None:
             return self.nb_simu
         else:
             return len(self.output_list)
 
     def __reversed__(self):
-        """Built-in to implement reverse iteration"""
+        """Built-in to implement reverse iteration."""
         return reversed(self.output_list)
 
     def __setitem__(self, key, value):
@@ -128,7 +128,7 @@ class XOutput(Output):
         return (values, label)
 
     def append(self, elem):
-        """Method to behave like a list and access quickly to output_list"""
+        """Method to behave like a list and access quickly to output_list."""
         return self.output_list.append(elem)
 
     def count(self, x):
@@ -139,7 +139,7 @@ class XOutput(Output):
         return self.output_list.count(x)
 
     def get_output(self, index: int) -> Output:
-        """Output of a simulation of the list (kept with is_keep_all_output)
+        """Output of a simulation of the list (kept with is_keep_all_output).
 
         Parameters
         ----------
@@ -160,7 +160,7 @@ class XOutput(Output):
 
     def get_param_simu(self, idx):
         """
-        Return the list of parameter values for a specific simulation
+        Return the list of parameter values for a specific simulation.
         """
         # Create a list to store values
         param_value = []
@@ -170,7 +170,8 @@ class XOutput(Output):
         return param_value
 
     def get_paramexplorer(self, symbol: str):
-        """Get the ParamExplorer with symbol
+        """Get the ParamExplorer with symbol.
+
         Parameters
         ----------
         symbol: str
@@ -188,7 +189,7 @@ class XOutput(Output):
         raise XOutputError("Unknown symbol {}".format(symbol))
 
     def get_pareto_index(self) -> list:
-        """Return index of individuals in the pareto
+        """Return index of individuals in the pareto.
 
         Parameters
         ----------
@@ -231,7 +232,7 @@ class XOutput(Output):
 
     def get_simu(self, index: int) -> Simulation:
         """
-        Generate a simulation according to index
+        Generate a simulation according to index.
 
         Parameters
         ----------
@@ -264,7 +265,7 @@ class XOutput(Output):
 
     def get_symbol_list(self):
         """
-        Return the list of the symobl of the DataKeeper and ParamExplorer
+        Return the list of the symobl of the DataKeeper and ParamExplorer.
         """
         symbol_list = list(self.keys())  # DataKeeper or OptiObjective
         symbol_list.extend([pe.symbol for pe in self.paramexplorer_list])
@@ -272,7 +273,7 @@ class XOutput(Output):
         return symbol_list
 
     def get_xoutput_ref(self) -> Output | None:
-        """Return the reference XOutput (or Output) either from xoutput_ref or output_list
+        """Return the reference XOutput (or Output) either from xoutput_ref or output_list.
 
         Parameters
         ----------
@@ -298,19 +299,19 @@ class XOutput(Output):
         return self.output_list.insert(i, x)
 
     def items(self):
-        """Returns self.xoutput_dict.items to behave like a dict"""
+        """Returns self.xoutput_dict.items to behave like a dict."""
 
         return self.xoutput_dict.items()
 
     def keys(self):
-        """Return xoutput_dict keys to behave like a dict"""
+        """Return xoutput_dict keys to behave like a dict."""
         if self.xoutput_dict is None:
             return []
         else:
             return self.xoutput_dict.keys()
 
     def plot_generation(self, x_symbol, y_symbol, ax: Axes | None = None):
-        """Plot every fitness values according to the two fitness
+        """Plot every fitness values according to the two fitness.
 
         Parameters
         ----------
@@ -406,7 +407,7 @@ class XOutput(Output):
         win_title: str | None = None,
     ) -> tuple[Figure, Axes]:
         """2D Plot from a DataKeeper / OptiObjective / ParamExplorer as a function of another
-        DataKeeper / OptiObjective / ParamExplorer
+        DataKeeper / OptiObjective / ParamExplorer.
 
         Parameters
         ----------
@@ -513,7 +514,7 @@ class XOutput(Output):
         *,
         solver: OptiSolver,
     ):
-        """Plot the pareto front for 2 objective functions (computed by the solver)
+        """Plot the pareto front for 2 objective functions (computed by the solver).
 
         Parameters
         ----------
@@ -568,7 +569,7 @@ class XOutput(Output):
     def print_memory(
         self, tab_level: int = 0, detail_level: int = 1, is_print: bool = True
     ) -> str | None:
-        """Print an estimation of the memory usage for each property of the object
+        """Print an estimation of the memory usage for each property of the object.
 
         Parameters
         ----------

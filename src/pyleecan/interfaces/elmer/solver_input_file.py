@@ -12,7 +12,7 @@ from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class SolverInputFile(Elmer):
-    """Class to setup the Elmer Solver Input File
+    """Class to setup the Elmer Solver Input File.
 
     Attributes
     ----------
@@ -28,7 +28,7 @@ class SolverInputFile(Elmer):
 
     @staticmethod
     def _write_header(f) -> None:
-        """Write the header of the file"""
+        """Write the header of the file."""
         f.write(SolverInputFile.COMMENT + f"-" * 80 + SolverInputFile.NEWLINE)
         f.write(
             SolverInputFile.COMMENT

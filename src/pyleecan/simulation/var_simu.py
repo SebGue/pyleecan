@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
 
 class VarSimu(PyleecanModel):
-    """Abstract class for the multi-simulation
+    """Abstract class for the multi-simulation.
 
     Attributes
     ----------
@@ -55,7 +55,7 @@ class VarSimu(PyleecanModel):
     pre_keeper_postproc_list : [Post] or None, default None
         If not None, replace the reference simulation postproc_list in each generated simulation (run before datakeeper)
     post_keeper_postproc_list : [Post] or None, default None
-        List of post-processing to run on output after each simulation (except reference one) after the datakeeper.
+        List of post-processing to run on output after each simulation (except reference one) after the datakeeper
     is_reuse_LUT : bool, default True
         True to reuse the look up table
     """
@@ -81,7 +81,7 @@ class VarSimu(PyleecanModel):
     pre_keeper_postproc_list: list[Post] | None = None
     """If not None, replace the reference simulation postproc_list in each generated simulation (run before datakeeper)"""
     post_keeper_postproc_list: list[Post] | None = None
-    """List of post-processing to run on output after each simulation (except reference one) after the datakeeper."""
+    """List of post-processing to run on output after each simulation (except reference one) after the datakeeper"""
     is_reuse_LUT: bool = True
     """True to reuse the look up table"""
 
@@ -93,7 +93,7 @@ class VarSimu(PyleecanModel):
         """Name of the multi-simulation in the messages and outputs"""
 
     def check_param(self, *, simu: Simulation) -> None:
-        """Check VarParamSweep parameters validity
+        """Check VarParamSweep parameters validity.
 
         Parameters
         ----------
@@ -115,7 +115,7 @@ class VarSimu(PyleecanModel):
             raise VarSimuError("VarSimu object must be inside a Simulation object")
 
     def gen_datakeeper_list(self, ref_simu) -> None:
-        """Generate default DataKeepers according the reference simulation type"""
+        """Generate default DataKeepers according the reference simulation type."""
         # Local import: avoids circular imports
         from pyleecan.simulation.input_current import InputCurrent
 
@@ -159,7 +159,7 @@ class VarSimu(PyleecanModel):
         self.datakeeper_list.extend(datakeeper_list)
 
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
-        """Generate all the simulation for the multi-simulation
+        """Generate all the simulation for the multi-simulation.
 
         Parameters
         ----------
@@ -180,7 +180,8 @@ class VarSimu(PyleecanModel):
     def get_elec_datakeeper(
         self, symbol_list: list, is_multi: bool = False, *, simu: Simulation
     ) -> list:
-        """Generate DataKeepers to store by default results from electric module
+        """Generate DataKeepers to store by default results from electric module.
+
         Parameters
         ----------
         self: VarSimu
@@ -211,7 +212,8 @@ class VarSimu(PyleecanModel):
 
     @staticmethod
     def get_elec_datakeeper_dict() -> dict:
-        """Generate DataKeepers to store by default results from input/electric module
+        """Generate DataKeepers to store by default results from input/electric module.
+
         Returns
         -------
         dk_dict: dict
@@ -307,7 +309,7 @@ class VarSimu(PyleecanModel):
 
     def get_force_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
         """
-        Generate DataKeepers to store by default results from force module
+        Generate DataKeepers to store by default results from force module.
 
         Parameters
         ----------
@@ -328,7 +330,7 @@ class VarSimu(PyleecanModel):
         return dk_list
 
     def get_loss_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
-        """Generate DataKeepers to store by default results from loss module
+        """Generate DataKeepers to store by default results from loss module.
 
         Parameters
         ----------
@@ -409,7 +411,7 @@ class VarSimu(PyleecanModel):
 
     def get_mag_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
         """
-        Generate DataKeepers to store by default results from magnetic module
+        Generate DataKeepers to store by default results from magnetic module.
 
         Parameters
         ----------
@@ -515,7 +517,7 @@ class VarSimu(PyleecanModel):
         return dk_list
 
     def get_ref_simu_index(self, ref_simu: Simulation, simu_dict: dict) -> int | None:
-        """Get the index of the reference simulation (None if must be computed)
+        """Get the index of the reference simulation (None if must be computed).
 
         Parameters
         ----------
@@ -550,7 +552,7 @@ class VarSimu(PyleecanModel):
         index: int | None,
         simu_type: str | None,
     ) -> None:
-        """Log the content of the datakeeper for the step index (if index=None, use reference)"""
+        """Log the content of the datakeeper for the step index (if index=None, use reference)."""
         if simulation.layer == 2:
             msg = "    "
         else:
@@ -610,7 +612,7 @@ class VarSimu(PyleecanModel):
         index: int, nb_simu: int, paramexplorer_list: list, logger: Logger, layer
     ) -> None:
         """Add in the log some information about the simulation about to run
-        Ex: "Running simulation 3/4 with Id=-135.41881, Iq=113.62987"
+        Ex: "Running simulation 3/4 with Id=-135.41881, Iq=113.62987".
 
         Parameters
         ----------
@@ -667,7 +669,7 @@ class VarSimu(PyleecanModel):
     @staticmethod
     def print_progress_bar(Nsimu: int, index: int, layer) -> None:
         """Print the progress bar
-        Ex: "[=========================                         ]  50%"
+        Ex: "[=========================                         ]  50%".
 
         Parameters
         ----------
@@ -693,7 +695,7 @@ class VarSimu(PyleecanModel):
 
     def run(self, *, simu: Simulation, xoutput: XOutput) -> None:
         """Run the multi-simulation
-        The VarSimu object must be in a Simulation object (and not a VarSimu one)
+        The VarSimu object must be in a Simulation object (and not a VarSimu one).
 
         Parameters
         ----------
@@ -848,7 +850,7 @@ class VarSimu(PyleecanModel):
         post_keeper_postproc_list: list | None = None,
         simu_type: str | None = None,
     ) -> Output | None:
-        """Execute a simulation step of a multi-simulation and run datakeepers
+        """Execute a simulation step of a multi-simulation and run datakeepers.
 
         Parameters
         ----------
@@ -942,7 +944,7 @@ class VarSimu(PyleecanModel):
         is_log: bool = True,
         simu_type: str = "VarSimu",
     ) -> None:
-        """Resuse some data from the reference simulation to skip computation
+        """Resuse some data from the reference simulation to skip computation.
 
         Parameters
         ----------

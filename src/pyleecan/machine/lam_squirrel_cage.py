@@ -37,14 +37,14 @@ if TYPE_CHECKING:
 
 
 class LamSquirrelCage(LamSlotWind):
-    """squirrel cages lamination
+    """Squirrel cages lamination.
 
     Attributes
     ----------
     Hscr : float, default 0.03, minimum 0
-        short circuit ring section radial height [m]
+        Short circuit ring section radial height [m]
     Lscr : float, default 0.015, minimum 0
-        short circuit ring section axial length [m]
+        Short circuit ring section axial length [m]
     ring_mat : Material, default Material()
         Material of the Rotor short circuit ring
     """
@@ -57,9 +57,9 @@ class LamSquirrelCage(LamSlotWind):
     """Color of the bars in the plots"""
 
     Hscr: float = Field(default=0.03, ge=0)
-    """short circuit ring section radial height [m]"""
+    """Short circuit ring section radial height [m]"""
     Lscr: float = Field(default=0.015, ge=0)
-    """short circuit ring section axial length [m]"""
+    """Short circuit ring section axial length [m]"""
     ring_mat: Material = Field(default_factory=lambda: Material())
     """Material of the Rotor short circuit ring"""
 
@@ -71,7 +71,7 @@ class LamSquirrelCage(LamSlotWind):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build geometry of the LamSquirrelCage
+        """Build geometry of the LamSquirrelCage.
 
         Parameters
         ----------
@@ -111,7 +111,7 @@ class LamSquirrelCage(LamSlotWind):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
+        """Check that the Lamination object is correct.
 
         Parameters
         ----------
@@ -142,7 +142,7 @@ class LamSquirrelCage(LamSlotWind):
 
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
-        By convention a "Tooth" is centered on the X axis
+        By convention a "Tooth" is centered on the X axis.
 
         Parameters
         ----------
@@ -162,7 +162,7 @@ class LamSquirrelCage(LamSlotWind):
         return 0
 
     def comp_length_ring(self) -> float:
-        """Computation of the squirrel cage end-ring average perimeter (circumferential length)
+        """Computation of the squirrel cage end-ring average perimeter (circumferential length).
 
         Parameters
         ----------
@@ -182,7 +182,7 @@ class LamSquirrelCage(LamSlotWind):
         return 2 * np.pi * Rmw
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses
+        """Compute the Lamination masses.
 
         Parameters
         ----------
@@ -220,7 +220,7 @@ class LamSquirrelCage(LamSlotWind):
         return M_dict
 
     def comp_number_phase_eq(self) -> float:
-        """Compute the equivalent number of phase
+        """Compute the equivalent number of phase.
 
         Parameters
         ----------
@@ -236,7 +236,7 @@ class LamSquirrelCage(LamSlotWind):
         return self.slot.Zs / float(self.winding.p)
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
+        """Compute the periodicity factor of the lamination.
 
         Parameters
         ----------
@@ -259,7 +259,7 @@ class LamSquirrelCage(LamSlotWind):
         return per_a, is_antiper_a
 
     def comp_resistance_wind(self, T: float = 20) -> float:
-        """Computation of the equivalent rotor resistance per phase of a cage winding with 'qs' number of phases
+        """Computation of the equivalent rotor resistance per phase of a cage winding with 'qs' number of phases.
 
         Parameters
         ----------
@@ -299,7 +299,7 @@ class LamSquirrelCage(LamSlotWind):
         return Rtot
 
     def comp_surface_ring(self) -> float:
-        """Computation of the ring cross-section surface area
+        """Computation of the ring cross-section surface area.
 
         Parameters
         ----------
@@ -318,7 +318,7 @@ class LamSquirrelCage(LamSlotWind):
         return Lscr * Hscr
 
     def get_name_phase(self) -> list:
-        """Return the name of the winding phases
+        """Return the name of the winding phases.
 
         Parameters
         ----------
@@ -355,7 +355,7 @@ class LamSquirrelCage(LamSlotWind):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the Lamination in a matplotlib fig
+        """Plot the Lamination in a matplotlib fig.
 
         Parameters
         ----------
@@ -469,7 +469,7 @@ class LamSquirrelCage(LamSlotWind):
         fig: Figure | None = None,
         ax: Axes | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the short circuit ring
+        """Plot the schematics of the short circuit ring.
 
         Parameters
         ----------
@@ -647,7 +647,7 @@ class LamSquirrelCage(LamSlotWind):
         save_path: str | None = None,
     ) -> tuple[Figure, Axes]:
         """Plot the side view of the Lamination in a matplotlib fig
-        (Z axis left to right)
+        (Z axis left to right).
 
         Parameters
         ----------

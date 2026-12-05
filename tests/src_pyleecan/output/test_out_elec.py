@@ -10,7 +10,7 @@ from pyleecan.simulation.op_dq import OPdq
 
 
 def test_PWM_theoretical_frequencies():
-    """Fundamental, and the sidebands of the multiples of the switching frequency"""
+    """Fundamental, and the sidebands of the multiples of the switching frequency."""
     elec = OutElec(OP=OPdq(felec=50), PWM=ImportGenPWM(fswi=5000))
     freqs, orders = elec.comp_PWM_theoretical_frequencies(freq_max=12000)
     assert freqs[0] == 50

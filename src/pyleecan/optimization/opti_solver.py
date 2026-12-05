@@ -10,7 +10,7 @@ from pyleecan.output.xoutput import XOutput
 
 
 class OptiSolver(PyleecanModel):
-    """Optimization solver class
+    """Optimization solver class.
 
     Attributes
     ----------

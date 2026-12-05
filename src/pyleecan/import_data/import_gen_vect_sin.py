@@ -9,7 +9,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenVectSin(ImportMatrix):
-    """To generate a Sinus vector
+    """To generate a Sinus vector.
 
     Attributes
     ----------
@@ -37,7 +37,7 @@ class ImportGenVectSin(ImportMatrix):
     """End time of the sinus generation [s]"""
 
     def get_data(self) -> np.ndarray:
-        """Generate the sinus vector
+        """Generate the sinus vector.
 
         Parameters
         ----------

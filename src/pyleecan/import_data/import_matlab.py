@@ -12,7 +12,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportMatlab(ImportMatrix):
-    """Import the data from a mat file
+    """Import the data from a mat file.
 
     Attributes
     ----------
@@ -28,7 +28,7 @@ class ImportMatlab(ImportMatrix):
     """Name of the variable to load"""
 
     def get_data(self):
-        """Return the value from the .mat file
+        """Return the value from the .mat file.
 
         Parameters
         ----------

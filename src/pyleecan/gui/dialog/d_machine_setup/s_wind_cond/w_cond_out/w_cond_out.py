@@ -9,10 +9,10 @@ from pyleecan.gui import gui_option
 
 
 class WCondOut(QGroupBox):
-    """Setup of QGroupBox for output for Winding Conductor"""
+    """Setup of QGroupBox for output for Winding Conductor."""
 
     def __init__(self, parent=None):
-        """Initialize the widget"""
+        """Initialize the widget."""
 
         QGroupBox.__init__(self, parent)
         # Set main widget
@@ -69,7 +69,7 @@ class WCondOut(QGroupBox):
         self.out_RwindLL.setToolTip("Line-to-line winding resistance at 20°C")
 
     def comp_output(self):
-        """Update the Output with the computed values
+        """Update the Output with the computed values.
 
         Parameters
         ----------

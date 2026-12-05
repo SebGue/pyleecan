@@ -84,11 +84,11 @@ slotW30_test.append(
 
 
 class Test_SlotW30_meth(object):
-    """pytest for SlotW30 methods"""
+    """Pytest for SlotW30 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
@@ -150,7 +150,7 @@ class Test_SlotW30_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
     def test_build_geometry_active(self, test_dict):
-        """Check that the active geometry is correctly split"""
+        """Check that the active geometry is correctly split."""
         test_obj = test_dict["test_obj"]
         surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
@@ -186,7 +186,7 @@ class Test_SlotW30_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -197,7 +197,7 @@ class Test_SlotW30_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -208,7 +208,7 @@ class Test_SlotW30_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
     def test_comp_surface_opening(self, test_dict):
-        """Check that the computation of the opening surface is correct"""
+        """Check that the computation of the opening surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
@@ -224,7 +224,7 @@ class Test_SlotW30_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -239,7 +239,7 @@ class Test_SlotW30_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
 
@@ -252,7 +252,7 @@ class Test_SlotW30_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW30_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
@@ -262,7 +262,7 @@ class Test_SlotW30_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
     def test_get_surface_X(self):
-        """Check that the get_surface_active works when stator = false"""
+        """Check that the get_surface_active works when stator = false."""
         lam = LamSlot(is_internal=False, Rint=0.3164, Rext=0.1325, is_stator=False)
         lam.slot = SlotW30(H0=0.3084, H1=20e-3, R1=0.30648, R2=4e-3, W0=5e-3, W3=10e-3)
         result = lam.slot.get_surface_active(lam=lam)
@@ -275,7 +275,7 @@ class Test_SlotW30_meth(object):
         assert len(result[0].get_lines()) == 4
 
     def test_check(self):
-        """Check that the check function is raising error"""
+        """Check that the check function is raising error."""
         # R1 too hight
         lam = LamSlot(is_internal=False, Rint=0.1325)
         lam.slot = SlotW30(H0=5e-3, H1=20e-3, R1=10e-3, R2=5e-3, W0=5e-3, W3=10e-3)

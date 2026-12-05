@@ -34,7 +34,7 @@ BORE_NAME = [wid.bore_name for wid in WIDGET_LIST]
 
 
 class DBore(Ui_DBore, QDialog):
-    """Step to set the bore with winding"""
+    """Step to set the bore with winding."""
 
     if TYPE_CHECKING:
         # Page of the bore (of WIDGET_LIST), for the type checkers
@@ -46,7 +46,7 @@ class DBore(Ui_DBore, QDialog):
     """Signal: the machine changed (to save)"""
 
     def __init__(self, lam):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
@@ -104,7 +104,7 @@ class DBore(Ui_DBore, QDialog):
         self.b_ok.clicked.connect(self.valid_bore)
 
     def check(self):
-        """Check that the current lamination have all the needed field set
+        """Check that the current lamination have all the needed field set.
 
         Parameters
         ----------
@@ -119,11 +119,11 @@ class DBore(Ui_DBore, QDialog):
         return self.w_bore.problem()
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def s_change_bore(self, index):
-        """Signal to update the bore object and widget
+        """Signal to update the bore object and widget.
 
         Parameters
         ----------
@@ -137,7 +137,7 @@ class DBore(Ui_DBore, QDialog):
         self.s_update_bore()
 
     def s_plot(self):
-        """Try to plot the lamination
+        """Try to plot the lamination.
 
         Parameters
         ----------
@@ -166,7 +166,7 @@ class DBore(Ui_DBore, QDialog):
                 log_error(self, err_msg)
 
     def s_update_bore(self):
-        """Update the bore widget
+        """Update the bore widget.
 
         Parameters
         ----------
@@ -184,7 +184,7 @@ class DBore(Ui_DBore, QDialog):
         self.main_layout.insertWidget(1, self.w_bore)
 
     def set_alpha(self):
-        """Signal to update the value of alpha according to the line edit
+        """Signal to update the value of alpha according to the line edit.
 
         Parameters
         ----------
@@ -200,7 +200,7 @@ class DBore(Ui_DBore, QDialog):
         self.saveNeeded.emit()
 
     def set_bore_type(self, index):
-        """Initialize self.lam with the bore corresponding to index
+        """Initialize self.lam with the bore corresponding to index.
 
         Parameters
         ----------
@@ -228,7 +228,7 @@ class DBore(Ui_DBore, QDialog):
         self.saveNeeded.emit()
 
     def valid_bore(self):
-        """Validate the bore and update the lamination
+        """Validate the bore and update the lamination.
 
         Parameters
         ----------

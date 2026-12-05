@@ -16,7 +16,7 @@ parent(), rowCount(), columnCount(), and data(). ... in all read-only models ...
 
 
 class TreeEditModel(QAbstractItemModel):
-    """Qt model of the tree of an object"""
+    """Qt model of the tree of an object."""
 
     objChanged = Signal(object)
     """Signal: an object of the tree changed (the object)"""
@@ -145,7 +145,7 @@ class TreeEditModel(QAbstractItemModel):
         return QModelIndex()
 
     def is_not_tree_type(self, prop, prop_type):
-        """True for a value which is not shown in the tree"""
+        """True for a value which is not shown in the tree."""
         if prop_type in ["float", "bool", "int", "str"]:
             return True
         if isinstance(prop, (float, bool, int, str)):
@@ -153,13 +153,13 @@ class TreeEditModel(QAbstractItemModel):
         return False
 
     def isDictType(self, typ):
-        """True for a type dict of pyleecan objects"""
+        """True for a type dict of pyleecan objects."""
         return (
             typ and typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self._class_dict
         )
 
     def isListType(self, typ):
-        """True for a type list of pyleecan objects"""
+        """True for a type list of pyleecan objects."""
         return (
             typ and typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self._class_dict
         )
@@ -233,15 +233,15 @@ class TreeEditModel(QAbstractItemModel):
         return item.childCount() if item is not None else 0
 
     def setRoot(self):
-        """New root of the tree"""
+        """New root of the tree."""
         self.rootItem = ObjectItem(None, "root", parent=None)
 
     def setupModelData(self, obj, name=None, index=None, parent=None, viewItem=None):
         """
-        obj : an object (that should be modeled and shown)
+        Obj : an object (that should be modeled and shown)
         parent : a model item
         name : name of the property (or the parent that contains the object)
-        id : list index or dict key if parent object is a list or a dict
+        id : list index or dict key if parent object is a list or a dict.
         """
         if viewItem is None:
             if parent is None:
@@ -311,7 +311,7 @@ class TreeEditModel(QAbstractItemModel):
                 child = UnknownItem(prop, name=prop_name, index=index, parent=viewItem)
 
     def updateItem(self, index):
-        """Update the items of an object of the tree"""
+        """Update the items of an object of the tree."""
         print("TreeEditModel: Updating.")
         self.layoutAboutToBeChanged.emit()
         item = self.item(index)

@@ -8,7 +8,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Drive(PyleecanModel):
-    """Abstract Drive class
+    """Abstract Drive class.
 
     Attributes
     ----------

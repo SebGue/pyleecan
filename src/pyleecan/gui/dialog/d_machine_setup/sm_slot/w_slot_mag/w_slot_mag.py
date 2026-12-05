@@ -41,7 +41,7 @@ SLOT_NAME = [wid.slot_name for wid in WIDGET_LIST]
 
 
 class WSlotMag(Ui_WSlotMag, QWidget):
-    """Widget to Setup a slot"""
+    """Widget to Setup a slot."""
 
     if TYPE_CHECKING:
         # Page of the slot (of WIDGET_LIST), for the type checkers
@@ -56,7 +56,7 @@ class WSlotMag(Ui_WSlotMag, QWidget):
     """Signal to SMSlot: the slot type changed"""
 
     def __init__(self, lam, material_dict, machine=None):
-        """Initialize the GUI according to lamination
+        """Initialize the GUI according to lamination.
 
         Parameters
         ----------
@@ -112,25 +112,25 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         self.c_slot_type.currentIndexChanged.connect(self.s_change_slot)
 
     def apply_draft(self):
-        """Put the slot being edited in the lamination, even if it is not finished"""
+        """Put the slot being edited in the lamination, even if it is not finished."""
         self.w_slot.apply_draft()
 
     def connect_slot(self):
-        """Connect the signals of the page"""
+        """Connect the signals of the page."""
         self.w_slot.saveNeeded.connect(self.emit_save)
         # Notify SMSlot that the slot changed
         self.w_slot.draftApplied.connect(self.typeSlotShanged)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def problem(self):
-        """Message of what is wrong in the slot being edited (None if it is valid)"""
+        """Message of what is wrong in the slot being edited (None if it is valid)."""
         return self.w_slot.problem()
 
     def s_change_slot(self, index):
-        """Signal to update the slot object and widget
+        """Signal to update the slot object and widget.
 
         Parameters
         ----------
@@ -144,7 +144,7 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         self.s_update_slot()
 
     def s_update_slot(self):
-        """Update the slot widget
+        """Update the slot widget.
 
         Parameters
         ----------
@@ -166,7 +166,7 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         self.main_layout.insertWidget(2, self.w_slot)
 
     def set_slot_type(self, c_index):
-        """Initialize self.lam with the slot corresponding to index
+        """Initialize self.lam with the slot corresponding to index.
 
         Parameters
         ----------

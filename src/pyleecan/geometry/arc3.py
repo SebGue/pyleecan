@@ -17,27 +17,27 @@ from pyleecan.geometry.arc2 import Arc2
 
 
 class Arc3(Arc):
-    """Half circle define by two points
+    """Half circle define by two points.
 
     Attributes
     ----------
     begin : complex, default 0j
-        begin point of the arc
+        Begin point of the arc
     end : complex, default 0j
-        end of the arc
+        End of the arc
     is_trigo_direction : bool, default True
         Rotation direction of the arc
     """
 
     begin: Complex = 0j
-    """begin point of the arc"""
+    """Begin point of the arc"""
     end: Complex = 0j
-    """end of the arc"""
+    """End of the arc"""
     is_trigo_direction: bool = True
     """Rotation direction of the arc"""
 
     def check(self) -> None:
-        """assert that the arc is correct (begin != end)
+        """Assert that the arc is correct (begin != end).
 
         Parameters
         ----------
@@ -62,7 +62,7 @@ class Arc3(Arc):
             )
 
     def comp_length(self) -> float:
-        """Compute the length of the arc
+        """Compute the length of the arc.
 
         Parameters
         ----------
@@ -83,7 +83,7 @@ class Arc3(Arc):
         return float(np.pi * R)
 
     def comp_radius(self) -> float:
-        """Compute the radius of the arc
+        """Compute the radius of the arc.
 
         Parameters
         ----------
@@ -106,7 +106,7 @@ class Arc3(Arc):
 
     def discretize(self, nb_point: int = Arc.ARC_NPOINT_D) -> list:
         """Return the discretize version of the Arc.
-        Begin and end are always return
+        Begin and end are always return.
 
         Parameters
         ----------
@@ -151,7 +151,7 @@ class Arc3(Arc):
         return list_point
 
     def get_angle(self, is_deg: bool = False) -> float:
-        """Return the angle of the arc
+        """Return the angle of the arc.
 
         Parameters
         ----------
@@ -177,7 +177,7 @@ class Arc3(Arc):
             return sign * np.pi
 
     def get_begin(self) -> complex:
-        """Return the begin point of the arc
+        """Return the begin point of the arc.
 
         Parameters
         ----------
@@ -193,7 +193,7 @@ class Arc3(Arc):
         return self.begin
 
     def get_center(self) -> complex:
-        """Return the center of the arc
+        """Return the center of the arc.
 
         Parameters
         ----------
@@ -221,7 +221,7 @@ class Arc3(Arc):
         return Zc
 
     def get_end(self) -> complex:
-        """Return the end point of the arc
+        """Return the end point of the arc.
 
         Parameters
         ----------
@@ -237,7 +237,7 @@ class Arc3(Arc):
         return self.end
 
     def get_middle(self) -> complex:
-        """Return the point at the middle of the arc
+        """Return the point at the middle of the arc.
 
         Parameters
         ----------
@@ -271,7 +271,7 @@ class Arc3(Arc):
         return Zmid
 
     def reverse(self) -> None:
-        """Reverse the begin and end point of the Line
+        """Reverse the begin and end point of the Line.
 
         Parameters
         ----------
@@ -285,7 +285,7 @@ class Arc3(Arc):
         self.is_trigo_direction = not self.is_trigo_direction
 
     def rotate(self, angle: float) -> None:
-        """Rotation of the Arc3 of angle
+        """Rotation of the Arc3 of angle.
 
         Parameters
         ----------
@@ -311,7 +311,7 @@ class Arc3(Arc):
         self.end = self.end * np.exp(1j * angle)
 
     def scale(self, scale_factor: float) -> None:
-        """Scale the coordinates of the begin/end
+        """Scale the coordinates of the begin/end.
 
         Parameters
         ----------
@@ -329,7 +329,7 @@ class Arc3(Arc):
         self.end = self.end * scale_factor
 
     def split_half(self, is_begin: bool = True) -> None:
-        """Cut the line in half (modify the object Arc3 => Arc2)
+        """Cut the line in half (modify the object Arc3 => Arc2).
 
         Parameters
         ----------
@@ -359,7 +359,7 @@ class Arc3(Arc):
         self.__dict__.update(arc.__dict__)
 
     def split_point(self, Z1: complex, is_begin: bool = True) -> None:
-        """Cut the Arc according to a point on the arc
+        """Cut the Arc according to a point on the arc.
 
         Parameters
         ----------
@@ -400,7 +400,7 @@ class Arc3(Arc):
         self.__dict__.update(arc.__dict__)
 
     def translate(self, Zt: complex) -> None:
-        """Translate the Arc3 object with
+        """Translate the Arc3 object with.
 
         Parameters
         ----------

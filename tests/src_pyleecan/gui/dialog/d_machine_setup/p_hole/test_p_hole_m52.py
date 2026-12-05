@@ -14,11 +14,11 @@ from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 
 
 class TestPHoleM52(object):
-    """Test that the widget PHoleM52 behave like it should"""
+    """Test that the widget PHoleM52 behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPHoleM52")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -27,11 +27,11 @@ class TestPHoleM52(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         test_obj = LamHole(Rint=0.1, Rext=0.2)
         test_obj.hole = list()
         test_obj.hole.append(HoleM52(H0=0.10, H1=0.11, H2=0.12, W0=0.13, W3=0.17))
@@ -49,7 +49,7 @@ class TestPHoleM52(object):
         self.material_dict = material_dict
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_H0.value() == 0.10
         assert self.widget.lf_H1.value() == 0.11
@@ -70,7 +70,7 @@ class TestPHoleM52(object):
         assert not self.widget.w_mat_1.isHidden()
 
     def test_set_W0(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         # Clear the field before writing the new value
         self.widget.lf_W0.clear()
         QTest.keyClicks(self.widget.lf_W0, "0.31")
@@ -81,7 +81,7 @@ class TestPHoleM52(object):
         assert self.test_obj.hole[0].W0 == 0.31
 
     def test_set_W3(self):
-        """Check that the Widget allow to update W3"""
+        """Check that the Widget allow to update W3."""
         # Clear the field before writing the new value
         self.widget.lf_W3.clear()
         QTest.keyClicks(self.widget.lf_W3, "0.323")
@@ -92,7 +92,7 @@ class TestPHoleM52(object):
         assert self.test_obj.hole[0].W3 == 0.323
 
     def test_set_H0(self):
-        """Check that the Widget allow to update H0"""
+        """Check that the Widget allow to update H0."""
         # Clear the field before writing the new value
         self.widget.lf_H0.clear()
         QTest.keyClicks(self.widget.lf_H0, "0.34")
@@ -103,7 +103,7 @@ class TestPHoleM52(object):
         assert self.test_obj.hole[0].H0 == 0.34
 
     def test_set_H1(self):
-        """Check that the Widget allow to update H1"""
+        """Check that the Widget allow to update H1."""
         # Clear the field before writing the new value
         self.widget.lf_H1.clear()
         QTest.keyClicks(self.widget.lf_H1, "0.35")
@@ -114,7 +114,7 @@ class TestPHoleM52(object):
         assert self.test_obj.hole[0].H1 == 0.35
 
     def test_set_H2(self):
-        """Check that the Widget allow to update H2"""
+        """Check that the Widget allow to update H2."""
         # Clear the field before writing the new value
         self.widget.lf_H2.clear()
         QTest.keyClicks(self.widget.lf_H2, "0.36")
@@ -125,7 +125,7 @@ class TestPHoleM52(object):
         assert self.test_obj.hole[0].H2 == 0.36
 
     def test_set_material_0(self):
-        """Check that you can change the material of mat_void"""
+        """Check that you can change the material of mat_void."""
         self.widget.w_mat_0.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_0.c_mat_type.currentText() == "Magnet1"
@@ -133,7 +133,7 @@ class TestPHoleM52(object):
         assert self.test_obj.hole[0].mat_void.name == "Magnet1"
 
     def test_set_material_1(self):
-        """Check that you can change the material of magnet_0"""
+        """Check that you can change the material of magnet_0."""
         self.widget.w_mat_1.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_1.c_mat_type.currentText() == "Magnet1"
@@ -141,7 +141,7 @@ class TestPHoleM52(object):
         assert self.test_obj.hole[0].magnet_0.mat_type.name == "Magnet1"
 
     def test_comp_output(self):
-        """Check that you can compute the output only if the hole is correctly set"""
+        """Check that you can compute the output only if the hole is correctly set."""
         self.test_obj = LamHole(Rint=0.1, Rext=0.2)
         self.test_obj.hole = list()
         self.test_obj.hole.append(

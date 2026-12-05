@@ -86,7 +86,7 @@ Iq_MTPA = [
 
 @pytest.mark.femm
 def test_multi_multi(tmp_path):
-    """Run a multi-simulation of multi-simulation"""
+    """Run a multi-simulation of multi-simulation."""
 
     # Main loop parameters
     Nt_tot = 96  # Number of time step for each FEMM simulation (order 12 of the AGSF kept)

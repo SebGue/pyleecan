@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class Magnet(PyleecanModel):
-    """Magnet: material, magnetization and axial segments
+    """Magnet: material, magnetization and axial segments.
 
     Attributes
     ----------
@@ -38,7 +38,7 @@ class Magnet(PyleecanModel):
     """Number of segments"""
 
     def comp_length(self, *, lam: Lamination) -> float:
-        """Axial length of the magnet: Lmag, or the length of the lamination
+        """Axial length of the magnet: Lmag, or the length of the lamination.
 
         Parameters
         ----------

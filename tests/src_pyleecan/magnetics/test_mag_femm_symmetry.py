@@ -15,7 +15,7 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.definitions import dict_2D
 @pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx(tmp_path):
-    """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry"""
+    """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry."""
     IPMSM_xxx = load_machine("IPMSM_xxx")
     simu = Simu1(name="test_FEMM_compare_IPMSM_xxx", machine=IPMSM_xxx)
 
@@ -71,7 +71,7 @@ def test_FEMM_compare_IPMSM_xxx(tmp_path):
     )
 @pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx_lam_sym(tmp_path):
-    """Test compute the Flux in FEMM of machine IPMSM_xxx, with is_fast_draw at True (with lamination symetry) or False (without)"""
+    """Test compute the Flux in FEMM of machine IPMSM_xxx, with is_fast_draw at True (with lamination symetry) or False (without)."""
     IPMSM_xxx = load_machine("IPMSM_xxx")
     simu = Simu1(name="test_FEMM_compare_IPMSM_xxx_lam_sym", machine=IPMSM_xxx)
 

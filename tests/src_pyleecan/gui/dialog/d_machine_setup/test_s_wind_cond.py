@@ -60,7 +60,7 @@ class TestSWindCond(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSWindCond")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -69,7 +69,7 @@ class TestSWindCond(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
@@ -99,7 +99,7 @@ class TestSWindCond(object):
         assert type(self.test_obj.stator.winding.conductor) is CondType11
 
     def test_set_si_Nwpc1_rad(self):
-        """Check that the Widget allow to update si_Nwpc1_rad"""
+        """Check that the Widget allow to update si_Nwpc1_rad."""
         # Clear the field before writing the new value
         self.widget.w_cond.si_Nwpc1_rad.clear()
         value = int(uniform(5, 100))
@@ -111,7 +111,7 @@ class TestSWindCond(object):
         assert self.widget.w_cond.w_mat_0.title() == "Strand material"
 
     def test_set_si_Nwpc1_tan(self):
-        """Check that the Widget allow to update si_Nwpc1_tan"""
+        """Check that the Widget allow to update si_Nwpc1_tan."""
         # Clear the field before writing the new value
         self.widget.w_cond.si_Nwpc1_tan.clear()
         value = int(uniform(5, 100))
@@ -123,7 +123,7 @@ class TestSWindCond(object):
         assert self.widget.w_cond.w_mat_0.title() == "Strand material"
 
     def test_set_si_Nwpc1(self):
-        """Check that the Widget allow to update si_Nwpc1"""
+        """Check that the Widget allow to update si_Nwpc1."""
         # Clear the field before writing the new value
         self.widget2.w_cond.si_Nwpc1.clear()
         value = int(uniform(5, 100))
@@ -136,7 +136,7 @@ class TestSWindCond(object):
         assert not self.widget2.w_cond.lf_Wins_cond.isHidden()
 
     def test_set_Wins_wire(self):
-        """Check that the Widget allow to update Wins_wire"""
+        """Check that the Widget allow to update Wins_wire."""
         # Clear the field before writing the new value
         self.widget.w_cond.lf_Wins_wire.clear()
         value = uniform(5, 100)
@@ -154,7 +154,7 @@ class TestSWindCond(object):
         assert self.test_obj.rotor.winding.conductor.Wins_wire == value
 
     def test_set_Wwire(self):
-        """Check that the Widget allow to update Wins_wire"""
+        """Check that the Widget allow to update Wins_wire."""
         # Clear the field before writing the new value
         self.widget.w_cond.lf_Wwire.clear()
         value = uniform(5, 100)
@@ -173,7 +173,7 @@ class TestSWindCond(object):
         assert self.test_obj.rotor.winding.conductor.Wwire == value
 
     def test_set_Lewout(self):
-        """Check that the Widget allow to update Lewout"""
+        """Check that the Widget allow to update Lewout."""
         # Clear the field before writing the new value
         self.widget.w_cond.lf_Lewout.clear()
         value = uniform(5, 100)
@@ -191,7 +191,7 @@ class TestSWindCond(object):
         assert self.test_obj.rotor.winding.Lewout == value
 
     def test_set_Wins_cond(self):
-        """Check that the Widget allow to update Wins_cond"""
+        """Check that the Widget allow to update Wins_cond."""
         # Clear the field before writing the new value
         self.widget2.w_cond.lf_Wins_cond.clear()
         value = uniform(0.1, 100)
@@ -202,7 +202,7 @@ class TestSWindCond(object):
         assert self.test_obj.rotor.winding.conductor.Wins_cond == value
 
     def test_set_cond_type(self):
-        """Check that the Widget allow to update conductor type"""
+        """Check that the Widget allow to update conductor type."""
         assert type(self.test_obj.stator.winding.conductor) is CondType11
 
         self.widget.c_cond_type.setCurrentIndex(1)
@@ -212,7 +212,7 @@ class TestSWindCond(object):
         assert type(self.test_obj.stator.winding.conductor) is CondType11
 
     def test_check(self):
-        """Check that the check method return errors"""
+        """Check that the check method return errors."""
         rotor = LamSlotWind(is_stator=False)
         rotor.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         rotor.winding = incomplete(Winding, Npcp=20, Ntcoil=None)
@@ -223,7 +223,7 @@ class TestSWindCond(object):
         assert self.widget2.check(rotor) == "You must set Strand diameter !"
 
     def test_init_PCondType12(self):
-        """Check that the init is setting a conductor if None"""
+        """Check that the init is setting a conductor if None."""
         lam = LamSlotWind(is_stator=False)
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         lam.winding = incomplete(Winding, Npcp=20, Ntcoil=21, Lewout=None)
@@ -236,7 +236,7 @@ class TestSWindCond(object):
         assert widget.lam.winding.Lewout == 0
 
     def test_check_PCondType12(self):
-        """Check that the check methods is correctly working"""
+        """Check that the check methods is correctly working."""
         lam = LamSlotWind(is_stator=False)
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         lam.winding = Winding(Npcp=20, Ntcoil=21, Lewout=0.15)

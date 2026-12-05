@@ -45,7 +45,7 @@ load_file_2 = join(TEST_DATA_DIR, "test_wrong_slot_load_2.json")
 
 
 def test_save_load_machine(tmp_path):
-    """Check that you can save and load a machine object"""
+    """Check that you can save and load a machine object."""
     # SetUp
     test_obj = MachineSIPMSM(name="test", desc="test\non\nseveral lines")
     test_obj.stator = LamSlotWind(L1=0.45)
@@ -98,7 +98,7 @@ def test_save_load_machine(tmp_path):
 
 @pytest.mark.femm
 def test_save_load_folder_path(tmp_path):
-    """Save with a folder path"""
+    """Save with a folder path."""
     Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_save_load_folder_path", machine=Toyota_Prius, mech=None)
 
@@ -208,7 +208,7 @@ def test_save_load_folder_path(tmp_path):
 
 
 def test_save_load_just_name(tmp_path, monkeypatch):
-    """Save in a file and load"""
+    """Save in a file and load."""
     monkeypatch.chdir(tmp_path)
 
     test_obj = SlotW10(Zs=10)
@@ -223,7 +223,7 @@ def test_save_load_just_name(tmp_path, monkeypatch):
 
 
 def test_save_load_DXF_flat(tmp_path):
-    """Check that you can save/load a machine with dxf slot/hole in flat mode"""
+    """Check that you can save/load a machine with dxf slot/hole in flat mode."""
     Prius_DXF = load_machine("Toyota_Prius_DXF")
     save_dir = join(tmp_path, "Toyota_Prius_DXF")
     # Check save
@@ -248,19 +248,19 @@ def test_save_load_DXF_flat(tmp_path):
 
 
 def test_load_error_missing(tmp_path):
-    """Test that the load function can detect missing file"""
+    """Test that the load function can detect missing file."""
     with pytest.raises(LoadMissingFileError):
         load(tmp_path)
 
 
 def test_load_error_wrong_type():
-    """Test that the load function can detect wrong type"""
+    """Test that the load function can detect wrong type."""
     with pytest.raises(LoadWrongTypeError):
         load_list(load_file_2)
 
 
 def test_load_error_missing_class():
-    """Test that the load function can detect missing __class__"""
+    """Test that the load function can detect missing __class__."""
     with pytest.raises(
         LoadWrongDictClassError, match='Key "__class__" missing in loaded file'
     ):
@@ -268,7 +268,7 @@ def test_load_error_missing_class():
 
 
 def test_load_error_wrong_class():
-    """Test that the load function can detect wrong __class__"""
+    """Test that the load function can detect wrong __class__."""
     with pytest.raises(
         InitUnKnowClassError, match="Unknow class name SlotDoesntExist when loading"
     ):
@@ -286,7 +286,7 @@ def test_load_error_wrong_class():
     ],
 )
 def test_load_unknown_class_in_union(data):
-    """An unknown class in a field typed X | None: named, not a type error (dict given)"""
+    """An unknown class in a field typed X | None: named, not a type error (dict given)."""
     with pytest.raises(
         InitUnKnowClassError,
         match=r"Unknow class name LossNothing when loading \(field loss\)",
@@ -296,7 +296,7 @@ def test_load_unknown_class_in_union(data):
 
 @pytest.mark.femm
 def test_save_load_simu(tmp_path):
-    """Save the results of a simulation"""
+    """Save the results of a simulation."""
     Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, mech=None)
 
@@ -337,7 +337,7 @@ def test_save_load_simu(tmp_path):
 
 
 def test_save_load_slash(tmp_path):
-    """Check that str with "/" can be save/load"""
+    """Check that str with "/" can be save/load."""
     test_obj = XOutput()
     empty_all(test_obj)
     test_obj.xoutput_dict = {"x/y": DataKeeper(name="x/y")}

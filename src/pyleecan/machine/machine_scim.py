@@ -15,10 +15,10 @@ from pyleecan.machine.machine_dfim import MachineDFIM
 
 
 class MachineSCIM(MachineDFIM):
-    """Squirrel Cage Induction Machine"""
+    """Squirrel Cage Induction Machine."""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
+        """Check that the Machine object is correct.
 
         Parameters
         ----------
@@ -59,7 +59,7 @@ class MachineSCIM(MachineDFIM):
             raise M1C_RingTooLarge("The Ring is larger than the stator internal radius")
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
+        """Return a string with the may information about the machine architecture.
 
         Parameters
         ----------

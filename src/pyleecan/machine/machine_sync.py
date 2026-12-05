@@ -6,10 +6,11 @@ from pyleecan.machine.machine import Machine
 
 
 class MachineSync(Machine):
-    """Abstract class for synchronous machine"""
+    """Abstract class for synchronous machine."""
 
     def comp_angle_rotor_initial(self) -> float:
-        """Compute rotor initial angle between rotor and stator d-axes
+        """Compute rotor initial angle between rotor and stator d-axes.
+
         Parameters
         ----------
         self : MachineSync
@@ -25,7 +26,7 @@ class MachineSync(Machine):
         ) - self.rotor.comp_angle_d_axis(machine=self)
 
     def is_synchronous(self) -> bool:
-        """Return if a machine is synchronous or not
+        """Return if a machine is synchronous or not.
 
         Parameters
         ----------

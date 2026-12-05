@@ -38,7 +38,7 @@ if TYPE_CHECKING:
 
 
 class VentilationTrap(Hole):
-    """Trapezoidal axial ventilation ducts
+    """Trapezoidal axial ventilation ducts.
 
     Attributes
     ----------
@@ -104,7 +104,7 @@ class VentilationTrap(Hole):
         *,
         lam: Lamination,
     ) -> list:
-        """Compute the curve needed to plot the ventilations
+        """Compute the curve needed to plot the ventilations.
 
         Parameters
         ----------
@@ -158,7 +158,7 @@ class VentilationTrap(Hole):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Make sure that the ventialtion parameters are correctly set
+        """Make sure that the ventialtion parameters are correctly set.
 
         Parameters
         ----------
@@ -179,7 +179,7 @@ class VentilationTrap(Hole):
 
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
-        ducts
+        ducts.
 
         Parameters
         ----------
@@ -203,7 +203,7 @@ class VentilationTrap(Hole):
         return (Rmin, Rmax)
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the surface of all the axial ventilation ducts
+        """Compute the surface of all the axial ventilation ducts.
 
         Parameters
         ----------
@@ -224,7 +224,8 @@ class VentilationTrap(Hole):
         return (self.W1 + self.W2) * 0.5 * self.D0
 
     def get_center(self) -> list:
-        """Return a list of center of the ventilations
+        """Return a list of center of the ventilations.
+
         Parameters
         ----------
         self : VentilationTrap
@@ -263,7 +264,7 @@ class VentilationTrap(Hole):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

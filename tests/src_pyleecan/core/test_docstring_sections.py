@@ -30,7 +30,7 @@ def test_section_span():
 
 
 def test_attribute_descriptions():
-    """Description line of each field; not the line of the unit, default and limits"""
+    """Description line of each field; not the line of the unit, default and limits."""
     doc = """Title
 
     Attributes
@@ -60,9 +60,9 @@ def test_attribute_descriptions():
 
 
 def test_descriptions_of_the_classes():
-    """Own and inherited fields"""
+    """Own and inherited fields."""
     assert SlotW11.model_fields["W0"].description == "Slot isthmus width [m]"
-    assert SlotW11.model_fields["Zs"].description == "slot number"  # Field of Slot
+    assert SlotW11.model_fields["Zs"].description == "Slot number"  # Field of Slot
 
 
 @pytest.mark.parametrize(
@@ -79,12 +79,12 @@ def test_descriptions_of_the_classes():
     ],
 )
 def test_description_unit(description, unit):
-    """Unit at the end of the description, in brackets"""
+    """Unit at the end of the description, in brackets."""
     assert description_unit(description) == unit
 
 
 def test_units_of_the_fields():
-    """The unit read by the GUI and ClassInfo is the one of the description"""
+    """The unit read by the GUI and ClassInfo is the one of the description."""
     from pyleecan._core.class_info import ClassInfo
 
     prop = ClassInfo().get_dict()["SlotW11"]["prop_dict"]
@@ -96,7 +96,7 @@ def test_units_of_the_fields():
 
 
 def test_descriptions_without_source():
-    """A class whose module source cannot be read (executable): descriptions from __doc__"""
+    """A class whose module source cannot be read (executable): descriptions from __doc__."""
     code = '''
 from pyleecan._core.pyleecan_model import PyleecanModel
 

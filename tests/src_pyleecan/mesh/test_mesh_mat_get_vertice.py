@@ -8,7 +8,7 @@ from pyleecan.mesh.node_mat import NodeMat
 
 
 def test_MeshMat():
-    """unittest with Meshmat object"""
+    """Unittest with Meshmat object."""
     mesh = MeshMat()
     mesh.element_dict["triangle"] = ElementMat(nb_node_per_element=3)
     mesh.element_dict["segment"] = ElementMat(nb_node_per_element=2)

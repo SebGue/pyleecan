@@ -10,13 +10,13 @@ from pyleecan.definitions import config_dict
 
 
 class WGuiOption(Ui_GUIOption, QDialog):
-    """Dialog of the options of the GUI"""
+    """Dialog of the options of the GUI."""
 
     def __init__(self, machine_setup=None, matlib=None):
         """
         WGuiOption enable to modify some option in the GUI such as:
             - units
-            - material library folder
+            - material library folder.
 
         Parameters:
         machine_setup: DMachineSetup
@@ -45,7 +45,7 @@ class WGuiOption(Ui_GUIOption, QDialog):
 
     def change_matlib_dir(self):
         """
-        Change the matlib directory and load the new matlib
+        Change the matlib directory and load the new matlib.
         """
         matlib_path = self.w_matlib_path.get_path()
         config_dict["MAIN"]["MATLIB_DIR"] = matlib_path
@@ -57,14 +57,14 @@ class WGuiOption(Ui_GUIOption, QDialog):
                 self.matlib.add_machine_mat(self.machine_setup.machine)
 
     def set_unit_m(self):
-        """Update the value of unit_m"""
+        """Update the value of unit_m."""
         global gui_option
         gui_option.unit.unit_m = self.c_unit_m.currentIndex()
         config_dict["GUI"]["UNIT_M"] = gui_option.unit.unit_m
         save_config_dict(config_dict)
 
     def set_unit_m2(self):
-        """Update the value of unit_m2"""
+        """Update the value of unit_m2."""
         global gui_option
         gui_option.unit.unit_m2 = self.c_unit_m2.currentIndex()
         config_dict["GUI"]["UNIT_M2"] = gui_option.unit.unit_m2

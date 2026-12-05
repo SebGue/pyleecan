@@ -6,7 +6,7 @@ from pyleecan.slot.slot_m15 import SlotM15
 
 
 class PMSlot15(Ui_PMSlot15, MagPage):
-    """Page to set the Slot Magnet Type 15"""
+    """Page to set the Slot Magnet Type 15."""
 
     # Information for Slot combobox
     slot_name = "Polar Magnet with curved top and parallel sides"

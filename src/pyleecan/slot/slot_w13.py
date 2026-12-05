@@ -43,7 +43,7 @@ if TYPE_CHECKING:
 
 
 class SlotW13(Slot):
-    """Open Rectangular or trapezoidal slot with wedge
+    """Open Rectangular or trapezoidal slot with wedge.
 
     Attributes
     ----------
@@ -70,7 +70,7 @@ class SlotW13(Slot):
     H0: float = Field(default=0.001, ge=0)
     """Slot isthmus height [m]"""
     H1: float = Field(default=0.0015, ge=0)
-    """Slot wedge radial height or wedge angle  [m or rad]"""
+    """Slot wedge radial height or wedge angle [m or rad]"""
     W1: float = Field(default=0.014, ge=0)
     """Slot wedge width [m]"""
     H2: float = Field(default=0.0325, ge=0)
@@ -84,7 +84,7 @@ class SlotW13(Slot):
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
 
         Parameters
         ----------
@@ -216,7 +216,7 @@ class SlotW13(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -258,7 +258,7 @@ class SlotW13(Slot):
         *,
         lam: Lamination,
     ):
-        """Split the slot winding area in several zone
+        """Split the slot winding area in several zone.
 
         Parameters
         ----------
@@ -359,7 +359,7 @@ class SlotW13(Slot):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotW13 object is correct
+        """Check that the SlotW13 object is correct.
 
         Parameters
         ----------
@@ -391,7 +391,7 @@ class SlotW13(Slot):
             raise S13_H1rCheckError("With H1 in radian, you must have H1 < pi/2")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -413,7 +413,7 @@ class SlotW13(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -444,7 +444,7 @@ class SlotW13(Slot):
             return self.H0 + H1 + self.H2 + Harc
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
@@ -466,7 +466,7 @@ class SlotW13(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -486,7 +486,7 @@ class SlotW13(Slot):
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner surface for winding (by analytical computation)
+        """Compute the Slot inner surface for winding (by analytical computation).
 
         Parameters
         ----------
@@ -508,7 +508,7 @@ class SlotW13(Slot):
 
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -543,7 +543,7 @@ class SlotW13(Slot):
             return S1 + S2 + Sarc
 
     def get_H1(self, *, lam: Lamination) -> float:
-        """Return H1 in [m]
+        """Return H1 in [m].
 
         Parameters
         ----------
@@ -572,7 +572,7 @@ class SlotW13(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
@@ -635,7 +635,7 @@ class SlotW13(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
@@ -712,7 +712,7 @@ class SlotW13(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

@@ -71,7 +71,7 @@ tol = 1e-6
 
 
 class gmsh_pyleecan:
-    """Interface of pyleecan with gmsh: the gmsh functions of pyleecan
+    """Interface of pyleecan with gmsh: the gmsh functions of pyleecan.
 
     Static methods for now (the gmsh API is a module): the object gathers the
     functions.
@@ -87,7 +87,7 @@ class gmsh_pyleecan:
         n_elements: int = 0,
         bc: str | None = None,
     ) -> None:
-        """Draw a new Air Gap line and add it to GMSH dictionary if it does not exist
+        """Draw a new Air Gap line and add it to GMSH dictionary if it does not exist.
 
         Parameters
         ----------
@@ -245,7 +245,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def _find_lines_from_point(d: dict = {}, ptag: int = -1) -> list:
-        """Find lines that have the given point tag
+        """Find lines that have the given point tag.
 
         Parameters
         ----------
@@ -275,7 +275,7 @@ class gmsh_pyleecan:
     def _find_point_tag(
         d: dict = {}, p: complex = complex(0.0, 0.0)
     ) -> tuple[int | None, float, float]:
-        """Find a point in the GMSH dictionary
+        """Find a point in the GMSH dictionary.
 
         Parameters
         ----------
@@ -309,7 +309,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def _find_points_from_line(d: dict = {}, ltag: int = -1) -> list:
-        """Find points tag from existing lines
+        """Find points tag from existing lines.
 
         Parameters
         ----------
@@ -416,7 +416,7 @@ class gmsh_pyleecan:
         is_set_labels: bool = False,
         is_run: bool = False,
     ) -> dict:
-        """Draws a machine mesh in GMSH format
+        """Draws a machine mesh in GMSH format.
 
         Parameters
         ----------
@@ -1290,7 +1290,7 @@ class gmsh_pyleecan:
         nsurf: int,
         mesh_size: float,
     ) -> None:
-        """Draw the lines of a surface and handles the Arc>180deg
+        """Draw the lines of a surface and handles the Arc>180deg.
 
         Parameters
         ----------
@@ -1374,7 +1374,7 @@ class gmsh_pyleecan:
         display: bool = True,
         options: dict[str, float] | None = None,
     ) -> None:
-        """Draw 3D mesh of the lamination
+        """Draw 3D mesh of the lamination.
 
         Parameters
         ----------
@@ -1517,7 +1517,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def get_air_box(sym: int, machine: Machine) -> list:
-        """Returns  an outer surface surrounding the external lamination
+        """Returns  an outer surface surrounding the external lamination.
 
         Parameters
         ----------
@@ -1594,7 +1594,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def get_boundary_condition(line: Line, boundary_prop: dict) -> str:
-        """Returns the boundary name on a line that is used in FEA coupling
+        """Returns the boundary name on a line that is used in FEA coupling.
 
         Parameters
         ----------
@@ -1622,7 +1622,7 @@ class gmsh_pyleecan:
 
     @staticmethod
     def get_sliding_band(sym: int, machine: Machine) -> list:
-        """Returns  a list of surface in the airgap including the sliding band surface
+        """Returns  a list of surface in the airgap including the sliding band surface.
 
         Parameters
         ----------

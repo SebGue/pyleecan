@@ -16,10 +16,10 @@ if TYPE_CHECKING:
 
 
 class LUT(XOutput):
-    """Abstract class for Look Up Table (LUT)"""
+    """Abstract class for Look Up Table (LUT)."""
 
     def get_eec(self) -> EEC | None:
-        """Get the Electrical Equivalent Circuit
+        """Get the Electrical Equivalent Circuit.
 
         Parameters
         ----------
@@ -37,7 +37,7 @@ class LUT(XOutput):
         return None if elec is None else elec.eec
 
     def get_index_OP(self, OP: OP, *, is_speed: bool = False) -> int | None:
-        """Index of the simulation of the table at an operating point (``OP.is_same_OP``)
+        """Index of the simulation of the table at an operating point (``OP.is_same_OP``).
 
         Parameters
         ----------
@@ -64,7 +64,7 @@ class LUT(XOutput):
         return None
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
-        """Get the Operating Point array
+        """Get the Operating Point array.
 
         Parameters
         ----------
@@ -87,7 +87,7 @@ class LUT(XOutput):
         return OPM.get_OP_array(*arg_list)
 
     def get_OP_matrix_obj(self) -> OPMatrix | None:
-        """Get the Operating Point Matrix
+        """Get the Operating Point Matrix.
 
         Parameters
         ----------
@@ -108,7 +108,7 @@ class LUT(XOutput):
         return var_load.OP_matrix
 
     def get_phase_dir(self) -> int | None:
-        """Return the Rotation direction of the stator phases
+        """Return the Rotation direction of the stator phases.
 
         Parameters
         ----------
@@ -124,7 +124,7 @@ class LUT(XOutput):
         return self.get_output(0).elec.phase_dir
 
     def is_same_OP(self, OP: OP, *, is_speed: bool = False) -> bool:
-        """Whether an operating point is one of the simulations of the table (``OP.is_same_OP``)
+        """Whether an operating point is one of the simulations of the table (``OP.is_same_OP``).
 
         Parameters
         ----------
@@ -148,7 +148,7 @@ class LUT(XOutput):
         OP_matrix: OPMatrix | np.ndarray | None = None,
         name: str | None = None,
     ) -> None:
-        """Set the default simulation to compute the LUT
+        """Set the default simulation to compute the LUT.
 
         Parameters
         ----------

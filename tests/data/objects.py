@@ -1,4 +1,4 @@
-"""Objects of every class, with a value in the fields which have no default"""
+"""Objects of every class, with a value in the fields which have no default."""
 
 from collections.abc import Callable
 from typing import Annotated, get_args, get_origin
@@ -17,7 +17,7 @@ SAMPLES = {
 
 
 def model_samples():
-    """Value of a required field typed by a model (abstract ones: a child)"""
+    """Value of a required field typed by a model (abstract ones: a child)."""
     # Imported when used: tests/data is imported by every test
     from pyleecan.import_data import ImportMatrixVal
     from pyleecan.scidatatool import Data1D, DataTime, VectorField
@@ -36,7 +36,7 @@ def model_samples():
 
 
 def sample(annotation):
-    """Value accepted by a field without default"""
+    """Value accepted by a field without default."""
     name = getattr(annotation, "__name__", "")
     models = model_samples()
     if name in models:
@@ -51,7 +51,7 @@ def sample(annotation):
 
 
 def new(cls, **values):
-    """Object with the default values, and a value in the fields without default"""
+    """Object with the default values, and a value in the fields without default."""
     required = {
         name: sample(info.annotation)
         for name, info in cls.model_fields.items()

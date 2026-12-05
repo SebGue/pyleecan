@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class EndWinding(PyleecanModel):
-    """Abstract Class of the machine's end winding
+    """Abstract Class of the machine's end winding.
 
     Attributes
     ----------
@@ -29,7 +29,7 @@ class EndWinding(PyleecanModel):
     """Enforced end-winding lekage inductance (None in a file: 0) [H]"""
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
-        """Return the enforced end winding inductance
+        """Return the enforced end winding inductance.
 
         Parameters
         ----------

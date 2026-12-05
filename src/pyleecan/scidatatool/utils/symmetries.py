@@ -13,7 +13,8 @@ if TYPE_CHECKING:
 
 
 def rebuild_symmetries(values: np.ndarray, axis_index: int, symmetries: dict):
-    """Reconstructs the field of a Data object taking symmetries into account
+    """Reconstructs the field of a Data object taking symmetries into account.
+
     Parameters
     ----------
     values: ndarray
@@ -39,7 +40,8 @@ def rebuild_symmetries(values: np.ndarray, axis_index: int, symmetries: dict):
 
 
 def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
-    """Reconstructs the field of a Data object taking symmetries into account
+    """Reconstructs the field of a Data object taking symmetries into account.
+
     Parameters
     ----------
     values: ndarray
@@ -87,7 +89,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
 
 
 def mytile(values, n, axis_index):
-    """Repeat an array n times along an axis"""
+    """Repeat an array n times along an axis."""
     values_shape = values.shape
     reps = np.ones(len(values_shape), dtype=int)
     reps[axis_index] = n

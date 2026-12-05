@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class HoleMag(Hole):
-    """Hole with magnets for lamination (abstract)"""
+    """Hole with magnets for lamination (abstract)."""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -22,7 +22,7 @@ class HoleMag(Hole):
         def remove_magnet(self, *args: Any, **kwargs: Any) -> None: ...
 
     def _without_magnet(self, lam: Lamination) -> tuple[Self, Lamination]:
-        """Copy of the hole and of its lamination, without the magnets of the hole
+        """Copy of the hole and of its lamination, without the magnets of the hole.
 
         Parameters
         ----------
@@ -43,7 +43,7 @@ class HoleMag(Hole):
         return hole, lam
 
     def comp_mass_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the mass of the hole magnet of the corresponding index
+        """Compute the mass of the hole magnet of the corresponding index.
 
         Parameters
         ----------
@@ -68,7 +68,7 @@ class HoleMag(Hole):
             return self.comp_surface_magnet_id(index, lam=lam) * Lmag
 
     def comp_mass_magnets(self, *, lam: Lamination) -> float:
-        """Compute the mass of the hole magnets (some of them may be missing)
+        """Compute the mass of the hole magnets (some of them may be missing).
 
         Parameters
         ----------
@@ -93,7 +93,7 @@ class HoleMag(Hole):
         return M
 
     def comp_surface_magnets(self, *, lam: Lamination) -> float:
-        """Compute the surface of all the magnet(s)
+        """Compute the surface of all the magnet(s).
 
         Parameters
         ----------
@@ -115,7 +115,7 @@ class HoleMag(Hole):
         return Smag
 
     def comp_volume_magnets(self, *, lam: Lamination) -> float:
-        """Compute the volume of the hole magnets (some of them may be missing)
+        """Compute the volume of the hole magnets (some of them may be missing).
 
         Parameters
         ----------
@@ -144,7 +144,7 @@ class HoleMag(Hole):
         return V
 
     def get_magnet_list(self) -> list:
-        """Return the list of magnet (including None)
+        """Return the list of magnet (including None).
 
         Parameters
         ----------
@@ -169,7 +169,7 @@ class HoleMag(Hole):
         return magnet_list
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnet
+        """Return if the Hole has magnet.
 
         Parameters
         ----------

@@ -8,19 +8,19 @@ from pyleecan.output.out_internal import OutInternal
 
 
 class OutMagElmer(OutInternal):
-    """Class to store outputs related to MagElmer magnetic model
+    """Class to store outputs related to MagElmer magnetic model.
 
     Attributes
     ----------
     FEA_dict : dict or None, default None
-        dictionary containing the main FEA parameters
+        Dictionary containing the main FEA parameters
     """
 
     FEA_dict: dict[int | str, Any] | None = None
-    """dictionary containing the main FEA parameters"""
+    """Dictionary containing the main FEA parameters"""
 
     def clean(self, clean_level: int = 1) -> None:
-        """Clean MagElmer outputs depending on cleaning level
+        """Clean MagElmer outputs depending on cleaning level.
 
         Parameters
         ----------

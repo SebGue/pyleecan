@@ -58,7 +58,7 @@ def plot_4D(
     marker_color="k",
     is_hide_annotation: bool = False,
 ) -> None:
-    """Plots a 4D graph
+    """Plots a 4D graph.
 
     Parameters
     ----------

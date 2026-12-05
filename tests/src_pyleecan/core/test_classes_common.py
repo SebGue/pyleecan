@@ -50,13 +50,13 @@ def test_is_pyleecan_class():
 
 
 def test_class_bases():
-    """The package holds only classes of its own base"""
+    """The package holds only classes of its own base."""
     for name in ("Segment", "SurfLine", "LamSlotWind", "Simu1", "MagFEMM"):
         assert issubclass(_import.LOOKUP.import_class(name), PYLEECAN_BASES), name
 
 
 def test_lookup_bound_to_package():
-    """The lookup is bound to the package of the classes"""
+    """The lookup is bound to the package of the classes."""
     assert isinstance(_import.LOOKUP, ClassLookup)
     assert _import.LOOKUP.package == "pyleecan"
     assert _import.LOOKUP.module_paths() == find_module_paths(CLASS_DIR)
@@ -85,7 +85,7 @@ def test_lookup_rejects_duplicate_module(tmp_path):
 
 
 def test_lookup_nested_package():
-    """A package of classes can be in a folder (interfaces)"""
+    """A package of classes can be in a folder (interfaces)."""
     assert find_module_paths(CLASS_DIR)["solver_input_file"] == (
         "interfaces.elmer.solver_input_file"
     )
@@ -102,7 +102,7 @@ def test_class_info_bound_to_package():
 
 
 def test_shared_errors():
-    """The legacy checks raise the shared errors"""
+    """The legacy checks raise the shared errors."""
     from pyleecan._core import check
 
     with pytest.raises(CheckTypeError):
@@ -117,7 +117,7 @@ def test_support_moved_out_of_the_classes():
 
 
 def test_method_errors_are_shared():
-    """The methods raise the shared error class (errors.py)"""
+    """The methods raise the shared error class (errors.py)."""
     from pyleecan._core.errors import PointSegmentError
 
     with pytest.raises(PointSegmentError):

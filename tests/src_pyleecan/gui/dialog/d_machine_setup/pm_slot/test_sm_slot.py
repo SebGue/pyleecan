@@ -32,7 +32,7 @@ from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 
 
 class TestSMSlot(object):
-    """Test that the widget SMSlot behave like it should (for SIPMSM)"""
+    """Test that the widget SMSlot behave like it should (for SIPMSM)."""
 
     def setup_method(self):
         test_obj = MachineSIPMSM()
@@ -66,7 +66,7 @@ class TestSMSlot(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSMSlot")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -75,11 +75,11 @@ class TestSMSlot(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Check that the GUI initialize correctly"""
+        """Check that the GUI initialize correctly."""
         assert (
             self.widget.out_Slot_pitch.text()
             == "p = 4 / Slot pitch = 45 [°] (0.7854 [rad])"
@@ -98,7 +98,7 @@ class TestSMSlot(object):
         )
 
     def test_change_pole_distribution(self):
-        """Check that the widget is able to change pole distribution"""
+        """Check that the widget is able to change pole distribution."""
         # Uneven => Even
         previous_slot = self.widget.obj.slot
         self.widget.c_NS_type.setCurrentIndex(0)
@@ -119,7 +119,7 @@ class TestSMSlot(object):
         assert self.widget.tab_slot.count() == 2
 
     def test_update_slot_type(self):
-        """Check that the slot is well updated in the lamination when it changed in the tab (for uneven case)"""
+        """Check that the slot is well updated in the lamination when it changed in the tab (for uneven case)."""
         # For North Pole
         self.widget.tab_slot.setCurrentIndex(0)
         self.widget.tab_slot.widget(0).c_slot_type.setCurrentIndex(9)
@@ -130,7 +130,7 @@ class TestSMSlot(object):
         assert self.widget.obj.slot_south == self.widget.tab_slot.widget(1).lam.slot
 
     def test_check(self):
-        """Check the error message when plotting"""
+        """Check the error message when plotting."""
         # Introduce an error in slot of North Pole
         assert self.widget.test_err_msg is None
         W0 = self.widget.tab_slot.widget(0).w_slot.lf_W0.value()

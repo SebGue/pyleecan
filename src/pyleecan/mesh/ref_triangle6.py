@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class RefTriangle6(RefElement):
-    """Store triangle elements for 2D mesh"""
+    """Store triangle elements for 2D mesh."""
 
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1
@@ -41,7 +41,7 @@ class RefTriangle6(RefElement):
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray | None:
-        """Return the coordinate of the equivalent point in the ref element
+        """Return the coordinate of the equivalent point in the ref element.
 
         Parameters
         ----------
@@ -61,7 +61,7 @@ class RefTriangle6(RefElement):
         return None
 
     def grad_shape_function(self, point):
-        """Return the gradient of linear shape functions in reference triangle for a given point"""
+        """Return the gradient of linear shape functions in reference triangle for a given point."""
         # TODO
         return None
 
@@ -112,6 +112,6 @@ class RefTriangle6(RefElement):
         return None, None
 
     def shape_function(self, points):
-        """Return the values of linear shape functions in reference triangle for a given point"""
+        """Return the values of linear shape functions in reference triangle for a given point."""
         # TODO
         return None, None

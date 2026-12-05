@@ -41,12 +41,12 @@ if TYPE_CHECKING:
 
 
 class Slot(PyleecanModel):
-    """Generic class for slot (abstract)
+    """Generic class for slot (abstract).
 
     Attributes
     ----------
     Zs : int, default 36, minimum 0
-        slot number
+        Slot number
     wedge_mat : Material or None, default None
         Material for the wedge, if None no wedge
     is_bore : bool, default True
@@ -67,7 +67,7 @@ class Slot(PyleecanModel):
     """Color of the slot wedges in the plots"""
 
     Zs: int = Field(default=36, ge=0)
-    """slot number"""
+    """Slot number"""
     wedge_mat: Material | None = None
     """Material for the wedge, if None no wedge"""
     is_bore: bool = True
@@ -98,7 +98,7 @@ class Slot(PyleecanModel):
     ):
         """Split the slot active area in several zone
         This method assume that the active area is centered on X axis and symetrical
-        Otherwise a dedicated build_geometry_active method must be provided
+        Otherwise a dedicated build_geometry_active method must be provided.
 
         Parameters
         ----------
@@ -221,7 +221,7 @@ class Slot(PyleecanModel):
         *,
         lam: Lamination,
     ) -> list:
-        """Build the geometry of a Half Tooth
+        """Build the geometry of a Half Tooth.
 
         Parameters
         ----------
@@ -314,7 +314,7 @@ class Slot(PyleecanModel):
         return tooth_list
 
     def check(self, *, lam: Lamination):
-        """Check that the Slot object is correct
+        """Check that the Slot object is correct.
 
         Parameters
         ----------
@@ -331,7 +331,7 @@ class Slot(PyleecanModel):
 
     def comp_angle_active_eq(self, *, lam: Lamination) -> float:
         """Compute the equivalent angle of the active part of the slot
-        (Ideal polar shape with the same surface and height)
+        (Ideal polar shape with the same surface and height).
 
         Parameters
         ----------
@@ -356,7 +356,7 @@ class Slot(PyleecanModel):
         return Swind * 2 * np.pi / (np.pi * Rext**2 - np.pi * Rint**2)
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -380,7 +380,7 @@ class Slot(PyleecanModel):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -410,7 +410,7 @@ class Slot(PyleecanModel):
             return Rbo - min(abs(point_list))
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the active area
+        """Compute the height of the active area.
 
         Parameters
         ----------
@@ -438,7 +438,7 @@ class Slot(PyleecanModel):
         return max(point_list) - min(point_list)
 
     def comp_height_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the opening area (Hslot - Hactive)
+        """Compute the height of the opening area (Hslot - Hactive).
 
         Parameters
         ----------
@@ -461,7 +461,7 @@ class Slot(PyleecanModel):
         )
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the slot
+        """Compute the radius of the min and max circle that contains the slot.
 
         Parameters
         ----------
@@ -494,7 +494,7 @@ class Slot(PyleecanModel):
                 return (Rbo - H, Rbo)
 
     def comp_radius_mid_active(self, *, lam: Lamination) -> float:
-        """Compute the radius at the middle of the active part of the slot
+        """Compute the radius at the middle of the active part of the slot.
 
         Parameters
         ----------
@@ -520,7 +520,7 @@ class Slot(PyleecanModel):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by numerical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -542,7 +542,7 @@ class Slot(PyleecanModel):
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot active surface (by numerical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -568,7 +568,7 @@ class Slot(PyleecanModel):
 
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by numerical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -597,7 +597,7 @@ class Slot(PyleecanModel):
 
     def comp_surface_wedges(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot wedges surface (by numerical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -625,7 +625,7 @@ class Slot(PyleecanModel):
         return S
 
     def comp_width(self, *, lam: Lamination) -> float:
-        """Compute the average width of the Slot by dividing its surface by its height
+        """Compute the average width of the Slot by dividing its surface by its height.
 
         Parameters
         ----------
@@ -647,7 +647,7 @@ class Slot(PyleecanModel):
         return S / H
 
     def comp_width_opening(self, is_curved: bool = False, *, lam: Lamination) -> float:
-        """Compute the average opening width of the Slot
+        """Compute the average opening width of the Slot.
 
         Parameters
         ----------
@@ -678,7 +678,7 @@ class Slot(PyleecanModel):
     def convert_to_SlotUD2(
         self, lam_label: str | None = None, *, lam: Lamination
     ) -> SlotUD2:
-        """Convert the slot to the equivalent SlotUD2
+        """Convert the slot to the equivalent SlotUD2.
 
         Parameters
         ----------
@@ -708,7 +708,7 @@ class Slot(PyleecanModel):
 
     @staticmethod
     def get_color(wind_mat, Nrad, Ntan, Zs):
-        """Return the color (corresponding phase) for the zone (Nrad,Ntan,Zs)
+        """Return the color (corresponding phase) for the zone (Nrad,Ntan,Zs).
 
         Parameters
         ----------
@@ -734,7 +734,7 @@ class Slot(PyleecanModel):
         return "w"  # If all the phase are at 0 : the zone is empty => white
 
     def get_is_stator(self, *, lam: Lamination) -> bool:
-        """Return True if the parent lamination is stator and False if is a rotor
+        """Return True if the parent lamination is stator and False if is a rotor.
 
         Parameters
         ----------
@@ -753,7 +753,7 @@ class Slot(PyleecanModel):
         return lam.is_stator
 
     def get_name_lam(self, lam_label: str | None = None, *, lam: Lamination) -> str:
-        """Return the name of the parent lamination
+        """Return the name of the parent lamination.
 
         Parameters
         ----------
@@ -780,7 +780,7 @@ class Slot(PyleecanModel):
             return "NoLam"
 
     def get_Rbo(self, *, lam: Lamination) -> float:
-        """Return the parent lamination bore radius
+        """Return the parent lamination bore radius.
 
         Parameters
         ----------
@@ -802,7 +802,7 @@ class Slot(PyleecanModel):
             return lam.get_Ryoke()
 
     def get_surface(self, *, lam: Lamination) -> SurfLine:
-        """Returns the surface delimiting the slot
+        """Returns the surface delimiting the slot.
 
         Parameters
         ----------
@@ -840,7 +840,7 @@ class Slot(PyleecanModel):
     def get_surface_tooth(
         self, lam_label: str | None = None, *, lam: Lamination
     ) -> SurfLine:
-        """Returns the surface delimiting the tooth (including yoke part)
+        """Returns the surface delimiting the tooth (including yoke part).
 
         Parameters
         ----------
@@ -912,7 +912,7 @@ class Slot(PyleecanModel):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the wedges area of the Slot
+        """Return the list of surfaces defining the wedges area of the Slot.
 
         Parameters
         ----------
@@ -967,7 +967,7 @@ class Slot(PyleecanModel):
         return surf_list
 
     def is_airgap_active(self, *, lam: Lamination) -> bool:
-        """Return True if a part or the full active surface is in the airgap
+        """Return True if a part or the full active surface is in the airgap.
 
         Parameters
         ----------
@@ -987,7 +987,7 @@ class Slot(PyleecanModel):
     def is_full_pitch_active(self) -> bool:
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
-        (used to set Boundary conditions in FEMM airgap)
+        (used to set Boundary conditions in FEMM airgap).
 
         Parameters
         ----------
@@ -1004,7 +1004,7 @@ class Slot(PyleecanModel):
 
     def is_outwards(self, *, lam: Lamination) -> bool:
         """Return if the slot is outwards (on an external lamination) or inwards
-        (on an internal lamination)
+        (on an internal lamination).
 
         Parameters
         ----------
@@ -1031,7 +1031,7 @@ class Slot(PyleecanModel):
         *,
         lam: Lamination,
     ) -> tuple[Figure, Axes]:
-        """Plot the Slot in a matplotlib fig
+        """Plot the Slot in a matplotlib fig.
 
         Parameters
         ----------
@@ -1091,7 +1091,7 @@ class Slot(PyleecanModel):
         *,
         lam: Lamination,
     ):
-        """Plot the active area of the lamination according to the wind_mat
+        """Plot the active area of the lamination according to the wind_mat.
 
         Parameters
         ----------
@@ -1244,7 +1244,7 @@ class Slot(PyleecanModel):
         self, surf_list: list[Surface], Nrad: int, Ntan: int, lam_label: str
     ) -> None:
         """Set the normalized label on the active surface
-        (internal method of build_geometry_active)
+        (internal method of build_geometry_active).
 
         Parameters
         ----------

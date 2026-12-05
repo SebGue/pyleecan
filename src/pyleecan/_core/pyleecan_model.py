@@ -214,7 +214,7 @@ class PyleecanModel(BaseModel, PyleecanBase):
             raise check_error(type(self), error) from error
 
     def __sizeof__(self):
-        """Size of the object with its fields"""
+        """Size of the object with its fields."""
         return object.__sizeof__(self) + sum(map(size_of, self.__dict__.values()))
 
     @field_validator("*", mode="before")
@@ -288,7 +288,7 @@ class PyleecanModel(BaseModel, PyleecanBase):
         return orjson.dumps(encode(self), option=option).decode()
 
     def model_post_init(self, context):
-        """Run the custom setters on the values which are not given"""
+        """Run the custom setters on the values which are not given."""
         deferred = _DEFERRED_SETTERS.get()
         for name in self._custom_setters:
             if name not in deferred:  # Called by __init__ with the given value
@@ -303,7 +303,7 @@ class PyleecanModel(BaseModel, PyleecanBase):
         return cls.model_validate(decode(Loader.parse(json_data)))
 
     def save(self, save_path="", is_folder=False, type_handle_old=2):
-        """Save the object in a .json file
+        """Save the object in a .json file.
 
         Parameters
         ----------

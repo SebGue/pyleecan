@@ -60,11 +60,11 @@ SlotDC_test.append(
 
 
 class Test_SlotDC_meth(object):
-    """pytest for SlotDC methods"""
+    """Pytest for SlotDC methods."""
 
     @pytest.mark.parametrize("test_dict", SlotDC_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface of the slotDC is correct"""
+        """Check that the computation of the surface of the slotDC is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -80,7 +80,7 @@ class Test_SlotDC_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotDC_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -96,7 +96,7 @@ class Test_SlotDC_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotDC_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -112,7 +112,7 @@ class Test_SlotDC_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotDC_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle is correct"""
+        """Check that the computation of the average opening angle is correct."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == 2 * arcsin(test_obj.slot.W1 / (2 * test_dict["test_obj"].get_Rbo()))
@@ -123,14 +123,14 @@ class Test_SlotDC_meth(object):
 
     @pytest.mark.parametrize("test_dict", SlotDC_test)
     def test_comp_width_opening(self, test_dict):
-        """Check that the computation of the average opening width is correct"""
+        """Check that the computation of the average opening width is correct."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_width_opening(lam=test_obj)
         assert a == test_obj.slot.W1
 
     @pytest.mark.parametrize("test_dict", SlotDC_test)
     def test_comp_point_coordinate(self, test_dict):
-        """Check that the computation of the point is correct"""
+        """Check that the computation of the point is correct."""
         test_obj = test_dict["test_obj"]
         [
             Z1,

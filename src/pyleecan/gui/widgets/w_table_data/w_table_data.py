@@ -6,7 +6,7 @@ from PySide6.QtCore import Qt, QAbstractTableModel, QModelIndex, Signal
 
 
 class WTableData(QTableView):
-    """Table of a ndarray or of a list"""
+    """Table of a ndarray or of a list."""
 
     dataChanged = Signal()  # ty: ignore[invalid-attribute-override]
     """Signal: the data changed"""
@@ -26,7 +26,7 @@ class WTableData(QTableView):
 
 
 class DTableData(QDialog):
-    """Dialog to show and edit a table"""
+    """Dialog to show and edit a table."""
 
     def __init__(self, data=zeros((1, 1))):
         super(DTableData, self).__init__()
@@ -38,7 +38,7 @@ class DTableData(QDialog):
 
 
 class TableModelNumpy(QAbstractTableModel):
-    """Qt model of a ndarray (1 or 2 dimensions)"""
+    """Qt model of a ndarray (1 or 2 dimensions)."""
 
     dataChanged = Signal()
     """Signal: the data changed"""
@@ -51,7 +51,7 @@ class TableModelNumpy(QAbstractTableModel):
         self._editable = editable
 
     def data(self, index, role=Qt.ItemDataRole.UserRole):
-        """Value of an item (Qt model)"""
+        """Value of an item (Qt model)."""
         if role == Qt.ItemDataRole.DisplayRole or role == Qt.ItemDataRole.EditRole:
             # Note: self._data[index.row()][index.column()] will also work
             return str(self._data[self.dataIndex(index)])
@@ -59,7 +59,7 @@ class TableModelNumpy(QAbstractTableModel):
             return self._data[self.dataIndex(index)]
 
     def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
-        """Change the value of an item, False if it is refused (Qt model)"""
+        """Change the value of an item, False if it is refused (Qt model)."""
         if role == Qt.ItemDataRole.EditRole:
             try:
                 type(self.data(index))(value)
@@ -71,25 +71,25 @@ class TableModelNumpy(QAbstractTableModel):
         return False
 
     def flags(self, index):
-        """What can be done with an item (Qt model)"""
+        """What can be done with an item (Qt model)."""
         if self._editable:
             return Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsEditable
         else:
             return Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
 
     def rowCount(self, parent=QModelIndex()):
-        """Number of rows (Qt model)"""
+        """Number of rows (Qt model)."""
         return self._shape[0]
 
     def columnCount(self, parent=QModelIndex()):
-        """Number of columns (Qt model)"""
+        """Number of columns (Qt model)."""
         if self._ndims == 1:
             return 1
         else:
             return self._shape[1]
 
     def dataIndex(self, index):
-        """Index of an item in the array"""
+        """Index of an item in the array."""
         if self._ndims == 1:
             return index.row()
         else:
@@ -97,7 +97,7 @@ class TableModelNumpy(QAbstractTableModel):
 
 
 class TableModelList(QAbstractTableModel):
-    """Qt model of a list, or of a list of lists"""
+    """Qt model of a list, or of a list of lists."""
 
     dataChanged = Signal()
     """Signal: the data changed"""
@@ -116,7 +116,7 @@ class TableModelList(QAbstractTableModel):
                 self._editable = False
 
     def data(self, index, role=Qt.ItemDataRole.UserRole):
-        """Value of an item (Qt model)"""
+        """Value of an item (Qt model)."""
         # TODO typ check
         if role == Qt.ItemDataRole.DisplayRole or role == Qt.ItemDataRole.EditRole:
             # Note: self._data[index.row()][index.column()] will also work
@@ -125,7 +125,7 @@ class TableModelList(QAbstractTableModel):
             return self._get_data(index) if self._valid else None
 
     def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
-        """Change the value of an item, False if it is refused (Qt model)"""
+        """Change the value of an item, False if it is refused (Qt model)."""
         if role == Qt.ItemDataRole.EditRole:
             try:
                 value = type(self.data(index))(value)
@@ -137,22 +137,22 @@ class TableModelList(QAbstractTableModel):
         return False
 
     def flags(self, index):
-        """What can be done with an item (Qt model)"""
+        """What can be done with an item (Qt model)."""
         if self._editable and self._valid:
             return Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsEditable
         else:
             return Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
 
     def rowCount(self, parent=QModelIndex()):
-        """Number of rows (Qt model)"""
+        """Number of rows (Qt model)."""
         return self._rows
 
     def columnCount(self, parent=QModelIndex()):
-        """Number of columns (Qt model)"""
+        """Number of columns (Qt model)."""
         return self._columns if self._columns != 0 else 1
 
     def _get_data(self, index):
-        """Value of an item"""
+        """Value of an item."""
         if not self._valid:
             return None
         item = self._data[index.row()]
@@ -161,7 +161,7 @@ class TableModelList(QAbstractTableModel):
         return item[index.column()]
 
     def _set_data(self, index, value):
-        """Change the value of an item"""
+        """Change the value of an item."""
         if not self._valid:
             return
         if self._columns == 0:

@@ -10,7 +10,7 @@ from pyleecan.import_data.import_ import Import
 
 
 class ImportMatrix(Import):
-    """Abstract class to Import/Generate 1D or D matrix
+    """Abstract class to Import/Generate 1D or D matrix.
 
     Attributes
     ----------
@@ -28,7 +28,7 @@ class ImportMatrix(Import):
         def get_data(self, *args: Any, **kwargs: Any) -> np.ndarray: ...
 
     def edit_matrix(self, matrix: np.ndarray) -> np.ndarray:
-        """To apply transformation on the matrix
+        """To apply transformation on the matrix.
 
         Parameters
         ----------

@@ -14,27 +14,27 @@ if TYPE_CHECKING:
 
 
 class RuleComplex(Rule):
-    """Rule of conversion: a function converting several parameters
+    """Rule of conversion: a function converting several parameters.
 
     Attributes
     ----------
     fct_name : str or None, default None
-        fonction name to convert
+        Fonction name to convert
     folder : str or None, default None
-        name source
+        Name source
     param_dict : dict, default {}
-        dict to pass param
+        Dict to pass param
     """
 
     fct_name: str | None = None
-    """fonction name to convert"""
+    """Fonction name to convert"""
     folder: str | None = None
-    """name source"""
+    """Name source"""
     param_dict: dict[str, Any] = Field(default_factory=dict)
-    """dict to pass param"""
+    """Dict to pass param"""
 
     def _set_fct_name(self, value: str) -> None:
-        """find the path of a function
+        """Find the path of a function.
 
         Parameters
         ----------
@@ -56,7 +56,7 @@ class RuleComplex(Rule):
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict
     ):
-        """Selects value in machine and implements it in other_dict
+        """Selects value in machine and implements it in other_dict.
 
         Parameters
         ----------
@@ -86,7 +86,7 @@ class RuleComplex(Rule):
         return other_dict
 
     def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
-        """Selects value in other_dict and implements it in machine
+        """Selects value in other_dict and implements it in machine.
 
         Parameters
         ----------

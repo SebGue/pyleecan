@@ -1,4 +1,4 @@
-"""MagLUT: magnetic results read in a look-up table computed with FEMM (Toyota Prius, 3 x 3 grid)"""
+"""MagLUT: magnetic results read in a look-up table computed with FEMM (Toyota Prius, 3 x 3 grid)."""
 
 import numpy as np
 import pytest
@@ -16,7 +16,7 @@ IQ = [0.0, 100.0, 200.0]
 
 
 def loss_dict():
-    """Loss models of the magnetic model: core losses of the stator, magnet losses"""
+    """Loss models of the magnetic model: core losses of the stator, magnet losses."""
     return {
         "stator core": LossModelSteinmetz(group="stator core"),
         "rotor magnets": LossModelMagnet(group="rotor magnets"),
@@ -24,7 +24,7 @@ def loss_dict():
 
 
 def simulation(N0, Id, Iq, mag):
-    """Simulation of the Toyota Prius at one operating point"""
+    """Simulation of the Toyota Prius at one operating point."""
     simu = Simu1(name="mag_lut", machine=load_machine("Toyota_Prius"))
     simu.input = InputCurrent(
         OP=OPdq(N0=N0, Id_ref=Id, Iq_ref=Iq), Nt_tot=16, Na_tot=1024
@@ -35,7 +35,7 @@ def simulation(N0, Id, Iq, mag):
 
 @pytest.fixture(scope="module")
 def LUT():
-    """Table at 1000 rpm, with the outputs of its simulations, their mesh solutions and losses"""
+    """Table at 1000 rpm, with the outputs of its simulations, their mesh solutions and losses."""
     mag = MagFEMM(
         is_periodicity_a=True,
         is_periodicity_t=True,
@@ -64,7 +64,7 @@ def mag_lut(LUT, **kwargs):
 
 @pytest.mark.femm
 def test_other_speed(LUT):
-    """Results of the table at 2000 rpm: same torque, time axis divided by 2, power doubled"""
+    """Results of the table at 2000 rpm: same torque, time axis divided by 2, power doubled."""
     output = simulation(2000, -50, 100, mag_lut(LUT, is_get_meshsolution=True)).run()
     ref = LUT.output_list[4]  # Id = -50, Iq = 100
     assert ref.elec.OP.get_Id_Iq() == {"Id": -50, "Iq": 100}
@@ -89,7 +89,7 @@ def test_not_in_table(LUT):
 
 @pytest.mark.femm
 def test_multi_simulation(LUT):
-    """Operating points read in the table, one table shared by the simulations (not one copy each)"""
+    """Operating points read in the table, one table shared by the simulations (not one copy each)."""
     simu = simulation(1000, 0, 0, mag_lut(LUT))
     OP = np.array([[1000.0, -100, 200], [1500.0, 0, 100]])
     simu.var_simu = VarLoadCurrent(is_keep_all_output=True)
@@ -105,7 +105,7 @@ def test_multi_simulation(LUT):
 
 @pytest.mark.femm
 def test_grid(LUT):
-    """Grid of a table computed with FEMM: torque of the table, positive inductances"""
+    """Grid of a table computed with FEMM: torque of the table, positive inductances."""
     grid = LUT.get_grid()
     assert grid.Tem_av[1, 1] == LUT.output_list[4].mag.Tem_av
     for name in ("Lds", "Lqs", "Ldi", "Lqi"):
@@ -116,7 +116,7 @@ def test_grid(LUT):
 @pytest.mark.femm
 def test_losses(LUT):
     """Losses at 2000 rpm: on the mesh solution of the table (mesh solution removed then), from its coefficients;
-    the same as the ones of the table at the frequency of the simulation"""
+    the same as the ones of the table at the frequency of the simulation."""
     out_mesh = simulation(2000, -50, 100, mag_lut(LUT, loss_dict=loss_dict())).run()
     assert out_mesh.mag.meshsolution is None  # Not asked
     out_coeff = simulation(

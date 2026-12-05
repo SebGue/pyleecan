@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 
 class Simulation(PyleecanModel):
-    """Abstract class for the simulation
+    """Abstract class for the simulation.
 
     Attributes
     ----------
@@ -118,7 +118,7 @@ class Simulation(PyleecanModel):
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Return the OP matrix of the simulation
-        Single speed simulation return a single line matrix
+        Single speed simulation return a single line matrix.
 
         Parameters
         ----------
@@ -144,7 +144,7 @@ class Simulation(PyleecanModel):
             return var_load.get_OP_array(arg_list)
 
     def get_var_load(self):
-        """Return the VarLoad object from var_simu or var_simu.var_simu
+        """Return the VarLoad object from var_simu or var_simu.var_simu.
 
         Parameters
         ----------
@@ -166,7 +166,7 @@ class Simulation(PyleecanModel):
         return None
 
     def init_logger(self, output: Output) -> None:
-        """Create all the logger for the simulation
+        """Create all the logger for the simulation.
 
         Parameters
         ----------
@@ -221,7 +221,7 @@ class Simulation(PyleecanModel):
             get_logger(self).info(msg)
 
     def run(self, output: Output | XOutput | None = None) -> Output:
-        """Run the simulation and optionnaly its multisimulation
+        """Run the simulation and optionnaly its multisimulation.
 
         Parameters
         ----------

@@ -17,7 +17,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineSIPMSM(MachineSync):
-    """Inset and Surface Permanent Magnet Synchronous Machine
+    """Inset and Surface Permanent Magnet Synchronous Machine.
 
     Attributes
     ----------
@@ -33,7 +33,7 @@ class MachineSIPMSM(MachineSync):
     """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
+        """Check that the Machine object is correct.
 
         Parameters
         ----------
@@ -75,7 +75,7 @@ class MachineSIPMSM(MachineSync):
             raise M2C_MagnetTooLarge("The airgap is too small for the magnet")
 
     def get_machine_type(self):
-        """Return a string with the may information about the machine architecture
+        """Return a string with the may information about the machine architecture.
 
         Parameters
         ----------

@@ -20,7 +20,7 @@ from pyleecan.definitions import dict_2D
 # python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_lam_hole_ns.py
 @pytest.mark.femm
 def test_FEMM_LamHoleNS(tmp_path):
-    """Validation of LamHoleNS in FEMM"""
+    """Validation of LamHoleNS in FEMM."""
     res_path = join(tmp_path, "LamHoleNS")
     if not isdir(res_path):
         makedirs(res_path)

@@ -145,7 +145,7 @@ def change_referential_waveform(
     ta_out: tuple = (),
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, tuple, tuple]:
     """Change referential of input 3D array defined on time, angle and z given input rotation speed
-    (algebric to include rotation direction)
+    (algebric to include rotation direction).
 
     Parameters
     ----------

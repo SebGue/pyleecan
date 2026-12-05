@@ -38,7 +38,7 @@ OUT_ALPHA = ("out_alpha", "alpha", "rad", lambda hole, lam: hole.comp_alpha(lam=
 
 
 class HolePage(DraftPage):
-    """Page to set a hole
+    """Page to set a hole.
 
     The magnets are not drafts: their widgets only have valid values.
     """
@@ -63,7 +63,7 @@ class HolePage(DraftPage):
     """Schematics of the hole without magnet"""
 
     def __init__(self, hole=None, material_dict=None, lam=None, machine=None):
-        """Initialize the page according to the hole
+        """Initialize the page according to the hole.
 
         Parameters
         ----------
@@ -85,16 +85,16 @@ class HolePage(DraftPage):
         self.start(hole)
 
     def check(self):
-        """Message of what is wrong in the hole being edited (None if it is valid)"""
+        """Message of what is wrong in the hole being edited (None if it is valid)."""
         return self.find_problem()
 
     def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
+        """Message of what is wrong in the draft (None: valid)."""
         return self.check_hole(self.hole, self.lamination)
 
     @classmethod
     def check_hole(cls, hole, lam):
-        """Check that a hole is set and valid
+        """Check that a hole is set and valid.
 
         Parameters
         ----------
@@ -123,7 +123,7 @@ class HolePage(DraftPage):
         return None
 
     def comp_output(self):
-        """Update the output with the computed values"""
+        """Update the output with the computed values."""
         unit = gui_option.unit
         is_valid = self.find_problem() is None
         lam = self.lamination
@@ -143,28 +143,28 @@ class HolePage(DraftPage):
             getattr(self, widget).setText(f"{label}: {text}")
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         return self.image if self.has_magnet() else self.empty_image
 
     def get_object(self):
-        """Object of the machine"""
+        """Object of the machine."""
         return self.edited_hole
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         return self.g_output
 
     def has_magnet(self):
-        """False if there is no magnet to set (SyRM)"""
+        """False if there is no magnet to set (SyRM)."""
         return getattr(self.hole, "magnet_0", None) is not None
 
     @property
     def hole(self):
-        """Hole being edited (draft)"""
+        """Hole being edited (draft)."""
         return self.draft.obj
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         for widget, name in self.mats.items():
             w_mat = getattr(self, widget)
             w_mat.setText(name)
@@ -184,12 +184,12 @@ class HolePage(DraftPage):
 
     @property
     def lamination(self):
-        """Lamination with the hole being edited"""
+        """Lamination with the hole being edited."""
         holes = [self.hole if hole is self.edited_hole else hole for hole in self.lam.hole]
         return self.lam.model_copy(update={"hole": holes})
 
     def set_object(self, obj):
-        """Replace the hole of the lamination"""
+        """Replace the hole of the lamination."""
         for ii, hole in enumerate(self.lam.hole):
             if hole is self.edited_hole:
                 self.lam.hole[ii] = obj
@@ -197,7 +197,7 @@ class HolePage(DraftPage):
                 return
 
     def update_mat(self, w_mat, name):
-        """List of the materials (the default one is set if there is none)"""
+        """List of the materials (the default one is set if there is none)."""
         obj, attribute = self.get_object(), name
         if name != "mat_void":
             obj, attribute = getattr(self.hole, name), "mat_type"
@@ -205,7 +205,7 @@ class HolePage(DraftPage):
 
 
 def empty_magnet():
-    """New magnet of a hole, whose material and length are set after"""
+    """New magnet of a hole, whose material and length are set after."""
     # Parallel: what FEMM used for the magnets without type (v1 GUI)
     magnet = Magnet(type_magnetization=1, Lmag=None)
     set_empty(magnet, "mat_type")
@@ -213,7 +213,7 @@ def empty_magnet():
 
 
 def empty_hole(page, Zh=None, magnet=None):
-    """New hole for a page, with the fields to fill empty
+    """New hole for a page, with the fields to fill empty.
 
     Parameters
     ----------
@@ -247,7 +247,7 @@ def empty_hole(page, Zh=None, magnet=None):
 
 
 def first_magnet(hole):
-    """First magnet of a hole, a new one if it has none"""
+    """First magnet of a hole, a new one if it has none."""
     magnet = getattr(hole, "magnet_0", None)
     if magnet is None:
         magnets = getattr(hole, "magnet_dict", None) or {}
@@ -256,24 +256,24 @@ def first_magnet(hole):
 
 
 class MagnetsPage(HolePage):
-    """Page of a hole whose magnets can be removed (checkboxes is_magnet_X)"""
+    """Page of a hole whose magnets can be removed (checkboxes is_magnet_X)."""
 
     magnet_fields = ()
     """Fields not used without magnet (SyRM)"""
 
     def has_magnet(self):
-        """True if the holes of the machine can have magnets"""
+        """True if the holes of the machine can have magnets."""
         return not isinstance(self.machine, MachineSyRM)
 
     def init_draft(self):
-        """Values of the draft to set before the page shows them"""
+        """Values of the draft to set before the page shows them."""
         if not self.has_magnet():
             for name in self.magnet_fields:
                 if getattr(self.hole, name) != 0:
                     self.draft.set(name, 0)
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         super().init_page()
         if not self.has_magnet():
             for name in self.magnet_fields:
@@ -287,7 +287,7 @@ class MagnetsPage(HolePage):
             check.toggled.connect(partial(self.set_magnet, widget, name))
 
     def set_magnet(self, widget, name, is_checked):
-        """Signal to add or remove a magnet"""
+        """Signal to add or remove a magnet."""
         self.draft.set(name, empty_magnet() if is_checked else None)
         w_mat = getattr(self, widget)
         w_mat.setEnabled(is_checked)

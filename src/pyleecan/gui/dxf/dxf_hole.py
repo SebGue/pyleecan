@@ -59,13 +59,13 @@ IS_ADD_LINE_ID = False
 
 
 class DXF_Hole(Ui_DXF_Hole, QDialog):
-    """Dialog to create HoleUD objects from DXF files"""
+    """Dialog to create HoleUD objects from DXF files."""
 
     convert_dxf_with_FEMM = convert_dxf_with_FEMM
     """Conversion of a DXF file by FEMM (attribute: replaced in the tests)"""
 
     def __init__(self, dxf_path=None, Zh=None, Lmag=None, lam=None):
-        """Initialize the Dialog
+        """Initialize the Dialog.
 
         Parameters
         ----------
@@ -170,7 +170,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.show()
 
     def add_surface(self):
-        """Validate the selection and create a surface object
+        """Validate the selection and create a surface object.
 
         Parameters
         ----------
@@ -252,7 +252,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.remove_selection()
 
     def check_selection(self):
-        """Check if every line in the selection form a surface
+        """Check if every line in the selection form a surface.
 
         Parameters
         ----------
@@ -279,7 +279,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         """Calculate connection matrices:
             - line2point: start point id and end point id for each line (ndarray[Nline, 2])
             - point2lines: lines id connected to each point (list[Npoints, n])
-            - point_coord: matrix of points coordinates (ndarray[Npoint, 2])
+            - point_coord: matrix of points coordinates (ndarray[Npoint, 2]).
 
         Parameters
         ----------
@@ -326,7 +326,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.point_coord[:, 1] = np.imag(point_coord)
 
     def delete_surface(self):
-        """Delete a selected surface
+        """Delete a selected surface.
 
         Parameters
         ----------
@@ -338,7 +338,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.w_surface_list.removeRow(nrow)
 
     def enable_magnetization(self):
-        """Enable/Disable the combobox/float edit for magnetization according to type"""
+        """Enable/Disable the combobox/float edit for magnetization according to type."""
         for ii in range(self.w_surface_list.rowCount()):
             if self.get_combobox(ii, TYPE_COL).currentIndex() == 0:
                 self.w_surface_list.cellWidget(ii, REF_COL).setEnabled(False)
@@ -348,12 +348,12 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 self.w_surface_list.cellWidget(ii, OFF_COL).setEnabled(True)
 
     def enable_tolerance(self):
-        """Enable/Disable tolerance widget"""
+        """Enable/Disable tolerance widget."""
         self.lf_tol.setEnabled(self.is_convert.isChecked())
         self.in_tol.setEnabled(self.is_convert.isChecked())
 
     def get_closest_line_id(self, X, Y):
-        """Get closest line id to input X and Y coordinates
+        """Get closest line id to input X and Y coordinates.
 
         Parameters
         ----------
@@ -394,13 +394,13 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         return closest_id
 
     def get_combobox(self, row, column) -> QComboBox:
-        """Combobox of the table of the surfaces (type or reference line)"""
+        """Combobox of the table of the surfaces (type or reference line)."""
         return cast(QComboBox, self.w_surface_list.cellWidget(row, column))
 
     def get_connected_lines(self, connected_lines, lin_curr, pt_curr):
         """Get connected lines to the current line starting at the current point
         (need to call method on both end points of the lines)
-        return if the connected lines results in a closed surface and extend connected_lines
+        return if the connected lines results in a closed surface and extend connected_lines.
 
         Parameters
         ----------
@@ -443,7 +443,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         return is_closed
 
     def get_hole(self):
-        """Generate the HoleUD object corresponding to the selected surfaces
+        """Generate the HoleUD object corresponding to the selected surfaces.
 
         Parameters
         ----------
@@ -563,7 +563,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         return hole
 
     def highlight_surface(self):
-        """Highlight a surface to find it on the viewer
+        """Highlight a surface to find it on the viewer.
 
         Parameters
         ----------
@@ -597,7 +597,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 )
 
     def init_graph(self):
-        """Initialize the viewer
+        """Initialize the viewer.
 
         Parameters
         ----------
@@ -643,7 +643,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         # Setup interaction with graph
         def select_line(event):
-            """Function to select/unselect the closest line from click"""
+            """Function to select/unselect the closest line from click."""
             # Ignore if matplotlib action is clicked
             is_ignore = False
             for action in self.toolbar.actions():
@@ -717,7 +717,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                     self.canvas.draw()
 
         def zoom(event):
-            """Function to zoom/unzoom according the mouse wheel"""
+            """Function to zoom/unzoom according the mouse wheel."""
 
             base_scale = 0.8  # Scaling factor
             # get the current x and y limits
@@ -756,7 +756,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         axes.set_axis_off()
 
     def open_document(self):
-        """Open a new dxf in the viewer
+        """Open a new dxf in the viewer.
 
         Parameters
         ----------
@@ -801,11 +801,11 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             )
 
     def open_tuto(self):
-        """Open the tutorial video in a web browser"""
+        """Open the tutorial video in a web browser."""
         QDesktopServices.openUrl(QUrl(self.url))
 
     def plot(self):
-        """Plot the current state of the hole
+        """Plot the current state of the hole.
 
         Parameters
         ----------
@@ -824,7 +824,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             self.lam.plot(fig=fig, ax=ax2)
 
     def remove_selection(self):
-        """Remove the selection"""
+        """Remove the selection."""
         # Remove selection
         self.selected_line = np.zeros(len(self.line_list), dtype=int)
         # Redraw all the lines (in black)
@@ -835,7 +835,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.canvas.draw()
 
     def save(self):
-        """Save the HoleUD object in a json file
+        """Save the HoleUD object in a json file.
 
         Parameters
         ----------
@@ -862,13 +862,13 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 )
 
     def set_center(self):
-        """Update the position of the center"""
+        """Update the position of the center."""
         self.Zcenter = self.lf_center_x.value() + 1j * self.lf_center_y.value()
         self.update_graph()
 
     def sort_lines(self):
         """Sort selected lines so that current line's starting point is the same as previous line's ending point
-        and that current line's ending point is the same as next line's start point
+        and that current line's ending point is the same as next line's start point.
 
         Parameters
         ----------
@@ -916,7 +916,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         return curve_list, str_list
 
     def update_graph(self):
-        """Clean and redraw all the lines in viewer
+        """Clean and redraw all the lines in viewer.
 
         Parameters
         ----------

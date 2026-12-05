@@ -16,7 +16,7 @@ def other_to_P(
     other_dict: dict,
     other_unit_dict: dict,
 ) -> Machine:
-    """Conversion of winding
+    """Conversion of winding.
 
     Parameters
     ----------
@@ -61,7 +61,7 @@ def P_to_other(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> dict:
-    """conversion obj machine in dict
+    """Conversion obj machine in dict.
 
     Parameters
     ----------

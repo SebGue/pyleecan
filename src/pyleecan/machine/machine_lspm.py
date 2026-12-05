@@ -11,7 +11,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineLSPM(MachineSync):
-    """Line Start Permanent Magnet Machine
+    """Line Start Permanent Magnet Machine.
 
     Attributes
     ----------
@@ -27,7 +27,7 @@ class MachineLSPM(MachineSync):
     """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
+        """Check that the Machine object is correct.
 
         Parameters
         ----------
@@ -58,7 +58,7 @@ class MachineLSPM(MachineSync):
             )
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
+        """Return a string with the may information about the machine architecture.
 
         Parameters
         ----------

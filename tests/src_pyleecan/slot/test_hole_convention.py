@@ -14,7 +14,7 @@ from pyleecan.slot.hole_m51 import HoleM51
 
 
 def test_plot_radius(tmp_path):
-    """Plot the min/max radius of the Hole"""
+    """Plot the min/max radius of the Hole."""
     plt.close("all")
     BMW = load_machine("BMW_i3")
 
@@ -84,7 +84,7 @@ def test_plot_radius(tmp_path):
 
 
 def test_plot_magnet_id(tmp_path):
-    """Plot magnet_0, 1 and 2"""
+    """Plot magnet_0, 1 and 2."""
     plt.close("all")
     rotor = LamHole(
         Rint=45e-3 / 2, Rext=81.5e-3, is_stator=False, is_internal=True, L1=0.9
@@ -138,7 +138,7 @@ def test_plot_magnet_id(tmp_path):
 
 
 def test_plot_hole_RTS(tmp_path):
-    """Run at the begining of every test to setup the machine"""
+    """Run at the begining of every test to setup the machine."""
     plt.close("all")
     rotor = LamHole(
         Rint=45e-3 / 2, Rext=81.5e-3, is_stator=False, is_internal=True, L1=0.9

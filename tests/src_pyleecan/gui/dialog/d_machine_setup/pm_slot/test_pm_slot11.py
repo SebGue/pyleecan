@@ -17,7 +17,7 @@ import pytest
 
 
 class TestPMSlot11(object):
-    """Test that the widget PMSlot11 behave like it should"""
+    """Test that the widget PMSlot11 behave like it should."""
 
     material_dict = {LIB_KEY: list(), MACH_KEY: list()}
     material_dict[LIB_KEY] = [
@@ -36,7 +36,7 @@ class TestPMSlot11(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPMSlot11")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -45,11 +45,11 @@ class TestPMSlot11(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_H0.value() == 0.10
         assert self.widget.lf_H1.value() == 0.15
@@ -59,7 +59,7 @@ class TestPMSlot11(object):
         assert self.widget.c_W1_unit.currentText() == "rad"
 
     def test_set_W0(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         # Check Unit
         assert self.widget.c_W0_unit.currentText() == "rad"
         # Change value in GUI
@@ -72,7 +72,7 @@ class TestPMSlot11(object):
         assert self.test_obj.slot.W0 == 0.31
 
     def test_set_W0_deg(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         # Check Unit
         self.widget.c_W0_unit.setCurrentIndex(1)
         assert self.widget.c_W0_unit.currentText() == "deg"
@@ -86,7 +86,7 @@ class TestPMSlot11(object):
         assert self.test_obj.slot.W0 == pi / 4
 
     def test_change_unit_W0(self):
-        """Check that the value of W0 is updated if the unit is changed"""
+        """Check that the value of W0 is updated if the unit is changed."""
         assert self.widget.lf_W0.value() == 0.13
         assert self.widget.c_W0_unit.currentText() == "rad"
 
@@ -99,7 +99,7 @@ class TestPMSlot11(object):
         assert self.test_obj.slot.W0 == pytest.approx(0.13 * pi / 180, rel=0.1)
 
     def test_set_W1(self):
-        """Check that the Widget allow to update W1"""
+        """Check that the Widget allow to update W1."""
         # Check Unit
         assert self.widget.c_W0_unit.currentText() == "rad"
         # Change value in GUI
@@ -112,7 +112,7 @@ class TestPMSlot11(object):
         assert self.test_obj.slot.W1 == 0.33
 
     def test_set_W1_deg(self):
-        """Check that the Widget allow to update W1"""
+        """Check that the Widget allow to update W1."""
         # Check Unit
         self.widget.c_W1_unit.setCurrentIndex(1)
         assert self.widget.c_W1_unit.currentText() == "deg"
@@ -126,7 +126,7 @@ class TestPMSlot11(object):
         assert self.test_obj.slot.W1 == pi / 4
 
     def test_change_unit_W1(self):
-        """Check that the value of W1 is updated if the unit is changed"""
+        """Check that the value of W1 is updated if the unit is changed."""
         assert self.widget.lf_W1.value() == 0.14
         assert self.widget.c_W1_unit.currentText() == "rad"
 
@@ -139,7 +139,7 @@ class TestPMSlot11(object):
         assert self.test_obj.slot.W1 == pytest.approx(0.14 * pi / 180, rel=0.1)
 
     def test_set_H0(self):
-        """Check that the Widget allow to update H0"""
+        """Check that the Widget allow to update H0."""
         # Check Unit
         assert self.widget.unit_H0.text() == "[m]"
         # Change value in GUI
@@ -152,7 +152,7 @@ class TestPMSlot11(object):
         assert self.test_obj.slot.H0 == 0.34
 
     def test_set_H1(self):
-        """Check that the Widget allow to update H1"""
+        """Check that the Widget allow to update H1."""
         # Check Unit
         assert self.widget.unit_H1.text() == "[m]"
         # Change value in GUI
@@ -165,13 +165,13 @@ class TestPMSlot11(object):
         assert self.test_obj.slot.H1 == pytest.approx(0.36)
 
     def test_output_txt(self):
-        """Check that the Output text is computed and correct"""
+        """Check that the Output text is computed and correct."""
         self.test_obj.slot = SlotM11(H0=0.005, H1=0.005, W0=0.01, W1=0.01)
         self.widget = PMSlot11(self.test_obj, material_dict=self.material_dict)
         assert self.widget.w_out.out_slot_height.text() == "Slot height: 0.005 [m]"
 
     def test_check(self):
-        """Check that the check is working correctly"""
+        """Check that the check is working correctly."""
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.9)
         # H0
         self.test_obj.slot = incomplete(SlotM11, H0=None, H1=0.10, W0=0.10, W1=0.10)
@@ -213,7 +213,7 @@ class TestPMSlot11(object):
         assert self.widget.check(self.test_obj) is None
 
     def test_set_Wkey(self):
-        """Check that the Widget allow to update Wkey"""
+        """Check that the Widget allow to update Wkey."""
 
         # test if widget is disabled if notch_obj=None
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
@@ -265,7 +265,7 @@ class TestPMSlot11(object):
         assert self.widget.slot.W1 == 0.61
 
     def test_set_Hkey(self):
-        """Check that the Widget allow to update Hkey"""
+        """Check that the Widget allow to update Hkey."""
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
         self.test_obj.slot = SlotM11(H0=0.10, W0=0.13, W1=0.14, H1=0.15)
         self.mat1 = Material(name="Steel1")

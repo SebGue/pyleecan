@@ -9,10 +9,10 @@ from pyleecan.gui import gui_option
 
 
 class WWSlotOut(QGroupBox):
-    """Setup of QGroupBox for output for Winding Slot"""
+    """Setup of QGroupBox for output for Winding Slot."""
 
     def __init__(self, parent=None):
-        """Initialize the widget"""
+        """Initialize the widget."""
 
         QGroupBox.__init__(self, parent)
         # Set main widget
@@ -49,7 +49,7 @@ class WWSlotOut(QGroupBox):
         # self.main_layout.addWidget(self)
 
     def comp_output(self):
-        """Update the Output with the computed values
+        """Update the Output with the computed values.
 
         Parameters
         ----------

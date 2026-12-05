@@ -52,13 +52,13 @@ class WMatSelect(Ui_WMatSelect, QWidget):
 
     def emit_save(self):
         """
-        Emit saveNeeded if a material has been edited
+        Emit saveNeeded if a material has been edited.
         """
         self.saveNeeded.emit()
 
     def s_open_matlib(self):
         """
-        Open the GUI (DMatLib widget) to Edit the Material library
+        Open the GUI (DMatLib widget) to Edit the Material library.
 
         Parameters
         ----------
@@ -87,7 +87,7 @@ class WMatSelect(Ui_WMatSelect, QWidget):
     def set_mat_type(self, index=None):
         """
         Signal to set the referenced material from the material libary
-        by the selected Combobox index
+        by the selected Combobox index.
 
         Parameters
         ----------
@@ -110,7 +110,7 @@ class WMatSelect(Ui_WMatSelect, QWidget):
 
     def setText(self, txt):
         """
-        Set the Label's text
+        Set the Label's text.
 
         Parameters
         ----------
@@ -122,7 +122,7 @@ class WMatSelect(Ui_WMatSelect, QWidget):
         self.in_mat_type.setText(txt)
 
     def update_mat_list(self):
-        """Update the combobox with the new materials
+        """Update the combobox with the new materials.
 
         Parameters
         ----------

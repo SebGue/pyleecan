@@ -8,7 +8,7 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 
 
 class MagPage(SlotPage):
-    """Page to set a slot with a magnet (widget w_mag), or a notch
+    """Page to set a slot with a magnet (widget w_mag), or a notch.
 
     The magnet is not a draft: its widgets only have valid values.
     """
@@ -24,13 +24,13 @@ class MagPage(SlotPage):
     """Schematics of the notch, without _int_rotor or _ext_stator"""
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         if self.is_notch:
             return self.side_image(self.notch_image)
         return super().get_image()
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         if self.is_notch:
             self.w_mag.hide()
         else:
@@ -40,14 +40,14 @@ class MagPage(SlotPage):
         self.w_mag.saveNeeded.connect(self.saveNeeded)
 
     def side_image(self, name):
-        """Name of a schematics for the side of the notch"""
+        """Name of a schematics for the side of the notch."""
         is_internal = self.edited_lamination.is_internal
         return name + ("_int_rotor" if is_internal else "_ext_stator")
 
 
 class KeyPage(MagPage):
     """Page to set a slot with a magnet, or a notch which can have a key of the size of the
-    magnet (W1, H1)"""
+    magnet (W1, H1)."""
 
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
@@ -60,12 +60,12 @@ class KeyPage(MagPage):
     """Schematics of the notch with a key, without _int_rotor or _ext_stator"""
 
     def init_draft(self):
-        """Values of the draft to set before the page shows them"""
+        """Values of the draft to set before the page shows them."""
         if self.is_notch and self.notch_obj.key_mat is None:
             self.clear_key()
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         super().init_page()
         self.g_key.setVisible(self.is_notch)
         if not self.is_notch:
@@ -78,14 +78,14 @@ class KeyPage(MagPage):
         self.w_key_mat.saveNeeded.connect(self.saveNeeded)
 
     def clear_key(self):
-        """No key: W1 and H1 are not used"""
+        """No key: W1 and H1 are not used."""
         for name in ("W1", "H1"):
             self.draft.errors.pop(name, None)
             if getattr(self.slot, name) != 0:
                 self.draft.set(name, 0)
 
     def update_key(self):
-        """Widgets of the key"""
+        """Widgets of the key."""
         is_key = self.g_key.isChecked()
         if is_key:
             self.w_key_mat.update_widget(self.notch_obj, "key_mat", self.material_dict)
@@ -100,7 +100,7 @@ class KeyPage(MagPage):
         self.w_key_mat.setEnabled(is_key)
 
     def set_key(self, is_checked):
-        """Signal to add or remove the key"""
+        """Signal to add or remove the key."""
         if is_checked:
             for name in ("W1", "H1"):  # To fill
                 self.draft.set(name, None)
@@ -111,7 +111,7 @@ class KeyPage(MagPage):
         self.draft_changed()
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         if self.is_notch and self.g_key.isChecked():
             return self.side_image(self.key_image)
         return super().get_image()

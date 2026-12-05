@@ -181,7 +181,7 @@ def test_page(qapp, page_type, slot_type):
 
 @pytest.mark.parametrize("page_type, slot_type", CASES)
 def test_units(qapp, page_type, slot_type):
-    """The unit of the class is one of the widgets, or there is a combobox"""
+    """The unit of the class is one of the widgets, or there is a combobox."""
     page = page_type(make(slot_type), MATERIALS)
     for name in page.fields:
         unit = page.float_fields[name].edit.unit
@@ -197,7 +197,7 @@ def test_units(qapp, page_type, slot_type):
 
 
 def test_no_geometry(qapp):
-    """Design rules fulfilled, but no geometry"""
+    """Design rules fulfilled, but no geometry."""
     lam = make(SlotW16, W0=0.1, W3=0.36, H0=5e-3, H2=0.03, R1=5e-3)
     assert lam.slot.check(lam=lam) is None
     page = PWSlot16(lam)
@@ -295,7 +295,7 @@ def test_length_of_magnet(qapp):
 
 @pytest.mark.parametrize("page_type", [PMSlot10, PMSlot11])
 def test_key(qapp, page_type):
-    """The size of the magnet is the one of the key of a notch"""
+    """The size of the magnet is the one of the key of a notch."""
     lam = make(page_type.slot_type, W0=0.02, H0=2e-3)
     notch = NotchEvenDist(notch_shape=lam.slot)
     page = page_type(lam, MATERIALS, notch_obj=notch)
@@ -334,7 +334,7 @@ def test_circ(qapp):
 
 
 def test_angle_of_pole(qapp):
-    """The unit of the combobox was ignored"""
+    """The unit of the combobox was ignored."""
     lam = make(PWSlot63.slot_type)
     page = PWSlot63(lam)
     page.c_H1_unit.setCurrentIndex(1)
@@ -343,7 +343,7 @@ def test_angle_of_pole(qapp):
 
 
 def test_material_replaced(qapp):
-    """The library dialog replaces a renamed material in the machine: the draft follows"""
+    """The library dialog replaces a renamed material in the machine: the draft follows."""
     lam = make(PWSlot14.slot_type)
     lam.slot.wedge_mat = MATERIALS[LIB_KEY][0]
     page = PWSlot14(lam, MATERIALS)

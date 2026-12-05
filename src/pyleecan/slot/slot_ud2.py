@@ -18,12 +18,12 @@ if TYPE_CHECKING:
 
 
 class SlotUD2(Slot):
-    """"User defined" Slot from a line list and a surface
+    """"User defined" Slot from a line list and a surface.
 
     Attributes
     ----------
     line_list : [Line], default []
-        list of line to draw the edges of the slot
+        List of line to draw the edges of the slot
     active_surf : Surface, default Surface()
         Active surface of the Slot
     split_active_surf_dict : dict or None, default None
@@ -33,7 +33,7 @@ class SlotUD2(Slot):
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """list of line to draw the edges of the slot"""
+    """List of line to draw the edges of the slot"""
     active_surf: Surface = Field(default_factory=lambda: import_class("Surface")())
     """Active surface of the Slot"""
     split_active_surf_dict: dict[str, Any] | None = None
@@ -45,7 +45,7 @@ class SlotUD2(Slot):
     """Fields set by a custom setter (_set_<field>)"""
 
     def _set_split_active_surf_dict(self, value) -> None:
-        """setter of split_active_surf_dict"""
+        """Setter of split_active_surf_dict."""
         if type(value) is dict:
             for key, obj_list in value.items():
                 if type(obj_list) is list:
@@ -61,7 +61,7 @@ class SlotUD2(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
-        in the list
+        in the list.
 
         Parameters
         ----------
@@ -92,7 +92,7 @@ class SlotUD2(Slot):
     ):
         """Split the slot active area in several zone
         This method assume that the active area is centered on X axis and symetrical
-        Otherwise a dedicated build_geometry_active method must be provided
+        Otherwise a dedicated build_geometry_active method must be provided.
 
         Parameters
         ----------
@@ -145,7 +145,7 @@ class SlotUD2(Slot):
             )
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotUD2 is correctly defined
+        """Check that the SlotUD2 is correctly defined.
 
         Parameters
         ----------
@@ -180,7 +180,7 @@ class SlotUD2(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------

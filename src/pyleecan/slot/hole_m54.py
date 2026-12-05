@@ -41,7 +41,7 @@ if TYPE_CHECKING:
 
 
 class HoleM54(Hole):
-    """Arc Hole for SyRM
+    """Arc Hole for SyRM.
 
     Attributes
     ----------
@@ -111,7 +111,7 @@ class HoleM54(Hole):
     ) -> list:
         """Compute the curve (Arc) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in the
-        list
+        list.
 
         Parameters
         ----------
@@ -172,7 +172,7 @@ class HoleM54(Hole):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM54 object is correct
+        """Check that the HoleM54 object is correct.
 
         Parameters
         ----------
@@ -211,7 +211,7 @@ class HoleM54(Hole):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
@@ -233,7 +233,7 @@ class HoleM54(Hole):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the hole
+        """Compute the radius of the min and max circle that contains the hole.
 
         Parameters
         ----------
@@ -263,7 +263,7 @@ class HoleM54(Hole):
         return (Rmin, Rmax)
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the complete surface of the Hole
+        """Compute the complete surface of the Hole.
 
         Parameters
         ----------
@@ -299,7 +299,7 @@ class HoleM54(Hole):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

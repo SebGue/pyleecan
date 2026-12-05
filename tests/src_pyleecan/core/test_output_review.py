@@ -49,7 +49,7 @@ def test_plot_pareto_needs_solver(xoutput):
 
 
 def test_print_memory(xoutput, capsys):
-    """Infinite recursion before in a daughter class"""
+    """Infinite recursion before in a daughter class."""
     from pyleecan.output.lut_dq import LUTdq
 
     LUTdq(simu=Simu1()).print_memory()
@@ -61,7 +61,7 @@ def test_print_memory(xoutput, capsys):
 
 
 def test_size():
-    """With the fields and their items"""
+    """With the fields and their items."""
     empty = OutLossModel(coeff_dict={})
     full = OutLossModel(loss_density=np.ones((100, 1000)), coeff_dict={})
     assert getsizeof(full) - getsizeof(empty) > 100 * 1000 * 8 - 200
@@ -85,7 +85,7 @@ def test_loss_scalar():
 
 
 def test_failed_simulation_output():
-    """A simulation which failed (stop_if_error=False) has no output: the error says so"""
+    """A simulation which failed (stop_if_error=False) has no output: the error says so."""
     xoutput = XOutput(output_list=[Output(), None])
     assert xoutput.get_output(0) is xoutput.output_list[0]
     with pytest.raises(ValueError, match="simulation 1 failed"):
@@ -94,7 +94,7 @@ def test_failed_simulation_output():
 
 
 def test_loss_without_density():
-    """Losses are combined with their densities"""
+    """Losses are combined with their densities."""
     with pytest.raises(ValueError, match="a loss density is missing"):
         OutLossModel(name="a", loss_density=np.ones(2)) + OutLossModel(name="b")
     total = OutLossModel(name="a", group="g", loss_density=np.ones(2)) + OutLossModel(
@@ -110,7 +110,7 @@ def test_loss_scalar_without_felec():
 
 
 def test_mag_meshsolution_not_stored():
-    """OutMag.get_meshsolution without mesh solution: what to run"""
+    """OutMag.get_meshsolution without mesh solution: what to run."""
     from pyleecan._core.errors import FieldMissingError
 
     with pytest.raises(FieldMissingError, match="is_get_meshsolution=True"):

@@ -17,11 +17,11 @@ from numpy import pi
 
 
 class TestDAVDuctPolar(object):
-    """Test that the widget DAVDuct behave like it should"""
+    """Test that the widget DAVDuct behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         if not QtWidgets.QApplication.instance():
             self.app = QtWidgets.QApplication(sys.argv)
@@ -43,7 +43,7 @@ class TestDAVDuctPolar(object):
         self.app.quit()
 
     def test_init_polar(self, setup):
-        """Check that the Widget initialise for polar ventilations"""
+        """Check that the Widget initialise for polar ventilations."""
         # Init the widget with Polar vent
         vent = list()
         vent.append(VentilationPolar(Zh=1, H0=21e-3, D0=31e-3, W1=41e-3, Alpha0=0))
@@ -132,7 +132,7 @@ class TestDAVDuctPolar(object):
         assert setup["widget"].lam.axial_vent[0].W1 == pi / 20
 
     def test_add_polar(self, setup):
-        """Test that you can add polar ventilation"""
+        """Test that you can add polar ventilation."""
         setup["widget"].b_new.clicked.emit()
 
         assert setup["widget"].tab_vent.count() == 3
@@ -176,7 +176,7 @@ class TestDAVDuctPolar(object):
         assert setup["widget"].tab_vent.widget(2).lf_Alpha0.value() == 0
 
     def test_remove_polar(self, setup):
-        """Test that you can remove polar ventilation"""
+        """Test that you can remove polar ventilation."""
         b_remove = (
             setup["widget"]
             .tab_vent.tabBar()
@@ -198,7 +198,7 @@ class TestDAVDuctPolar(object):
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
     def test_check_PVentPolar(self, setup):
-        """Test that check of PVentPolar"""
+        """Test that check of PVentPolar."""
         lam = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)
         vent = incomplete(VentilationPolar, Zh=1, H0=21e-3, D0=31e-3, W1=41e-3, Alpha0=None)
         assert PVentPolar(vent=vent, lam=lam).check() is None

@@ -8,7 +8,7 @@ from pyleecan.gui.dialog.d_machine_setup.s_preview.ui_s_preview import Ui_SPrevi
 
 
 class SPreview(Ui_SPreview, QWidget):
-    """Step to define the winding conductor"""
+    """Step to define the winding conductor."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -18,7 +18,7 @@ class SPreview(Ui_SPreview, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
@@ -61,7 +61,7 @@ class SPreview(Ui_SPreview, QWidget):
 
     @staticmethod
     def check(machine):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------

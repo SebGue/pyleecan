@@ -31,32 +31,32 @@ if TYPE_CHECKING:
 
 
 class Shaft(PyleecanModel):
-    """Shaft of the rotor
+    """Shaft of the rotor.
 
     Attributes
     ----------
     Lshaft : float or None, default 0.442, minimum 0
-        length of the rotor shaft (used for weight & cost estimation only) [m]
+        Length of the rotor shaft (used for weight & cost estimation only) [m]
     mat_type : Material, default Material()
         Shaft's Material
     Drsh : float, default 0.045, minimum 0
-        diameter of the rotor shaft, used to estimate bearing diameter for friction losses [m]
+        Diameter of the rotor shaft, used to estimate bearing diameter for friction losses [m]
     """
 
     SHAFT_COLOR: ClassVar = PlotValue("COLOR_DICT", "SHAFT_COLOR")
     """Color of the shaft in the plots"""
 
     Lshaft: float | None = Field(default=0.442, ge=0)
-    """length of the rotor shaft (used for weight & cost estimation only) [m]"""
+    """Length of the rotor shaft (used for weight & cost estimation only) [m]"""
     mat_type: Material = Field(default_factory=lambda: Material())
     """Shaft's Material"""
     Drsh: float = Field(default=0.045, ge=0)
-    """diameter of the rotor shaft, used to estimate bearing diameter for friction losses [m]"""
+    """Diameter of the rotor shaft, used to estimate bearing diameter for friction losses [m]"""
 
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0
     ) -> list:
-        """Build the geometry of the shaft
+        """Build the geometry of the shaft.
 
         Parameters
         ----------
@@ -115,7 +115,7 @@ class Shaft(PyleecanModel):
         return surf_list
 
     def comp_mass(self) -> float:
-        """Computation of the Shaft mass
+        """Computation of the Shaft mass.
 
         Parameters
         ----------
@@ -143,7 +143,7 @@ class Shaft(PyleecanModel):
         edgecolor: str | None = None,
         is_show_fig: bool = True,
     ) -> tuple[Figure, Axes]:
-        """Plot the Shaft in a matplotlib fig
+        """Plot the Shaft in a matplotlib fig.
 
         Parameters
         ----------

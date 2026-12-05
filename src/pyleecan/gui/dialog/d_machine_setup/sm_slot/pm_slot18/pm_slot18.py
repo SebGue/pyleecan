@@ -6,7 +6,7 @@ from pyleecan.slot.slot_m18 import SlotM18
 
 
 class PMSlot18(Ui_PMSlot18, MagPage):
-    """Page to set the Slot Magnet Type 18"""
+    """Page to set the Slot Magnet Type 18."""
 
     # Information for Slot combobox
     slot_name = "Ring Magnet"

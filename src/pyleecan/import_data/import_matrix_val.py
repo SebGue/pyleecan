@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class ImportMatrixVal(ImportMatrix):
-    """Import directly the value from the object
+    """Import directly the value from the object.
 
     Attributes
     ----------
@@ -26,7 +26,7 @@ class ImportMatrixVal(ImportMatrix):
     """The matrix to return"""
 
     def get_data(self) -> np.ndarray:
-        """Return the object's matrix
+        """Return the object's matrix.
 
         Parameters
         ----------

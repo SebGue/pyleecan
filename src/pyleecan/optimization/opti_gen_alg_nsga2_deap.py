@@ -44,7 +44,7 @@ if TYPE_CHECKING:
 
 
 class OptiGenAlgNsga2Deap(OptiGenAlg):
-    """Multi-objectives optimization problem with some constraints
+    """Multi-objectives optimization problem with some constraints.
 
     Attributes
     ----------
@@ -56,7 +56,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     """DEAP toolbox"""
 
     def check_cstr(self, indiv: Any) -> bool:
-        """Check the number of constraints violations of the individual
+        """Check the number of constraints violations of the individual.
 
         Parameters
         ----------
@@ -106,7 +106,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         return indiv.cstr_viol == 0
 
     def check_optimization_input(self) -> None:
-        """Check optimization parameters before solving the problem"""
+        """Check optimization parameters before solving the problem."""
 
         logger = get_logger(self)
 
@@ -214,7 +214,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def choseDCD(indiv_1, indiv_2):
-        """Chose between two individuals
+        """Chose between two individuals.
 
         Parameters
         ----------
@@ -257,7 +257,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def create_indiv(create, output: Output, design_var_list: list):
-        """Create individual using DEAP tools
+        """Create individual using DEAP tools.
 
         Parameters
         ----------
@@ -306,7 +306,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         return ind
 
     def create_toolbox(self) -> None:
-        """OptiGenAlgNsga2Deap method to create DEAP toolbox
+        """OptiGenAlgNsga2Deap method to create DEAP toolbox.
+
         Parameters
         ----------
         self : OptiGenAlgNsga2Deap
@@ -350,7 +351,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         )
 
     def cross(self, indiv1, indiv2) -> bool:
-        """Perform the crossover (One crossover by default)
+        """Perform the crossover (One crossover by default).
 
         Parameters
         ----------
@@ -379,7 +380,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             return False
 
     def delete_toolbox(self) -> None:
-        """OptiGenAlgNsga2Deap method to delete DEAP toolbox
+        """OptiGenAlgNsga2Deap method to delete DEAP toolbox.
+
         Parameters
         ----------
         self : OptiGenAlgNsga2Deap
@@ -394,7 +396,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         delattr(module, "Individual")
 
     def evaluate(self, indiv: Any) -> bool:
-        """Evaluate the individual according to the solver method
+        """Evaluate the individual according to the solver method.
 
         Parameters
         ----------
@@ -553,7 +555,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         """Mutate the individual design variables with different strategies according to the variables types :
             - interval : Polynomial Bounded mutation or user defined
             - set : Resampling the variable according to its initialization function
-            - pyleecan : Resampling the variable according to its initialization function
+            - pyleecan : Resampling the variable according to its initialization function.
 
         Parameters
         ----------
@@ -609,7 +611,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         is_show_fig: bool = True,
         save_path: str | None = None,
     ):
-        """Plot the pareto front for 2 objective functions
+        """Plot the pareto front for 2 objective functions.
 
         Parameters
         ----------
@@ -755,7 +757,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         annot.set_visible(False)
 
         def update_annot(ind):
-            """Update annotation"""
+            """Update annotation."""
             # Get ind position
             pos = np.asarray(sc.get_offsets())[ind["ind"][0]]
             annot.xy = (pos[0], pos[1])
@@ -798,7 +800,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:
-        """Print the progress of a generation and the design variables of a simulation"""
+        """Print the progress of a generation and the design variables of a simulation."""
         print(
             "\r{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
                 time,
@@ -821,7 +823,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def print_obj(obj_func, indiv) -> None:
-        """Print the objectives of an individual"""
+        """Print the objectives of an individual."""
         msg = "Objectives: "
         for ii in range(len(obj_func)):
             msg += (
@@ -833,7 +835,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         print(msg[:-2] + "\n")
 
     def solve(self, xoutput=None):
-        """Method to perform NSGA-II using DEAP tools
+        """Method to perform NSGA-II using DEAP tools.
 
         Parameters
         ----------
@@ -1101,7 +1103,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     @staticmethod
     def tournamentDCD(pop: list, size: int) -> list:
         """Select individuals from the population with a tournament based on the domination and the crowding distance
-        This function is inspired by DEAP selTournamentDCD function at https://github.com/DEAP/deap/blob/master/deap/tools/emo.py
+        This function is inspired by DEAP selTournamentDCD function at https://github.com/DEAP/deap/blob/master/deap/tools/emo.py.
 
         Parameters
         ----------
@@ -1146,7 +1148,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def update(indiv: Any) -> None:
-        """Update the individual output after the mutation
+        """Update the individual output after the mutation.
 
         Parameters
         ----------

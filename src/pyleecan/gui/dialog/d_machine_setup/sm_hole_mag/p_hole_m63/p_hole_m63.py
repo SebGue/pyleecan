@@ -12,7 +12,7 @@ from pyleecan.slot.hole_m63 import HoleM63
 
 
 class PHoleM63(Ui_PHoleM63, HolePage):
-    """Page to set the Hole Type 63"""
+    """Page to set the Hole Type 63."""
 
     # Information for WHoleMag
     hole_name = "Hole Type 63"
@@ -34,18 +34,18 @@ class PHoleM63(Ui_PHoleM63, HolePage):
     """Schematics of the hole without magnet"""
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         if self.has_magnet() and self.hole.top_flat:
             return "HoleM63_mag_int_rotor_top_flat"
         return super().get_image()
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         super().init_page()
         self.ck_is_top_flat.setChecked(self.hole.top_flat)
         self.ck_is_top_flat.toggled.connect(self.set_ck_is_top_flat)
 
     def set_ck_is_top_flat(self, is_checked):
-        """Signal to set the shape of the top of the hole"""
+        """Signal to set the shape of the top of the hole."""
         self.draft.set("top_flat", is_checked)
         self.draft_changed()

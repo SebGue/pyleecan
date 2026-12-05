@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 class ElecLUTdq(Electrical):
     """Electrical model of a PMSM from a look-up table: the outputs of Electrical, with the parameters of the
     equivalent circuit (flux linkages, secant and incremental inductances) interpolated on the grid of the table at
-    the operating point; the resistance is the one given, else computed (not in the table)
+    the operating point; the resistance is the one given, else computed (not in the table).
 
     The table is computed apart (``UseCaseLUTdq``).
 
@@ -31,7 +31,7 @@ class ElecLUTdq(Electrical):
     """Look-up table of the machine on a grid of dq currents (UseCaseLUTdq)"""
 
     def set_eec_parameters(self, eec: EEC, *, machine: Machine) -> None:
-        """Set the parameters of the equivalent circuit at its operating point, interpolated in the look-up table
+        """Set the parameters of the equivalent circuit at its operating point, interpolated in the look-up table.
 
         Parameters
         ----------

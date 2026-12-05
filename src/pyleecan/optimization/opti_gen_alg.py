@@ -10,7 +10,7 @@ from pyleecan.optimization.opti_solver import OptiSolver
 
 
 class OptiGenAlg(OptiSolver):
-    """Genetic algorithm class
+    """Genetic algorithm class.
 
     Attributes
     ----------

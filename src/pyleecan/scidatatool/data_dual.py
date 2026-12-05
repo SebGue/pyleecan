@@ -10,7 +10,7 @@ from pyleecan.scidatatool.data_time import DataTime
 
 
 class DataDual(DataND):
-    """Class for fields defined in both time and freq domains
+    """Class for fields defined in both time and freq domains.
 
     ``axes`` and ``values`` are those of the domain used last (``get_along``).
 
@@ -38,7 +38,7 @@ class DataDual(DataND):
     def dqh2n(
         self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
     ) -> DataTime:
-        """dqh to n phase coordinate transformation of the time data
+        """Dqh to n phase coordinate transformation of the time data.
 
         Parameters
         ----------
@@ -79,6 +79,7 @@ class DataDual(DataND):
         corr_unit=None,
     ):
         """Returns the ndarray of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataDual
@@ -124,6 +125,7 @@ class DataDual(DataND):
 
     def get_axes(self, *args):
         """Returns the list of axes.
+
         Parameters
         ----------
         self: DataDual
@@ -149,7 +151,7 @@ class DataDual(DataND):
 
     @staticmethod
     def is_freq(*args):
-        """Determine if input args require FreqPart"""
+        """Determine if input args require FreqPart."""
         is_freq = False
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]
@@ -160,7 +162,7 @@ class DataDual(DataND):
         return is_freq
 
     def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
-        """n phases to dqh equivalent coordinate transformation of the time data
+        """N phases to dqh equivalent coordinate transformation of the time data.
 
         Parameters
         ----------

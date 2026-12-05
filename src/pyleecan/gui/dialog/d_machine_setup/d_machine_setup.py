@@ -31,7 +31,7 @@ ENABLE_ITEM = Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
 
 
 class DMachineSetup(Ui_DMachineSetup, QWidget):
-    """Main windows of the Machine Setup Tools"""
+    """Main windows of the Machine Setup Tools."""
 
     if TYPE_CHECKING:
         # Page of the current step, for the type checkers
@@ -45,7 +45,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
     """Signal: the dialog is closed without saving"""
 
     def __init__(self, machine=None, material_dict=None, machine_path=""):
-        """Initialize the GUI according to machine type
+        """Initialize the GUI according to machine type.
 
         Parameters
         ----------
@@ -93,7 +93,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         self.qmessagebox_question = None
 
     def closeEvent(self, event):
-        """Display a message before leaving
+        """Display a message before leaving.
 
         Parameters
         ----------
@@ -119,7 +119,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
                 self.s_save()
 
     def get_draft_step(self):
-        """Current step, if it edits a draft of the current machine (else None)"""
+        """Current step, if it edits a draft of the current machine (else None)."""
         if (
             hasattr(self.w_step, "apply_draft")
             and getattr(self.w_step, "machine", None) is self.machine
@@ -129,7 +129,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
 
     def get_load_dir(self):
         """Folder to load a machine from: the last one, else the one of the user,
-        else the library of pyleecan
+        else the library of pyleecan.
 
         Parameters
         ----------
@@ -150,7 +150,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         return join(DATA_DIR, "machine").replace("\\", "/")
 
     def get_machine_index(self):
-        """Get the index corresponding to the current machine in the mach_list"""
+        """Get the index corresponding to the current machine in the mach_list."""
         # Get the correct machine dictionary
         if type(self.machine) not in mach_index:
             QMessageBox().critical(
@@ -160,12 +160,12 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         return mach_index.index(type(self.machine))
 
     def reject(self):
-        """Close the window (Escape)"""
+        """Close the window (Escape)."""
         self.rejected.emit()
         self.close()
 
     def s_load(self):
-        """Slot to load a machine from a .json file (triggered by b_load)
+        """Slot to load a machine from a .json file (triggered by b_load).
 
         Parameters
         ----------
@@ -227,7 +227,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             self.update_nav()
 
     def s_next(self):
-        """Signal to set the next step as accessible (and selected)
+        """Signal to set the next step as accessible (and selected).
 
         Parameters
         ----------
@@ -258,7 +258,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             self.nav_step.setCurrentRow(next_index)  # The row changed: set_nav is called
 
     def s_previous(self):
-        """Signal to set the previous page of w_page_stack as accessible (and selected)
+        """Signal to set the previous page of w_page_stack as accessible (and selected).
 
         Parameters
         ----------
@@ -269,7 +269,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         self.nav_step.setCurrentRow(next_index)
 
     def s_save(self):
-        """Slot for saving the current machine to a json file
+        """Slot for saving the current machine to a json file.
 
         Parameters
         ----------
@@ -330,7 +330,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         return False
 
     def s_save_close(self):
-        """Signal to save and close
+        """Signal to save and close.
 
         Parameters
         ----------
@@ -342,12 +342,12 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             self.close()
 
     def save_needed(self):
-        """Set is_save_needed to True"""
+        """Set is_save_needed to True."""
         self.is_save_needed = True
 
     def set_nav(self, index):
         """Select the current widget according to the current machine type
-        and the current nav index
+        and the current nav index.
 
         Parameters
         ----------
@@ -410,7 +410,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         self.main_layout.insertWidget(1, self.w_step)
 
     def update_enable_nav(self):
-        """Enable the steps which can be reached, according to the machine"""
+        """Enable the steps which can be reached, according to the machine."""
         # Load for readibility
         nav = self.nav_step
         machine = self.machine
@@ -447,7 +447,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         self.last_index = index
 
     def update_nav(self, next_step=None):
-        """Update the nav list to match the step of the current machine"""
+        """Update the nav list to match the step of the current machine."""
         mach_dict = mach_list[self.get_machine_index()]
         self.nav_step.blockSignals(True)
         self.nav_step.clear()

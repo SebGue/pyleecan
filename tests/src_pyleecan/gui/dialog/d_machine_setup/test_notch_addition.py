@@ -33,11 +33,11 @@ mpl_logger.setLevel(logging.WARNING)
 
 
 class TestNotcheAddition(object):
-    """Test that the widget DMachineSetup behave like it should"""
+    """Test that the widget DMachineSetup behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test DMachineSetup Notch addition")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -45,7 +45,7 @@ class TestNotcheAddition(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -65,10 +65,10 @@ class TestNotcheAddition(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
     def test_notch_addition(self, tmp_path):
-        """Checking that the UI allow the definition and the addition to a machine"""
+        """Checking that the UI allow the definition and the addition to a machine."""
 
         assert self.widget.machine.name == "Toyota_Prius"
 
@@ -321,7 +321,7 @@ class TestNotcheAddition(object):
         assert isfile(file_path)
 
     def test_cancel_button(self):
-        """Checking that when clicking on cancel button, the machine is not update (no new notches added)"""
+        """Checking that when clicking on cancel button, the machine is not update (no new notches added)."""
 
         assert self.widget.machine.name == "Toyota_Prius"
         assert self.widget.machine.stator.notch in [list(), None]
@@ -374,7 +374,7 @@ class TestNotcheAddition(object):
             self.widget.close()
 
     def test_notch_addition_without_input(self):
-        """Checking that if the UI is not completely defined, then we can not add a notch and a error message is shown"""
+        """Checking that if the UI is not completely defined, then we can not add a notch and a error message is shown."""
         assert self.widget.machine.name == "Toyota_Prius"
 
         # Step 1 : Checking notch groupBox and recovering dialog
@@ -446,7 +446,7 @@ class TestNotcheAddition(object):
             self.widget.close()
 
     def test_notch_addition_wrong_input(self):
-        """Checking that if the UI is wrongly defined, then we can not add a notch and a error message is shown"""
+        """Checking that if the UI is wrongly defined, then we can not add a notch and a error message is shown."""
         assert self.widget.machine.name == "Toyota_Prius"
 
         # Step 1 : Checking notch groupBox and recovering dialog
@@ -514,7 +514,7 @@ class TestNotcheAddition(object):
             self.widget.close()
 
     def test_set_empty_floatedit(self):
-        """Test that if we set "" in one of the floatEdit then the value returned is None"""
+        """Test that if we set "" in one of the floatEdit then the value returned is None."""
         assert self.widget.machine.name == "Toyota_Prius"
 
         # Step 1 : Checking notch groupBox and recovering dialog

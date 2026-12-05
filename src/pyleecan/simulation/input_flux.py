@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 
 
 class InputFlux(InputCurrent):
-    """Input to skip the magnetic module and start with the mechanical one
+    """Input to skip the magnetic module and start with the mechanical one.
 
     Attributes
     ----------
@@ -70,7 +70,7 @@ class InputFlux(InputCurrent):
         output: Output,
         VERBOSE_KEY={"B_{rad}": "Radial", "B_{circ}": "Tangential", "B_{ax}": "Axial"},
     ) -> None:
-        """Generate the input for the force/stress module (magnetic output)
+        """Generate the input for the force/stress module (magnetic output).
 
         Parameters
         ----------

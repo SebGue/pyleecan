@@ -19,7 +19,7 @@ CURVE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["CURVE_COLORS"]
 
 
 def test_axis_LamSlotMag(tmp_path):
-    """Axis convention for LamSlot with magnet"""
+    """Axis convention for LamSlot with magnet."""
     SIPMSM_001 = load_machine("SIPMSM_001")
     SIPMSM_001.rotor.plot(is_show_fig=False, machine=SIPMSM_001)
     R1 = SIPMSM_001.rotor.Rext * 1.1
@@ -66,7 +66,7 @@ def test_axis_LamSlotMag(tmp_path):
 
 
 def test_axis_LamHoleMag(tmp_path):
-    """Axis convention for LamHole with magnet"""
+    """Axis convention for LamHole with magnet."""
     Toyota_Prius = load_machine("Toyota_Prius")
     Toyota_Prius.rotor.plot(is_show_fig=False, machine=Toyota_Prius)
     R1 = Toyota_Prius.rotor.Rext * 1.1
@@ -113,7 +113,7 @@ def test_axis_LamHoleMag(tmp_path):
 
 
 def test_axis_LamHole(tmp_path):
-    """Axis convention for LamHole"""
+    """Axis convention for LamHole."""
     SynRM_001 = load_machine("SynRM_001")
     SynRM_001.rotor.plot(is_show_fig=False, machine=SynRM_001)
     R1 = SynRM_001.rotor.Rext * 1.1
@@ -162,7 +162,7 @@ def test_axis_LamHole(tmp_path):
 
 @pytest.mark.femm
 def test_axis_LamWind(tmp_path):
-    """Axis convention for LamWind"""
+    """Axis convention for LamWind."""
     SCIM_001 = load_machine("Railway_Traction")
     SCIM_001.stator.plot(is_show_fig=False, machine=SCIM_001)
     R1 = SCIM_001.stator.Rext * 1.1

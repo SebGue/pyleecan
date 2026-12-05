@@ -6,7 +6,7 @@ import numpy as np
 
 
 class Test_add_node(object):
-    """unittest for nodes getter methods"""
+    """Unittest for nodes getter methods."""
 
     @pytest.fixture
     def setup(self):
@@ -21,6 +21,6 @@ class Test_add_node(object):
         return mesh
 
     def test_add_node(self, setup):
-        """unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined"""
+        """Unittest with ElementMat and NodeMat objects, only Triangle3 elements are defined."""
 
         assert setup.node.add_node(np.array([1, 2])) == None

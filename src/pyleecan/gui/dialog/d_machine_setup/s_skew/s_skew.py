@@ -12,7 +12,7 @@ from pyleecan.gui.widgets.float_edit import FloatEdit
 
 
 class SSkew(Ui_SSkew, QWidget):
-    """Step to setup the main lamination parameters"""
+    """Step to setup the main lamination parameters."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -22,7 +22,7 @@ class SSkew(Ui_SSkew, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the widget according to machine
+        """Initialize the widget according to machine.
 
         Parameters
         ----------
@@ -142,7 +142,7 @@ class SSkew(Ui_SSkew, QWidget):
         self.lf_angle.editingFinished.connect(self.set_rate)
 
     def activate_skew(self):
-        """Activate skewing setup"""
+        """Activate skewing setup."""
 
         if self.g_activate.isChecked():
             # Calculate skew set up by default
@@ -161,7 +161,7 @@ class SSkew(Ui_SSkew, QWidget):
 
     @staticmethod
     def check(lamination):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -177,7 +177,7 @@ class SSkew(Ui_SSkew, QWidget):
         pass
 
     def check_values(self):
-        """Check if values are consistent"""
+        """Check if values are consistent."""
 
         if not self.is_step:
             # Continuous skew can only be linear
@@ -196,7 +196,7 @@ class SSkew(Ui_SSkew, QWidget):
         self.update_hide()
 
     def comp_skew(self):
-        """Compute skew"""
+        """Compute skew."""
 
         is_step = self.is_step
         rate = self.rate
@@ -256,11 +256,11 @@ class SSkew(Ui_SSkew, QWidget):
             self.set_table()
 
     def emit_save(self):
-        """Notify that the machine has changed"""
+        """Notify that the machine has changed."""
         self.saveNeeded.emit()
 
     def set_Nslice(self):
-        """Set number of slices"""
+        """Set number of slices."""
 
         self.Nslice = self.sb_nslice.value()
 
@@ -271,7 +271,7 @@ class SSkew(Ui_SSkew, QWidget):
         self.saveNeeded.emit()
 
     def set_rate(self):
-        """Set rate in slot pitch"""
+        """Set rate in slot pitch."""
 
         self.rate = self.lf_angle.value() / self.slot_pitch
 
@@ -281,7 +281,7 @@ class SSkew(Ui_SSkew, QWidget):
         self.saveNeeded.emit()
 
     def set_step(self):
-        """Set step/continuous"""
+        """Set step/continuous."""
 
         self.is_step = self.cb_step.currentIndex() == 0
 
@@ -292,7 +292,7 @@ class SSkew(Ui_SSkew, QWidget):
         self.saveNeeded.emit()
 
     def set_table(self):
-        """Fill angle table"""
+        """Fill angle table."""
 
         if self.is_step:
             # stepped skew
@@ -329,7 +329,7 @@ class SSkew(Ui_SSkew, QWidget):
             )
 
     def set_type(self):
-        """Set skew widget"""
+        """Set skew widget."""
 
         self.type_skew = self.type_skew_list[self.cb_type.currentIndex()]
 
@@ -340,7 +340,7 @@ class SSkew(Ui_SSkew, QWidget):
         self.saveNeeded.emit()
 
     def update_angle_deg(self):
-        """Set angle label in °"""
+        """Set angle label in °."""
 
         if self.is_PMSM:
             lam_name = "Stator "
@@ -356,7 +356,7 @@ class SSkew(Ui_SSkew, QWidget):
         )
 
     def update_graph(self):
-        """Plot the skew"""
+        """Plot the skew."""
 
         self.w_viewer.axes.clear()
 
@@ -380,7 +380,7 @@ class SSkew(Ui_SSkew, QWidget):
         self.w_viewer.draw()
 
     def update_hide(self):
-        """Hide / show widget depending on parameters"""
+        """Hide / show widget depending on parameters."""
 
         if self.g_activate.isChecked():
             if self.is_step:

@@ -29,7 +29,7 @@ if TYPE_CHECKING:
 
 
 class LossFEA(Loss):
-    """Simplified loss module, with predefined loss models for a quick setup
+    """Simplified loss module, with predefined loss models for a quick setup.
 
     Attributes
     ----------
@@ -83,7 +83,7 @@ class LossFEA(Loss):
     def comp_axes(  # ty: ignore[invalid-method-override]
         self, output: Output
     ) -> tuple[dict[str, Data], bool]:
-        """Compute the axes required in Loss module
+        """Compute the axes required in Loss module.
 
         Parameters
         ----------
@@ -168,7 +168,7 @@ class LossFEA(Loss):
         return axes_dict, is_mirror
 
     def run(self, *, output: Output) -> None:
-        """Run the LossFEA module
+        """Run the LossFEA module.
 
         Parameters
         ----------

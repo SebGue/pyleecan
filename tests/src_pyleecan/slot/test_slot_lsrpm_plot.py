@@ -15,7 +15,7 @@ from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
 
 @pytest.fixture
 def machine():
-    """Run at the begining of every test to setup the machine"""
+    """Run at the begining of every test to setup the machine."""
     plt.close("all")
     test_obj = LamSlotWind(
         Rint=50.7e-3,
@@ -97,7 +97,7 @@ wind_mat_LSRPM[1, 1, :, :] = array(
 
 
 def test_Lam_Wind_LSRPM_wind_tan(machine, tmp_path):
-    """Test machine plot with Slot LSRPM and winding rad=1, tan=2"""
+    """Test machine plot with Slot LSRPM and winding rad=1, tan=2."""
     machine.winding = WindingUD(wind_mat=wind_mat_LSRPM, qs=6, p=4, Lewout=0)
     machine.plot(is_show_fig=False)
     fig = plt.gcf()
@@ -107,20 +107,20 @@ def test_Lam_Wind_LSRPM_wind_tan(machine, tmp_path):
 
 
 def test_stator_slot_angle_opening(machine):
-    """Test calculate the angle opening"""
+    """Test calculate the angle opening."""
     machine.slot.comp_angle_opening(lam=machine)
 
 
 def test_stator_slot_height_damper(machine):
-    """Test calculate the damper height"""
+    """Test calculate the damper height."""
     machine.slot.comp_height_damper()
 
 
 def test_stator_slot_height_wind(machine):
-    """Test calculate the winding height"""
+    """Test calculate the winding height."""
     machine.slot.comp_height_wind()
 
 
 def test_stator_slot_height(machine):
-    """Test calculate the total height"""
+    """Test calculate the total height."""
     machine.slot.comp_height(lam=machine)

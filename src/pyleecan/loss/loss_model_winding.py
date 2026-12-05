@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 class LossModelWinding(LossModel):
-    """Winding loss model
+    """Winding loss model.
 
     Attributes
     ----------
@@ -33,7 +33,7 @@ class LossModelWinding(LossModel):
         """Compute the skin effect factor on resistance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
         All parameters are defined p.270 / 271
         In this method, the returned value is the one from the reference divided by the frequency, as the effect of
-        frequency will be taken into account in the coeff_dict
+        frequency will be taken into account in the coeff_dict.
 
         Parameters
         ----------
@@ -113,7 +113,7 @@ class LossModelWinding(LossModel):
         Trot: float,
         output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Calculate joule losses in stator windings
+        """Calculate joule losses in stator windings.
 
         Parameters
         ----------

@@ -12,7 +12,7 @@ from pyleecan.simulation.param_explorer import ParamExplorer
 
 
 class OptiDesignVar(ParamExplorer):
-    """Abstract class for OptiDesignVar (Optimization)
+    """Abstract class for OptiDesignVar (Optimization).
 
     Attributes
     ----------

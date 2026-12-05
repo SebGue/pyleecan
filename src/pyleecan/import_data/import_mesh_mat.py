@@ -16,7 +16,7 @@ from pyleecan.mesh.ref_triangle3 import RefTriangle3
 
 
 class ImportMeshMat(Import):
-    """Import mesh as meshMat
+    """Import mesh as meshMat.
 
     Attributes
     ----------
@@ -28,7 +28,7 @@ class ImportMeshMat(Import):
     """Path of the file to load"""
 
     def get_data(self) -> MeshMat:
-        """Import mesh and generate MeshMat object
+        """Import mesh and generate MeshMat object.
 
         Parameters
         ----------

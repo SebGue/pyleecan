@@ -22,7 +22,7 @@ name_list = [wid.cond_name for wid in wid_list]
 
 
 class SWindCond(Ui_SWindCond, QWidget):
-    """Step to define the winding conductor"""
+    """Step to define the winding conductor."""
 
     if TYPE_CHECKING:
         # Page of the conductor (of wid_list), for the type checkers
@@ -37,7 +37,7 @@ class SWindCond(Ui_SWindCond, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
@@ -89,12 +89,12 @@ class SWindCond(Ui_SWindCond, QWidget):
         self.c_cond_type.currentIndexChanged.connect(self.s_set_cond_type)
 
     def apply_draft(self):
-        """Put the conductor being edited in the machine, even if it is not finished"""
+        """Put the conductor being edited in the machine, even if it is not finished."""
         self.w_cond.apply_draft()
 
     @staticmethod
     def check(lamination):
-        """Check that the current lamination have all the needed field set
+        """Check that the current lamination have all the needed field set.
 
         Parameters
         ----------
@@ -116,15 +116,15 @@ class SWindCond(Ui_SWindCond, QWidget):
             return str(e)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def problem(self):
-        """Message of what is wrong in the conductor being edited (None if it is valid)"""
+        """Message of what is wrong in the conductor being edited (None if it is valid)."""
         return self.w_cond.problem()
 
     def s_set_cond_type(self, index):
-        """Setup the Gui for the selected conductor type
+        """Setup the Gui for the selected conductor type.
 
         Parameters
         ----------
@@ -146,7 +146,7 @@ class SWindCond(Ui_SWindCond, QWidget):
         self.saveNeeded.emit()
 
     def s_update(self, index):
-        """Update the GUI to show the current conductor widget
+        """Update the GUI to show the current conductor widget.
 
         Parameters
         ----------

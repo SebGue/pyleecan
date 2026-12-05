@@ -16,7 +16,7 @@ PACKAGES = ("pyleecan",)
 @pytest.mark.parametrize("package", PACKAGES)
 @pytest.mark.parametrize("class_name", sorted(CLASS_DICT))
 def test_class_of_subpackage(package, class_name):
-    """Every class is given by its sub-package, and is the class of its module"""
+    """Every class is given by its sub-package, and is the class of its module."""
     subpackage = import_module(CLASS_DICT[class_name]["module"].rpartition(".")[0])
     name = class_name
     module = import_module(f"{subpackage.__name__}.{class_module_name(name)}")
@@ -36,7 +36,7 @@ def test_unknown_class(package):
 
 @pytest.mark.parametrize("package", PACKAGES)
 def test_import_is_lazy(package):
-    """Importing a sub-package imports no class; a class can be the first import"""
+    """Importing a sub-package imports no class; a class can be the first import."""
     code = f"""
 import sys
 import {package}.slot as slot

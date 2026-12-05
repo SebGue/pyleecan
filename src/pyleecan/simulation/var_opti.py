@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 
 class VarOpti(VarParam):
-    """Handle Optimization multisimulation by varying parameters
+    """Handle Optimization multisimulation by varying parameters.
 
     Attributes
     ----------
@@ -50,7 +50,7 @@ class VarOpti(VarParam):
     """Object that solve an OptiProblem"""
 
     def check(self, *, simu: Simulation) -> None:
-        """Check VarOpti parameters validity
+        """Check VarOpti parameters validity.
 
         Parameters
         ----------
@@ -170,7 +170,7 @@ class VarOpti(VarParam):
         solver.check_optimization_input()
 
     def get_full_solver(self, *, simu: Simulation):
-        """Method to return a fully setted solver
+        """Method to return a fully setted solver.
 
         Parameters
         ----------
@@ -209,7 +209,7 @@ class VarOpti(VarParam):
         return solver
 
     def run(self, *, simu: Simulation, xoutput: XOutput):
-        """Run method for VarOpti to solve the problem
+        """Run method for VarOpti to solve the problem.
 
         Parameters
         ----------

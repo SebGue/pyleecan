@@ -112,11 +112,11 @@ split_list.append(
 
 
 class Test_Segment_Split(object):
-    """unittest for Segment split methods"""
+    """Unittest for Segment split methods."""
 
     @pytest.mark.parametrize("test_dict", split_list)
     def test_intersect(self, test_dict):
-        """Check that the intersection is computed correctly"""
+        """Check that the intersection is computed correctly."""
         seg = Segment(begin=test_dict["begin"], end=test_dict["end"])
 
         # Check intersection

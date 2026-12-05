@@ -6,10 +6,10 @@ from pyleecan.machine.machine import Machine
 
 
 class MachineAsync(Machine):
-    """Abstract class for asynchronous machines"""
+    """Abstract class for asynchronous machines."""
 
     def comp_desc_dict(self) -> list:
-        """Compute a dictionary with the main parameters/output of the machine
+        """Compute a dictionary with the main parameters/output of the machine.
 
         Parameters
         ----------
@@ -39,7 +39,7 @@ class MachineAsync(Machine):
         return desc_dict
 
     def is_synchronous(self) -> bool:
-        """Return if a machine is synchronous or not
+        """Return if a machine is synchronous or not.
 
         Parameters
         ----------

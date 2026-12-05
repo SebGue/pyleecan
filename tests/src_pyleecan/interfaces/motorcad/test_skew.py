@@ -63,7 +63,7 @@ skew_l.append(
 class TestComplexRuleSkew(object):
     @pytest.mark.parametrize("test_dict", skew_l)
     def test_skew(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

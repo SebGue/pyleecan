@@ -22,7 +22,7 @@ from tests.data.windings import wind_mat
 
 class Test_Slot_28_plot(object):
     def test_Lam_Wind_28_wind_rad_tan(self, tmp_path):
-        """Test machine plot with Slot 28 and winding rad=1, tan=2 and rad=2 and tan=1"""
+        """Test machine plot with Slot 28 and winding rad=1, tan=2 and rad=2 and tan=1."""
         print("\nTest plot Slot 28")
         plt.close("all")
         test_obj = MachineDFIM()
@@ -81,7 +81,7 @@ class Test_Slot_28_plot(object):
         assert len(fig.axes[0].patches) == 133
 
     def test_Lam_Wind_28_wind_22(self, tmp_path):
-        """Test machine plot with Slot 28 and winding rad=2, tan=2"""
+        """Test machine plot with Slot 28 and winding rad=2, tan=2."""
         plt.close("all")
         test_obj = MachineDFIM()
         test_obj.rotor = LamSlotWind(

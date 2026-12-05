@@ -58,7 +58,7 @@ holeM63_test.append(
 class TestComplexRuleholeM63(object):
     @pytest.mark.parametrize("test_dict", holeM63_test)
     def test_embedded_breadloaf_holeM63(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

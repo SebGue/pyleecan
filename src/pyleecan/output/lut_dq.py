@@ -18,7 +18,7 @@ from pyleecan.scidatatool.data_nd import DataND
 
 class LUTdq(LUT):
     """Look-up table on a grid of dq currents: the simulations of its operating points, and the grid reduced from
-    them (flux linkages, inductances, torque), on which the values are interpolated
+    them (flux linkages, inductances, torque), on which the values are interpolated.
 
     The operating points are a rectangular grid of (Id, Iq) (``UseCaseLUTdq``). The grid is computed from the
     simulations when it is first needed (``comp_grid``); a table may hold the grid only, without the outputs of its
@@ -31,23 +31,23 @@ class LUTdq(LUT):
     Phi_dqh_mag : DataND or None, default None
         RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets) [Wbrms]
     Id : ndarray or None, default None
-        d-axis RMS currents of the grid, increasing (Nd,) [Arms]
+        D-axis RMS currents of the grid, increasing (Nd,) [Arms]
     Iq : ndarray or None, default None
-        q-axis RMS currents of the grid, increasing (Nq,) [Arms]
+        Q-axis RMS currents of the grid, increasing (Nq,) [Arms]
     phid : ndarray or None, default None
-        d-axis flux linkage, magnets included (Nd, Nq) [Wbrms]
+        D-axis flux linkage, magnets included (Nd, Nq) [Wbrms]
     phiq : ndarray or None, default None
-        q-axis flux linkage (Nd, Nq) [Wbrms]
+        Q-axis flux linkage (Nd, Nq) [Wbrms]
     phidm : float or None, default None
-        d-axis flux linkage of the magnets (open circuit) [Wbrms]
+        D-axis flux linkage of the magnets (open circuit) [Wbrms]
     Lds : ndarray or None, default None
-        d-axis secant inductance, (phid - phidm) / Id (Nd, Nq) [H]
+        D-axis secant inductance, (phid - phidm) / Id (Nd, Nq) [H]
     Lqs : ndarray or None, default None
-        q-axis secant inductance, phiq / Iq (Nd, Nq) [H]
+        Q-axis secant inductance, phiq / Iq (Nd, Nq) [H]
     Ldi : ndarray or None, default None
-        d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq) [H]
+        D-axis incremental inductance, d(phid) / d(Id) (Nd, Nq) [H]
     Lqi : ndarray or None, default None
-        q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq) [H]
+        Q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq) [H]
     Tem_av : ndarray or None, default None
         Average electromagnetic torque (Nd, Nq) [N.m]
     Tem_rip_pp : ndarray or None, default None
@@ -71,23 +71,23 @@ class LUTdq(LUT):
     Phi_dqh_mag: DataND | None = None
     """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets) [Wbrms]"""
     Id: NDArray | None = None
-    """d-axis RMS currents of the grid, increasing (Nd,) [Arms]"""
+    """D-axis RMS currents of the grid, increasing (Nd,) [Arms]"""
     Iq: NDArray | None = None
-    """q-axis RMS currents of the grid, increasing (Nq,) [Arms]"""
+    """Q-axis RMS currents of the grid, increasing (Nq,) [Arms]"""
     phid: NDArray | None = None
-    """d-axis flux linkage, magnets included (Nd, Nq) [Wbrms]"""
+    """D-axis flux linkage, magnets included (Nd, Nq) [Wbrms]"""
     phiq: NDArray | None = None
-    """q-axis flux linkage (Nd, Nq) [Wbrms]"""
+    """Q-axis flux linkage (Nd, Nq) [Wbrms]"""
     phidm: float | None = None
-    """d-axis flux linkage of the magnets (open circuit) [Wbrms]"""
+    """D-axis flux linkage of the magnets (open circuit) [Wbrms]"""
     Lds: NDArray | None = None
-    """d-axis secant inductance, (phid - phidm) / Id (Nd, Nq) [H]"""
+    """D-axis secant inductance, (phid - phidm) / Id (Nd, Nq) [H]"""
     Lqs: NDArray | None = None
-    """q-axis secant inductance, phiq / Iq (Nd, Nq) [H]"""
+    """Q-axis secant inductance, phiq / Iq (Nd, Nq) [H]"""
     Ldi: NDArray | None = None
-    """d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq) [H]"""
+    """D-axis incremental inductance, d(phid) / d(Id) (Nd, Nq) [H]"""
     Lqi: NDArray | None = None
-    """q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq) [H]"""
+    """Q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq) [H]"""
     Tem_av: NDArray | None = None
     """Average electromagnetic torque (Nd, Nq) [N.m]"""
     Tem_rip_pp: NDArray | None = None
@@ -95,7 +95,7 @@ class LUTdq(LUT):
 
     def _get_OP_values(self, name: str) -> np.ndarray | None:
         """Values of a quantity of the magnetic outputs for each operating point: its data keeper, or the outputs
-        of the simulations (None when they do not have it)"""
+        of the simulations (None when they do not have it)."""
         N_OP = self.get_OP_array("Id").shape[0]
         keeper = self.xoutput_dict.get(name)
         if keeper is not None and len(keeper.result) == N_OP:
@@ -109,7 +109,7 @@ class LUTdq(LUT):
 
     def comp_grid(self) -> None:
         """Compute the grid from the simulations of the table: flux linkages, secant and incremental inductances,
-        torque
+        torque.
 
         Parameters
         ----------
@@ -163,7 +163,7 @@ class LUTdq(LUT):
         """Operating point of Maximum Torque Per Ampere at a speed, within the voltage and current limits: the
         torque of the load rate (1: the maximum torque; 0: no torque, at the lowest current), searched on a grid of
         currents refined around it, the flux linkages (and the losses of the simulations) interpolated on the grid
-        of the table
+        of the table.
 
         Parameters
         ----------
@@ -380,7 +380,7 @@ class LUTdq(LUT):
     ) -> dict:
         """Operating point of a given output (or input) power at a speed with the lowest losses, within the voltage
         and current limits (else the closest one), searched on a grid of currents refined around it, the flux
-        linkages (and the losses of the simulations) interpolated on the grid of the table
+        linkages (and the losses of the simulations) interpolated on the grid of the table.
 
         Parameters
         ----------
@@ -661,7 +661,7 @@ class LUTdq(LUT):
         return out_dict
 
     def get_grid(self) -> LUTdq:
-        """The table reduced to its grid, without the outputs of its simulations (computed first if needed)
+        """The table reduced to its grid, without the outputs of its simulations (computed first if needed).
 
         Parameters
         ----------
@@ -683,7 +683,7 @@ class LUTdq(LUT):
 
     def get_grid_values(self, values_OP: np.ndarray) -> np.ndarray:
         """Values of the operating points of the table put on its grid, to interpolate them as the quantities of the
-        grid
+        grid.
 
         Parameters
         ----------
@@ -701,7 +701,7 @@ class LUTdq(LUT):
         return _Grid(OP_matrix[:, 1], OP_matrix[:, 2]).values(values_OP)
 
     def get_index_open_circuit(self) -> int | None:
-        """Get index of open circuit point in output list
+        """Get index of open circuit point in output list.
 
         Parameters
         ----------
@@ -726,7 +726,7 @@ class LUTdq(LUT):
 
     def get_interp_weights(self, Id, Iq) -> dict[int, np.ndarray]:
         """Weights of the simulations of the table interpolating the operating points (Id, Iq) linearly on the grid:
-        the (at most) 4 corners of the cell of each point
+        the (at most) 4 corners of the cell of each point.
 
         A quantity of the outputs at (Id[i], Iq[i]) is the sum of the weights[index][i] * quantity of the simulation
         ``index``.
@@ -767,7 +767,7 @@ class LUTdq(LUT):
         }
 
     def get_Phi_dqh_mag(self) -> DataND | None:
-        """Get magnet flux linkage over time in DQH frame
+        """Get magnet flux linkage over time in DQH frame.
 
         Parameters
         ----------
@@ -814,7 +814,7 @@ class LUTdq(LUT):
         return self.Phi_dqh_mag
 
     def get_Phi_dqh_mag_mean(self) -> np.ndarray | None:
-        """Get the mean magnets flux linkage in DQH frame
+        """Get the mean magnets flux linkage in DQH frame.
 
         Parameters
         ----------
@@ -861,7 +861,7 @@ class LUTdq(LUT):
         return Phi_dqh_mag_mean
 
     def get_Phi_dqh_mean(self) -> np.ndarray:
-        """Get the mean value of stator flux along dqh axes
+        """Get the mean value of stator flux along dqh axes.
 
         Parameters
         ----------
@@ -929,7 +929,7 @@ class LUTdq(LUT):
         return self.Phi_dqh_mean
 
     def interp(self, name: str, Id, Iq):
-        """Value of a quantity of the grid at (Id, Iq), interpolated linearly (NaN out of the grid)
+        """Value of a quantity of the grid at (Id, Iq), interpolated linearly (NaN out of the grid).
 
         The grid is computed from the simulations of the table when it is not set (``comp_grid``).
 
@@ -969,7 +969,7 @@ class LUTdq(LUT):
 
 
 class _Grid:
-    """Rectangular grid of the operating points of a table"""
+    """Rectangular grid of the operating points of a table."""
 
     def __init__(self, Id_OP: np.ndarray, Iq_OP: np.ndarray):
         self.Id, self.jd = np.unique(Id_OP, return_inverse=True)
@@ -985,7 +985,7 @@ class _Grid:
             )
 
     def values(self, values_OP: np.ndarray) -> np.ndarray:
-        """Values on the grid (Nd, Nq, ...) from the values of the operating points (N_OP, ...)"""
+        """Values on the grid (Nd, Nq, ...) from the values of the operating points (N_OP, ...)."""
         values_OP = np.asarray(values_OP)
         values = np.zeros((self.Id.size, self.Iq.size) + values_OP.shape[1:])
         values[self.jd, self.jq] = values_OP
@@ -993,8 +993,8 @@ class _Grid:
 
 
 def _secant(flux: np.ndarray, current: np.ndarray, axis: int) -> np.ndarray:
-    """flux / current along an axis; at a zero current, the mean of the values at the neighbouring currents
-    (NaN for a single current of 0)"""
+    """Flux / current along an axis; at a zero current, the mean of the values at the neighbouring currents
+    (NaN for a single current of 0)."""
     shape = [1, 1]
     shape[axis] = -1
     is_zero = current == 0
@@ -1011,7 +1011,7 @@ def _secant(flux: np.ndarray, current: np.ndarray, axis: int) -> np.ndarray:
 
 def _cell(values: np.ndarray, x: np.ndarray, name: str):
     """Cell of increasing grid values holding each x: indices of its bounds and position in it (0 to 1); a single
-    value is a cell of its own"""
+    value is a cell of its own."""
     tol = 1e-9 * max(1.0, float(np.max(np.abs(values))))
     if np.any(x < values[0] - tol) or np.any(x > values[-1] + tol):
         raise ValueError(
@@ -1029,21 +1029,21 @@ def _cell(values: np.ndarray, x: np.ndarray, name: str):
 def _gradient(
     flux: np.ndarray, current: np.ndarray, axis: int, secant: np.ndarray
 ) -> np.ndarray:
-    """d(flux) / d(current) along an axis, by finite differences (a single current: the secant inductance)"""
+    """d(flux) / d(current) along an axis, by finite differences (a single current: the secant inductance)."""
     if current.size == 1:
         return secant.copy()
     return np.asarray(np.gradient(flux, current, axis=axis))
 
 
 def _along(axis: int, index: int) -> tuple:
-    """Index of the row (axis 0) or column (axis 1) of a matrix"""
+    """Index of the row (axis 0) or column (axis 1) of a matrix."""
     return (index, slice(None)) if axis == 0 else (slice(None), index)
 
 
 def _interp_flux(
     LUT: LUTdq, Id: np.ndarray, Iq: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Flux linkages of the grid of the table at (Id, Iq); an error out of the grid"""
+    """Flux linkages of the grid of the table at (Id, Iq); an error out of the grid."""
     Phid = np.atleast_1d(LUT.interp("phid", Id, Iq))
     Phiq = np.atleast_1d(LUT.interp("phiq", Id, Iq))
     assert LUT.Id is not None and LUT.Iq is not None  # Computed by interp
@@ -1063,7 +1063,7 @@ def _interp_losses(
     exclude_models: list[str] = [],
 ) -> np.ndarray:
     """Losses of the simulations of the table at the speed N0, interpolated on its grid at (Id, Iq) (N, 5):
-    joule, stator core, magnets, rotor core, proximity (meant for LossFEA, its model names)"""
+    joule, stator core, magnets, rotor core, proximity (meant for LossFEA, its model names)."""
     name_list = ["joule", "stator core", "magnets", "rotor core", "proximity"]
     if len(LUT.output_list) == 0:
         raise ValueError(
@@ -1098,7 +1098,7 @@ def _search_grid(
     LUT: LUTdq, n_interp: int
 ) -> tuple[float, float, float, float, int, int]:
     """Bounds of the currents of the table and numbers of currents of the search grid along d and q (n_interp shared
-    in proportion to the currents of the table, the grid computed if needed)"""
+    in proportion to the currents of the table, the grid computed if needed)."""
     if LUT.Id is None or LUT.Iq is None:
         LUT.comp_grid()
     assert LUT.Id is not None and LUT.Iq is not None  # Set by comp_grid

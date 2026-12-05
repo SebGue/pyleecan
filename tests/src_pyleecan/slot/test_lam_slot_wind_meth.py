@@ -11,11 +11,11 @@ import pytest
 
 
 class TestLamSlotWind(object):
-    """Test that the methods of LamSlotWind behave like it should"""
+    """Test that the methods of LamSlotWind behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         return LamSlotWind(
             Rint=0.2,
@@ -28,7 +28,7 @@ class TestLamSlotWind(object):
         )
 
     def test_get_name_phase(self, setup):
-        """Check that the get_name_phase function can raise an error"""
+        """Check that the get_name_phase function can raise an error."""
         assert LamSlot.from_object(setup).get_name_phase() == []  # No winding
 
         setup.winding = Winding(Npcp=10, Ntcoil=11)

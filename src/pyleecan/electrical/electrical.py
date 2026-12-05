@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 class Electrical(PyleecanModel):
     """Electric module object for electrical equivalent circuit simulation: the parameters of the equivalent
-    circuit given or computed (``comp_parameters``); ElecLUTdq and ElecLUTslip interpolate them in a look-up table
+    circuit given or computed (``comp_parameters``); ElecLUTdq and ElecLUTslip interpolate them in a look-up table.
 
     Attributes
     ----------
@@ -62,7 +62,7 @@ class Electrical(PyleecanModel):
     """True to include skin effect on inductance if type_skin_effect != False"""
 
     def comp_power(self, out_dict: dict, machine):
-        """Compute the electrical average power
+        """Compute the electrical average power.
 
         Parameters
         ----------
@@ -91,7 +91,7 @@ class Electrical(PyleecanModel):
         return out_dict
 
     def comp_torque(self, out_dict: dict, N0):
-        """Compute the electrical average torque
+        """Compute the electrical average torque.
 
         Parameters
         ----------
@@ -119,7 +119,7 @@ class Electrical(PyleecanModel):
         return out_dict
 
     def gen_drive(self, output: Output) -> dict:
-        """Generate the drive for the equivalent electrical circuit (only PWM drive for now)
+        """Generate the drive for the equivalent electrical circuit (only PWM drive for now).
 
         The PWM signal is computed on its own fine time axis (``PWM.fs``), its spectrum filtered, then the voltage
         is given on the time axis of the simulation (with the filtered spectrum).
@@ -227,7 +227,7 @@ class Electrical(PyleecanModel):
         return {"Us": Us_dt_simu.to_datadual(datafreq=Us_df)}
 
     def run(self, *, output: Output) -> None:
-        """Run the Electrical module
+        """Run the Electrical module.
 
         Parameters
         ----------
@@ -313,7 +313,7 @@ class Electrical(PyleecanModel):
 
     def set_eec_parameters(self, eec: EEC, *, machine: Machine) -> None:
         """Set the parameters of the equivalent circuit at its operating point: the ones given, the others computed
-        (``comp_parameters``); the models of a look-up table interpolate them in it
+        (``comp_parameters``); the models of a look-up table interpolate them in it.
 
         Parameters
         ----------

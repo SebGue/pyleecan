@@ -19,7 +19,7 @@ IPMSM_xxx = load_machine("IPMSM_xxx")
 
 @pytest.mark.femm
 def test_FEMM_import_model(tmp_path):
-    """Test to compute a simulation with/without reusing femm file"""
+    """Test to compute a simulation with/without reusing femm file."""
     # First simulation creating femm file
     simu = Simu1(name="test_FEMM_import_model", machine=IPMSM_xxx)
 

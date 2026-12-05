@@ -10,10 +10,10 @@ from pyleecan.gui import gui_option
 
 
 class WVentOut(QGroupBox):
-    """Setup of QGroupBox for output for Ventilation"""
+    """Setup of QGroupBox for output for Ventilation."""
 
     def __init__(self, parent=None):
-        """Initialize the widget"""
+        """Initialize the widget."""
 
         QGroupBox.__init__(self, parent)
         # Init the main widget
@@ -51,7 +51,7 @@ class WVentOut(QGroupBox):
         # self.main_layout.addWidget(self)
 
     def comp_output(self):
-        """Update the Output group according to the current value
+        """Update the Output group according to the current value.
 
         Parameters
         ----------

@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class Notch(PyleecanModel):
-    """Notches of a lamination (abstract)
+    """Notches of a lamination (abstract).
 
     Attributes
     ----------
@@ -50,7 +50,7 @@ class Notch(PyleecanModel):
         def comp_surface(self, *args: Any, **kwargs: Any) -> float: ...
 
     def has_key(self) -> bool:
-        """Check if a there is key in the notch
+        """Check if a there is key in the notch.
 
         Parameters
         ----------

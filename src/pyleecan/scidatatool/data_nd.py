@@ -84,7 +84,7 @@ if TYPE_CHECKING:
 
 
 class DataND(Data):
-    """Abstract class for fields (time or frequency domain)
+    """Abstract class for fields (time or frequency domain).
 
     Attributes
     ----------
@@ -121,7 +121,8 @@ class DataND(Data):
     def _apply_operations(
         self, values: np.ndarray, axes_list, is_magnitude, unit, corr_unit
     ) -> np.ndarray:
-        """Returns the values of the field transformed or converted
+        """Returns the values of the field transformed or converted.
+
         Parameters
         ----------
         self: DataND
@@ -225,6 +226,7 @@ class DataND(Data):
 
     def _comp_axes(self, axes_list: list):
         """Completes the RequestedAxis objects in axes_list.
+
         Parameters
         ----------
         self: DataND
@@ -303,6 +305,7 @@ class DataND(Data):
         self, values: np.ndarray, unit: str, is_norm: bool, is_squeeze, axes_list
     ) -> np.ndarray:
         """Returns the values of the field transformed or converted.
+
         Parameters
         ----------
         self: DataND
@@ -388,6 +391,7 @@ class DataND(Data):
         self, values: np.ndarray, axes_list: list
     ) -> tuple[np.ndarray, dict]:
         """Returns the values of the field (with symmetries and transformations).
+
         Parameters
         ----------
         self: DataND
@@ -422,6 +426,7 @@ class DataND(Data):
 
     def _extract_slices_fft(self, values: np.ndarray, axes_list: list) -> np.ndarray:
         """Returns the values of the field (with symmetries and transformations).
+
         Parameters
         ----------
         self: DataND
@@ -453,6 +458,7 @@ class DataND(Data):
 
     def _get_field(self, axes_list: list) -> np.ndarray:
         """Returns the values of the field (with symmetries and sums).
+
         Parameters
         ----------
         self: DataND
@@ -514,6 +520,7 @@ class DataND(Data):
 
     def _get_freqs(self):
         """Returns the frequency vector or array, if available.
+
         Parameters
         ----------
         self: DataND
@@ -571,6 +578,7 @@ class DataND(Data):
 
     def _interpolate(self, values: np.ndarray, axes_list: list) -> np.ndarray:
         """Returns the values of the field interpolated over the axes values.
+
         Parameters
         ----------
         self: DataND
@@ -611,7 +619,8 @@ class DataND(Data):
         values: np.ndarray,
         axes_list: list,
     ):
-        """Reconstructs the field of a Data object taking symmetries into account
+        """Reconstructs the field of a Data object taking symmetries into account.
+
         Parameters
         ----------
         self: DataND
@@ -695,7 +704,7 @@ class DataND(Data):
         return values
 
     def _set_values(self, value) -> None:
-        """setter of values"""
+        """Setter of values."""
         if type(value) is list:
             try:
                 value = np.array(value)
@@ -726,7 +735,7 @@ class DataND(Data):
     ) -> tuple[
         DataND, list[Data], list, np.ndarray, np.ndarray, np.ndarray, tuple, tuple
     ]:
-        """Change referential of a SciDataTool DataND object
+        """Change referential of a SciDataTool DataND object.
 
         Parameters
         ----------
@@ -968,6 +977,7 @@ class DataND(Data):
         self, *args, data_list: list = [], unit: str = "SI", is_norm: bool = False
     ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataND
@@ -1039,6 +1049,7 @@ class DataND(Data):
         self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False
     ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataND
@@ -1110,6 +1121,7 @@ class DataND(Data):
         self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False
     ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataND
@@ -1190,6 +1202,7 @@ class DataND(Data):
         CHAR_LIST=["$", "{", "}"],
     ) -> None:
         """Exports the sliced or interpolated version of the data, using conversions and symmetries if needed, in a file.
+
         Parameters
         ----------
         self: DataND
@@ -1434,7 +1447,7 @@ class DataND(Data):
         If: np.ndarray = np.array([]),
         is_return_calc_data: bool = False,
     ) -> Any:
-        """Filter spectral leakage from a SciDataTool DataND object
+        """Filter spectral leakage from a SciDataTool DataND object.
 
         Parameters
         ----------
@@ -1612,7 +1625,7 @@ class DataND(Data):
 
     @staticmethod
     def format_matrix(a, char_list):
-        """Remove characters from the texts of an array"""
+        """Remove characters from the texts of an array."""
         for char in char_list:
             a = np.char.replace(a, char, "")
         return a
@@ -1628,6 +1641,7 @@ class DataND(Data):
         corr_unit=None,
     ):
         """Returns the ndarray of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataND
@@ -1729,6 +1743,7 @@ class DataND(Data):
 
     def get_axes(self, *args):
         """Returns the list of axes.
+
         Parameters
         ----------
         self: DataND
@@ -1761,6 +1776,7 @@ class DataND(Data):
         axis_data: dict | None = {},
     ):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataND
@@ -1885,6 +1901,7 @@ class DataND(Data):
         is_flat: bool = False,
     ):
         """Returns the complex Fourier Transform of the field, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataND
@@ -1966,6 +1983,7 @@ class DataND(Data):
         corr_unit=None,
     ):
         """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataND
@@ -2250,6 +2268,7 @@ class DataND(Data):
         axis_data: dict | None = {},
     ):
         """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
+
         Parameters
         ----------
         self: DataND
@@ -2290,6 +2309,7 @@ class DataND(Data):
 
     def has_period(self):
         """Indicates if a field has symmetries.
+
         Parameters
         ----------
         self: DataND
@@ -2432,7 +2452,7 @@ class DataND(Data):
         annotations=None,
         is_export: bool = False,
     ):
-        """Plots a field as a function of time
+        """Plots a field as a function of time.
 
         Parameters
         ----------
@@ -3280,7 +3300,7 @@ class DataND(Data):
         fps: int = 10,
         **param_dict,
     ) -> None:
-        """Gen
+        """Gen.
 
         Parameters
         ----------
@@ -3432,7 +3452,7 @@ class DataND(Data):
         is_filter_x: bool = True,
         is_filter_y: bool = True,
     ) -> None:
-        """Plots a field as a function of two axes
+        """Plots a field as a function of two axes.
 
         Parameters
         ----------
@@ -4162,7 +4182,7 @@ class DataND(Data):
         fps: int = 10,
         **param_dict,
     ) -> None:
-        """Gen
+        """Gen.
 
         Parameters
         ----------

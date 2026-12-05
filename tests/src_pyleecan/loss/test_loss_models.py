@@ -336,12 +336,12 @@ def test_comp_magnet_loss_freq_time():
     ],
 )
 def test_comp_coeff_given(model, expected):
-    """All the coefficients given: returned without loss data to fit"""
+    """All the coefficients given: returned without loss data to fit."""
     assert model.comp_coeff(Material()) == expected
 
 
 def test_loss_without_models():
-    """Loss.model_dict is empty by default, and a None of a file loads as empty"""
+    """Loss.model_dict is empty by default, and a None of a file loads as empty."""
     from pyleecan import load
     from pyleecan.loss.loss import Loss
 
@@ -350,7 +350,7 @@ def test_loss_without_models():
 
 
 def test_magnet_kseg_lamination_length():
-    """Magnet.Lmag None: the length of the lamination"""
+    """Magnet.Lmag None: the length of the lamination."""
     from pyleecan import load_machine
     from pyleecan.loss.loss_model_magnet import LossModelMagnet
 

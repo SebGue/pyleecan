@@ -29,42 +29,42 @@ if TYPE_CHECKING:
 
 
 class CondType12(Conductor):
-    """parallel stranded conductor consisting of at least a single round wire
+    """Parallel stranded conductor consisting of at least a single round wire.
 
     Attributes
     ----------
     Wwire : float, default 0.015, minimum 0
-        cf schematics, single strand diameter without insulation [m]
+        Single strand diameter without insulation (see schematics) [m]
     Wins_cond : float or None, default 0.015, minimum 0
         (advanced) cf schematics, conductor diameter [m]
     Nwppc : int, default 1, minimum 1
-        number of strands in parallel per conductor
+        Number of strands in parallel per conductor
     Wins_wire : float or None, default 0, minimum 0
         (advanced) cf schematics, winding strand insulation thickness [m]
     Kwoh : float or None, default 0.5, minimum 0
-        winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
+        Winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
     """
 
     COND_INS_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 2)
     """Color of the insulation of the conductors in the plots"""
 
     Wwire: float = Field(default=0.015, ge=0)
-    """cf schematics, single strand diameter without insulation [m]"""
+    """Single strand diameter without insulation (see schematics) [m]"""
     Wins_cond: float | None = Field(default=0.015, ge=0)
     """(advanced) cf schematics, conductor diameter [m]"""
     Nwppc: int = Field(default=1, ge=1)
-    """number of strands in parallel per conductor"""
+    """Number of strands in parallel per conductor"""
     Wins_wire: float | None = Field(default=0, ge=0)
     """(advanced) cf schematics, winding strand insulation thickness [m]"""
     Kwoh: float | None = Field(default=0.5, ge=0)
-    """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
+    """Winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 
     def _Wins_wire(self) -> float:
-        """Thickness of the strand insulation (None: no insulation)"""
+        """Thickness of the strand insulation (None: no insulation)."""
         return 0 if self.Wins_wire is None else self.Wins_wire
 
     def check(self) -> None:
-        """Check that the Conductor object is correct
+        """Check that the Conductor object is correct.
 
         Parameters
         ----------
@@ -98,7 +98,7 @@ class CondType12(Conductor):
                 raise C12_WireDontFit("The wires are too big to fit in the conductor")
 
     def comp_height(self) -> float:
-        """Compute the height of the conductor
+        """Compute the height of the conductor.
 
         Parameters
         ----------
@@ -117,7 +117,7 @@ class CondType12(Conductor):
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire diameter
+        """Return wire diameter.
 
         Parameters
         ----------
@@ -138,7 +138,7 @@ class CondType12(Conductor):
         return self.Wwire
 
     def comp_nb_circumferential_wire(self) -> int:
-        """Return number of adjacent wires in circumferential direction
+        """Return number of adjacent wires in circumferential direction.
 
         Parameters
         ----------
@@ -155,7 +155,7 @@ class CondType12(Conductor):
         return int(np.sqrt(self.Nwppc))
 
     def comp_nb_radial_wire(self) -> int:
-        """Return number of adjacent wires in radial direction
+        """Return number of adjacent wires in radial direction.
 
         Parameters
         ----------
@@ -172,7 +172,7 @@ class CondType12(Conductor):
         return int(np.sqrt(self.Nwppc))
 
     def comp_surface(self) -> float:
-        """Compute the surface of the conductor
+        """Compute the surface of the conductor.
 
         Parameters
         ----------
@@ -189,7 +189,7 @@ class CondType12(Conductor):
         return np.pi * ((self.comp_width() / 2.0) ** 2)
 
     def comp_surface_active(self) -> float:
-        """Compute the active surface of the conductor
+        """Compute the active surface of the conductor.
 
         Parameters
         ----------
@@ -208,7 +208,7 @@ class CondType12(Conductor):
         return Sact
 
     def comp_width(self) -> float:
-        """Compute the width of the conductor
+        """Compute the width of the conductor.
 
         Parameters
         ----------
@@ -236,7 +236,7 @@ class CondType12(Conductor):
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire diameter
+        """Return wire diameter.
 
         Parameters
         ----------
@@ -257,7 +257,7 @@ class CondType12(Conductor):
         return self.Wwire
 
     def is_round_wire(self) -> bool:
-        """Return if wire is round
+        """Return if wire is round.
 
         Parameters
         ----------
@@ -279,7 +279,7 @@ class CondType12(Conductor):
         fig: Figure | None = None,
         ax: Axes | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot a Conductor in a matplotlib fig
+        """Plot a Conductor in a matplotlib fig.
 
         Parameters
         ----------
@@ -393,7 +393,7 @@ class CondType12(Conductor):
         ax: Axes | None = None,
         is_single: bool = False,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

@@ -50,14 +50,14 @@ if TYPE_CHECKING:
 
 
 class MagFEMM(Magnetics):
-    r"""Magnetic module: Finite Element model with FEMM
+    r"""Magnetic module: Finite Element model with FEMM.
 
     Attributes
     ----------
     Kmesh_fineness : float, default 1
-        global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
+        Global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
     Kgeo_fineness : float, default 1
-        global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
+        Global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
     type_calc_leakage : int, default 0, minimum 0, maximum 1
         0 no leakage calculation / 1 calculation using single slot
     file_name : str or None, default ""
@@ -105,9 +105,9 @@ class MagFEMM(Magnetics):
     ("A_z"). FEMM 4.2: mu_y and the energy density NaN"""
 
     Kmesh_fineness: float = 1
-    """global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
+    """Global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     Kgeo_fineness: float = 1
-    """global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
+    """Global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     type_calc_leakage: int = Field(default=0, ge=0, le=1)
     """0 no leakage calculation / 1 calculation using single slot"""
     file_name: str | None = ""
@@ -153,7 +153,7 @@ class MagFEMM(Magnetics):
         simu: Simulation,
     ) -> None:
         """Build the mesh solution from the FEMM results, the solutions of ``solution_list``, in the stator frame
-        ("_S" suffix) and in the rotor frame ("_R" suffix), with their respective time periodicity
+        ("_S" suffix) and in the rotor frame ("_R" suffix), with their respective time periodicity.
 
         Parameters
         ----------
@@ -328,7 +328,7 @@ class MagFEMM(Magnetics):
     def build_MS_sliced(
         self, MS_sliced, MS, axes_dict: dict[str, Data], Nslices, ii
     ) -> MeshSolution:
-        """Build and solve FEMM model to calculate and store magnetic quantities
+        """Build and solve FEMM model to calculate and store magnetic quantities.
 
         Parameters
         ----------
@@ -445,7 +445,7 @@ class MagFEMM(Magnetics):
     def comp_flux_airgap(
         self, femm, angle: np.ndarray, Rag: float, save_path: str, id_worker: int
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Flux density in the air gap, from the solution of FEMM (one time step)
+        """Flux density in the air gap, from the solution of FEMM (one time step).
 
         With a sliding band, all the points are read together in the middle of the air gap
         (one call to FEMM); else each point at the radius Rag.
@@ -594,7 +594,7 @@ class MagFEMM(Magnetics):
         return mesh, groups, {label: columns[label] for label in self.solution_list}
 
     def get_path_save(self, output: Output) -> str:
-        """Return the path to save the FEMM simulation
+        """Return the path to save the FEMM simulation.
 
         Parameters
         ----------
@@ -618,7 +618,7 @@ class MagFEMM(Magnetics):
         return save_dir
 
     def get_path_save_fem(self, output: Output) -> str:
-        """Return the path to save the FEMM simulation
+        """Return the path to save the FEMM simulation.
 
         Parameters
         ----------
@@ -652,7 +652,7 @@ class MagFEMM(Magnetics):
     def solve_slice(
         self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
     ) -> dict:
-        """Build and solve the FEMM model of a slice: magnetic quantities of all the time steps
+        """Build and solve the FEMM model of a slice: magnetic quantities of all the time steps.
 
         Parameters
         ----------
@@ -849,7 +849,7 @@ class MagFEMM(Magnetics):
         Nt: int,
     ) -> list[dict]:
         """Air gap flux of the slices after the first one, solved together when there are more
-        workers than time steps (else one after the other, each on the workers)
+        workers than time steps (else one after the other, each on the workers).
 
         Each slice is solved by a copy of this object, with its angles, on a copy of the file
         of the first slice (FEMM writes its results next to the file).
@@ -886,7 +886,7 @@ class MagFEMM(Magnetics):
         files = [f"{path_fem[:-4]}_slice{ii + 2}.fem" for ii in range(len(shifts))]
 
         def solve(shift, file):
-            """Air gap flux of one slice, its time steps one after the other"""
+            """Air gap flux of one slice, its time steps one after the other."""
             angle_stator, angle_rotor = shift
             mag = self.model_copy(
                 update={
@@ -920,7 +920,7 @@ class MagFEMM(Magnetics):
     def solve_timestep(
         self, femm, ii: int, steps: _TimeSteps, id_worker: int, is_get_mesh: bool
     ) -> tuple[MeshMat | None, dict | None, dict[FEMMSolutionLabel, np.ndarray]] | None:
-        """Solve one time step, and store its air gap flux density, torque and winding flux
+        """Solve one time step, and store its air gap flux density, torque and winding flux.
 
         Parameters
         ----------
@@ -999,7 +999,7 @@ class MagFEMM(Magnetics):
         Ir: np.ndarray | None,
         angle_rotor: np.ndarray,
     ) -> FEMMResults:
-        """Solve the time steps of a slice on nb_worker workers, one worker being the usual case
+        """Solve the time steps of a slice on nb_worker workers, one worker being the usual case.
 
         The worker 0 is femm, in this thread, on the drawn file (or the file given by the user).
         The others are new FEMM programs, in threads, each on a copy of the file: FEMM has its
@@ -1073,7 +1073,7 @@ class MagFEMM(Magnetics):
         window = 0 if self.is_show_window else 1  # openfemm(0): with its window
 
         def solve(id_worker):
-            """Time steps of a worker"""
+            """Time steps of a worker."""
             last = result_ans if id_worker == nb_worker - 1 else None
             if id_worker == 0:
                 if self.import_file is not None:
@@ -1134,7 +1134,7 @@ class MagFEMM(Magnetics):
         id_worker: int,
         result_ans: str | None = None,
     ) -> FEMMResults:
-        """Solve some time steps with one FEMM program, the model of the file being open
+        """Solve some time steps with one FEMM program, the model of the file being open.
 
         Without sliding band, each time step starts from the file, saved as a temporary one.
 
@@ -1222,13 +1222,13 @@ class MagFEMM(Magnetics):
 
 
 def _temp_files(file: str) -> tuple[str, str]:
-    """Model and results of a time step without sliding band, next to a file of FEMM"""
+    """Model and results of a time step without sliding band, next to a file of FEMM."""
     return file[:-4] + "_temp.fem", file[:-4] + "_temp.ans"
 
 
 @dataclass
 class _TimeSteps:
-    """Values shared by the time steps of a slice (MagFEMM.solve_timesteps)"""
+    """Values shared by the time steps of a slice (MagFEMM.solve_timesteps)."""
 
     output: Output
     """Output of the simulation"""
@@ -1255,7 +1255,7 @@ class _TimeSteps:
 
     @classmethod
     def new(cls, mag, output, out_dict, FEMM_dict, sym, angle, Is, Ir, angle_rotor):
-        """Values of a slice of a MagFEMM"""
+        """Values of a slice of a MagFEMM."""
         machine = output.simu.machine
         Rag = (
             mag.Rag_enforced

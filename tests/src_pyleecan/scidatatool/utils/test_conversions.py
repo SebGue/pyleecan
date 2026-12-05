@@ -155,7 +155,7 @@ def test_norm():
 
 
 def test_setter_norm():
-    """Check that you can set Normalization with the old format"""
+    """Check that you can set Normalization with the old format."""
     norm_dict = {
         "time": 20.5,
         "fe": 50,

@@ -111,7 +111,7 @@ class ClassInfo:
         )
 
     def get_dict(self):
-        """Information on every class: {class name: dict}"""
+        """Information on every class: {class name: dict}."""
         return self.class_dict
 
     def get_mothers(self, cls_name, stop=""):

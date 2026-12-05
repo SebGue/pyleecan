@@ -11,16 +11,16 @@ if TYPE_CHECKING:
 
 
 class Rule(PyleecanModel):
-    """Rule of conversion of a machine parameter (abstract)
+    """Rule of conversion of a machine parameter (abstract).
 
     Attributes
     ----------
     unit_type : str, default "m"
-        unit
+        Unit
     """
 
     unit_type: str = "m"
-    """unit"""
+    """Unit"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -37,7 +37,7 @@ class Rule(PyleecanModel):
         def file_name(self, value: Any) -> None: ...
 
     def get_name(self):
-        """Return the name of file or function
+        """Return the name of file or function.
 
         Parameters
         ----------
@@ -55,7 +55,7 @@ class Rule(PyleecanModel):
             return self.file_name
 
     def get_other(self, other_dict: dict, other_path_list: list, other_unit_dict: dict):
-        """Select value in other_dict and change the value to be in SI
+        """Select value in other_dict and change the value to be in SI.
 
         Parameters
         ----------
@@ -89,7 +89,7 @@ class Rule(PyleecanModel):
         return other_value  # return in SI
 
     def get_P(self, path_machine: str, machine: Machine):
-        """Select value in machine
+        """Select value in machine.
 
         Parameters
         ----------
@@ -126,7 +126,7 @@ class Rule(PyleecanModel):
     def set_other(
         self, other_dict: dict, P_value, other_unit_dict: dict, path_list: list
     ):
-        """Set P_value value in other_dict
+        """Set P_value value in other_dict.
 
         Parameters
         ----------
@@ -164,7 +164,7 @@ class Rule(PyleecanModel):
         return other_dict
 
     def set_P(self, machine: Machine, other_value, path: str):
-        """Set value in machine
+        """Set value in machine.
 
         Parameters
         ----------

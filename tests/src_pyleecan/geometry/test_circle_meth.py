@@ -75,11 +75,11 @@ disc_test[1]["result"] = exp(1j * linspace(0, 2 * pi, 200, endpoint=False)) + 5 
 
 
 class Test_Circle_meth(object):
-    """Unittest for Class Circle"""
+    """Unittest for Class Circle."""
 
     @pytest.mark.parametrize("test_dict", comp_length_test)
     def test_comp_length(self, test_dict):
-        """Check that you can compute the circle length"""
+        """Check that you can compute the circle length."""
         circle = Circle(
             center=test_dict["center"],
             point_ref=test_dict["ref"],
@@ -89,14 +89,14 @@ class Test_Circle_meth(object):
         assert round(abs(abs(result - test_dict["expect"]) - 0), 7) == 0
 
     def test_rotate_fail(self):
-        """Check that the rotate method can detect a wrong arg"""
+        """Check that the rotate method can detect a wrong arg."""
         circle = Circle(point_ref=1j, radius=1)
         with pytest.raises(AngleRotationCircleError):
             circle.rotate("")
 
     @pytest.mark.parametrize("test_dict", rotate_test)
     def test_rotate(self, test_dict):
-        """Check that you can rotate a circle"""
+        """Check that you can rotate a circle."""
         circle = Circle(
             center=test_dict["center"],
             point_ref=test_dict["ref"],
@@ -107,14 +107,14 @@ class Test_Circle_meth(object):
         assert round(abs(abs(test_dict["exp_center"] - circle.center) - 0), 7) == 0
 
     def test_translate_fail(self):
-        """Check that the translate method can detect a wrong arg"""
+        """Check that the translate method can detect a wrong arg."""
         circle = Circle(point_ref=1j, radius=1)
         with pytest.raises(PointTranslateCircleError):
             circle.translate("")
 
     @pytest.mark.parametrize("test_dict", translate_test)
     def test_translate(self, test_dict):
-        """Check that you can translate a circle"""
+        """Check that you can translate a circle."""
         circle = Circle(
             center=test_dict["center"],
             point_ref=test_dict["ref"],
@@ -126,7 +126,7 @@ class Test_Circle_meth(object):
 
     @pytest.mark.parametrize("test_dict", lines_test)
     def test_get_lines(self, test_dict):
-        """Check that you get the correct lines to draw the circle"""
+        """Check that you get the correct lines to draw the circle."""
         circle = Circle(
             center=test_dict["center"],
             point_ref=test_dict["ref"],
@@ -146,7 +146,7 @@ class Test_Circle_meth(object):
 
     @pytest.mark.parametrize("test_dict", disc_test)
     def test_discretize(self, test_dict):
-        """Check that you can discretize the circle"""
+        """Check that you can discretize the circle."""
         circle = Circle(
             center=test_dict["center"],
             point_ref=test_dict["ref"],

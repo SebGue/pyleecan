@@ -12,7 +12,7 @@ def get_conv_indices(
     f_max: float,
     tol_freq: float,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Compute frequency array and return indices to perform DataFreq convolution
+    """Compute frequency array and return indices to perform DataFreq convolution.
 
     Parameters
     ----------
@@ -102,7 +102,7 @@ def get_conv_amplitudes(
     I1: np.ndarray,
     I2: np.ndarray,
 ) -> np.ndarray:
-    """Compute amplitudes resulting from the convolution of input values
+    """Compute amplitudes resulting from the convolution of input values.
 
     Parameters
     ----------
@@ -163,7 +163,7 @@ def get_conv_amplitudes(
 def get_sum_indices(
     freqs1: np.ndarray, freqs2: np.ndarray, tol_freq: float
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Compute frequency array and return indices to perform DataFreq sum
+    """Compute frequency array and return indices to perform DataFreq sum.
 
     Parameters
     ----------
@@ -201,7 +201,7 @@ def get_sum_indices(
 def get_sum_amplitudes(
     amp1: np.ndarray, amp2: np.ndarray, I0b: np.ndarray
 ) -> np.ndarray:
-    """Calculate summed amplitudes of both input amplitudes arrays
+    """Calculate summed amplitudes of both input amplitudes arrays.
 
     Parameters
     ----------

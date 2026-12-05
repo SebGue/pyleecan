@@ -76,17 +76,17 @@ distance_test.append({"begin": 1 + 0j, "end": 0 + 1j, "Z": 0 + 192j, "result": 1
 
 
 class Test_Segment_meth(object):
-    """unittest for Segment methods"""
+    """Unittest for Segment methods."""
 
     def test_check(self):
-        """Check that you can detect a one point segment"""
+        """Check that you can detect a one point segment."""
         segment = Segment(begin=0, end=0)
         with pytest.raises(PointSegmentError):
             segment.check()
 
     @pytest.mark.parametrize("test_dict", discretize_test)
     def test_dicretize(self, test_dict):
-        """Check that you can discretize a segment"""
+        """Check that you can discretize a segment."""
         segment = Segment(begin=test_dict["begin"], end=test_dict["end"])
 
         result = segment.discretize(test_dict["nb_point"])
@@ -96,13 +96,13 @@ class Test_Segment_meth(object):
             assert abs(result[i] - test_dict["result"][i]) < DELTA
 
     def test_discretize_Point_error(self):
-        """Check that dicretize can detect a one point segment"""
+        """Check that dicretize can detect a one point segment."""
         segment = Segment(begin=0, end=0)
         with pytest.raises(PointSegmentError):
             segment.discretize(5)
 
     def test_discretize_Nb_error(self):
-        """Check that you can detect a wrong argument"""
+        """Check that you can detect a wrong argument."""
         segment = Segment(begin=0, end=10)
         with pytest.raises(NbPointSegmentDError):
             segment.discretize(-1)
@@ -111,19 +111,19 @@ class Test_Segment_meth(object):
 
     @pytest.mark.parametrize("test_dict", comp_length_test)
     def test_comp_length(self, test_dict):
-        """Check that you the length return by comp_length is correct"""
+        """Check that you the length return by comp_length is correct."""
         segment = Segment(begin=test_dict["begin"], end=test_dict["end"])
 
         assert round(abs(segment.comp_length() - test_dict["length"]), 7) == 0
 
     def test_comp_length_Point_error(self):
-        """Check that comp_length can detect a one point segment"""
+        """Check that comp_length can detect a one point segment."""
         segment = Segment(begin=0, end=0)
         with pytest.raises(PointSegmentError):
             segment.comp_length()
 
     def test_get_middle(self):
-        """Check that you can compute the middle of the segment"""
+        """Check that you can compute the middle of the segment."""
         segment = Segment(begin=0, end=10)
         result = segment.get_middle()
         expect = 5.0
@@ -135,7 +135,7 @@ class Test_Segment_meth(object):
         assert round(abs(abs(result - expect) - 0), 7) == 0
 
     def test_rotate(self):
-        """Check that you can rotate the segment"""
+        """Check that you can rotate the segment."""
         segment = Segment(begin=0, end=1)
         segment.rotate(pi / 2)
         expect_begin = 0
@@ -154,7 +154,7 @@ class Test_Segment_meth(object):
             segment.rotate("error")
 
     def test_translate(self):
-        """Check that you can translate the segment"""
+        """Check that you can translate the segment."""
         segment = Segment(begin=0, end=3j)
         segment.translate(2)
         expect_begin = 2
@@ -174,7 +174,7 @@ class Test_Segment_meth(object):
 
     @pytest.mark.parametrize("test_dict", split_half_test)
     def test_split_half(self, test_dict):
-        """Check that the segment split is correct"""
+        """Check that the segment split is correct."""
         seg = Segment(begin=test_dict["begin"], end=test_dict["end"])
         seg.split_half(is_begin=test_dict["is_begin"])
 
@@ -183,7 +183,7 @@ class Test_Segment_meth(object):
 
     @pytest.mark.parametrize("test_dict", is_on_test)
     def test_is_on(self, test_dict):
-        """Check that the segment is_on_line method is correct"""
+        """Check that the segment is_on_line method is correct."""
         seg = Segment(begin=test_dict["begin"], end=test_dict["end"])
         result = seg.is_on_line(Z=test_dict["Z"])
 
@@ -191,7 +191,7 @@ class Test_Segment_meth(object):
 
     @pytest.mark.parametrize("test_dict", distance_test)
     def test_distance(self, test_dict):
-        """Check that the segment comp_distance method is correct"""
+        """Check that the segment comp_distance method is correct."""
         seg = Segment(begin=test_dict["begin"], end=test_dict["end"])
         result = seg.comp_distance(Z=test_dict["Z"])
 

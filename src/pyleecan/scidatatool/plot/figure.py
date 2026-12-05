@@ -22,7 +22,7 @@ def init_fig(
     is_3d: bool = False,
 ):
     """Get all the handle and legend of a figure or initialize them
-    (for matplotlib)
+    (for matplotlib).
 
     Parameters
     ----------
@@ -86,7 +86,7 @@ def init_fig(
 
 
 def copy_fig(fig: Figure):
-    """Copy the figure to avoid reference passing
+    """Copy the figure to avoid reference passing.
 
     Returns
     -------
@@ -103,7 +103,7 @@ def copy_fig(fig: Figure):
 
 
 def add_patch(ax: Axes, patch: Patch) -> None:
-    """Add a patch to an axis, as ``ax.add_patch``
+    """Add a patch to an axis, as ``ax.add_patch``.
 
     The limits of a polygon are the ones of its vertices: ``ax.add_patch`` looks for them on
     each edge, most of the time of the plot of a machine.
@@ -119,7 +119,7 @@ def add_patch(ax: Axes, patch: Patch) -> None:
 
 
 def remove_legend(ax: Axes) -> None:
-    """Remove the legend of an axis, if there is one"""
+    """Remove the legend of an axis, if there is one."""
     legend = ax.get_legend()
     if legend is not None:
         legend.remove()

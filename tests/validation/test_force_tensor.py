@@ -26,7 +26,7 @@ DELTA = 1e-6
 @pytest.mark.slow
 @pytest.mark.femm
 def test_Benchmark_Tensor(tmp_path):
-    """Validation of the AGSF spectrum calculation for IPMSM machine"""
+    """Validation of the AGSF spectrum calculation for IPMSM machine."""
 
     # Load machine
     Benchmark = load_machine("Benchmark")

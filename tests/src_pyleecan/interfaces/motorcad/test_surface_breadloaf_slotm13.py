@@ -85,7 +85,7 @@ slotM13_test.append(
 class TestComplexRuleSlotM13(object):
     @pytest.mark.parametrize("test_dict", slotM13_test)
     def test_surface_breadloaf_slotM13(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

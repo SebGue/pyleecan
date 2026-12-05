@@ -30,47 +30,47 @@ if TYPE_CHECKING:
 
 
 class CondType11(Conductor):
-    """parallel stranded conductor consisting of at least a single rectangular wire
+    """Parallel stranded conductor consisting of at least a single rectangular wire.
 
     Attributes
     ----------
     Hwire : float, default 0.01, minimum 0
-        cf schematics, single strand height without insulation [m]
+        Single strand height without insulation (see schematics) [m]
     Wwire : float, default 0.01, minimum 0
-        cf schematics, single strand width without insulation [m]
+        Single strand width without insulation (see schematics) [m]
     Nwppc_rad : int, default 1, minimum 1
-        number of form wound strands in parallel per conductor along radial (vertical) direction
+        Number of form wound strands in parallel per conductor along radial (vertical) direction
     Nwppc_tan : int, default 1, minimum 1
-        number of form wound strands in parallel per conductor along tangential (horizontal) direction
+        Number of form wound strands in parallel per conductor along tangential (horizontal) direction
     Wins_wire : float, default 0, minimum 0
         (advanced) cf schematics, winding strand insulation thickness [m]
     Wins_coil : float or None, default 0, minimum 0
         (advanced) cf schematics, winding coil insulation thickness [m]
     type_winding_shape : int, default 0, minimum 0, maximum 1
-        type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings
+        Type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings
     alpha_ew : float, default 58, minimum 0, maximum 180
-        angle of winding overhang hairpin coils [deg]
+        Angle of winding overhang hairpin coils [deg]
     """
 
     Hwire: float = Field(default=0.01, ge=0)
-    """cf schematics, single strand height without insulation [m]"""
+    """Single strand height without insulation (see schematics) [m]"""
     Wwire: float = Field(default=0.01, ge=0)
-    """cf schematics, single strand width without insulation [m]"""
+    """Single strand width without insulation (see schematics) [m]"""
     Nwppc_rad: int = Field(default=1, ge=1)
-    """number of form wound strands in parallel per conductor along radial (vertical) direction"""
+    """Number of form wound strands in parallel per conductor along radial (vertical) direction"""
     Nwppc_tan: int = Field(default=1, ge=1)
-    """number of form wound strands in parallel per conductor along tangential (horizontal) direction"""
+    """Number of form wound strands in parallel per conductor along tangential (horizontal) direction"""
     Wins_wire: float = Field(default=0, ge=0)
     """(advanced) cf schematics, winding strand insulation thickness [m]"""
     Wins_coil: float | None = Field(default=0, ge=0)
     """(advanced) cf schematics, winding coil insulation thickness [m]"""
     type_winding_shape: int = Field(default=0, ge=0, le=1)
-    """type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings"""
+    """Type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings"""
     alpha_ew: float = Field(default=58, ge=0, le=180)
-    """angle of winding overhang hairpin coils [deg]"""
+    """Angle of winding overhang hairpin coils [deg]"""
 
     def comp_height(self) -> float:
-        """Compute the height of the conductor
+        """Compute the height of the conductor.
 
         Parameters
         ----------
@@ -89,7 +89,7 @@ class CondType11(Conductor):
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire height
+        """Return wire height.
 
         Parameters
         ----------
@@ -110,7 +110,7 @@ class CondType11(Conductor):
         return self.Hwire
 
     def comp_nb_circumferential_wire(self) -> int:
-        """Return number of adjacent wires in circumferential direction
+        """Return number of adjacent wires in circumferential direction.
 
         Parameters
         ----------
@@ -127,7 +127,7 @@ class CondType11(Conductor):
         return self.Nwppc_tan
 
     def comp_nb_radial_wire(self) -> int:
-        """Return number of adjacent wires in radial direction
+        """Return number of adjacent wires in radial direction.
 
         Parameters
         ----------
@@ -144,7 +144,7 @@ class CondType11(Conductor):
         return self.Nwppc_rad
 
     def comp_surface(self) -> float:
-        """Compute the surface of the conductor
+        """Compute the surface of the conductor.
 
         Parameters
         ----------
@@ -163,7 +163,7 @@ class CondType11(Conductor):
         return S
 
     def comp_surface_active(self) -> float:
-        """Compute the active surface of the conductor
+        """Compute the active surface of the conductor.
 
         Parameters
         ----------
@@ -182,7 +182,7 @@ class CondType11(Conductor):
         return Sact
 
     def comp_width(self) -> float:
-        """Compute the width of the conductor
+        """Compute the width of the conductor.
 
         Parameters
         ----------
@@ -201,7 +201,7 @@ class CondType11(Conductor):
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire width
+        """Return wire width.
 
         Parameters
         ----------
@@ -222,7 +222,7 @@ class CondType11(Conductor):
         return self.Wwire
 
     def is_round_wire(self) -> bool:
-        """Return if wire is round
+        """Return if wire is round.
 
         Parameters
         ----------
@@ -244,7 +244,7 @@ class CondType11(Conductor):
         fig: Figure | None = None,
         ax: Axes | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot a Conductor in a matplotlib fig
+        """Plot a Conductor in a matplotlib fig.
 
         Parameters
         ----------
@@ -324,7 +324,7 @@ class CondType11(Conductor):
         ax: Axes | None = None,
         is_single: bool = False,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

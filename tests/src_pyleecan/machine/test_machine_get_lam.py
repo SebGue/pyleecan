@@ -16,10 +16,10 @@ machine.lam_list = [rotor_1, stator_1, rotor_0, stator_0]
 
 
 class Test_get_lam_methods(object):
-    """unittest to test the Machine get_lam_xxx methods"""
+    """Unittest to test the Machine get_lam_xxx methods."""
 
     def test_get_lam_list(self):
-        """Test Machine get_lam_list method"""
+        """Test Machine get_lam_list method."""
 
         # test expected and actual sorted full list
         expected = [rotor_0, stator_0, stator_1, rotor_1]
@@ -43,7 +43,7 @@ class Test_get_lam_methods(object):
         assert all([a == b for a, b in zip(actual, expected)])
 
     def test_get_lam_list_label(self):
-        """Test Machine get_lam_list_label method"""
+        """Test Machine get_lam_list_label method."""
         expected = ["Rotor-0", "Stator-0", "Stator-1", "Rotor-1"]
         actual = machine.get_lam_list_label()
 
@@ -51,7 +51,7 @@ class Test_get_lam_methods(object):
         assert all([a == b for a, b in zip(actual, expected)])
 
     def test_get_lam_by_label(self):
-        """Test Machine get_lam_by_label method"""
+        """Test Machine get_lam_by_label method."""
         assert machine.get_lam_by_label("Stator") == stator_0
         assert machine.get_lam_by_label("Stator-0") == stator_0
         assert machine.get_lam_by_label("Stator-1") == stator_1
@@ -61,7 +61,7 @@ class Test_get_lam_methods(object):
         assert machine.get_lam_by_label("Rotor-1") == rotor_1
 
     def test_get_lam_index(self):
-        """Test Machine get_lam_index method"""
+        """Test Machine get_lam_index method."""
         # ref. order [rotor_0, stator_0, stator_1, rotor_1]
         assert machine.get_lam_index("Stator") == 1
         assert machine.get_lam_index("Stator-0") == 1
@@ -76,7 +76,7 @@ class Test_get_lam_methods(object):
         assert machine.get_lam_index("Rotor_") is None  # this is also invalid
 
     def test_get_pole_pair(self):
-        """Check that the pole pair is check and returned"""
+        """Check that the pole pair is check and returned."""
         mach = MachineSCIM()
         mach.rotor.winding.p = 2
         mach.rotor.is_stator = False

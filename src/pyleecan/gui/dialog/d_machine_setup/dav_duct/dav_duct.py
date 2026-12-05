@@ -14,10 +14,10 @@ from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.w_vent import WVent
 
 
 class DAVDuct(Ui_DAVDuct, QDialog):
-    """Dialog to setup the ventilations"""
+    """Dialog to setup the ventilations."""
 
     def __init__(self, lamination):
-        """Initialize the widget according the current lamination
+        """Initialize the widget according the current lamination.
 
         Parameters
         ----------
@@ -54,7 +54,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.b_ok.clicked.connect(self.valid_vent)
 
     def check(self):
-        """Check that all the ventilation are correctly set
+        """Check that all the ventilation are correctly set.
 
         Parameters
         ----------
@@ -73,21 +73,21 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         return None
 
     def get_tab(self, index) -> WVent:
-        """Tab of a ventilation"""
+        """Tab of a ventilation."""
         return cast(WVent, self.tab_vent.widget(index))
 
     def keyPressEvent(self, event):
-        """Enter: the dialog is validated, and not closed by Qt"""
+        """Enter: the dialog is validated, and not closed by Qt."""
         if event.text() == "\r":
             self.valid_vent()
         event.accept()
 
     def new_vent(self):
-        """Ventilation to fill"""
+        """Ventilation to fill."""
         return empty_object(VentilationCirc, (*PVentCirc.fields, "Zh"))
 
     def plot(self):
-        """Plot the ventilation ducts according to the table
+        """Plot the ventilation ducts according to the table.
 
         Parameters
         ----------
@@ -104,7 +104,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             set_plot_gui_icon()
 
     def s_add(self, vent=False, idx_vent=None):
-        """Signal to add a new hole
+        """Signal to add a new hole.
 
         Parameters
         ----------
@@ -127,7 +127,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.tab_vent.addTab(tab, "Set " + str(index + 1))
 
     def s_remove(self, index):
-        """Signal to remove the last hole
+        """Signal to remove the last hole.
 
         Parameters
         ----------
@@ -149,7 +149,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.tab_vent.setCurrentIndex(0)
 
     def valid_vent(self):
-        """Validate the new ventilation and update the lamination
+        """Validate the new ventilation and update the lamination.
 
         Parameters
         ----------

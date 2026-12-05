@@ -48,7 +48,7 @@ if TYPE_CHECKING:
 
 
 class SlotW62(Slot):
-    """Slot between two salient poles with a rectangular pole shoe, a rectangular coil on each side of the pole
+    """Slot between two salient poles with a rectangular pole shoe, a rectangular coil on each side of the pole.
 
     Attributes
     ----------
@@ -89,7 +89,7 @@ class SlotW62(Slot):
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
 
         Parameters
         ----------
@@ -238,7 +238,7 @@ class SlotW62(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -279,7 +279,7 @@ class SlotW62(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Split the slot winding area in several zone
+        """Split the slot winding area in several zone.
 
         Parameters
         ----------
@@ -363,7 +363,7 @@ class SlotW62(Slot):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotW62 object is correct
+        """Check that the SlotW62 object is correct.
 
         Parameters
         ----------
@@ -403,7 +403,7 @@ class SlotW62(Slot):
             raise S62_H2Error("You must have H2 > 0")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -425,7 +425,7 @@ class SlotW62(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -450,7 +450,7 @@ class SlotW62(Slot):
         return Rbo - abs(Z4)
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
@@ -476,7 +476,7 @@ class SlotW62(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -514,7 +514,7 @@ class SlotW62(Slot):
         return Sring - (St + Sarc_top - Sarc_bot)
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner surface for winding
+        """Compute the Slot inner surface for winding.
 
         Parameters
         ----------
@@ -542,7 +542,7 @@ class SlotW62(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
@@ -574,7 +574,7 @@ class SlotW62(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
@@ -648,7 +648,7 @@ class SlotW62(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

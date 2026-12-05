@@ -20,7 +20,7 @@ def module_names():
 
 
 def test_no_dataclass_reference():
-    """The dataclass implementation (deleted in Phase 2) is named nowhere"""
+    """The dataclass implementation (deleted in Phase 2) is named nowhere."""
     pattern = re.compile(r"(Classes_new|Functions_new|GUI_new|backend_classes|dacite)\b")
     found = [
         f"{path.relative_to(MAIN_DIR)}:{number}"
@@ -48,7 +48,7 @@ def test_load_machine(path):
 
 
 def test_save_load_round_trip(tmp_path):
-    """obj.save uses the functions of its own package"""
+    """obj.save uses the functions of its own package."""
     from pyleecan._core.io.load import load
 
     machine = load_machine("Toyota_Prius")

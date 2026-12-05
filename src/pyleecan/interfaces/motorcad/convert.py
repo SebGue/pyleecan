@@ -49,32 +49,32 @@ from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
 class Convert(PyleecanModel):
-    """Conversion of a machine between pyleecan and another software (abstract)
+    """Conversion of a machine between pyleecan and another software (abstract).
 
     Attributes
     ----------
     other_unit_dict : dict, default {}
-        convertion unit file .mot into unit_dict
+        Convertion unit file .mot into unit_dict
     other_dict : dict, default {}
-        convertion file .mot in dict
+        Convertion file .mot in dict
     machine : Machine or None, default None
-        machine pyleecan
+        Machine pyleecan
     rules_list : list, default []
-        list differents rules
+        List differents rules
     is_P_to_other : bool, default False
-        booleen to select the direction of conversion
+        Booleen to select the direction of conversion
     """
 
     other_unit_dict: dict[str, Any] = Field(default_factory=dict)
-    """convertion unit file .mot into unit_dict"""
+    """Convertion unit file .mot into unit_dict"""
     other_dict: dict[str, Any] = Field(default_factory=dict)
-    """convertion file .mot in dict"""
+    """Convertion file .mot in dict"""
     machine: Machine | None = None
-    """machine pyleecan"""
+    """Machine pyleecan"""
     rules_list: list[Any] = Field(default_factory=list)
-    """list differents rules"""
+    """List differents rules"""
     is_P_to_other: bool = False
-    """booleen to select the direction of conversion"""
+    """Booleen to select the direction of conversion"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -207,7 +207,7 @@ class Convert(PyleecanModel):
         def select_SIPMSM_machine_dimension(self, *args: Any, **kwargs: Any) -> Any: ...
 
     def convert_to_other(self, machine: Machine) -> dict:
-        """conversion obj machine in dict
+        """Conversion obj machine in dict.
 
         Parameters
         ----------
@@ -252,7 +252,7 @@ class Convert(PyleecanModel):
         return self.other_dict
 
     def convert_to_P(self, file_path: str) -> Machine:
-        """Convert a "other" file to a Pyleecan machine
+        """Convert a "other" file to a Pyleecan machine.
 
         Parameters
         ----------
@@ -312,7 +312,7 @@ class Convert(PyleecanModel):
         return machine
 
     def select_bar_rules(self, is_stator: bool) -> None:
-        """selects step to add bar rules
+        """Selects step to add bar rules.
 
         Parameters
         ----------
@@ -332,7 +332,7 @@ class Convert(PyleecanModel):
         self.select_material_rules("machine.rotor.ring_mat")
 
     def select_conductor_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for conductor
+        """Selects step to add rules for conductor.
 
         Parameters
         ----------
@@ -380,7 +380,7 @@ class Convert(PyleecanModel):
             get_logger(self).info("Insulator material, Not Implemented")
 
     def select_duct_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for duct
+        """Selects step to add rules for duct.
 
         Parameters
         ----------
@@ -431,7 +431,7 @@ class Convert(PyleecanModel):
             duct_id += 1
 
     def select_hole_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for hole and adds hole into obj machine
+        """Selects step to add rules for hole and adds hole into obj machine.
 
         Parameters
         ----------
@@ -516,7 +516,7 @@ class Convert(PyleecanModel):
             hole_id += 1
 
     def select_IPMSM_rules(self) -> None:
-        """select step to have rules for motor IPMSM
+        """Select step to have rules for motor IPMSM.
 
         Parameters
         ----------
@@ -534,7 +534,7 @@ class Convert(PyleecanModel):
         self.select_skew_rules(is_stator)
 
     def select_lamination_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for lamination
+        """Selects step to add rules for lamination.
 
         Parameters
         ----------
@@ -555,7 +555,7 @@ class Convert(PyleecanModel):
             self.select_material_rules("machine.rotor.mat_type")
 
     def select_LamSlotWind_rules(self, is_stator: bool) -> None:
-        """select all steps related to lamination
+        """Select all steps related to lamination.
 
         Parameters
         ----------
@@ -572,7 +572,8 @@ class Convert(PyleecanModel):
         self.select_conductor_rules(is_stator)
 
     def select_machine_rules(self) -> None:
-        """select the correct machine to add rules
+        """Select the correct machine to add rules.
+
         Parameters
         ----------
         self : Convert
@@ -611,7 +612,7 @@ class Convert(PyleecanModel):
         self.select_material_rules("machine.frame.mat_type")
 
     def select_magnet_rules(self, is_stator: bool) -> None:
-        """select step to add rules for magnet and convert the magnet
+        """Select step to add rules for magnet and convert the magnet.
 
         Parameters
         ----------
@@ -664,7 +665,7 @@ class Convert(PyleecanModel):
         self.select_material_rules("machine.rotor.magnet.mat_type")
 
     def select_material_rules(self, path_P) -> None:
-        """selects rules for material
+        """Selects rules for material.
 
         Parameters
         ----------
@@ -685,7 +686,7 @@ class Convert(PyleecanModel):
             self.add_rule_material_magnetics(path_P, type_material)
 
     def select_notch_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for notch
+        """Selects step to add rules for notch.
 
         Parameters
         ----------
@@ -725,7 +726,7 @@ class Convert(PyleecanModel):
                 get_logger(self).error("Only rules for slotM19 are defined")
 
     def select_pole_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for pole
+        """Selects step to add rules for pole.
 
         Parameters
         ----------
@@ -764,7 +765,7 @@ class Convert(PyleecanModel):
         self.select_material_rules("machine.rotor.slot.wedge_mat")
 
     def select_SCIM_rules(self) -> None:
-        """select step to have rules for motor SCIM
+        """Select step to have rules for motor SCIM.
 
         Parameters
         ----------
@@ -783,7 +784,7 @@ class Convert(PyleecanModel):
         self.select_skew_rules(is_stator)
 
     def select_SIPMSM_rules(self) -> None:
-        """select step to have rules for motor SIPMSM
+        """Select step to have rules for motor SIPMSM.
 
         Parameters
         ----------
@@ -801,7 +802,7 @@ class Convert(PyleecanModel):
         self.select_skew_rules(is_stator)
 
     def select_skew_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for skew
+        """Selects step to add rules for skew.
 
         Parameters
         ----------
@@ -826,7 +827,7 @@ class Convert(PyleecanModel):
             self.add_rule_skew()
 
     def select_slot_rotor_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for slot in rotor and converts slot
+        """Selects step to add rules for slot in rotor and converts slot.
 
         Parameters
         ----------
@@ -868,7 +869,7 @@ class Convert(PyleecanModel):
         self.select_material_rules("machine.rotor.slot.wedge_mat")
 
     def select_slot_rules(self, is_stator: bool) -> None:
-        """selects step to add rules for slot and converts slot
+        """Selects step to add rules for slot and converts slot.
 
         Parameters
         ----------
@@ -914,7 +915,7 @@ class Convert(PyleecanModel):
             self.select_material_rules("machine.stator.slot.wedge_mat")
 
     def select_winding_rules(self, is_stator: bool) -> None:
-        """select step to add rules for winding
+        """Select step to add rules for winding.
 
         Parameters
         ----------
@@ -940,7 +941,7 @@ class Convert(PyleecanModel):
             self.add_rule_winding(is_stator)
 
     def select_WRSM_rules(self) -> None:
-        """select step to have rules for motor WRSM
+        """Select step to have rules for motor WRSM.
 
         Parameters
         ----------

@@ -31,7 +31,7 @@ class SurfLine(Surface):
     """List of Lines"""
 
     def check(self) -> None:
-        """assert the Surface is correct
+        """Assert the Surface is correct.
 
         Parameters
         ----------
@@ -47,7 +47,7 @@ class SurfLine(Surface):
                 line.check()
 
     def comp_length(self) -> float:
-        """Compute the length of the SurfLine object
+        """Compute the length of the SurfLine object.
 
         Parameters
         ----------
@@ -70,7 +70,7 @@ class SurfLine(Surface):
         return length
 
     def comp_point_ref(self, is_set: bool = False) -> complex:
-        """Compute the point ref of the Surface
+        """Compute the point ref of the Surface.
 
         Parameters
         ----------
@@ -103,7 +103,7 @@ class SurfLine(Surface):
         return point_ref
 
     def comp_surface(self, Ndisc: int = 200) -> float:
-        """Compute the SurfLine surface
+        """Compute the SurfLine surface.
 
         Parameters
         ----------
@@ -125,7 +125,7 @@ class SurfLine(Surface):
         return comp_surface_num(point_list)
 
     def discretize(self, Npoint: int = -1) -> list:
-        """Returns the discretize version of the SurfLine
+        """Returns the discretize version of the SurfLine.
 
         Parameters
         ----------
@@ -162,7 +162,7 @@ class SurfLine(Surface):
         return point_list
 
     def get_lines(self) -> list:
-        """The list returned contains all the Line of the SurfLine
+        """The list returned contains all the Line of the SurfLine.
 
         Parameters
         ----------
@@ -188,7 +188,7 @@ class SurfLine(Surface):
         linestyle: str | None = None,
         hatch: str | None = None,
     ) -> list[mpl_patches.Polygon]:
-        """Returns the PolarArc Patch to be display in matplotlib
+        """Returns the PolarArc Patch to be display in matplotlib.
 
         Parameters
         ----------
@@ -259,7 +259,7 @@ class SurfLine(Surface):
         is_show_fig: bool = True,
     ) -> tuple[Figure, Axes]:
         """Plot the SurfLine-Contour in a matplotlib fig
-        (For plotting unclosed contour, for Polygon use plot method from Surface object)
+        (For plotting unclosed contour, for Polygon use plot method from Surface object).
 
         Parameters
         ----------
@@ -295,7 +295,7 @@ class SurfLine(Surface):
         return fig, ax
 
     def rotate(self, angle: float) -> None:
-        """Rotate the surface
+        """Rotate the surface.
 
         Parameters
         ----------
@@ -320,7 +320,7 @@ class SurfLine(Surface):
             self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def scale(self, scale_factor: float) -> None:
-        """Scale the coordinates of the lines
+        """Scale the coordinates of the lines.
 
         Parameters
         ----------
@@ -340,7 +340,7 @@ class SurfLine(Surface):
             self.point_ref = self.point_ref * scale_factor
 
     def translate(self, Zt: complex) -> None:
-        """Translate the surface
+        """Translate the surface.
 
         Parameters
         ----------

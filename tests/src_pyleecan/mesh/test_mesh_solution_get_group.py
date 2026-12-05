@@ -12,7 +12,7 @@ DELTA = 1e-10
 
 
 def test_MeshMat_1group():
-    """unittest for 1 group"""
+    """Unittest for 1 group."""
 
     mesh = MeshMat()
     mesh.element_dict["triangle"] = ElementMat(nb_node_per_element=3)
@@ -52,7 +52,7 @@ def test_MeshMat_1group():
 
 
 def test_MeshMat_2group():
-    """unittest for 1 group"""
+    """Unittest for 1 group."""
 
     mesh = MeshMat()
     mesh.element_dict["triangle"] = ElementMat(nb_node_per_element=3)

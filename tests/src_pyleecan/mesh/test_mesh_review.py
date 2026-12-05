@@ -50,7 +50,7 @@ def test_scale(mesh):
 
 
 def test_replace_solution(mesh):
-    """Infinite recursion before"""
+    """Infinite recursion before."""
     first = SolutionMat(label="B", field=np.zeros(4))
     second = SolutionMat(label="B", field=np.ones(4))
     meshsol = MeshSolution(mesh=mesh, solution_dict={"B": first})
@@ -61,7 +61,7 @@ def test_replace_solution(mesh):
 
 
 def test_plot_slice_model():
-    """SliceModel.comp_pattern does not exist"""
+    """SliceModel.comp_pattern does not exist."""
     model = SliceModel(z_list=[0, 1], angle_rotor=np.array([0, 0.1]))
     model.plot(is_show_fig=False)
 

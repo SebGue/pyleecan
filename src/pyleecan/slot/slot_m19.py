@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
 
 class SlotM19(Slot):
-    """trapezoidal  Slot with trapezoidal magnet with polar top
+    """Trapezoidal  Slot with trapezoidal magnet with polar top.
 
     Attributes
     ----------
@@ -100,7 +100,7 @@ class SlotM19(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -133,7 +133,7 @@ class SlotM19(Slot):
 
     def check(self, *, lam: Lamination):
         """
-        Check that the SlotM19 object is correct
+        Check that the SlotM19 object is correct.
 
         Parameters
         ----------
@@ -145,7 +145,7 @@ class SlotM19(Slot):
         pass
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -167,7 +167,7 @@ class SlotM19(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -201,7 +201,7 @@ class SlotM19(Slot):
             return self.H0
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the active area
+        """Compute the height of the active area.
 
         Parameters
         ----------
@@ -222,7 +222,7 @@ class SlotM19(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -257,7 +257,7 @@ class SlotM19(Slot):
             return S1 + Sarc
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot active inner surface (by analytical computation)
+        """Compute the Slot active inner surface (by analytical computation).
 
         Parameters
         ----------
@@ -284,7 +284,7 @@ class SlotM19(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full active surface
+        """Return the full active surface.
 
         Parameters
         ----------
@@ -358,7 +358,7 @@ class SlotM19(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

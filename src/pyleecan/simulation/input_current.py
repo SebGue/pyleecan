@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 
 class InputCurrent(InputVoltage):
-    """Input to skip the electrical module and start with the magnetic one
+    """Input to skip the electrical module and start with the magnetic one.
 
     Attributes
     ----------
@@ -43,7 +43,7 @@ class InputCurrent(InputVoltage):
     """Stator harmonic currents [A]"""
 
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
-        """Generate the input for the magnetic module (electrical output)
+        """Generate the input for the magnetic module (electrical output).
 
         Parameters
         ----------
@@ -266,7 +266,7 @@ class InputCurrent(InputVoltage):
             out_OP.Uq_ref = None
 
     def set_Id_Iq(self, I0: float, Phi0: float) -> None:
-        """Set Id_ref and Iq_ref according to I0, Phi0
+        """Set Id_ref and Iq_ref according to I0, Phi0.
 
         Parameters
         ----------

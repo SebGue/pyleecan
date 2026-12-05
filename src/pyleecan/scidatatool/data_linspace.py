@@ -16,7 +16,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class DataLinspace(Data):
-    """Class for axes defined as linspaces
+    """Class for axes defined as linspaces.
 
     Attributes
     ----------
@@ -118,7 +118,7 @@ class DataLinspace(Data):
         return New_axis
 
     def get_final_step(self) -> tuple[float, float]:
-        """Last value and step of the axis, which must have both
+        """Last value and step of the axis, which must have both.
 
         Returns
         -------
@@ -143,6 +143,7 @@ class DataLinspace(Data):
         is_smallestperiod: bool = False,
     ):
         """Returns the length of the axis taking symmetries into account.
+
         Parameters
         ----------
         self: DataLinspace
@@ -190,6 +191,7 @@ class DataLinspace(Data):
 
     def get_periodicity(self):
         """Gives periodicity of the axis.
+
         Parameters
         ----------
         self: DataLinspace
@@ -225,6 +227,7 @@ class DataLinspace(Data):
         is_full: bool = False,
     ):
         """Returns the vector 'axis' by rebuilding the linspace, symmetries and unit included.
+
         Parameters
         ----------
         self: DataLinspace
@@ -355,6 +358,7 @@ class DataLinspace(Data):
 
     def has_period(self):
         """Indicates if an axis has symmetries.
+
         Parameters
         ----------
         self: DataLinspace

@@ -49,11 +49,11 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
 
 
 class TestSWSlot(object):
-    """Test that the widget SWSlot behave like it should"""
+    """Test that the widget SWSlot behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPWSlot29")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -62,11 +62,11 @@ class TestSWSlot(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         self.test_obj = MachineSCIM()
         self.test_obj.stator = LamSlotWind(Rint=0.1, Rext=0.2)
         self.test_obj.stator.slot = SlotW10(
@@ -83,7 +83,7 @@ class TestSWSlot(object):
         self.widget.is_test = True
 
     def test_init(self):
-        """Check that the Widget initialize to the correct slot"""
+        """Check that the Widget initialize to the correct slot."""
 
         assert self.widget.si_Zs.value() == 123
         assert self.widget.c_slot_type.currentText() == "Slot Type 10"
@@ -105,7 +105,7 @@ class TestSWSlot(object):
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=False)
 
     def test_set_slot_11(self):
-        """Check that you can edit a Slot 11"""
+        """Check that you can edit a Slot 11."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = incomplete_object(SlotW11, Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -116,7 +116,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot11
 
     def test_set_slot_12(self):
-        """Check that you can edit a Slot 12"""
+        """Check that you can edit a Slot 12."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW12(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -127,7 +127,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot12
 
     def test_set_slot_13(self):
-        """Check that you can edit a Slot 13"""
+        """Check that you can edit a Slot 13."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW13(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -138,7 +138,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot13
 
     def test_set_slot_14(self):
-        """Check that you can edit a Slot 14"""
+        """Check that you can edit a Slot 14."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW14(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -149,7 +149,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot14
 
     def test_set_slot_15(self):
-        """Check that you can edit a Slot 15"""
+        """Check that you can edit a Slot 15."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW15(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -160,7 +160,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot15
 
     def test_set_slot_16(self):
-        """Check that you can edit a Slot 16"""
+        """Check that you can edit a Slot 16."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW16(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -171,7 +171,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot16
 
     def test_set_slot_21(self):
-        """Check that you can edit a Slot 21"""
+        """Check that you can edit a Slot 21."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW21(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -182,7 +182,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot21
 
     def test_set_slot_22(self):
-        """Check that you can edit a Slot 22"""
+        """Check that you can edit a Slot 22."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW22(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -193,7 +193,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot22
 
     def test_set_slot_23(self):
-        """Check that you can edit a Slot 23"""
+        """Check that you can edit a Slot 23."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = incomplete_object(SlotW23, Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -204,7 +204,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot23
 
     def test_set_slot_24(self):
-        """Check that you can edit a Slot 24"""
+        """Check that you can edit a Slot 24."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW24(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -215,7 +215,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot24
 
     def test_set_slot_25(self):
-        """Check that you can edit a Slot 25"""
+        """Check that you can edit a Slot 25."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW25(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -226,7 +226,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot25
 
     def test_set_slot_26(self):
-        """Check that you can edit a Slot 26"""
+        """Check that you can edit a Slot 26."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW26(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -237,7 +237,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot26
 
     def test_set_slot_27(self):
-        """Check that you can edit a Slot 27"""
+        """Check that you can edit a Slot 27."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW27(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -248,7 +248,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot27
 
     def test_set_slot_28(self):
-        """Check that you can edit a Slot 28"""
+        """Check that you can edit a Slot 28."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW28(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -259,7 +259,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot28
 
     def test_set_slot_29(self):
-        """Check that you can edit a Slot 29"""
+        """Check that you can edit a Slot 29."""
         Zs = int(uniform(1, 100))
         self.test_obj.stator.slot = SlotW29(Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
@@ -270,7 +270,7 @@ class TestSWSlot(object):
         assert type(self.widget.w_slot) == PWSlot29
 
     def test_set_Zs(self):
-        """Check that the Widget allow to update Zs"""
+        """Check that the Widget allow to update Zs."""
         # Clear the field before writing the new value
         self.widget.si_Zs.clear()
         value = int(uniform(1, 100))
@@ -279,12 +279,12 @@ class TestSWSlot(object):
         assert self.test_obj.stator.slot.Zs == value
 
     def test_set_slot_type(self):
-        """Check that the slot_type can change"""
+        """Check that the slot_type can change."""
         self.widget.set_slot_type(1)
         assert self.widget.si_Zs.value() == 123
 
     def test_c_slot_type(self):
-        """Check that the combobox allow to update the slot type"""
+        """Check that the combobox allow to update the slot type."""
         slot_list = [
             SlotUD,
             SlotW10,

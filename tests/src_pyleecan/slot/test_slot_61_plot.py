@@ -14,7 +14,7 @@ from pyleecan.slot.slot_w61 import SlotW61
 
 class Test_Slot_61_plot(object):
     def test_Lam_Wind_61(self, tmp_path):
-        """Test machine plot with Slot 61"""
+        """Test machine plot with Slot 61."""
         print("\nTest plot Slot 61")
         plt.close("all")
         test_obj = MachineDFIM()

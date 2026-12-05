@@ -58,7 +58,7 @@ FIELDS = (
 
 
 class DMatSetup(Ui_DMatSetup, QDialog):
-    """Dialog to show and edit a material"""
+    """Dialog to show and edit a material."""
 
     # Signal to DMatLib to update material treeview
     saveNeededChanged = Signal()
@@ -73,7 +73,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
     """Signal to DMatLib: the material is to save (reference, file, machine)"""
 
     def __init__(self, parent=None, material=None):
-        """Dialog for edit/show material properties
+        """Dialog for edit/show material properties.
 
         Parameters
         ----------
@@ -141,7 +141,8 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.b_cancel.clicked.connect(lambda: self.materialToRevert.emit())
 
     def change_type_material(self):
-        """Hide or show units that need to be defined depending on the type of the material
+        """Hide or show units that need to be defined depending on the type of the material.
+
         Parameters
         ----------
         self :
@@ -176,7 +177,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             self.nav_mag.setCurrentIndex(1)
 
     def plot_BrmHc(self):
-        """Plot the magnet material property as fct of temperature
+        """Plot the magnet material property as fct of temperature.
 
         Parameters
         ----------
@@ -189,19 +190,19 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             log_error(self, "Error while for Brm/Hc plot:\n" + str(e))
 
     def problem(self):
-        """Message of the refused values (None if there is none)"""
+        """Message of the refused values (None if there is none)."""
         self.read_fields()  # Text being typed
         errors = [field.draft.error_message for field in self.float_fields.values()]
         return "\n".join(error for error in errors if error is not None) or None
 
     def read_fields(self):
-        """Put the values typed by the user in the material"""
+        """Put the values typed by the user in the material."""
         changes = [field.read() for field in self.float_fields.values()]
         if any(changes):
             self.set_save_needed(is_save_needed=True)
 
     def s_plot_losses(self):
-        """Signal to plot the value of the Loss table
+        """Signal to plot the value of the Loss table.
 
         Parameters
         ----------
@@ -279,7 +280,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         set_plot_gui_icon()
 
     def save(self):
-        """Ask to save the material, if its values are valid"""
+        """Ask to save the material, if its values are valid."""
         problem = self.problem()
         if problem is not None:
             QMessageBox().critical(self, self.tr("Error"), problem)
@@ -287,7 +288,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.materialToSave.emit()
 
     def set_default(self, attr):
-        """When mat.elec or mat.mag are None, initialize with default values
+        """When mat.elec or mat.mag are None, initialize with default values.
 
         Parameters
         ----------
@@ -299,7 +300,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         setattr(self.mat, attr, type(getattr(Material(), attr))())
 
     def set_fields(self):
-        """Link the widgets to the fields of the material"""
+        """Link the widgets to the fields of the material."""
         for widget, part, name, unit, links in FIELDS:
             draft = DirectDraft(getattr(self.mat, part), links=links)
             self.float_fields[widget] = FloatField(
@@ -311,7 +312,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             )
 
     def set_is_isotropic(self):
-        """Signal to update the value of is_isotropic according to the checkbox
+        """Signal to update the value of is_isotropic according to the checkbox.
 
         Parameters
         ----------
@@ -334,7 +335,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.set_save_needed(is_save_needed=True)
 
     def set_material(self, material, is_save_needed=False):
-        """Update the current material and setup all the widgets
+        """Update the current material and setup all the widgets.
 
         Parameters
         ----------
@@ -510,7 +511,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.mat.mag.LossData.value = transpose(self.tab_values_losses.data)
 
     def set_name(self):
-        """Signal to update the value of name according to the line edit
+        """Signal to update the value of name according to the line edit.
 
         Parameters
         ----------
@@ -576,7 +577,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.materialToRename.emit()  # Update reference and treeview
 
     def set_save_needed(self, is_save_needed=True):
-        """Set if there are unsaved modifications within the object
+        """Set if there are unsaved modifications within the object.
 
         Parameters
         ----------
@@ -597,7 +598,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             self.saveNeededChanged.emit()
 
     def set_table_values(self):
-        """Signal to update the value of the table according to the table
+        """Signal to update the value of the table according to the table.
 
         Parameters
         ----------
@@ -617,7 +618,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             self.set_save_needed(is_save_needed=True)
 
     def set_table_values_losses(self):
-        """Signal to update the value of the table according to the table
+        """Signal to update the value of the table according to the table.
 
         Parameters
         ----------

@@ -54,11 +54,11 @@ matlib_path = join(DATA_DIR, "material")
 
 
 class TestDMachineSetup(object):
-    """Test that the widget DMachineSetup behave like it should"""
+    """Test that the widget DMachineSetup behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestDMachineSetup")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -66,7 +66,7 @@ class TestDMachineSetup(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -75,12 +75,12 @@ class TestDMachineSetup(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     @pytest.mark.parametrize("test_dict", load_test)
     def test_load(self, test_dict):
-        """Check that you can load a machine"""
+        """Check that you can load a machine."""
 
         return_value = (
             join(join(TEST_DATA_DIR, "load_gui"), test_dict["name"] + ".json"),
@@ -107,7 +107,7 @@ class TestDMachineSetup(object):
         assert self.widget.nav_step.count() == test_dict["count"]
 
     def test_set_save_machine_type(self, tmp_path):
-        """Check that the Widget allow to change the machine type and save"""
+        """Check that the Widget allow to change the machine type and save."""
         # Check that all the machine type are available
         assert self.widget.w_step.c_type.count() == 8
         # DFIM
@@ -152,7 +152,7 @@ class TestDMachineSetup(object):
 
 
 def save_function(widget, folder, file_name):
-    """Function to save a machine from the GUI"""
+    """Function to save a machine from the GUI."""
     file_path = join(folder, file_name + ".json")
 
     return_value = (file_path, "Json (*.json)")

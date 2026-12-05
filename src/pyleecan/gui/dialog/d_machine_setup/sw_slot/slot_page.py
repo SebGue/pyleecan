@@ -16,7 +16,7 @@ H1_UNITS = ("m", "rad", "deg")
 
 
 class SlotPage(DraftPage):
-    """Page to set a slot"""
+    """Page to set a slot."""
 
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
@@ -42,7 +42,7 @@ class SlotPage(DraftPage):
     def __init__(
         self, lamination=None, material_dict=None, notch_obj=None, machine=None
     ):
-        """Initialize the page according to the lamination
+        """Initialize the page according to the lamination.
 
         Parameters
         ----------
@@ -66,12 +66,12 @@ class SlotPage(DraftPage):
 
     @classmethod
     def all_fields(cls):
-        """Fields set by the user: the ones of the page, and Zs (SWSlot)"""
+        """Fields set by the user: the ones of the page, and Zs (SWSlot)."""
         return ("Zs", *cls.fields)
 
     @classmethod
     def check(cls, lam):
-        """Check that the slot of a lamination is set and valid
+        """Check that the slot of a lamination is set and valid.
 
         Parameters
         ----------
@@ -111,7 +111,7 @@ class SlotPage(DraftPage):
 
     @classmethod
     def check_design(cls, lam):
-        """Design rules of the slot
+        """Design rules of the slot.
 
         Raises
         ------
@@ -121,34 +121,34 @@ class SlotPage(DraftPage):
         lam.slot.check(lam=lam)
 
     def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
+        """Message of what is wrong in the draft (None: valid)."""
         return self.check(self.lamination)
 
     def comp_output(self):
-        """Update the output with the computed values"""
+        """Update the output with the computed values."""
         self.w_out.comp_output()
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         if self.wedge_image is not None and self.g_wedge.isChecked():
             return self.wedge_image
         return self.image
 
     def get_object(self):
-        """Object of the machine"""
+        """Object of the machine."""
         return self.edited_lamination.slot
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         return self.w_out
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         if self.wedge_image is not None:
             self.init_wedge()
 
     def init_wedge(self):
-        """Setup of the widgets of the wedge"""
+        """Setup of the widgets of the wedge."""
         self.g_wedge.setChecked(self.slot.wedge_mat is not None)
         self.w_wedge_mat.setText("Wedge Material")
         mat_type = self.edited_lamination.mat_type
@@ -163,15 +163,15 @@ class SlotPage(DraftPage):
 
     @property
     def lamination(self):
-        """Lamination with the slot being edited (the output is computed on it)"""
+        """Lamination with the slot being edited (the output is computed on it)."""
         return self.edited_lamination.model_copy(update={"slot": self.draft.obj})
 
     def set_object(self, obj):
-        """Put the object in the machine"""
+        """Put the object in the machine."""
         self.edited_lamination.slot = obj
 
     def set_wedge(self):
-        """Setup the slot wedge according to the GUI"""
+        """Setup the slot wedge according to the GUI."""
         if not self.g_wedge.isChecked():
             self.get_object().wedge_mat = None
         self.update_wedge_mat()
@@ -179,11 +179,11 @@ class SlotPage(DraftPage):
 
     @property
     def slot(self):
-        """Slot being edited (draft)"""
+        """Slot being edited (draft)."""
         return self.draft.obj
 
     def update_wedge_mat(self):
-        """List of the materials (the default one is set if there is none)"""
+        """List of the materials (the default one is set if there is none)."""
         if self.g_wedge.isChecked():
             self.w_wedge_mat.update_widget(
                 self.get_object(), "wedge_mat", self.material_dict
@@ -191,7 +191,7 @@ class SlotPage(DraftPage):
 
 
 def empty_slot(page, Zs=None):
-    """New slot for a page, with the fields to fill empty"""
+    """New slot for a page, with the fields to fill empty."""
     slot = incomplete_object(page.slot_type)
     for name in page.all_fields() if issubclass(page, SlotPage) else ("Zs",):
         set_empty(slot, name)
@@ -201,7 +201,7 @@ def empty_slot(page, Zs=None):
 
 
 class ToothPage(SlotPage):
-    """Page of a slot whose widths W1 and W2 can come from a constant tooth width W3"""
+    """Page of a slot whose widths W1 and W2 can come from a constant tooth width W3."""
 
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
@@ -220,7 +220,7 @@ class ToothPage(SlotPage):
     """Schematics of the slot with a constant tooth width and a wedge"""
 
     def init_draft(self):
-        """Values of the draft to set before the page shows them"""
+        """Values of the draft to set before the page shows them."""
         slot = self.slot
         # Mode of the fields set (they can disagree in a file)
         if slot.W3 is not None and slot.W1 is None and slot.W2 is None:
@@ -230,20 +230,20 @@ class ToothPage(SlotPage):
         self.clear_widths()
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         super().init_page()
         self.is_cst_tooth.setChecked(self.slot.is_cstt_tooth)
         self.enable_widths()
         self.is_cst_tooth.toggled.connect(self.set_is_cst_tooth)
 
     def clear_widths(self):
-        """W1 and W2 are computed from W3 again (by the methods of the slot)"""
+        """W1 and W2 are computed from W3 again (by the methods of the slot)."""
         if self.slot.is_cstt_tooth:
             self.slot.W1 = None
             self.slot.W2 = None
 
     def enable_widths(self):
-        """Enable the widths which are not computed (constant tooth or slot)"""
+        """Enable the widths which are not computed (constant tooth or slot)."""
         is_cst_tooth = self.slot.is_cstt_tooth
         self.lf_W1.setEnabled(not is_cst_tooth)
         self.lf_W2.setEnabled(not is_cst_tooth)
@@ -251,7 +251,7 @@ class ToothPage(SlotPage):
 
     def set_is_cst_tooth(self, is_checked):
         """Signal to set the correct mode (constant tooth or slot) according to
-        the checkbox
+        the checkbox.
 
         Parameters
         ----------
@@ -274,12 +274,12 @@ class ToothPage(SlotPage):
         self.draft_changed()
 
     def draft_changed(self):
-        """Update the page and the machine after an edit, the computed widths emptied"""
+        """Update the page and the machine after an edit, the computed widths emptied."""
         self.clear_widths()
         super().draft_changed()
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         if not self.is_cst_tooth.isChecked():
             return super().get_image()
         if self.g_wedge.isChecked():
@@ -288,20 +288,20 @@ class ToothPage(SlotPage):
 
     @classmethod
     def needed_fields(cls, obj):
-        """Fields to fill, which can depend on the value of others"""
+        """Fields to fill, which can depend on the value of others."""
         unused = ("W1", "W2") if obj.is_cstt_tooth else ("W3",)
         return tuple(name for name in cls.all_fields() if name not in unused)
 
     @classmethod
     def check_design(cls, lam):
-        """Check of the object of the page, raises its errors"""
+        """Check of the object of the page, raises its errors."""
         if lam.slot.is_cstt_tooth:
             lam.slot._comp_W(lam=lam)
         super().check_design(lam)
 
 
 class WedgeTypePage(SlotPage):
-    """Page of a slot with two types of wedge"""
+    """Page of a slot with two types of wedge."""
 
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
@@ -312,7 +312,7 @@ class WedgeTypePage(SlotPage):
     """Schematics with the wedge of type 1"""
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         super().init_page()
         self.c_wedge_type.clear()
         self.c_wedge_type.addItems(["Full opening", "Standard"])
@@ -320,13 +320,13 @@ class WedgeTypePage(SlotPage):
         self.c_wedge_type.currentIndexChanged.connect(self.set_type_wedge)
 
     def set_wedge(self):
-        """Signal to add or remove the wedge"""
+        """Signal to add or remove the wedge."""
         if not self.g_wedge.isChecked():
             self.c_wedge_type.setCurrentIndex(0)
         super().set_wedge()
 
     def set_type_wedge(self, index):
-        """Signal to update the type of the wedge
+        """Signal to update the type of the wedge.
 
         Parameters
         ----------
@@ -339,7 +339,7 @@ class WedgeTypePage(SlotPage):
         self.draft_changed()
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         if self.g_wedge.isChecked() and self.slot.wedge_type == 1:
             return self.wedge_type_image
         return super().get_image()

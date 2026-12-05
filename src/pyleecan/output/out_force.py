@@ -13,7 +13,7 @@ from pyleecan.scidatatool.vector_field import VectorField
 
 
 class OutForce(PyleecanModel):
-    """Gather the structural module outputs
+    """Gather the structural module outputs.
 
     Attributes
     ----------
@@ -41,7 +41,7 @@ class OutForce(PyleecanModel):
     """Force computed on a mesh"""
 
     def store(self, out_dict: dict, axes_dict: dict[str, Data]) -> None:
-        """Store the standard outputs of Force that are temporarily in out_dict as arrays into OutForce as Data object
+        """Store the standard outputs of Force that are temporarily in out_dict as arrays into OutForce as Data object.
 
         Parameters
         ----------

@@ -9,7 +9,7 @@ from pyleecan.simulation.param_explorer import ParamExplorer
 
 
 class ParamExplorerInterval(ParamExplorer):
-    """Define a set of value (for parameter sweep) on interval
+    """Define a set of value (for parameter sweep) on interval.
 
     Attributes
     ----------
@@ -37,7 +37,7 @@ class ParamExplorerInterval(ParamExplorer):
     """Type of the value: 0:float, 1:int"""
 
     def get_max(self) -> float:
-        """Return the maximum value of the ParamExplorer
+        """Return the maximum value of the ParamExplorer.
 
         Parameters
         ----------
@@ -56,7 +56,7 @@ class ParamExplorerInterval(ParamExplorer):
             return int(self.max_value)
 
     def get_min(self) -> float:
-        """Return the minimum value of the ParamExplorer
+        """Return the minimum value of the ParamExplorer.
 
         Parameters
         ----------
@@ -75,7 +75,7 @@ class ParamExplorerInterval(ParamExplorer):
             return int(self.min_value)
 
     def get_N(self) -> int:
-        """Return the number of value of the ParamExplorer
+        """Return the number of value of the ParamExplorer.
 
         Parameters
         ----------
@@ -91,7 +91,7 @@ class ParamExplorerInterval(ParamExplorer):
         return self.N
 
     def get_value(self):
-        """Return parameters values"""
+        """Return parameters values."""
         assert self.min_value < self.max_value
 
         if self.type_value_gen == 0:  # linspace

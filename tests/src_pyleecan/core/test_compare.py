@@ -15,7 +15,7 @@ from pyleecan.simulation.op_dq import OPdq
 
 @pytest.mark.femm
 def test_compare():
-    """Test the compare method"""
+    """Test the compare method."""
     # Create reference object
     Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_compare", machine=Toyota_Prius)
@@ -90,7 +90,7 @@ def test_compare():
 
 
 def test_compare_ignore():
-    """Test the compare method ignore_list parameter"""
+    """Test the compare method ignore_list parameter."""
     # Create reference object
     Mat1 = load_material("M400-50A")
     Mat2 = Mat1.model_copy(deep=True)

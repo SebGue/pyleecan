@@ -76,14 +76,14 @@ ElmerSolutionLabel = Literal["B", "A", "H", "J"]
 
 
 class MagElmer(Magnetics):
-    """Magnetic module: Finite Element model with Elmer
+    """Magnetic module: Finite Element model with Elmer.
 
     Attributes
     ----------
     Kmesh_fineness : float, default 1
-        global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)
+        Global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)
     Kgeo_fineness : float, default 1
-        global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)
+        Global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)
     file_name : str, default ""
         Name of the file to save the Elmer model
     FEA_dict : dict, default {}
@@ -116,9 +116,9 @@ class MagElmer(Magnetics):
     of the elements)"""
 
     Kmesh_fineness: float = 1
-    """global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)"""
+    """Global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)"""
     Kgeo_fineness: float = 1
-    """global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)"""
+    """Global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)"""
     file_name: str = ""
     """Name of the file to save the Elmer model"""
     FEA_dict: dict[str, Any] = Field(default_factory=dict)
@@ -170,7 +170,7 @@ class MagElmer(Magnetics):
         }
 
     def gen_elmer_mesh(self, output: Output) -> bool:
-        """Call ElmerGrid process to convert mesh from Gmsh format to Elmer's compatible
+        """Call ElmerGrid process to convert mesh from Gmsh format to Elmer's compatible.
 
         Parameters
         ----------
@@ -300,7 +300,7 @@ class MagElmer(Magnetics):
         return True
 
     def get_path_save(self, output: Output) -> str:
-        """Return the path to save the Elmer simulation
+        """Return the path to save the Elmer simulation.
 
         Parameters
         ----------
@@ -324,7 +324,7 @@ class MagElmer(Magnetics):
         return save_dir
 
     def get_path_save_fea(self, output: Output) -> str:
-        """Return the path to save the Elmer simulation
+        """Return the path to save the Elmer simulation.
 
         Parameters
         ----------
@@ -368,7 +368,7 @@ class MagElmer(Magnetics):
     ):
         """
         Solve Elmer model to calculate airgap flux density, torque instantaneous/average/ripple values,
-        flux induced in stator windings and flux density, field and permeability maps
+        flux induced in stator windings and flux density, field and permeability maps.
 
         Parameters
         ----------
@@ -1357,7 +1357,7 @@ class MagElmer(Magnetics):
     def solve_slice(
         self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
     ):
-        """Build and solve Elmer model to calculate and store magnetic quantities
+        """Build and solve Elmer model to calculate and store magnetic quantities.
 
         Parameters
         ----------

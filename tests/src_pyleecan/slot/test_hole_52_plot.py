@@ -20,7 +20,7 @@ from pyleecan.slot.hole_m52 import HoleM52
 class Test_Hole_52_plot(object):
     @pytest.fixture
     def machine(self):
-        """Run at the begining of every test to setup the machine"""
+        """Run at the begining of every test to setup the machine."""
         plt.close("all")
         test_obj = MachineIPMSM()
         test_obj.rotor = LamHole(
@@ -40,7 +40,7 @@ class Test_Hole_52_plot(object):
         return test_obj
 
     def test_Lam_Hole_52(self, machine, tmp_path):
-        """Test machine plot hole 52 with magnet"""
+        """Test machine plot hole 52 with magnet."""
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
         fig.savefig(join(tmp_path, "test_Lam_Hole_s52_2-Rotor.png"))
@@ -48,7 +48,7 @@ class Test_Hole_52_plot(object):
         assert len(fig.axes[0].patches) == 26
 
     def test_Lam_Hole_52_no_mag(self, machine, tmp_path):
-        """Test machine plot hole 52 without magnet"""
+        """Test machine plot hole 52 without magnet."""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()

@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
 
 class SlotW15(Slot):
-    """Semi-closed slot with constant tooth width (W3), wedge, and rounded top (R1) and bottom (R2) corners
+    """Semi-closed slot with constant tooth width (W3), wedge, and rounded top (R1) and bottom (R2) corners.
 
     Attributes
     ----------
@@ -74,7 +74,7 @@ class SlotW15(Slot):
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
 
         Parameters
         ----------
@@ -212,7 +212,7 @@ class SlotW15(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -246,7 +246,7 @@ class SlotW15(Slot):
         return [line for line in curve_list if line is not None]
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotW15 object is correct
+        """Check that the SlotW15 object is correct.
 
         Parameters
         ----------
@@ -269,7 +269,7 @@ class SlotW15(Slot):
             raise S15InnerError("Slot Type 15 can't be used on inner lamination")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -291,7 +291,7 @@ class SlotW15(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -312,7 +312,7 @@ class SlotW15(Slot):
         return self.H0 + self.H1 + self.H2
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
@@ -333,7 +333,7 @@ class SlotW15(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -354,7 +354,7 @@ class SlotW15(Slot):
 
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -393,7 +393,7 @@ class SlotW15(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
@@ -461,7 +461,7 @@ class SlotW15(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
@@ -533,7 +533,7 @@ class SlotW15(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

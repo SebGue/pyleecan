@@ -48,11 +48,11 @@ holeM62_test.append(
 
 
 class Test_HoleM62_meth(object):
-    """pytest for holeM62 methods"""
+    """Pytest for holeM62 methods."""
 
     @pytest.mark.parametrize("test_dict", holeM62_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
 
         point_dict = test_obj.hole[0]._comp_point_coordinate(lam=test_obj)
@@ -92,7 +92,7 @@ class Test_HoleM62_meth(object):
 
     @pytest.mark.parametrize("test_dict", holeM62_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -108,7 +108,7 @@ class Test_HoleM62_meth(object):
 
     @pytest.mark.parametrize("test_dict", holeM62_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the radius is correct"""
+        """Check that the computation of the radius is correct."""
         test_obj = test_dict["test_obj"]
         Rmin, Rmax = test_obj.hole[0].comp_radius(lam=test_obj)
 

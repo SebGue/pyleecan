@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 
 class VarLoad(VarSimu):
-    """Abstract class to generate multi-simulation by changing the operating point
+    """Abstract class to generate multi-simulation by changing the operating point.
 
     Attributes
     ----------
@@ -37,7 +37,7 @@ class VarLoad(VarSimu):
     """Fields set by a custom setter (_set_<field>)"""
 
     def _set_OP_matrix(self, value) -> None:
-        """setter of OP_matrix"""
+        """Setter of OP_matrix."""
         if isinstance(value, list):
             value = np.array(value)
         if isinstance(value, str):  # Load from file
@@ -71,7 +71,7 @@ class VarLoad(VarSimu):
         self.OP_matrix = value
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
-        """Return the OP matrix
+        """Return the OP matrix.
 
         Parameters
         ----------
@@ -93,7 +93,7 @@ class VarLoad(VarSimu):
         return self.OP_matrix.get_OP_array(*arg_list)
 
     def get_ref_simu_index(self, ref_simu: Simulation, simu_dict: dict) -> int | None:
-        """Get the index of the reference simulation (None if must be computed)
+        """Get the index of the reference simulation (None if must be computed).
 
         Parameters
         ----------
@@ -136,7 +136,7 @@ class VarLoad(VarSimu):
     ) -> None:
         """Set the OP_matrix and update the input if needed
         (To make sure that ref simu is in the OP_matrix)
-        Ex: set_OP_array(OP_matrix, "N0", "Iq", "Iq", "Tem")
+        Ex: set_OP_array(OP_matrix, "N0", "Iq", "Iq", "Tem").
 
         Parameters
         ----------

@@ -28,7 +28,7 @@ def eec_pmsm(**op):
 
 
 def test_pmsm_voltage_and_current():
-    """The current given by the voltage gives this voltage back"""
+    """The current given by the voltage gives this voltage back."""
     eec = eec_pmsm(Ud_ref=-10, Uq_ref=40)
     out = eec.solve()
     eec2 = eec_pmsm(Id_ref=out["Id"], Iq_ref=out["Iq"])
@@ -65,7 +65,7 @@ def test_scim_voltage_and_current(slip):
 
 
 def test_scim_solve():
-    """The current given by the voltage gives this voltage back"""
+    """The current given by the voltage gives this voltage back."""
     eec = eec_scim(U0_ref=200, slip_ref=0.03)
     out = eec.solve()
     current = complex(out["Id"], out["Iq"])
@@ -91,7 +91,7 @@ def test_scim_needs_its_tables():
 
 
 def test_drive_wave():
-    """OutElec.time does not exist"""
+    """OutElec.time does not exist."""
     drive = DriveWave(wave=ImportMatrixVal(value=np.ones((3, 4))), is_current=True)
     assert drive.get_wave().axes[1].get_length() == 4
     output = Output(simu=Simu1())
@@ -102,7 +102,7 @@ def test_drive_wave():
 
 
 def test_eec_without_operating_point():
-    """The equivalent circuits say what is missing, OP or the parameters"""
+    """The equivalent circuits say what is missing, OP or the parameters."""
     with pytest.raises(FieldMissingError, match="EEC_PMSM.OP is not set"):
         EEC_PMSM().solve()
     with pytest.raises(FieldMissingError, match="call comp_parameters first"):

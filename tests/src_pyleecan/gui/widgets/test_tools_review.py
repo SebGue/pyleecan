@@ -1,4 +1,4 @@
-"""Tools of the GUI: combobox, trees, tables, plots"""
+"""Tools of the GUI: combobox, trees, tables, plots."""
 
 from os.path import join
 
@@ -99,7 +99,7 @@ def test_table_models():
 @pytest.mark.parametrize("shape,n_fig", [((3, 2), 1), ((2, 3), 1), ((3, 3), 0)])
 @pytest.mark.parametrize("col_header", [None, ["x", "y", "z"]])
 def test_plot_table(shape, n_fig, col_header):
-    """Without header (was an error) and not a curve (was an error)"""
+    """Without header (was an error) and not a curve (was an error)."""
     plt.close("all")
     data = np.arange(float(np.prod(shape))).reshape(shape)
     DTableData(data=data, col_header=col_header).s_plot()
@@ -119,7 +119,7 @@ def test_enabled_widgets():
 
 
 def test_import_excel_without_headers():
-    """Two columns without their names (was an error)"""
+    """Two columns without their names (was an error)."""
     assert WImportExcel(nb_cols=2).c_order.isHidden()
     widget = WImportExcel(nb_cols=2, headers=["B(H)", "H(B)"])
     assert widget.c_order.itemText(1) == "H(B)"
@@ -137,7 +137,7 @@ def test_machine_plot(machine):
 
 
 def test_mesh_solution():
-    """The widget used members removed from MeshSolution"""
+    """The widget used members removed from MeshSolution."""
     mesh = MeshMat(
         dimension=2,
         element_dict={"triangle": ElementMat(nb_node_per_element=3)},
@@ -170,7 +170,7 @@ def test_mesh_solution():
 
 @pytest.mark.parametrize("extension", ["xls", "xlsx"])
 def test_excel_file_closed(tmp_path, monkeypatch, extension):
-    """The file of the user is not locked (Windows)"""
+    """The file of the user is not locked (Windows)."""
     files = []
 
     class File(pandas.ExcelFile):

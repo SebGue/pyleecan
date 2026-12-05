@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 
 class OptiBayesAlgSmoot(OptiBayesAlg):
-    """Multi-objectives optimization problem with some constraints
+    """Multi-objectives optimization problem with some constraints.
 
     Attributes
     ----------
@@ -42,7 +42,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
     """Number of generations for the genetic part"""
 
     def check_optimization_input(self) -> None:
-        """Check optimization parameters before solving the problem"""
+        """Check optimization parameters before solving the problem."""
 
         logger = get_logger(self)
 
@@ -141,7 +141,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
     def eval_const(self, constraint, input_x):
         """
-        Evaluate the constraint at given points x
+        Evaluate the constraint at given points x.
         """
         constraint_values = []
 
@@ -162,7 +162,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         return constraint_values
 
     def evaluate(solver, input_x):
-        """Run the simulation of each point and return the values of the objectives"""
+        """Run the simulation of each point and return the values of the objectives."""
         # Clean previous obj value
         for obj in solver.problem.obj_func:
             obj.result.clear()
@@ -202,7 +202,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         is_show_fig: bool = True,
         save_path: str | None = None,
     ):
-        """Plot the pareto front for 2 objective functions
+        """Plot the pareto front for 2 objective functions.
 
         Parameters
         ----------
@@ -304,7 +304,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             fig.show()
 
     def solve(self):
-        """Method to perform Bayesian optimization using Smoot tools
+        """Method to perform Bayesian optimization using Smoot tools.
 
         Parameters
         ----------

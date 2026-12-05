@@ -12,7 +12,7 @@ from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class Section(Elmer):
-    """Class to setup a section of an Elmer Solver Input File
+    """Class to setup a section of an Elmer Solver Input File.
 
     Attributes
     ----------
@@ -23,9 +23,9 @@ class Section(Elmer):
     comment : str, default ""
         Section global comment
     statements : dict, default {}
-        internal dict to store the sections statements
+        Internal dict to store the sections statements
     comments : dict, default {}
-        internal dict to store comments on single statements
+        Internal dict to store comments on single statements
     """
 
     section: str = ""
@@ -36,9 +36,9 @@ class Section(Elmer):
     """Section global comment"""
 
     statements: dict[str, Any] = Field(alias="_statements", default_factory=dict)
-    """internal dict to store the sections statements"""
+    """Internal dict to store the sections statements"""
     comments: dict[str, Any] = Field(alias="_comments", default_factory=dict)
-    """internal dict to store comments on single statements"""
+    """Internal dict to store comments on single statements"""
 
     def __delitem__(self, key) -> None:
         """Called to implement deletion of self[key]."""
@@ -46,25 +46,25 @@ class Section(Elmer):
         self._comments.__delitem__(key)
 
     def __getitem__(self, idx):
-        """Method to behave like a dict and get the value (and comment as a tuple)"""
+        """Method to behave like a dict and get the value (and comment as a tuple)."""
         value = self._statements.__getitem__(idx)
         comment = self._comments.__getitem__(idx)
         return (value, comment)
 
     def __iter__(self):
-        """Method to behave like a dict and iterate the keys"""
+        """Method to behave like a dict and iterate the keys."""
         return self._statements.__iter__()
 
     def __len__(self) -> int:
-        """Method to behave like a dict and the number of keys"""
+        """Method to behave like a dict and the number of keys."""
         return self._statements.__len__()
 
     def __missing__(self, key):
-        """method to implement self[key] for dict subclasses when key is not in the dict."""
+        """Method to implement self[key] for dict subclasses when key is not in the dict."""
         return self._statements.__missing__(key)
 
     def __reversed__(self):
-        """Built-in to implement reverse iteration"""
+        """Built-in to implement reverse iteration."""
         return self._statements.__reversed__()
 
     def __setitem__(self, key, value) -> None:
@@ -81,7 +81,7 @@ class Section(Elmer):
 
     @property
     def _comments(self):
-        """Legacy name of comments"""
+        """Legacy name of comments."""
         return self.comments
 
     @_comments.setter
@@ -90,7 +90,7 @@ class Section(Elmer):
 
     @staticmethod
     def _convert(value, get_type: bool = True):
-        """internal method to convert the data corresponding to Elmer SIF needs"""
+        """Internal method to convert the data corresponding to Elmer SIF needs."""
         if isinstance(value, File):  # check before str due to inheretance
             return "File " * get_type + f'"{value}"'
 
@@ -127,7 +127,7 @@ class Section(Elmer):
 
     @property
     def _statements(self):
-        """Legacy name of statements"""
+        """Legacy name of statements."""
         return self.statements
 
     @_statements.setter
@@ -135,7 +135,7 @@ class Section(Elmer):
         self.statements = value
 
     def keys(self):
-        """Return keys to behave like a dict"""
+        """Return keys to behave like a dict."""
         return self._statements.keys()
 
     def pop(self, key):
@@ -188,11 +188,11 @@ class Section(Elmer):
 
 
 class File(str):
-    """Name of a file or of a procedure, written `File "name"`"""
+    """Name of a file or of a procedure, written `File "name"`."""
 
 
 class Variable:
-    """Value depending on a variable, written `Variable name`"""
+    """Value depending on a variable, written `Variable name`."""
 
     def __init__(self, name=None, value=None) -> None:
         self.name = name
@@ -200,7 +200,7 @@ class Variable:
 
 
 class MATC:
-    """MATC expression of Elmer, written `MATC "expression"`"""
+    """MATC expression of Elmer, written `MATC "expression"`."""
 
     def __init__(self, expr=None) -> None:
         self.expr = expr

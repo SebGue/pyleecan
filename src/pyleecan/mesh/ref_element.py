@@ -10,7 +10,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class RefElement(PyleecanModel):
-    """Store shape functions definition in the reference element
+    """Store shape functions definition in the reference element.
 
     Attributes
     ----------
@@ -55,7 +55,7 @@ class RefElement(PyleecanModel):
     def interpolation(
         self, point: np.ndarray, node_coord: np.ndarray, field: np.ndarray
     ) -> np.ndarray:
-        """Return interpolated value of the field in a element
+        """Return interpolated value of the field in a element.
 
         Parameters
         ----------

@@ -16,7 +16,7 @@ from PySide6.QtCore import Signal
 
 
 class DTableData(Ui_DTableData, QDialog):
-    """Dialog to show and edit a table"""
+    """Dialog to show and edit a table."""
 
     saveNeeded = Signal()
     """Signal: the machine changed (to save)"""
@@ -34,7 +34,7 @@ class DTableData(Ui_DTableData, QDialog):
         unit_order=None,
         button_plot_title="",
     ):
-        """Initialization of the widget
+        """Initialization of the widget.
 
         Parameters
         ----------
@@ -84,21 +84,21 @@ class DTableData(Ui_DTableData, QDialog):
         self.b_plot.clicked.connect(self.s_plot)
 
     def accept(self):
-        """Update the data before closing"""
+        """Update the data before closing."""
         self.data = self.get_data()
         super().accept()
 
     def clear(self):
-        """Remove the rows of the table"""
+        """Remove the rows of the table."""
         self.w_tab.clear()
         self.si_row.setValue(0)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def export_csv(self):
-        """Write the current table data into a csv file"""
+        """Write the current table data into a csv file."""
         data = self.get_data()
         save_file_path = QFileDialog.getSaveFileName(
             self, self.tr("Save file"), "", "CSV (*.csv)"
@@ -107,7 +107,7 @@ class DTableData(Ui_DTableData, QDialog):
             savetxt(save_file_path, data, delimiter=",")
 
     def get_data(self):
-        """Return the current data matrix"""
+        """Return the current data matrix."""
         data = zeros((self.si_row.value(), self.si_col.value()))
         for ii in range(self.si_row.value()):
             for jj in range(self.si_col.value()):
@@ -118,7 +118,7 @@ class DTableData(Ui_DTableData, QDialog):
         return data
 
     def import_csv(self):
-        """Import the data from a csv file and update the tavle"""
+        """Import the data from a csv file and update the tavle."""
         load_path = str(
             QFileDialog.getOpenFileName(
                 self,
@@ -186,7 +186,7 @@ class DTableData(Ui_DTableData, QDialog):
             )
 
     def s_plot(self):
-        """display the data in a plot"""
+        """Display the data in a plot."""
         try:
             data = self.data
         except Exception as e:
@@ -213,7 +213,7 @@ class DTableData(Ui_DTableData, QDialog):
         set_plot_gui_icon()
 
     def set_Ncol(self):
-        """Change the number of column"""
+        """Change the number of column."""
         Ncol_1 = self.data.shape[1]
         Ncol_2 = self.si_col.value()
 
@@ -229,7 +229,7 @@ class DTableData(Ui_DTableData, QDialog):
             self.update_tab()
 
     def set_Nrow(self):
-        """Change the number of row"""
+        """Change the number of row."""
         Nrow_1 = self.data.shape[0]
         Nrow_2 = self.si_row.value()
 
@@ -245,7 +245,7 @@ class DTableData(Ui_DTableData, QDialog):
             self.update_tab()
 
     def setEnabled_widgets(self, isEnabled):
-        """Enable or disable the widgets"""
+        """Enable or disable the widgets."""
         self.isEnabled_widget = isEnabled
         self.b_import.setEnabled(isEnabled)
         self.b_export.setEnabled(isEnabled)
@@ -260,7 +260,7 @@ class DTableData(Ui_DTableData, QDialog):
                     wid.setEnabled(isEnabled)
 
     def update_tab(self):
-        """Update the Table to display the current data + setup edit"""
+        """Update the Table to display the current data + setup edit."""
         self.w_tab.clear()
         nrow = self.data.shape[0]
         # Reshape vector to matrix with one column
@@ -296,7 +296,7 @@ class DTableData(Ui_DTableData, QDialog):
             self.b_plot.setHidden(True)
 
     def update_widget(self):
-        """Update the Widget according to the current data"""
+        """Update the Widget according to the current data."""
         self.si_row.setValue(self.data.shape[0])
         self.si_col.setValue(self.data.shape[1])
         self.in_col.setText(self.N_col_txt)
@@ -345,7 +345,7 @@ class DTableData(Ui_DTableData, QDialog):
         self.update_tab()
 
     def validate_wimport_excel(self):
-        """UPDATE THE DATA IN THE TAB"""
+        """UPDATE THE DATA IN THE TAB."""
         assert self.wimport_excel is not None  # called by the import window
         val = self.wimport_excel.datas
         assert val is not None  # set by WImportExcel.save before accept
@@ -369,7 +369,7 @@ class DTableData(Ui_DTableData, QDialog):
             )
 
     def verif_shape_data(self, shape):
-        """Verif if the data has the right shape"""
+        """Verif if the data has the right shape."""
         error = ""
         if self.shape_min:
             if self.shape_min[0] and shape[0] < self.shape_min[0]:

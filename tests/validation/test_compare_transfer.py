@@ -18,7 +18,7 @@ DELTA = 1e-6
 @pytest.mark.slow
 @pytest.mark.femm
 def test_IPMSM(tmp_path):
-    """Validation of the AGSF transfer calculation for IPMSM machine"""
+    """Validation of the AGSF transfer calculation for IPMSM machine."""
 
     # Load machine
     Toyota_Prius = load_machine("Toyota_Prius")
@@ -100,8 +100,9 @@ def test_IPMSM(tmp_path):
 @pytest.mark.slow
 @pytest.mark.femm
 def test_Benchmark(tmp_path):
-    """Validation test using AGSF transfer for the 12s10p benchmark
-    machine from publication:
+    """Validation test using AGSF transfer for the 12s10p benchmark machine.
+
+    Machine from publication:
 
     DEVILLERS, Emile, HECQUET, Michel, CIMETIERE,
     Xavier, et al. Experimental benchmark for magnetic noise and vibrations

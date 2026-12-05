@@ -14,7 +14,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class UseCaseResult(PyleecanModel):
-    """Result of a use case: the output of its simulation, the values asked, the comparison with the references
+    """Result of a use case: the output of its simulation, the values asked, the comparison with the references.
 
     Attributes
     ----------
@@ -46,7 +46,7 @@ class UseCaseResult(PyleecanModel):
     """Expected values of the fidelity of the run"""
 
     def check(self) -> None:
-        """Raise an AssertionError listing the values which are not the expected ones
+        """Raise an AssertionError listing the values which are not the expected ones.
 
         Parameters
         ----------
@@ -65,7 +65,7 @@ class UseCaseResult(PyleecanModel):
             )
 
     def compare(self, other: UseCaseResult | None = None) -> dict[str, float]:
-        """Largest relative differences with the references, or with the values of another result
+        """Largest relative differences with the references, or with the values of another result.
 
         Parameters
         ----------
@@ -95,5 +95,5 @@ class UseCaseResult(PyleecanModel):
 
 
 def _is_numeric(value) -> bool:
-    """True for a number or an array of numbers"""
+    """True for a number or an array of numbers."""
     return np.asarray(value).dtype.kind in "biuf"

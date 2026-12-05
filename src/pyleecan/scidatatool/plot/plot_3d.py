@@ -56,7 +56,7 @@ def plot_3D(
     gamma: int | float = 1,
     n_ticks: int = 7,
 ) -> None:
-    """Plots a 3D graph ("stem", "surf" or "pcolor")
+    """Plots a 3D graph ("stem", "surf" or "pcolor").
 
     Parameters
     ----------

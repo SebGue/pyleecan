@@ -23,7 +23,7 @@ from pyleecan.definitions import dict_2D
 # python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_notch_key.py
 @pytest.mark.femm
 def test_FEMM_NotchKey_Airgap(tmp_path):
-    """Validation of NotchKey in FEMM"""
+    """Validation of NotchKey in FEMM."""
     res_path = join(tmp_path, "NotchKey_Airgap")
     if not isdir(res_path):
         makedirs(res_path)
@@ -146,7 +146,7 @@ def test_FEMM_NotchKey_Airgap(tmp_path):
 
 @pytest.mark.femm
 def test_FEMM_NotchKey_inner(tmp_path):
-    """Validation of NotchKey in FEMM"""
+    """Validation of NotchKey in FEMM."""
     res_path = join(tmp_path, "NotchKey_inner")
     if not isdir(res_path):
         makedirs(res_path)
@@ -266,7 +266,7 @@ def test_FEMM_NotchKey_inner(tmp_path):
 
 @pytest.mark.femm
 def test_FEMM_NotchKey_2(tmp_path):
-    """Validation of NotchKey in FEMM, 2 key with B(H) curves"""
+    """Validation of NotchKey in FEMM, 2 key with B(H) curves."""
     res_path = join(tmp_path, "NotchKey_2")
     if not isdir(res_path):
         makedirs(res_path)
@@ -348,7 +348,7 @@ def test_FEMM_NotchKey_2(tmp_path):
 
 @pytest.mark.femm
 def test_FEMM_NotchKey_NoCut(tmp_path):
-    """Validation of NotchKey in FEMM, No key on Ox axis"""
+    """Validation of NotchKey in FEMM, No key on Ox axis."""
     res_path = join(tmp_path, "NotchKey_NoCut")
     if not isdir(res_path):
         makedirs(res_path)

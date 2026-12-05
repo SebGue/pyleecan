@@ -30,7 +30,7 @@ rotor_bar_test.append(
 class TestComplexRuleRotorBar(object):
     @pytest.mark.parametrize("test_dict", rotor_bar_test)
     def test_rotor_bar(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # Construct the machine in which the slot will be set
         machine = MachineSCIM()

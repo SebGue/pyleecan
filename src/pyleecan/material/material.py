@@ -15,12 +15,12 @@ from pyleecan.material.mat_structural import MatStructural
 
 
 class Material(PyleecanModel):
-    """Material: electrical, magnetic, structural, heat transfer and economical properties
+    """Material: electrical, magnetic, structural, heat transfer and economical properties.
 
     Attributes
     ----------
     name : str, default "Material"
-        name of the material
+        Name of the material
     is_isotropic : bool, default False
         If Isotropic, uniformity in all orientations
     elec : MatElectrical, default MatElectrical()
@@ -34,7 +34,7 @@ class Material(PyleecanModel):
     eco : MatEconomical, default MatEconomical()
         Economical properties of the material
     desc : str, default "Material description"
-        material description
+        Material description
     path : str, default ""
         Path to the material file
     """
@@ -43,7 +43,7 @@ class Material(PyleecanModel):
     """Fields whose None in a file means their default value"""
 
     name: str = "Material"
-    """name of the material"""
+    """Name of the material"""
     is_isotropic: bool = False
     """If Isotropic, uniformity in all orientations"""
     elec: MatElectrical = Field(default_factory=lambda: MatElectrical())
@@ -57,12 +57,12 @@ class Material(PyleecanModel):
     eco: MatEconomical = Field(default_factory=lambda: MatEconomical())
     """Economical properties of the material"""
     desc: str = "Material description"
-    """material description"""
+    """Material description"""
     path: str = ""
     """Path to the material file"""
 
     def comp_mass(self, volume: float) -> float:
-        """Mass of a volume of the material
+        """Mass of a volume of the material.
 
         Parameters
         ----------

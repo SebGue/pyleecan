@@ -9,7 +9,7 @@ from tests.conventions.modules import package_modules
 
 
 def bound(alias):
-    """Name given by an import"""
+    """Name given by an import."""
     return alias.asname or alias.name.split(".")[0]
 
 

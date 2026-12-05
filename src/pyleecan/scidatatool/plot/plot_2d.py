@@ -57,7 +57,7 @@ def plot_2D(
     is_indlabels: bool = False,
     annotations=None,
 ) -> None:
-    """Plots a 2D graph (curve, bargraph or barchart) comparing fields in Ydatas
+    """Plots a 2D graph (curve, bargraph or barchart) comparing fields in Ydatas.
 
     Parameters
     ----------
@@ -404,7 +404,7 @@ def plot_2D(
         data = np.asarray(Ydatas[0:-1])
 
         def get_cumulated_array(data, **kwargs):
-            """Bottom of each bar of a stacked plot (clipped values)"""
+            """Bottom of each bar of a stacked plot (clipped values)."""
             cum = data.clip(**kwargs)
             cum = np.cumsum(cum, axis=0)
             d = np.zeros(np.shape(data))

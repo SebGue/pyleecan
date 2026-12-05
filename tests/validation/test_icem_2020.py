@@ -66,7 +66,7 @@ on Pyleecan open-source object-oriented software"
 @pytest.mark.femm
 def test_FEMM_sym(tmp_path):
     """Figure 9: Check that the FEMM can handle symmetry
-    From pyleecan/Tests/Validation/Simulation/test_EM_SCIM_NL_006.py
+    From pyleecan/Tests/Validation/Simulation/test_EM_SCIM_NL_006.py.
     """
     SCIM_006 = load_machine("SCIM_006")
     simu = Simu1(name="test_ICEM_2020", machine=SCIM_006)
@@ -113,7 +113,7 @@ def test_FEMM_sym(tmp_path):
 @pytest.mark.gmsh
 def test_gmsh_mesh_dict(tmp_path):
     """Figure 10: Generate a 3D mesh with Gmsh by setting the
-    number of element on each lines
+    number of element on each lines.
     """
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import gen_3D_mesh (gmsh package missing)")
@@ -174,7 +174,7 @@ def test_gmsh_mesh_dict(tmp_path):
 def test_SlotMulti_sym(tmp_path):
     """Figure 11: Genera
     te a 3D mesh with GMSH for a lamination
-    with several slot types and notches
+    with several slot types and notches.
     """
 
     if isinstance(gmsh_pyleecan, ImportError):
@@ -228,7 +228,7 @@ def test_SlotMulti_sym(tmp_path):
 
 
 def test_MachineUD(tmp_path):
-    """Figure 12: Check that you can plot a machine with 4 laminations"""
+    """Figure 12: Check that you can plot a machine with 4 laminations."""
     machine = MachineUD()
     machine.name = "Machine with 4 laminations"
 
@@ -285,7 +285,7 @@ def test_MachineUD(tmp_path):
 
 
 def test_SlotMulti_rotor(tmp_path):
-    """Figure 13: Check that you can plot a LamSlotMulti rotor (two slots kind + notches)"""
+    """Figure 13: Check that you can plot a LamSlotMulti rotor (two slots kind + notches)."""
     plt.close("all")
     # Lamination main dimensions definition
     rotor = LamSlotMulti(Rint=0.2, Rext=0.7, is_internal=True, is_stator=False)
@@ -323,7 +323,7 @@ def test_SlotMulti_rotor(tmp_path):
 
 
 def test_SlotMulti_stator(tmp_path):
-    """Figure 13: Check that you can plot a LamSlotMulti stator (two slots kind + notches)"""
+    """Figure 13: Check that you can plot a LamSlotMulti stator (two slots kind + notches)."""
     plt.close("all")
     # Lamination main dimensions definition
     stator = LamSlotMulti(Rint=0.2, Rext=0.7, is_internal=False, is_stator=True)
@@ -361,7 +361,7 @@ def test_SlotMulti_stator(tmp_path):
 
 
 def test_SlotUD(tmp_path):
-    """Figure 14: User Defined slot "snowflake" """
+    """Figure 14: User Defined slot "snowflake". """
 
     plt.close("all")
     # Enfore first point on rotor bore
@@ -417,7 +417,7 @@ def test_SlotUD(tmp_path):
 
 def test_WindingUD(tmp_path):
     """Figure 16: User-defined Winding
-    From pyleecan/tests/slot/test_slot_12_plot.py
+    From pyleecan/tests/slot/test_slot_12_plot.py.
     """
     plt.close("all")
     machine = MachineDFIM()
@@ -462,7 +462,7 @@ def test_WindingUD(tmp_path):
 
 
 def test_WindingUD_layer(tmp_path):
-    """Figure 17: User-defined Winding with uneven winding layer"""
+    """Figure 17: User-defined Winding with uneven winding layer."""
     plt.close("all")
     # Rotor definition
     rotor = LamSlotWind(
@@ -501,7 +501,7 @@ def test_WindingUD_layer(tmp_path):
 
 def test_BoreFlower(tmp_path, is_show_fig=False):
     """Figure 18: LamHole with uneven bore shape
-    From pyleecan/tests/slot/test_hole_50_plot.py
+    From pyleecan/tests/slot/test_hole_50_plot.py.
     """
     # Rotor definition
     rotor = LamHole(is_internal=True, Rint=0.021, Rext=0.075, is_stator=False, L1=0.7)
@@ -547,7 +547,7 @@ def test_BoreFlower(tmp_path, is_show_fig=False):
 @pytest.mark.femm
 @pytest.mark.slow
 def test_ecc_FEMM(tmp_path):
-    """Figure 19: transfrom_list in FEMM for eccentricities"""
+    """Figure 19: transfrom_list in FEMM for eccentricities."""
     SPMSM_015 = load_machine("SPMSM_015")
     simu = Simu1(name="test_ICEM_2020_ecc", machine=SPMSM_015)
     simu.machine.name = "fig_19_Transform_list"
@@ -620,7 +620,7 @@ def test_Optimization_problem(tmp_path):
     Figure20: Individuals in the fitness space
     Figure21: Pareto Front in the fitness space
     Figure22: Topology to maximize first torque harmonic
-    Figure22: Topology to minimize second torque harmonic
+    Figure22: Topology to minimize second torque harmonic.
 
     WARNING: The computation takes 6 hours on a single 3GHz CPU core.
     The algorithm uses randomization at different steps so

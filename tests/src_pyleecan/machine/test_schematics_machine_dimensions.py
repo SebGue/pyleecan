@@ -15,7 +15,7 @@ ARROW_COLOR = "r"
 
 class Test_plot_dimensions(object):
     def test_Shaft_Rotor_Stator(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Shaft_Rotor_Stator.png"
         file_path = join(tmp_path, file_name)
         # Machine definition
@@ -130,7 +130,7 @@ class Test_plot_dimensions(object):
         plt.close()
 
     def test_Rotor_Stator(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Rotor_Stator.png"
         file_path = join(tmp_path, file_name)
         # Machine definition
@@ -222,7 +222,7 @@ class Test_plot_dimensions(object):
         plt.close()
 
     def test_Stator_Rotor(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Stator_Rotor.png"
         file_path = join(tmp_path, file_name)
         # Machine definition
@@ -300,7 +300,7 @@ class Test_plot_dimensions(object):
         plt.close()
 
     def test_plot_SCR_schematics(self, tmp_path):
-        """Generate the schematics for Short Circuit Ring"""
+        """Generate the schematics for Short Circuit Ring."""
         file_name = "ShortCircuitRing_schematics.png"
         file_path = join(tmp_path, file_name)
         # Plot schematics

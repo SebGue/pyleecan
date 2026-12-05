@@ -18,7 +18,7 @@ pattern_validation_input = re.compile(r"[a-zA-Z]{1,}\d+:[a-zA-Z]{1,}\d+")
 
 
 class WImportExcel(Ui_WImportExcel, QDialog):
-    """Widget to define an ImportMatrixXls"""
+    """Widget to define an ImportMatrixXls."""
 
     import_name = "Import from Excel"
     """Name of the import in the combobox"""
@@ -39,7 +39,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         nb_cols=None,
         headers=None,
     ):
-        """Initialization of the widget
+        """Initialization of the widget.
 
         Parameters
         ----------
@@ -95,11 +95,11 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         self.b_cancel.clicked.connect(self.cancel)
 
     def cancel(self):
-        """Close"""
+        """Close."""
         self.close()
 
     def s_convert(self):
-        """Convert data to ImportMatrixVal"""
+        """Convert data to ImportMatrixVal."""
         try:
             data = self.data.get_data()
         except Exception as e:
@@ -109,7 +109,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         self.dataTypeChanged.emit()
 
     def save(self):
-        """Update the data before closing"""
+        """Update the data before closing."""
         int_row_list = self.int_row_list
         assert int_row_list is not None  # OK enabled by set_range
         skipped_rows = int_row_list[0] - 1
@@ -130,7 +130,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         self.accept()
 
     def set_range(self):
-        """Change the range of data selected"""
+        """Change the range of data selected."""
         if pattern_validation_input.match(self.le_range.text()) is not None:
             self.b_ok.setEnabled(True)
             pattern_row = r"\d+"
@@ -143,11 +143,11 @@ class WImportExcel(Ui_WImportExcel, QDialog):
             self.b_ok.setEnabled(False)
 
     def set_sheet(self):
-        """Change the current sheet selected"""
+        """Change the current sheet selected."""
         self.data.sheet = self.c_sheet.currentText()
 
     def set_sheet_list(self):
-        """Complete the combobox with the sheet name from the Excel file"""
+        """Complete the combobox with the sheet name from the Excel file."""
         if is_excel_file(self.load_path):
             # Get Sheet names
             with pd.ExcelFile(self.load_path) as xls_file:  # Closed: not locked on Windows
@@ -176,13 +176,13 @@ class WImportExcel(Ui_WImportExcel, QDialog):
             self.c_sheet.setEnabled(False)
 
     def update_widget(self):
-        """Fill the widget with the current value of the data"""
+        """Fill the widget with the current value of the data."""
         self.set_sheet_list()
         self.le_range.setText(self.data.usecols)
 
 
 def is_excel_file(file_path):
-    """Check if the path is correct for an excel file"""
+    """Check if the path is correct for an excel file."""
 
     return (
         file_path is not None

@@ -25,7 +25,7 @@ class FloatField:
         unit=None,
         help_text=None,
     ):
-        """Fill the widgets with the field
+        """Fill the widgets with the field.
 
         Parameters
         ----------
@@ -64,7 +64,7 @@ class FloatField:
         self.show_value()
 
     def _limits(self, info):
-        """Text of the limits, in the unit of the widget"""
+        """Text of the limits, in the unit of the widget."""
         label = self.draft.labels.get(self.name, self.name)
         texts = []
         for item in info.metadata:
@@ -78,7 +78,7 @@ class FloatField:
 
     def read(self, force=False):
         """Put the value of the widget in the draft, if the user changed it (a value not
-        edited is not rounded to the digits of the widget)
+        edited is not rounded to the digits of the widget).
 
         Returns
         -------
@@ -98,7 +98,7 @@ class FloatField:
         return True
 
     def show_state(self):
-        """Show on the widget that the field is missing or wrong"""
+        """Show on the widget that the field is missing or wrong."""
         error = self.draft.errors.get(self.name)
         if error:
             style = ERROR_STYLE
@@ -110,7 +110,7 @@ class FloatField:
         self.edit.setToolTip(f"{error}\n{self.help}" if error else self.help)
 
     def show_value(self, is_hidden=False):
-        """Put the value of the draft in the widget (is_hidden: value not used, not shown)"""
+        """Put the value of the draft in the widget (is_hidden: value not used, not shown)."""
         self.edit.setValue(None if is_hidden else getattr(self.draft.obj, self.name))
         self._shown = self.edit.text()
         self.show_state()

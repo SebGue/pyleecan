@@ -18,11 +18,11 @@ import pytest
 
 
 class TestPWSlot11_2:
-    """Test that the widget PWSlot11 behave like it should when using SlotW11_2"""
+    """Test that the widget PWSlot11 behave like it should when using SlotW11_2."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestPMSlot11")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -31,7 +31,7 @@ class TestPWSlot11_2:
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):

@@ -11,7 +11,7 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.definitions import dict_2D
 @pytest.mark.femm
 def test_FEMM_compare_Zoe(tmp_path):
-    """Test compute the Flux in FEMM of machine Zoe, with and without symmetry"""
+    """Test compute the Flux in FEMM of machine Zoe, with and without symmetry."""
     Zoe = load_machine("Renault_Zoe")
     simu = Simu1(
         name="test_FEMM_compare_Zoe", machine=Zoe, path_result=tmp_path.as_posix()

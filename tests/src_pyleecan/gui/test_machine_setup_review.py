@@ -1,4 +1,4 @@
-"""Machine setup: unknown machine, simulation which fails, drawing in GMSH"""
+"""Machine setup: unknown machine, simulation which fails, drawing in GMSH."""
 
 from os.path import isfile, join
 
@@ -32,7 +32,7 @@ def machine():
 
 
 def test_unknown_machine():
-    """Message, and first machine of the list (was a ValueError)"""
+    """Message, and first machine of the list (was a ValueError)."""
     with mock.patch(CRITICAL) as critical:
         widget = DMachineSetup(machine=MachineUD(), material_dict={})
     assert critical.called
@@ -41,7 +41,7 @@ def test_unknown_machine():
 
 
 def test_simulation_error(machine, tmp_path):
-    """The error of the simulation is shown (then out did not exist)"""
+    """The error of the simulation is shown (then out did not exist)."""
     config = {"MAIN": {"RESULT_DIR": str(tmp_path)}}
     widget = SSimu(
         machine=machine, material_dict={}, is_stator=False, test_config_dict=config
@@ -61,7 +61,7 @@ def test_simulation_error(machine, tmp_path):
 
 @pytest.mark.gmsh
 def test_draw_gmsh(machine, tmp_path):
-    """Button of the preview (was an error)"""
+    """Button of the preview (was an error)."""
     path = str(tmp_path / "machine.msh")
     widget = SPreview(machine=machine, material_dict={}, is_stator=False)
     table = widget.tab_machine

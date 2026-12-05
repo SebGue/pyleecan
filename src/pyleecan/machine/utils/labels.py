@@ -156,7 +156,7 @@ MAGNET_PROP_LAB = "MagnetLines"
 
 
 def decode_label(label):
-    """Spit the label to return a dict with the main information"""
+    """Spit the label to return a dict with the main information."""
     label_dict = {"full": label}
     label_split = label.split("_")
 
@@ -193,7 +193,7 @@ def update_RTS_index(
     surf_type_label: str | None = None,
 ):
     """Update the index part of a label
-    Stator_Winding_R0-T0-S0 => Stator_Winding_RX-TY-SZ
+    Stator_Winding_R0-T0-S0 => Stator_Winding_RX-TY-SZ.
 
     Parameters
     ----------
@@ -241,7 +241,7 @@ def update_RTS_index(
 
 
 def get_obj_from_label(machine, label=None, label_dict=None):
-    """Return the object from the machine corresponding to the label"""
+    """Return the object from the machine corresponding to the label."""
     if label_dict is None:
         label_dict = decode_label(label)
     if label_dict["lam_label"] is NO_LAM_LAB:
@@ -271,7 +271,7 @@ def get_obj_from_label(machine, label=None, label_dict=None):
 
 
 def short_label(label):
-    """Returns a short version of a label"""
+    """Returns a short version of a label."""
     label_dict = decode_label(label)
     # Short Lamination name
     label_dict["lam_label"] = label_dict["lam_label"].replace(STATOR_LAB, STATOR_LAB_S)

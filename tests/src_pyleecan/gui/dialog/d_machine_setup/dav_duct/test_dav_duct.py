@@ -21,11 +21,11 @@ from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import (
 
 
 class TestDAVDuct(object):
-    """Test that the widget DAVDuct behave like it should"""
+    """Test that the widget DAVDuct behave like it should."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestDAVDuct")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -34,7 +34,7 @@ class TestDAVDuct(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def setup_method(self):
@@ -56,7 +56,7 @@ class TestDAVDuct(object):
         self.widget.tab_vent.widget(0).is_test = True
 
     def test_init_all_type(self):
-        """Check that you can combine several kind of ventilations"""
+        """Check that you can combine several kind of ventilations."""
         test_obj = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)
         test_obj.axial_vent.append(VentilationCirc(Zh=8, H0=10e-3, D0=40e-3, Alpha0=0))
         test_obj.axial_vent.append(

@@ -14,7 +14,7 @@ from pyleecan.use_case.use_case import UseCase
 
 
 class UseCaseSimu(UseCase):
-    """Generic study: a simulation of the objects given, for the studies without a class of their own
+    """Generic study: a simulation of the objects given, for the studies without a class of their own.
 
     Attributes
     ----------
@@ -50,7 +50,7 @@ class UseCaseSimu(UseCase):
     """Multi-simulation of the study (VarLoadCurrent...)"""
 
     def get_simu(self) -> Simu1:
-        """Simulation of the objects given (copies)
+        """Simulation of the objects given (copies).
 
         Parameters
         ----------

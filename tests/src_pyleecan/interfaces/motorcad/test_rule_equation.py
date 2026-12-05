@@ -23,7 +23,7 @@ class Test_converter_mot(object):
         }
 
     def test_rule_equation_0(self):
-        """test rule equation"""
+        """Test rule equation."""
 
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()
@@ -65,7 +65,7 @@ class Test_converter_mot(object):
         assert abs(machine.stator.slot.H2) == pytest.approx(expected_value), msg
 
     def test_rule_equation_1(self):
-        """test rule equation"""
+        """Test rule equation."""
 
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()

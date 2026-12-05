@@ -8,7 +8,7 @@ from pyleecan.slot.slot_circ import SlotCirc
 
 
 def test_notch(is_show_fig=False):
-    """Validation of rotor and stator notches"""
+    """Validation of rotor and stator notches."""
 
     # Load machines
     Toyota_Prius = load_machine("Toyota_Prius")

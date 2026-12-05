@@ -53,7 +53,7 @@ def test_missing_value(method, message):
 
 
 def test_import_data_field_required():
-    """The source of the data is given to the constructor"""
+    """The source of the data is given to the constructor."""
     with pytest.raises(CheckTypeError, match="field"):
         ImportData()
 
@@ -73,7 +73,7 @@ def test_find_binary_elmer():
 
 
 def test_plot_winding_many_phases():
-    """The colors of the configuration are repeated, and not changed"""
+    """The colors of the configuration are repeated, and not changed."""
     lam = load_machine("Railway_Traction").stator
     n_colors = len(lam.PHASE_COLORS)
     n_rad, n_tan = lam.winding.get_dim_wind(lam=lam)

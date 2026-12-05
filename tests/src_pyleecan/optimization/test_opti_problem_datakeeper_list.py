@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # coding: utf-8
 """
-Test Pyleecan optimization module using Binh and Korn Function
+Test Pyleecan optimization module using Binh and Korn Function.
  
 Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems. 
 In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997 
@@ -67,7 +67,7 @@ def test_opti_datakeeper_list():
     ]
 
     def evaluate(output):
-        """Skip calculations"""
+        """Skip calculations."""
         pass
 
     # Defining the problem

@@ -18,7 +18,7 @@ from pyleecan.machine.lamination import Lamination
 
 
 class SLamShape(Ui_SLamShape, DraftPage):
-    """Step to define the Lamination Shape and parameters"""
+    """Step to define the Lamination Shape and parameters."""
 
     # Information for DMachineSetup nav
     step_name = "Lamination"
@@ -29,7 +29,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
     """Fields set in the object of the machine, which the draft follows (materials)"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
@@ -68,12 +68,12 @@ class SLamShape(Ui_SLamShape, DraftPage):
 
     @classmethod
     def all_fields(cls):
-        """Fields set by the user"""
+        """Fields set by the user."""
         return ("L1", "Kf1")  # Wrvd: with radial ventilations
 
     @staticmethod
     def check(lamination):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -97,15 +97,15 @@ class SLamShape(Ui_SLamShape, DraftPage):
             return str(e)
 
     def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
+        """Message of what is wrong in the draft (None: valid)."""
         return self.check(self.draft.obj)
 
     def comp_output(self):
-        """Update the output with the computed values"""
+        """Update the output with the computed values."""
         self.update_lenght()
 
     def enable_ax_vent(self, is_checked):
-        """Clear axial vent value if g_axial is unselected
+        """Clear axial vent value if g_axial is unselected.
 
         Parameters
         ----------
@@ -122,7 +122,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.saveNeeded.emit()
 
     def enable_bore(self):
-        """Clear bore if g_bore is unselected"""
+        """Clear bore if g_bore is unselected."""
         if not self.g_bore.isChecked():
             self.obj.bore = None
             self.update_graph()
@@ -130,7 +130,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.saveNeeded.emit()
 
     def enable_notches(self):
-        """Clear notches values if g_notches is unselected"""
+        """Clear notches values if g_notches is unselected."""
         if not self.g_notches.isChecked():
             # remove notches
             self.obj.notch = list()
@@ -140,7 +140,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             self.saveNeeded.emit()
 
     def enable_rad_vent(self, is_checked):
-        """Clear radial vent value if g_radial is unselected
+        """Clear radial vent value if g_radial is unselected.
 
         Parameters
         ----------
@@ -157,15 +157,15 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.draft_changed()
 
     def get_object(self):
-        """Object of the machine"""
+        """Object of the machine."""
         return self.obj
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         return self.g_radial
 
     def init_page(self):
-        """Setup of the other widgets of the page"""
+        """Setup of the other widgets of the page."""
         # Material setup
         self.w_mat.setText("Lamination Material")
         self.w_mat.def_mat = "M400-50A"
@@ -220,12 +220,12 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.w_mat.saveNeeded.connect(self.draft_changed)
 
     def page_needed(self):
-        """Fields to fill, according to the widgets too"""
+        """Fields to fill, according to the widgets too."""
         needed = self.all_fields()
         return (*needed, "Wrvd") if self.g_radial.isChecked() else needed
 
     def set_avd(self):
-        """Open the GUI to allow the edition of the axial ventilation duct
+        """Open the GUI to allow the edition of the axial ventilation duct.
 
         Parameters
         ----------
@@ -240,7 +240,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             log_error(self, "Error while opening cooling duct widget:\n" + str(e))
 
     def set_bore(self):
-        """Opens widget to define bore to add to the lamination
+        """Opens widget to define bore to add to the lamination.
 
         Parameters
         ----------
@@ -252,7 +252,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.bore_win.accepted.connect(self.validate_bore)
 
     def set_notches(self):
-        """Opens widget to define notches to add to the lamination
+        """Opens widget to define notches to add to the lamination.
 
         Parameters
         ----------
@@ -266,7 +266,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.notches_win.accepted.connect(self.validate_notches)
 
     def set_Nrvd(self):
-        """Signal to update the value of Nrvd according to the spinbox
+        """Signal to update the value of Nrvd according to the spinbox.
 
         Parameters
         ----------
@@ -277,7 +277,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.draft_changed()
 
     def set_object(self, obj):
-        """Values of the lamination set by the page"""
+        """Values of the lamination set by the page."""
         is_L1_changed = obj.L1 != self.obj.L1
         for name in self.fields:
             value = getattr(obj, name)
@@ -289,7 +289,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             self.obj.set_Lmag(obj.L1)
 
     def update_avd_text(self):
-        """Update the text with the current number of axial vent
+        """Update the text with the current number of axial vent.
 
         Parameters
         ----------
@@ -310,7 +310,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         )
 
     def update_graph(self):
-        """Plot the lamination without the winding"""
+        """Plot the lamination without the winding."""
         self.w_viewer.axes.clear()
         # Winding is not yet defined, but magnets are
         is_lam_only = isinstance(self.obj, LamSlotWind)
@@ -336,7 +336,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             log_error(self, err_msg)
 
     def update_lenght(self):
-        """Update the text of out_length
+        """Update the text of out_length.
 
         Parameters
         ----------
@@ -356,7 +356,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             self.out_length.setText(lam_txt + length + " [" + self.u.get_m_name() + "]")
 
     def update_notches_text(self):
-        """Update the text with the current number of notches
+        """Update the text with the current number of notches.
 
         Parameters
         ----------
@@ -370,7 +370,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.out_notch.setText(str(Nset) + " set (" + str(Nnotch) + " notches)")
 
     def validate_avd(self):
-        """Validate the ventilation
+        """Validate the ventilation.
 
         Parameters
         ----------
@@ -384,7 +384,8 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.saveNeeded.emit()
 
     def validate_bore(self):
-        """validates the bore shape defined by the user
+        """Validates the bore shape defined by the user.
+
         Parameters
         ----------
         self : SLamShape
@@ -398,7 +399,8 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.saveNeeded.emit()
 
     def validate_notches(self):
-        """validates the notches defined by the user
+        """Validates the notches defined by the user.
+
         Parameters
         ----------
         self : SLamShape

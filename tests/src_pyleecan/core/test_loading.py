@@ -73,7 +73,7 @@ def test_machine_files_load_outside_the_context(tmp_path):
 
 
 def test_strings_kept(tmp_path):
-    """Strings of fields accepting them are values, not names of files"""
+    """Strings of fields accepting them are values, not names of files."""
     case = UseCaseSimu(name="case", machines=["Toyota_Prius"])
     case.save(tmp_path / "case.json")
     assert load(tmp_path / "case.json").machines == ["Toyota_Prius"]  # Library name

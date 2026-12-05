@@ -34,7 +34,7 @@ PHASE_DIR_REF = -1
 
 
 class Input(PyleecanModel):
-    """Starting data of the simulation
+    """Starting data of the simulation.
 
     Attributes
     ----------
@@ -106,7 +106,7 @@ class Input(PyleecanModel):
         output: Output | None = None,
     ) -> dict[str, Data]:
         """Compute simulation axes such as time / angle / phase axes, with or without periodicities
-        and including normalizations
+        and including normalizations.
 
         Parameters
         ----------
@@ -287,7 +287,7 @@ class Input(PyleecanModel):
         is_antiper_a: bool | None = None,
         Angle_in: Data | None = None,
     ) -> Data:
-        """Compute angle axis with or without periodicities and including normalizations
+        """Compute angle axis with or without periodicities and including normalizations.
 
         Parameters
         ----------
@@ -369,7 +369,7 @@ class Input(PyleecanModel):
         is_apera=None,
         Phase_in: Data | None = None,
     ) -> Data | None:
-        """Compute phase axes for given lamination
+        """Compute phase axes for given lamination.
 
         Parameters
         ----------
@@ -453,7 +453,7 @@ class Input(PyleecanModel):
         is_antiper_t: bool | None = None,
         Time_in: Data | None = None,
     ) -> Data:
-        """Compute time axis, with or without periodicities and including normalizations
+        """Compute time axis, with or without periodicities and including normalizations.
 
         Parameters
         ----------

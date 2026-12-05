@@ -26,7 +26,7 @@ mach_test.append(
 class Test_machine_img(object):
     @pytest.mark.parametrize("test_dict", mach_test)
     def test_machine(self, test_dict, tmp_path):
-        """Machine Illustration images (first page of the GUI)"""
+        """Machine Illustration images (first page of the GUI)."""
         file_name = "machine_" + test_dict["machine_name"] + ".png"
         save_path = join(tmp_path, file_name)
         # Save schematics

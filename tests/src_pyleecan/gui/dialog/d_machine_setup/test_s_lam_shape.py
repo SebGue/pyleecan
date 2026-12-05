@@ -18,11 +18,11 @@ from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShap
 
 
 class TestSLamShape(object):
-    """Test that the widget SLamShape behave like it should"""
+    """Test that the widget SLamShape behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         if not QtWidgets.QApplication.instance():
             self.app = QtWidgets.QApplication(sys.argv)
@@ -76,7 +76,7 @@ class TestSLamShape(object):
         self.app.quit()
 
     def test_init(self, setup):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert setup["widget"].lf_L1.value() == 0.11
         assert setup["widget"].lf_Kf1.value() == 0.12
@@ -91,7 +91,7 @@ class TestSLamShape(object):
         assert setup["widget2"].w_mat.c_mat_type.currentIndex() == 1
 
     def test_set_L1(self, setup):
-        """Check that the Widget allow to update L1"""
+        """Check that the Widget allow to update L1."""
         # Clear the field before writing the new value
         setup["widget"].lf_L1.clear()
         value_1 = round(uniform(0, 1), 4)
@@ -108,7 +108,7 @@ class TestSLamShape(object):
         assert setup["test_obj"].rotor.L1 == value_2
 
     def test_set_Kf1(self, setup):
-        """Check that the Widget allow to update Kf1"""
+        """Check that the Widget allow to update Kf1."""
         # Clear the field before writing the new value
         setup["widget"].lf_Kf1.clear()
         value_1 = round(uniform(0, 1), 4)
@@ -125,7 +125,7 @@ class TestSLamShape(object):
         assert setup["test_obj"].rotor.Kf1 == value_2
 
     def test_set_Wrvd(self, setup):
-        """Check that the Widget allow to update Wrvd"""
+        """Check that the Widget allow to update Wrvd."""
         # Clear the field before writing the new value
         setup["widget"].lf_Wrvd.clear()
         value_1 = round(uniform(0, 1), 4)
@@ -142,7 +142,7 @@ class TestSLamShape(object):
         assert setup["test_obj"].rotor.Wrvd == value_2
 
     def test_set_Nrvd(self, setup):
-        """Check that the Widget allow to update Nrvd"""
+        """Check that the Widget allow to update Nrvd."""
         # Clear the field before writing the new value
         setup["widget"].si_Nrvd.clear()
         value_1 = int(uniform(1, 10))
@@ -157,7 +157,7 @@ class TestSLamShape(object):
         assert setup["test_obj"].rotor.Nrvd == value_2
 
     def test_set_material(self, setup):
-        """Check that the combobox update the material"""
+        """Check that the combobox update the material."""
         setup["widget"].w_mat.c_mat_type.setCurrentIndex(0)
         assert setup["test_obj"].stator.mat_type.name == "test1"
         assert setup["test_obj"].stator.mat_type.elec.rho == 0.31
@@ -167,7 +167,7 @@ class TestSLamShape(object):
         assert setup["test_obj"].rotor.mat_type.elec.rho == 0.33
 
     def test_clean_vent(self, setup):
-        """Test that you can clean the ventilation"""
+        """Test that you can clean the ventilation."""
 
         assert not setup["widget"].g_axial.isChecked()
 
@@ -185,7 +185,7 @@ class TestSLamShape(object):
         assert setup["test_obj"].stator.axial_vent == list()
 
     def test_text_vent(self, setup):
-        """Test the text avd"""
+        """Test the text avd."""
         assert setup["widget"].out_axial_duct.text() == "Axial: 0 set (0 ducts)"
 
         setup["test_obj"].stator.axial_vent = list()

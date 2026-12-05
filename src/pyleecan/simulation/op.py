@@ -12,7 +12,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class OP(PyleecanModel):
-    """Define the Operating Point of the simulation
+    """Define the Operating Point of the simulation.
 
     Attributes
     ----------
@@ -92,13 +92,13 @@ class OP(PyleecanModel):
 
     def _get_load(self) -> dict[str, float | None]:
         """Quantities defining the load of the operating point (currents, or voltages when they are not given), the
-        speed apart"""
+        speed apart."""
         return {}
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
-        """get the OP_matrix by identifying the columns
+        """Get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
-        get_OP_array(OP_matrix) calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem")
+        get_OP_array(OP_matrix) calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem").
 
         Parameters
         ----------
@@ -192,7 +192,7 @@ class OP(PyleecanModel):
     ) -> bool:
         """Whether another operating point is the same: same class, speed, and load (currents, rotor current and slip
         included, or voltages when the currents are not given); the references of torque and power, and the values
-        computed (efficiency), are not compared
+        computed (efficiency), are not compared.
 
         Parameters
         ----------

@@ -10,7 +10,7 @@ from pyleecan.import_data.import_gen_pwm import ImportGenPWM
 
 def testSPWM(tmp_path, is_save_fig=False):
     """Every mode of frequency, of switching frequency and of carrier: voltages of a three-phase
-    inverter (levels of Vdc1 / 3, sum of the phases 0)"""
+    inverter (levels of Vdc1 / 3, sum of the phases 0)."""
     # fs, duration, f,fmax,fmode, fswimode,fswi, fswi_max,typePWM, Vdc1, U0, type_carrier
     for ii in range(2):
         for jj in range(5):
@@ -68,7 +68,7 @@ def testSPWM(tmp_path, is_save_fig=False):
 
 
 def testDPWM(tmp_path, is_save_fig=False):
-    """Check"""
+    """Check."""
     for ii in range(9):
         # fs, duration, f,fmax,fmode, fswimode,fswi, fswi_max,typePWM, Vdc1, U0, type_carrier
         test_obj = ImportGenPWM(
@@ -105,5 +105,5 @@ def testDPWM(tmp_path, is_save_fig=False):
 
 
 def test_Vdc1_default():
-    """A None of a file (v1) loads as the default DC bus voltage"""
+    """A None of a file (v1) loads as the default DC bus voltage."""
     assert load({"__class__": "ImportGenPWM", "Vdc1": None}).Vdc1 == 2

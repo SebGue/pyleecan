@@ -51,7 +51,7 @@ SLOT_NAME = [wid.slot_name for wid in WIDGET_LIST]
 
 
 class SMSlot(Ui_SMSlot, QWidget):
-    """Step to set the slot with magnet"""
+    """Step to set the slot with magnet."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -61,7 +61,7 @@ class SMSlot(Ui_SMSlot, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
@@ -127,13 +127,13 @@ class SMSlot(Ui_SMSlot, QWidget):
         self.b_plot.clicked.connect(self.s_plot)
 
     def apply_draft(self):
-        """Put the slots being edited in the lamination, even if they are not finished"""
+        """Put the slots being edited in the lamination, even if they are not finished."""
         for _, tab in self.get_tabs():
             tab.apply_draft()
 
     @staticmethod
     def check(lamination):
-        """Check that the current lamination have all the needed field set
+        """Check that the current lamination have all the needed field set.
 
         Parameters
         ----------
@@ -181,17 +181,17 @@ class SMSlot(Ui_SMSlot, QWidget):
                 return f"South Pole: {error}"
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def get_tabs(self):
-        """Widgets of the poles, with their name ("" if there is only one)"""
+        """Widgets of the poles, with their name ("" if there is only one)."""
         tabs = [self.tab_slot.widget(ii) for ii in range(self.tab_slot.count())]
         names = ("North Pole: ", "South Pole: ") if len(tabs) == 2 else ("",)
         return list(zip(names, tabs))
 
     def problem(self):
-        """Message of what is wrong in the slots being edited (None if they are valid)"""
+        """Message of what is wrong in the slots being edited (None if they are valid)."""
         problem = None
         for name, tab in self.get_tabs():  # All of them: to show their errors
             error = tab.problem()
@@ -200,7 +200,7 @@ class SMSlot(Ui_SMSlot, QWidget):
         return problem
 
     def s_plot(self):
-        """Try to plot the lamination
+        """Try to plot the lamination.
 
         Parameters
         ----------
@@ -240,7 +240,7 @@ class SMSlot(Ui_SMSlot, QWidget):
                 log_error(self, self.test_err_msg)
 
     def set_lam_type(self):
-        "Update the type of lamination according to the combobox to allow/disallow uneven pole pairs"
+        "Update the type of lamination according to the combobox to allow/disallow uneven pole pairs."
 
         self.apply_draft()
         # From even to uneven
@@ -293,7 +293,7 @@ class SMSlot(Ui_SMSlot, QWidget):
         self.update_tab()
 
     def set_slot_pitch(self, Zs):
-        """Update out_slot_pitch with the correct value
+        """Update out_slot_pitch with the correct value.
 
         Parameters
         ----------
@@ -316,7 +316,7 @@ class SMSlot(Ui_SMSlot, QWidget):
         )
 
     def update_slot_type(self):
-        """Update the slot in the lamination when it changed in tab (for uneven case only)
+        """Update the slot in the lamination when it changed in tab (for uneven case only).
 
         Parameters
         ----------
@@ -329,7 +329,7 @@ class SMSlot(Ui_SMSlot, QWidget):
         self.obj.slot_south = cast(WSlotMag, self.tab_slot.widget(1)).lam.slot
 
     def update_tab(self):
-        """Update the tab widget with one or two tabs
+        """Update the tab widget with one or two tabs.
 
         Parameters
         ----------

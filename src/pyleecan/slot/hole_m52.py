@@ -43,7 +43,7 @@ if TYPE_CHECKING:
 
 
 class HoleM52(HoleMag):
-    """V shape slot for buried magnet
+    """V shape slot for buried magnet.
 
     Attributes
     ----------
@@ -138,7 +138,7 @@ class HoleM52(HoleMag):
     ) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -245,7 +245,7 @@ class HoleM52(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleM52 object is correct
+        """Check that the HoleM52 object is correct.
 
         Parameters
         ----------
@@ -294,7 +294,7 @@ class HoleM52(HoleMag):
             raise S52_W1CheckError("W1 is <=0, you must reduce W0 or W3")
 
     def comp_alpha(self, *, lam: Lamination) -> float:
-        """The opening angle with a W3 teeth width and Rext - H0 radius
+        """The opening angle with a W3 teeth width and Rext - H0 radius.
 
         Parameters
         ----------
@@ -318,7 +318,7 @@ class HoleM52(HoleMag):
 
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
-        Mangetization angle with Hole centered on Ox axis
+        Mangetization angle with Hole centered on Ox axis.
 
         Parameters
         ----------
@@ -352,7 +352,7 @@ class HoleM52(HoleMag):
         return mag_dict
 
     def comp_radius(self, *, lam: Lamination):
-        """Compute the radius of the min and max circle that contains the hole
+        """Compute the radius of the min and max circle that contains the hole.
 
         Parameters
         ----------
@@ -380,7 +380,7 @@ class HoleM52(HoleMag):
         return (Rmin, Rmax)
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the surface of the Hole
+        """Compute the surface of the Hole.
 
         Parameters
         ----------
@@ -419,7 +419,7 @@ class HoleM52(HoleMag):
         return Smag + Strap
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
@@ -441,7 +441,7 @@ class HoleM52(HoleMag):
         return 0
 
     def comp_W1(self, *, lam: Lamination) -> float:
-        """Compute W1 (cf schematics)
+        """Compute W1 (cf schematics).
 
         Parameters
         ----------
@@ -474,7 +474,7 @@ class HoleM52(HoleMag):
         return D19 / 2.0 - D1S - self.W0 / 2.0
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
+        """Return if the Hole has magnets.
 
         Parameters
         ----------
@@ -503,7 +503,7 @@ class HoleM52(HoleMag):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
@@ -809,7 +809,7 @@ class HoleM52(HoleMag):
             return fig, ax
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
+        """Remove the magnet (set to None) of the Hole.
 
         Parameters
         ----------

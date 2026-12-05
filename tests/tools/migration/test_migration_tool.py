@@ -208,7 +208,7 @@ def test_reported(source, kind):
 
 
 def test_reported_file():
-    """What to do with a .pkl or .h5 file named in the code"""
+    """What to do with a .pkl or .h5 file named in the code."""
     report = convert("import pyleecan\nload('a.pkl')\nload('b.h5')\n")[1]
     messages = [item["message"] for item in report.todo]
     assert messages[0] == "a.pkl: does not load in v2: save it again as .json with v1"
@@ -284,7 +284,7 @@ def test_h5_file(tmp_path, capsys):
 
 
 def test_diff_crlf(tmp_path, capsys):
-    """A file with Windows line ends: one line of the diff per line"""
+    """A file with Windows line ends: one line of the diff per line."""
     source = b"from pyleecan.Functions.load import load\r\nx = 1\r\n"
     (tmp_path / "script.py").write_bytes(source)
     assert command.main([str(tmp_path), "--diff"]) == 0

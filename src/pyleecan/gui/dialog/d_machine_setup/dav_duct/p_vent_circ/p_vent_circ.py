@@ -6,7 +6,7 @@ from pyleecan.slot.ventilation_circ import VentilationCirc
 
 
 class PVentCirc(Ui_PVentCirc, VentPage):
-    """Page to setup the Ventilation Circ"""
+    """Page to setup the Ventilation Circ."""
 
     # Information for Hole combobox
     hole_name = "Circular"

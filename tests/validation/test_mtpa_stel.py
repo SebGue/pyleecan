@@ -23,7 +23,7 @@ is_show_fig = True
 @pytest.mark.femm
 @pytest.mark.skip(reason="MTPA: to be handled by its own use case (docs/v2, Step 14)")
 def test_ElecLUTdq_solve_MTPA():
-    """Validation of the PMSM Electrical Equivalent Circuit with the Prius machine for MTPA calculation"""
+    """Validation of the PMSM Electrical Equivalent Circuit with the Prius machine for MTPA calculation."""
 
     machine = load_machine("Stellantis_IPMSM_test")
     LUT_enforced = None

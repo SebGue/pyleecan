@@ -5,7 +5,7 @@ from pyleecan.scidatatool.utils.set_routines import intersect1d_tol, union1d_tol
 
 
 def test_set_routines():
-    """Test to validate set routines"""
+    """Test to validate set routines."""
 
     decimal = 4
 

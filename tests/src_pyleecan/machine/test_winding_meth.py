@@ -52,7 +52,7 @@ exp_imp_list.append({"test_obj": test_obj, "exp_shape": exp_shape})
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
 def test_export_import_Head_Full(test_dict, tmp_path):
-    """Check that export/import works"""
+    """Check that export/import works."""
 
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
@@ -78,7 +78,7 @@ def test_export_import_Head_Full(test_dict, tmp_path):
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
 def test_export_import_Data_Full(test_dict, tmp_path):
-    """Check that export/import works"""
+    """Check that export/import works."""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=True, Skip=False
@@ -102,7 +102,7 @@ def test_export_import_Data_Full(test_dict, tmp_path):
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
 def test_export_import_Head_Empty(test_dict, tmp_path):
-    """Check that export/import works"""
+    """Check that export/import works."""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=True, Skip=True
@@ -126,7 +126,7 @@ def test_export_import_Head_Empty(test_dict, tmp_path):
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
 def test_export_import_Data_Empty(test_dict, tmp_path):
-    """Check that export/import works"""
+    """Check that export/import works."""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=False, Skip=True

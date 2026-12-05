@@ -13,7 +13,7 @@ from pyleecan._core.io.load import load
 
 
 class SlotMine(Slot):
-    """My slot"""
+    """My slot."""
 
     W0: float = Field(default=0.01, ge=0)
     """Slot opening [m]"""

@@ -24,18 +24,18 @@ if TYPE_CHECKING:
 
 
 class ForceTensor(Force):
-    """Force various tensors (Maxwell, magnetostrictive) model for radial flux machines
+    """Force various tensors (Maxwell, magnetostrictive) model for radial flux machines.
 
     Attributes
     ----------
     group : str or None, default "stator core"
-        Name of the group selected for magnetic force computation. If None, all the domain is selected.
+        Name of the group selected for magnetic force computation. If None, all the domain is selected
     tensor : dict, default {}
         Force model(s) to be used in addition to the Maxwell tensor (``{"magnetostriction": True}``)
     """
 
     group: str | None = "stator core"
-    """Name of the group selected for magnetic force computation. If None, all the domain is selected."""
+    """Name of the group selected for magnetic force computation. If None, all the domain is selected"""
     tensor: dict[str, Any] = Field(default_factory=dict)
     """Force model(s) to be used in addition to the Maxwell tensor (``{"magnetostriction": True}``)"""
 
@@ -280,8 +280,8 @@ class ForceTensor(Force):
 
     @staticmethod
     def cross2d(a, b):
-        """z component of the cross product of two 2-D vectors
-        (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
+        """Z component of the cross product of two 2-D vectors
+        (np.cross no longer accepts 2-D vectors since numpy 2.0)."""
         return a[0] * b[1] - a[1] * b[0]
 
     def element_loop(
@@ -295,7 +295,7 @@ class ForceTensor(Force):
         Nt_tot,
         polynomial_coeffs: list = [[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]],
     ):
-        """compute nodal forces with a loop on elements and nodes
+        """Compute nodal forces with a loop on elements and nodes.
 
         from publications:
 

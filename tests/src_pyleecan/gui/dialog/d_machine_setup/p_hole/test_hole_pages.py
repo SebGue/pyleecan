@@ -186,7 +186,7 @@ def test_page(qapp, materials, page_type, is_mag):
 
 @pytest.mark.parametrize("page_type", PAGES)
 def test_units(qapp, materials, page_type):
-    """The unit of the class is one of the widgets, or there is a combobox"""
+    """The unit of the class is one of the widgets, or there is a combobox."""
     lam = make(page_type)
     page = page_type(lam.hole[0], materials, lam=lam)
     for name in page.fields:
@@ -202,7 +202,7 @@ def test_units(qapp, materials, page_type):
 
 @pytest.mark.parametrize("page_type", PAGES)
 def test_materials(qapp, materials, page_type):
-    """Image and widgets of the materials, with and without magnet"""
+    """Image and widgets of the materials, with and without magnet."""
     lam = make(page_type)
     page = page_type(lam.hole[0], materials, lam=lam)
     for name in (page.image, page.empty_image):
@@ -234,7 +234,7 @@ def test_magnets_of_51(qapp, materials):
 
 
 def test_magnets_of_61(qapp, materials):
-    """Size of the magnets"""
+    """Size of the magnets."""
     lam = make(PHoleM61, is_mag=False)
     lam.hole[0].W1 = lam.hole[0].W2 = None
     page = PHoleM61(lam.hole[0], materials, lam=lam)
@@ -269,7 +269,7 @@ def test_top_flat_63(qapp, materials):
 
 
 def test_several_holes(qapp):
-    """Each hole has its draft and its magnets, the index follows"""
+    """Each hole has its draft and its magnets, the index follows."""
     machine = load_machine("Toyota_Prius")
     materials = load_matlib(join(DATA_DIR, "material"))
     step = SMHoleMag(machine, materials, is_stator=False)

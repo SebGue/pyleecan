@@ -62,7 +62,7 @@ class Loss(PyleecanModel):
         *,
         output: Output,
     ) -> None:
-        """Compute all the losses models set in model_dict
+        """Compute all the losses models set in model_dict.
 
         Parameters
         ----------
@@ -126,7 +126,7 @@ class Loss(PyleecanModel):
     def comp_axes(
         self, output: Output, meshsol: MeshSolution | None = None
     ) -> dict[str, Data]:
-        """Compute the axes required in Loss module
+        """Compute the axes required in Loss module.
 
         Parameters
         ----------
@@ -171,7 +171,7 @@ class Loss(PyleecanModel):
         return axes_dict
 
     def run(self, *, output: Output) -> None:
-        """Run the Loss module
+        """Run the Loss module.
 
         Parameters
         ----------

@@ -1,5 +1,5 @@
 """UseCase, the engine of the use cases: simulation of the study, fidelities, variants compared, dependencies, files
-(UseCaseSimu with an electrical model given by a look-up table: no FEMM, exact values)"""
+(UseCaseSimu with an electrical model given by a look-up table: no FEMM, exact values)."""
 
 import numpy as np
 import pytest
@@ -17,7 +17,7 @@ LD, PHIM = 1e-3, 0.1
 
 
 def linear_grid():
-    """Grid of a linear machine"""
+    """Grid of a linear machine."""
     Id, Iq = np.array([-100.0, 0.0]), np.array([0.0, 200.0])
     grid = LUTdq(Id=Id, Iq=Iq, phidm=PHIM, phid=PHIM + LD * Id[:, None] + 0 * Iq)
     for name in ("phiq", "Lds", "Lqs", "Ldi", "Lqi"):
@@ -26,7 +26,7 @@ def linear_grid():
 
 
 def use_case(**kwargs):
-    """Flux linkage of the Toyota Prius at Id = -50 A, from a linear look-up table
+    """Flux linkage of the Toyota Prius at Id = -50 A, from a linear look-up table.
 
     The keyword arguments replace the fields given here.
     """
@@ -50,7 +50,7 @@ def use_case(**kwargs):
 
 
 def test_call():
-    """Values read in the output, references of the fidelity, the use case unchanged"""
+    """Values read in the output, references of the fidelity, the use case unchanged."""
     case = use_case()
     result = case()
     assert result.name == "flux" and result.fidelity == "full"
@@ -63,7 +63,7 @@ def test_call():
 
 
 def test_fast():
-    """The changes of fast: keyword arguments by field, nested for the objects held"""
+    """The changes of fast: keyword arguments by field, nested for the objects held."""
     result = use_case()(fidelity="fast")
     assert result.values["Nt_tot"] == 4
     assert [ref.name for ref in result.references] == ["Phid", "Nt_tot"]
@@ -89,7 +89,7 @@ def test_check_fails():
 
 
 def test_compare_results():
-    """Two simulations compared: the numerical values of both"""
+    """Two simulations compared: the numerical values of both."""
     case = use_case()
     result = case()
     case.fast["input"]["OP"] = {"Id_ref": 0}  # Phid = PHIM
@@ -98,7 +98,7 @@ def test_compare_results():
 
 
 def test_get_simu():
-    """The objects given, copies; the machine of the library by its name"""
+    """The objects given, copies; the machine of the library by its name."""
     case = use_case()
     simu = case.get_simu()
     assert isinstance(simu.machine, MachineIPMSM) and simu.name == "flux"
@@ -112,14 +112,14 @@ def test_no_machine():
 
 
 def test_simu_changes():
-    """Changes of the simulation built"""
+    """Changes of the simulation built."""
     result = use_case(simu_changes={"input": {"OP": {"Id_ref": 0}}})()
     assert result.values["Phid"] == pytest.approx(PHIM)
 
 
 def test_variants():
     """An axis of comparison: a parameter sweep of the variants, the first one the reference simulation (run
-    once), simu_changes applied to each"""
+    once), simu_changes applied to each."""
     case = use_case(
         axes={
             "current": {
@@ -146,7 +146,7 @@ def test_variants():
 
 
 def test_variants_product():
-    """Two axes: every pair, the labels joined"""
+    """Two axes: every pair, the labels joined."""
     case = use_case(
         axes={
             "d": {"Id0": {"input": {"OP": {"Id_ref": 0}}}, "Id-100": {}},
@@ -162,7 +162,7 @@ def test_variants_product():
 
 
 def test_machines_axis():
-    """Several machines: an axis of comparison, labelled by their names"""
+    """Several machines: an axis of comparison, labelled by their names."""
     machine = use_case().get_simu().machine
     machine.name = "copy"
     case = use_case(machines=["Toyota_Prius", machine])
@@ -173,7 +173,7 @@ def test_machines_axis():
 
 
 class UseCaseFromFlux(UseCase):
-    """Study using the output of another use case"""
+    """Study using the output of another use case."""
 
     flux: UseCase | Output | None = None
     """Use case of the flux, replaced by its output when the use case runs"""
@@ -187,7 +187,7 @@ class UseCaseFromFlux(UseCase):
 
 
 def test_dependency():
-    """A use case held by a field runs first, at the same fidelity"""
+    """A use case held by a field runs first, at the same fidelity."""
     case = UseCaseFromFlux(name="from flux", flux=use_case())
     assert case().values == {"Nt_tot": 8}
     assert case(fidelity="fast").values == {"Nt_tot": 4}
@@ -195,7 +195,7 @@ def test_dependency():
 
 
 def test_save_reuse(tmp_path, monkeypatch):
-    """The output saved (a file by fidelity), loaded instead of running with is_reuse_output"""
+    """The output saved (a file by fidelity), loaded instead of running with is_reuse_output."""
     case = use_case(save_path=str(tmp_path / "flux"))
     assert case.get_save_path("fast") == str(tmp_path / "flux_fast.json")
     result = case(fidelity="fast")

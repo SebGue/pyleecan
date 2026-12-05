@@ -25,7 +25,7 @@ from pyleecan.use_case.utils.paths import get_path
 
 class UseCase(PyleecanModel):
     """A study defined once, the engine of the use cases: the simulation of a kind of study, its variants compared,
-    the values asked and their references; calling it, ``use_case(fidelity="fast")``, gives a UseCaseResult
+    the values asked and their references; calling it, ``use_case(fidelity="fast")``, gives a UseCaseResult.
 
     A kind of study is a child class (``UseCaseLUTdq``): its fields are the choices of the study, ``get_simu``
     builds its simulation, ``get_axes`` adds its comparisons, ``convert_output`` and ``get_values`` give its
@@ -82,7 +82,7 @@ class UseCase(PyleecanModel):
     """True to load the output of save_path when the file exists instead of running the simulation"""
 
     def __call__(self, fidelity: Literal["full", "fast"] = "full") -> UseCaseResult:
-        """Run the use case: a copy at the fidelity, its dependencies, its simulation, its values
+        """Run the use case: a copy at the fidelity, its dependencies, its simulation, its values.
 
         Parameters
         ----------
@@ -126,7 +126,7 @@ class UseCase(PyleecanModel):
         )
 
     def convert_output(self, output: Output) -> Output:
-        """Output of a variant as the study gives it (a look-up table...): the output itself for the base class
+        """Output of a variant as the study gives it (a look-up table...): the output itself for the base class.
 
         Parameters
         ----------
@@ -143,7 +143,7 @@ class UseCase(PyleecanModel):
         return output
 
     def get_axes(self) -> dict[str, dict[str, dict[str, Any]]]:
-        """Comparison axes: the machines (several), then the axes of ``axes``; children add theirs
+        """Comparison axes: the machines (several), then the axes of ``axes``; children add theirs.
 
         Parameters
         ----------
@@ -164,7 +164,7 @@ class UseCase(PyleecanModel):
         return axes | self.axes
 
     def get_machines(self) -> dict[str, Machine]:
-        """Machines of the use case, by label (their name)
+        """Machines of the use case, by label (their name).
 
         Parameters
         ----------
@@ -193,7 +193,7 @@ class UseCase(PyleecanModel):
         return machines
 
     def get_save_path(self, fidelity: Literal["full", "fast"] = "full") -> str:
-        """File of the output at a fidelity
+        """File of the output at a fidelity.
 
         Parameters
         ----------
@@ -216,7 +216,7 @@ class UseCase(PyleecanModel):
 
     def get_simu(self) -> Simu1:
         """Simulation of the study, with the first machine (the other variants are changes of it); children
-        complete it
+        complete it.
 
         Parameters
         ----------
@@ -232,7 +232,7 @@ class UseCase(PyleecanModel):
         return Simu1(name=self.name, machine=machine)
 
     def get_values(self, *, output: Output) -> dict[str, Any]:
-        """Values asked (``results``), read in the output; children add the values of their study
+        """Values asked (``results``), read in the output; children add the values of their study.
 
         Parameters
         ----------
@@ -249,7 +249,7 @@ class UseCase(PyleecanModel):
         return {name: get_path(output, path) for name, path in self.results.items()}
 
     def get_variants(self) -> list[str]:
-        """Labels of the variants, in the order of their outputs (the labels of the axes joined by ", ")
+        """Labels of the variants, in the order of their outputs (the labels of the axes joined by ", ").
 
         Parameters
         ----------
@@ -269,7 +269,7 @@ class UseCase(PyleecanModel):
     def map_variants(
         self, output: Output, function: Callable[[Output], Any]
     ) -> Any | dict[str, Any]:
-        """A value computed on the output of each variant
+        """A value computed on the output of each variant.
 
         Parameters
         ----------
@@ -295,7 +295,7 @@ class UseCase(PyleecanModel):
         }
 
     def run_simu(self) -> Output:
-        """Run the simulation of the study, of each variant when there are several
+        """Run the simulation of the study, of each variant when there are several.
 
         Parameters
         ----------

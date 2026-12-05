@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 
 class OutElec(PyleecanModel):
-    """Gather the electric module outputs
+    """Gather the electric module outputs.
 
     Attributes
     ----------
@@ -113,7 +113,7 @@ class OutElec(PyleecanModel):
     ) -> tuple[np.ndarray, list[tuple[int, int]]]:
         """Theoretical frequencies of a continuous PWM (SPWM, SVPWM): the fundamental, and the sidebands
         n * fswi + k * felec around each multiple n of the switching frequency (k odd and not a multiple of 3 for
-        n even, k even for n odd)
+        n even, k even for n odd).
 
         Parameters
         ----------
@@ -170,7 +170,7 @@ class OutElec(PyleecanModel):
         is_freq: bool | None = None,
         output: Output | None = None,
     ) -> DataND:
-        """Generic getter to return voltage/current as DataND object
+        """Generic getter to return voltage/current as DataND object.
 
         Parameters
         ----------
@@ -384,7 +384,7 @@ class OutElec(PyleecanModel):
         *,
         output: Output,
     ) -> DataND:
-        """Return the stator current DataND object
+        """Return the stator current DataND object.
 
         Parameters
         ----------
@@ -439,7 +439,7 @@ class OutElec(PyleecanModel):
         return Is
 
     def get_Jrms(self, output: Output | None = None) -> float:
-        """Return the stator current density rms value
+        """Return the stator current density rms value.
 
         Parameters
         ----------
@@ -478,7 +478,7 @@ class OutElec(PyleecanModel):
         return self.Jrms
 
     def get_Nr(self, Time: Data | None = None) -> np.ndarray:
-        """Create speed in function of time vector Nr
+        """Create speed in function of time vector Nr.
 
         Parameters
         ----------
@@ -518,7 +518,7 @@ class OutElec(PyleecanModel):
         *,
         output: Output,
     ) -> DataND:
-        """Return the fundamental stator voltage as DataND object
+        """Return the fundamental stator voltage as DataND object.
 
         Parameters
         ----------
@@ -573,7 +573,7 @@ class OutElec(PyleecanModel):
         return Us
 
     def store(self, out_dict: dict, *, output: Output) -> None:
-        """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object
+        """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object.
 
         Parameters
         ----------

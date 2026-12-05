@@ -17,7 +17,7 @@ class SolutionMat(Solution):
     Attributes
     ----------
     field : ndarray
-        Matrix/Vector of the numerical values of the solutions.
+        Matrix/Vector of the numerical values of the solutions
     indice : ndarray or None, default None
         Indices of loaded elements. Set to None if all elements are loaded
     axis_name : list or None, default None
@@ -27,7 +27,7 @@ class SolutionMat(Solution):
     """
 
     field: NDArray
-    """Matrix/Vector of the numerical values of the solutions."""
+    """Matrix/Vector of the numerical values of the solutions"""
     indice: NDArray | None = None
     """Indices of loaded elements. Set to None if all elements are loaded"""
     axis_name: list[Any] | None = None

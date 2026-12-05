@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 def other_to_P(
     rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
 ) -> Machine:
-    """Converts motor-cad skew into pyleecan skew
+    """Converts motor-cad skew into pyleecan skew.
 
     Parameters
     ----------
@@ -97,7 +97,7 @@ def P_to_other(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> dict:
-    """conversion obj machine in dict
+    """Conversion obj machine in dict.
 
     Parameters
     ----------

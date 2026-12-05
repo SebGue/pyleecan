@@ -28,11 +28,11 @@ HoleM54_test.append(
 
 
 class Test_HoleM54_meth(object):
-    """pytest for HoleM54 methods"""
+    """Pytest for HoleM54 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM54_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -48,7 +48,7 @@ class Test_HoleM54_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM54_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the radius is correct"""
+        """Check that the computation of the radius is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_radius(lam=test_obj)
 
@@ -64,7 +64,7 @@ class Test_HoleM54_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM54_test)
     def test_build_geometry(self, test_dict):
-        """Check that the surf list is correct"""
+        """Check that the surf list is correct."""
         test_obj = LamHole.from_object(test_dict["test_obj"])
         result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert len(result) == 1
@@ -86,7 +86,7 @@ class Test_HoleM54_meth(object):
 
     @incomplete_allowed()
     def test_check(self):
-        """Check that the check function can raise error"""
+        """Check that the check function can raise error."""
         test_obj = LamHole(is_internal=True, is_stator=False, hole=list(), Rext=0.1)
         test_obj.hole = [HoleM54(Zh=8, W0=0.3, H0=30e-3, H1=10e-3, R1=None)]
         with pytest.raises(S54_NoneError) as context:

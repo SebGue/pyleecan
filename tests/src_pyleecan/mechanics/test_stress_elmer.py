@@ -42,11 +42,11 @@ mesh_dict_1 = {
 }
 @pytest.mark.elmer
 class Test_StressElmer(object):
-    """Test some basic workflow of StressElmer simulations"""
+    """Test some basic workflow of StressElmer simulations."""
 
     @pytest.mark.skip(reason="StressElmer: boundary labels broken in v1 (docs/v2/backlog.md)")
     def test_StressElmer_HoleM50(self, tmp_path):
-        """Test StressElmer simulation with 2 magnets on HoleM50 rotor"""
+        """Test StressElmer simulation with 2 magnets on HoleM50 rotor."""
 
         # copy the machine
         machine = machine_1.model_copy(deep=True)
@@ -71,7 +71,7 @@ class Test_StressElmer(object):
 
     @pytest.mark.skip(reason="StressElmer: boundary labels broken in v1 (docs/v2/backlog.md)")
     def test_StressElmer_HoleM50_no_magnets(self, tmp_path):
-        """Test StressElmer simulation without magnets on HoleM50 rotor"""
+        """Test StressElmer simulation without magnets on HoleM50 rotor."""
 
         # get the machine
         machine = machine_1.model_copy(deep=True)
@@ -99,7 +99,7 @@ class Test_StressElmer(object):
 
     @pytest.mark.skip(reason="StressElmer: boundary labels broken in v1 (docs/v2/backlog.md)")
     def test_StressElmer_disk(self, tmp_path):
-        """Test StressElmer simulation with disc geometry (i.e. slotless rotor)"""
+        """Test StressElmer simulation with disc geometry (i.e. slotless rotor)."""
         # TODO compare to analytical values
 
         # setup new machine and copy stator props of ref. machine

@@ -10,7 +10,7 @@ from pyleecan.scidatatool.data import Data
 
 
 class OutGeo(PyleecanModel):
-    """Gather the geometrical and the global outputs
+    """Gather the geometrical and the global outputs.
 
     Attributes
     ----------
@@ -19,11 +19,11 @@ class OutGeo(PyleecanModel):
     rotor : OutGeoLam or None, default None
         Geometry output of the rotor
     Wgap_mec : float or None, default None
-        mechanical airgap width (minimal distance between the lamination including magnet) [m]
+        Mechanical airgap width (minimal distance between the lamination including magnet) [m]
     Wgap_mag : float or None, default None
-        the magnetic airgap width (distance beetween the two Laminations bore radius) [m]
+        The magnetic airgap width (distance beetween the two Laminations bore radius) [m]
     Rgap_mec : float or None, default None
-        radius of the center of the mecanical airgap [m]
+        Radius of the center of the mecanical airgap [m]
     Lgap : float or None, default None
         Airgap active length [m]
     logger_name : str, default "Pyleecan.OutGeo"
@@ -53,11 +53,11 @@ class OutGeo(PyleecanModel):
     rotor: OutGeoLam | None = None
     """Geometry output of the rotor"""
     Wgap_mec: float | None = None
-    """mechanical airgap width (minimal distance between the lamination including magnet) [m]"""
+    """Mechanical airgap width (minimal distance between the lamination including magnet) [m]"""
     Wgap_mag: float | None = None
-    """the magnetic airgap width (distance beetween the two Laminations bore radius) [m]"""
+    """The magnetic airgap width (distance beetween the two Laminations bore radius) [m]"""
     Rgap_mec: float | None = None
-    """radius of the center of the mecanical airgap [m]"""
+    """Radius of the center of the mecanical airgap [m]"""
     Lgap: float | None = None
     """Airgap active length [m]"""
     logger_name: str = "Pyleecan.OutGeo"

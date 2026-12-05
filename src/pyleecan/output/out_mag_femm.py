@@ -10,23 +10,23 @@ from pyleecan.output.out_internal import OutInternal
 
 
 class OutMagFEMM(OutInternal):
-    """Class to store outputs related to MagFEMM magnetic model
+    """Class to store outputs related to MagFEMM magnetic model.
 
     Attributes
     ----------
     FEMM_dict : dict or None, default None
-        dictionary containing the main FEMM parameters
+        Dictionary containing the main FEMM parameters
     handler_list : list, default []
         List of FEMM Handler (more than 1 if nb_worker >1)
     """
 
     FEMM_dict: dict[str, Any] | None = None
-    """dictionary containing the main FEMM parameters"""
+    """Dictionary containing the main FEMM parameters"""
     handler_list: list[Any] = Field(default_factory=list)
     """List of FEMM Handler (more than 1 if nb_worker >1)"""
 
     def clean(self, clean_level: int = 1) -> None:
-        """Clean MagFEMM outputs depending on cleaning level
+        """Clean MagFEMM outputs depending on cleaning level.
 
         Parameters
         ----------

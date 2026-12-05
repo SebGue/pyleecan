@@ -41,7 +41,7 @@ class UserFileHandler(FileHandler):
         return super()._open()
 
     def emit(self, record):
-        """Write a record; a file which can't be written is not used any more"""
+        """Write a record; a file which can't be written is not used any more."""
         try:
             super().emit(record)
         except OSError:
@@ -49,7 +49,7 @@ class UserFileHandler(FileHandler):
 
 
 def gen_logger_config_dict(logger_name):
-    """Configuration of a logger: console (INFO) and file of the user (DEBUG)"""
+    """Configuration of a logger: console (INFO) and file of the user (DEBUG)."""
     log_config_dict = {
         "version": 1,
         # Define loggers
@@ -101,7 +101,7 @@ def gen_logger_config_dict(logger_name):
 
 
 def init_default_log():
-    """Configuration of the loggers when pyleecan is imported"""
+    """Configuration of the loggers when pyleecan is imported."""
     # Init default loggers
     log_dict = gen_logger_config_dict(DEFAULT_LOG_NAME)
     log_dict["loggers"][""] = {"level": "NOTSET", "handlers": []}  # root logger

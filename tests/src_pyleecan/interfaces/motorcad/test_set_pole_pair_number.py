@@ -22,7 +22,7 @@ class TestComplexRulePolePairNumber(object):
         }
 
     def test_set_pole_pair_number_SPMSM(self):
-        """test rule complex"""
+        """Test rule complex."""
 
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
@@ -44,7 +44,7 @@ class TestComplexRulePolePairNumber(object):
         assert pole_number == pytest.approx(expected_value), msg
 
     def test_set_pole_pair_number_IPMSM(self):
-        """test rule complex"""
+        """Test rule complex."""
 
         machine = MachineIPMSM()
         machine.stator = LamSlotWind()

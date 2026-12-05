@@ -26,7 +26,7 @@ def _logger_name(obj):
 
 
 def get_logger(obj=None) -> Logger:
-    """Get the logger of a pyleecan object
+    """Get the logger of a pyleecan object.
 
     Parameters
     ----------
@@ -48,7 +48,7 @@ def get_logger(obj=None) -> Logger:
 
 @contextmanager
 def logger_context(obj):
-    """Use the logger of obj for the objects without logger in the block
+    """Use the logger of obj for the objects without logger in the block.
 
     Parameters
     ----------

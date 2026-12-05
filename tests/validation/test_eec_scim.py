@@ -15,7 +15,7 @@ is_show_fig = False
 
 @pytest.mark.skip(reason="EEC: outdated, improved in another branch")
 def test_EEC_SCIM():
-    """Calculate magnetizing flux"""
+    """Calculate magnetizing flux."""
 
     # Prepare simulation
     machine = load_machine("AUDI_eTron")

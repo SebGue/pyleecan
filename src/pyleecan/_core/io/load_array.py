@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 def load_array(file: str, sep: str = ":", delimiter: str = ",") -> np.ndarray | None:
     """Function to load numpy nD arrays. The data delimiter must be choosen correctly.
     Further the file must contain a header on the first line with the arrays shape.
-    Example header: '# data: (2, 3, 4, 5)'
+    Example header: '# data: (2, 3, 4, 5)'.
 
     Parameters
     ----------

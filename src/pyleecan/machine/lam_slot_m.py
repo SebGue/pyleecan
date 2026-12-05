@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotM(LamSlot):
-    """Lamination with Slot for Magnets
+    """Lamination with Slot for Magnets.
 
     Attributes
     ----------
@@ -36,14 +36,14 @@ class LamSlotM(LamSlot):
     """Matrix to enforce a different magnet remanence induction at 20degC for each magnet layer (shape: [Nrad, Ntan, Zs])"""
 
     def _magnets(self) -> list:
-        """Magnets of the lamination (the north one first)"""
+        """Magnets of the lamination (the north one first)."""
         names = ("magnet", "magnet_north", "magnet_south")
         return [getattr(self, name) for name in names if hasattr(self, name)]
 
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
-        By convention the first magnet is +
+        By convention the first magnet is +.
 
         Parameters
         ----------
@@ -67,7 +67,7 @@ class LamSlotM(LamSlot):
         return angle
 
     def get_dim_active(self):
-        """Return the dimension of the active part of the lamination (Nrad, Ntan)
+        """Return the dimension of the active part of the lamination (Nrad, Ntan).
 
         Parameters
         ----------
@@ -103,7 +103,7 @@ class LamSlotM(LamSlot):
         return mat.shape[0:2]
 
     def get_magnet_number(self, sym: int = 1) -> int:
-        """Return the number of magnet on the Lamination
+        """Return the number of magnet on the Lamination.
 
         Parameters
         ----------
@@ -139,7 +139,7 @@ class LamSlotM(LamSlot):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot a Lamination with Magnets in a matplotlib fig
+        """Plot a Lamination with Magnets in a matplotlib fig.
 
         Parameters
         ----------

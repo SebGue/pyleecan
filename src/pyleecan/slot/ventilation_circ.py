@@ -38,7 +38,7 @@ if TYPE_CHECKING:
 
 
 class VentilationCirc(Hole):
-    """Circular axial ventilation duct
+    """Circular axial ventilation duct.
 
     Attributes
     ----------
@@ -89,7 +89,7 @@ class VentilationCirc(Hole):
         *,
         lam: Lamination,
     ) -> list:
-        """Compute the curve needed to plot the ventilations
+        """Compute the curve needed to plot the ventilations.
 
         Parameters
         ----------
@@ -146,7 +146,7 @@ class VentilationCirc(Hole):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Make sure that the ventilation parameters are correctly set
+        """Make sure that the ventilation parameters are correctly set.
 
         Parameters
         ----------
@@ -179,7 +179,7 @@ class VentilationCirc(Hole):
 
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
-        ducts
+        ducts.
 
         Parameters
         ----------
@@ -203,7 +203,7 @@ class VentilationCirc(Hole):
         return (Rmin, Rmax)
 
     def comp_surface(self, *, lam: Lamination):
-        """Compute the surface of all the axial ventilation ducts
+        """Compute the surface of all the axial ventilation ducts.
 
         Parameters
         ----------
@@ -224,7 +224,7 @@ class VentilationCirc(Hole):
         return np.pi * ((self.D0 / 2.0) ** 2)
 
     def get_center(self) -> list:
-        """Return a list of the center of the ventilations
+        """Return a list of the center of the ventilations.
 
         Parameters
         ----------
@@ -264,7 +264,7 @@ class VentilationCirc(Hole):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

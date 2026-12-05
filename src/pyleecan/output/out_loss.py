@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 
 class OutLoss(PyleecanModel):
-    """Gather the loss module outputs
+    """Gather the loss module outputs.
 
     Attributes
     ----------
@@ -59,17 +59,17 @@ class OutLoss(PyleecanModel):
     """Average mechanical torque [Nm]"""
 
     def __getitem__(self, idx):
-        """Method to behave like a dict and iterate in the object"""
+        """Method to behave like a dict and iterate in the object."""
         return self.loss_dict.__getitem__(idx)
 
     def __len__(self) -> int:
-        """Method to behave like a dict and iterate in the object"""
+        """Method to behave like a dict and iterate in the object."""
         return len(self.loss_dict)
 
     def comp_power(self, *, output: Output) -> None:
         """Overall losses ("overall": the sum of the coefficients of the losses) and power balance: input power
         (electromagnetic power and Joule losses), output power, efficiency, mechanical torque; done by the
-        simulation when its models computed losses (their ``loss_dict``) without loss model (``simu.loss``)
+        simulation when its models computed losses (their ``loss_dict``) without loss model (``simu.loss``).
 
         Parameters
         ----------
@@ -120,7 +120,7 @@ class OutLoss(PyleecanModel):
         self.Tmech_av = self.P_out / (2 * np.pi * OP.get_N0() / 60)
 
     def get_loss_density_ag(self, *, output: Output) -> float:
-        """Get loss density in the airgap
+        """Get loss density in the airgap.
 
         Parameters
         ----------
@@ -148,7 +148,7 @@ class OutLoss(PyleecanModel):
         return loss_density_ag
 
     def get_loss_overall(self) -> float:
-        """Get overall loss by summing all losses in OutLoss
+        """Get overall loss by summing all losses in OutLoss.
 
         Parameters
         ----------
@@ -171,7 +171,7 @@ class OutLoss(PyleecanModel):
         return overall_loss
 
     def get_meshsolution(self, output: Output | None = None) -> MeshSolution:
-        """Get loss density meshsolution
+        """Get loss density meshsolution.
 
         Parameters
         ----------
@@ -248,7 +248,7 @@ class OutLoss(PyleecanModel):
         return self.meshsolution
 
     def get_power_dict(self, *, output: Output) -> dict[str, float | None]:
-        """Return a dictionnary with all the scalar losses
+        """Return a dictionnary with all the scalar losses.
 
         Parameters
         ----------
@@ -287,7 +287,7 @@ class OutLoss(PyleecanModel):
         *,
         output: Output,
     ) -> None:
-        """Plot the losses as a fct of speed
+        """Plot the losses as a fct of speed.
 
         Parameters
         ----------

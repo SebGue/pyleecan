@@ -9,7 +9,7 @@ from pyleecan.mesh.node_mat import NodeMat
 
 
 class Test_get_element_MeshMat(object):
-    """unittest for Mesh get_element methods. Indirect test add_element"""
+    """Unittest for Mesh get_element methods. Indirect test add_element."""
 
     def setup_method(self, method):
         self.mesh = MeshMat()
@@ -28,7 +28,7 @@ class Test_get_element_MeshMat(object):
         self.mesh.node.add_node([2, -1])
 
     def test_MeshMat_all(self):
-        """unittest MeshMat return all elements"""
+        """Unittest MeshMat return all elements."""
         solution = dict()
         solution["triangle3"] = np.array([[2, 1, 0], [1, 2, 3], [3, 1, 4]])
         solution["segment2"] = np.array([[0, 1]])
@@ -45,7 +45,7 @@ class Test_get_element_MeshMat(object):
             assert testA, msg
 
     def test_MeshMat_1seg2tri(self):
-        """unittest MeshMat return 1 segment"""
+        """Unittest MeshMat return 1 segment."""
         solution = dict()
         solution["triangle3"] = np.array(
             []
@@ -78,7 +78,7 @@ class Test_get_element_MeshMat(object):
             assert testA, msg
 
     def test_MeshMat_add(self):
-        """unittest with MeshMat, add and get_element for 1 element"""
+        """Unittest with MeshMat, add and get_element for 1 element."""
         tag_test = self.mesh.add_element([2, 1], "segment2")
         result, nb, ind = self.mesh.get_element(tag_test)
         solution = np.array([2, 1])
@@ -96,7 +96,7 @@ class Test_get_element_MeshMat(object):
         assert abs(testA - 0) < DELTA, msg
 
     def test_MeshMat_stupid(self):
-        """unittest with MeshMat for wrong entry"""
+        """Unittest with MeshMat for wrong entry."""
         solution = dict()
         solution["triangle3"] = np.array([])
         solution["segment2"] = np.array([])
@@ -117,7 +117,7 @@ class Test_get_element_MeshMat(object):
             assert testA, msg
 
     def test_get_connectivity_None(self):
-        """Check if get_connectivity works correctly"""
+        """Check if get_connectivity works correctly."""
         assert self.mesh.element_dict["triangle3"].get_connectivity(5).size == 0
 
 

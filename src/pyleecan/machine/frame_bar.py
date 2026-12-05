@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class FrameBar(Frame):
-    """machine frame with polar structural bars between frame and outer lamination
+    """Machine frame with polar structural bars between frame and outer lamination.
 
     Attributes
     ----------
@@ -43,7 +43,7 @@ class FrameBar(Frame):
         *,
         machine: Machine | None,
     ) -> list:
-        """Build the geometry of the Frame with structural Bars
+        """Build the geometry of the Frame with structural Bars.
 
         Parameters
         ----------
@@ -85,7 +85,7 @@ class FrameBar(Frame):
         *,
         machine: Machine,
     ) -> list:
-        """Build the geometry of the structural bars
+        """Build the geometry of the structural bars.
 
         Parameters
         ----------
@@ -159,7 +159,7 @@ class FrameBar(Frame):
         return surf_list
 
     def comp_height_gap(self, *, machine: Machine) -> float:
-        """Computation of the Height of the gap between the Frame and Outer Lamination
+        """Computation of the Height of the gap between the Frame and Outer Lamination.
 
         Parameters
         ----------
@@ -179,7 +179,7 @@ class FrameBar(Frame):
         return self.Rint - lam_outer.Rext
 
     def comp_surface(self, *, machine: Machine) -> float:
-        """Compute the surface of the Frame including the structural bars
+        """Compute the surface of the Frame including the structural bars.
 
         Parameters
         ----------
@@ -206,7 +206,7 @@ class FrameBar(Frame):
         return S_outer + S_bar
 
     def comp_surface_bar(self, *, machine: Machine) -> float:
-        """Compute the surface of the structural Bars
+        """Compute the surface of the structural Bars.
 
         Parameters
         ----------
@@ -237,7 +237,7 @@ class FrameBar(Frame):
         return Sbar
 
     def comp_surface_gap(self, *, machine: Machine) -> float:
-        """Compute the surface of the Gap between the Frame and outer Lamination
+        """Compute the surface of the Gap between the Frame and outer Lamination.
 
         Parameters
         ----------

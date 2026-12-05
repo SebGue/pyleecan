@@ -15,7 +15,7 @@ from pyleecan.simulation.var_load_current import VarLoadCurrent
 
 @pytest.mark.femm
 def test_copy_out():
-    """Test the compare method"""
+    """Test the compare method."""
     # Create reference object
     Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_copy_out", machine=Toyota_Prius)

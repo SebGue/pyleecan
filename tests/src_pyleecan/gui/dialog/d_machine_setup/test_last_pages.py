@@ -136,7 +136,7 @@ def test_material(matlib):
 
 @pytest.mark.parametrize("mach", mach_list, ids=lambda mach: mach["name"])
 def test_new_machine(qapp, materials, mach, tmp_path):
-    """Empty machine: every page opened, saved and loaded"""
+    """Empty machine: every page opened, saved and loaded."""
     machine = mach["init_machine"].model_copy(deep=True)
     widget = DMachineSetup(machine=machine, material_dict=materials)
     assert widget.last_index == 0

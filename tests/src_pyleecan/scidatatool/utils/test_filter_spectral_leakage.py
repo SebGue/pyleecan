@@ -13,7 +13,7 @@ is_show_fig = False
 
 
 def test_filter_spectral_leakage_1d():
-    """Test spectral leakage filter function with 1d field"""
+    """Test spectral leakage filter function with 1d field."""
 
     M = 200
     tf = 1
@@ -47,7 +47,7 @@ def test_filter_spectral_leakage_1d():
 
 
 def test_filter_spectral_leakage_2d():
-    """Test spectral leakage filter function with 2d field"""
+    """Test spectral leakage filter function with 2d field."""
 
     M = 200
     tf = 1
@@ -100,7 +100,7 @@ def test_filter_spectral_leakage_2d():
 
 
 def test_filter_spectral_leakage_vectorfield():
-    """Test spectral leakage filter method for vectorfield objects"""
+    """Test spectral leakage filter method for vectorfield objects."""
 
     Nt = 512
     Na = 1024

@@ -10,11 +10,11 @@ from pyleecan.mesh.ref_element import RefElement
 
 
 class RefTriangle3(RefElement):
-    """Store triangle elements for 2D mesh"""
+    """Store triangle elements for 2D mesh."""
 
     def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the area of the elements.
-        https://en.wikipedia.org/wiki/Shoelace_formula
+        https://en.wikipedia.org/wiki/Shoelace_formula.
 
         Parameters
         ----------
@@ -111,7 +111,7 @@ class RefTriangle3(RefElement):
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray:
-        """Return the coordinate of the equivalent point in the ref element
+        """Return the coordinate of the equivalent point in the ref element.
 
         Parameters
         ----------
@@ -135,7 +135,7 @@ class RefTriangle3(RefElement):
         return point_ref
 
     def grad_shape_function(self, point: np.ndarray) -> np.ndarray:
-        """Return the gradient of linear shape functions in reference triangle for a given point
+        """Return the gradient of linear shape functions in reference triangle for a given point.
 
         Parameters
         ----------
@@ -215,7 +215,7 @@ class RefTriangle3(RefElement):
         return jacob, det_jacob
 
     def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
-        """Return the values of linear shape functions in reference triangle for a given point"""
+        """Return the values of linear shape functions in reference triangle for a given point."""
         if points.ndim == 1:
             points = points.reshape(1, -1)
 

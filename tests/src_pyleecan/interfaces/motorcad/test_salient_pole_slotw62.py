@@ -49,7 +49,7 @@ slotW62_test.append(
 class TestComplexRuleSlotM13(object):
     @pytest.mark.parametrize("test_dict", slotW62_test)
     def test_salient_pole_slotW62(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

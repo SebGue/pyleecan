@@ -18,20 +18,20 @@ if TYPE_CHECKING:
 
 
 class OPMatrix(PyleecanModel):
-    """Define the Operating Point of a variable speed simulation
+    """Define the Operating Point of a variable speed simulation.
 
     Attributes
     ----------
     N0 : ndarray or None, default None
         Rotor speed [rpm]
     Id_ref : ndarray or None, default None
-        d-axis current rms value [Arms]
+        D-axis current rms value [Arms]
     Iq_ref : ndarray or None, default None
-        q-axis current rms value [Arms]
+        Q-axis current rms value [Arms]
     Ud_ref : ndarray or None, default None
-        d-axis voltage rms value [Vrms]
+        D-axis voltage rms value [Vrms]
     Uq_ref : ndarray or None, default None
-        q-axis voltage rms value [Vrms]
+        Q-axis voltage rms value [Vrms]
     Tem_av_ref : ndarray or None, default None
         Output average electromagnetic torque [N.m]
     Pem_av_ref : ndarray or None, default None
@@ -49,13 +49,13 @@ class OPMatrix(PyleecanModel):
     N0: NDArray | None = None
     """Rotor speed [rpm]"""
     Id_ref: NDArray | None = None
-    """d-axis current rms value [Arms]"""
+    """D-axis current rms value [Arms]"""
     Iq_ref: NDArray | None = None
-    """q-axis current rms value [Arms]"""
+    """Q-axis current rms value [Arms]"""
     Ud_ref: NDArray | None = None
-    """d-axis voltage rms value [Vrms]"""
+    """D-axis voltage rms value [Vrms]"""
     Uq_ref: NDArray | None = None
-    """q-axis voltage rms value [Vrms]"""
+    """Q-axis voltage rms value [Vrms]"""
     Tem_av_ref: NDArray | None = None
     """Output average electromagnetic torque [N.m]"""
     Pem_av_ref: NDArray | None = None
@@ -70,7 +70,7 @@ class OPMatrix(PyleecanModel):
     """Name of the columns from set_OP_matrix"""
 
     def get_N_OP(self) -> int:
-        """return the number of Operating point in the matrix
+        """Return the number of Operating point in the matrix.
 
         Parameters
         ----------
@@ -95,7 +95,7 @@ class OPMatrix(PyleecanModel):
             )
 
     def get_OP(self, index: int) -> OP:
-        """Return the OP at the corresponding index
+        """Return the OP at the corresponding index.
 
         Parameters
         ----------
@@ -138,9 +138,9 @@ class OPMatrix(PyleecanModel):
         return OP
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
-        """get the OP_matrix by identifying the columns
+        """Get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
-        get_OP_array() calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem")
+        get_OP_array() calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem").
 
         Parameters
         ----------
@@ -250,7 +250,7 @@ class OPMatrix(PyleecanModel):
         return OP_matrix
 
     def get_OP_list(self) -> list[OP]:
-        """Return the list of Operating Point defined by the matrix
+        """Return the list of Operating Point defined by the matrix.
 
         Parameters
         ----------
@@ -272,7 +272,7 @@ class OPMatrix(PyleecanModel):
         return OP_list
 
     def has_Pem(self) -> bool:
-        """Check if the Power column is set
+        """Check if the Power column is set.
 
         Parameters
         ----------
@@ -288,7 +288,7 @@ class OPMatrix(PyleecanModel):
         return self.Pem_av_ref is not None
 
     def has_slip(self) -> bool:
-        """Check if the slip column is set
+        """Check if the slip column is set.
 
         Parameters
         ----------
@@ -304,7 +304,7 @@ class OPMatrix(PyleecanModel):
         return self.slip_ref is not None
 
     def has_Tem(self) -> bool:
-        """Check if the Torque column is set
+        """Check if the Torque column is set.
 
         Parameters
         ----------
@@ -323,7 +323,7 @@ class OPMatrix(PyleecanModel):
         """Set the OP_matrix by identifying the columns
         Ex: set_OP_array(OP_matrix, "N0", "Iq", "Iq", "Tem")
         set_OP_array(OP_matrix) calls set_OP_array(OP_matrix, "N0", "Id", "Iq", "Tem", "Pem")
-        I0/Phi0 are converted to Id, Iq, U0/UPhi0 are converted to Ud, Uq
+        I0/Phi0 are converted to Id, Iq, U0/UPhi0 are converted to Ud, Uq.
 
         Parameters
         ----------

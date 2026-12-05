@@ -65,7 +65,7 @@ def test_slot_scale(tmp_path):
 
     def slot_scale(simu, scale_factor):
         """
-        Edit stator slot size according to a percentage
+        Edit stator slot size according to a percentage.
 
         Parameters
         ----------

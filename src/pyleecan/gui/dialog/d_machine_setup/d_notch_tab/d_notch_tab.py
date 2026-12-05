@@ -19,14 +19,14 @@ from pyleecan._core.errors import SlotCheckError
 
 
 class DNotchTab(Ui_DNotchTab, QDialog):
-    """Step to set several notches"""
+    """Step to set several notches."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
     """Signal: the machine changed (to save)"""
 
     def __init__(self, machine, is_stator=False, material_dict=None):
-        """Initialize the widget according to machine
+        """Initialize the widget according to machine.
 
         Parameters
         ----------
@@ -83,7 +83,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         self.b_plot.clicked.connect(self.s_plot)
 
     def check(self):
-        """Check that the notches are correctly defined
+        """Check that the notches are correctly defined.
 
         Parameters
         ----------
@@ -107,20 +107,20 @@ class DNotchTab(Ui_DNotchTab, QDialog):
                 return "Notch " + str(ii + 1) + ": " + str(error)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def get_tab(self, index) -> WNotch:
-        """Tab of a notch"""
+        """Tab of a notch."""
         return cast(WNotch, self.tab_notch.widget(index))
 
     def new_notch(self):
-        """Notch to fill"""
+        """Notch to fill."""
         shape = empty_slot(PMSlot10, Zs=self.obj.get_Zs())
         return NotchEvenDist(alpha=0, key_mat=None, notch_shape=shape)
 
     def s_add(self, notch=None, idx_notch=None):
-        """Signal to add a new notch
+        """Signal to add a new notch.
 
         Parameters
         ----------
@@ -145,7 +145,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         self.tab_notch.addTab(tab, "Notch Set " + str(notch_index + 1))
 
     def s_plot(self):
-        """Try to plot the lamination
+        """Try to plot the lamination.
 
         Parameters
         ----------
@@ -171,7 +171,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
                 QMessageBox().critical(self, self.tr("Error"), self.err_msg)
 
     def s_remove(self, index):
-        """Signal to remove the last notch
+        """Signal to remove the last notch.
 
         Parameters
         ----------
@@ -194,7 +194,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         self.tab_notch.setCurrentIndex(0)
 
     def update_and_close(self):
-        """Method called when clicking on ok button to check the machine before sending acceted signal
+        """Method called when clicking on ok button to check the machine before sending acceted signal.
 
         Parameters
         ----------

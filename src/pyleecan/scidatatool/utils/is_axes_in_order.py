@@ -11,7 +11,8 @@ if TYPE_CHECKING:
 
 
 def is_axes_in_order(axes_selected: list, data: Data):
-    """Detect if axes given are in order compared to how they are store in a Data object
+    """Detect if axes given are in order compared to how they are store in a Data object.
+
     Parameters
     ----------
     axes_selected: list

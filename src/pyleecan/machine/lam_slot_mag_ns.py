@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotMagNS(LamSlotM):
-    """Lamination with Slot for Magnets with uneven north/south
+    """Lamination with Slot for Magnets with uneven north/south.
 
     Attributes
     ----------
@@ -58,7 +58,7 @@ class LamSlotMagNS(LamSlotM):
         machine: Machine | None = None,
         is_magnet: bool = True,
     ) -> list:
-        """Build the geometry of the LamSlotMag
+        """Build the geometry of the LamSlotMag.
 
         Parameters
         ----------
@@ -234,7 +234,7 @@ class LamSlotMagNS(LamSlotM):
         return surf_list
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
+        """Check that the Lamination object is correct.
 
         Parameters
         ----------
@@ -259,7 +259,7 @@ class LamSlotMagNS(LamSlotM):
             raise LMC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses (Mlam, Mmag)
+        """Compute the Lamination masses (Mlam, Mmag).
 
         Parameters
         ----------
@@ -295,7 +295,7 @@ class LamSlotMagNS(LamSlotM):
         return M_dict
 
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
-        """Compute the geometric periodicity factor of the lamination
+        """Compute the geometric periodicity factor of the lamination.
 
         Parameters
         ----------
@@ -313,7 +313,7 @@ class LamSlotMagNS(LamSlotM):
         return self.comp_periodicity_spatial()
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
+        """Compute the periodicity factor of the lamination.
 
         Parameters
         ----------
@@ -357,7 +357,7 @@ class LamSlotMagNS(LamSlotM):
         return per_a, is_antiper_a
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag)
+        """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag).
 
         Parameters
         ----------
@@ -383,7 +383,7 @@ class LamSlotMagNS(LamSlotM):
         return S_dict
 
     def comp_volumes(self) -> dict:
-        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag)
+        """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag).
 
         Parameters
         ----------
@@ -413,7 +413,7 @@ class LamSlotMagNS(LamSlotM):
         return V_dict
 
     def get_all_mag_obj(self) -> list[Magnet]:
-        """Return all the magnet object for all the layers
+        """Return all the magnet object for all the layers.
 
         Parameters
         ----------
@@ -442,7 +442,7 @@ class LamSlotMagNS(LamSlotM):
     def get_magnet_by_label(
         self, label: str | None = None, label_dict: dict | None = None
     ) -> Magnet:
-        """Return the magnet corresponding to the label
+        """Return the magnet corresponding to the label.
 
         Parameters
         ----------
@@ -471,7 +471,7 @@ class LamSlotMagNS(LamSlotM):
             return self.magnet_south
 
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
-        """Returns an ordered description of the slot
+        """Returns an ordered description of the slot.
 
         Parameters
         ----------
@@ -527,7 +527,7 @@ class LamSlotMagNS(LamSlotM):
         return slot_list
 
     def set_Lmag(self, value: float) -> None:
-        """Set the Length of the magnet
+        """Set the Length of the magnet.
 
         Parameters
         ----------

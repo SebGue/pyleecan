@@ -25,7 +25,7 @@ from pyleecan.machine.bore_flower import BoreFlower
 class Test_Hole_50_plot(object):
     @pytest.fixture
     def machine(self):
-        """Run at the begining of every test to setup the machine"""
+        """Run at the begining of every test to setup the machine."""
         plt.close("all")
         test_obj = MachineIPMSM()
         test_obj.rotor = LamHole(
@@ -71,7 +71,7 @@ class Test_Hole_50_plot(object):
         return test_obj
 
     def test_Lam_Hole_50_W01(self, machine, tmp_path):
-        """Test machine plot hole 50 with W1 > 0 and both magnets"""
+        """Test machine plot hole 50 with W1 > 0 and both magnets."""
 
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
@@ -87,7 +87,7 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 8
 
     def test_Lam_Hole_50_N01(self, machine, tmp_path):
-        """Test machine plot hole 50 with W1 = 0 and both magnets"""
+        """Test machine plot hole 50 with W1 = 0 and both magnets."""
         machine.rotor.hole[0].W1 = 0
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = Magnet()
@@ -98,7 +98,7 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 58
 
     def test_Lam_Hole_50_WN1(self, machine, tmp_path):
-        """Test machine plot hole 50 with W1 > 0 and only magnet_1"""
+        """Test machine plot hole 50 with W1 > 0 and only magnet_1."""
         machine.rotor.hole[0].W1 = 2e-3
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = Magnet()
@@ -109,7 +109,7 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 50
 
     def test_Lam_Hole_50_NN1(self, machine, tmp_path):
-        """Test machine plot hole 50 with W1 = 0 and no magnet_0"""
+        """Test machine plot hole 50 with W1 = 0 and no magnet_0."""
         machine.rotor.hole[0].W1 = 0
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = Magnet()
@@ -120,7 +120,7 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 42
 
     def test_Lam_Hole_50_W0N(self, machine, tmp_path):
-        """Test machine plot hole 50 with W1 > 0 and no magnet_1"""
+        """Test machine plot hole 50 with W1 > 0 and no magnet_1."""
         machine.rotor.hole[0].W1 = 2e-3
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = None
@@ -131,7 +131,7 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 50
 
     def test_Lam_Hole_50_N0N(self, machine, tmp_path):
-        """Test machine plot hole 50 with W1 =0 and no magnet_1"""
+        """Test machine plot hole 50 with W1 =0 and no magnet_1."""
         machine.rotor.hole[0].W1 = 0
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = None
@@ -142,7 +142,7 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 42
 
     def test_Lam_Hole_50_WNN(self, machine, tmp_path):
-        """Test machine plot hole 50 with W1 > 0 and no magnets"""
+        """Test machine plot hole 50 with W1 > 0 and no magnets."""
         machine.rotor.hole[0].W1 = 2e-3
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = None
@@ -153,7 +153,7 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 34
 
     def test_Lam_Hole_50_NNN(self, machine, tmp_path):
-        """Test machine plot hole 50 with W1 = 0 and no magnets"""
+        """Test machine plot hole 50 with W1 = 0 and no magnets."""
         machine.rotor.hole[0].W1 = 0
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = None
@@ -164,13 +164,13 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 26
 
     def test_get_bore_line(self):
-        """Test get_bore_line can return an error without the lamination"""
+        """Test get_bore_line can return an error without the lamination."""
         bf = BoreFlower(N=8, Rarc=0.05, alpha=pi / 8)
         with pytest.raises(TypeError, match="'lam'"):
             bf.get_bore_line()
 
     def test_plot_stator_true(self, machine, tmp_path):
-        """Test if the plot is right with a stator LamHole"""
+        """Test if the plot is right with a stator LamHole."""
         machine.rotor = LamHole(
             is_internal=True, Rint=0.021, Rext=0.075, is_stator=True, L1=0.7
         )

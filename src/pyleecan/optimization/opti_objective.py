@@ -6,4 +6,4 @@ from pyleecan.simulation.data_keeper import DataKeeper
 
 
 class OptiObjective(DataKeeper):
-    """Class to distinguish normal DataKeeper from optimization objectives"""
+    """Class to distinguish normal DataKeeper from optimization objectives."""

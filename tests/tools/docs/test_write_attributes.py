@@ -12,7 +12,7 @@ from pyleecan.slot.slot_w11 import SlotW11  # noqa: E402
 
 
 def test_updated_doc():
-    """Section written from the fields, replaced or added; the other sections kept"""
+    """Section written from the fields, replaced or added; the other sections kept."""
     old = "SlotW11\n\nAttributes\n----------\nW0 : float\n    Old text\n\nNotes\n-----\nKept"
     new = updated_doc(SlotW11, old).splitlines()
     assert new[:6] == [
@@ -31,6 +31,6 @@ def test_updated_doc():
 
 
 def test_render():
-    """Docstring source at the indentation of a class body"""
+    """Docstring source at the indentation of a class body."""
     assert render("One line", "") == '    """One line"""\n'
     assert render("Title\n\nText", "r") == '    r"""Title\n\n    Text\n    """\n'

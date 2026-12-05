@@ -17,7 +17,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class Data1D(Data):
-    """Class for axes defined as vectors
+    """Class for axes defined as vectors.
 
     Attributes
     ----------
@@ -57,7 +57,8 @@ class Data1D(Data):
     """List of characters to remove in filter table"""
 
     def check_filter(self) -> list:
-        """Check if filter is correctly defined
+        """Check if filter is correctly defined.
+
         Parameters
         ----------
         self: Data1D
@@ -145,7 +146,8 @@ class Data1D(Data):
         return New_axis
 
     def get_filter(self, filter_dict: dict) -> list:
-        """Get filtering indices
+        """Get filtering indices.
+
         Parameters
         ----------
         self: Data1D
@@ -182,7 +184,7 @@ class Data1D(Data):
         return indices
 
     def get_filter_dict(self) -> dict[str, Any]:
-        """Filter keys of the axis, which must have some
+        """Filter keys of the axis, which must have some.
 
         Returns
         -------
@@ -205,6 +207,7 @@ class Data1D(Data):
         is_smallestperiod: bool = False,
     ):
         """Returns the length of the axis taking symmetries into account.
+
         Parameters
         ----------
         self: Data1D
@@ -246,6 +249,7 @@ class Data1D(Data):
 
     def get_periodicity(self):
         """Gives periodicity of the axis.
+
         Parameters
         ----------
         self: Data1D
@@ -281,6 +285,7 @@ class Data1D(Data):
         is_full: bool = False,
     ):
         """Returns the vector 'axis' taking symmetries into account.
+
         Parameters
         ----------
         self: Data1D
@@ -396,6 +401,7 @@ class Data1D(Data):
 
     def has_period(self):
         """Indicates if an axis has symmetries.
+
         Parameters
         ----------
         self: Data1D
@@ -416,7 +422,8 @@ class Data1D(Data):
         return answer
 
     def to_linspace(self):
-        """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible)
+        """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible).
+
         Parameters
         ----------
         self: Data1D

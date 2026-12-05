@@ -18,14 +18,14 @@ if TYPE_CHECKING:
 
 
 class HoleUD(HoleMag):
-    """User defined hole from list of surface
+    """User defined hole from list of surface.
 
     Attributes
     ----------
     surf_list : [Surface], default []
         List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes
     magnet_dict : {Magnet}, default {}
-        dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)
+        Dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)
     name : str, default ""
         Name of the hole (for save)
     """
@@ -33,7 +33,7 @@ class HoleUD(HoleMag):
     surf_list: list[Surface] = Field(default_factory=list)
     """List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes"""
     magnet_dict: dict[str, Magnet | None] = Field(default_factory=dict)
-    """dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)"""
+    """Dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)"""
     name: str = ""
     """Name of the hole (for save)"""
 
@@ -48,7 +48,7 @@ class HoleUD(HoleMag):
     ) -> list:
         """Compute the curve (Segment) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -110,7 +110,7 @@ class HoleUD(HoleMag):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the HoleUD is correctly defined
+        """Check that the HoleUD is correctly defined.
 
         Parameters
         ----------
@@ -131,7 +131,7 @@ class HoleUD(HoleMag):
                 )
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
+        """Compute the surface of the hole magnet of the corresponding index.
 
         Parameters
         ----------
@@ -169,7 +169,7 @@ class HoleUD(HoleMag):
         )
 
     def has_magnet(self) -> bool:
-        """Return if the Hole has magnets
+        """Return if the Hole has magnets.
 
         Parameters
         ----------
@@ -192,7 +192,7 @@ class HoleUD(HoleMag):
         return has_mag
 
     def remove_magnet(self) -> None:
-        """Remove the magnet (set to None) of the Hole
+        """Remove the magnet (set to None) of the Hole.
 
         Parameters
         ----------

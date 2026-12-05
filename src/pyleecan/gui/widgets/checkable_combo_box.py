@@ -10,17 +10,17 @@ from PySide6.QtCore import QEvent, Qt, Signal
 
 
 class CheckableComboBox(QComboBox):
-    """Combobox whose items can be checked"""
+    """Combobox whose items can be checked."""
 
     selectionChanged = Signal()
     """Signal: the checked items changed"""
 
     # Subclass Delegate to increase item height
     class Delegate(QStyledItemDelegate):
-        """Items higher than the default ones"""
+        """Items higher than the default ones."""
 
         def sizeHint(self, option, index):
-            """Size of an item"""
+            """Size of an item."""
             size = super().sizeHint(option, index)
             size.setHeight(20)
             return size
@@ -57,7 +57,7 @@ class CheckableComboBox(QComboBox):
         self.view().viewport().installEventFilter(self)
 
     def addItem(self, text, data=None):  # ty: ignore[invalid-method-override]
-        """Add an item"""
+        """Add an item."""
         item = QStandardItem()
         item.setText(text)
         if data is None:
@@ -70,7 +70,7 @@ class CheckableComboBox(QComboBox):
         self.onDataChanged()
 
     def addItems(self, texts, datalist=None):
-        """Add several items"""
+        """Add several items."""
         for i, text in enumerate(texts):
             has_data = datalist is not None and i < len(datalist)
             data = datalist[i] if has_data else None
@@ -78,7 +78,7 @@ class CheckableComboBox(QComboBox):
         self.onDataChanged()
 
     def currentData(self):  # ty: ignore[invalid-method-override]
-        """Data of the checked items"""
+        """Data of the checked items."""
         # Return the list of selected items data
         res = []
         for i in range(self.model().rowCount()):
@@ -87,7 +87,7 @@ class CheckableComboBox(QComboBox):
         return res
 
     def eventFilter(self, object, event):
-        """Click on the line or on an item: the popup is shown, hidden or updated"""
+        """Click on the line or on an item: the popup is shown, hidden or updated."""
         if object == self.lineEdit():
             if event.type() == QEvent.Type.MouseButtonRelease:
                 if self.closeOnLineEditClick:
@@ -110,7 +110,7 @@ class CheckableComboBox(QComboBox):
         return False
 
     def hidePopup(self):
-        """Hide the items, and notify the changes of selection"""
+        """Hide the items, and notify the changes of selection."""
         super().hidePopup()
         # Used to prevent immediate reopening when clicking on the lineEdit
         self.startTimer(100)
@@ -121,15 +121,15 @@ class CheckableComboBox(QComboBox):
             self._selectionChanged = False
 
     def items(self) -> QStandardItemModel:
-        """Model of the combobox (the one of a QComboBox without setModel)"""
+        """Model of the combobox (the one of a QComboBox without setModel)."""
         return cast(QStandardItemModel, self.model())
 
     def line(self) -> QLineEdit:
-        """Line of the combobox (editable: it has one)"""
+        """Line of the combobox (editable: it has one)."""
         return cast(QLineEdit, self.lineEdit())
 
     def onDataChanged(self, topLeft=None, bottomRight=None):
-        """Update the text and keep at least an item checked, if needed"""
+        """Update the text and keep at least an item checked, if needed."""
         current = self.currentData()
 
         item = None
@@ -152,25 +152,25 @@ class CheckableComboBox(QComboBox):
         self.updateText()
 
     def resizeEvent(self, event):
-        """Elide the text for the new width"""
+        """Elide the text for the new width."""
         # Recompute text to elide as needed
         self.updateText()
         super().resizeEvent(event)
 
     def showPopup(self):
-        """Show the items"""
+        """Show the items."""
         super().showPopup()
         # When the popup is displayed, a click on the lineedit should close it
         self.closeOnLineEditClick = True
 
     def timerEvent(self, event):
-        """A click on the line shows the items again"""
+        """A click on the line shows the items again."""
         # After timeout, kill timer, and reenable click on line edit
         self.killTimer(event.timerId())
         self.closeOnLineEditClick = False
 
     def updateText(self):
-        """Show the texts of the checked items"""
+        """Show the texts of the checked items."""
         texts = []
         for i in range(self.model().rowCount()):
             if self.items().item(i).checkState() == Qt.CheckState.Checked:

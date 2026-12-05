@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 
 class PostLUT(PostMethod):
-    """Class to generate a LUT after the corresponding simulation
+    """Class to generate a LUT after the corresponding simulation.
 
     Attributes
     ----------
@@ -36,7 +36,7 @@ class PostLUT(PostMethod):
 
     def run(self, LUT: LUT) -> None:  # ty: ignore[invalid-method-override]
         """PostProcessing to clean a LUT from un-necessary output
-        after the corresponding simulation
+        after the corresponding simulation.
 
         Parameters
         ----------

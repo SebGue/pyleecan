@@ -11,12 +11,12 @@ from tests.conventions.modules import package_modules
 
 
 def flat(name):
-    """Name without _ in lowercase (slot_w11 and SlotW11: slotw11)"""
+    """Name without _ in lowercase (slot_w11 and SlotW11: slotw11)."""
     return name.replace("_", "").lower()
 
 
 def is_function(node):
-    """Function or method definition"""
+    """Function or method definition."""
     return isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
 
 

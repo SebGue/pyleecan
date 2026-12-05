@@ -44,13 +44,13 @@ def machine(name):
     ],
 )
 def test_required(cls, name):
-    """The objects a complete lamination, winding or material always has: None refused"""
+    """The objects a complete lamination, winding or material always has: None refused."""
     with pytest.raises(CheckTypeError):
         cls(**{name: None})
 
 
 def test_none_in_file_is_default(tmp_path):
-    """mag: null (v1 files of the conductors and insulators) loads the default"""
+    """mag: null (v1 files of the conductors and insulators) loads the default."""
     path = tmp_path / "material.json"
     Material(name="Copper").save(str(path))
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -60,7 +60,7 @@ def test_none_in_file_is_default(tmp_path):
 
 
 def test_lamination_without_hole():
-    """The pole pair number of a lamination without hole is not defined"""
+    """The pole pair number of a lamination without hole is not defined."""
     with pytest.raises(ValueError, match="without hole"):
         LamHole(hole=[]).get_pole_pair_number()
 
@@ -77,7 +77,7 @@ def test_lamination_without_hole():
     ],
 )
 def test_check(name):
-    """Infinite recursion before (super(type(self), self)), shaft needed"""
+    """Infinite recursion before (super(type(self), self)), shaft needed."""
     obj = machine(name)
     obj.check()
     obj.shaft = None

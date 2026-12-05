@@ -16,7 +16,7 @@ from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
 
 
 class unittest_ref_nodes(TestCase):
-    """Tests for get_ref_point methods"""
+    """Tests for get_ref_point methods."""
 
     def test_line2(self):
         DELTA = 1e-10

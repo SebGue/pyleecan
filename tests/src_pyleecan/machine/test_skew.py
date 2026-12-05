@@ -14,7 +14,7 @@ is_show_fig = False
 
 
 def test_skew_pattern(tmp_path):
-    """Validation of the structural module for IPMSM machine"""
+    """Validation of the structural module for IPMSM machine."""
 
     # Load machines
     Toyota_Prius = load_machine("Toyota_Prius")

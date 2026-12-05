@@ -22,7 +22,7 @@ def test_FEMM_torque(tmp_path):
     """Validation of a SynRM machine from Syr-e r29 open source software
     https://sourceforge.net/projects/syr-e/
     Test compute the Torque in FEMM as a function of Phi0
-    and compare the results with Syr-e r29
+    and compare the results with Syr-e r29.
     """
     # The aim of this validation test is to compute the torque as a function of Phi0
     # As (for now) there is no electrical model, we will compute the current for each Phi0 here

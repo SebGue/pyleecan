@@ -36,7 +36,7 @@ mesh_dict = {
 }
 @pytest.mark.gmsh
 def test_gmsh_ipm(tmp_path):
-    """Check generation of the 2D mesh with gmsh"""
+    """Check generation of the 2D mesh with gmsh."""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
@@ -68,7 +68,7 @@ def test_gmsh_ipm(tmp_path):
     return gmsh_dict
 @pytest.mark.gmsh
 def test_gmsh_spm(tmp_path):
-    """Check generation of the 2D mesh with gmsh"""
+    """Check generation of the 2D mesh with gmsh."""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
@@ -102,7 +102,7 @@ def test_gmsh_spm(tmp_path):
 @pytest.mark.gmsh
 # @pytest.mark.SPMSM
 def test_gmsh_benchmark(tmp_path):
-    """Check generation of the 2D mesh with gmsh"""
+    """Check generation of the 2D mesh with gmsh."""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 

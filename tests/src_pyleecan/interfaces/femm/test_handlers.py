@@ -1,4 +1,4 @@
-"""Choice of the version of FEMM"""
+"""Choice of the version of FEMM."""
 
 import pytest
 

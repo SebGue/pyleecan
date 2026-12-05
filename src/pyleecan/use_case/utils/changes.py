@@ -1,4 +1,4 @@
-"""Changes applied to an object: keyword arguments by field, nested for the objects it holds
+"""Changes applied to an object: keyword arguments by field, nested for the objects it holds.
 
 ``{"Nt_tot": 4, "mag": {"Kmesh_fineness": 0.5}}`` sets ``Nt_tot`` and changes the field ``Kmesh_fineness`` of the
 object in ``mag``; ``{"mag": MagElmer()}`` replaces the object. The fidelities of a use case and the variants of
@@ -21,7 +21,7 @@ simulation"""
 
 
 def apply_changes(obj: PyleecanModel, changes: dict[str, Any] | list) -> None:
-    """Apply changes to an object, in place
+    """Apply changes to an object, in place.
 
     Parameters
     ----------

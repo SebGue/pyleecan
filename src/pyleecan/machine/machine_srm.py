@@ -11,7 +11,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineSRM(MachineSync):
-    """Switched Reluctance Machine
+    """Switched Reluctance Machine.
 
     Attributes
     ----------
@@ -27,7 +27,7 @@ class MachineSRM(MachineSync):
     """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
+        """Check that the Machine object is correct.
 
         Parameters
         ----------
@@ -56,7 +56,7 @@ class MachineSRM(MachineSync):
             raise SRM_WrongStator("The Stator of a MachineSRM must be a LamSlotWind")
 
     def get_machine_type(self) -> str:
-        """Return a string with the main information about the machine architecture
+        """Return a string with the main information about the machine architecture.
 
         Parameters
         ----------
@@ -98,7 +98,7 @@ class MachineSRM(MachineSync):
         return type_str
 
     def get_pole_pair_number(self) -> int:
-        """Returns the number of pole pairs of the machine
+        """Returns the number of pole pairs of the machine.
 
         Parameters
         ----------
@@ -114,7 +114,7 @@ class MachineSRM(MachineSync):
         return self.rotor.get_Zs()
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pole pairs of the machine
+        """Set the number of pole pairs of the machine.
 
         Parameters
         ----------

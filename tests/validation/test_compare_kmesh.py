@@ -17,7 +17,7 @@ from pyleecan.definitions import dict_2D
 @pytest.mark.very_slow
 @pytest.mark.femm
 def test_compare_Kmesh(tmp_path):
-    """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers"""
+    """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers."""
 
     # Load machine
     Benchmark = load_machine("Benchmark")

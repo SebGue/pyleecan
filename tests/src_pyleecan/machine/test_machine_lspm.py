@@ -15,7 +15,7 @@ from pyleecan.definitions import DATA_DIR
 
 
 def test_plot_LSPM(tmp_path):
-    """Define and Plot the LSPM machine"""
+    """Define and Plot the LSPM machine."""
     LSPM = MachineLSPM(name="LSPM_001")
 
     Copper1 = load_material("Copper1")

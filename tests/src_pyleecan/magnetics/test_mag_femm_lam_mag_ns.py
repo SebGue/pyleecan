@@ -18,7 +18,7 @@ from pyleecan.definitions import dict_2D
 # python -m pytest ./Tests/Validation/Magnetics/test_FEMM_LamSlotMagNS.py
 @pytest.mark.femm
 def test_FEMM_LamSlotMagNS(tmp_path):
-    """Validation of LamSlotMagNS in FEMM"""
+    """Validation of LamSlotMagNS in FEMM."""
     res_path = join(tmp_path, "LamSlotMagNS")
     if not isdir(res_path):
         makedirs(res_path)

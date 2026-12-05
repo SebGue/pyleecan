@@ -23,7 +23,7 @@ def test_prop_types():
 
 
 def test_attributes_section():
-    """Attributes section of the documentation: own fields, type, description, unit, default, limits"""
+    """Attributes section of the documentation: own fields, type, description, unit, default, limits."""
     from pyleecan._core.class_info import attributes_section
     from pyleecan.machine.lam_slot_wind import LamSlotWind
     from pyleecan.slot.slot_w11 import SlotW11
@@ -37,7 +37,7 @@ def test_attributes_section():
     ]
     assert not any(line.startswith("Zs : ") for line in lines)  # Field of Slot
     assert "W1 : float or None, default None, minimum 0" in lines
-    assert "    height or angle (See Schematics) [m or rad]" in lines  # H1, H1_is_rad
+    assert "    Height or angle (See Schematics) [m or rad]" in lines  # H1, H1_is_rad
     assert "H1_is_rad : bool, default False" in lines
     lines = attributes_section(LamSlotWind)
     assert "Ksfill : float or None, default None, minimum 0, maximum 1" in lines
@@ -45,7 +45,7 @@ def test_attributes_section():
 
 
 def test_attributes_section_choices():
-    """Choices of a Literal, also in a list, written as such (strings not escaped)"""
+    """Choices of a Literal, also in a list, written as such (strings not escaped)."""
     from pyleecan._core.class_info import attributes_section
     from pyleecan.magnetics.mag_femm import MagFEMM
     from pyleecan.magnetics.magnetics import Magnetics
@@ -59,7 +59,7 @@ def test_attributes_section_choices():
 
 
 def test_attributes_section_every_class():
-    """A section for every class with own fields; no field without description"""
+    """A section for every class with own fields; no field without description."""
     from pyleecan._core.class_info import _own_annotations, attributes_section
 
     for name, info in class_dict.items():

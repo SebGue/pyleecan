@@ -62,7 +62,7 @@ param_test.append(
 class Test_ParamExplorer(object):
     @pytest.mark.parametrize("test_dict", param_test)
     def test_get_value(self, test_dict):
-        """Check that values are correctly generated"""
+        """Check that values are correctly generated."""
 
         obj = test_dict["obj"]
         value = obj.get_value()
@@ -70,7 +70,7 @@ class Test_ParamExplorer(object):
 
     @pytest.mark.parametrize("test_dict", param_test)
     def test_get_min(self, test_dict):
-        """Check that min is correctly returned"""
+        """Check that min is correctly returned."""
 
         obj = test_dict["obj"]
         result = obj.get_min()
@@ -78,7 +78,7 @@ class Test_ParamExplorer(object):
 
     @pytest.mark.parametrize("test_dict", param_test)
     def test_get_max(self, test_dict):
-        """Check that max is correctly returned"""
+        """Check that max is correctly returned."""
 
         obj = test_dict["obj"]
         result = obj.get_max()
@@ -86,7 +86,7 @@ class Test_ParamExplorer(object):
 
     @pytest.mark.parametrize("test_dict", param_test)
     def test_get_N(self, test_dict):
-        """Check that N is correctly returned"""
+        """Check that N is correctly returned."""
 
         obj = test_dict["obj"]
         result = obj.get_N()

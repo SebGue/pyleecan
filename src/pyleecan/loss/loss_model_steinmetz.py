@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 
 class LossModelSteinmetz(LossModel):
-    """Steinmetz Loss Model Class
+    """Steinmetz Loss Model Class.
 
     Attributes
     ----------
@@ -48,7 +48,7 @@ class LossModelSteinmetz(LossModel):
 
     def comp_coeff(self, material: Material) -> tuple[float, float, float, float]:
         """Enables to compute the coefficients of the loss model with a curve fitting
-        on loss data stored in the material (Store result in self.k_hy, self.k_ed, self.alpha_f, self.alpha_B)
+        on loss data stored in the material (Store result in self.k_hy, self.k_ed, self.alpha_f, self.alpha_B).
 
         Parameters
         ----------
@@ -73,7 +73,7 @@ class LossModelSteinmetz(LossModel):
         ]
 
         def comp_loss(xdata, *free_parameters):
-            """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+            """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density.
 
             Parameters
             ----------
@@ -125,8 +125,9 @@ class LossModelSteinmetz(LossModel):
         Trot: float,
         output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Calculate loss density in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Steinmetz model:
+        """Calculate loss density in iron core given by group "stator core" or "rotor core".
+
+        The power density is given by a Steinmetz model:
 
             Pcore = Ph + Pe = k_hy * f^alpha_f * B^self.alpha_B + k_ed * f^2 * B^2
 
@@ -265,8 +266,9 @@ class LossModelSteinmetz(LossModel):
     def comp_loss_freq(
         self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
-        """Calculate loss density in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Steinmetz model depending on frequency:
+        """Calculate loss density in iron core given by group "stator core" or "rotor core".
+
+        The power density is given by a Steinmetz model depending on frequency:
 
             Pcore = Ph + Pe = k_hy * f^alpha_f * B^alpha_B + k_ed * f^2 * B^2
 
@@ -390,7 +392,7 @@ class LossModelSteinmetz(LossModel):
         output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate loss density over time in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Steinmetz model
+        assuming power density is given by a Steinmetz model.
 
         The equations are given in :
         A Dynamic Core Loss Model for Soft Ferromagnetic and Power Ferrite Materials in Transient Finite Element Analysis.
@@ -545,7 +547,7 @@ class LossModelSteinmetz(LossModel):
     def comp_loss_val(
         xdata: np.ndarray, k_hy: float, k_ed: float, alpha_f: float, alpha_B: float
     ) -> np.ndarray:
-        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density.
 
         Parameters
         ----------
@@ -572,7 +574,7 @@ class LossModelSteinmetz(LossModel):
         return k_hy * f**alpha_f * B**alpha_B + k_ed * (f * B) ** 2
 
     def plot_fitting(self, material: Material, is_show_fig: bool = True) -> None:
-        """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material
+        """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material.
 
         Parameters
         ----------

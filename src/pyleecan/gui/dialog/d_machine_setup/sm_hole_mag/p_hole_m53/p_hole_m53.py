@@ -12,7 +12,7 @@ from pyleecan.slot.hole_m53 import HoleM53
 
 
 class PHoleM53(Ui_PHoleM53, HolePage):
-    """Page to set the Hole Type 53"""
+    """Page to set the Hole Type 53."""
 
     # Information for WHoleMag
     hole_name = "Hole Type 53"

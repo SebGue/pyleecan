@@ -10,7 +10,7 @@ from matplotlib.pyplot import subplots
 
 # =============================================================================
 class MachinePlotWidget(QtWidgets.QGroupBox):
-    """Box with the plot of the machine"""
+    """Box with the plot of the machine."""
 
     def __init__(self, parent, label="", *args, **kwargs):
         QtWidgets.QGroupBox.__init__(self, label, *args, **kwargs)
@@ -26,7 +26,7 @@ class MachinePlotWidget(QtWidgets.QGroupBox):
         self.axes.axis("equal")
 
     def update_widget(self):
-        """Plot the machine"""
+        """Plot the machine."""
         if self.main_window.DesignWidget.machine is not None:
             self.axes.clear()
             # new method to be compatible with pyleecan's plot-methods

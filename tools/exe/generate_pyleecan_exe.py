@@ -24,7 +24,7 @@ def generate_executable(
     Step 3: Update software version (if needed)
     Step 4: Create virtual env with requirements
     Step 5: Generate GUI exe
-    Step 6: Generate installer
+    Step 6: Generate installer.
 
     Parameters
     ----------
@@ -285,7 +285,7 @@ def edit_line_in_file(file_path, pattern, substring):
     """Edit every line that matches the pattern to substring
     @param[in] file_path Path to the file to edit
     @param[in] pattern A regex to find the lines to edit
-    @param[in] substring String to replace the old one
+    @param[in] substring String to replace the old one.
     """
 
     Modif = 0  # To be sure that we edit something

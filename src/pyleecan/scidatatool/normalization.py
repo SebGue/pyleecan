@@ -7,7 +7,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Normalization(PyleecanModel):
-    """Abstract class for normalizations
+    """Abstract class for normalizations.
 
     Attributes
     ----------

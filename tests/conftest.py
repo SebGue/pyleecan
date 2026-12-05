@@ -41,7 +41,7 @@ def pytest_collection_finish(session):
 
 
 def pytest_sessionfinish(session, exitstatus):
-    """Keep the exit status of the session"""
+    """Keep the exit status of the session."""
     EXIT_STATUS["value"] = int(exitstatus)
 
 

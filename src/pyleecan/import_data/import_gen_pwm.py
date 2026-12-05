@@ -12,38 +12,38 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenPWM(ImportMatrix):
-    """To generate a PWM voltage matrix
+    """To generate a PWM voltage matrix.
 
     Attributes
     ----------
     fs : float, default 96000, minimum 0
-        sample frequency [Hz]
+        Sample frequency [Hz]
     duration : float, default 10, minimum 0
-        duration [s]
+        Duration [s]
     f : float, default 50, minimum 0
-        fundamental frequency [Hz]
+        Fundamental frequency [Hz]
     fmax : float, default 0, minimum 0
-        maximal fundamental frequency [Hz]
+        Maximal fundamental frequency [Hz]
     fmode : int, default 0, minimum 0
-        speed mode: 0: Fixed speed, 1: Variable speed
+        Speed mode: 0: Fixed speed, 1: Variable speed
     fswimode : int, default 0
-        switch mode: 0:Fixed fswi, 1:Variable fswi
+        Switch mode: 0:Fixed fswi, 1:Variable fswi
     fswi : float, default 1000
-        switching frequency [Hz]
+        Switching frequency [Hz]
     fswi_max : float, default 3000
-        maximal switching frequency [Hz]
+        Maximal switching frequency [Hz]
     typePWM : int, default 8
         0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM
     Vdc1 : float, default 2
         DC BUS voltage [V]
     U0 : float or None, default None
-        reference voltage amplitude (rms) [V]
+        Reference voltage amplitude (rms) [V]
     type_carrier : int, default 0
         1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier
     var_amp : int, default 20
-        percentage of variation of carrier amplitude [%]
+        Percentage of variation of carrier amplitude [%]
     qs : int, default 3
-        number of phase
+        Number of phase
     is_star : bool, default True
         True if star coupling, False if triangle coupling
     phase_dir : int, default -1, minimum -1, maximum 1
@@ -51,37 +51,37 @@ class ImportGenPWM(ImportMatrix):
     current_dir : int, default -1, minimum -1, maximum 1
         Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
     Phi0 : float or None, default 0
-        reference voltage phase (rad)
+        Reference voltage phase (rad)
     """
 
     fs: float = Field(default=96000, ge=0)
-    """sample frequency [Hz]"""
+    """Sample frequency [Hz]"""
     duration: float = Field(default=10, ge=0)
-    """duration [s]"""
+    """Duration [s]"""
     f: float = Field(default=50, ge=0)
-    """fundamental frequency [Hz]"""
+    """Fundamental frequency [Hz]"""
     fmax: float = Field(default=0, ge=0)
-    """maximal fundamental frequency [Hz]"""
+    """Maximal fundamental frequency [Hz]"""
     fmode: int = Field(default=0, ge=0)
-    """speed mode: 0: Fixed speed, 1: Variable speed"""
+    """Speed mode: 0: Fixed speed, 1: Variable speed"""
     fswimode: int = 0
-    """switch mode: 0:Fixed fswi, 1:Variable fswi"""
+    """Switch mode: 0:Fixed fswi, 1:Variable fswi"""
     fswi: float = 1000
-    """switching frequency [Hz]"""
+    """Switching frequency [Hz]"""
     fswi_max: float = 3000
-    """maximal switching frequency [Hz]"""
+    """Maximal switching frequency [Hz]"""
     typePWM: int = 8
     """0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM"""
     Vdc1: float = 2
     """DC BUS voltage [V]"""
     U0: float | None = None
-    """reference voltage amplitude (rms) [V]"""
+    """Reference voltage amplitude (rms) [V]"""
     type_carrier: int = 0
     """1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier"""
     var_amp: int = 20
-    """percentage of variation of carrier amplitude [%]"""
+    """Percentage of variation of carrier amplitude [%]"""
     qs: int = 3
-    """number of phase"""
+    """Number of phase"""
     is_star: bool = True
     """True if star coupling, False if triangle coupling"""
     phase_dir: int = Field(default=-1, ge=-1, le=1)
@@ -89,13 +89,13 @@ class ImportGenPWM(ImportMatrix):
     current_dir: int = Field(default=-1, ge=-1, le=1)
     """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     Phi0: float | None = 0
-    """reference voltage phase (rad)"""
+    """Reference voltage phase (rad)"""
 
     _none_is_default: ClassVar[tuple[str, ...]] = ("Vdc1",)
     """Fields whose None (files of v1) is their default"""
 
     def comp_carrier(self, time: np.ndarray) -> np.ndarray:
-        """Function to compute the carrier
+        """Function to compute the carrier.
 
         Parameters
         ----------
@@ -155,7 +155,7 @@ class ImportGenPWM(ImportMatrix):
     ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray]:
         """Generalized DPWM using numerical method according to: F. Yao, L. Geng, A. Janabi and B. Wang,
         "Impact of modulation schemes on DC-link capacitor of VSI in HEV applications", IEEE International
-        Electric Machines and Drives Conference (IEMDC), 2017, doi: 10.1109/IEMDC.2017.8002186
+        Electric Machines and Drives Conference (IEMDC), 2017, doi: 10.1109/IEMDC.2017.8002186.
 
         Parameters
         ----------
@@ -432,7 +432,7 @@ class ImportGenPWM(ImportMatrix):
     def get_data(  # ty: ignore[invalid-method-override]
         self, is_norm: bool = True, is_plot: bool = False, Time=None
     ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray, np.ndarray]:
-        """Generate the PWM matrix
+        """Generate the PWM matrix.
 
         Parameters
         ----------
@@ -509,7 +509,7 @@ class ImportGenPWM(ImportMatrix):
         return Vpwm, Vas, MI, carrier, Tpwmu
 
     def get_modulation_index(self) -> float:
-        """Function to compute the carrier
+        """Function to compute the carrier.
 
         Parameters
         ----------

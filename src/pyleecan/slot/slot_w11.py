@@ -49,7 +49,7 @@ if TYPE_CHECKING:
 
 
 class SlotW11(Slot):
-    """Semi-closed trapezoidal slot with wedge and rounded bottom corners (radius R1)
+    """Semi-closed trapezoidal slot with wedge and rounded bottom corners (radius R1).
 
     Attributes
     ----------
@@ -58,7 +58,7 @@ class SlotW11(Slot):
     H0 : float, minimum 0
         Slot isthmus height [m]
     H1 : float, minimum 0
-        height or angle (See Schematics) [m or rad]
+        Height or angle (See Schematics) [m or rad]
     H1_is_rad : bool, default False
         H1 unit, False for m, True for rad
     W1 : float or None, default None, minimum 0
@@ -80,7 +80,7 @@ class SlotW11(Slot):
     H0: float = Field(ge=0)
     """Slot isthmus height [m]"""
     H1: float = Field(ge=0)
-    """height or angle (See Schematics) [m or rad]"""
+    """Height or angle (See Schematics) [m or rad]"""
     H1_is_rad: bool = False
     """H1 unit, False for m, True for rad"""
     W1: float | None = Field(default=None, ge=0)
@@ -101,7 +101,7 @@ class SlotW11(Slot):
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
-        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
+        If a line has begin==end, it is replaced by "None" (dict has always the same number of keys).
 
         Parameters
         ----------
@@ -252,7 +252,7 @@ class SlotW11(Slot):
         return point_dict
 
     def _comp_W(self, *, lam: Lamination) -> None:
-        """Compute W1 and W2 method (cste tooth compatibility)
+        """Compute W1 and W2 method (cste tooth compatibility).
 
         Parameters
         ----------
@@ -326,7 +326,7 @@ class SlotW11(Slot):
             )
 
     def _get_W1_W2(self, *, lam: Lamination) -> tuple[float, float]:
-        """W1 and W2, computed first from W3 with a constant tooth
+        """W1 and W2, computed first from W3 with a constant tooth.
 
         Parameters
         ----------
@@ -347,13 +347,13 @@ class SlotW11(Slot):
         return self.W1, self.W2
 
     def _get_W3(self) -> float:
-        """Tooth width, needed with a constant tooth"""
+        """Tooth width, needed with a constant tooth."""
         if self.W3 is None:
             raise SlotCheckError("In constant tooth mode, you must set W3 !")
         return self.W3
 
     def _set_W3(self, value, lam: Lamination | None = None) -> None:
-        """setter of W3
+        """Setter of W3.
 
         Parameters
         ----------
@@ -380,7 +380,7 @@ class SlotW11(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
-        in the list
+        in the list.
 
         Parameters
         ----------
@@ -412,7 +412,7 @@ class SlotW11(Slot):
         return [line for line in curve_list if line is not None]
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotW11 object is correct
+        """Check that the SlotW11 object is correct.
 
         Parameters
         ----------
@@ -463,7 +463,7 @@ class SlotW11(Slot):
             raise S11_H1rCheckError("With H1 in radian, you must have H1 < pi/2")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -485,7 +485,7 @@ class SlotW11(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -528,7 +528,7 @@ class SlotW11(Slot):
             return self.H0 + self.get_H1(lam=lam) + self.H2 + Harc
 
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
@@ -550,7 +550,7 @@ class SlotW11(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -570,7 +570,7 @@ class SlotW11(Slot):
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
-        """Compute the Slot inner surface for winding (by analytical computation)
+        """Compute the Slot inner surface for winding (by analytical computation).
 
         Parameters
         ----------
@@ -596,7 +596,7 @@ class SlotW11(Slot):
 
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -633,7 +633,7 @@ class SlotW11(Slot):
             return S1 + S2 + Sarc
 
     def get_H1(self, *, lam: Lamination) -> float:
-        """Return H1 in [m]
+        """Return H1 in [m].
 
         Parameters
         ----------
@@ -687,7 +687,7 @@ class SlotW11(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
@@ -766,7 +766,7 @@ class SlotW11(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
@@ -841,7 +841,7 @@ class SlotW11(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------
@@ -1173,7 +1173,7 @@ class SlotW11(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

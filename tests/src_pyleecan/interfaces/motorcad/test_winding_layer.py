@@ -62,7 +62,7 @@ winding_test.append(
 class TestComplexRuleWindingLayer(object):
     @pytest.mark.parametrize("test_dict", winding_test)
     def test_winding_layer(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

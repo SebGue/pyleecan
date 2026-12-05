@@ -39,7 +39,7 @@ is_show_fig = False
 @pytest.mark.femm
 @pytest.mark.parametrize("param_dict", param_list)
 def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
-    """test calculation of stator mmf rotating direction according to winding pattern and rotor direction"""
+    """Test calculation of stator mmf rotating direction according to winding pattern and rotor direction."""
 
     machine = load_machine(param_dict["name"])
 

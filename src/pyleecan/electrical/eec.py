@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 
 class EEC(PyleecanModel):
-    """Equivalent Electrical Circuit abstract class
+    """Equivalent Electrical Circuit abstract class.
 
     Attributes
     ----------
@@ -99,7 +99,7 @@ class EEC(PyleecanModel):
     def comp_fluxlinkage(
         self, machine: Machine, OP: _OP | None = None, Nt_tot=None
     ) -> tuple[np.ndarray, DataND]:
-        """Compute flux linkage using magnetic model in self.fluxlink
+        """Compute flux linkage using magnetic model in self.fluxlink.
 
         Parameters
         ----------
@@ -165,7 +165,7 @@ class EEC(PyleecanModel):
         return Phi_dqh_mean, Phi_wind
 
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
-        """Compute the electrical Joule losses
+        """Compute the electrical Joule losses.
 
         Parameters
         ----------
@@ -209,7 +209,7 @@ class EEC(PyleecanModel):
         *,
         machine: Machine,
     ) -> None:
-        """Compute the stator phase resistance for the equivalent electrical circuit
+        """Compute the stator phase resistance for the equivalent electrical circuit.
 
         Parameters
         ----------
@@ -241,7 +241,7 @@ class EEC(PyleecanModel):
         self.R1 = R1_ref * self.Xkr_skinS
 
     def comp_skin_effect(self, *, machine: Machine) -> None:
-        """Compute the skin effect factors (update value in object)
+        """Compute the skin effect factors (update value in object).
 
         Parameters
         ----------
@@ -276,7 +276,7 @@ class EEC(PyleecanModel):
         )
 
     def solve(self) -> dict:
-        """Compute the parameters dict for the equivalent electrical circuit
+        """Compute the parameters dict for the equivalent electrical circuit.
 
         Parameters
         ----------
@@ -302,7 +302,7 @@ class EEC(PyleecanModel):
         is_filter_freqs: bool = False,
         rtol: float = 1e-6,
     ) -> dict:
-        """Stator currents of the PWM voltage, for each voltage harmonic
+        """Stator currents of the PWM voltage, for each voltage harmonic.
 
         Parameters
         ----------
@@ -329,7 +329,7 @@ class EEC(PyleecanModel):
         )
 
     def update_from_ref(self, LUT_ref: Any, *, machine: Machine) -> None:
-        """Compute and set the parameter attributes of the EEC from a reference LUT
+        """Compute and set the parameter attributes of the EEC from a reference LUT.
 
         Parameters
         ----------

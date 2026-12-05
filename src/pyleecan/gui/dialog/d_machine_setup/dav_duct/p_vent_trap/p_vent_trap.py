@@ -6,7 +6,7 @@ from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
 class PVentTrap(Ui_PVentTrap, VentPage):
-    """Page to setup the Ventilation Trap"""
+    """Page to setup the Ventilation Trap."""
 
     # Information for Hole combobox
     hole_name = "Trapeze"

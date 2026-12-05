@@ -1,4 +1,4 @@
-"""DXF dialogs: hole with magnets, name of the saved figure, no file"""
+"""DXF dialogs: hole with magnets, name of the saved figure, no file."""
 
 from os.path import join
 
@@ -25,7 +25,7 @@ def app():
 
 
 def open_dxf(cls, **kwargs):
-    """Open the file without conversion (FEMM)"""
+    """Open the file without conversion (FEMM)."""
     widget = cls(**kwargs)
     widget.is_convert.setChecked(False)
     widget.dxf_path = DXF
@@ -34,7 +34,7 @@ def open_dxf(cls, **kwargs):
 
 
 def select_surface(widget):
-    """Select the first closed surface of the file, as a click does"""
+    """Select the first closed surface of the file, as a click does."""
     for line in range(len(widget.line_list)):
         for side in (0, 1):
             lines = [line]
@@ -46,7 +46,7 @@ def select_surface(widget):
 
 
 def test_hole_with_magnet(tmp_path):
-    """Material of the magnets to be set in the GUI (was an error)"""
+    """Material of the magnets to be set in the GUI (was an error)."""
     widget = open_dxf(DXF_Hole, Zh=8, Lmag=0.1)
     select_surface(widget)
     assert widget.w_surface_list.rowCount() == 1
@@ -71,7 +71,7 @@ def test_hole_with_magnet(tmp_path):
 
 @pytest.mark.parametrize("cls", [DXF_Hole, DXF_Slot, DXF_Surf])
 def test_figure_name_and_zoom(cls):
-    """The button to save the figure calls get_default_filename (it was a text)"""
+    """The button to save the figure calls get_default_filename (it was a text)."""
     widget = open_dxf(cls)
     assert widget.canvas.get_default_filename().endswith("_visu.png")
     xlim = np.diff(widget.axes.get_xlim())[0]
@@ -82,5 +82,5 @@ def test_figure_name_and_zoom(cls):
 
 @pytest.mark.parametrize("cls", [DXF_Hole, DXF_Slot, DXF_Surf])
 def test_no_file(cls):
-    """Nothing to open (was an error)"""
+    """Nothing to open (was an error)."""
     cls().open_document()

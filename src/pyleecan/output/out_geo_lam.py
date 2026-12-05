@@ -10,7 +10,7 @@ from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 
 
 class OutGeoLam(PyleecanModel):
-    """Gather the geometrical and the global outputs of a lamination
+    """Gather the geometrical and the global outputs of a lamination.
 
     Attributes
     ----------

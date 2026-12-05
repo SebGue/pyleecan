@@ -32,10 +32,10 @@ except Exception as e:
 
 
 class WMachineTable(Ui_WMachineTable, QWidget):
-    """Table to display the main paramaters of the machine"""
+    """Table to display the main paramaters of the machine."""
 
     def __init__(self, parent=None):
-        """Initialize the GUI
+        """Initialize the GUI.
 
         Parameters
         ----------
@@ -68,7 +68,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
         self.b_plot_machine.clicked.connect(self.plot_machine)
 
     def draw_FEMM(self):
-        """Draw the Machine in FEMM"""
+        """Draw the Machine in FEMM."""
 
         # Local import: circular import with the class module
         from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
@@ -158,7 +158,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
         femm.handler.closefemm()
 
     def draw_GMSH(self):
-        """Signal to save the machine as a GMSH file"""
+        """Signal to save the machine as a GMSH file."""
         # Local import: circular import with the class module
         from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
 
@@ -193,7 +193,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             log_error(self, err_msg)
 
     def draw_GMSH_3D(self):
-        """Signal to save the 3D lamination of the stator as a GMSH file"""
+        """Signal to save the 3D lamination of the stator as a GMSH file."""
         # Local import: circular import with the class module
         from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
 
@@ -219,7 +219,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             log_error(self, err_msg)
 
     def get_save_path(self, ext=".fem", file_type="FEMM (*.fem)"):
-        """Path chosen by the user to save a file"""
+        """Path chosen by the user to save a file."""
         machine_path = config_dict["MAIN"]["MACHINE_DIR"]
         # Ask the user to select a .fem file to save
         if self.machine.name in ["", None]:
@@ -233,13 +233,13 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             )[0]
 
     def plot_machine(self):
-        """Plot the machine"""
+        """Plot the machine."""
         if self.machine is not None:
             self.machine.plot(is_show_fig=not self.is_test)
         set_plot_gui_icon()
 
     def plot_mmf(self):
-        """Plot the unit mmf of the stator"""
+        """Plot the unit mmf of the stator."""
         try:
             if self.machine is not None:
                 self.fig_mmf = self.machine.stator.plot_mmf_unit(
@@ -250,7 +250,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             log_error(self, err_msg)
 
     def update_tab(self, machine):
-        """Update the table to match the machine
+        """Update the table to match the machine.
 
         Parameters
         ----------

@@ -24,7 +24,7 @@ TYPE_SKEW_LIST = ["linear", "vshape", "zig-zag", "user-defined", "function"]
 
 
 class Skew(PyleecanModel):
-    """Class for the skew (rotor or stator)
+    """Class for the skew (rotor or stator).
 
     Attributes
     ----------
@@ -64,7 +64,7 @@ class Skew(PyleecanModel):
     """Overall skewing angle [rad]"""
 
     def comp_angle(self, *, lam: Lamination, machine: Machine) -> tuple[list, list]:
-        """Compute skew angles and positions, stored in angle_list and z_list
+        """Compute skew angles and positions, stored in angle_list and z_list.
 
         Parameters
         ----------
@@ -226,7 +226,7 @@ class Skew(PyleecanModel):
         lam: Lamination | None = None,
         machine: Machine | None = None,
     ) -> tuple[list, list]:
-        """Compute skew pattern by duplicating points in case of stepped skew
+        """Compute skew pattern by duplicating points in case of stepped skew.
 
         Parameters
         ----------
@@ -299,7 +299,7 @@ class Skew(PyleecanModel):
         lam: Lamination | None = None,
         machine: Machine | None = None,
     ) -> None:
-        """Plots skew angle
+        """Plots skew angle.
 
         Parameters
         ----------

@@ -8,7 +8,7 @@ from pyleecan._core.config.loggers import GUI_LOG_NAME
 
 
 def log_error(widget, error_message, logger=None, is_popup=True, is_warning=False):
-    """Handle errors in try except to show the trace to help for debugging
+    """Handle errors in try except to show the trace to help for debugging.
 
     Parameters
     ----------

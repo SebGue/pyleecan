@@ -59,11 +59,11 @@ slotW16_test.append(
 
 
 class Test_SlotW16_meth(object):
-    """pytest for SlotW16 methods"""
+    """Pytest for SlotW16 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW16_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
@@ -99,7 +99,7 @@ class Test_SlotW16_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW16_test)
     def test_build_geometry_active(self, test_dict):
-        """Check that the active geometry is correctly split"""
+        """Check that the active geometry is correctly split."""
         test_obj = test_dict["test_obj"]
         surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
@@ -144,7 +144,7 @@ class Test_SlotW16_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW16_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -159,7 +159,7 @@ class Test_SlotW16_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW16_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -170,7 +170,7 @@ class Test_SlotW16_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW16_test)
     def test_comp_surface_opening(self, test_dict):
-        """Check that the computation of the opening surface is correct"""
+        """Check that the computation of the opening surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
@@ -186,7 +186,7 @@ class Test_SlotW16_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW16_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -201,7 +201,7 @@ class Test_SlotW16_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW16_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == test_obj.slot.W0
@@ -212,7 +212,7 @@ class Test_SlotW16_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW16_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
@@ -223,14 +223,14 @@ class Test_SlotW16_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW16_wrong_test)
     def test_comp_point_coordinate_error(self, test_dict):
-        """Check that the error is well raised"""
+        """Check that the error is well raised."""
         test_obj = test_dict["test_obj"]
 
         with pytest.raises(S16OutterError) as context:
             test_obj.slot._comp_point_coordinate(lam=test_obj)
 
     def test_get_surface_X(self):
-        """Check that the get_surface_X works when stator = false"""
+        """Check that the get_surface_X works when stator = false."""
         lam = LamSlot(is_internal=True, Rext=0.1325, is_stator=False)
         lam.slot = SlotW16(Zs=8, H0=5e-3, H2=30e-3, R1=5e-3, W0=pi / 12, W3=10e-3)
         result = lam.slot.get_surface_active(lam=lam)

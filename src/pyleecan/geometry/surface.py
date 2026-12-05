@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 
 
 class Surface(PyleecanModel):
-    """SurfLine define by list of lines that delimit it
+    """SurfLine define by list of lines that delimit it.
 
     Attributes
     ----------
@@ -123,7 +123,7 @@ class Surface(PyleecanModel):
         is_draw: bool = True,
         type_set_BC=0,
     ) -> None:
-        """draw the Surface in FEMM
+        """Draw the Surface in FEMM.
 
         Parameters
         ----------
@@ -230,7 +230,7 @@ class Surface(PyleecanModel):
                 )
 
     def intersect_line(self, Z1: complex, Z2: complex) -> list[complex]:
-        """Return all the intersection of a line with the surfaces
+        """Return all the intersection of a line with the surfaces.
 
         Parameters
         ----------
@@ -256,7 +256,7 @@ class Surface(PyleecanModel):
 
     def is_inside(self, Z: complex, if_online: bool = False):
         """Determine if a given point is inside the surface.
-           If the point is on the line defining the surface, by default it will be considered as outside
+           If the point is on the line defining the surface, by default it will be considered as outside.
 
         Parameters
         ----------
@@ -327,7 +327,7 @@ class Surface(PyleecanModel):
 
     @staticmethod
     def join_surf_line(split_list, prop_dict_join):
-        """Join the surface to make sur the the surface is closed"""
+        """Join the surface to make sur the the surface is closed."""
         final_list = []
         for ii in range(len(split_list) - 1):
             final_list.append(split_list[ii])
@@ -363,7 +363,7 @@ class Surface(PyleecanModel):
         is_disp_line_index: bool = False,
         is_show_fig: bool = True,
     ) -> tuple[Figure, Axes]:
-        """Plot the Surface patch in a matplotlib fig
+        """Plot the Surface patch in a matplotlib fig.
 
         Parameters
         ----------
@@ -433,7 +433,7 @@ class Surface(PyleecanModel):
         prop_dict_join: dict | None = None,
     ):
         """Cut the Surface in two part according to a line defined by two complex
-        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis
+        "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis.
 
         Parameters
         ----------

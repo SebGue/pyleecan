@@ -15,10 +15,10 @@ from pyleecan.slot.slot_w22 import SlotW22
 
 
 class Test_Winding_plot(object):
-    """unittest for Winding connection matrix plot"""
+    """Unittest for Winding connection matrix plot."""
 
     def test_type_wind_CW2LT(self, tmp_path):
-        """Test Winding matrix plot for type_winding CW2LT"""
+        """Test Winding matrix plot for type_winding CW2LT."""
 
         plt.close("all")
 
@@ -54,7 +54,7 @@ class Test_Winding_plot(object):
         test_obj.plot_winding(all_slot=True, is_show_fig=False)
 
     def test_type_wind_CW1L(self, tmp_path):
-        """Test Winding matrix plot for type_winding CW1L"""
+        """Test Winding matrix plot for type_winding CW1L."""
 
         plt.close("all")
         # Artificial winding for test purpose
@@ -86,7 +86,7 @@ class Test_Winding_plot(object):
         )
 
     def test_type_wind_DW2L(self, tmp_path):
-        """Test Winding matrix plot for type_winding DW2L"""
+        """Test Winding matrix plot for type_winding DW2L."""
 
         plt.close("all")
 
@@ -117,7 +117,7 @@ class Test_Winding_plot(object):
         fig.savefig(join(tmp_path, "test_Wind_DW2L_wind2.png"))
 
     def test_type_wind_DW1L(self, tmp_path):
-        """Test Winding matrix plot for type_winding DW1L"""
+        """Test Winding matrix plot for type_winding DW1L."""
 
         plt.close("all")
 
@@ -148,7 +148,7 @@ class Test_Winding_plot(object):
         fig.savefig(join(tmp_path, "test_Wind_DW1L_wind2.png"))
 
     def test_type_wind_CW2LR(self, tmp_path):
-        """Test Winding matrix plot for type_winding CW2LR"""
+        """Test Winding matrix plot for type_winding CW2LR."""
 
         plt.close("all")
 
@@ -178,7 +178,7 @@ class Test_Winding_plot(object):
         fig.savefig(join(tmp_path, "test_Wind_CW2LR_wind2.png"))
 
     def test_plot_mmf_unit(self, tmp_path):
-        """Test plot unit mmf"""
+        """Test plot unit mmf."""
         Toyota_Prius = load_machine("Toyota_Prius")
         Toyota_Prius.stator.plot_mmf_unit(
             save_path=join(tmp_path, "test_unit_mmf.png"), machine=Toyota_Prius

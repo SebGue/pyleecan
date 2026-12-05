@@ -13,11 +13,11 @@ import pytest
 
 
 class TestDTableData(object):
-    """Test that the widget DTableData behave like it should"""
+    """Test that the widget DTableData behave like it should."""
 
     @pytest.fixture
     def setup(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         if not QtWidgets.QApplication.instance():
             self.app = QtWidgets.QApplication(sys.argv)
@@ -31,7 +31,7 @@ class TestDTableData(object):
         self.app.quit()
 
     def test_init(self, setup):
-        """Check that the Widget is correctly initialized"""
+        """Check that the Widget is correctly initialized."""
 
         assert setup["widget"].in_row.text() == "N_row"
         assert setup["widget"].in_col.text() == "N_column"
@@ -47,7 +47,7 @@ class TestDTableData(object):
         assert setup["widget"].w_tab.cellWidget(1, 2).value() == 6
 
     def test_export_import(self, setup, tmp_path):
-        """Check that you can export / import data"""
+        """Check that you can export / import data."""
 
         file_path = join(tmp_path, "test_DTableData_export.csv")
         # Check export

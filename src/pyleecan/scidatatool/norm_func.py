@@ -11,22 +11,23 @@ if TYPE_CHECKING:
 
 
 class NormFunc(Normalization):
-    """Function normalization (lambda x: function(axis))
+    """Function normalization (lambda x: function(axis)).
 
     Attributes
     ----------
     function : function
-        function to apply
+        Function to apply
     """
 
     function: Callable[..., Any]
-    """function to apply"""
+    """Function to apply"""
 
     def normalize(
         self,
         values: np.ndarray,
     ):
-        """Normalizes axis values
+        """Normalizes axis values.
+
         Parameters
         ----------
         self: NormFunc

@@ -8,7 +8,7 @@ from pyleecan.simulation.op_dq import OPdq
 
 
 class OPdqf(OPdq):
-    """Operating Point defined in DQH frame for WRSM
+    """Operating Point defined in DQH frame for WRSM.
 
     Attributes
     ----------
@@ -20,5 +20,5 @@ class OPdqf(OPdq):
     """DC rotor current [Arms]"""
 
     def _get_load(self) -> dict[str, float | None]:
-        """Currents of the operating point (rotor current included), or its voltages when they are not given"""
+        """Currents of the operating point (rotor current included), or its voltages when they are not given."""
         return super()._get_load() | {"If": self.If_ref}

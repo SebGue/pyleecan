@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class EEC_SCIM(EEC):
-    """Electric module: Electrical Equivalent Circuit for Squirrel Cage Induction Machine
+    """Electric module: Electrical Equivalent Circuit for Squirrel Cage Induction Machine.
 
     Attributes
     ----------
@@ -35,9 +35,9 @@ class EEC_SCIM(EEC):
     L2 : float or None, default None
         Rotor phase inductance [H]
     K21Z : float or None, default None
-        transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance
+        Transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance
     K21I : float or None, default None
-        transformation ratio from secondary (2, rotor) to primary (1, stator) for current
+        Transformation ratio from secondary (2, rotor) to primary (1, stator) for current
     Im_table : ndarray or None, default None
         Array of magnetizing current [Arms]
     Lm_table : ndarray or None, default None
@@ -67,9 +67,9 @@ class EEC_SCIM(EEC):
     L2: float | None = None
     """Rotor phase inductance [H]"""
     K21Z: float | None = None
-    """transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance"""
+    """Transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance"""
     K21I: float | None = None
-    """transformation ratio from secondary (2, rotor) to primary (1, stator) for current"""
+    """Transformation ratio from secondary (2, rotor) to primary (1, stator) for current"""
     Im_table: NDArray | None = None
     """Array of magnetizing current [Arms]"""
     Lm_table: NDArray | None = None
@@ -90,7 +90,7 @@ class EEC_SCIM(EEC):
     """Magnetizing current (after solve) [Arms]"""
 
     def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
-        """Calculate magnetizing flux (not used)
+        """Calculate magnetizing flux (not used).
 
         Parameters
         ----------
@@ -183,7 +183,7 @@ class EEC_SCIM(EEC):
     def _comp_Lm_FEA(
         self, machine: Machine, K21Z: float, Xke_skinS: float
     ) -> tuple[float, float]:
-        """Calculate magnetizing flux (not used)
+        """Calculate magnetizing flux (not used).
 
         Parameters
         ----------
@@ -207,7 +207,7 @@ class EEC_SCIM(EEC):
         raise NotImplementedError("EEC_SCIM._comp_Lm_FEA is not finished (as in v1)")
 
     def clear_parameters(self) -> None:
-        """Clear all the parameters of an EEC_SCIM
+        """Clear all the parameters of an EEC_SCIM.
 
         Parameters
         ----------
@@ -227,7 +227,7 @@ class EEC_SCIM(EEC):
         self.Xkr_skinR, self.Xke_skinR = 1, 1
 
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
-        """Compute the electrical Joule losses
+        """Compute the electrical Joule losses.
 
         Parameters
         ----------
@@ -261,7 +261,7 @@ class EEC_SCIM(EEC):
         return out_dict
 
     def comp_K21(self, *, machine: Machine) -> None:
-        """Compute and set winding transformation ratios
+        """Compute and set winding transformation ratios.
 
         Parameters
         ----------
@@ -288,7 +288,7 @@ class EEC_SCIM(EEC):
         self.K21I = (qs / Zr) * K21
 
     def comp_L1(self, L1_ref: float | None = None) -> None:
-        """Compute and set the Stator phase inductance for the equivalent electrical circuit
+        """Compute and set the Stator phase inductance for the equivalent electrical circuit.
 
         Parameters
         ----------
@@ -313,7 +313,7 @@ class EEC_SCIM(EEC):
         self.L1 = L1_ref * self.Xke_skinS
 
     def comp_L2(self, L2_ref: float | None = None) -> None:
-        """Compute and set the Rotor phase inductance for the equivalent electrical circuit
+        """Compute and set the Rotor phase inductance for the equivalent electrical circuit.
 
         Parameters
         ----------
@@ -339,7 +339,7 @@ class EEC_SCIM(EEC):
 
     def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the equivalent electrical circuit:
-        resistance, skin effect factors and inductance according to OP/T
+        resistance, skin effect factors and inductance according to OP/T.
 
         Parameters
         ----------
@@ -394,7 +394,7 @@ class EEC_SCIM(EEC):
         *,
         machine: Machine,
     ) -> None:
-        """Compute and set the rotor phase resistance for the equivalent electrical circuit
+        """Compute and set the rotor phase resistance for the equivalent electrical circuit.
 
         Parameters
         ----------
@@ -434,7 +434,7 @@ class EEC_SCIM(EEC):
         self.R2 = R2_ref * self.Xkr_skinR
 
     def comp_skin_effect(self, *, machine: Machine) -> None:
-        """Compute and set the skin effect factors (update value in object)
+        """Compute and set the skin effect factors (update value in object).
 
         Parameters
         ----------
@@ -491,7 +491,7 @@ class EEC_SCIM(EEC):
             self.Xkr_skinR, self.Xke_skinR = 1, 1
 
     def solve(self) -> dict:
-        """Solve the equivalent electrical circuit of SCIM
+        """Solve the equivalent electrical circuit of SCIM.
 
         Circuit::
 
@@ -669,7 +669,7 @@ class EEC_SCIM(EEC):
         return delta_Lm
 
     def update_from_ref(self, LUT_ref: LUTslip, *, machine: Machine) -> None:
-        """Update the equivalent circuit according to the LUT
+        """Update the equivalent circuit according to the LUT.
 
         Parameters
         ----------

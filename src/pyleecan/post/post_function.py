@@ -8,7 +8,7 @@ from pyleecan.post.post import Post
 
 
 class PostFunction(Post):
-    """Post-processing from a user-defined function
+    """Post-processing from a user-defined function.
 
     Attributes
     ----------

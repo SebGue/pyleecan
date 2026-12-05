@@ -5,10 +5,10 @@ from pyleecan.geometry.circle import Circle
 
 
 class Test_split_line(object):
-    """unittest for splitting surface with lines"""
+    """Unittest for splitting surface with lines."""
 
     def test_splitting_circle(self, tmp_path):
-        """Test cutting a circle"""
+        """Test cutting a circle."""
 
         # Ref circle
         circle = Circle(radius=1, center=0, point_ref=0)

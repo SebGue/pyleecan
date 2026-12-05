@@ -10,37 +10,37 @@ from pyleecan.simulation.op import OP
 
 
 class OPdq(OP):
-    """Operating Point defined in DQH frame
+    """Operating Point defined in DQH frame.
 
     Attributes
     ----------
     Id_ref : float or None, default None
-        d-axis current rms value [Arms]
+        D-axis current rms value [Arms]
     Iq_ref : float or None, default None
-        q-axis current rms value [Arms]
+        Q-axis current rms value [Arms]
     Ud_ref : float or None, default None
-        d-axis voltage rms value [Vrms]
+        D-axis voltage rms value [Vrms]
     Uq_ref : float or None, default None
-        q-axis voltage rms value [Vrms]
+        Q-axis voltage rms value [Vrms]
     """
 
     Id_ref: float | None = None
-    """d-axis current rms value [Arms]"""
+    """D-axis current rms value [Arms]"""
     Iq_ref: float | None = None
-    """q-axis current rms value [Arms]"""
+    """Q-axis current rms value [Arms]"""
     Ud_ref: float | None = None
-    """d-axis voltage rms value [Vrms]"""
+    """D-axis voltage rms value [Vrms]"""
     Uq_ref: float | None = None
-    """q-axis voltage rms value [Vrms]"""
+    """Q-axis voltage rms value [Vrms]"""
 
     def _get_load(self) -> dict[str, float | None]:
-        """Currents of the operating point, or its voltages when they are not given"""
+        """Currents of the operating point, or its voltages when they are not given."""
         if self.Id_ref is not None or self.Iq_ref is not None:
             return {"Id": self.Id_ref, "Iq": self.Iq_ref}
         return {"Ud": self.Ud_ref, "Uq": self.Uq_ref}
 
     def get_felec(self, p: int | None = None) -> float:
-        """Returns the electrical frequency
+        """Returns the electrical frequency.
 
         Parameters
         ----------
@@ -70,7 +70,7 @@ class OPdq(OP):
         return self.felec
 
     def get_I0_Phi0(self) -> dict:
-        """Return I0 and Phi0
+        """Return I0 and Phi0.
 
         Parameters
         ----------
@@ -89,7 +89,7 @@ class OPdq(OP):
             return {"I0": abs(Z), "Phi0": np.angle(Z) % (2 * np.pi)}
 
     def get_Id_Iq(self) -> dict:
-        """Return Id and Iq
+        """Return Id and Iq.
 
         Parameters
         ----------
@@ -105,7 +105,7 @@ class OPdq(OP):
         return {"Id": self.Id_ref, "Iq": self.Iq_ref}
 
     def get_N0(self, p: int | None = None) -> float:
-        """Returns the Rotor speed
+        """Returns the Rotor speed.
 
         Parameters
         ----------
@@ -135,7 +135,7 @@ class OPdq(OP):
         return self.N0
 
     def get_slip(self) -> float:
-        """Returns the Rotor mechanical slip
+        """Returns the Rotor mechanical slip.
 
         Parameters
         ----------
@@ -151,7 +151,8 @@ class OPdq(OP):
         return 0
 
     def get_U0_UPhi0(self) -> dict:
-        """Return U0 and UPhi0
+        """Return U0 and UPhi0.
+
         Parameters
         ----------
         self : OPdq
@@ -170,7 +171,7 @@ class OPdq(OP):
             return {"U0": abs(Z), "UPhi0": np.angle(Z) % (2 * np.pi)}
 
     def get_Ud_Uq(self) -> dict:
-        """Return Ud and Uq
+        """Return Ud and Uq.
 
         Parameters
         ----------
@@ -186,7 +187,7 @@ class OPdq(OP):
         return {"Ud": self.Ud_ref, "Uq": self.Uq_ref}
 
     def set_I0_Phi0(self, I0: float, Phi0: float) -> None:
-        """Set the value for I0 and IPhi0
+        """Set the value for I0 and IPhi0.
 
         Parameters
         ----------
@@ -207,7 +208,7 @@ class OPdq(OP):
             self.Iq_ref = Z.imag
 
     def set_Id_Iq(self, Id: float, Iq: float) -> None:
-        """Set the value for Id and Iq
+        """Set the value for Id and Iq.
 
         Parameters
         ----------
@@ -223,7 +224,8 @@ class OPdq(OP):
         self.Iq_ref = Iq
 
     def set_U0_UPhi0(self, U0: float, UPhi0: float) -> None:
-        """Set the value for U0 and UPhi0
+        """Set the value for U0 and UPhi0.
+
         Parameters
         ----------
         self : OPdq
@@ -243,7 +245,7 @@ class OPdq(OP):
             self.Uq_ref = Z.imag
 
     def set_Ud_Uq(self, Ud: float, Uq: float) -> None:
-        """Set the value for Ud and Uq
+        """Set the value for Ud and Uq.
 
         Parameters
         ----------

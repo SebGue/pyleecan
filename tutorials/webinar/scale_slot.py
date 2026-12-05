@@ -1,5 +1,5 @@
 def scale_slot(simu, scale_factor):
-    """Edit stator slot size according to a percentage
+    """Edit stator slot size according to a percentage.
 
     Parameters
     ----------

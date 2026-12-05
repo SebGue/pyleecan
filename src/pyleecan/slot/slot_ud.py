@@ -25,7 +25,7 @@ class SlotUD(Slot):
     Attributes
     ----------
     line_list : [Line], default []
-        list of line to draw the edges of the slot
+        List of line to draw the edges of the slot
     wind_begin_index : int or None, default None
         Index of the first line to include in the winding
     wind_end_index : int or None, default None
@@ -37,7 +37,7 @@ class SlotUD(Slot):
     """
 
     line_list: list[Line] = Field(default_factory=list)
-    """list of line to draw the edges of the slot"""
+    """List of line to draw the edges of the slot"""
     wind_begin_index: int | None = None
     """Index of the first line to include in the winding"""
     wind_end_index: int | None = None
@@ -50,7 +50,7 @@ class SlotUD(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
-        in the list
+        in the list.
 
         Parameters
         ----------
@@ -69,7 +69,7 @@ class SlotUD(Slot):
         return [line.model_copy(deep=True) for line in self.line_list]
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotUD is correctly defined
+        """Check that the SlotUD is correctly defined.
 
         Parameters
         ----------
@@ -120,7 +120,7 @@ class SlotUD(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
@@ -187,7 +187,7 @@ class SlotUD(Slot):
         *,
         lam: Lamination,
     ) -> list:
-        """Return the list of surfaces defining the opening area of the Slot
+        """Return the list of surfaces defining the opening area of the Slot.
 
         Parameters
         ----------
@@ -248,7 +248,7 @@ class SlotUD(Slot):
     def set_from_point_list(
         self, point_list: list[complex], is_sym: bool = False
     ) -> None:
-        """Set the line_list from a point list (connected by Segments)
+        """Set the line_list from a point list (connected by Segments).
 
         Parameters
         ----------

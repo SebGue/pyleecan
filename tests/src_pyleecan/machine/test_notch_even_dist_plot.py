@@ -61,7 +61,7 @@ def test_LamHole_2_notch(tmp_path, is_show_fig=False):
 
 
 def test_Lam_evenly_dist(tmp_path):
-    """Test machine plot with evenly distributed notches (sym and no sym)"""
+    """Test machine plot with evenly distributed notches (sym and no sym)."""
     print("\nTest plot Notch")
     plt.close("all")
     test_obj = MachineDFIM()

@@ -22,7 +22,7 @@ from pyleecan.slot.hole_m51 import HoleM51
 class Test_Hole_51_plot(object):
     @pytest.fixture
     def machine(self):
-        """Run at the begining of every test to setup the machine"""
+        """Run at the begining of every test to setup the machine."""
         plt.close("all")
         test_obj = MachineIPMSM()
         test_obj.rotor = LamHole(
@@ -54,7 +54,7 @@ class Test_Hole_51_plot(object):
         return test_obj
 
     def test_Lam_Hole_51_012(self, machine, tmp_path):
-        """Test machine plot hole 51 with all magnets"""
+        """Test machine plot hole 51 with all magnets."""
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.hole[0].magnet_2 = Magnet()
@@ -66,7 +66,7 @@ class Test_Hole_51_plot(object):
         assert len(fig.axes[0].patches) == 58
 
     def test_Lam_Hole_51_N12(self, machine, tmp_path):
-        """Test machine plot hole 51 with no magnet_0"""
+        """Test machine plot hole 51 with no magnet_0."""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.hole[0].magnet_2 = Magnet()
@@ -77,7 +77,7 @@ class Test_Hole_51_plot(object):
         assert len(fig.axes[0].patches) == 42
 
     def test_Lam_Hole_51_0N2(self, machine, tmp_path):
-        """Test machine plot hole 51 with no magnet_1"""
+        """Test machine plot hole 51 with no magnet_1."""
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.hole[0].magnet_2 = Magnet()
@@ -88,7 +88,7 @@ class Test_Hole_51_plot(object):
         assert len(fig.axes[0].patches) == 42
 
     def test_Lam_Hole_51_NN2(self, machine, tmp_path):
-        """Test machine plot hole 51 with no magnet_0 and no magnet_1"""
+        """Test machine plot hole 51 with no magnet_0 and no magnet_1."""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.hole[0].magnet_2 = Magnet()
@@ -99,7 +99,7 @@ class Test_Hole_51_plot(object):
         assert len(fig.axes[0].patches) == 26
 
     def test_Lam_Hole_51_01N(self, machine, tmp_path):
-        """Test machine plot hole 51 with no magnet_2"""
+        """Test machine plot hole 51 with no magnet_2."""
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.hole[0].magnet_2 = None
@@ -110,7 +110,7 @@ class Test_Hole_51_plot(object):
         assert len(fig.axes[0].patches) == 42
 
     def test_Lam_Hole_51_N1N(self, machine, tmp_path):
-        """Test machine plot hole 51 with no magnet_0 and no magnet_2"""
+        """Test machine plot hole 51 with no magnet_0 and no magnet_2."""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.hole[0].magnet_2 = None
@@ -121,7 +121,7 @@ class Test_Hole_51_plot(object):
         assert len(fig.axes[0].patches) == 26
 
     def test_Lam_Hole_51_0NN(self, machine, tmp_path):
-        """Test machine plot hole 51 with no magnet_1 and no magnet_2"""
+        """Test machine plot hole 51 with no magnet_1 and no magnet_2."""
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.hole[0].magnet_2 = None
@@ -132,7 +132,7 @@ class Test_Hole_51_plot(object):
         assert len(fig.axes[0].patches) == 26
 
     def test_Lam_Hole_51_NNN(self, machine, tmp_path):
-        """Test machine plot hole 51 with no magnet"""
+        """Test machine plot hole 51 with no magnet."""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.hole[0].magnet_2 = None

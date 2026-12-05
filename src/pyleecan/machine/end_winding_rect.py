@@ -17,28 +17,28 @@ if TYPE_CHECKING:
 
 
 class EndWindingRect(EndWinding):
-    """Class of the machine's end winding assuming a rectangular shape
+    """Class of the machine's end winding assuming a rectangular shape.
 
     Attributes
     ----------
     coil_pitch : float or None, default None
-        effective coil pitch (override) for length calculation
+        Effective coil pitch (override) for length calculation
     lambda_length : float, default 0, minimum 0
-        permeance factor related to end winding length
+        Permeance factor related to end winding length
     lambda_width : float, default 0, minimum 0
-        permeance factor related to end winding width
+        Permeance factor related to end winding width
     """
 
     coil_pitch: float | None = None
-    """effective coil pitch (override) for length calculation"""
+    """Effective coil pitch (override) for length calculation"""
     lambda_length: float = Field(default=0, ge=0)
-    """permeance factor related to end winding length"""
+    """Permeance factor related to end winding length"""
     lambda_width: float = Field(default=0, ge=0)
-    """permeance factor related to end winding width"""
+    """Permeance factor related to end winding width"""
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding inductance based on permeance coefficient stored in EndWindingRect object
-        from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
+        from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition.
 
         Parameters
         ----------

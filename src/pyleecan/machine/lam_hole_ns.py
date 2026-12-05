@@ -20,20 +20,20 @@ if TYPE_CHECKING:
 
 
 class LamHoleNS(LamH):
-    """Lamination with Hole with or without magnet or winding with different hole for North/South pole
+    """Lamination with Hole with or without magnet or winding with different hole for North/South pole.
 
     Attributes
     ----------
     hole_north : [Hole], default []
-        lamination Holes for North pole
+        Lamination Holes for North pole
     hole_south : [Hole], default []
-        lamination Holes for South pole
+        Lamination Holes for South pole
     """
 
     hole_north: list[Hole] = Field(default_factory=list)
-    """lamination Holes for North pole"""
+    """Lamination Holes for North pole"""
     hole_south: list[Hole] = Field(default_factory=list)
-    """lamination Holes for South pole"""
+    """Lamination Holes for South pole"""
 
     def _plot_arrow_mag(
         self,
@@ -43,7 +43,7 @@ class LamHoleNS(LamH):
         delta: complex = 0,
     ) -> None:
         """Plot the magnetization direction as arrow on top of the lamination
-        (meant to be called by LamHole.plot)
+        (meant to be called by LamHole.plot).
 
         Parameters
         ----------
@@ -159,7 +159,7 @@ class LamHoleNS(LamH):
         is_circular_radius: bool = False,
         machine: Machine | None = None,
     ) -> list:
-        """Build the geometry of the LamHoleNS object
+        """Build the geometry of the LamHoleNS object.
 
         Parameters
         ----------
@@ -237,7 +237,7 @@ class LamHoleNS(LamH):
         return surf_list
 
     def comp_masses(self) -> dict:
-        """Compute the Lamination masses
+        """Compute the Lamination masses.
 
         Parameters
         ----------
@@ -260,7 +260,7 @@ class LamHoleNS(LamH):
         return M_dict
 
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
-        """Compute the geometric periodicity factor of the lamination
+        """Compute the geometric periodicity factor of the lamination.
 
         Parameters
         ----------
@@ -278,7 +278,7 @@ class LamHoleNS(LamH):
         return self.comp_periodicity_spatial()
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
-        """Compute the periodicity factor of the lamination
+        """Compute the periodicity factor of the lamination.
 
         Parameters
         ----------
@@ -322,7 +322,7 @@ class LamHoleNS(LamH):
         return per_a, is_antiper_a
 
     def comp_surfaces(self) -> dict:
-        """Compute the Lamination surfaces
+        """Compute the Lamination surfaces.
 
         Parameters
         ----------
@@ -347,7 +347,7 @@ class LamHoleNS(LamH):
         return S_dict
 
     def comp_volumes(self) -> dict:
-        """Compute the Lamination volumes
+        """Compute the Lamination volumes.
 
         Parameters
         ----------
@@ -370,7 +370,7 @@ class LamHoleNS(LamH):
         return V_dict
 
     def get_hole_list(self) -> list[Hole]:
-        """Return the list of all the holes (North and South)
+        """Return the list of all the holes (North and South).
 
         Parameters
         ----------
@@ -389,7 +389,7 @@ class LamHoleNS(LamH):
         return hole_list
 
     def get_magnet_number(self, sym: int = 1) -> int:
-        """Return the number of magnet on the Lamination
+        """Return the number of magnet on the Lamination.
 
         Parameters
         ----------

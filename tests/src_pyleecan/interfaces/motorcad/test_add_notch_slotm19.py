@@ -38,7 +38,7 @@ notch_l.append(
 class TestComplexRuleNotch(object):
     @pytest.mark.parametrize("test_dict", notch_l)
     def test_add_notch(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

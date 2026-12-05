@@ -8,7 +8,7 @@ from pyleecan.gui.resources import pixmap_dict
 
 
 def set_plot_gui_icon():
-    """Add the software icon on the current plot"""
+    """Add the software icon on the current plot."""
     thismanager = plt.get_current_fig_manager()
     if hasattr(thismanager, "window"):  # Not the case without GUI (Agg)
         icon = QIcon()

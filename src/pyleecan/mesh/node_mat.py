@@ -39,7 +39,7 @@ class NodeMat(PyleecanModel):
 
     def add_node(self, coordinate: np.typing.ArrayLike) -> Union[None, int]:
         """Add a new node defined by its coordinates to the NodeMat
-        (if a node of this coordinate already exist, do nothing)
+        (if a node of this coordinate already exist, do nothing).
 
         Parameters
         ----------
@@ -127,7 +127,7 @@ class NodeMat(PyleecanModel):
             )
 
     def is_exist(self, coordinate: np.ndarray) -> bool:
-        """Check the existence of a node defined by its coordinates
+        """Check the existence of a node defined by its coordinates.
 
         Parameters
         ----------

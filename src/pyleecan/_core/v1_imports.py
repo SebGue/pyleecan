@@ -30,7 +30,7 @@ MAX_NAMES = 8
 
 
 class V1ImportError(ModuleNotFoundError):
-    """A pyleecan v1 import, with the v2 import to use"""
+    """A pyleecan v1 import, with the v2 import to use."""
 
 
 @cache
@@ -83,11 +83,11 @@ class _V1Package(Loader):
     the package first, the error is raised for the module."""
 
     def create_module(self, spec):
-        """Default module"""
+        """Default module."""
         return None
 
     def exec_module(self, module):
-        """Module whose names raise the error of the v1 import"""
+        """Module whose names raise the error of the v1 import."""
 
         def missing(name):
             # Asked by the import system and by inspection tools, not by the user
@@ -101,10 +101,10 @@ class _V1Package(Loader):
 
 
 class V1Finder(MetaPathFinder):
-    """Raises the errors of the v1 imports"""
+    """Raises the errors of the v1 imports."""
 
     def find_spec(self, fullname, path=None, target=None):
-        """Package of v1 (its names raise an error), error for a module of v1"""
+        """Package of v1 (its names raise an error), error for a module of v1."""
         if not is_v1(fullname):
             return None
         if fullname in v1_packages():

@@ -24,11 +24,11 @@ class SolutionVector(Solution):
     Attributes
     ----------
     field : VectorField
-        Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example.
+        Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example
     """
 
     field: VectorField
-    """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example."""
+    """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example"""
 
     @staticmethod
     def build_solution_vector(
@@ -40,7 +40,7 @@ class SolutionVector(Solution):
         is_real: bool = True,
         type_element: str = "triangle",
     ) -> SolutionVector:
-        """Build a SolutionVector object
+        """Build a SolutionVector object.
 
         Parameters
         ----------

@@ -19,7 +19,7 @@ from pyleecan._core.io.load import load
 
 def test_VarParamSweep_fct_save_load(tmp_path):
     """Test to check keeper, setter and getter functions defined as path containing
-    global variable <PARAM_DIR>"""
+    global variable <PARAM_DIR>."""
 
     machine = load_machine("Toyota_Prius")
 

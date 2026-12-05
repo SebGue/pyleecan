@@ -125,11 +125,11 @@ DELTA = 1e-4
 
 
 class Test_HoleM60_meth(object):
-    """Test machine plot hole 60"""
+    """Test machine plot hole 60."""
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.hole[0]._comp_point_coordinate(lam=test_obj)
         # test_obj.plot()
@@ -218,7 +218,7 @@ class Test_HoleM60_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         Rmin, Rmax = test_obj.hole[0].comp_radius(lam=test_obj)
 
@@ -234,7 +234,7 @@ class Test_HoleM60_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -250,7 +250,7 @@ class Test_HoleM60_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_comp_surface_mag(self, test_dict):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface_magnets(lam=test_obj)
         a = result
@@ -263,7 +263,7 @@ class Test_HoleM60_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM60_test)
     def test_has_magnet(self, test_dict):
-        """Check that the return of has_magnet if correct"""
+        """Check that the return of has_magnet if correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].has_magnet()
         a = result

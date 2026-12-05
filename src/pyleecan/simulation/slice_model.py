@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 
 class SliceModel(PyleecanModel):
-    """Class to hande slices in magnetics model
+    """Class to hande slices in magnetics model.
 
     Attributes
     ----------
@@ -63,7 +63,7 @@ class SliceModel(PyleecanModel):
     """True if slices account for skew"""
 
     def get_data(self) -> DataPattern:
-        """Return the slice data object
+        """Return the slice data object.
 
         Parameters
         ----------
@@ -114,7 +114,7 @@ class SliceModel(PyleecanModel):
         return Slice
 
     def get_distribution(self) -> list:
-        """Returns the slice distribution
+        """Returns the slice distribution.
 
         Parameters
         ----------
@@ -191,7 +191,7 @@ class SliceModel(PyleecanModel):
         save_path: str | None = None,
         win_title: str | None = None,
     ) -> None:
-        """Plots skew angle
+        """Plots skew angle.
 
         Parameters
         ----------

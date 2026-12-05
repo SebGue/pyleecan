@@ -1,5 +1,5 @@
 """ElecLUTdq: the outputs of Electrical, the parameters of the equivalent circuit interpolated in the look-up table
-(computed apart by UseCaseLUTdq)"""
+(computed apart by UseCaseLUTdq)."""
 
 import numpy as np
 import pytest
@@ -15,7 +15,7 @@ LD, LQ, PHIM = 1e-3, 2e-3, 0.1
 
 
 def linear_grid():
-    """Grid of a linear machine"""
+    """Grid of a linear machine."""
     Id, Iq = np.array([-100.0, 0.0]), np.array([0.0, 200.0])
     return LUTdq(
         Id=Id,
@@ -31,7 +31,7 @@ def linear_grid():
 
 
 def run(elec):
-    """Output of an electrical model at Id = -50 A, Iq = 100 A"""
+    """Output of an electrical model at Id = -50 A, Iq = 100 A."""
     simu = Simu1(name="elec_lut", machine=load_machine("Toyota_Prius"))
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=-50, Iq_ref=100), Nt_tot=8, Na_tot=64
@@ -41,7 +41,7 @@ def run(elec):
 
 
 def test_same_outputs_as_electrical():
-    """The outputs of Electrical given the parameters interpolated in the table"""
+    """The outputs of Electrical given the parameters interpolated in the table."""
     out = run(ElecLUTdq(eec=EEC_PMSM(type_skin_effect=0), LUT_enforced=linear_grid()))
     eec = out.elec.eec
     assert eec.Phid == pytest.approx(PHIM - 50 * LD)
@@ -64,7 +64,7 @@ def test_same_outputs_as_electrical():
 
 
 def test_LUT_required():
-    """No table: the model says how to compute it"""
+    """No table: the model says how to compute it."""
     with pytest.raises(FieldMissingError, match="UseCaseLUTdq"):
         run(ElecLUTdq())
 

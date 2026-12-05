@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 class MagLUTdq(MagLUT):
     """Magnetic model of a PMSM from a look-up table on a grid of dq currents: the quantities of the table (air gap
     flux density, winding flux linkage, solutions of the mesh) interpolated linearly on the grid at the dq currents
-    of each time step (PWM currents included), the torque computed from the flux density (Maxwell stress tensor)
+    of each time step (PWM currents included), the torque computed from the flux density (Maxwell stress tensor).
 
     Constant currents at an operating point of the table: its outputs (``MagLUT``).
 
@@ -35,7 +35,7 @@ class MagLUTdq(MagLUT):
     def comp_weights(self, output: Output, *, Time: Data) -> dict[int, np.ndarray]:
         """Weights of the simulations of the table at the time steps of the simulation: bilinear on the grid at the
         dq currents of each time step (``LUTdq.get_interp_weights``); constant currents at an operating point of
-        the table: its simulation
+        the table: its simulation.
 
         Parameters
         ----------

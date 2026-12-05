@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 
 class Magnetics(PyleecanModel):
-    """Magnetic module abstract object
+    """Magnetic module abstract object.
 
     Attributes
     ----------
@@ -129,11 +129,11 @@ class Magnetics(PyleecanModel):
         def build_MS_sliced(self, *args: Any, **kwargs: Any) -> Any: ...
 
     def _is_mesh_needed(self) -> bool:
-        """True if the mesh solution is computed: asked (``is_get_meshsolution``) or needed by the losses"""
+        """True if the mesh solution is computed: asked (``is_get_meshsolution``) or needed by the losses."""
         return self.is_get_meshsolution or bool(self.loss_dict)
 
     def comp_axes(self, output: Output) -> dict[str, Data]:
-        """Compute the axes required in any Magnetics module
+        """Compute the axes required in any Magnetics module.
 
         Parameters
         ----------
@@ -272,7 +272,7 @@ class Magnetics(PyleecanModel):
     ) -> tuple[np.ndarray | None, np.ndarray | None]:
         """Compute the currents on both stator and rotor laminations for given Magnetics time axis
         Phase currents are divided by the number of parallel circuits per pole and per phase to account
-        for actual current in slot conductors
+        for actual current in slot conductors.
 
         Parameters
         ----------
@@ -372,7 +372,7 @@ class Magnetics(PyleecanModel):
 
     def comp_losses(self, *, output: Output) -> None:
         """Compute the losses of ``loss_dict`` on the magnetic mesh solution (``LossModel.comp_out_loss``), stored in
-        ``output.loss.loss_dict``; the mesh solution removed then unless asked (``is_get_meshsolution``)
+        ``output.loss.loss_dict``; the mesh solution removed then unless asked (``is_get_meshsolution``).
 
         The temperatures: of the magnets (``T_mag``) for the rotor, of the windings of the electrical model for the
         stator (20 degrees Celsius without electrical model).
@@ -401,7 +401,7 @@ class Magnetics(PyleecanModel):
             output.mag.meshsolution = None
 
     def get_slice_model(self, *, simu: Simulation) -> SliceModel:
-        """Compute the slice axis required in any Magnetics module
+        """Compute the slice axis required in any Magnetics module.
 
         Parameters
         ----------
@@ -493,7 +493,7 @@ class Magnetics(PyleecanModel):
         return self.Slice_enforced
 
     def run(self, *, output: Output) -> None:
-        """Run the Magnetics module
+        """Run the Magnetics module.
 
         Parameters
         ----------
@@ -658,7 +658,7 @@ class Magnetics(PyleecanModel):
         shifts: list[tuple[float, float]],
         Nt: int,
     ) -> list[dict]:
-        """Air gap flux of the slices after the first one, one after the other
+        """Air gap flux of the slices after the first one, one after the other.
 
         Parameters
         ----------

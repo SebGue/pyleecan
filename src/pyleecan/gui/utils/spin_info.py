@@ -7,7 +7,7 @@ MAX = 999999
 
 
 def set_spin_info(spin, cls, name, label=None):
-    """Set the limits and the help text of a spinbox
+    """Set the limits and the help text of a spinbox.
 
     Parameters
     ----------
@@ -31,7 +31,7 @@ def set_spin_info(spin, cls, name, label=None):
 
 
 def set_help(cls, name, *widgets):
-    """Set the help text of widgets: the description of a field, without its unit (shown apart)"""
+    """Set the help text of widgets: the description of a field, without its unit (shown apart)."""
     text = description_text(cls.model_fields[name].description)
     for widget in widgets:
         if widget is not None:

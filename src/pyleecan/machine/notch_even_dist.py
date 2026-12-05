@@ -17,18 +17,18 @@ if TYPE_CHECKING:
 
 
 class NotchEvenDist(Notch):
-    """Class for evenly distributed notches (according to Zs)
+    """Class for evenly distributed notches (according to Zs).
 
     Attributes
     ----------
     alpha : float, default 0
-        angular positon of the first notch (0 is middle of first tooth) [rad]
+        Angular positon of the first notch (0 is middle of first tooth) [rad]
     notch_shape : Slot, default Slot()
         Shape of the Notch
     """
 
     alpha: float = 0
-    """angular positon of the first notch (0 is middle of first tooth) [rad]"""
+    """Angular positon of the first notch (0 is middle of first tooth) [rad]"""
     notch_shape: Slot = Field(default_factory=lambda: Slot())
     """Shape of the Notch"""
 
@@ -42,7 +42,7 @@ class NotchEvenDist(Notch):
         *,
         lam: Lamination,
     ) -> list:
-        """Build the geometry of the keys inside the notch
+        """Build the geometry of the keys inside the notch.
 
         Parameters
         ----------
@@ -108,7 +108,7 @@ class NotchEvenDist(Notch):
         return surf_list
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the notch
+        """Compute the periodicity factor of the notch.
 
         Parameters
         ----------
@@ -126,7 +126,7 @@ class NotchEvenDist(Notch):
         return self.notch_shape.Zs, False
 
     def comp_surface(self, *, lam: Lamination) -> float:
-        """Compute the surface of ALL THE NOTCHES
+        """Compute the surface of ALL THE NOTCHES.
 
         Parameters
         ----------
@@ -147,7 +147,7 @@ class NotchEvenDist(Notch):
         return self.notch_shape.Zs * self.notch_shape.comp_surface(lam=lam)
 
     def get_key_Ox_radius(self, *, lam: Lamination) -> float | None:
-        """Return the Key max/min radius on Ox to close the sliding band in FEMM
+        """Return the Key max/min radius on Ox to close the sliding band in FEMM.
 
         Parameters
         ----------
@@ -184,7 +184,7 @@ class NotchEvenDist(Notch):
             return max(Rright)
 
     def get_notch_desc_list(self, sym: int = 1, *, lam: Lamination) -> list:
-        """Returns an ordered description of the notches
+        """Returns an ordered description of the notches.
 
         Parameters
         ----------

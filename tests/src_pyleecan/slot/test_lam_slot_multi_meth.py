@@ -11,10 +11,10 @@ import pytest
 
 
 class TestLamSlotMulti(object):
-    """Test that the methods of LamSlotMulti behave like it should"""
+    """Test that the methods of LamSlotMulti behave like it should."""
 
     def test_build_geometry(self):
-        """Check that the build_geometry works"""
+        """Check that the build_geometry works."""
 
         rotor = LamSlotMulti(Rint=0.2, Rext=0.7, is_internal=True, is_stator=False)
 

@@ -10,7 +10,7 @@ from pyleecan.interfaces.elmer.elmer_results import ElmerResults
 @pytest.mark.elmer
 class Test_ElmerResults(object):
     def test_ElmerResults(self):
-        """Test that load_data method is working"""
+        """Test that load_data method is working."""
         # TODO improve by different settings and compare values
         res = ElmerResults()
         res.file = join(TEST_DATA_DIR, "StructElmer/LineValues.dat")

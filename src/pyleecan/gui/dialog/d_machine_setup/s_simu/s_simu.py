@@ -29,7 +29,7 @@ from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 
 
 class SSimu(Ui_SSimu, QWidget):
-    """Step to define and run a simulation"""
+    """Step to define and run a simulation."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -39,7 +39,7 @@ class SSimu(Ui_SSimu, QWidget):
     """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator, test_config_dict=None):
-        """Initialize the GUI according to machine
+        """Initialize the GUI according to machine.
 
         Parameters
         ----------
@@ -193,7 +193,7 @@ class SSimu(Ui_SSimu, QWidget):
         self.b_next.clicked.connect(self.run)
 
     def add_field(self, obj, name, widget):
-        """Link a widget to a field of the simulation, which has to be set"""
+        """Link a widget to a field of the simulation, which has to be set."""
         draft = DirectDraft(obj, needed=(name,))
         draft.labels = {name: widget}
         edit = getattr(self, "lf_" + widget)
@@ -211,7 +211,7 @@ class SSimu(Ui_SSimu, QWidget):
         self.float_fields[widget] = field
 
     def problem(self):
-        """Message of what is wrong in the simulation (None if it is valid)"""
+        """Message of what is wrong in the simulation (None if it is valid)."""
         self.read_fields()
         drafts = [field.draft for field in self.float_fields.values()]
         if self.simu.loss is None:  # Fields of the losses, not used
@@ -228,12 +228,12 @@ class SSimu(Ui_SSimu, QWidget):
         return "\n".join(errors) or missing_message(missing)
 
     def read_fields(self):
-        """Put the values typed by the user in the simulation"""
+        """Put the values typed by the user in the simulation."""
         for field in self.float_fields.values():
             field.read()
 
     def run(self):
-        """Run the current simulation"""
+        """Run the current simulation."""
         problem = self.problem()
         if problem is not None:
             QMessageBox().critical(self, self.tr("Error"), problem)
@@ -542,7 +542,7 @@ class SSimu(Ui_SSimu, QWidget):
         )
 
     def set_g_losses_model(self):
-        """Update g_losses_model according to the widget"""
+        """Update g_losses_model according to the widget."""
         if self.g_losses_model.isChecked():
             self.simu.loss = LossFEA()
             self.simu.loss.is_get_meshsolution = True
@@ -559,11 +559,11 @@ class SSimu(Ui_SSimu, QWidget):
             self.is_mesh_sol.setDisabled(False)
 
     def set_I3(self):
-        """Update If according to the widget"""
+        """Update If according to the widget."""
         self.simu.input.OP.If_ref = self.lf_I3.value()
 
     def set_Id_Iq(self):
-        """Update Id/Iq according to the widget"""
+        """Update Id/Iq according to the widget."""
         if None in (self.lf_I1.value(), self.lf_I2.value()):
             return  # Refused by run
         if self.machine.is_synchronous():
@@ -575,7 +575,7 @@ class SSimu(Ui_SSimu, QWidget):
             )
 
     def set_mesh_sol(self):
-        """Update is_mesh_sol according to the widget"""
+        """Update is_mesh_sol according to the widget."""
         if self.is_mesh_sol.isChecked():
             self.simu.mag.is_get_meshsolution = True
             self.simu.mag.is_save_meshsolution_as_file = True
@@ -584,21 +584,21 @@ class SSimu(Ui_SSimu, QWidget):
             self.simu.mag.is_save_meshsolution_as_file = False
 
     def set_Na_tot(self):
-        """Update Na_tot according to the widget"""
+        """Update Na_tot according to the widget."""
         self.simu.input.Na_tot = self.si_Na_tot.value()
 
     def set_nb_worker(self):
-        """Update nb_worker according to the widget"""
+        """Update nb_worker according to the widget."""
         self.simu.mag.nb_worker = self.si_nb_worker.value()
 
     def set_Nt_tot(self):
-        """Update Nt_tot according to the widget"""
+        """Update Nt_tot according to the widget."""
         self.simu.input.Nt_tot = self.si_Nt_tot.value()
 
     def set_per_a(self):
-        """Update is_per_a according to the widget"""
+        """Update is_per_a according to the widget."""
         self.simu.mag.is_periodicity_a = self.is_per_a.isChecked()
 
     def set_per_t(self):
-        """Update is_per_t according to the widget"""
+        """Update is_per_t according to the widget."""
         self.simu.mag.is_periodicity_t = self.is_per_t.isChecked()

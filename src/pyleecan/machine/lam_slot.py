@@ -21,19 +21,19 @@ if TYPE_CHECKING:
 
 
 class LamSlot(Lamination):
-    """Lamination with empty Slot
+    """Lamination with empty Slot.
 
     Attributes
     ----------
     slot : Slot, default Slot()
-        lamination Slot
+        Lamination Slot
     """
 
     slot: Slot = Field(default_factory=lambda: Slot())
-    """lamination Slot"""
+    """Lamination Slot"""
 
     def check(self) -> None:
-        """Check that the Lamination object is correct
+        """Check that the Lamination object is correct.
 
         Parameters
         ----------
@@ -71,7 +71,7 @@ class LamSlot(Lamination):
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
-        By convention the first magnet is +
+        By convention the first magnet is +.
 
         Parameters
         ----------
@@ -89,7 +89,7 @@ class LamSlot(Lamination):
         return 0
 
     def comp_height_yoke(self) -> float:
-        """Compute the yoke height
+        """Compute the yoke height.
 
         Parameters
         ----------
@@ -108,7 +108,7 @@ class LamSlot(Lamination):
             return self.Rext - self.Rint
 
     def comp_radius_mec(self) -> float:
-        """Compute the mechanical radius of the Lamination [m]
+        """Compute the mechanical radius of the Lamination [m].
 
         Parameters
         ----------
@@ -181,7 +181,7 @@ class LamSlot(Lamination):
         return S_dict
 
     def get_pole_pair_number(self) -> int:
-        """Return the number of pair of pole of the Lamination
+        """Return the number of pair of pole of the Lamination.
 
         Parameters
         ----------
@@ -198,7 +198,7 @@ class LamSlot(Lamination):
         return self.slot.Zs // 2
 
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
-        """Returns an ordered description of the slot
+        """Returns an ordered description of the slot.
 
         Parameters
         ----------
@@ -244,7 +244,7 @@ class LamSlot(Lamination):
     def get_surfaces_closing(
         self, sym: int = 1, machine: Machine | None = None
     ) -> list:
-        """Return the surfaces needed to close the radii of the Lamination
+        """Return the surfaces needed to close the radii of the Lamination.
 
         Parameters
         ----------
@@ -286,7 +286,7 @@ class LamSlot(Lamination):
             return close_list
 
     def get_Zs(self) -> int:
-        """Return the number of Slot of the Lamination
+        """Return the number of Slot of the Lamination.
 
         Parameters
         ----------
@@ -305,7 +305,7 @@ class LamSlot(Lamination):
             return self.slot.Zs
 
     def has_magnet(self) -> bool:
-        """Return if LamSlot has magnets
+        """Return if LamSlot has magnets.
 
         Parameters
         ----------
@@ -326,7 +326,7 @@ class LamSlot(Lamination):
 
     def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
-        (notches not taken into account, cf has_notch)
+        (notches not taken into account, cf has_notch).
 
         Parameters
         ----------
@@ -363,7 +363,7 @@ class LamSlot(Lamination):
         is_winding_connection: bool = False,
         machine: Machine | None = None,
     ) -> list | tuple[Figure, Axes]:
-        """Plot the Lamination with empty Slots in a matplotlib fig
+        """Plot the Lamination with empty Slots in a matplotlib fig.
 
         Parameters
         ----------
@@ -460,7 +460,7 @@ class LamSlot(Lamination):
             return patches
 
     def set_pole_pair_number(self, p: int) -> None:
-        """Set the number of pair of pole of the Lamination
+        """Set the number of pair of pole of the Lamination.
 
         Parameters
         ----------

@@ -19,14 +19,14 @@ from pyleecan.geometry.surface import Surface
 
 
 class Circle(Surface):
-    """Circle define by  the center of circle(point_ref), the label and the radius
+    """Circle define by  the center of circle(point_ref), the label and the radius.
 
     Attributes
     ----------
     radius : float, default 1, minimum 0
         Radius of the circle
     center : complex, default 0j
-        center of the Circle
+        Center of the Circle
     prop_dict : dict, default {}
         Property dict to apply on the lines
     """
@@ -34,12 +34,12 @@ class Circle(Surface):
     radius: float = Field(default=1, ge=0)
     """Radius of the circle"""
     center: Complex = 0j
-    """center of the Circle"""
+    """Center of the Circle"""
     prop_dict: dict[str, Any] = Field(default_factory=dict)
     """Property dict to apply on the lines"""
 
     def check(self) -> None:
-        """assert the Circle is correct (the radius > 0)
+        """Assert the Circle is correct (the radius > 0).
 
         Parameters
         ----------
@@ -60,7 +60,7 @@ class Circle(Surface):
             raise RadiusCircleError("The radius of a circle must be >= 0")
 
     def comp_length(self) -> float:
-        """Compute the length of the circle
+        """Compute the length of the circle.
 
         Parameters
         ----------
@@ -81,7 +81,7 @@ class Circle(Surface):
         return length
 
     def comp_point_ref(self, is_set: bool = False) -> complex:
-        """Compute the point ref of the Surface
+        """Compute the point ref of the Surface.
 
         Parameters
         ----------
@@ -102,7 +102,7 @@ class Circle(Surface):
         return point_ref
 
     def comp_surface(self) -> float:
-        """Compute the circle surface
+        """Compute the circle surface.
 
         Parameters
         ----------
@@ -149,7 +149,7 @@ class Circle(Surface):
         return point_list
 
     def get_lines(self) -> list:
-        """Get the lines needed to draw the surface (2 Arc3)
+        """Get the lines needed to draw the surface (2 Arc3).
 
         Parameters
         ----------
@@ -183,7 +183,7 @@ class Circle(Surface):
         is_edge_only: bool = False,
         linestyle: str | None = None,
     ) -> list[mpl_patches.Circle]:
-        """Returns the Circle Patch to be display in matplotlib
+        """Returns the Circle Patch to be display in matplotlib.
 
         Parameters
         ----------
@@ -230,7 +230,7 @@ class Circle(Surface):
         ]
 
     def rotate(self, angle: float) -> None:
-        """Rotation of the Circle of angle
+        """Rotation of the Circle of angle.
 
         Parameters
         ----------
@@ -263,7 +263,7 @@ class Circle(Surface):
             self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
-        """Translate the Circle object
+        """Translate the Circle object.
 
         Parameters
         ----------

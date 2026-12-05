@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class LossModel(PyleecanModel):
-    """Abstract Loss Model Class
+    """Abstract Loss Model Class.
 
     Attributes
     ----------
@@ -26,7 +26,7 @@ class LossModel(PyleecanModel):
     group : str, default ""
         Group in which the loss will be computed
     coeff_dict : dict or None, default None
-        dict of coefficients to compute losses with respect to frequency
+        Dict of coefficients to compute losses with respect to frequency
     """
 
     name: str = ""
@@ -34,7 +34,7 @@ class LossModel(PyleecanModel):
     group: str = ""
     """Group in which the loss will be computed"""
     coeff_dict: dict[str, Any] | None = None
-    """dict of coefficients to compute losses with respect to frequency"""
+    """Dict of coefficients to compute losses with respect to frequency"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -49,7 +49,7 @@ class LossModel(PyleecanModel):
     def comp_out_loss(
         self, name: str, *, Tsta: float, Trot: float, output: Output
     ) -> OutLossModel:
-        """Losses of the model in the frequency domain (``comp_loss_freq``), stored as in ``LossFEA``
+        """Losses of the model in the frequency domain (``comp_loss_freq``), stored as in ``LossFEA``.
 
         Parameters
         ----------

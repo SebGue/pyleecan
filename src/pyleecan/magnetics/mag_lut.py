@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 
 class MagLUT(Magnetics):
     """Magnetic model reading its results in a look-up table: the outputs of the simulation of the table at the
-    same operating point, on the time and angle axes of the simulation
+    same operating point, on the time and angle axes of the simulation.
 
     The quantities of the table (air gap flux density, winding flux linkage, solutions of the mesh) are taken at the
     same electrical angles (``angle_elec`` normalization of the time axes: the speed can differ from the one of the
@@ -56,7 +56,7 @@ class MagLUT(Magnetics):
     ) -> MeshSolution:
         """Mesh solution of the table weighted on the time axes of the simulation (stator frame: "_S", rotor
         frame: "_R": their weights computed on their axes); all the solutions of the table (the ``solution_list`` of
-        the magnetic model which computed it)"""
+        the magnetic model which computed it)."""
         LUT = self.get_LUT()
         result = meshsolution.model_copy(deep=True)
         weights_frame = {"": weights}
@@ -87,7 +87,7 @@ class MagLUT(Magnetics):
 
     def _is_mesh_needed(self) -> bool:
         """True if the mesh solution is interpolated: asked (``is_get_meshsolution``) or needed by the losses
-        (``type_loss_interp="mesh"``)"""
+        (``type_loss_interp="mesh"``)."""
         return self.is_get_meshsolution or (
             bool(self.loss_dict) and self.type_loss_interp == "mesh"
         )
@@ -95,7 +95,7 @@ class MagLUT(Magnetics):
     def comp_losses(self, *, output: Output) -> None:
         """Compute the losses of ``loss_dict``, stored in ``output.loss.loss_dict``: on the mesh solution
         interpolated (``comp_losses_interp_mesh``) or from the coefficients of the table
-        (``comp_losses_interp_coeff``), by ``type_loss_interp``
+        (``comp_losses_interp_coeff``), by ``type_loss_interp``.
 
         Parameters
         ----------
@@ -112,7 +112,7 @@ class MagLUT(Magnetics):
     def comp_losses_interp_coeff(self, *, output: Output) -> None:
         """Losses of ``loss_dict`` from the ones of the simulations of the table (``OutLoss.loss_dict``): their
         coefficients (polynomial in the electrical frequency) weighted as the other quantities (``comp_weights``,
-        mean over the time steps); the losses of the table computed by the models of its simulations
+        mean over the time steps); the losses of the table computed by the models of its simulations.
 
         Parameters
         ----------
@@ -162,7 +162,7 @@ class MagLUT(Magnetics):
     def comp_losses_interp_mesh(self, *, output: Output) -> None:
         """Losses of ``loss_dict`` computed by its loss models on the mesh solution of the table interpolated
         (``Magnetics.comp_losses``; the mesh solution interpolated even without ``is_get_meshsolution``, removed
-        then)
+        then).
 
         Parameters
         ----------
@@ -175,7 +175,7 @@ class MagLUT(Magnetics):
 
     def comp_weights(self, output: Output, *, Time: Data) -> dict[int, np.ndarray]:
         """Weights of the simulations of the table at the time steps of the simulation: the simulation of the table
-        at the operating point of the output (``LUT.get_index_OP``)
+        at the operating point of the output (``LUT.get_index_OP``).
 
         Parameters
         ----------
@@ -206,7 +206,7 @@ class MagLUT(Magnetics):
         return {index: np.ones(Time.get_length(is_smallestperiod=True))}
 
     def get_LUT(self) -> LUT:
-        """Look-up table of the model, with the outputs of its simulations
+        """Look-up table of the model, with the outputs of its simulations.
 
         Parameters
         ----------
@@ -231,7 +231,7 @@ class MagLUT(Magnetics):
         return LUT
 
     def interp_outputs(self, output: Output, *, axes_dict: dict[str, Data]) -> dict:
-        """Magnetic quantities of the simulation from the ones of the table, weighted (``comp_weights``)
+        """Magnetic quantities of the simulation from the ones of the table, weighted (``comp_weights``).
 
         Parameters
         ----------
@@ -304,7 +304,7 @@ class MagLUT(Magnetics):
 
     def run(self, *, output: Output) -> None:
         """Set the magnetic output from the outputs of the look-up table (``interp_outputs``), the torque and power
-        computed from them (``OutMag.store``)
+        computed from them (``OutMag.store``).
 
         Parameters
         ----------
@@ -337,7 +337,7 @@ def _interp_periodic(
     values: np.ndarray, axis_values: np.ndarray, new_values: np.ndarray, index: int
 ) -> np.ndarray:
     """Values along an axis sampled uniformly on one period, interpolated linearly at new values of the axis (taken
-    modulo the period); no interpolation at the values of the axis"""
+    modulo the period); no interpolation at the values of the axis."""
     N = axis_values.size
     if N == 1:
         return np.take(values, np.zeros(new_values.size, dtype=int), axis=index)
@@ -367,7 +367,7 @@ def _interp_values(
     data: DataND, *, time: np.ndarray, angle: np.ndarray | None = None
 ) -> np.ndarray:
     """Values of a quantity of the table at times (and angles) of the table: its time and angle axes on one period,
-    interpolated periodically; the other axes as stored (smallest period)"""
+    interpolated periodically; the other axes as stored (smallest period)."""
     names = [axis.name for axis in data.axes]
     args = [
         f"{name}[oneperiod]" if name in ("time", "angle") else f"{name}[smallestperiod]"
@@ -385,7 +385,7 @@ def _interp_values(
 
 def _time_ratio(Time: Data, Time_LUT: Data) -> float:
     """Ratio of the times of the table to the times of the simulation at the same electrical angles (``angle_elec``
-    normalization: the inverse ratio of the electrical frequencies)"""
+    normalization: the inverse ratio of the electrical frequencies)."""
     norm = Time.normalizations.get("angle_elec")
     norm_LUT = Time_LUT.normalizations.get("angle_elec")
     if norm is None or norm_LUT is None:
@@ -414,7 +414,7 @@ def _time_ratio(Time: Data, Time_LUT: Data) -> float:
 def _weighted_field(
     fields: list, weights: list[np.ndarray], *, time: np.ndarray, Time: Data
 ):
-    """Field of a mesh solution (DataND, or VectorField of DataND) weighted, on the time axis of the simulation"""
+    """Field of a mesh solution (DataND, or VectorField of DataND) weighted, on the time axis of the simulation."""
     if isinstance(fields[0], VectorField):
         result = fields[0].model_copy(deep=True)
         result.components = {
@@ -445,7 +445,7 @@ def _weighted_sum(
     angle: np.ndarray | None = None,
 ) -> np.ndarray:
     """Sum of quantities of the simulations of the table, each at the times (and angles) of the table, multiplied by
-    their weights on the time steps (the mean weight for a quantity without time axis)"""
+    their weights on the time steps (the mean weight for a quantity without time axis)."""
     total = None
     for data, weight in zip(data_list, weights, strict=True):
         values = _interp_values(data, time=time, angle=angle)

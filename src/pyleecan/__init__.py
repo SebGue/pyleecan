@@ -19,7 +19,7 @@ def __getattr__(name):
 
 
 def main():
-    """Start the GUI (command ``pyleecan``)"""
+    """Start the GUI (command ``pyleecan``)."""
     from sys import argv
 
     from pyleecan.gui.run_gui import run_GUI

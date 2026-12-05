@@ -16,7 +16,7 @@ from pyleecan._core.errors import SlotCheckError
 
 
 class PVentUD(Ui_PVentUD, QWidget):
-    """Page to set the slot from DXF"""
+    """Page to set the slot from DXF."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -28,7 +28,7 @@ class PVentUD(Ui_PVentUD, QWidget):
     """Hole class of the page"""
 
     def __init__(self, lam=None, vent=None):
-        """Initialize the widget according the current lamination
+        """Initialize the widget according the current lamination.
 
         Parameters
         ----------
@@ -71,7 +71,7 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.si_Zh.valueChanged.connect(self.set_Zh)
 
     def check(self):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -92,11 +92,11 @@ class PVentUD(Ui_PVentUD, QWidget):
         return None
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()
 
     def load_hole(self):
-        """Load the selected json file and display the hole"""
+        """Load the selected json file and display the hole."""
         # Check that the json file is correct
         try:
             vent = load(self.w_path_json.get_path())
@@ -131,7 +131,7 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.w_out.comp_output()
 
     def open_DXF_Surf(self):
-        """Open the GUI to define the HoleUD"""
+        """Open the GUI to define the HoleUD."""
         try:
             # Init GUI with lamination parameters
             self.dxf_gui = DXF_Surf(Zh=self.vent.Zh, lam=self.lam)
@@ -145,7 +145,7 @@ class PVentUD(Ui_PVentUD, QWidget):
             )
 
     def set_dxf_path(self):
-        """Update the vent according to the file defined by DXF_Slot"""
+        """Update the vent according to the file defined by DXF_Slot."""
         # Get the saving path from DXF_Slot
         assert self.dxf_gui is not None  # called by the DXF window
         self.w_path_json.set_path_txt(self.dxf_gui.save_path)
@@ -154,7 +154,7 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.dxf_gui = None
 
     def set_Zh(self):
-        """Signal to update the value of Zh according to the line edit
+        """Signal to update the value of Zh according to the line edit.
 
         Parameters
         ----------
@@ -166,7 +166,7 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.w_out.comp_output()
 
     def update_graph(self):
-        """Plot the lamination with/without the slot"""
+        """Plot the lamination with/without the slot."""
         # Use a copy to avoid changing the main object
         lam = self.lam.model_copy(deep=True)
         try:

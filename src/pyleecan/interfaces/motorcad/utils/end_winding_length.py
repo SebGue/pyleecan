@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 def other_to_P(
     rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
 ) -> Machine:
-    """Converts the MLT motor-cad slot into pyleecan lewout
+    """Converts the MLT motor-cad slot into pyleecan lewout.
 
     Parameters
     ----------
@@ -53,7 +53,7 @@ def P_to_other(
     other_dict: dict,
     other_unit_dict: dict | None = None,
 ) -> dict:
-    """conversion obj machine in dict
+    """Conversion obj machine in dict.
 
     Parameters
     ----------

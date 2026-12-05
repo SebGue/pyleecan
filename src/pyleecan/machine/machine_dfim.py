@@ -10,7 +10,7 @@ from pyleecan.machine.machine_async import MachineAsync
 
 
 class MachineDFIM(MachineAsync):
-    """Doubly Fed Induction Machine
+    """Doubly Fed Induction Machine.
 
     Attributes
     ----------
@@ -26,7 +26,7 @@ class MachineDFIM(MachineAsync):
     """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
+        """Check that the Machine object is correct.
 
         Parameters
         ----------
@@ -59,7 +59,7 @@ class MachineDFIM(MachineAsync):
             )
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
+        """Return a string with the may information about the machine architecture.
 
         Parameters
         ----------

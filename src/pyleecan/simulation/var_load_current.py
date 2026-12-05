@@ -12,10 +12,10 @@ from pyleecan.simulation.var_load import VarLoad
 
 
 class VarLoadCurrent(VarLoad):
-    """Generate a multisimulation with InputCurrent at variable operating point"""
+    """Generate a multisimulation with InputCurrent at variable operating point."""
 
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
-        """Generate all the simulation for the multi-simulation
+        """Generate all the simulation for the multi-simulation.
 
         Parameters
         ----------
@@ -70,7 +70,8 @@ class VarLoadCurrent(VarLoad):
         self, symbol_list: list, is_multi: bool = False, *, simu: Simulation
     ) -> list:
         """
-        Generate DataKeepers to store by default results from electric module
+        Generate DataKeepers to store by default results from electric module.
+
         Parameters
         ----------
         self: VarLoadCurrent
@@ -109,7 +110,7 @@ class VarLoadCurrent(VarLoad):
         return dk_list
 
     def get_input_list(self, *, simu: Simulation):
-        """Return a list of InputCurrent to set the Operating point
+        """Return a list of InputCurrent to set the Operating point.
 
         Parameters
         ----------

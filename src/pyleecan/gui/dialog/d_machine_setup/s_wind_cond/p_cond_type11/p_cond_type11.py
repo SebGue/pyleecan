@@ -8,7 +8,7 @@ from pyleecan.machine.cond_type11 import CondType11
 
 
 class PCondType11(Ui_PCondType11, CondPage):
-    """Page to set the Conductor Type 11"""
+    """Page to set the Conductor Type 11."""
 
     # Information for SWindCond combobox
     cond_type = CondType11

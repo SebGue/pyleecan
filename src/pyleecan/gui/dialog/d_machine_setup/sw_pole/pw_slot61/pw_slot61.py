@@ -6,7 +6,7 @@ from pyleecan.slot.slot_w61 import SlotW61
 
 
 class PWSlot61(Ui_PWSlot61, PolePage):
-    """Page to set the Slot Type 61"""
+    """Page to set the Slot Type 61."""
 
     slot_type = SlotW61
     """Slot class of the page"""

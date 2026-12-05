@@ -32,11 +32,11 @@ mpl_logger.setLevel(logging.WARNING)
 
 # python -m pytest ./tests/src_pyleecan/gui/dialog/d_machine_setup/test_bore_addition.py
 class TestBoreAddition(object):
-    """Test that the widget SLamShape enables to add Bore shape"""
+    """Test that the widget SLamShape enables to add Bore shape."""
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestBoreShape")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -44,7 +44,7 @@ class TestBoreAddition(object):
             cls.app = QtWidgets.QApplication.instance()
 
     def setup_method(self):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -64,11 +64,11 @@ class TestBoreAddition(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_boreflower_addition(self):
-        """Checking that the UI allow the definition and the addition to a machine"""
+        """Checking that the UI allow the definition and the addition to a machine."""
 
         assert self.widget.machine.name == "Toyota_Prius"
 
@@ -152,7 +152,7 @@ class TestBoreAddition(object):
         assert self.widget.w_step.obj.bore is None
 
     def test_boresin_addition(self):
-        """Checking that the UI allow the definition and the addition to a machine"""
+        """Checking that the UI allow the definition and the addition to a machine."""
 
         assert self.widget.machine.name == "Toyota_Prius"
         Rbo = self.widget.machine.rotor.Rext

@@ -88,7 +88,7 @@ def gen_mesh_solution():
 
 @pytest.mark.parametrize("is_3D", [False, True])
 def test_cylindrical_components(gen_mesh_solution, is_3D):
-    """Radial and normal fields of radial and circumferential components"""
+    """Radial and normal fields of radial and circumferential components."""
     mesh, solution = gen_mesh_solution
     components = solution.field.components
     radial = components["radial"].values

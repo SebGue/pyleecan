@@ -8,7 +8,7 @@ from pyleecan.mesh.gauss_point import GaussPoint
 
 
 class FPGNSeg(GaussPoint):
-    """Compute N gauss point for segment elements
+    """Compute N gauss point for segment elements.
 
     Attributes
     ----------
@@ -20,7 +20,7 @@ class FPGNSeg(GaussPoint):
     """Nb of gauss point to be used"""
 
     def get_gauss_points(self):
-        """Return the gauss points and weights for Segments"""
+        """Return the gauss points and weights for Segments."""
 
         nb_gauss_points = self.nb_gauss_point
         gauss_pts = np.zeros([nb_gauss_points, 2], dtype=float)

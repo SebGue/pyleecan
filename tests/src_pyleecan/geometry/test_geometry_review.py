@@ -71,14 +71,14 @@ def test_discretize_npoint():
     ids=["SurfLine", "PolarArc", "Trapeze"],
 )
 def test_point_ref_required(cls, values):
-    """A surface always has a reference point: None is refused"""
+    """A surface always has a reference point: None is refused."""
     with pytest.raises(CheckTypeError):
         cls(point_ref=None, **values)
 
 
 @pytest.mark.parametrize("is_trigo", [True, False])
 def test_draw_femm_long_arc(is_trigo):
-    """Arc above 180 deg: drawn in two halves, each one selected by its middle"""
+    """Arc above 180 deg: drawn in two halves, each one selected by its middle."""
     arc = Arc1(
         begin=1,
         end=-1j if is_trigo else 1j,

@@ -13,7 +13,7 @@ from pyleecan._core.errors import (
 
 
 def set_array(obj, prop, value):
-    """Set an array that can be None or a list
+    """Set an array that can be None or a list.
 
     Parameters
     ----------
@@ -35,7 +35,7 @@ def set_array(obj, prop, value):
 
 
 def check_var(var_name, value, expect_type, Vmin=None, Vmax=None):
-    """Check if var_name can be set with value
+    """Check if var_name can be set with value.
 
     Parameters
     ----------
@@ -76,7 +76,7 @@ def check_var(var_name, value, expect_type, Vmin=None, Vmax=None):
 
 
 def check_type(var_name, value, expect_type, type_value):
-    """Check if value has the expected type for var_name
+    """Check if value has the expected type for var_name.
 
     Parameters
     ----------
@@ -251,7 +251,7 @@ def check_type(var_name, value, expect_type, type_value):
 
 
 def check_min(var_name, value, type_value, Vmin):
-    """Check if value is greater than the min of var_name
+    """Check if value is greater than the min of var_name.
 
     Parameters
     ----------
@@ -298,7 +298,7 @@ def check_min(var_name, value, type_value, Vmin):
 
 
 def check_max(var_name, value, type_value, Vmax):
-    """Check if value is less than the max of var_name
+    """Check if value is less than the max of var_name.
 
     Parameters
     ----------
@@ -344,12 +344,13 @@ def check_max(var_name, value, type_value, Vmax):
 
 
 def raise_(ex):
-    """Function to raise an exeption for the method import lambda"""
+    """Function to raise an exeption for the method import lambda."""
     raise ex
 
 
 def check_dimensions(values, axes):
-    """Check if field and axes have matching dimensions
+    """Check if field and axes have matching dimensions.
+
     Parameters
     ----------
     values : ndarray

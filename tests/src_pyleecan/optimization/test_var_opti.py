@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # coding: utf-8
 """
-Test Pyleecan optimization module using Binh and Korn Function
+Test Pyleecan optimization module using Binh and Korn Function.
 
 Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems.
 In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997
@@ -27,7 +27,7 @@ from pyleecan.definitions import DATA_DIR
 
 
 def harm1(output):
-    """Return the first torque harmonic"""
+    """Return the first torque harmonic."""
     harm_list = output.mag.Tem.get_magnitude_along("freqs")["T_{em}"]
 
     # Return the first torque harmonic
@@ -37,7 +37,7 @@ def harm1(output):
 @pytest.mark.femm
 def test_opti_varopti(tmp_path):
     """Optimization of a simulation with FEMM (2 generations of 4 individuals: the loop, not the
-    optimum), its results and plots"""
+    optimum), its results and plots."""
     Toyota_Prius = load_machine("Toyota_Prius")
     rotor_speed = 2000  # [rpm]
 

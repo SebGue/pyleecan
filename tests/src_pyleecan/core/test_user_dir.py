@@ -74,7 +74,7 @@ def test_import_writes_nothing(tmp_path):
 
 
 def test_import_without_matplotlib():
-    """The folders and the configuration do not need it"""
+    """The folders and the configuration do not need it."""
     code = "import sys, pyleecan.definitions; assert 'matplotlib' not in sys.modules"
     subprocess.run([sys.executable, "-c", code], check=True)
 
@@ -175,7 +175,7 @@ def test_config_holds_the_changed_values_only(user_dir):
 
 
 def test_css(user_dir):
-    """Style of the package, or of the user; path of a file which is not there any more"""
+    """Style of the package, or of the user; path of a file which is not there any more."""
     library = Path(definitions.RES_PATH, "pyleecan.css").as_posix()
     config = get_config_dict()
     assert config["GUI"]["CSS_PATH"] == library and Path(library).is_file()

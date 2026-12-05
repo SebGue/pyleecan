@@ -18,7 +18,8 @@ def get_common_base(
     is_extrap: bool = False,
     is_downsample: bool = False,
 ):
-    """Returns a common base for vectors values1 and values2
+    """Returns a common base for vectors values1 and values2.
+
     Parameters
     ----------
     values1: ndarray
@@ -65,7 +66,8 @@ def get_common_base(
 def get_interpolation(
     values: np.ndarray, axis_values: list, new_axis_values: list, index: int
 ):
-    """Returns the interpolated field along one axis, given the new axis
+    """Returns the interpolated field along one axis, given the new axis.
+
     Parameters
     ----------
     values: ndarray
@@ -121,7 +123,8 @@ def get_interpolation(
 def get_interpolation_step(
     values: np.ndarray, axis_values: list, new_axis_values: list, index
 ):
-    """Returns the interpolated field along one axis, given the new axis
+    """Returns the interpolated field along one axis, given the new axis.
+
     Parameters
     ----------
     values: ndarray

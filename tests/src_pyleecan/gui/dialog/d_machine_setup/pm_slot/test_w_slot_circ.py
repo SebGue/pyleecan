@@ -15,7 +15,7 @@ import pytest
 
 
 class TestSlotCirc(object):
-    """Test that the widget SlotCirc behave like it should"""
+    """Test that the widget SlotCirc behave like it should."""
 
     def setup_method(self):
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
@@ -24,7 +24,7 @@ class TestSlotCirc(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSlotCirc")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -33,11 +33,11 @@ class TestSlotCirc(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after the test"""
+        """Exit the app after the test."""
         cls.app.quit()
 
     def test_init(self):
-        """Check that the Widget spinbox initialise to the lamination value"""
+        """Check that the Widget spinbox initialise to the lamination value."""
 
         assert self.widget.lf_H0.value() == 0.01
         assert self.widget.lf_W0.value() == 0.045
@@ -45,7 +45,7 @@ class TestSlotCirc(object):
         assert self.widget.c_H0_bore.currentText() == "Opening Segment"
 
     def test_set_W0(self):
-        """Check that the Widget allow to update W0"""
+        """Check that the Widget allow to update W0."""
         # Check Unit
         assert self.widget.unit_W0.text() == "[m]"
         # Change value in GUI
@@ -58,7 +58,7 @@ class TestSlotCirc(object):
         assert self.test_obj.slot.W0 == 0.31
 
     def test_set_H0(self):
-        """Check that the Widget allow to update H0"""
+        """Check that the Widget allow to update H0."""
         # Check Unit
         assert self.widget.unit_H0.text() == "[m]"
         # Change value in GUI
@@ -71,7 +71,7 @@ class TestSlotCirc(object):
         assert self.test_obj.slot.H0 == 0.34
 
     def test_set_H0_bore(self):
-        """Check that the Widget allow to update is_H0_bore"""
+        """Check that the Widget allow to update is_H0_bore."""
         self.widget.apply_draft()
         assert not self.test_obj.slot.is_H0_bore
         self.widget.c_H0_bore.setCurrentIndex(0)
@@ -85,7 +85,7 @@ class TestSlotCirc(object):
         assert not self.test_obj.slot.is_H0_bore
 
     def test_output_txt(self):
-        """Check that the Output text is computed and correct"""
+        """Check that the Output text is computed and correct."""
         self.test_obj.slot = SlotCirc(H0=10e-3, W0=45e-3, is_H0_bore=False)
         self.widget = WSlotCirc(self.test_obj)
         assert self.widget.w_out.out_slot_height.text() == "Slot height: 0.01127 [m]"
@@ -95,7 +95,7 @@ class TestSlotCirc(object):
         assert self.widget.w_out.out_slot_height.text() == "Slot height: 0.01 [m]"
 
     def test_check(self):
-        """Check that the check is working correctly"""
+        """Check that the check is working correctly."""
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
         # H0
         self.test_obj.slot = incomplete(SlotCirc, H0=None, W0=0.10)

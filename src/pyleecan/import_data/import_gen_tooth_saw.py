@@ -9,7 +9,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenToothSaw(ImportMatrix):
-    """To generate a toothsaw vector
+    """To generate a toothsaw vector.
 
     Attributes
     ----------
@@ -41,7 +41,7 @@ class ImportGenToothSaw(ImportMatrix):
     """Time offset [s]"""
 
     def get_data(self) -> np.ndarray:
-        """Generate the toothsaw vector
+        """Generate the toothsaw vector.
 
         Parameters
         ----------

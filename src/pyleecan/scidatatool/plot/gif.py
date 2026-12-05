@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 
 def figure_to_rgb(fig: Figure) -> np.ndarray:
-    """Draw a figure and return its image
+    """Draw a figure and return its image.
 
     Parameters
     ----------
@@ -31,7 +31,7 @@ def figure_to_rgb(fig: Figure) -> np.ndarray:
 
 
 def save_gif(path: str, images: list[np.ndarray], fps: float) -> None:
-    """Save images as an animation
+    """Save images as an animation.
 
     Parameters
     ----------

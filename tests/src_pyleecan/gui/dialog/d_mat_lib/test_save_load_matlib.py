@@ -17,11 +17,11 @@ import pytest
 
 
 class Testsave_load_matlib(object):
-    """Test that the widget DMachineSetup and DMatLib can save/load the MatLib (old and new)"""
+    """Test that the widget DMachineSetup and DMatLib can save/load the MatLib (old and new)."""
 
     @pytest.fixture
     def setup(self, tmp_path):
-        """Run at the begining of every test to setup the gui"""
+        """Run at the begining of every test to setup the gui."""
 
         if not QtWidgets.QApplication.instance():
             self.app = QtWidgets.QApplication(sys.argv)
@@ -36,7 +36,7 @@ class Testsave_load_matlib(object):
         self.app.quit()
 
     def test_load_save_several_file(self, setup):
-        """Check that you can load/save several machine files"""
+        """Check that you can load/save several machine files."""
         # Copy the matlib
         mkdir(join(setup["work_path"], "Lamination"))
         mkdir(join(setup["work_path"], "Magnet"))

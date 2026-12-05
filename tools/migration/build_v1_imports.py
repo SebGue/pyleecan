@@ -32,7 +32,7 @@ def replacement(spec):
 
 
 def build():
-    """{v1 module: {name: replacement}}"""
+    """{v1 module: {name: replacement}}."""
     data = json.loads(MAP.read_text(encoding="utf-8"))
     table = {}
     for module, names in data["imports"].items():

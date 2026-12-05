@@ -29,7 +29,7 @@ if TYPE_CHECKING:
 
 
 class Winding(PyleecanModel):
-    """Winding class generating connection matrix using Star of slots method (coupling with SWAT-EM)
+    """Winding class generating connection matrix using Star of slots method (coupling with SWAT-EM).
 
     Attributes
     ----------
@@ -38,17 +38,17 @@ class Winding(PyleecanModel):
     Nslot_shift_wind : int, default 0
         Number of slots to shift the coils obtained with pyleecan winding algorithm (a, b, c becomes b, c, a with Nslot_shift_wind=1)
     qs : int, default 3, minimum 0
-        number of phases
+        Number of phases
     Ntcoil : int, default 7, minimum 1
-        number of turns per coil
+        Number of turns per coil
     Npcp : int, default 2, minimum 1
-        number of parallel circuits per phase
+        Number of parallel circuits per phase
     type_connection : int, default 0, minimum -1, maximum 1
         Winding connection : 0 star (Y), 1 triangle (delta), -1 no connection
     p : int, default 3, minimum 1
-        pole pairs number
+        Pole pairs number
     Lewout : float, default 0.015, minimum 0
-        straight length of the conductors outside the lamination before the curved part of winding overhang - can be negative to tune the average turn length (only used in voltage driven simulations) [m]
+        Straight length of the conductors outside the lamination before the curved part of winding overhang - can be negative to tune the average turn length (only used in voltage driven simulations) [m]
     conductor : Conductor, default Conductor()
         Winding's conductor
     coil_pitch : int or None, default 1
@@ -87,17 +87,17 @@ class Winding(PyleecanModel):
     Nslot_shift_wind: int = 0
     """Number of slots to shift the coils obtained with pyleecan winding algorithm (a, b, c becomes b, c, a with Nslot_shift_wind=1)"""
     qs: int = Field(default=3, ge=0)
-    """number of phases"""
+    """Number of phases"""
     Ntcoil: int = Field(default=7, ge=1)
-    """number of turns per coil"""
+    """Number of turns per coil"""
     Npcp: int = Field(default=2, ge=1)
-    """number of parallel circuits per phase"""
+    """Number of parallel circuits per phase"""
     type_connection: int = Field(default=0, ge=-1, le=1)
     """Winding connection : 0 star (Y), 1 triangle (delta), -1 no connection"""
     p: int = Field(default=3, ge=1)
-    """pole pairs number"""
+    """Pole pairs number"""
     Lewout: float = Field(default=0.015, ge=0)
-    """straight length of the conductors outside the lamination before the curved part of winding overhang - can be negative to tune the average turn length (only used in voltage driven simulations) [m]"""
+    """Straight length of the conductors outside the lamination before the curved part of winding overhang - can be negative to tune the average turn length (only used in voltage driven simulations) [m]"""
     conductor: Conductor = Field(default_factory=lambda: Conductor())
     """Winding's conductor"""
     coil_pitch: int | None = 1
@@ -128,7 +128,7 @@ class Winding(PyleecanModel):
         label: str, wind_mat: np.ndarray | None
     ) -> tuple[str | list, str | None]:
         """Returns Color phase of the Winding surface (first phase color without
-        winding matrix: no winding, WindingSC)
+        winding matrix: no winding, WindingSC).
 
         Parameters
         ----------
@@ -173,7 +173,7 @@ class Winding(PyleecanModel):
     def _get_phase_id(
         wind_mat: np.ndarray, Nrad: int, Ntan: int, Zs: int
     ) -> int | None:
-        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
+        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs).
 
         Parameters
         ----------
@@ -200,7 +200,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def change_layer(wind_mat: np.ndarray) -> np.ndarray:
-        """Change the Winding Matrix along the layer
+        """Change the Winding Matrix along the layer.
 
         Parameters
         ----------
@@ -233,7 +233,7 @@ class Winding(PyleecanModel):
             return wind_mat
 
     def clean(self) -> None:
-        """Clean the internal properties (wind_mat and periodicity)
+        """Clean the internal properties (wind_mat and periodicity).
 
         Parameters
         ----------
@@ -247,7 +247,7 @@ class Winding(PyleecanModel):
     def comp_connection_mat(
         self, Zs: int | None = None, p: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
-        """Compute the Winding Matrix for
+        """Compute the Winding Matrix for.
 
         Parameters
         ----------
@@ -401,7 +401,7 @@ class Winding(PyleecanModel):
         return wind_mat
 
     def comp_length_endwinding(self, *, lam: Lamination) -> float:
-        """Compute the Winding overhang length on one side for a half-turn[m]
+        """Compute the Winding overhang length on one side for a half-turn[m].
 
         Parameters
         ----------
@@ -422,7 +422,7 @@ class Winding(PyleecanModel):
             return self.Lewout + self.end_winding.comp_length(winding=self, lam=lam)
 
     def comp_Ncps(self, lam: Lamination | None = None) -> float:
-        """Compute the number of conductors per slot
+        """Compute the number of conductors per slot.
 
         Parameters
         ----------
@@ -451,7 +451,7 @@ class Winding(PyleecanModel):
         return Ncps
 
     def comp_Ncspc(self, Zs: int | None = None, lam: Lamination | None = None) -> float:
-        """Compute the number of coils in series per parallel circuit
+        """Compute the number of coils in series per parallel circuit.
 
         Parameters
         ----------
@@ -487,7 +487,7 @@ class Winding(PyleecanModel):
         return Ncspc
 
     def comp_Ntsp(self, Zs: int | None = None, lam: Lamination | None = None) -> float:
-        """Compute the number of turns in series per phase
+        """Compute the number of turns in series per phase.
 
         Parameters
         ----------
@@ -537,7 +537,7 @@ class Winding(PyleecanModel):
     def comp_periodicity(
         self, wind_mat: np.ndarray | None = None, lam: Lamination | None = None
     ) -> tuple[int, bool]:
-        """Computes the winding matrix (anti-)periodicity
+        """Computes the winding matrix (anti-)periodicity.
 
         Parameters
         ----------
@@ -618,7 +618,7 @@ class Winding(PyleecanModel):
     def comp_phasor_angle(
         self, Zs: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
-        """Compute the phasor angle of the winding phases related to the first slot
+        """Compute the phasor angle of the winding phases related to the first slot.
 
         Parameters
         ----------
@@ -675,7 +675,7 @@ class Winding(PyleecanModel):
     def comp_winding_factor(
         self, Harmonics: list[float] = [1], *, lam: Lamination
     ) -> np.ndarray:
-        """Compute the winding factor of phase 1 (asuming symmetry)
+        """Compute the winding factor of phase 1 (asuming symmetry).
 
         Parameters
         ----------
@@ -741,7 +741,7 @@ class Winding(PyleecanModel):
         SEP=",",
     ) -> None:
         """Export the winding matrix to a csv file. One matrix for each phase
-        Column Slot id, Ntcoil, Rad id, Tan id
+        Column Slot id, Ntcoil, Rad id, Tan id.
 
         Parameters
         ----------
@@ -826,7 +826,7 @@ class Winding(PyleecanModel):
         wind_mat: np.ndarray | None = None,
         lam: Lamination | None = None,
     ) -> tuple[str | list, str | None]:
-        """Returns Color phase of the Winding surface
+        """Returns Color phase of the Winding surface.
 
         Parameters
         ----------
@@ -854,7 +854,7 @@ class Winding(PyleecanModel):
     def get_connection_mat(
         self, Zs: int | None = None, p: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
-        """Get the Winding Matrix
+        """Get the Winding Matrix.
 
         Parameters
         ----------
@@ -897,7 +897,7 @@ class Winding(PyleecanModel):
         return wind_mat
 
     def get_dim_wind(self, lam: Lamination | None = None):
-        """Get the two first dimension of the winding matrix
+        """Get the two first dimension of the winding matrix.
 
         Parameters
         ----------
@@ -918,7 +918,7 @@ class Winding(PyleecanModel):
         return wind_mat.shape[0:2]
 
     def get_periodicity(self, lam: Lamination | None = None) -> tuple[int, bool]:
-        """Computes the winding matrix (anti-)periodicity
+        """Computes the winding matrix (anti-)periodicity.
 
         Parameters
         ----------
@@ -949,7 +949,7 @@ class Winding(PyleecanModel):
         wind_mat: np.ndarray | None = None,
         lam: Lamination | None = None,
     ) -> int | None:
-        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
+        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs).
 
         Parameters
         ----------
@@ -978,7 +978,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def permute_B_C(wind_mat: np.ndarray) -> np.ndarray:
-        """Permute B & C phases
+        """Permute B & C phases.
 
         Parameters
         ----------
@@ -1014,7 +1014,7 @@ class Winding(PyleecanModel):
         *,
         lam: Lamination,
     ):
-        """Plots the winding linear pattern. Method based on plot_overhang method of swat-em module
+        """Plots the winding linear pattern. Method based on plot_overhang method of swat-em module.
 
         Parameters
         ----------
@@ -1412,7 +1412,7 @@ class Winding(PyleecanModel):
         return fig, ax
 
     def plot_radial(self, is_show_fig: bool = True, *, lam: Lamination) -> None:
-        """Plots the winding radial pattern
+        """Plots the winding radial pattern.
 
         Parameters
         ----------
@@ -1469,7 +1469,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def reverse_layer(wind_mat: np.ndarray) -> np.ndarray:
-        """reverse the Winding Matrix along the layer
+        """Reverse the Winding Matrix along the layer.
 
         Parameters
         ----------
@@ -1492,7 +1492,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def reverse_wind_mat(wind_mat: np.ndarray) -> np.ndarray:
-        """reverse a Winding Matrix along the slot
+        """Reverse a Winding Matrix along the slot.
 
         Parameters
         ----------
@@ -1516,7 +1516,7 @@ class Winding(PyleecanModel):
 
     @staticmethod
     def shift_wind_mat(wind_mat: np.ndarray, Nshift: int) -> np.ndarray:
-        """Shift the Winding Matrix of Nshift number of Slot
+        """Shift the Winding Matrix of Nshift number of Slot.
 
         Parameters
         ----------

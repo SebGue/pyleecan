@@ -50,11 +50,11 @@ HoleM51_test.append(
 
 
 class Test_HoleM51_meth(object):
-    """pytest for holeB51 methods"""
+    """Pytest for holeB51 methods."""
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
@@ -65,7 +65,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_surface_mag(self, test_dict):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface_magnets(lam=test_obj)
 
@@ -76,7 +76,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_alpha(self, test_dict):
-        """Check that the computation of the alpha is correct"""
+        """Check that the computation of the alpha is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_alpha(lam=test_obj)
 
@@ -87,7 +87,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_width(self, test_dict):
-        """Check that the computation of width is correct"""
+        """Check that the computation of width is correct."""
         test_obj = test_dict["test_obj"]
 
         a = test_obj.hole[0].comp_width(lam=test_obj)
@@ -97,7 +97,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_comp_radius(self, test_dict):
-        """Check that the computation of the radius is correct"""
+        """Check that the computation of the radius is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_radius(lam=test_obj)
 
@@ -113,7 +113,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_build_geometry_with_magnet(self, test_dict):
-        """Check that the surf list is correct with magnet"""
+        """Check that the surf list is correct with magnet."""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].build_geometry(lam=test_obj)
 
@@ -144,7 +144,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_build_geometry_no_magnet(self, test_dict):
-        """Check that the surf list is correct without magnet"""
+        """Check that the surf list is correct without magnet."""
         test_obj = LamHole.from_object(test_dict["test_obj"])
         test_obj.hole[0].magnet_0 = None
         test_obj.hole[0].magnet_1 = None
@@ -160,7 +160,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_build_geometry_simplified_parallel(self, test_dict):
-        """Check that the build geometry method works"""
+        """Check that the build geometry method works."""
 
         # is_simplified to True and magnetization Parallel
 
@@ -190,7 +190,7 @@ class Test_HoleM51_meth(object):
 
     @pytest.mark.parametrize("test_dict", HoleM51_test)
     def test_build_geometry_Z6(self, test_dict):
-        """Check if Z6 is different between Zint[0].real > 0 or Zint[1].real > 0"""
+        """Check if Z6 is different between Zint[0].real > 0 or Zint[1].real > 0."""
 
         test_obj = test_dict["test_obj"]
 
@@ -232,7 +232,7 @@ class Test_HoleM51_meth(object):
         assert lst[0].line_list[1].begin != lst2[0].line_list[1].begin
 
     def test_comp_surface_magnet_id(self):
-        """Check that the computation of the magnet surface is correct"""
+        """Check that the computation of the magnet surface is correct."""
         test_obj = LamHole(
             Rint=45e-3 / 2, Rext=81.5e-3, is_stator=False, is_internal=True, L1=0.9
         )

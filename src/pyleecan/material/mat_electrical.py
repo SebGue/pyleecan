@@ -9,7 +9,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class MatElectrical(PyleecanModel):
-    """material electrical properties
+    """Material electrical properties.
 
     Attributes
     ----------
@@ -29,7 +29,7 @@ class MatElectrical(PyleecanModel):
     """Thermal resistivity coefficient [1/K]"""
 
     def get_conductivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
-        """Get conductivity for given temperature T_op
+        """Get conductivity for given temperature T_op.
 
         Parameters
         ----------
@@ -62,7 +62,7 @@ class MatElectrical(PyleecanModel):
         return sigma
 
     def get_resistivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
-        """Get resistivity for given temperature T_op
+        """Get resistivity for given temperature T_op.
 
         Parameters
         ----------

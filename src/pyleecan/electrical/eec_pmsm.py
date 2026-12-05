@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 
 class EEC_PMSM(EEC):
-    """Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines
+    """Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines.
 
     Attributes
     ----------
@@ -65,7 +65,7 @@ class EEC_PMSM(EEC):
     """Stator winding incremental inductance along q-axis [H]"""
 
     def clear_parameters(self) -> None:
-        """Clear all the parameters of an EEC_PMSM
+        """Clear all the parameters of an EEC_PMSM.
 
         Parameters
         ----------
@@ -88,7 +88,7 @@ class EEC_PMSM(EEC):
     @staticmethod
     def comp_BEMF_harmonics(Phi_A, Phi_B, Phi_C, delta, time, is_test=False):
         """
-        Compute the back electromotive force harmonics from magnet fluxes (PMSM)
+        Compute the back electromotive force harmonics from magnet fluxes (PMSM).
 
         Parameters
         ----------
@@ -255,7 +255,7 @@ class EEC_PMSM(EEC):
         return E_d, E_q, E_h, freqs_d, freqs_q, freqs_h
 
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
-        """Compute the electrical Joule losses
+        """Compute the electrical Joule losses.
 
         Parameters
         ----------
@@ -284,7 +284,7 @@ class EEC_PMSM(EEC):
         return out_dict
 
     def comp_Ld(self, *, machine: Machine) -> None:
-        """Compute and set the stator winding inductance along d-axis for the EEC
+        """Compute and set the stator winding inductance along d-axis for the EEC.
 
         Parameters
         ----------
@@ -316,7 +316,7 @@ class EEC_PMSM(EEC):
             self.Ld = None
 
     def comp_Lq(self, *, machine: Machine) -> None:
-        """Compute and set the stator winding inductance along q-axis for the EEC
+        """Compute and set the stator winding inductance along q-axis for the EEC.
 
         Parameters
         ----------
@@ -349,7 +349,7 @@ class EEC_PMSM(EEC):
 
     def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the EEC that are not set:
-        resistance, skin effect factors, inductance, fluxlinkage and back emf
+        resistance, skin effect factors, inductance, fluxlinkage and back emf.
 
         Parameters
         ----------
@@ -389,7 +389,7 @@ class EEC_PMSM(EEC):
             self.comp_Lq(machine=machine)
 
     def comp_Phidq(self, *, machine: Machine) -> None:
-        """Compute and set the stator winding flux for the equivalent electrical circuit
+        """Compute and set the stator winding flux for the equivalent electrical circuit.
 
         Parameters
         ----------
@@ -430,7 +430,7 @@ class EEC_PMSM(EEC):
         self.Phiq = Phiq
 
     def comp_Phidq_mag(self, *, machine: Machine) -> None:
-        """Compute and set the stator winding flux in open-circuit for the EEC
+        """Compute and set the stator winding flux in open-circuit for the EEC.
 
         Parameters
         ----------
@@ -457,7 +457,7 @@ class EEC_PMSM(EEC):
     def comp_torque_sync_rel(
         self, *, machine: Machine
     ) -> tuple[float | np.ndarray, float | np.ndarray]:
-        """Calculate synchronous and reluctant torque
+        """Calculate synchronous and reluctant torque.
 
         Parameters
         ----------
@@ -505,7 +505,8 @@ class EEC_PMSM(EEC):
         return Tem_sync, Tem_rel
 
     def solve(self) -> dict:
-        """Compute the parameters dict for the equivalent electrical circuit
+        """Compute the parameters dict for the equivalent electrical circuit.
+
         cf "Advanced Electrical Drives, analysis, modeling, control"
         Rik de doncker, Duco W.J. Pulle, Andre Veltman, Springer edition::
 
@@ -604,7 +605,7 @@ class EEC_PMSM(EEC):
         rtol: float = 1e-6,
     ) -> dict:
         """Stator currents of the PWM voltage: the circuit solved in the dqh frame for each voltage harmonic, the
-        fundamental included (0 Hz in the dqh frame, with the voltage of the magnets)
+        fundamental included (0 Hz in the dqh frame, with the voltage of the magnets).
 
         The harmonics use the incremental inductances (``Ld_inc``, ``Lq_inc``, given by a look-up table on a grid;
         the secant ones without), the coupling terms the secant inductances.
@@ -793,7 +794,7 @@ class EEC_PMSM(EEC):
     def update_from_ref(self, LUT_ref: LUTdq, *, machine: Machine) -> None:
         """Set the parameters of the EEC at its operating point from a look-up table, interpolated on its grid:
         flux linkages, secant and incremental inductances; the skin effect factors and the resistance (the one
-        given, else computed) do not come from the table
+        given, else computed) do not come from the table.
 
         Parameters
         ----------

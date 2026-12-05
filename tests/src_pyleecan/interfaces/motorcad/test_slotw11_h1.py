@@ -10,7 +10,7 @@ from pyleecan.slot.slot_w11 import SlotW11
 
 class TestComplexRuleSlotW11(object):
     def test_slotW11_H1(self):
-        """test rule complex"""
+        """Test rule complex."""
 
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()

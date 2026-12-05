@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class LossModelProximity(LossModel):
-    """Proximity Loss Model Class
+    """Proximity Loss Model Class.
 
     Attributes
     ----------
@@ -30,7 +30,7 @@ class LossModelProximity(LossModel):
     """Proximity loss coefficient [W/kg]"""
 
     def comp_coeff(self, *, Tsta: float, simu: Simulation) -> float:
-        """Compute the Proximity loss coefficient [W/kg]
+        """Compute the Proximity loss coefficient [W/kg].
 
         Parameters
         ----------
@@ -64,7 +64,9 @@ class LossModelProximity(LossModel):
         Trot: float,
         output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Calculate proximity loss density assuming it is given by:
+        """Calculate proximity loss density.
+
+        The loss density is given by:
 
             P = k_p * f^2 * B^2
 
@@ -189,7 +191,9 @@ class LossModelProximity(LossModel):
     def comp_loss_freq(
         self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
-        """Calculate proximity loss density assuming it is given by an eddy-current loss model depending on frequency:
+        """Calculate proximity loss density, depending on frequency.
+
+        The loss density is given by an eddy-current loss model:
 
             P = k_p * f^2 * B^2
 
@@ -290,7 +294,7 @@ class LossModelProximity(LossModel):
         Trot: float,
         output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-        """Calculate proximity loss density over time
+        """Calculate proximity loss density over time.
 
             Pprox_density = k_p * (dB/dt)^2
 

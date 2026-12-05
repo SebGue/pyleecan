@@ -56,7 +56,7 @@ class ElementMat(PyleecanModel):
     def add_element(
         self, node_indices: Union[np.typing.ArrayLike, int], new_index: int
     ) -> bool:
-        """Add a new element defined by node indices
+        """Add a new element defined by node indices.
 
         Parameters
         ----------
@@ -99,7 +99,7 @@ class ElementMat(PyleecanModel):
         return True
 
     def get_connectivity(self, element_index: Optional[int] = None) -> np.ndarray:
-        """Connectivity of the elements, or of one element
+        """Connectivity of the elements, or of one element.
 
         Parameters
         ----------
@@ -166,7 +166,7 @@ class ElementMat(PyleecanModel):
     def interpolate(
         self, point: np.ndarray, node_coord: np.ndarray, field: np.ndarray
     ) -> np.ndarray:
-        """Return interpolated value of the field in a element
+        """Return interpolated value of the field in a element.
 
         Parameters
         ----------

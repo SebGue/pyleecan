@@ -31,18 +31,18 @@ if TYPE_CHECKING:
 
 
 class BoreSinePole(Bore):
-    """Class for Sine Field Pole Bore shape adapted from 'Muller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008.'
+    """Class for Sine Field Pole Bore shape adapted from 'Muller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008.'.
 
     Attributes
     ----------
     N : int, default 8, minimum 0
         Number of Poles
     k : float, default 1, minimum 0
-        pole width modifier
+        Pole width modifier
     delta_d : float, default 0.001, minimum 0
-        d-axis air gap width [m]
+        D-axis air gap width [m]
     delta_q : float, minimum 0
-        q-axis air gap width [m]
+        Q-axis air gap width [m]
     W0 : float or None, default None, minimum 0
         Width of the pole [m]
     """
@@ -53,17 +53,17 @@ class BoreSinePole(Bore):
     N: int = Field(default=8, ge=0)
     """Number of Poles"""
     k: float = Field(default=1, ge=0)
-    """pole width modifier"""
+    """Pole width modifier"""
     delta_d: float = Field(default=0.001, ge=0)
-    """d-axis air gap width [m]"""
+    """D-axis air gap width [m]"""
     delta_q: float = Field(ge=0)
-    """q-axis air gap width [m]"""
+    """Q-axis air gap width [m]"""
     W0: float | None = Field(default=None, ge=0)
     """Width of the pole [m]"""
 
     @staticmethod
     def _get_phi(obj: BoreSinePole, w, *, lam: Lamination) -> float:
-        """Return the angle of the pole width
+        """Return the angle of the pole width.
 
         Parameters
         ----------
@@ -95,7 +95,7 @@ class BoreSinePole(Bore):
 
     @staticmethod
     def _get_pole_width_max(obj: BoreSinePole, *, lam: Lamination) -> float:
-        """Return the max. pole width and the angle of the max. pole width
+        """Return the max. pole width and the angle of the max. pole width.
 
         Parameters
         ----------
@@ -113,7 +113,7 @@ class BoreSinePole(Bore):
         return w_max
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the Bore
+        """Compute the periodicity factor of the Bore.
 
         Parameters
         ----------
@@ -136,7 +136,7 @@ class BoreSinePole(Bore):
         """Return the bore line description
         adapted sine field pole geometry from the text book:
         "Müller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008."
-        ("Calculation of electric machines")
+        ("Calculation of electric machines").
 
         Parameters
         ----------
@@ -229,7 +229,7 @@ class BoreSinePole(Bore):
         return bore_list
 
     def get_pole_shape(self, phi: float, *, lam: Lamination) -> complex:
-        """Return the complex coordinates of the point at phi
+        """Return the complex coordinates of the point at phi.
 
         Parameters
         ----------
@@ -272,7 +272,7 @@ class BoreSinePole(Bore):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes]:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

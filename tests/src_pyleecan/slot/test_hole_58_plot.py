@@ -11,7 +11,7 @@ from pyleecan.slot.hole_m58 import HoleM58
 
 class Test_Hole_58_plot(object):
     def test_Lam_Hole_58_plot(self, tmp_path):
-        """Test machine plot hole 58"""
+        """Test machine plot hole 58."""
 
         plt.close("all")
         test_obj = LamHole(

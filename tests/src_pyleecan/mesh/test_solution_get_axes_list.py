@@ -13,7 +13,7 @@ from pyleecan.scidatatool.vector_field import VectorField
 
 
 class Test_get_axes_list(TestCase):
-    """Tests for get_axis_list method from Solution classes"""
+    """Tests for get_axis_list method from Solution classes."""
 
     def test_SolutionMat(self):
         DELTA = 1e-10

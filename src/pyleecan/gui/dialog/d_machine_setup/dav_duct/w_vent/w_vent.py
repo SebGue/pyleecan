@@ -29,7 +29,7 @@ HOLE_NAME = [wid.hole_name for wid in PAGE_INDEX]
 
 
 class WVent(Ui_WVent, QWidget):
-    """Widget to setup a Ventilation in the list"""
+    """Widget to setup a Ventilation in the list."""
 
     if TYPE_CHECKING:
         # Page of the ventilation (of PAGE_INDEX), for the type checkers
@@ -41,7 +41,7 @@ class WVent(Ui_WVent, QWidget):
     """Signal: the machine changed (to save)"""
 
     def __init__(self, lam, index):
-        """Initialize the widget according the current lamination
+        """Initialize the widget according the current lamination.
 
         Parameters
         ----------
@@ -93,12 +93,12 @@ class WVent(Ui_WVent, QWidget):
         self.c_Alpha0_unit.currentIndexChanged.connect(self.set_Alpha0_unit)
 
     def apply_draft(self):
-        """Put the ventilation being edited in the lamination, even if it is not finished"""
+        """Put the ventilation being edited in the lamination, even if it is not finished."""
         if isinstance(self.w_vent, VentPage):
             self.w_vent.apply_draft()
 
     def check(self):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -114,14 +114,14 @@ class WVent(Ui_WVent, QWidget):
         return self.w_vent.check()
 
     def get_index(self):
-        """Index of the ventilation being edited (the ones before it can be removed)"""
+        """Index of the ventilation being edited (the ones before it can be removed)."""
         vent = self.w_vent.vent
         if isinstance(self.w_vent, VentPage):
             vent = self.w_vent.edited_vent
         return next(ii for ii, item in enumerate(self.obj.axial_vent) if item is vent)
 
     def set_Alpha0(self):
-        """Signal to update the value of Alpha0 according to the line edit
+        """Signal to update the value of Alpha0 according to the line edit.
 
         Parameters
         ----------
@@ -135,7 +135,7 @@ class WVent(Ui_WVent, QWidget):
             self.w_vent.update_graph()
 
     def set_Alpha0_unit(self):
-        """Change current unit of Alpha0"""
+        """Change current unit of Alpha0."""
         if self.c_Alpha0_unit.currentText() == "[rad]":
             self.lf_Alpha0.validator().setTop(6.29)
         else:
@@ -143,7 +143,7 @@ class WVent(Ui_WVent, QWidget):
         self.set_Alpha0()
 
     def set_vent_Alpha0(self, vent):
-        """Angle of the widget, in its unit, for a ventilation"""
+        """Angle of the widget, in its unit, for a ventilation."""
         if self.lf_Alpha0.value() is None:
             vent.Alpha0 = 0
         elif self.c_Alpha0_unit.currentText() == "[rad]":
@@ -152,7 +152,7 @@ class WVent(Ui_WVent, QWidget):
             vent.Alpha0 = self.lf_Alpha0.value() * pi / 180
 
     def set_vent_type(self, c_index):
-        """Initialize self.obj with the vent corresponding to index
+        """Initialize self.obj with the vent corresponding to index.
 
         Parameters
         ----------

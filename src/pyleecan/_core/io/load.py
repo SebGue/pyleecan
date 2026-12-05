@@ -23,7 +23,7 @@ PATH_KEY = "MATLIB_PATH"
 
 
 def load(source: str | dict):
-    """Load a pyleecan object
+    """Load a pyleecan object.
 
     Parameters
     ----------
@@ -40,7 +40,7 @@ def load(source: str | dict):
 
 
 def library_files(folder: str) -> dict[str, str]:
-    """Files of the library of pyleecan, in all the subfolders
+    """Files of the library of pyleecan, in all the subfolders.
 
     Parameters
     ----------
@@ -66,7 +66,7 @@ def library_files(folder: str) -> dict[str, str]:
 
 
 def library_path(folder: str, name: str) -> str:
-    """Path of a file of the library of pyleecan, whatever its subfolder
+    """Path of a file of the library of pyleecan, whatever its subfolder.
 
     Parameters
     ----------
@@ -90,12 +90,12 @@ def library_path(folder: str, name: str) -> str:
 
 
 def _load_from_library(folder: str, name: str):
-    """Load an object of the library of pyleecan"""
+    """Load an object of the library of pyleecan."""
     return load(library_path(folder, name))
 
 
 def load_machine(name: str) -> Machine:
-    """Load a machine of the library of pyleecan
+    """Load a machine of the library of pyleecan.
 
     Parameters
     ----------
@@ -111,7 +111,7 @@ def load_machine(name: str) -> Machine:
 
 
 def load_material(name: str) -> Material:
-    """Load a material of the library of pyleecan
+    """Load a material of the library of pyleecan.
 
     Parameters
     ----------
@@ -127,17 +127,17 @@ def load_material(name: str) -> Material:
 
 
 def load_list(file_path: str) -> list:
-    """Load a list of pyleecan objects"""
+    """Load a list of pyleecan objects."""
     return Loader.load_collection(file_path, list)
 
 
 def load_dict(file_path: str) -> dict:
-    """Load a dict of pyleecan objects"""
+    """Load a dict of pyleecan objects."""
     return Loader.load_collection(file_path, dict)
 
 
 def load_matlib_folder(matlib_path: str) -> list:
-    """Load all the Material json file from a folder and subfolder
+    """Load all the Material json file from a folder and subfolder.
 
     Parameters
     ----------
@@ -182,7 +182,7 @@ def load_matlib_folder(matlib_path: str) -> list:
 
 
 def load_machine_materials(material_dict: dict, machine: Machine) -> None:
-    """Add the material from a machine that are different from the library one
+    """Add the material from a machine that are different from the library one.
 
     Parameters
     ----------
@@ -220,7 +220,7 @@ def load_matlib(
     machine: Machine | None = None,
     is_library: bool = False,
 ) -> dict:
-    """Load the Material library and the machine materials
+    """Load the Material library and the machine materials.
 
     Parameters
     ----------

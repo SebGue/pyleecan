@@ -6,10 +6,10 @@ from PySide6.QtWidgets import QLabel
 
 
 class HelpButton(QLabel):
-    """A Qlabel with a ? icon, and a click event that open a link"""
+    """A Qlabel with a ? icon, and a click event that open a link."""
 
     def __init__(self, *args, **kwargs):
-        """Same constructor as QLineEdit + config validator"""
+        """Same constructor as QLineEdit + config validator."""
         self.url = "https://eomys.com/"
 
         # Call the QLabel constructor
@@ -19,7 +19,7 @@ class HelpButton(QLabel):
         self.setPixmap(QPixmap(":/images/images/icon/help_16.png"))
 
     def mousePressEvent(self, event=None):
-        """Open the help link in the default browser
+        """Open the help link in the default browser.
 
         Parameters
         ----------

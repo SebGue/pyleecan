@@ -21,7 +21,7 @@ cond_test.append(
 class Test_cond_schematics(object):
     @pytest.mark.parametrize("test_dict", cond_test)
     def test_cond(self, test_dict, tmp_path):
-        """Conductor Schematics"""
+        """Conductor Schematics."""
         file_name = type(test_dict["test_obj"]).__name__ + ".png"
         file_path = join(tmp_path, file_name)
         # Plot / Save schematics

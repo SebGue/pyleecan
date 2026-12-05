@@ -21,7 +21,7 @@ class TestRuleSimple(object):
         }
 
     def test_identity(self):
-        """test rule simple"""
+        """Test rule simple."""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
         machine.stator.slot = incomplete_object(SlotW11)
@@ -41,7 +41,7 @@ class TestRuleSimple(object):
         assert abs(machine.stator.slot.W0) == pytest.approx(expected_value), msg
 
     def test_scaling(self):
-        """test rule simple"""
+        """Test rule simple."""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
         machine.stator.slot = incomplete_object(SlotW11)
@@ -60,7 +60,7 @@ class TestRuleSimple(object):
         assert abs(machine.stator.slot.W2) == pytest.approx(expected_value), msg
 
     def test_scaling_unit(self):
-        """test rule simple"""
+        """Test rule simple."""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
         machine.stator.slot = incomplete_object(SlotW11)

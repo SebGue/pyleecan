@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class Slot19(Slot):
-    """trapezoidal slot with rounded bottom
+    """Trapezoidal slot with rounded bottom.
 
     Attributes
     ----------
@@ -80,7 +80,7 @@ class Slot19(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -108,7 +108,7 @@ class Slot19(Slot):
         return curve_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the Slot19 object is correct
+        """Check that the Slot19 object is correct.
 
         Parameters
         ----------
@@ -133,7 +133,7 @@ class Slot19(Slot):
             raise S19_W1CheckError("W1 must be larger than zero")
 
     def comp_angle_bottom(self, *, lam: Lamination) -> float:
-        """Compute the slot bottom angle of the Slot
+        """Compute the slot bottom angle of the Slot.
 
         Parameters
         ----------
@@ -162,7 +162,7 @@ class Slot19(Slot):
         return alpha
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the slot opening angle of the Slot
+        """Compute the slot opening angle of the Slot.
 
         Parameters
         ----------
@@ -187,7 +187,7 @@ class Slot19(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -209,7 +209,7 @@ class Slot19(Slot):
 
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------

@@ -9,7 +9,7 @@ from pyleecan.material.model_bh import ModelBH
 
 
 class ModelBH_linear_sat(ModelBH):
-    """Abstract class for BH curve model
+    """Abstract class for BH curve model.
 
     Attributes
     ----------

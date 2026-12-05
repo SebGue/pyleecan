@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 class BoreLSRPM(Bore):
-    """Class for Bore LSRPM
+    """Class for Bore LSRPM.
 
     Attributes
     ----------
@@ -36,7 +36,7 @@ class BoreLSRPM(Bore):
     """Width of segement [m]"""
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the Bore
+        """Compute the periodicity factor of the Bore.
 
         Parameters
         ----------
@@ -54,7 +54,7 @@ class BoreLSRPM(Bore):
         return self.N, False
 
     def get_bore_line(self, prop_dict: dict | None = None, *, lam: Lamination) -> list:
-        """Return the bore line description
+        """Return the bore line description.
 
         Parameters
         ----------

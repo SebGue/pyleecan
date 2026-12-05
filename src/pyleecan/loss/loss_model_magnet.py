@@ -26,12 +26,12 @@ if TYPE_CHECKING:
 
 
 class LossModelMagnet(LossModel):
-    """Magnet Loss Model Class"""
+    """Magnet Loss Model Class."""
 
     def comp_kseg(self, machine: Machine) -> float:
         """Calculate segmentation coefficient from:
         "Effect of Eddy-Current Loss Reduction by Magnet Segmentation in Synchronous Motors With Concentrated Windings
-        Katsumi Yamazaki, Member, IEEE, and Yu Fukushima, Equation (9)
+        Katsumi Yamazaki, Member, IEEE, and Yu Fukushima, Equation (9).
 
         Parameters
         ----------
@@ -110,8 +110,9 @@ class LossModelMagnet(LossModel):
         Trot: float,
         output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Calculate eddy-current losses in rotor permanent magnets assuming power density
-        is given by (cf. https://www.femm.info/wiki/SPMLoss):
+        """Calculate eddy-current losses in rotor permanent magnets.
+
+        The power density is given by (cf. https://www.femm.info/wiki/SPMLoss):
 
             Pmag = Jm^2/sigma_m with Jm = -sigma_m*1j*2pi*f*Az + Jc where Jc=<Jm> on the magnet surface
 
@@ -377,8 +378,9 @@ class LossModelMagnet(LossModel):
     def comp_loss_freq(
         self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
-        """Calculate eddy-current losses in rotor permanent magnets assuming power density depending on frequency
-        is given by (cf. https://www.femm.info/wiki/SPMLoss):
+        """Calculate eddy-current losses in rotor permanent magnets, depending on frequency.
+
+        The power density is given by (cf. https://www.femm.info/wiki/SPMLoss):
 
             Pmag = Jm^2/sigma_m with Jm = -sigma_m*1j*2pi*f*Az + Jc where Jc=<Jm> on the magnet surface
 
@@ -513,8 +515,9 @@ class LossModelMagnet(LossModel):
         Trot: float,
         output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-        """Calculate eddy-current losses in rotor permanent magnets in time domain assuming power density
-        is given by (cf. https://www.femm.info/wiki/SPMLoss):
+        """Calculate eddy-current losses in rotor permanent magnets in time domain.
+
+        The power density is given by (cf. https://www.femm.info/wiki/SPMLoss):
 
             Pmag = Jm^2/sigma_m with Jm = -sigma_m*dAz/dt + Jc where Jc=<Jm> on the magnet surface
 

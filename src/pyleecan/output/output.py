@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
 
 class Output(PyleecanModel):
-    """Main Output object: gather all the outputs of all the modules
+    """Main Output object: gather all the outputs of all the modules.
 
     Attributes
     ----------
@@ -91,7 +91,7 @@ class Output(PyleecanModel):
 
     def comp_angle_rotor(self, Time: Data) -> np.ndarray:
         """Computes the angular position of the rotor as a function of time and set it as normalization
-        (should not happen since angle_rotor is already added in Time normalizations in Input.comp_axis_time)
+        (should not happen since angle_rotor is already added in Time normalizations in Input.comp_axis_time).
 
         Parameters
         ----------
@@ -146,7 +146,7 @@ class Output(PyleecanModel):
 
     @staticmethod
     def detail_prop(self, prop_name, tab_level=1):
-        """Detail the content of the property"""
+        """Detail the content of the property."""
 
         tab = ""
         for _ in range(tab_level):
@@ -163,7 +163,7 @@ class Output(PyleecanModel):
         return mem_str
 
     def export_to_mat(self, file_path: str) -> None:
-        """Export the main outputs to a .mat file
+        """Export the main outputs to a .mat file.
 
 
         Parameters
@@ -227,7 +227,7 @@ class Output(PyleecanModel):
 
     def get_angle_rotor(self, Time: Data | None = None) -> np.ndarray:
         """Return the angular position of the rotor as a function of time from Time normalizations
-        and or calculate angle_rotor and add it to Time normalization
+        and or calculate angle_rotor and add it to Time normalization.
 
         Parameters
         ----------
@@ -265,7 +265,7 @@ class Output(PyleecanModel):
         return angle_rotor
 
     def get_angle_rotor_initial(self) -> float:
-        """Return the difference between the d axis angle of the stator and the rotor
+        """Return the difference between the d axis angle of the stator and the rotor.
 
         Parameters
         ----------
@@ -287,7 +287,7 @@ class Output(PyleecanModel):
             return self.geo.angle_rotor_initial
 
     def get_BH_rotor(self) -> np.ndarray | None:
-        """Return the B(H) curve of the rotor material
+        """Return the B(H) curve of the rotor material.
 
         Parameters
         ----------
@@ -332,7 +332,7 @@ class Output(PyleecanModel):
         return BH
 
     def get_BH_stator(self) -> np.ndarray | None:
-        """Return the B(H) curve of the stator material
+        """Return the B(H) curve of the stator material.
 
         Parameters
         ----------
@@ -377,7 +377,7 @@ class Output(PyleecanModel):
         return BH
 
     def get_data_from_str(self, data_str: str) -> Data:
-        """Return the data object corresponding to the data str
+        """Return the data object corresponding to the data str.
 
         Parameters
         ----------
@@ -394,7 +394,7 @@ class Output(PyleecanModel):
         """
 
         def call(method):
-            """Value of a get method; the output given if it needs it (no parent link)"""
+            """Value of a get method; the output given if it needs it (no parent link)."""
             if "output" in signature(method).parameters:
                 return method(output=self)
             return method()
@@ -465,7 +465,7 @@ class Output(PyleecanModel):
         return meshsol, suffix
 
     def get_fund_harm(self, data: DataND) -> dict | None:
-        """Return the fundamental harmonic of the physical quantity in the data object
+        """Return the fundamental harmonic of the physical quantity in the data object.
 
         Parameters
         ----------
@@ -543,7 +543,7 @@ class Output(PyleecanModel):
     def get_machine_periodicity(
         self, is_rotor_ref: bool = False
     ) -> tuple[int, bool, int, bool]:
-        """Return / Compute the (anti)-periodicities of the machine in time and space domain
+        """Return / Compute the (anti)-periodicities of the machine in time and space domain.
 
         Parameters
         ----------
@@ -867,7 +867,7 @@ class Output(PyleecanModel):
     def print_memory(
         self, tab_level: int = 0, detail_level: int = 1, is_print: bool = True
     ) -> str | None:
-        """Print an estimation of the memory usage for each property of the object
+        """Print an estimation of the memory usage for each property of the object.
 
         Parameters
         ----------

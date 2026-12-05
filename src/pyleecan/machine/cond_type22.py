@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 class CondType22(Conductor):
-    """conductor with only surface definition without specifc shape nor isolation
+    """Conductor with only surface definition without specifc shape nor isolation.
 
     Attributes
     ----------
@@ -29,7 +29,7 @@ class CondType22(Conductor):
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return wire height
+        """Return wire height.
 
         Parameters
         ----------
@@ -56,7 +56,7 @@ class CondType22(Conductor):
         return Hbar
 
     def comp_nb_circumferential_wire(self) -> int:
-        """Return number of adjacent wires in circumferential direction
+        """Return number of adjacent wires in circumferential direction.
 
         Parameters
         ----------
@@ -73,7 +73,7 @@ class CondType22(Conductor):
         return 1
 
     def comp_nb_radial_wire(self) -> int:
-        """Return number of adjacent wires in radial direction
+        """Return number of adjacent wires in radial direction.
 
         Parameters
         ----------
@@ -90,7 +90,7 @@ class CondType22(Conductor):
         return 1
 
     def comp_surface(self) -> float:
-        """Compute the surface of the conductor
+        """Compute the surface of the conductor.
 
         Parameters
         ----------
@@ -107,7 +107,7 @@ class CondType22(Conductor):
         return self.Sbar
 
     def comp_surface_active(self) -> float:
-        """Compute the active surface of the conductor
+        """Compute the active surface of the conductor.
 
         Parameters
         ----------
@@ -126,7 +126,7 @@ class CondType22(Conductor):
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
-        """Return bar width
+        """Return bar width.
 
         Parameters
         ----------
@@ -153,7 +153,7 @@ class CondType22(Conductor):
         return Wbar
 
     def is_round_wire(self) -> bool:
-        """Return if wire is round
+        """Return if wire is round.
 
         Parameters
         ----------

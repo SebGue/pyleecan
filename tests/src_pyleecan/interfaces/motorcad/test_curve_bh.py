@@ -292,7 +292,7 @@ material_l.append(
 class TestComplexRulecurve_B_H(object):
     @pytest.mark.parametrize("test_dict", material_l)
     def test_curve_B_H(self, test_dict):
-        """test rule complex"""
+        """Test rule complex."""
 
         # retreive other_dict
         other_dict = test_dict["other_dict"]

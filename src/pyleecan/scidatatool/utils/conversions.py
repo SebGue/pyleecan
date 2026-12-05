@@ -78,7 +78,7 @@ unit_prefixes = {
 
 
 def get_dim_prefix(unit_str):
-    """Dimensions and prefix (with the factor to SI) of a unit"""
+    """Dimensions and prefix (with the factor to SI) of a unit."""
     if unit_str == "":
         unit_str = "dimless"
     p = 1  # power of the unit
@@ -100,7 +100,7 @@ def get_dim_prefix(unit_str):
 
 
 def get_unit_derivate(unit_str, axis_unit):
-    """Unit of the derivative of a quantity along an axis"""
+    """Unit of the derivative of a quantity along an axis."""
     unit_str = unit_str.replace("*", "").replace(" ", "").replace("^", "")
     if axis_unit == "Hz":
         axis_unit = "s"
@@ -147,7 +147,7 @@ def get_unit_derivate(unit_str, axis_unit):
 
 
 def get_unit_integrate(unit_str, axis_unit):
-    """Unit of the integral of a quantity along an axis"""
+    """Unit of the integral of a quantity along an axis."""
     unit_str = unit_str.replace("*", "").replace(" ", "").replace("^", "")
     if axis_unit == "Hz":
         axis_unit = "s"
@@ -198,7 +198,8 @@ def get_unit_integrate(unit_str, axis_unit):
 
 
 def convert(values: np.ndarray, unit1: str, unit2: str):
-    """Converts values from unit1 to unit2
+    """Converts values from unit1 to unit2.
+
     Parameters
     ----------
     values: ndarray
@@ -257,7 +258,7 @@ def convert(values: np.ndarray, unit1: str, unit2: str):
 
 
 def to_dB(values: np.ndarray, unit: str, ref_value: float = 1.0):
-    """Converts values into dB normalized with ref_value
+    """Converts values into dB normalized with ref_value.
 
     Parameters
     ----------
@@ -290,7 +291,7 @@ def to_dB(values: np.ndarray, unit: str, ref_value: float = 1.0):
 
 
 def to_dBA(values: np.ndarray, freqs: np.ndarray, unit: str, ref_value: float = 1.0):
-    """Converts values into dBA (requires frequency vector)
+    """Converts values into dBA (requires frequency vector).
 
     Parameters
     ----------
@@ -311,7 +312,7 @@ def to_dBA(values: np.ndarray, freqs: np.ndarray, unit: str, ref_value: float = 
 
 
 def dB_to_dBA(values: np.ndarray, freqs: np.ndarray, noct=None):
-    """Converts values from dB into dBA (requires frequency vector)
+    """Converts values from dB into dBA (requires frequency vector).
 
     Parameters
     ----------
@@ -418,7 +419,7 @@ def dB_to_dBA(values: np.ndarray, freqs: np.ndarray, noct=None):
 
 
 def to_noct(values: np.ndarray, freqs: np.ndarray, noct: int = 3):
-    """Converts values into 1/nth octave band (requires frequency vector)
+    """Converts values into 1/nth octave band (requires frequency vector).
 
     Parameters
     ----------
@@ -467,7 +468,7 @@ def to_noct(values: np.ndarray, freqs: np.ndarray, noct: int = 3):
 
 
 def xyz_to_rphiz(values: np.ndarray):
-    """Converts axis values from cartesian coordinates into cylindrical coordinates
+    """Converts axis values from cartesian coordinates into cylindrical coordinates.
 
     Parameters
     ----------
@@ -490,7 +491,7 @@ def xyz_to_rphiz(values: np.ndarray):
 
 
 def rphiz_to_xyz(values: np.ndarray):
-    """Converts axis values from cylindrical coordinates into cartesian coordinates
+    """Converts axis values from cylindrical coordinates into cartesian coordinates.
 
     Parameters
     ----------
@@ -517,7 +518,7 @@ def rphiz_to_xyz(values: np.ndarray):
 
 
 def xyz_to_rphiz_field(values: np.ndarray, phi: np.ndarray):
-    """Converts field values from cartesian coordinates into cylindrical coordinates
+    """Converts field values from cartesian coordinates into cylindrical coordinates.
 
     Parameters
     ----------
@@ -543,7 +544,7 @@ def xyz_to_rphiz_field(values: np.ndarray, phi: np.ndarray):
 
 
 def rphiz_to_xyz_field(values: np.ndarray, phi: np.ndarray):
-    """Converts field values from cylindrical coordinates into cartesian coordinates
+    """Converts field values from cylindrical coordinates into cartesian coordinates.
 
     Parameters
     ----------
@@ -569,31 +570,31 @@ def rphiz_to_xyz_field(values: np.ndarray, phi: np.ndarray):
 
 
 def time_to_freqs(values, is_real):
-    """Frequencies of the FFT of a signal, from its time vector"""
+    """Frequencies of the FFT of a signal, from its time vector."""
     is_time = True
     return comp_fft_freqs(values, is_time, is_real)
 
 
 def freqs_to_time(values, is_real):
-    """Time vector of a signal, from the frequencies of its FFT"""
+    """Time vector of a signal, from the frequencies of its FFT."""
     is_angle = False
     return comp_fft_time(values, is_angle, is_real)
 
 
 def angle_to_wavenumber(values, is_real):
-    """Wavenumbers of the FFT of a signal, from its angle vector"""
+    """Wavenumbers of the FFT of a signal, from its angle vector."""
     is_time = False
     return comp_fft_freqs(values, is_time, is_real)
 
 
 def wavenumber_to_angle(values, is_real):
-    """Angle vector of a signal, from the wavenumbers of its FFT"""
+    """Angle vector of a signal, from the wavenumbers of its FFT."""
     is_angle = True
     return comp_fft_time(values, is_angle, is_real)
 
 
 def xy_to_rphi(x, y):
-    """Polar coordinates (angle between 0 and 2*pi) of cartesian ones"""
+    """Polar coordinates (angle between 0 and 2*pi) of cartesian ones."""
     affixe = x + 1j * y
     r = np.abs(affixe)
     phi = (np.angle(affixe) + 2 * np.pi) % (2 * np.pi)
@@ -602,7 +603,7 @@ def xy_to_rphi(x, y):
 
 
 def rphi_to_xy(r, phi):
-    """Cartesian coordinates of polar ones"""
+    """Cartesian coordinates of polar ones."""
     affixe = r * np.exp(1j * phi)
     x = np.real(affixe)
     y = np.imag(affixe)
@@ -611,7 +612,7 @@ def rphi_to_xy(r, phi):
 
 
 def cart2pol(field_x, field_y, phi):
-    """Radial and tangential components of a field, from the cartesian ones"""
+    """Radial and tangential components of a field, from the cartesian ones."""
     cos_phi = np.cos(phi)
     sin_phi = np.sin(phi)
 
@@ -630,7 +631,7 @@ def cart2pol(field_x, field_y, phi):
 
 
 def pol2cart(field_r, field_phi, phi):
-    """Cartesian components of a field, from the radial and tangential ones"""
+    """Cartesian components of a field, from the radial and tangential ones."""
     cos_phi = np.cos(phi)
     sin_phi = np.sin(phi)
 
@@ -653,7 +654,7 @@ def pol2cart(field_r, field_phi, phi):
 
 
 def rphiz_to_xyz_3d(values: np.ndarray):
-    """Converts axis values from cylindrical coordinates into cartesian coordinates
+    """Converts axis values from cylindrical coordinates into cartesian coordinates.
 
     Parameters
     ----------
@@ -676,7 +677,7 @@ def rphiz_to_xyz_3d(values: np.ndarray):
 
 
 def cart2pol_points(values: np.ndarray, points):
-    """Converts field values from cartesian coordinates into cylindrical coordinates
+    """Converts field values from cartesian coordinates into cylindrical coordinates.
 
     Parameters
     ----------
@@ -695,7 +696,7 @@ def cart2pol_points(values: np.ndarray, points):
 
 
 def pol2cart_points(values: np.ndarray, points):
-    """Converts field values from cylindrical coordinates into cartesian coordinates
+    """Converts field values from cylindrical coordinates into cartesian coordinates.
 
     Parameters
     ----------

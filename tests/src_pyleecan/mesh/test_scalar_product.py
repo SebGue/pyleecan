@@ -14,7 +14,7 @@ from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 
 
 class unittest_scalar_product(TestCase):
-    """Tests for scalar_product methods"""
+    """Tests for scalar_product methods."""
 
     def test_line_line(self):
         DELTA = 1e-10

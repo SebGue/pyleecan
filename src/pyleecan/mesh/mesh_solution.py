@@ -30,18 +30,18 @@ from pyleecan.scidatatool.utils.conversions import (
 
 
 class MeshSolution(PyleecanModel):
-    """Abstract class to associate a mesh with one or several solutions
+    """Abstract class to associate a mesh with one or several solutions.
 
     Attributes
     ----------
     label : str, default ""
         (Optional) Descriptive name of the mesh
     mesh : Mesh, default Mesh()
-        A Mesh object.
+        A Mesh object
     solution_dict : {Solution}, default {}
         A dictionary of Solution objects
     group : dict, default {}
-        Dict sorted by groups name with list of elements indices.
+        Dict sorted by groups name with list of elements indices
     dimension : int, default 2, minimum 1, maximum 3
         Dimension of the physical problem
     path : str or None, default None
@@ -59,18 +59,18 @@ class MeshSolution(PyleecanModel):
     label: str = ""
     """(Optional) Descriptive name of the mesh"""
     mesh: Mesh = Field(default_factory=lambda: Mesh())
-    """A Mesh object."""
+    """A Mesh object"""
     solution_dict: dict[str, Solution] = Field(default_factory=dict)
     """A dictionary of Solution objects"""
     group: dict[str, Any] = Field(default_factory=dict)
-    """Dict sorted by groups name with list of elements indices."""
+    """Dict sorted by groups name with list of elements indices"""
     dimension: int = Field(default=2, ge=1, le=3)
     """Dimension of the physical problem"""
     path: str | None = None
     """Path where the MeshSolution is stored as a file"""
 
     def __getitem__(self, label: str) -> Solution:
-        """Mimic dict behaviour
+        """Mimic dict behaviour.
 
         Parameters
         ----------
@@ -96,18 +96,18 @@ class MeshSolution(PyleecanModel):
                 )
 
     def __iter__(self) -> Iterator[str]:  # ty: ignore[invalid-method-override]
-        """Mimic dict behaviour"""
+        """Mimic dict behaviour."""
         return iter(self.solution_dict)
 
     def __setitem__(self, label: str, solution: Solution) -> None:
-        """Mimic dict behaviour self[__key] = __value"""
+        """Mimic dict behaviour self[__key] = __value."""
         if label in self.solution_dict:
             self.replace_solution(solution, label)
         else:
             self.add_solution(solution, label)
 
     def add_solution(self, solution: Solution, label: Optional[str] = "") -> None:
-        """Add a solution to its solution_dict
+        """Add a solution to its solution_dict.
 
         Parameters
         ----------
@@ -297,7 +297,7 @@ class MeshSolution(PyleecanModel):
 
     @staticmethod
     def del_value_None(mesh_dict: dict):
-        """Delate value set at None in dict
+        """Delate value set at None in dict.
 
         Parameters
         ----------
@@ -332,7 +332,7 @@ class MeshSolution(PyleecanModel):
         return mesh_dict
 
     def export_to_mat(self, save_path: str) -> None:
-        """Save mesh and all solutions to a .mat file
+        """Save mesh and all solutions to a .mat file.
 
         Parameters
         ----------
@@ -377,7 +377,7 @@ class MeshSolution(PyleecanModel):
     def get_area(
         self, group_names: list[str] | str | None = None, indices: list | None = None
     ) -> float:
-        """Get the surface area of the specified groups of a MeshSolution
+        """Get the surface area of the specified groups of a MeshSolution.
 
         Parameters
         ----------
@@ -1045,7 +1045,7 @@ class MeshSolution(PyleecanModel):
             )
 
     def items(self) -> ItemsView:
-        """Return the keys and values of the solution_dict
+        """Return the keys and values of the solution_dict.
 
         Returns
         -------
@@ -1055,7 +1055,7 @@ class MeshSolution(PyleecanModel):
         return self.solution_dict.items()
 
     def keys(self) -> KeysView:
-        """Return the keys of the solution_dict
+        """Return the keys of the solution_dict.
 
         Returns
         -------
@@ -1068,7 +1068,7 @@ class MeshSolution(PyleecanModel):
         self,
         perm_coord_list: list = [0, 1, 2],
     ) -> None:
-        """Permute coordinates of Mesh Solution in place
+        """Permute coordinates of Mesh Solution in place.
 
         Parameters
         ----------
@@ -1744,7 +1744,7 @@ class MeshSolution(PyleecanModel):
         return pv_plotter
 
     def pop_solution(self, label: str) -> Solution:
-        """Pop a solution from its solution_dict
+        """Pop a solution from its solution_dict.
 
         Parameters
         ----------
@@ -1765,7 +1765,7 @@ class MeshSolution(PyleecanModel):
         return self.solution_dict.pop(label)
 
     def replace_solution(self, solution: Solution, label: Optional[str] = "") -> None:
-        """Replace the solution in the solution_didct
+        """Replace the solution in the solution_didct.
 
         Parameters
         ----------
@@ -1780,7 +1780,7 @@ class MeshSolution(PyleecanModel):
         self.solution_dict[label] = solution
 
     def values(self) -> ValuesView:
-        """Return the solutions of the solution_dict
+        """Return the solutions of the solution_dict.
 
         Returns
         -------

@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class SurfRing(Surface):
-    """SurfRing is a surface between two closed surfaces (lamination surfaces for instance)
+    """SurfRing is a surface between two closed surfaces (lamination surfaces for instance).
 
     Attributes
     ----------
@@ -33,7 +33,7 @@ class SurfRing(Surface):
     """Inner surface"""
 
     def check(self) -> None:
-        """assert the Surface is correct
+        """Assert the Surface is correct.
 
         Parameters
         ----------
@@ -48,7 +48,7 @@ class SurfRing(Surface):
         self.in_surf.check()
 
     def comp_length(self) -> float:
-        """Compute the length of the SurfRing object (length of both surfaces)
+        """Compute the length of the SurfRing object (length of both surfaces).
 
         Parameters
         ----------
@@ -65,7 +65,7 @@ class SurfRing(Surface):
         return self.out_surf.comp_length() + self.in_surf.comp_length()
 
     def comp_point_ref(self, is_set: bool = False) -> complex:
-        """Compute the point ref of the Surface
+        """Compute the point ref of the Surface.
 
         Parameters
         ----------
@@ -95,7 +95,7 @@ class SurfRing(Surface):
         return point_ref
 
     def comp_surface(self) -> float:
-        """Compute the SurfRing surface
+        """Compute the SurfRing surface.
 
         Parameters
         ----------
@@ -117,7 +117,7 @@ class SurfRing(Surface):
         return Sout - Sin
 
     def discretize(self, Npoint: int = -1) -> list:
-        """Returns the discretize version of the SurfRing
+        """Returns the discretize version of the SurfRing.
 
         Parameters
         ----------
@@ -139,7 +139,7 @@ class SurfRing(Surface):
         return point_list
 
     def get_lines(self) -> list:
-        """The list returned contains all the Line of the SurRing
+        """The list returned contains all the Line of the SurRing.
 
         Parameters
         ----------
@@ -165,7 +165,7 @@ class SurfRing(Surface):
         is_edge_only: bool = False,
         linestyle: str | None = None,
     ) -> list[Polygon]:
-        """Returns the PolarArc Patch to be display in matplotlib
+        """Returns the PolarArc Patch to be display in matplotlib.
 
         Parameters
         ----------
@@ -204,7 +204,7 @@ class SurfRing(Surface):
         self, fig: Figure | None = None, ax: Axes | None = None
     ) -> tuple[Figure, Axes]:
         """Plot the SurfRing-Contour in a matplotlib fig
-        (For plotting unclosed contour, for Polygon use plot method from Surface object)
+        (For plotting unclosed contour, for Polygon use plot method from Surface object).
 
         Parameters
         ----------
@@ -254,7 +254,7 @@ class SurfRing(Surface):
         return fig, ax
 
     def rotate(self, angle: float) -> None:
-        """Rotate the surface
+        """Rotate the surface.
 
         Parameters
         ----------
@@ -279,7 +279,7 @@ class SurfRing(Surface):
             self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
-        """Translate the surface
+        """Translate the surface.
 
         Parameters
         ----------

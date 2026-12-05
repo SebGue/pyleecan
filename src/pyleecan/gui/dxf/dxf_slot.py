@@ -44,13 +44,13 @@ Z_TOL = 1e-4
 
 
 class DXF_Slot(Ui_DXF_Slot, QDialog):
-    """Dialog to create SlotUD objects from DXF files"""
+    """Dialog to create SlotUD objects from DXF files."""
 
     convert_dxf_with_FEMM = convert_dxf_with_FEMM
     """Conversion of a DXF file by FEMM (attribute: replaced in the tests)"""
 
     def __init__(self, dxf_path=None, Zs=None, lam=None, is_notch=False):
-        """Initialize the Dialog
+        """Initialize the Dialog.
 
         Parameters
         ----------
@@ -137,7 +137,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         self.show()
 
     def check_selection(self):
-        """Check if every line in the selection are connected
+        """Check if every line in the selection are connected.
 
         Parameters
         ----------
@@ -178,12 +178,12 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         return True
 
     def enable_tolerance(self):
-        """Enable/Disable tolerance widget"""
+        """Enable/Disable tolerance widget."""
         self.lf_tol.setEnabled(self.is_convert.isChecked())
         self.in_tol.setEnabled(self.is_convert.isChecked())
 
     def get_slot(self):
-        """Generate the SlotUD object corresponding to the selected lines
+        """Generate the SlotUD object corresponding to the selected lines.
 
         Parameters
         ----------
@@ -338,7 +338,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         return slot
 
     def init_graph(self):
-        """Initialize the viewer
+        """Initialize the viewer.
 
         Parameters
         ----------
@@ -384,7 +384,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
 
         # Setup interaction with graph
         def select_line(event):
-            """Function to select/unselect the closest line from click"""
+            """Function to select/unselect the closest line from click."""
             # Ignore if matplotlib action is clicked
             is_ignore = False
             for action in self.toolbar.actions():
@@ -416,7 +416,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 self.canvas.draw()
 
         def zoom(event):
-            """Function to zoom/unzoom according the mouse wheel"""
+            """Function to zoom/unzoom according the mouse wheel."""
 
             base_scale = 0.8  # Scaling factor
             # get the current x and y limits
@@ -455,7 +455,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         axes.set_axis_off()
 
     def open_document(self):
-        """Open a new dxf in the viewer
+        """Open a new dxf in the viewer.
 
         Parameters
         ----------
@@ -494,11 +494,11 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
             )
 
     def open_tuto(self):
-        """Open the tutorial video in a web browser"""
+        """Open the tutorial video in a web browser."""
         QDesktopServices.openUrl(QUrl(self.url))
 
     def plot(self):
-        """Plot the current state of the slot
+        """Plot the current state of the slot.
 
         Parameters
         ----------
@@ -558,13 +558,13 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 return
 
     def remove_selection(self):
-        """Remove the selection"""
+        """Remove the selection."""
         # Remove selection
         self.selected_list = [False for line in self.line_list]
         self.update_graph()
 
     def save(self):
-        """Save the SlotUD object in a json file
+        """Save the SlotUD object in a json file.
 
         Parameters
         ----------
@@ -617,12 +617,12 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 return
 
     def set_center(self):
-        """Update the position of the center"""
+        """Update the position of the center."""
         self.Zcenter = self.lf_center_x.value() + 1j * self.lf_center_y.value()
         self.update_graph()
 
     def update_graph(self):
-        """Clean and redraw all the lines in viewer
+        """Clean and redraw all the lines in viewer.
 
         Parameters
         ----------

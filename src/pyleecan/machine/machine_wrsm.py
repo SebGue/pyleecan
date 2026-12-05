@@ -10,7 +10,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineWRSM(MachineSync):
-    """Wound Rotor Synchronous Machine
+    """Wound Rotor Synchronous Machine.
 
     Attributes
     ----------
@@ -26,7 +26,7 @@ class MachineWRSM(MachineSync):
     """Machine's Stator"""
 
     def check(self) -> None:
-        """Check that the Machine object is correct
+        """Check that the Machine object is correct.
 
         Parameters
         ----------
@@ -59,7 +59,7 @@ class MachineWRSM(MachineSync):
             )
 
     def get_machine_type(self) -> str:
-        """Return a string with the may information about the machine architecture
+        """Return a string with the may information about the machine architecture.
 
         Parameters
         ----------

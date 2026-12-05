@@ -22,7 +22,7 @@ from pyleecan.machine.utils.schematics import (
 
 class Test_plot_dimensions_mag(object):
     def test_Shaft_Rotor_Stator_mag(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Shaft_Rotor_Stator_mag.png"
         file_path = join(tmp_path, file_name)
         # Machine definition
@@ -166,7 +166,7 @@ class Test_plot_dimensions_mag(object):
         plt.close()
 
     def test_Rotor_Stator_mag(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Rotor_Stator_mag.png"
         file_path = join(tmp_path, file_name)
         # Machine definition
@@ -287,7 +287,7 @@ class Test_plot_dimensions_mag(object):
         plt.close()
 
     def test_Stator_Rotor_mag(self, tmp_path):
-        """Slot Schematics"""
+        """Slot Schematics."""
         file_name = "Dimension_Stator_Rotor_mag.png"
         file_path = join(tmp_path, file_name)
         # Machine definition

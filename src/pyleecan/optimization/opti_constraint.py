@@ -6,7 +6,7 @@ from pyleecan.simulation.data_keeper import DataKeeper
 
 
 class OptiConstraint(DataKeeper):
-    """Constraint of the optimization problem
+    """Constraint of the optimization problem.
 
     Attributes
     ----------

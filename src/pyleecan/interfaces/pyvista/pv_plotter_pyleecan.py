@@ -17,7 +17,7 @@ COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
 
 
 class pv_plotter_pyleecan:
-    """Plots of pyleecan with PyVista: the PyVista functions of pyleecan
+    """Plots of pyleecan with PyVista: the PyVista functions of pyleecan.
 
     Static methods (configure_plot creates the plotter).
     """
@@ -146,7 +146,7 @@ class pv_plotter_pyleecan:
         phase: complex = 1,
         colormap: str = COLOR_MAP,
     ) -> None:
-        """Add a mesh colored by a field to a plotter"""
+        """Add a mesh colored by a field to a plotter."""
         mesh_field = mesh_pv
         mesh_field[field_name] = np.real(field * phase)
 

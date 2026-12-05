@@ -16,7 +16,7 @@ from pyleecan.gui.utils.float_field import FloatField
 
 
 class DraftPage(QWidget):
-    """Page editing a draft of an object
+    """Page editing a draft of an object.
 
     The machine gets the object at each edit, when it is valid, and as it is (empty
     fields) when the user leaves the page or saves (``apply_draft``), and
@@ -51,7 +51,7 @@ class DraftPage(QWidget):
         def setupUi(self, widget: Any, /) -> None: ...
 
     def add_field(self, draft, name, widget=None, **kwargs):
-        """Link the widget lf_X to a field of a draft (X: widget, or the field)"""
+        """Link the widget lf_X to a field of a draft (X: widget, or the field)."""
         widget = widget or name
         field = FloatField(draft, name, getattr(self, f"lf_{widget}"), **kwargs)
         field.edit.editingFinished.connect(self.read_fields)
@@ -59,23 +59,23 @@ class DraftPage(QWidget):
 
     @classmethod
     def all_fields(cls):
-        """Fields set by the user"""
+        """Fields set by the user."""
         return cls.fields
 
     def apply_draft(self):
-        """Put the draft in the machine, even if it is not finished"""
+        """Put the draft in the machine, even if it is not finished."""
         self.read_fields()
         if any(draft.is_edited for draft in self.drafts):
             self.put_draft()
 
     def check_draft(self):
-        """Message of what is wrong in the draft, when its fields are set (None: valid)"""
+        """Message of what is wrong in the draft, when its fields are set (None: valid)."""
 
     def comp_output(self):
-        """Update the output with the computed values"""
+        """Update the output with the computed values."""
 
     def draft_changed(self):
-        """Update the page and the machine after an edit"""
+        """Update the page and the machine after an edit."""
         self.update_page()
         if self.find_problem() is None:
             self.put_draft()
@@ -83,12 +83,12 @@ class DraftPage(QWidget):
         self.saveNeeded.emit()
 
     def error_message(self):
-        """Message of the refused values (None if there is none)"""
+        """Message of the refused values (None if there is none)."""
         messages = [draft.error_message for draft in self.drafts]
         return "\n".join(message for message in messages if message) or None
 
     def find_problem(self):
-        """Message of what is wrong in the draft (None if it is valid)"""
+        """Message of what is wrong in the draft (None if it is valid)."""
         self.sync_direct()
         problem = self.error_message()
         if problem is None:
@@ -101,22 +101,22 @@ class DraftPage(QWidget):
         return problem or self.check_draft()
 
     def get_image(self):
-        """Name of the schematics to show"""
+        """Name of the schematics to show."""
         return self.image
 
     def get_object(self):
-        """Object of the machine"""
+        """Object of the machine."""
         raise NotImplementedError
 
     def get_out_widget(self):
-        """Widget of the output, below the message"""
+        """Widget of the output, below the message."""
         raise NotImplementedError
 
     def init_draft(self):
-        """Values of the draft to set before the page shows them"""
+        """Values of the draft to set before the page shows them."""
 
     def init_field(self, name):
-        """Link the widgets of a field to the draft"""
+        """Link the widgets of a field to the draft."""
         unit = None
         if name in self.unit_combos:
             units = self.unit_combos[name]
@@ -139,20 +139,20 @@ class DraftPage(QWidget):
         )
 
     def init_page(self):
-        """Setup of the other widgets of a page"""
+        """Setup of the other widgets of a page."""
 
     @classmethod
     def needed_fields(cls, obj):
-        """Fields to fill, which can depend on the value of others"""
+        """Fields to fill, which can depend on the value of others."""
         return cls.all_fields()
 
     def page_needed(self):
-        """Fields to fill, according to the widgets too"""
+        """Fields to fill, according to the widgets too."""
         return self.needed_fields(self.draft.obj)
 
     def problem(self):
         """Message of what is wrong in the page (None if it is valid), when the user wants
-        to go on: the missing fields are shown from then on"""
+        to go on: the missing fields are shown from then on."""
         self.read_fields()  # Text being typed
         problem = self.find_problem()
         if problem is not None:
@@ -163,7 +163,7 @@ class DraftPage(QWidget):
         return problem
 
     def put_draft(self):
-        """Put the draft in the machine"""
+        """Put the draft in the machine."""
         self.sync_direct()
         self.set_object(self.draft.result())
         for widget in self.mat_widgets:
@@ -173,17 +173,17 @@ class DraftPage(QWidget):
         self.draftApplied.emit()
 
     def read_fields(self):
-        """Put the values typed by the user in the draft"""
+        """Put the values typed by the user in the draft."""
         changes = [field.read() for field in self.float_fields.values()]
         if any(changes):
             self.draft_changed()
 
     def set_object(self, obj):
-        """Put the object in the machine"""
+        """Put the object in the machine."""
         raise NotImplementedError
 
     def set_unit(self, name, index):
-        """Signal to update the unit of a field according to its combobox
+        """Signal to update the unit of a field according to its combobox.
 
         Parameters
         ----------
@@ -203,7 +203,7 @@ class DraftPage(QWidget):
         self.draft_changed()
 
     def start(self, obj):
-        """Start the edition of an object
+        """Start the edition of an object.
 
         Parameters
         ----------
@@ -235,13 +235,13 @@ class DraftPage(QWidget):
         self.update_page()
 
     def sync_direct(self):
-        """Values of the fields which are not set by the draft"""
+        """Values of the fields which are not set by the draft."""
         obj = self.get_object()
         for name in self.direct_fields:
             self.draft.obj.__dict__[name] = getattr(obj, name)  # Possibly empty
 
     def update_page(self):
-        """Show the state of the draft (fields, schematics, output)"""
+        """Show the state of the draft (fields, schematics, output)."""
         self.sync_direct()
         self.draft.needed = self.page_needed()
         for field in self.float_fields.values():

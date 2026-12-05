@@ -7,7 +7,8 @@ from pyleecan.scidatatool.requested_axis import RequestedAxis
 
 
 def read_input_strings(args: list | tuple, axis_data: dict | None):
-    """Reads the string input into the "get_along" methods to define the axes
+    """Reads the string input into the "get_along" methods to define the axes.
+
     Parameters
     ----------
     args: list

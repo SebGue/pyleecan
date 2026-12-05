@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
 
 class SlotWLSRPM(Slot):
-    """Open Rectangular or trapezoidal slot with wedge
+    """Open Rectangular or trapezoidal slot with wedge.
 
     Attributes
     ----------
@@ -50,7 +50,7 @@ class SlotWLSRPM(Slot):
     R1 : float, default 0.00075, minimum 0
         Top radius [m]
     H3 : float, default 0.001, minimum 0
-        damper winding height [m]
+        Damper winding height [m]
     """
 
     W1: float = Field(default=0.008, ge=0)
@@ -62,7 +62,7 @@ class SlotWLSRPM(Slot):
     R1: float = Field(default=0.00075, ge=0)
     """Top radius [m]"""
     H3: float = Field(default=0.001, ge=0)
-    """damper winding height [m]"""
+    """Damper winding height [m]"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
@@ -168,7 +168,7 @@ class SlotWLSRPM(Slot):
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
-        the list
+        the list.
 
         Parameters
         ----------
@@ -225,7 +225,7 @@ class SlotWLSRPM(Slot):
         *,
         lam: Lamination,
     ):
-        """Split the slot active area in several zone
+        """Split the slot active area in several zone.
 
         Parameters
         ----------
@@ -401,7 +401,7 @@ class SlotWLSRPM(Slot):
         return surf_list
 
     def check(self, *, lam: Lamination) -> None:
-        """Check that the SlotW16 object is correct
+        """Check that the SlotW16 object is correct.
 
         Parameters
         ----------
@@ -423,7 +423,7 @@ class SlotWLSRPM(Slot):
             raise SLSRPMOutterError("Slot Type LSRPM can’t be used on inner lamination")
 
     def comp_angle_opening(self, *, lam: Lamination) -> float:
-        """Compute the average opening angle of the Slot
+        """Compute the average opening angle of the Slot.
 
         Parameters
         ----------
@@ -443,7 +443,7 @@ class SlotWLSRPM(Slot):
 
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
-        Caution, the bottom of the Slot is an Arc
+        Caution, the bottom of the Slot is an Arc.
 
         Parameters
         ----------
@@ -464,7 +464,7 @@ class SlotWLSRPM(Slot):
         return self.H2
 
     def comp_height_damper(self) -> float:
-        """Compute the height of the damper winding area
+        """Compute the height of the damper winding area.
 
         Parameters
         ----------
@@ -481,7 +481,7 @@ class SlotWLSRPM(Slot):
         return self.H3
 
     def comp_height_wind(self) -> float:
-        """Compute the height of the winding area
+        """Compute the height of the winding area.
 
         Parameters
         ----------
@@ -505,7 +505,7 @@ class SlotWLSRPM(Slot):
         *,
         lam: Lamination,
     ) -> Surface:
-        """Return the full winding surface
+        """Return the full winding surface.
 
         Parameters
         ----------
@@ -570,7 +570,7 @@ class SlotWLSRPM(Slot):
         ax: Axes | None = None,
         lam: Lamination | None = None,
     ) -> tuple[Figure, Axes] | Lamination:
-        """Plot the schematics of the slot
+        """Plot the schematics of the slot.
 
         Parameters
         ----------

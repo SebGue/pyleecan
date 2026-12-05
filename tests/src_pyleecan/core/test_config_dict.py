@@ -64,7 +64,7 @@ def test_readers_never_see_a_partial_file(conf_path):
 
 
 def test_colors_read_when_used(monkeypatch):
-    """A change of the configuration is seen without a new start"""
+    """A change of the configuration is seen without a new start."""
     from pyleecan.definitions import config_dict
     from pyleecan.machine import Frame
     from pyleecan.slot import HoleM50, SlotW11

@@ -8,7 +8,7 @@ from pyleecan.mesh.scalar_product import ScalarProduct
 
 
 class ScalarProductL2(ScalarProduct):
-    """Store shape functions definition in the reference element"""
+    """Store shape functions definition in the reference element."""
 
     def scalar_product(
         self,
@@ -18,7 +18,7 @@ class ScalarProductL2(ScalarProduct):
         weights: np.ndarray,
         nb_gauss_points: int,
     ) -> np.ndarray:
-        """Scalar product of shape functions with L2 gauss integration
+        """Scalar product of shape functions with L2 gauss integration.
 
         Parameters
         ----------

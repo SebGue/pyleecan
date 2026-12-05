@@ -1,4 +1,4 @@
-"""Animations (gif) of the fields"""
+"""Animations (gif) of the fields."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -10,7 +10,7 @@ from pyleecan.scidatatool.vector_field import VectorField
 
 
 def make_field(is_3d: bool = False) -> DataTime:
-    """Rotating wave over time, angle (and z)"""
+    """Rotating wave over time, angle (and z)."""
     axes = [
         DataLinspace(
             name="time",
@@ -72,7 +72,7 @@ def test_animation_3d(tmp_path):
 
 
 def test_animation_vector_field(tmp_path):
-    """One gif per component: the first axis was taken for the title"""
+    """One gif per component: the first axis was taken for the title."""
     field = make_field()
     vector = VectorField(
         name="Flux", symbol="B", components={"radial": field, "tangential": field}

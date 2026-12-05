@@ -7,14 +7,14 @@ import numpy as np
 
 def matrice_D(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     """
-    Construct discrete Fourier transform matrix
+    Construct discrete Fourier transform matrix.
     """
     return np.exp(-1j * np.outer(f * 2 * np.pi, t))
 
 
 def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
     """
-    Compute the non uniform discrete Fourier Transform
+    Compute the non uniform discrete Fourier Transform.
 
     Parameters
     ----------
@@ -71,14 +71,14 @@ def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
 
 
 def matrice_E(t: np.ndarray, f: np.ndarray) -> np.ndarray:
-    """Construct inverse discrete Fourier transform matrix"""
+    """Construct inverse discrete Fourier transform matrix."""
 
     return np.exp(1j * np.outer(t, f * 2 * np.pi))
 
 
 def inudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
     """
-    Compute the non uniform discrete Fourier Transform
+    Compute the non uniform discrete Fourier Transform.
 
     Parameters
     ----------
@@ -118,7 +118,8 @@ def inudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray
 
 def is_uniform(vect_a: np.ndarray, rtol: float = 1e-05, atol: float = 1e-8) -> bool:
     """
-    Tests if the array vect_a is uniform
+    Tests if the array vect_a is uniform.
+
     Parameters
     ----------
     vect_a: array

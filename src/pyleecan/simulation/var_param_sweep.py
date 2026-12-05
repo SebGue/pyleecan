@@ -15,13 +15,13 @@ if TYPE_CHECKING:
 
 
 class VarParamSweep(VarParam):
-    """Handle multisimulation by varying parameters"""
+    """Handle multisimulation by varying parameters."""
 
     NAME: ClassVar = "Parameter Sweep"
     """Name of the multi-simulation in the messages and outputs"""
 
     def check_param(self, *, simu: Simulation) -> None:
-        """Check VarParamSweep parameters validity
+        """Check VarParamSweep parameters validity.
 
         Parameters
         ----------
@@ -70,7 +70,7 @@ class VarParamSweep(VarParam):
                 raise DataKeeperError("DataKeeper.keeper must be defined")
 
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
-        """Generate all the simulation for the multi-simulation
+        """Generate all the simulation for the multi-simulation.
 
         Parameters
         ----------
@@ -144,7 +144,7 @@ class VarParamSweep(VarParam):
         return multisim_dict
 
     def get_simu_number(self) -> int:
-        """Return the number of simulation defined by the Param Explorer
+        """Return the number of simulation defined by the Param Explorer.
 
         Parameters
         ----------

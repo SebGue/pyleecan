@@ -60,12 +60,12 @@ if TYPE_CHECKING:
 
 
 class StressElmer(Stress):
-    """Stress model: FEA model with Elmer
+    """Stress model: FEA model with Elmer.
 
     Attributes
     ----------
     Kmesh_fineness : float, default 1
-        global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
+        Global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
     path_name : str, default ""
         Name of the path to save the FEA model
     FEA_dict_enforced : dict, default {}
@@ -81,7 +81,7 @@ class StressElmer(Stress):
     """
 
     Kmesh_fineness: float = 1
-    """global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
+    """Global coefficient to adjust mesh fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)"""
     path_name: str = ""
     """Name of the path to save the FEA model"""
     FEA_dict_enforced: dict[str, Any] = Field(default_factory=dict)
@@ -97,7 +97,7 @@ class StressElmer(Stress):
 
     @staticmethod
     def _execute(binary_name, cwd, logger, parameter=None):
-        """Function to execute Elmer Binaries in the current working directory 'cwd'"""
+        """Function to execute Elmer Binaries in the current working directory 'cwd'."""
         binary = find_binary(binary_name)
         cmd = ['"' + binary + '"']
         logger.info(f"Calling {binary_name}: " + " ".join(map(str, cmd)))
@@ -123,7 +123,7 @@ class StressElmer(Stress):
 
     @staticmethod
     def _gen_mesh(execute, cwd, out_name, lam_name, mag_name=None, logger=None):
-        """Convert the mesh from GMSH format to ElmerGrid format
+        """Convert the mesh from GMSH format to ElmerGrid format.
 
         Parameters
         ----------
@@ -186,7 +186,7 @@ class StressElmer(Stress):
 
     @staticmethod
     def _get_names_physical(gmsh, dimtag):
-        """Names of the physical groups of an entity"""
+        """Names of the physical groups of an entity."""
         grp_tags = gmsh.model.getPhysicalGroupsForEntity(*dimtag)
         names = [gmsh.model.getPhysicalName(1, tag) for tag in grp_tags]
 
@@ -265,7 +265,7 @@ class StressElmer(Stress):
     def gen_case(
         self, output, mesh_names, *, simu: Simulation, ID_LAM=1, ID_MAG=2
     ) -> None:
-        """Setup the Elmer Case file (.sif file)
+        """Setup the Elmer Case file (.sif file).
 
         Parameters
         ----------
@@ -589,7 +589,7 @@ class StressElmer(Stress):
             sif.write(f)
 
     def gen_mesh(self, output: Output):
-        """Initialize the FEA simulation model
+        """Initialize the FEA simulation model.
 
         Parameters
         ----------
@@ -712,7 +712,7 @@ class StressElmer(Stress):
         return True
 
     def get_path_save_fea(self, output: Output) -> str:
-        """Return the path to save the FEA simulation
+        """Return the path to save the FEA simulation.
 
         Parameters
         ----------
@@ -1008,7 +1008,7 @@ class StressElmer(Stress):
         return gmsh, grps, grp_names
 
     def run(self, *, output: Output) -> None:
-        """Run the stress model
+        """Run the stress model.
 
         Parameters
         ----------
@@ -1031,7 +1031,7 @@ class StressElmer(Stress):
         self.get_meshsolution(output)
 
     def solve_FEA(self, output) -> None:
-        """Solve the FEA simulation
+        """Solve the FEA simulation.
 
         Parameters
         ----------

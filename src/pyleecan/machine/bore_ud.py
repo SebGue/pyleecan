@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class BoreUD(Bore):
-    """User Defined Bore shape
+    """User Defined Bore shape.
 
     Attributes
     ----------
@@ -34,7 +34,7 @@ class BoreUD(Bore):
     """Name of the bore (for save)"""
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
-        """Compute the periodicity factor of the Bore
+        """Compute the periodicity factor of the Bore.
 
         Parameters
         ----------
@@ -52,7 +52,7 @@ class BoreUD(Bore):
         return self.sym, False
 
     def get_bore_line(self, label=None, *, lam: Lamination) -> list:
-        """Return the bore line description
+        """Return the bore line description.
 
         Parameters
         ----------

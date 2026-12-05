@@ -24,7 +24,7 @@ import pytest
 
 class Test_Slot_10_plot(object):
     def test_Lam_Wind_10_wind_22(self, tmp_path):
-        """Test machine plot with Slot 10 and winding rad=2, tan=2"""
+        """Test machine plot with Slot 10 and winding rad=2, tan=2."""
         print("\nTest plot Slot 10")
         plt.close("all")
         test_obj = MachineDFIM()
@@ -185,7 +185,7 @@ class Test_Slot_10_plot(object):
         assert stator.comp_angle_d_axis(machine=test_obj) == 0
 
     def test_plot_stator_true(self, tmp_path):
-        """Test if the plot is right with a stator LamSlotWind"""
+        """Test if the plot is right with a stator LamSlotWind."""
         plt.close("all")
         test_obj = MachineDFIM()
 

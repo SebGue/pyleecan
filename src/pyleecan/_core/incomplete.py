@@ -58,7 +58,7 @@ def required_fields(cls):
 
 
 def is_incomplete_allowed():
-    """True in an ``incomplete_allowed`` block"""
+    """True in an ``incomplete_allowed`` block."""
     return _ALLOWED.get()
 
 
@@ -108,7 +108,7 @@ def pop_empty(cls, data):
 
 
 def _no_function(*args, **kwargs):
-    """Placeholder of a function field during the validation"""
+    """Placeholder of a function field during the validation."""
 
 
 def _placeholder(annotation):

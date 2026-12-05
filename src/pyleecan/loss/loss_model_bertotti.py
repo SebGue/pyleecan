@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 
 class LossModelBertotti(LossModel):
-    """Bertotti Loss Model Class
+    """Bertotti Loss Model Class.
 
     Attributes
     ----------
@@ -48,7 +48,7 @@ class LossModelBertotti(LossModel):
 
     def comp_coeff(self, material: Material) -> tuple[float, float, float, float]:
         """Enables to compute the coefficients of the loss model with a curve fitting
-        on loss data stored in the material (stored in self.k_hy, self.k_ed, self.k_ex)
+        on loss data stored in the material (stored in self.k_hy, self.k_ed, self.k_ex).
 
         Parameters
         ----------
@@ -73,7 +73,7 @@ class LossModelBertotti(LossModel):
         ]
 
         def comp_loss(xdata, *free_parameters):
-            """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+            """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density.
 
             Parameters
             ----------
@@ -126,7 +126,7 @@ class LossModelBertotti(LossModel):
         output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate loss density in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Bertotti model
+        assuming power density is given by a Bertotti model.
 
             Pcore = k_hy * f * B^2 + k_ed * (f B)^2 + k_ex * (f B)^1.5
 
@@ -291,8 +291,9 @@ class LossModelBertotti(LossModel):
     def comp_loss_freq(
         self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
-        """Calculate loss density in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Bertotti model depending on frequency:
+        """Calculate loss density in iron core given by group "stator core" or "rotor core".
+
+        The power density is given by a Bertotti model depending on frequency:
 
             Pcore = k_hy * f * B^(alpha_B) + k_ed * (f B)^2 + k_ex * (f B)^1.5
 
@@ -423,7 +424,7 @@ class LossModelBertotti(LossModel):
         output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate loss density over time in iron core given by group "stator core" or "rotor core"
-        assuming power density is given by a Bertotti model
+        assuming power density is given by a Bertotti model.
 
         The equations are given in :
         A Dynamic Core Loss Model for Soft Ferromagnetic and Power Ferrite Materials in Transient Finite Element Analysis.
@@ -594,7 +595,7 @@ class LossModelBertotti(LossModel):
     def comp_loss_val(
         xdata: np.ndarray, k_hy: float, k_ed: float, k_ex: float, alpha_B: float
     ) -> np.ndarray:
-        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density.
 
         Parameters
         ----------
@@ -621,7 +622,7 @@ class LossModelBertotti(LossModel):
         return k_hy * f * B**alpha_B + k_ed * (f * B) ** 2 + k_ex * (f * B) ** 1.5
 
     def plot_fitting(self, material: Material, is_show_fig: bool = True) -> None:
-        """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material
+        """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material.
 
         Parameters
         ----------

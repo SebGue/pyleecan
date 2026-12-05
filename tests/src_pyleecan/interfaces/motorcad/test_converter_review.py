@@ -61,21 +61,21 @@ def test_notch(converter):
 
 
 def test_winding_layer():
-    """The dict of the other rules was lost (None)"""
+    """The dict of the other rules was lost (None)."""
     rule = RuleComplex(fct_name="winding_layer", folder="MotorCAD")
     other_dict = {"[Dimensions]": {"a": 1}}
     assert rule.convert_to_other(other_dict, None, {}) is other_dict
 
 
 def test_rule_without_path():
-    """The keys and the path of a rule are required"""
+    """The keys and the path of a rule are required."""
     with pytest.raises(CheckTypeError, match="other_key_list, P_obj_path"):
         RuleSimple()
 
 
 @pytest.mark.parametrize("name", ["SPMSM_015", "SCIM_5kw_Zaheer"])
 def test_machine_to_other(name):
-    """Whole conversion; the materials are not converted"""
+    """Whole conversion; the materials are not converted."""
     machine = load_machine(name)
     machine.stator.slot = SlotW21(
         Zs=machine.stator.slot.Zs,
@@ -95,7 +95,7 @@ def test_machine_to_other(name):
 
 
 def test_notch_to_P():
-    """Notch in a machine without notch"""
+    """Notch in a machine without notch."""
     machine = load_machine("SPMSM_015")
     set_empty(machine.rotor, "notch")  # Older files
     converter = ConvertMC(machine=machine, is_P_to_other=False)

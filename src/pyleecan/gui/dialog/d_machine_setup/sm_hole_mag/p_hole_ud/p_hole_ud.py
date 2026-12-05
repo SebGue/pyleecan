@@ -16,7 +16,7 @@ from pyleecan._core.errors import SlotCheckError
 
 
 class PHoleMUD(Ui_PHoleMUD, QWidget):
-    """Page to set the Hole from DXF"""
+    """Page to set the Hole from DXF."""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -28,7 +28,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
     """Hole class of the page"""
 
     def __init__(self, hole=None, material_dict=None, lam=None, machine=None):
-        """Initialize the widget according to hole
+        """Initialize the widget according to hole.
 
         Parameters
         ----------
@@ -77,7 +77,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
         self.w_path_json.pathChanged.connect(self.load_hole)
 
     def update_mag_list(self):
-        """Update the material selector list according to hole magnet"""
+        """Update the material selector list according to hole magnet."""
         # Set void material
         self.w_mat_0.update_widget(self.hole, "mat_void", self.material_dict, machine=self.machine)
         # Remove previous widget:
@@ -105,7 +105,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
             )
 
     def update_graph(self):
-        """Plot the lamination with/without the hole"""
+        """Plot the lamination with/without the hole."""
         # Use a copy to avoid changing the main object
         lam = self.lam.model_copy(deep=True)
         try:
@@ -125,7 +125,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
         self.w_viewer.draw()
 
     def load_hole(self):
-        """Load the selected json file and display the hole"""
+        """Load the selected json file and display the hole."""
         # Check that the json file is correct
         try:
             hole = load(self.w_path_json.get_path())
@@ -168,7 +168,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
         self.emit_save()
 
     def open_dxf_hole(self):
-        """Open the GUI to define the HoleUD"""
+        """Open the GUI to define the HoleUD."""
         # Init GUI with lamination parameters
         try:
             self.dxf_gui = DXF_Hole(
@@ -182,7 +182,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
             log_error(self, "Error opening DXF import GUI for Hole:\n" + str(e))
 
     def set_dxf_path(self):
-        """Update the hole according to the file defined by DXF_Hole"""
+        """Update the hole according to the file defined by DXF_Hole."""
         # Get the saving path from DXF_Hole
         assert self.dxf_gui is not None  # called by the DXF window
         self.w_path_json.set_path_txt(self.dxf_gui.save_path)
@@ -191,7 +191,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
         self.dxf_gui = None
 
     def comp_output(self):
-        """Compute and display the hole output
+        """Compute and display the hole output.
 
         Parameters
         ----------
@@ -239,7 +239,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
             self.out_Rmax.setText("Rmax : ?")
 
     def check(self):
-        """Check that the current machine have all the needed field set
+        """Check that the current machine have all the needed field set.
 
         Parameters
         ----------
@@ -259,5 +259,5 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
             return str(error)
 
     def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+        """Send a saveNeeded signal to the DMachineSetup."""
         self.saveNeeded.emit()

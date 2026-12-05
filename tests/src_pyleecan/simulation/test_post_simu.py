@@ -14,7 +14,7 @@ class ExamplePostMethod(PostMethod):
 
 
 def test_post_simu():
-    """Test the simulation.post_list"""
+    """Test the simulation.post_list."""
 
     Toyota_Prius = load_machine("Toyota_Prius")
 

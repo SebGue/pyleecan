@@ -42,11 +42,11 @@ slotW24_test.append(
 
 
 class Test_SlotW24_meth(object):
-    """pytest for SlotW24 methods"""
+    """Pytest for SlotW24 methods."""
 
     @pytest.mark.parametrize("test_dict", slotW24_test)
     def test_schematics(self, test_dict):
-        """Check that the schematics is correct"""
+        """Check that the schematics is correct."""
         test_obj = test_dict["test_obj"]
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
@@ -72,7 +72,7 @@ class Test_SlotW24_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW24_test)
     def test_build_geometry_active(self, test_dict):
-        """Check that the active geometry is correctly split"""
+        """Check that the active geometry is correctly split."""
         test_obj = test_dict["test_obj"]
         surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
@@ -108,7 +108,7 @@ class Test_SlotW24_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW24_test)
     def test_comp_surface(self, test_dict):
-        """Check that the computation of the surface is correct"""
+        """Check that the computation of the surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface(lam=test_obj)
 
@@ -124,7 +124,7 @@ class Test_SlotW24_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW24_test)
     def test_comp_surface_active(self, test_dict):
-        """Check that the computation of the winding surface is correct"""
+        """Check that the computation of the winding surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
@@ -140,7 +140,7 @@ class Test_SlotW24_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW24_test)
     def test_comp_surface_opening(self, test_dict):
-        """Check that the computation of the opening surface is correct"""
+        """Check that the computation of the opening surface is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_surface_opening(lam=test_obj)
         assert result == 0
@@ -151,7 +151,7 @@ class Test_SlotW24_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW24_test)
     def test_comp_height(self, test_dict):
-        """Check that the computation of the height is correct"""
+        """Check that the computation of the height is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_height(lam=test_obj)
 
@@ -167,7 +167,7 @@ class Test_SlotW24_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW24_test)
     def test_comp_angle_opening(self, test_dict):
-        """Check that the computation of the average opening angle iscorrect"""
+        """Check that the computation of the average opening angle iscorrect."""
         test_obj = test_dict["test_obj"]
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         b = test_dict["Ao"]
@@ -180,7 +180,7 @@ class Test_SlotW24_meth(object):
 
     @pytest.mark.parametrize("test_dict", slotW24_test)
     def test_comp_angle_active_eq(self, test_dict):
-        """Check that the computation of the average angle is correct"""
+        """Check that the computation of the average angle is correct."""
         test_obj = test_dict["test_obj"]
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
@@ -190,7 +190,7 @@ class Test_SlotW24_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
     def test_check_error(self):
-        """Check that the check method is correctly raising an error"""
+        """Check that the check method is correctly raising an error."""
         lam = LamSlot(is_internal=True, Rext=0.1325)
         lam.slot = SlotW24(Zs=69, H2=0.0015, W3=12e-3)
 
@@ -198,7 +198,7 @@ class Test_SlotW24_meth(object):
             lam.slot.check(lam=lam)
 
     def test_get_surface_X(self):
-        """Check that the get_surface_X works when stator = false"""
+        """Check that the get_surface_X works when stator = false."""
         lam = LamSlot(is_internal=True, Rext=0.1325, is_stator=False)
         lam.slot = SlotW24(Zs=6, H2=30e-3, W3=12e-3)
         result = lam.slot.get_surface_active(lam=lam)

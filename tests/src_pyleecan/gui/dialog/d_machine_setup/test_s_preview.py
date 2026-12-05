@@ -57,7 +57,7 @@ load_preview_test = [SCIM_dict, IPMSM_dict]
 # python -m pytest ./tests/src_pyleecan/gui/dialog/d_machine_setup/test_s_preview.py
 class TestSPreview(object):
     def setup_method(self):
-        """Setup the workspace and the GUI"""
+        """Setup the workspace and the GUI."""
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
@@ -66,7 +66,7 @@ class TestSPreview(object):
 
     @classmethod
     def setup_class(cls):
-        """Start the app for the test"""
+        """Start the app for the test."""
         print("\nStart Test TestSPreview")
         if not QtWidgets.QApplication.instance():
             cls.app = QtWidgets.QApplication(sys.argv)
@@ -75,13 +75,13 @@ class TestSPreview(object):
 
     @classmethod
     def teardown_class(cls):
-        """Exit the app after all the test"""
+        """Exit the app after all the test."""
         cls.app.quit()
 
     @pytest.mark.parametrize("test_dict", load_preview_test)
     @pytest.mark.femm
     def test_load(self, test_dict, tmp_path):
-        """Check that you can load a machine"""
+        """Check that you can load a machine."""
         assert isfile(test_dict["file_path"])
 
         return_value = (test_dict["file_path"], "Json (*.json)")

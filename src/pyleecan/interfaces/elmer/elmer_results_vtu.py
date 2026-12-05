@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 
 class ElmerResultsVTU(Elmer):
-    """Class to get Elmer simulation results from a VTU file
+    """Class to get Elmer simulation results from a VTU file.
 
     Attributes
     ----------
@@ -46,7 +46,7 @@ class ElmerResultsVTU(Elmer):
     """Dict containing the data names to store"""
 
     def build_meshsolution(self) -> MeshSolution:
-        """Get the mesh and solution data from an Elmer VTU results file
+        """Get the mesh and solution data from an Elmer VTU results file.
 
         Parameters
         ----------
