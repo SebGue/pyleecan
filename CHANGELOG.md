@@ -419,6 +419,9 @@ v2 is faster.
   entries of v1 removed).
 - **FEMM commands of pyfemm** (official): the 610 copied wrappers of the handler are replaced by the
   functions of pyfemm, sending through the connection of each handler (`femm_handler.py`: 2800 -> 230 lines).
+- **Contributors**: `CONTRIBUTING.md` (bug reports, changes, tests, CHANGELOG, AI agents), issue forms for the bugs
+  and the features, template of pull request (test, CHANGELOG, public API), `SECURITY.md` (private report of a
+  vulnerability; a file loaded can run a function it holds).
 - **One configuration file** (`pyproject.toml`): build (`uv`), dependencies locked (`uv.lock`),
   pytest, coverage, ruff, ty, tox.
 - **Minimum versions tested**: a CI job installs the direct dependencies at the lowest versions of

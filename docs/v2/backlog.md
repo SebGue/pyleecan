@@ -259,14 +259,11 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
 - [ ] Release workflow ready (`.github/workflows/release.yml`, 2026-12-05); left to the maintainer, once
       (`docs/developer/release.md`): the trusted publisher of `pyleecan` on PyPI (workflow `release.yml`,
       environment `pypi`), the environment `pypi` on GitHub, the repository enabled on Zenodo; a first pre-release
-      tag (`v2.0.0a1`) to try the workflow.
-- [ ] GitHub files with `CONTRIBUTING.md`: issue template for the bugs (versions of pyleecan, Python, OS, FEMM; a
-      script or file reproducing it), template of pull request (test, CHANGELOG entry, CI green), `SECURITY.md`
-      (how to report a vulnerability; a file loaded can run a function given by its source).
-- [ ] `CONTRIBUTING.md` and `CITATION.cff` at the root (phase2_release.md Step 9): the first points to the developer
-      guide (bug reports, changes, tests, CHANGELOG, AI agents); the second gives the citation of the release
-      (GitHub button, Zenodo DOI), authors and ORCID to ask the maintainer, validated by `cffconvert`, its version
-      tested equal to the one of `pyproject.toml`.
+      tag (`v2.0.0a1`) to try the workflow; the private reports of vulnerabilities enabled (Settings, Security:
+      `SECURITY.md` points to them).
+- [ ] `CITATION.cff` at the root (phase2_release.md Step 9): the citation of the release (GitHub button, Zenodo DOI),
+      validated by `cffconvert`, its version tested equal to the one of `pyproject.toml`; authors and ORCID to ask the
+      maintainer.
 - [ ] Tutorials rewritten for v2 (outdated, written for v1; the webinar notebooks use classes removed in v1 already).
 - [ ] User documentation and release note, with the public imports; say that a file with a function given by its
       source runs it when it is loaded (as in v1).

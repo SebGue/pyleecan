@@ -1,0 +1,41 @@
+name: Bug report
+description: Something of pyleecan does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. A short script or file which reproduces the problem is the fastest way to a fix.
+        Questions on how to use pyleecan: the documentation, https://eomys.github.io/pyleecan/
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: A short script (machines of the library, `load_machine("Toyota_Prius")`, if possible), or a file attached.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error and log
+      description: The whole traceback, and the end of the log file (`pyleecan.log` in the user folder, `pyleecan.USER_DIR`).
+      render: text
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: |
+        The output of:
+        `python -c "import sys, platform, pyleecan; print(pyleecan.__version__, sys.version, platform.platform())"`
+        and the version of FEMM if a simulation uses it (4.2 or 5.0).
+      render: text
+    validations:
+      required: true

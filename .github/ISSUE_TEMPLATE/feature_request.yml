@@ -1,0 +1,22 @@
+name: Feature request
+description: A model, a machine, a result or a tool pyleecan does not have yet
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Need
+      description: What you want to compute or do, and for which machine or study.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How it could work, with references (articles, books) for a physical model.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I could write it (see CONTRIBUTING.md)

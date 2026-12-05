@@ -277,7 +277,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
         Jupyter notebook like the other tutorials (marimo is not a dependency yet): converted with them.
 - [ ] Release note, first: save the `.pkl` files as `.json` or `.h5` with v1
       before upgrading; `pip install "pyleecan<2"` to stay on v1.
-- [ ] `CONTRIBUTING.md` at the root (decided 2026-12-05): shown by GitHub to the contributors (new issue, pull
+- [x] `CONTRIBUTING.md` at the root (decided and written 2026-12-05): shown by GitHub to the contributors (new issue, pull
       request); short, it points to the developer guide (`docs/developer/`: setup with `uv`, tests, conventions,
       writing a class) and says how to report a bug, propose a change (branch, tests, CHANGELOG entry, CI green)
       and use an AI agent (`CLAUDE.md`).
@@ -293,7 +293,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
       `Typing :: Typed` and `Operating System` (Windows, Linux; macOS once its CI ran); tested
       (`tests/packaging/test_packaging.py`).
 - [x] Dependabot (2026-12-05, `.github/dependabot.yml`): GitHub Actions and `uv.lock` every week (the job `lowest` keeps the minimum versions tested).
-- [ ] GitHub files with `CONTRIBUTING.md`: issue template for the bugs (versions, a reproducing script or file),
+- [x] GitHub files with `CONTRIBUTING.md` (2026-12-05): issue template for the bugs (versions, a reproducing script or file),
       template of pull request (test, CHANGELOG, CI), `SECURITY.md` (a file loaded can run a function given by its
       source).
 - [ ] Code comments naming the migration ("PLAN.md Step N", legacy paths)
