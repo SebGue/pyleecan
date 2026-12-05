@@ -1,3 +1,5 @@
+"""Affine function normalization (slope x axis + offset)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

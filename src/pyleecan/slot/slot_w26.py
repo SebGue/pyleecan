@@ -1,3 +1,5 @@
+"""Semi-closed slot made of two circles (radius R1 near the opening, R2 at the bottom) and straight sides."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,7 +43,7 @@ if TYPE_CHECKING:
 
 
 class SlotW26(Slot):
-    """SlotW26
+    """Semi-closed slot made of two circles (radius R1 near the opening, R2 at the bottom) and straight sides
 
     Attributes
     ----------

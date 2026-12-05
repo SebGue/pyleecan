@@ -1,3 +1,5 @@
+"""Dialog of the options of the GUI."""
+
 
 from PySide6.QtWidgets import QDialog
 

@@ -1,7 +1,8 @@
 """Docstrings: one for each class, function and method, which matches the signature.
 
 A one-line docstring is enough when it says everything. A section, when there is one, is
-complete: every parameter, and no other one.
+complete: every parameter, and no other one. Every module has a docstring (``__init__.py`` apart),
+and the summary of a class describes it, not only its name.
 """
 
 import ast
@@ -130,6 +131,12 @@ def problems(qualified, function, owner):
             yield f"{name} is documented twice"
 
 
+def class_summary(node):
+    """First paragraph of the docstring of a class, before any section."""
+    head = "\n".join(sections(ast.get_docstring(node) or "")[""]).strip()
+    return head.split("\n\n")[0]
+
+
 @pytest.mark.parametrize(
     "name, path", [pytest.param(*item, id=item[0]) for item in modules()]
 )
@@ -137,11 +144,14 @@ def test_docstrings(name, path):
     tree = ast.parse(path.read_text(encoding="utf-8"))
     found = []
     classes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)]
-    if not (classes or ast.get_docstring(tree)) and path.name != "__init__.py":
+    if not ast.get_docstring(tree) and path.name != "__init__.py":
         found.append("module: no docstring")
     for node in classes:
-        if not (ast.get_docstring(node) or "").strip():
-            found.append(f"{node.name}: no docstring")
+        summary = class_summary(node)
+        if not summary:
+            found.append(f"{node.name}: no summary")
+        elif summary.rstrip(".").replace(" ", "") == node.name:
+            found.append(f"{node.name}: the summary is the name of the class")
     for qualified, function, owner in functions(tree):
         for problem in problems(qualified, function, owner):
             found.append(f"{qualified} (line {function.lineno}): {problem}")

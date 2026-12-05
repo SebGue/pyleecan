@@ -1,3 +1,5 @@
+"""Main Output object: gather all the outputs of all the modules."""
+
 from __future__ import annotations
 
 from inspect import signature

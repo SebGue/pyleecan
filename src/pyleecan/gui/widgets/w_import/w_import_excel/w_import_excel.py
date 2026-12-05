@@ -1,3 +1,5 @@
+"""Widget to define an ImportMatrixXls."""
+
 from os.path import isfile
 from typing import Any
 

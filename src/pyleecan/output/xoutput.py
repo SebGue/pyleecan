@@ -1,3 +1,5 @@
+"""XOutput object: gather all the outputs of all the modules for multiple simulations."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar

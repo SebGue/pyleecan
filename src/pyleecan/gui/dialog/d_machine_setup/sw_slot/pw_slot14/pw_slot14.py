@@ -1,3 +1,5 @@
+"""Page to set the Slot Type 14."""
+
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.ui_pw_slot14 import Ui_PWSlot14
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import H1_UNITS, WedgeTypePage
 from pyleecan.slot.slot_w14 import SlotW14

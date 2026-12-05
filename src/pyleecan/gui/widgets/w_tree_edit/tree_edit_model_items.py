@@ -1,3 +1,5 @@
+"""Items of the TreeEditModel: Pyleecan objects and unknown values."""
+
 class ObjectItem:
     """TreeEditModel item class."""
 

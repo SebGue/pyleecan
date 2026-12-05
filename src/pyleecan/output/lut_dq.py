@@ -1,3 +1,5 @@
+"""Look-up table on a grid of dq currents."""
+
 from __future__ import annotations
 
 from typing import Any, ClassVar

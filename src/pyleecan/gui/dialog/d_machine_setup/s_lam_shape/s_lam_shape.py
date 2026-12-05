@@ -1,3 +1,5 @@
+"""Step to define the Lamination Shape and parameters."""
+
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM

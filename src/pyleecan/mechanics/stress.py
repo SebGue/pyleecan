@@ -1,3 +1,5 @@
+"""Stress model of the mechanical model (abstract): the deformations and stresses of the machine."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

@@ -1,3 +1,5 @@
+"""Gather the loss module outputs."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal, cast

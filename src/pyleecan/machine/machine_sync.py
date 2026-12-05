@@ -1,3 +1,5 @@
+"""Abstract class for synchronous machine."""
+
 from __future__ import annotations
 
 from pyleecan.machine.machine import Machine

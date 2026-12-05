@@ -1,3 +1,5 @@
+"""Lamination with Slot filled with winding."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar

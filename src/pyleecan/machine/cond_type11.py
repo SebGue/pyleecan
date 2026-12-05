@@ -1,3 +1,5 @@
+"""Parallel stranded conductor consisting of at least a single rectangular wire."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

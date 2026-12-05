@@ -1,3 +1,5 @@
+"""Post-processing to do a plot which is a method of Output or other class if attribute is not None."""
+
 from __future__ import annotations
 
 import os

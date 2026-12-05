@@ -1,3 +1,5 @@
+"""Material Library Dialog to view and modify material data."""
+
 from logging import getLogger
 from os import makedirs, remove
 from os.path import abspath, basename, dirname, join

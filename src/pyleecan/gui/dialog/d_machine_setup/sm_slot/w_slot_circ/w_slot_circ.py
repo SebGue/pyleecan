@@ -1,3 +1,5 @@
+"""Page to set the Slot Circular."""
+
 from pyleecan._core.errors import SlotCheckError
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.ui_w_slot_circ import Ui_WSlotCirc
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage

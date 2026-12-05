@@ -1,3 +1,5 @@
+"""Sections of an Elmer Solver Input File, and the values written in them."""
+
 from __future__ import annotations
 
 from io import StringIO
@@ -203,7 +205,7 @@ class Variable:
 
 
 class MATC:
-    """MATC expression"""
+    """MATC expression of Elmer, written `MATC "expression"`"""
 
     def __init__(self, expr=None) -> None:
         self.expr = expr

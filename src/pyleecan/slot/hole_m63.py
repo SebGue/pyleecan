@@ -1,3 +1,5 @@
+"""Hole under the bore with one magnet, with a curved or flat top."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -36,7 +38,7 @@ if TYPE_CHECKING:
 
 
 class HoleM63(HoleMag):
-    """Hole M63
+    """Hole under the bore with one magnet, with a curved or flat top
 
     Attributes
     ----------

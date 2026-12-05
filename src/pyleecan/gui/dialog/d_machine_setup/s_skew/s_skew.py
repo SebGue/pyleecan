@@ -1,3 +1,5 @@
+"""Step to setup the main lamination parameters."""
+
 from typing import cast
 
 from numpy import pi

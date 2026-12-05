@@ -1,3 +1,5 @@
+"""Class to setup the Elmer Solver Input File."""
+
 from __future__ import annotations
 
 from io import StringIO

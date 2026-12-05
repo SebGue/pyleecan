@@ -1,3 +1,5 @@
+"""Notches of a lamination (abstract)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -10,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class Notch(PyleecanModel):
-    """Notch
+    """Notches of a lamination (abstract)
 
     Attributes
     ----------

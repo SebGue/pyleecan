@@ -1,3 +1,5 @@
+"""Lamination with Hole with or without magnet or winding."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

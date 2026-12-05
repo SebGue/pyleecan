@@ -1,3 +1,5 @@
+"""Abstract class for fields (time or frequency domain)."""
+
 from __future__ import annotations
 
 import csv

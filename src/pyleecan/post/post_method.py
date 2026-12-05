@@ -1,3 +1,5 @@
+"""Abstract class for post-processing defined in the method run."""
+
 from __future__ import annotations
 
 from pyleecan.post.post import Post

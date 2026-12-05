@@ -1,3 +1,5 @@
+"""Rule of conversion: a parameter copied, with a scaling."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -9,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class RuleSimple(Rule):
-    """simple rules
+    """Rule of conversion: a parameter copied, with a scaling
 
     Attributes
     ----------

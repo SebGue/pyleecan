@@ -1,3 +1,5 @@
+"""Gather the geometrical and the global outputs of a lamination."""
+
 from __future__ import annotations
 
 from typing import Any

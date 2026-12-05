@@ -1,3 +1,5 @@
+"""Result of a use case: the output of its simulation, the values asked, the comparison with the references."""
+
 from __future__ import annotations
 
 from typing import Any, Literal

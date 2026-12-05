@@ -1,3 +1,5 @@
+"""Class for 2D or 3D vector fields (time or frequency domain)."""
+
 from __future__ import annotations
 
 from copy import copy

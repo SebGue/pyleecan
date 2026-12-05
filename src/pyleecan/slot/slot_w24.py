@@ -1,3 +1,5 @@
+"""Open slot with constant tooth width (W3)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -39,7 +41,7 @@ if TYPE_CHECKING:
 
 
 class SlotW24(Slot):
-    """SlotW24
+    """Open slot with constant tooth width (W3)
 
     Attributes
     ----------

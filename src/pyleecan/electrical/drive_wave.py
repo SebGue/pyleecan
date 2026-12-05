@@ -1,3 +1,5 @@
+"""Drive to generate a wave according to an Import object."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

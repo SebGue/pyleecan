@@ -1,3 +1,5 @@
+"""Step to setup the Machine dimension."""
+
 from pyleecan._core.incomplete import set_empty
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.ui_s_machine_dimension import (

@@ -1,3 +1,5 @@
+"""Table to display the main paramaters of the machine."""
+
 from typing import Any
 
 from os.path import join

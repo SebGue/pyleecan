@@ -1,3 +1,5 @@
+"""Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast

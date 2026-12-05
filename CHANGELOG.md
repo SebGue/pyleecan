@@ -321,8 +321,10 @@ v2 is faster.
 - **Unmaintained libraries in the package**: SciDataTool (now a sub-package with the same class
   system), SWAT-EM and SMOOT (`pyleecan._vendor`, licenses and local changes listed). One
   repository, one release, no version to keep compatible.
-- **Docstrings** for every class, function, method and attribute (labels, colors, delays, signals...), checked
-  with the signatures by a test.
+- **Docstrings** for every module, class, function, method and attribute (labels, colors, delays, signals...),
+  checked with the signatures by a test. A class module starts with the summary of its class; a class summary
+  describes it (the slots, holes and poles described by their shape, not by their name: `SlotW11`: "Semi-closed
+  trapezoidal slot with wedge and rounded bottom corners (radius R1)"), the errors say when they are raised.
 - **FEMM commands of pyfemm** (official): the 610 copied wrappers of the handler are replaced by the
   functions of pyfemm, sending through the connection of each handler (`femm_handler.py`: 2800 -> 230 lines).
 - **One configuration file** (`pyproject.toml`): build (`uv`), dependencies locked (`uv.lock`),

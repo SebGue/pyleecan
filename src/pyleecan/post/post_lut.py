@@ -1,3 +1,5 @@
+"""Class to generate a LUT after the corresponding simulation."""
+
 from __future__ import annotations
 
 import os

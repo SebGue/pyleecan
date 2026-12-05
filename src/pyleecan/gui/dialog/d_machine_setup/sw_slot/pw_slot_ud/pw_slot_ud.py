@@ -1,3 +1,5 @@
+"""Page to set the slot from DXF."""
+
 from typing import Any
 
 from PySide6.QtCore import Qt, Signal

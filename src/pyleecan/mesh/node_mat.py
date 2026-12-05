@@ -1,3 +1,5 @@
+"""Class to define nodes coordinates and getter."""
+
 from __future__ import annotations
 
 from typing import ClassVar, Optional, Union

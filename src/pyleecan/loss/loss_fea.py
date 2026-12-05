@@ -1,3 +1,5 @@
+"""Simplified loss module, with predefined loss models for a quick setup."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

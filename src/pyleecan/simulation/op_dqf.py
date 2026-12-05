@@ -1,3 +1,5 @@
+"""Operating Point defined in DQH frame for WRSM."""
+
 from __future__ import annotations
 
 from pydantic import Field

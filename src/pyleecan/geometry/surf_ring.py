@@ -1,3 +1,5 @@
+"""SurfRing is a surface between two closed surfaces (lamination surfaces for instance)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

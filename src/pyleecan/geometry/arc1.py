@@ -1,3 +1,5 @@
+"""An arc between two points (defined by a radius)."""
+
 from __future__ import annotations
 
 import numpy as np

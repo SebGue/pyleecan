@@ -1,3 +1,5 @@
+"""Abstract class for Data Import/Generation."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

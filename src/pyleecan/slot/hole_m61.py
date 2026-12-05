@@ -1,3 +1,5 @@
+"""U-shaped hole in two symmetric halves, with up to four rectangular magnets."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -44,7 +46,7 @@ if TYPE_CHECKING:
 
 
 class HoleM61(HoleMag):
-    """Hole M61
+    """U-shaped hole in two symmetric halves, with up to four rectangular magnets
 
     Attributes
     ----------

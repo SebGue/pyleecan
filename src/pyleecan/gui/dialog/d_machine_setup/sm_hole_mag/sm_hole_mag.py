@@ -1,3 +1,5 @@
+"""Step to set several Holes."""
+
 from typing import cast
 
 from logging import getLogger

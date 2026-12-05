@@ -1,3 +1,5 @@
+"""TreeView widget to show pyleecan classes structured by their inheritance, with the selected class description."""
+
 
 from PySide6 import QtGui
 from PySide6.QtCore import Qt

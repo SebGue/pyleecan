@@ -1,3 +1,5 @@
+"""To generate a toothsaw vector."""
+
 from __future__ import annotations
 
 import numpy as np

@@ -1,3 +1,5 @@
+"""Input to start the electrical module with voltage input."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

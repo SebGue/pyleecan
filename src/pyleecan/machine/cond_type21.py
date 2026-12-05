@@ -1,3 +1,5 @@
+"""Single rectangular conductor, to be used for the conductor of LamSquirrelCage."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

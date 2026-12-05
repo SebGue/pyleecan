@@ -1,3 +1,5 @@
+"""Abstract class for all kinds of data."""
+
 from __future__ import annotations
 
 import os

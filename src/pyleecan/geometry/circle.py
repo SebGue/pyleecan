@@ -1,3 +1,5 @@
+"""Circle define by the center of circle(point_ref), the label and the radius."""
+
 from __future__ import annotations
 
 from typing import Any

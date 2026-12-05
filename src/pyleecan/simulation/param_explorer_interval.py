@@ -1,3 +1,5 @@
+"""Define a set of value (for parameter sweep) on interval."""
+
 from __future__ import annotations
 
 import numpy as np

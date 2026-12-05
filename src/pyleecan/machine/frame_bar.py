@@ -1,3 +1,5 @@
+"""Machine frame with polar structural bars between frame and outer lamination."""
+
 from __future__ import annotations
 
 from copy import deepcopy

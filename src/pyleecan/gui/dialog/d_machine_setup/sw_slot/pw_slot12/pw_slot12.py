@@ -1,3 +1,5 @@
+"""Page to set the Slot Type 12."""
+
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.ui_pw_slot12 import Ui_PWSlot12
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 from pyleecan.slot.slot_w12 import SlotW12

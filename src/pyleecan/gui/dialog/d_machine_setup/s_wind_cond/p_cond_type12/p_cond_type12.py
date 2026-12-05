@@ -1,3 +1,5 @@
+"""Page to set the Conductor Type 12."""
+
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import CondPage, is_single
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.ui_p_cond_type12 import (
     Ui_PCondType12,

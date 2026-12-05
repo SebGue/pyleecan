@@ -1,3 +1,5 @@
+"""A SpinBox Widget which allows to validate with enter key."""
+
 from PySide6.QtWidgets import QSpinBox
 
 

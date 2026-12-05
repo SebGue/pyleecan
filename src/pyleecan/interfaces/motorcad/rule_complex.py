@@ -1,3 +1,5 @@
+"""Rule of conversion: a function converting several parameters."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -12,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class RuleComplex(Rule):
-    """complex rules
+    """Rule of conversion: a function converting several parameters
 
     Attributes
     ----------

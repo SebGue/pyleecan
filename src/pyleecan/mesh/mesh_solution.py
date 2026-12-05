@@ -1,3 +1,5 @@
+"""Abstract class to associate a mesh with one or several solutions."""
+
 from __future__ import annotations
 
 import os

@@ -1,3 +1,5 @@
+"""Class to get Elmer simulation results from a VTU file."""
+
 from __future__ import annotations
 
 import os

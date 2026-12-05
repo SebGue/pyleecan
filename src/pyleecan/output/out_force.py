@@ -1,3 +1,5 @@
+"""Gather the structural module outputs."""
+
 from __future__ import annotations
 
 

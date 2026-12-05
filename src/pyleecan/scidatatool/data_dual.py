@@ -1,3 +1,5 @@
+"""Class for fields defined in both time and freq domains."""
+
 from __future__ import annotations
 
 

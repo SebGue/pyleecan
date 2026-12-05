@@ -1,3 +1,5 @@
+"""Main window, with a sidebar to choose the widget shown."""
+
 from __future__ import annotations
 
 import sys

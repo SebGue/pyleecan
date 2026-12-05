@@ -1,3 +1,5 @@
+"""Semi-closed trapezoidal slot with wedge and rounded bottom corners (radius R1)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -47,7 +49,7 @@ if TYPE_CHECKING:
 
 
 class SlotW11(Slot):
-    """SlotW11
+    """Semi-closed trapezoidal slot with wedge and rounded bottom corners (radius R1)
 
     Attributes
     ----------

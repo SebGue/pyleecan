@@ -1,3 +1,5 @@
+"""Loss module object that contain the loss models."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar

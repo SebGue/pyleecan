@@ -1,3 +1,5 @@
+"""Use a DXF to define a lamination."""
+
 from __future__ import annotations
 
 from typing import Any

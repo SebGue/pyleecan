@@ -210,20 +210,7 @@ class M1C_RingTooLarge(MachineCheckError):
 
 
 class M1C_SquirrelCagePError(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    winding
-        have a different p value as the rotor one
-
-    """
+    """The stator and rotor windings of a MachineSCIM have different numbers of pole pairs"""
 
 
 class M1C_WrongRotor(MachineCheckError):
@@ -231,20 +218,7 @@ class M1C_WrongRotor(MachineCheckError):
 
 
 class M1C_WrongStator(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Winding
-
-    """
+    """The stator of a MachineSCIM is not a LamSlotWind"""
 
 
 class M2C_MagnetTooLarge(MachineCheckError):
@@ -252,156 +226,39 @@ class M2C_MagnetTooLarge(MachineCheckError):
 
 
 class M2C_PError(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    values
-
-
-    """
+    """The stator and rotor of a MachineSIPMSM have different numbers of pole pairs"""
 
 
 class M2C_WrongRotor(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    Magnet
-
-
-    """
+    """The rotor of a MachineSIPMSM is not a LamSlotM"""
 
 
 class M2C_WrongStator(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Winding
-
-    """
+    """The stator of a MachineSIPMSM is not a LamSlotWind"""
 
 
 class M3C_PError(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    values
-
-
-    """
+    """The stator and rotor of a MachineIPMSM have different numbers of pole pairs"""
 
 
 class M3C_WrongRotor(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Magnet
-
-    """
+    """The rotor of a MachineIPMSM is not a LamHole"""
 
 
 class M3C_WrongStator(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Winding
-
-    """
+    """The stator of a MachineIPMSM is not a LamSlotWind"""
 
 
 class M4C_PError(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    different
-        p value
-
-    """
+    """The stator and rotor windings of a MachineDFIM have different numbers of pole pairs"""
 
 
 class M4C_WrongRotor(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Winding
-
-    """
+    """The rotor of a MachineDFIM is not a LamSlotWind"""
 
 
 class M4C_WrongStator(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Winding
-
-    """
+    """The stator of a MachineDFIM is not a LamSlotWind"""
 
 
 class MC_AbstractError(MachineCheckError):
@@ -421,20 +278,7 @@ class MC_MecAirgapError(MachineCheckError):
 
 
 class MC_RotorDontFit(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    stator
-
-
-    """
+    """The rotor is too big to fit in the stator"""
 
 
 class MC_RotorIsStator(MachineCheckError):
@@ -442,54 +286,15 @@ class MC_RotorIsStator(MachineCheckError):
 
 
 class MC_ShaftTooBig(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    rotor
-
-
-    """
+    """The shaft is too big to fit in the rotor"""
 
 
 class MC_ShaftTooSmall(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    rotor
-
-
-    """
+    """The shaft is too small for the bore of the rotor"""
 
 
 class MC_StatorDontFit(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    rotor
-
-
-    """
+    """The stator is too big to fit in the rotor (outer rotor)"""
 
 
 class MC_StatorNotStator(MachineCheckError):
@@ -497,54 +302,15 @@ class MC_StatorNotStator(MachineCheckError):
 
 
 class MSy_PError(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    values
-
-
-    """
+    """The stator and rotor of a MachineSyRM have different numbers of pole pairs"""
 
 
 class MSy_WrongRotor(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Magnet
-
-    """
+    """The rotor of a MachineSyRM is not a LamHole"""
 
 
 class MSy_WrongStator(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Winding
-
-    """
+    """The stator of a MachineSyRM is not a LamSlotWind"""
 
 
 class MagnetIndexError(Exception):
@@ -580,7 +346,7 @@ class NotADictError(CheckError):
 
 
 class NotImplementedYetError(Exception):
-    """NotImplementedYetError"""
+    """The feature asked is not implemented yet"""
 
 
 class NotPlotableError(Exception):
@@ -607,7 +373,7 @@ class ParamExplorerError(Exception):
 
 
 class ParentMissingError(Exception):
-    """ParentMissingError"""
+    """The object needs its container (a lamination, a machine...), not given"""
 
 
 class PathImportError(Exception):
@@ -1047,20 +813,7 @@ class S60_WCheckError(SlotCheckError):
 
 
 class S60_WindError(SlotCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    winding
-
-
-    """
+    """SlotW60 only accepts a winding with Nrad=1 and Ntan=2"""
 
 
 class S60_WindHError(SlotCheckError):
@@ -1088,20 +841,7 @@ class S61_WCheckError(SlotCheckError):
 
 
 class S61_WindError(SlotCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    winding
-
-
-    """
+    """SlotW61 only accepts a winding with Nrad=1 and Ntan=2"""
 
 
 class S61_WindHError(SlotCheckError):
@@ -1165,20 +905,7 @@ class S63_W0CheckError(SlotCheckError):
 
 
 class S63_WindError(SlotCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    winding
-
-
-    """
+    """SlotW63 only accepts a winding with Nrad=1 and Ntan=2"""
 
 
 class SLSRPMOutterError(SlotCheckError):
@@ -1206,7 +933,7 @@ class SCC_WrongCond(SquirrelCageCheckError):
 
 
 class SurfaceError(Exception):
-    """Wrong surface"""
+    """Wrong surface: the surface is not valid for this operation"""
 
 
 class TrapezeBuildGeometryError(Exception):
@@ -1278,54 +1005,15 @@ class WindingT10DefQsError(WindingError):
 
 
 class WindingT1DefMsError(WindingError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    must
-        be 0
-
-    """
+    """Winding geometry not handled by the default winding matrix: give it with WindingUD"""
 
 
 class WindingT2DefNtError(WindingError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    must
-        be 0
-
-    """
+    """Wrong winding definition: all the teeth cannot be wound (Zs/qs/2 is not an integer)"""
 
 
 class WindingT5DefMsError(WindingError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    must
-        be 0
-
-    """
+    """Winding geometry not handled by the default winding matrix: give it with WindingUD"""
 
 
 class XOutputError(Exception):

@@ -1,3 +1,5 @@
+"""PolarArc defined by the center of object(point_ref), the label, the angle and the height."""
+
 from __future__ import annotations
 
 import numpy as np

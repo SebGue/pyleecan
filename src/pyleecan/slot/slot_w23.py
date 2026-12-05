@@ -1,3 +1,5 @@
+"""Semi-closed trapezoidal without fillet without wedge (rounded bottom)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar

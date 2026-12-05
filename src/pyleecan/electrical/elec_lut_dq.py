@@ -1,3 +1,5 @@
+"""Electrical model of a PMSM from a look-up table on a grid of dq currents."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

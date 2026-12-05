@@ -1,3 +1,5 @@
+"""Dialog to show and edit a material."""
+
 from typing import Any, cast
 from pyleecan._core.logger_context import get_logger
 from logging import getLogger

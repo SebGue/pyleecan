@@ -1,3 +1,5 @@
+"""Import mesh as meshMat."""
+
 from __future__ import annotations
 
 import os

@@ -1,3 +1,5 @@
+"""Trapeze defined by the center of symmetry(point_ref), the label, the polar angle, the height and the big and small weight."""
+
 from __future__ import annotations
 
 import numpy as np

@@ -1,3 +1,5 @@
+"""Semi-closed slot with constant tooth width (W3), wedge, and rounded top (R1) and bottom (R2) corners."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -35,7 +37,7 @@ if TYPE_CHECKING:
 
 
 class SlotW15(Slot):
-    """SlotW15
+    """Semi-closed slot with constant tooth width (W3), wedge, and rounded top (R1) and bottom (R2) corners
 
     Attributes
     ----------

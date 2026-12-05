@@ -1,3 +1,5 @@
+"""An arc between two points (defined by the begin point and a center and angle)."""
+
 from __future__ import annotations
 
 import numpy as np

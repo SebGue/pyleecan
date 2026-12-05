@@ -1,3 +1,5 @@
+"""Material electrical properties."""
+
 from __future__ import annotations
 
 import numpy as np

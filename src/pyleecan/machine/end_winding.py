@@ -1,3 +1,5 @@
+"""Abstract Class of the machine's end winding."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar

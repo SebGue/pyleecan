@@ -1,3 +1,5 @@
+"""Abstract geometry class (A line between two points)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar

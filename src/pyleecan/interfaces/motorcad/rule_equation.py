@@ -1,3 +1,5 @@
+"""Rule of conversion: parameters linked by an equation."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -11,7 +13,7 @@ if TYPE_CHECKING:
 
 
 class RuleEquation(Rule):
-    """simple rules
+    """Rule of conversion: parameters linked by an equation
 
     Attributes
     ----------

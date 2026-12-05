@@ -1,3 +1,5 @@
+"""Look-up table of a machine on a grid of dq currents, as a use case."""
+
 from __future__ import annotations
 
 from typing import Any, Literal

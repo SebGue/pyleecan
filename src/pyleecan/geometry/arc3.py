@@ -1,3 +1,5 @@
+"""Half circle define by two points."""
+
 from __future__ import annotations
 
 import numpy as np

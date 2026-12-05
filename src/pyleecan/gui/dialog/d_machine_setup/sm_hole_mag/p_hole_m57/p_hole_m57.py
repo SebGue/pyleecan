@@ -1,3 +1,5 @@
+"""Page to set the Hole Type 57."""
+
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
     OUT_MAGNET,
     OUT_SURFACE,

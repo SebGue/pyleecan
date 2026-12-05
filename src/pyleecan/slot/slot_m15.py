@@ -1,3 +1,5 @@
+"""Single magnet with polar base and curved-top shape and parallel sides."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

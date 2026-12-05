@@ -1,3 +1,5 @@
+"""Store gauss point for triangle elements."""
+
 from __future__ import annotations
 
 from pyleecan.mesh.gauss_point import GaussPoint

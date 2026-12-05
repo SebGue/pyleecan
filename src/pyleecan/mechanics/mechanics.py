@@ -1,3 +1,5 @@
+"""Mechanical model: its sub-models (stress, later the modal analysis, vibrations and noise) and its losses."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

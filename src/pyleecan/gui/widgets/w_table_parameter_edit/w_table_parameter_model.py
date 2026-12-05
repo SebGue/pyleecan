@@ -1,3 +1,5 @@
+"""Qt model of the fields of an object."""
+
 from PySide6.QtCore import QModelIndex, QSize, Qt, QAbstractTableModel, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
 

@@ -1,3 +1,5 @@
+"""SurfLine defined by list of lines that delimit it, label and point reference."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

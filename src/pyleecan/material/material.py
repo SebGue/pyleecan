@@ -1,3 +1,5 @@
+"""Material: electrical, magnetic, structural, heat transfer and economical properties."""
+
 from __future__ import annotations
 
 from typing import ClassVar
@@ -13,7 +15,7 @@ from pyleecan.material.mat_structural import MatStructural
 
 
 class Material(PyleecanModel):
-    """Material
+    """Material: electrical, magnetic, structural, heat transfer and economical properties
 
     Attributes
     ----------

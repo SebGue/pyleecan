@@ -1,3 +1,5 @@
+"""Polar Slot with Polar magnet with circular top."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

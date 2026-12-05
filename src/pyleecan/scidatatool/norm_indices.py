@@ -1,3 +1,5 @@
+"""Return indices instead of axis values."""
+
 from __future__ import annotations
 
 import numpy as np

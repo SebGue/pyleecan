@@ -1,3 +1,5 @@
+"""Class for defining data to keep on a multi-simulation."""
+
 from __future__ import annotations
 
 from typing import Any, Callable, ClassVar

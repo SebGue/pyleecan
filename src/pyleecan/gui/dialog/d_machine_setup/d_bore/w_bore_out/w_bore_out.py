@@ -1,3 +1,5 @@
+"""Setup of QGroupBox for output for Bore shape."""
+
 from typing import Any
 
 from PySide6.QtCore import QSize

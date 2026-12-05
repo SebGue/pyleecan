@@ -1,3 +1,5 @@
+"""Widget to view the data on a MeshSolution object."""
+
 from typing import Any
 
 from matplotlib import colormaps

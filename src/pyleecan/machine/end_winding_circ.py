@@ -1,3 +1,5 @@
+"""Class of the machine's end winding assuming a circular shape."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

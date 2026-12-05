@@ -1,3 +1,5 @@
+"""Electric module object for electrical equivalent circuit simulation."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

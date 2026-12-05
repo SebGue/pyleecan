@@ -1,3 +1,5 @@
+"""Trapezoidal Slot with trapezoidal magnet with polar top."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

@@ -1,3 +1,5 @@
+"""Define the connectivity under matricial format containing one type of element (example: only triangles with 3 nodes)."""
+
 from __future__ import annotations
 
 from typing import ClassVar, Optional, Union

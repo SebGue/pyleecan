@@ -1,3 +1,5 @@
+"""Expected value of a result of a use case, with its tolerance and its source."""
+
 from __future__ import annotations
 
 from typing import Any, Literal

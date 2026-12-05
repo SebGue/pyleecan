@@ -1,3 +1,5 @@
+"""Winding class generating connection matrix using Star of slots method (coupling with SWAT-EM)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar

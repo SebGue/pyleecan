@@ -1,3 +1,5 @@
+"""Constraint of the optimization problem."""
+
 from __future__ import annotations
 
 from pyleecan.simulation.data_keeper import DataKeeper

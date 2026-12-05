@@ -1,3 +1,5 @@
+"""Slot between two salient poles with a rounded pole shoe (radius R1), a rectangular coil on each side of the pole."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -44,7 +46,7 @@ if TYPE_CHECKING:
 
 
 class SlotW60(Slot):
-    """SlotW60
+    """Slot between two salient poles with a rounded pole shoe (radius R1), a rectangular coil on each side of the pole
 
     Attributes
     ----------

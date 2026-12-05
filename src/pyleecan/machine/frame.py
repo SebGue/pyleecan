@@ -1,3 +1,5 @@
+"""Frame of the machine: cylinder around the stator."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -25,7 +27,7 @@ if TYPE_CHECKING:
 
 
 class Frame(PyleecanModel):
-    """machine frame
+    """Frame of the machine: cylinder around the stator
 
     Attributes
     ----------

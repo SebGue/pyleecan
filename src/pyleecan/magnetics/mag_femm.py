@@ -1,3 +1,5 @@
+"""Magnetic module: Finite Element model with FEMM."""
+
 from __future__ import annotations
 
 import os

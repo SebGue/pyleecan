@@ -1,3 +1,5 @@
+"""Abstract class for BH curve model."""
+
 from __future__ import annotations
 
 from math import isnan

@@ -1,3 +1,5 @@
+"""Dialog to create Vents or BoreUD objects from DXF files."""
+
 from logging import getLogger
 from os.path import dirname, isfile, splitext, basename
 import matplotlib.pyplot as plt

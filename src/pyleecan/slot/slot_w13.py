@@ -1,3 +1,5 @@
+"""Open Rectangular or trapezoidal slot with wedge."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

@@ -1,3 +1,5 @@
+"""Lamination with empty Slot."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

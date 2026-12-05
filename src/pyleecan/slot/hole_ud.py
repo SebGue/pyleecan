@@ -1,3 +1,5 @@
+"""User defined hole from list of surface."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

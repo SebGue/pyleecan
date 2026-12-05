@@ -1,3 +1,5 @@
+"""Setup of QGroupBox for output for Ventilation."""
+
 from typing import Any
 
 from numpy import pi

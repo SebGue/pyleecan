@@ -1,3 +1,5 @@
+"""Conductor with only surface definition without specifc shape nor isolation."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

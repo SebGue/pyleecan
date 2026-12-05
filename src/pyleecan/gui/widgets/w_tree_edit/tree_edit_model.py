@@ -1,3 +1,5 @@
+"""Qt model of the tree of an object."""
+
 from typing import Any
 
 from pyleecan._core.class_info import ClassInfo

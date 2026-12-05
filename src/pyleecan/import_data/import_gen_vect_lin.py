@@ -1,3 +1,5 @@
+"""To generate a Linspace vector."""
+
 from __future__ import annotations
 
 import numpy as np

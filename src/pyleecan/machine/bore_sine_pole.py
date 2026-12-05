@@ -1,3 +1,5 @@
+"""Class for Sine Field Pole Bore shape adapted from 'Muller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008.'."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar

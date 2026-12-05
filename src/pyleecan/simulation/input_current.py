@@ -1,3 +1,5 @@
+"""Input to skip the electrical module and start with the magnetic one."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

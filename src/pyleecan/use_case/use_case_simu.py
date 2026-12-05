@@ -1,3 +1,5 @@
+"""Generic study: a simulation of the objects given, for the studies without a class of their own."""
+
 from __future__ import annotations
 
 from pyleecan.electrical.electrical import Electrical

@@ -1,3 +1,5 @@
+"""Store triangle elements for 2D mesh."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

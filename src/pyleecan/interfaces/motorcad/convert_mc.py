@@ -1,3 +1,5 @@
+"""Conversion of a machine between pyleecan and Motor-CAD (.mot files)."""
+
 from __future__ import annotations
 
 from typing import Any, cast
@@ -56,7 +58,7 @@ from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
 class ConvertMC(Convert):
-    """convertorMC abstract
+    """Conversion of a machine between pyleecan and Motor-CAD (.mot files)
 
     Attributes
     ----------

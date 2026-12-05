@@ -1,3 +1,5 @@
+"""SurfLine define by list of lines that delimit it."""
+
 from __future__ import annotations
 
 from math import ceil

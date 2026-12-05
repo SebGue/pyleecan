@@ -1,3 +1,5 @@
+"""Stress model: FEA model with Elmer."""
+
 from __future__ import annotations
 
 import os

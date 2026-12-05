@@ -1,3 +1,5 @@
+"""Abstract class for lamination."""
+
 from __future__ import annotations
 
 from math import gcd

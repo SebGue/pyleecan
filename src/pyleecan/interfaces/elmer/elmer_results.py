@@ -1,3 +1,5 @@
+"""Class to get 'SaveScalars' and 'SaveLine' data."""
+
 from __future__ import annotations
 
 import os

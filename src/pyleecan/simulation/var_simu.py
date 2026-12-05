@@ -1,3 +1,5 @@
+"""Abstract class for the multi-simulation."""
+
 from __future__ import annotations
 
 from copy import deepcopy

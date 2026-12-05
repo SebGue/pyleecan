@@ -1,3 +1,5 @@
+"""Slot with two rods (for double squirrel cage)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

@@ -1,3 +1,5 @@
+"""A study defined once, the engine of the use cases."""
+
 from __future__ import annotations
 
 import itertools

@@ -1,3 +1,5 @@
+"""Define the Operating Point of a variable speed simulation."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

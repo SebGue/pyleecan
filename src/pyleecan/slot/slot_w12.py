@@ -1,3 +1,5 @@
+"""Open slot with parallel sides, two round wedge notches (radius R1) and a rounded bottom (radius R2)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,7 +43,7 @@ if TYPE_CHECKING:
 
 
 class SlotW12(Slot):
-    """SlotW12
+    """Open slot with parallel sides, two round wedge notches (radius R1) and a rounded bottom (radius R2)
 
     Attributes
     ----------

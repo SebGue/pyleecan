@@ -1,3 +1,5 @@
+"""Combobox whose items can be checked."""
+
 # https://gis.stackexchange.com/questions/350148/qcombobox-multiple-selection-pyqt5
 
 from typing import cast

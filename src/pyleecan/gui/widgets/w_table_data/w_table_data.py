@@ -1,3 +1,5 @@
+"""Widget and dialog showing a table (ndarray or list), with their Qt models."""
+
 from numpy import zeros
 from PySide6.QtWidgets import QTableView, QDialog, QVBoxLayout
 from PySide6.QtCore import Qt, QAbstractTableModel, QModelIndex, Signal

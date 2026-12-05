@@ -1,3 +1,5 @@
+"""Rule of conversion of a machine parameter (abstract)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -9,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class Rule(PyleecanModel):
-    """abstract class for rules
+    """Rule of conversion of a machine parameter (abstract)
 
     Attributes
     ----------

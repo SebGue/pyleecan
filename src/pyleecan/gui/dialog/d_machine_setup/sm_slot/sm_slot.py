@@ -1,3 +1,5 @@
+"""Step to set the slot with magnet."""
+
 from typing import cast
 
 from logging import getLogger

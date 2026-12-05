@@ -1,3 +1,5 @@
+"""Electrical model of a SCIM from a look-up table."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

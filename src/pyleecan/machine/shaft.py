@@ -1,3 +1,5 @@
+"""Shaft of the rotor."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -29,7 +31,7 @@ if TYPE_CHECKING:
 
 
 class Shaft(PyleecanModel):
-    """machine shaft
+    """Shaft of the rotor
 
     Attributes
     ----------

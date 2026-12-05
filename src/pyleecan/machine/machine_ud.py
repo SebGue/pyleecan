@@ -1,3 +1,5 @@
+"""User defined Machine with multiple Laminations."""
+
 from __future__ import annotations
 
 from pydantic import Field

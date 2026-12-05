@@ -1,3 +1,5 @@
+"""Page to set the Slot Magnet Type 14."""
+
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.mag_page import MagPage
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.ui_pm_slot14 import Ui_PMSlot14
 from pyleecan.slot.slot_m14 import SlotM14

@@ -1,3 +1,5 @@
+"""Abstract parent class for all Elmer related convienence classes."""
+
 from __future__ import annotations
 
 from typing import ClassVar

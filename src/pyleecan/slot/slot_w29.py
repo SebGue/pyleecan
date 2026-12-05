@@ -1,3 +1,5 @@
+"""Semi-closed stepped slot: isthmus, then two rectangular parts (W1 and H1, W2 and H2)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -40,7 +42,7 @@ if TYPE_CHECKING:
 
 
 class SlotW29(Slot):
-    """SlotW29
+    """Semi-closed stepped slot: isthmus, then two rectangular parts (W1 and H1, W2 and H2)
 
     Attributes
     ----------

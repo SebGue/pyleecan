@@ -1,3 +1,5 @@
+"""Define a parameter set (for parameter sweep) from a list."""
+
 from __future__ import annotations
 
 from typing import Any

@@ -1,3 +1,5 @@
+"""Step to define the winding pattern & circuit."""
+
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget

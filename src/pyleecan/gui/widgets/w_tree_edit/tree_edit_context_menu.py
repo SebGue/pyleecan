@@ -1,3 +1,5 @@
+"""Menu of an item of the tree of an object."""
+
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QMenu, QInputDialog
 
 from pyleecan._core.class_lookup import import_class

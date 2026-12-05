@@ -1,3 +1,5 @@
+"""Conversion of a machine between pyleecan and another software (abstract)."""
+
 from __future__ import annotations
 
 import os
@@ -47,7 +49,7 @@ from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
 class Convert(PyleecanModel):
-    """initialisation of conversion abstract
+    """Conversion of a machine between pyleecan and another software (abstract)
 
     Attributes
     ----------
