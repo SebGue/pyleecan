@@ -34,9 +34,7 @@ def test_omp_SMV():
 
     # Compute the signal the signal
     signal = f_1d(Time.values)
-    DataTime(
-        name="field", symbol="X", axes=[Time], values=signal, unit="dimless"
-    )
+    DataTime(name="field", symbol="X", axes=[Time], values=signal, unit="dimless")
 
     # Randomly choose observations of the signal
     # Fix seed to avoid problem due to random non uniform sampling
@@ -196,3 +194,16 @@ def test_omp_dictionary():
     signal = atoms @ np.array([[0.0], [2.0], [0.0]])
     result = omp(signal[kept], kept, 50, n_coefs=1, dictionary=(atoms[kept], atoms))
     np.testing.assert_allclose(result.ravel(), signal.ravel(), atol=1e-12)
+
+
+def test_omp_three_axes():
+    """A field with 3 axes: the assertion message (it was an IndexError of its format)."""
+    axes = [
+        Data1D(name=name, unit="", values=np.arange(2.0))
+        for name in ("time", "angle", "z")
+    ]
+    field = DataTime(
+        name="X", symbol="X", unit="", axes=axes, values=np.zeros((2, 2, 2))
+    )
+    with pytest.raises(AssertionError, match=r"Dimension error: 3 not in \(1, 2\)"):
+        field.orthogonal_mp(axes[0])

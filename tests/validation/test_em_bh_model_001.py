@@ -14,7 +14,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
 from pyleecan.definitions import dict_2D
 
-import matplotlib.pyplot as plt
 
 
 @pytest.mark.slow

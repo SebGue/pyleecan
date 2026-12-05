@@ -215,7 +215,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -225,7 +225,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Bridge_Thickness"],
+                other_key_list=["[Dimensions]", "Bridge_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H0",
                 unit_type="m",
                 scaling_to_P=1,
@@ -255,7 +255,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Web_Thickness"],
+                other_key_list=["[Dimensions]", "Web_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].W3",
                 unit_type="m",
                 scaling_to_P=1,
@@ -277,7 +277,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -367,7 +367,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -464,7 +464,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -473,7 +473,7 @@ class ConvertMC(Convert):
         )
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Thickness"],
+                other_key_list=["[Dimensions]", "Magnet_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H1",
                 unit_type="m",
                 scaling_to_P=1,
@@ -503,7 +503,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Post"],
+                other_key_list=["[Dimensions]", "Magnet_Post"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].W0",
                 unit_type="m",
                 scaling_to_P=1,
@@ -537,7 +537,7 @@ class ConvertMC(Convert):
             )
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -547,7 +547,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Thickness"],
+                other_key_list=["[Dimensions]", "Magnet_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H0",
                 unit_type="m",
                 scaling_to_P=1,
@@ -557,7 +557,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Embed_Depth"],
+                other_key_list=["[Dimensions]", "Magnet_Embed_Depth"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H1",
                 unit_type="m",
                 scaling_to_P=1,
@@ -579,7 +579,7 @@ class ConvertMC(Convert):
         else:
             self.rules_list.append(
                 RuleSimple(
-                    other_key_list=["[Dimensions]", f"Magnet_Arc_[ED]"],
+                    other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
                     P_obj_path=f"machine.rotor.hole[{hole_id}].W0",
                     unit_type="ED",
                     scaling_to_P=1,
@@ -606,7 +606,7 @@ class ConvertMC(Convert):
             )
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
+                other_key_list=["[Dimensions]", "Pole_Number"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].Zh",
                 unit_type="",
                 scaling_to_P=1,
@@ -616,7 +616,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Magnet_Thickness"],
+                other_key_list=["[Dimensions]", "Magnet_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H0",
                 unit_type="m",
                 scaling_to_P=1,
@@ -626,7 +626,7 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Bridge_Thickness"],
+                other_key_list=["[Dimensions]", "Bridge_Thickness"],
                 P_obj_path=f"machine.rotor.hole[{hole_id}].H1",
                 unit_type="m",
                 scaling_to_P=1,
@@ -648,7 +648,7 @@ class ConvertMC(Convert):
         else:
             self.rules_list.append(
                 RuleSimple(
-                    other_key_list=["[Dimensions]", f"Magnet_Width"],
+                    other_key_list=["[Dimensions]", "Magnet_Width"],
                     P_obj_path=f"machine.rotor.hole[{hole_id}].W0",
                     unit_type="m",
                     scaling_to_P=1,
@@ -1304,7 +1304,7 @@ class ConvertMC(Convert):
                     "[Dimensions]",
                     "PoleNotchDepth",
                 ],
-                P_obj_path=f"machine.rotor.notch[0].notch_shape.H0",
+                P_obj_path="machine.rotor.notch[0].notch_shape.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1317,7 +1317,7 @@ class ConvertMC(Convert):
                     "[Dimensions]",
                     "Pole_Number",
                 ],
-                P_obj_path=f"machine.rotor.notch[0].notch_shape.Zs",
+                P_obj_path="machine.rotor.notch[0].notch_shape.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1341,7 +1341,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Poles"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1350,8 +1350,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"PoleTipRadialDepth"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                other_key_list=["[Dimensions]", "PoleTipRadialDepth"],
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1360,8 +1360,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"SyncRotorSlot_Depth"],
-                P_obj_path=f"machine.rotor.slot.H2",
+                other_key_list=["[Dimensions]", "SyncRotorSlot_Depth"],
+                P_obj_path="machine.rotor.slot.H2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1370,8 +1370,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"SyncRotorSlot_Width"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                other_key_list=["[Dimensions]", "SyncRotorSlot_Width"],
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1380,8 +1380,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"SyncRotorSlot_Width"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                other_key_list=["[Dimensions]", "SyncRotorSlot_Width"],
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1390,8 +1390,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"SyncRotorSlot_Width"],
-                P_obj_path=f"machine.rotor.slot.W2",
+                other_key_list=["[Dimensions]", "SyncRotorSlot_Width"],
+                P_obj_path="machine.rotor.slot.W2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1528,7 +1528,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Bars"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1537,7 +1537,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_[T]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1547,7 +1547,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Tooth_Width_T"],
-                P_obj_path=f"machine.rotor.slot.W3",
+                P_obj_path="machine.rotor.slot.W3",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1557,7 +1557,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1567,7 +1567,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Corner_Radius[T]"],
-                P_obj_path=f"machine.rotor.slot.R1",
+                P_obj_path="machine.rotor.slot.R1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1577,7 +1577,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Tip_Angle_[T]"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="deg",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1599,17 +1599,17 @@ class ConvertMC(Convert):
                         },
                         {
                             "src": "pyleecan",
-                            "path": f"machine.rotor.slot.H2",
+                            "path": "machine.rotor.slot.H2",
                             "variable": "x",
                         },
                         {
                             "src": "pyleecan",
-                            "path": f"machine.rotor.slot.H1",
+                            "path": "machine.rotor.slot.H1",
                             "variable": "a",
                         },
                         {
                             "src": "pyleecan",
-                            "path": f"machine.rotor.slot.H0",
+                            "path": "machine.rotor.slot.H0",
                             "variable": "b",
                         },
                     ],
@@ -1636,7 +1636,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Bars"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1645,7 +1645,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_[T]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1655,7 +1655,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Width_[T]"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1665,7 +1665,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1675,7 +1675,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Tip_Angle_[T]"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="deg",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1685,7 +1685,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H2",
+                P_obj_path="machine.rotor.slot.H2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1694,7 +1694,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Width_[T]"],
-                P_obj_path=f"machine.rotor.slot.W2",
+                P_obj_path="machine.rotor.slot.W2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1718,7 +1718,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Bars"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1728,7 +1728,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_[T]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1738,7 +1738,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1748,7 +1748,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Width_[T]"],
-                P_obj_path=f"machine.rotor.slot.R1",
+                P_obj_path="machine.rotor.slot.R1",
                 unit_type="m",
                 scaling_to_P=0.5,
                 file_name=__file__,
@@ -1772,7 +1772,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Bars"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1781,7 +1781,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_[T]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1790,7 +1790,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Opening_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1800,7 +1800,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Tooth_Width_T"],
-                P_obj_path=f"machine.rotor.slot.W3",
+                P_obj_path="machine.rotor.slot.W3",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1809,7 +1809,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Bar_Depth_[T]"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1819,7 +1819,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "BarT_Opening_Radius"],
-                P_obj_path=f"machine.rotor.slot.R1",
+                P_obj_path="machine.rotor.slot.R1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1829,7 +1829,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "BarT_Opening_Radius"],
-                P_obj_path=f"machine.rotor.slot.R2",
+                P_obj_path="machine.rotor.slot.R2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1849,7 +1849,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Rotor_Poles"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1858,8 +1858,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Depth"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                other_key_list=["[Dimensions]", "Pole_Depth"],
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1868,8 +1868,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Rotor_Coil_Width"],
-                P_obj_path=f"machine.rotor.slot.W2",
+                other_key_list=["[Dimensions]", "Rotor_Coil_Width"],
+                P_obj_path="machine.rotor.slot.W2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1878,8 +1878,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Rotor_Coil_Depth"],
-                P_obj_path=f"machine.rotor.slot.H2",
+                other_key_list=["[Dimensions]", "Rotor_Coil_Depth"],
+                P_obj_path="machine.rotor.slot.H2",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1888,8 +1888,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Width"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                other_key_list=["[Dimensions]", "Pole_Width"],
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1898,8 +1898,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Liner_Pole_Tip"],
-                P_obj_path=f"machine.rotor.slot.H3",
+                other_key_list=["[Dimensions]", "Liner_Pole_Tip"],
+                P_obj_path="machine.rotor.slot.H3",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1908,8 +1908,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Liner_Pole_Side"],
-                P_obj_path=f"machine.rotor.slot.W3",
+                other_key_list=["[Dimensions]", "Liner_Pole_Side"],
+                P_obj_path="machine.rotor.slot.W3",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1931,7 +1931,7 @@ class ConvertMC(Convert):
                     },
                     {
                         "src": "pyleecan",
-                        "path": f"machine.rotor.slot.W1",
+                        "path": "machine.rotor.slot.W1",
                         "variable": "x",
                     },
                 ],
@@ -1974,8 +1974,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1985,7 +1985,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -1995,7 +1995,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2005,7 +2005,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2015,7 +2015,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2034,8 +2034,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2045,7 +2045,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2068,8 +2068,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2079,7 +2079,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2101,8 +2101,8 @@ class ConvertMC(Convert):
         """
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2111,7 +2111,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2121,7 +2121,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2131,7 +2131,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2159,8 +2159,8 @@ class ConvertMC(Convert):
             )
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2170,7 +2170,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.H1",
+                P_obj_path="machine.rotor.slot.H1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2180,7 +2180,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Arc_[ED]"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="ED",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2191,7 +2191,7 @@ class ConvertMC(Convert):
             self.rules_list.append(
                 RuleSimple(
                     other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                    P_obj_path=f"machine.rotor.slot.H0",
+                    P_obj_path="machine.rotor.slot.H0",
                     unit_type="m",
                     scaling_to_P=1,
                     file_name=__file__,
@@ -2218,8 +2218,8 @@ class ConvertMC(Convert):
 
         self.rules_list.append(
             RuleSimple(
-                other_key_list=["[Dimensions]", f"Pole_Number"],
-                P_obj_path=f"machine.rotor.slot.Zs",
+                other_key_list=["[Dimensions]", "Pole_Number"],
+                P_obj_path="machine.rotor.slot.Zs",
                 unit_type="",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2229,7 +2229,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Opening"],
-                P_obj_path=f"machine.rotor.slot.W0",
+                P_obj_path="machine.rotor.slot.W0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2239,7 +2239,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Thickness"],
-                P_obj_path=f"machine.rotor.slot.W1",
+                P_obj_path="machine.rotor.slot.W1",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2249,7 +2249,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Inset"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -2259,7 +2259,7 @@ class ConvertMC(Convert):
         self.rules_list.append(
             RuleSimple(
                 other_key_list=["[Dimensions]", "Magnet_Inset"],
-                P_obj_path=f"machine.rotor.slot.H0",
+                P_obj_path="machine.rotor.slot.H0",
                 unit_type="m",
                 scaling_to_P=1,
                 file_name=__file__,
@@ -3554,7 +3554,7 @@ class ConvertMC(Convert):
 
                 # Shaft_spoke
                 elif type_duct == f"{lam_name}_Shaft_Spoke_Ducts":
-                    get_logger(self).info(f"ShaftSpoke ins't define in pyleecan")
+                    get_logger(self).info("ShaftSpoke ins't define in pyleecan")
 
                 # Arcduct
                 elif type_duct == f"{lam_name}_Arc_Ducts":
@@ -3623,7 +3623,7 @@ class ConvertMC(Convert):
 
         elif isinstance(hole, HoleM60):
             name_hole = "Interior_V(simple)"
-            get_logger(self).warning(f"Approximation for W3, Magnet_Post")
+            get_logger(self).warning("Approximation for W3, Magnet_Post")
 
         elif isinstance(hole, HoleM61):
             name_hole = "Interior_U-Shape"
@@ -3697,7 +3697,7 @@ class ConvertMC(Convert):
             machine.rotor.hole.append(incomplete_object(HoleM63))
             machine.rotor.hole[0].top_flat = True
             get_logger(self).warning(
-                f"HoleM63 : Approximation for H1, Pole Arc isn't present in Pyleecan"
+                "HoleM63 : Approximation for H1, Pole Arc isn't present in Pyleecan"
             )
 
         elif hole_type == "Interior_Flat_Web":
@@ -3730,14 +3730,14 @@ class ConvertMC(Convert):
 
         # writing exception/approximation for Hole
         if isinstance(machine.rotor.hole[0], HoleM60):
-            get_logger(self).warning(f"HoleM60 : Approximation for W3, Magnet_Post")
+            get_logger(self).warning("HoleM60 : Approximation for W3, Magnet_Post")
 
         if isinstance(machine.rotor.hole[0], HoleM63):
-            get_logger(self).warning(f"HoleM63 : Approximation for W0")
+            get_logger(self).warning("HoleM63 : Approximation for W0")
 
         if isinstance(machine.rotor.hole[0], HoleM57):
             get_logger(self).warning(
-                f"HoleM57 : Approximation Pole Arc has not equivalent in pyleecan "
+                "HoleM57 : Approximation Pole Arc has not equivalent in pyleecan "
             )
 
         get_logger(self).info(
@@ -4303,7 +4303,7 @@ class ConvertMC(Convert):
 
         if isinstance(pole_type, SlotW63):
             get_logger(self).warning(
-                f"SlotW62 : Approximation for W2 has not equivalent in Motor-CAD"
+                "SlotW62 : Approximation for W2 has not equivalent in Motor-CAD"
             )
 
     def convert_skew_to_other(self) -> None:
@@ -4346,7 +4346,7 @@ class ConvertMC(Convert):
             # initialisation to set the skew in rotor
             machine.rotor.skew = Skew()
 
-            get_logger(self).info(f"Conversion skew ")
+            get_logger(self).info("Conversion skew ")
 
     def convert_slot_rotor_to_other(self) -> None:
         """Selects correct slot for rotor and implements it in dict.
@@ -4441,7 +4441,7 @@ class ConvertMC(Convert):
         # We have dicided to select just the top_BAR
         if self.other_dict["[Design_Options]"]["Bottom_Bar"] is not None:
             get_logger(self).error(
-                f"Conversion with 2 slot in rotor is not accept in Pyleecan"
+                "Conversion with 2 slot in rotor is not accept in Pyleecan"
             )
 
     def convert_slot_to_other(self) -> None:

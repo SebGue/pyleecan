@@ -678,7 +678,7 @@ class EEC_SCIM(EEC):
                 if not all(np.isnan(Phi[:, qsr_eff:]).tolist()):
                     logger.warning(
                         f"{type(self).__name__}: "
-                        + f"Rotor fluxlinkage of bar "
+                        + "Rotor fluxlinkage of bar "
                         + "starting with {qsr_eff} will be overridden."
                     )
                 for ii in range(sym - 1):

@@ -518,7 +518,7 @@ class MeshVTK(Mesh):
             save_path = f"{save_path_L[0]}.vtk"
         else:
             if save_path_L[-1] != "vtk":
-                err_msg = f"Error save path extension is not .vtk"
+                err_msg = "Error save path extension is not .vtk"
                 get_logger(self).error(err_msg)
 
         # Check if save_path exist

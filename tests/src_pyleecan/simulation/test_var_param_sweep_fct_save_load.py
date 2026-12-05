@@ -8,7 +8,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.var_param_sweep import VarParamSweep
-from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 

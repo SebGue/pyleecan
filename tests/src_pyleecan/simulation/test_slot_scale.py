@@ -11,7 +11,6 @@ from pyleecan.simulation.simu1 import Simu1
 from numpy import zeros
 from os.path import join
 
-from pyleecan.simulation.simu1 import Simu1
 
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
@@ -19,7 +18,6 @@ from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
 
 # Load the machine
-from os.path import join
 
 import pytest
 from numpy.testing import assert_allclose

@@ -1794,7 +1794,7 @@ class DataND(Data):
         # undersampling is in the time's direction
         nombre_axes = len(self.axes)
         assert nombre_axes == 2 or nombre_axes == 1, (
-            "Dimension error: {} not in {1,2}".format(nombre_axes)
+            f"Dimension error: {nombre_axes} not in (1, 2)"
         )
 
         axes_name = [self.axes[i].name for i in range(nombre_axes)]

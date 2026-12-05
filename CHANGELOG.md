@@ -289,9 +289,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   tests; editors can navigate, complete and rename.
 - **Lint rules** (`ruff check`, `[tool.ruff.lint]` of `pyproject.toml`, checked by the CI without any warning; the
   vendored code and the modules compiled from the `.ui` files apart; v1 had syntax errors and undefined names only):
-  - `E9`, `F63`, `F7`, `F82`: syntax errors, invalid comparisons and statements, undefined names.
-  - `F401`: unused imports (464 removed); `F841`: unused local variables (225 removed; `tests/validation` apart, its
-    expected values never compared are to compare first).
+  - `E9`: syntax errors.
+  - `F` (pyflakes): undefined names, unused imports (464 removed) and local variables (225 removed; `tests/validation`
+    apart, its expected values never compared are to compare first), redefinitions, f-strings without placeholder,
+    arguments of `.format`, repeated keys of a dict, `import *`.
   - `E722`: no bare `except:` (it caught `KeyboardInterrupt`: Ctrl+C swallowed during a long run).
   - `B006`: no mutable default argument (`[]`, `{}`: shared by every call; `None` and the value made in the body).
   - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.
@@ -452,6 +453,9 @@ Machine, slots and windings:
 - `Machine.check`: infinite recursion for most machines, error without shaft, bars of `CondType22`
   refused; the checks of the laminations did not work in a class of the user.
 - `Bore.plot`: color of the stator for a rotor.
+- `MagElmer`: the material of the magnets written with a missing argument of its format (`IndexError`).
+- `DataND.orthogonal_mp` of a field with more than 2 axes: an `IndexError` of the format of the message in place
+  of the assertion; `norm_dict`: the key "speed" given twice.
 - `Machine.plot_anim_rotor`: error with a lamination with holes; the animation was not returned, so it stopped
   once `plt.show()` returned (notebooks, interactive mode): it is returned, to be kept by the caller.
 - `ImportMatrixXls(is_allsheets=True)`: read `file.xlsx` whatever the path, and failed.

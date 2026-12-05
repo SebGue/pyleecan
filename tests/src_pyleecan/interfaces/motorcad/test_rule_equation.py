@@ -41,12 +41,12 @@ class Test_converter_mot(object):
                 },
                 {
                     "src": "pyleecan",
-                    "path": f"machine.stator.slot.H2",
+                    "path": "machine.stator.slot.H2",
                     "variable": "x",
                 },
                 {
                     "src": "pyleecan",
-                    "path": f"machine.stator.slot.W0",
+                    "path": "machine.stator.slot.W0",
                     "variable": "b",
                 },
             ],

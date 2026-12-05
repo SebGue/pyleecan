@@ -50,7 +50,7 @@ def other_to_P(
     # selection of all parameter for skew
     for idx_skew in range(skew_step):
         try:
-            skew_value = other_dict[f"[Magnetics]"][f"RotorSkewAngle_Array[{idx_skew}]"]
+            skew_value = other_dict["[Magnetics]"][f"RotorSkewAngle_Array[{idx_skew}]"]
 
             # convertion deg in rad
             skew_value = skew_value * np.pi / 180
@@ -66,7 +66,7 @@ def other_to_P(
         other_value = None
         raise ConvertionError("Error for convertion, list of skew angle are not set")
     else:
-        path = f"machine.rotor.skew.angle_list"
+        path = "machine.rotor.skew.angle_list"
 
         rule.set_P(machine, skew_list, path)
 
@@ -80,12 +80,12 @@ def other_to_P(
     rule.set_P(machine, other_value, path_name)
 
     # set name of skew
-    path_name = f"machine.rotor.skew.type_skew"
+    path_name = "machine.rotor.skew.type_skew"
     other_value = "user-defined"
     rule.set_P(machine, other_value, path_name)
 
     # set number of step for skew
-    path_name = f"machine.rotor.skew.Nstep"
+    path_name = "machine.rotor.skew.Nstep"
     other_value = skew_step
     rule.set_P(machine, other_value, path_name)
     return machine

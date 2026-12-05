@@ -17,7 +17,6 @@ from pyleecan.machine.winding_ud import WindingUD
 
 
 from pyleecan.machine.cond_type11 import CondType11
-from pyleecan.machine.shaft import Shaft
 
 
 

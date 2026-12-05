@@ -28,7 +28,7 @@ class TestRuleSimple(object):
 
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_Opening"],
-            P_obj_path=f"machine.stator.slot.W0",
+            P_obj_path="machine.stator.slot.W0",
             unit_type="m",
             scaling_to_P=1,
         )
@@ -47,7 +47,7 @@ class TestRuleSimple(object):
         machine.stator.slot = incomplete_object(SlotW11)
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_tooth"],
-            P_obj_path=f"machine.stator.slot.W2",
+            P_obj_path="machine.stator.slot.W2",
             unit_type="m",
             scaling_to_P=0.5,
         )
@@ -66,7 +66,7 @@ class TestRuleSimple(object):
         machine.stator.slot = incomplete_object(SlotW11)
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_Depth"],
-            P_obj_path=f"machine.stator.slot.W1",
+            P_obj_path="machine.stator.slot.W1",
             unit_type="deg",
             scaling_to_P=0.5,
         )

@@ -50,7 +50,6 @@ norm_dict = {
     "distance": "Distance [m]",
     "angle_rotor": "Rotor mechanical angle [°]",
     "tooth_id": "Stator tooth number []",
-    "speed": "Speed [rpm]",
     "Hz": "Frequency [Hz]",
     "Bark": "Critical band rate [Bark]",
     "time": "Time [s]",

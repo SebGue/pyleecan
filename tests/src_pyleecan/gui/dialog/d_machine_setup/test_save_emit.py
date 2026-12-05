@@ -5,7 +5,6 @@ import sys
 import logging
 import mock
 
-from PySide6.QtGui import *
 from PySide6 import QtWidgets
 
 from pyleecan._core.io.load import load_matlib

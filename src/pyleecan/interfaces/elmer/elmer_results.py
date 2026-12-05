@@ -96,7 +96,7 @@ class ElmerResults(Elmer):
         # check if columns names are avialable and get names in case
         if not self.columns:
             # TODO try to load names first
-            logger.warning(f"Columns names not defined. Setting integers as names.")
+            logger.warning("Columns names not defined. Setting integers as names.")
             if not self.usecols:
                 self.columns = [x + 1 for x in range(data_size)]
                 self.usecols = self.columns

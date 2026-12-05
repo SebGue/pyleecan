@@ -340,7 +340,7 @@ class MeshSolution(PyleecanModel):
             save_path = f"{save_path_L[0]}.mat"
         else:
             if save_path_L[-1] != "mat":
-                err_msg = f"Error save path extension is not .mat"
+                err_msg = "Error save path extension is not .mat"
                 get_logger(self.mesh).error(err_msg)
 
         # Check if save_path exist

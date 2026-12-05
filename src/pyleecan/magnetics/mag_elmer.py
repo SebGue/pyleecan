@@ -812,7 +812,7 @@ class MagElmer(Magnetics):
                         "\nMaterial {0}\n"
                         '\tName = "PM_{1}"\n'
                         "\tRelative Permeability = {2}\n"
-                        "\tElectric Conductivity = {4}\n"
+                        "\tElectric Conductivity = {3}\n"
                         "End\n".format(
                             mat_number, m, magnet_permeability, round(conductivity_m, 2)
                         )
