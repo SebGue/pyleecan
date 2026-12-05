@@ -184,8 +184,6 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
       `RadiusArc1Error`); other slots with a null dimension to check.
 - [ ] `machine.check()` accepts a slot wider than the slot pitch (`SlotW11.W1 = 0.1` on `Toyota_Prius`): the
       checks of a slot compare its own dimensions only; a check against the lamination to add (all slots).
-- [ ] An output with one time step (periodicities, `Nt_tot=8` on `Toyota_Prius`): `Tem.get_along("time")`
-      raises `AxisError` ("must provide delta for symmetries with one sample"); `Tem_rip_pp` is 0.
 - [ ] `test_LossFEA_SPMSM` (`very_slow`, FEMM) fails, before the rework of `MagFEMM` too: cause to find.
 - [ ] Bayesian optimization tests (`test_binh_and_korn_bayes`, `test_zdt3_bayes`): option `random_state` not declared
       (vendored smoot and installed smt).
@@ -197,7 +195,6 @@ ty `possibly-unresolved-reference` (Step 17 of the plan): remove the package fro
 - [ ] GUI: `PWSlotUD` and `PHoleMUD` (shape from a file, no field) edit the object of the machine, not a draft.
 - [ ] GUI tests with random values (`uniform`): an impossible geometry now and then (`test_pw_slot16`, `IndexError`
       of `SlotW16._comp_point_coordinate`): fixed values.
-- [ ] `Pyleecan.log` grows without limit (84 MB seen): rotation.
 - [ ] Values of the configuration file of the user (`config.json`) checked when read: a wrong type or an unknown key
       is used without check and fails later (small pydantic model or type checks in `_core/config/config.py`, a
       warning and the default value). The defaults, the style of the schematics and the labels stay Python

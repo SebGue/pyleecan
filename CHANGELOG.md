@@ -388,9 +388,17 @@ v2 is faster.
 
 Bugs of v1 fixed in v2.
 
-- Time axis with one time step per period (`Nt_tot` equal to the number of (anti-)periods, the fidelity
-  "fast"): the periodic axis keeps the step of the full one (`delta` of the symmetries, `get_axis_periodic`),
-  instead of failing with "must provide delta for symmetries with one sample".
+Files and configuration:
+
+- The machines and materials saved by the user in the pyleecan folder were deleted by a
+  new version.
+- The configuration file was written at each import: two processes importing pyleecan at the
+  same time could read a truncated file.
+- The log file grew without limit (84 MB seen): `pyleecan.log` is limited to 10 MiB, the previous one kept as
+  `pyleecan.log.1`.
+
+Machine, slots and windings:
+
 - Plots of the machines, laminations, slots, holes (and the GUI): the equal aspect keeps the limits of the
   plot (`set_aspect("equal", adjustable="box")`); matplotlib ignored the y limits with a warning ("Ignoring
   fixed y limits to fulfill fixed data aspect").
@@ -400,19 +408,6 @@ Bugs of v1 fixed in v2.
 - `Lamination.comp_surfaces`: `Syoke` subtracts the ventilations and notches (it was the whole lamination).
 - `LamSquirrelCageMag.build_geometry`: the surfaces of every set of holes (only the last one was kept), and a
   rotor without hole builds (it was a `NameError`).
-- `OutMag.store`: the torque of the model without its time axis (`time_Tem`) is not stored, as the Maxwell stress
-  tensor one (a precedence of `or` / `and` built it on an axis None); a solution on the nodes without the
-  `indice_node` axis: an explicit error in `get_meshsolution` (it was a `NameError`).
-
-Files and configuration:
-
-- The machines and materials saved by the user in the pyleecan folder were deleted by a
-  new version.
-- The configuration file was written at each import: two processes importing pyleecan at the
-  same time could read a truncated file.
-
-Machine, slots and windings:
-
 - `HoleMLSRPM`: masses of a machine (`AttributeError`, no `comp_surface_magnet_id`).
 - `LamSlotMag.get_all_mag_obj` with `Brm20_matrix` only.
 - `LamSlotWind.plot_winding` with more phases than colors: random colors were added to the configuration.
@@ -507,6 +502,14 @@ Machine, slots and windings:
 
 Simulation:
 
+- Time axis with one time step per period (`Nt_tot` equal to the number of (anti-)periods, the fidelity
+  "fast"): the periodic axis keeps the step of the full one (`delta` of the symmetries, `get_axis_periodic`),
+  instead of failing with "must provide delta for symmetries with one sample".
+- `OutMag.store`: the torque of the model without its time axis (`time_Tem`) is not stored, as the Maxwell stress
+  tensor one (a precedence of `or` / `and` built it on an axis None); a solution on the nodes without the
+  `indice_node` axis: an explicit error in `get_meshsolution` (it was a `NameError`).
+- Currents of a PWM voltage (`EEC_PMSM.solve_PWM`) with the default direction of the currents (`current_dir=-1`):
+  each harmonic got the impedance of the one `2 * felec` away.
 - `ElecLUTdq.run` with loss models, `EEC_SCIM` (`_comp_flux_mean`, `_comp_Lm_FEA`),
   `LUT.set_default_simulation`: calls of functions with other arguments.
 - `OP.get_OP_array`, `OPMatrix.get_OP_array` without argument; warnings of `VarLoad.set_OP_array`.
