@@ -147,7 +147,11 @@ class CondPage(DraftPage):
         self.mat_widgets = (self.w_mat_0, self.w_mat_1)
         texts = ("Conductor material", "Insulator material")
         for widget, name, text, default in zip(
-            self.mat_widgets, self.direct_fields, texts, ("Copper1", "Insulator1")
+            self.mat_widgets,
+            self.direct_fields,
+            texts,
+            ("Copper1", "Insulator1"),
+            strict=True,
         ):
             widget.setText(text)
             widget.def_mat = default

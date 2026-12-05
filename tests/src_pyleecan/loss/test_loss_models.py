@@ -136,7 +136,7 @@ def test_comp_core_loss_freq_time():
 
     time = Time.get_values()
 
-    for f, B in zip(freqs_0, B_amp):
+    for f, B in zip(freqs_0, B_amp, strict=True):
         if f == 0:
             coeff = 1
         else:
@@ -182,7 +182,7 @@ def test_comp_core_loss_freq_time():
     freqs = Bfft["freqs"]
 
     # Check input harmonics
-    for f, B, phase in zip(freqs_0, B_amp, B_phase):
+    for f, B, phase in zip(freqs_0, B_amp, B_phase, strict=True):
         Bx_fft_ii = Bfft["comp_x"][freqs == f, 0]
         # B_fft_ii = Bfft["comp_x"][freqs == f, 0]
 
@@ -265,7 +265,7 @@ def test_comp_magnet_loss_freq_time():
 
     time = Time.get_values()
 
-    for f, Az, phase in zip(freqs_0, Az_amp, Az_phase):
+    for f, Az, phase in zip(freqs_0, Az_amp, Az_phase, strict=True):
         if f == 0:
             coeff = 1
         else:
@@ -300,7 +300,7 @@ def test_comp_magnet_loss_freq_time():
     dAz_dt_val = dAz_dt.get_along("time[smallestperiod]", "indice")[dAz_dt.symbol]
 
     # Check input harmonics
-    for f, Az, phase in zip(freqs_0, Az_amp, Az_phase):
+    for f, Az, phase in zip(freqs_0, Az_amp, Az_phase, strict=True):
         Az_fft_ii = Az_fft[freqs == f, 0]
 
         if f == 0:

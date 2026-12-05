@@ -11,6 +11,7 @@ functions and the periods, this test the capitals of the modules and classes).
 
 import ast
 import re
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -53,7 +54,7 @@ def sections(doc):
 def unknown_sections(doc):
     """Underlined titles which are not sections."""
     lines = doc.split("\n")
-    for title, line in zip(lines, lines[1:]):
+    for title, line in pairwise(lines):
         if re.fullmatch(r"\s*-{3,}\s*", line) and not SECTION.match(title):
             yield title.strip()
 

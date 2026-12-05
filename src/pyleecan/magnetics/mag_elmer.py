@@ -241,7 +241,7 @@ class MagElmer(Magnetics):
                     field=components[0], type_element="triangle", label=label
                 )
             else:
-                comps: dict[str, DataND] = dict(zip(comp_name, components))
+                comps: dict[str, DataND] = dict(zip(comp_name, components, strict=True))
                 field = VectorField(name=name, symbol=label, components=comps)
                 sol_dict[label] = SolutionVector(
                     field=field, type_element="triangle", label=label

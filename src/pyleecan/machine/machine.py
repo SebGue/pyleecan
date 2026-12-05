@@ -1272,9 +1272,9 @@ class Machine(PyleecanModel):
 
         def update_rotor(ii):
             """Rotate and update the rotor patches."""
-            for surf, patches in zip(Rsurf, rotor_patches):
+            for surf, patches in zip(Rsurf, rotor_patches, strict=True):
                 surf.rotate(Dalpha)
-                for patch, rotor_patch in zip(surf.get_patches(), patches):
+                for patch, rotor_patch in zip(surf.get_patches(), patches, strict=True):
                     if isinstance(patch, mpl_patches.Polygon):
                         rotor_patch.set_xy(patch.get_xy())
             return all_patches

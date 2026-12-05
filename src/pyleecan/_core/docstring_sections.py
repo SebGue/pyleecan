@@ -13,6 +13,7 @@ of a user without this section: the docstrings below its fields, read from its s
 import ast
 import re
 from inspect import cleandoc, getsource
+from itertools import pairwise
 from textwrap import dedent
 
 DETAILS = re.compile(r"^(Unit|Default|Minimum|Maximum): ")
@@ -155,7 +156,7 @@ def source_attribute_docstrings(cls):
         else []
     )
     descriptions = {}
-    for node, next_node in zip(body, body[1:]):
+    for node, next_node in pairwise(body):
         if (
             isinstance(node, ast.AnnAssign)
             and isinstance(node.target, ast.Name)

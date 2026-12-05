@@ -273,6 +273,7 @@ select = [
     "B018",  # Expression without effect
     "B020",  # Loop variable overriding the iterable
     "B007",  # Loop variable not used (a bug when it should be: VentilationPolar.get_center)
+    "B905",  # zip() with strict=: sequences of different lengths raise instead of being truncated silently
     "B904",  # raise ... from error in an except block (the cause kept in the traceback)
     "E711",  # Comparison to None with == (is None)
     "E712",  # Comparison to True or False with ==

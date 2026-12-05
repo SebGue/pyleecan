@@ -963,7 +963,7 @@ def test_fft_nyquist(number):
     result = Signal.get_along("freqs")
     rebuilt = sum(
         np.real(value * np.exp(2j * np.pi * freq * time))
-        for freq, value in zip(result["freqs"], result["x"])
+        for freq, value in zip(result["freqs"], result["x"], strict=True)
     )
     np.testing.assert_allclose(rebuilt, signal, atol=1e-12)
     if number % 2 == 0:

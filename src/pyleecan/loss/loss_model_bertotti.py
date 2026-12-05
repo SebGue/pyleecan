@@ -80,7 +80,7 @@ class LossModelBertotti(LossModel):
             """
 
             fitted_parameters = parameters.copy()
-            for index, value in zip(free_indices, free_parameters):
+            for index, value in zip(free_indices, free_parameters, strict=True):
                 fitted_parameters[index] = value
 
             return self.comp_loss_val(xdata, *fitted_parameters)
@@ -100,7 +100,7 @@ class LossModelBertotti(LossModel):
                 ),
             )
 
-            for index, value in zip(free_indices, popt):
+            for index, value in zip(free_indices, popt, strict=True):
                 setattr(self, parameter_names[index], value)
 
         k_hy, k_ed, k_ex, alpha_B = (

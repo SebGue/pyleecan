@@ -1090,14 +1090,16 @@ class Slot(PyleecanModel):
                     x, y = point_list.real, point_list.imag
                     patches.append(
                         mpl_patches.Polygon(
-                            list(zip(x, y)), color=enforced_default_color
+                            list(zip(x, y, strict=True)), color=enforced_default_color
                         )
                     )
                 else:
                     # print "Nrad, Ntan, Zs : "+str((ii%Nrad,ii/Nrad,jj))
                     color = self.get_color(wind_mat, ii % Nrad, ii // Nrad, jj)
                     x, y = point_list.real, point_list.imag
-                    patches.append(mpl_patches.Polygon(list(zip(x, y)), color=color))
+                    patches.append(
+                        mpl_patches.Polygon(list(zip(x, y, strict=True)), color=color)
+                    )
                 point_list = point_list * np.exp(1j * (2 * np.pi) / self.Zs)
 
         # Display the result

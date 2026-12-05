@@ -214,7 +214,7 @@ class SurfLine(Surface):
         for ii in range(len(Z_list)):
             Zr_list.append(Z_list[ii].real)
             Zi_list.append(Z_list[ii].imag)
-        point_list = list(zip(Zr_list, Zi_list))
+        point_list = list(zip(Zr_list, Zi_list, strict=True))
         return [
             mpl_patches.Polygon(
                 point_list,

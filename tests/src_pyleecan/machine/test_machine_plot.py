@@ -30,7 +30,7 @@ def test_plot_phase_legend():
     legend = ax.get_legend()
     entries = {
         text.get_text(): patch
-        for text, patch in zip(legend.get_texts(), legend.get_patches())
+        for text, patch in zip(legend.get_texts(), legend.get_patches(), strict=True)
     }
     stator = machine.stator
     for index, phase in enumerate("ABC"):

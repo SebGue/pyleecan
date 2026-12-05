@@ -1215,7 +1215,7 @@ class LamSlotWind(LamSlot):
             )
 
             # Merge patch_leg, label_leg
-            for l, p in zip(label_leg_1, patch_leg_1):
+            for l, p in zip(label_leg_1, patch_leg_1, strict=True):
                 if l not in label_leg:
                     label_leg.append(l)
                     patch_leg.append(p)
@@ -1291,7 +1291,8 @@ class LamSlotWind(LamSlot):
                             self.PHASE_COLORS,
                             hatches,
                             edgecolor=Surface.PATCH_EDGE,
-                        )
+                        ),
+                        strict=True,
                     ):
                         if label not in label_leg:  # Avoid adding twice the same label
                             patch_leg.append(patch)

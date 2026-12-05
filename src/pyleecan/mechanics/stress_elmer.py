@@ -580,7 +580,7 @@ class StressElmer(Stress):
 
         # get lists of some surfaces by name
         magnet_list = []
-        for grp, name in zip(grps, grp_names):
+        for grp, name in zip(grps, grp_names, strict=True):
             label_dict = decode_label(name)
             if HOLEM_LAB_S in label_dict["surf_type"]:
                 entities = gmsh.model.getEntitiesForPhysicalGroup(*grp)
@@ -589,7 +589,7 @@ class StressElmer(Stress):
 
         if True:  # is_get_lam:
             lam_list = []
-            for grp, name in zip(grps, grp_names):
+            for grp, name in zip(grps, grp_names, strict=True):
                 label_dict = decode_label(name)
                 if (
                     ROTOR_LAB_S in label_dict["lam_type"]
@@ -739,7 +739,7 @@ class StressElmer(Stress):
             rot_lam = (RL + LAM_LAB_S).lower()  # Rotor Lamination
             del_list.append(rot_lam)
 
-        for grp, name in zip(grps, grp_names):
+        for grp, name in zip(grps, grp_names, strict=True):
             if any([n in name.lower() for n in del_list]):
                 entities = gmsh.model.getEntitiesForPhysicalGroup(*grp).tolist()
                 for entity in entities:
@@ -986,7 +986,7 @@ class StressElmer(Stress):
         pt_list = []
         line_list = []
         surf_list = []
-        for grp, name in zip(grps, grp_names):
+        for grp, name in zip(grps, grp_names, strict=True):
             if any([label in name.lower() for label in labels]):
                 dim = grp[0]
                 entities = gmsh.model.getEntitiesForPhysicalGroup(dim, grp[1])

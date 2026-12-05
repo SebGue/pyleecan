@@ -66,7 +66,7 @@ def test_dqh_transformation_freq(param_dict):
     for ii in range(qs):
         # current dir is included in angle_elec while phase_dir is related
         # to the one enforced in Clarke transform
-        for A, order in zip(A_harm, order_harm):
+        for A, order in zip(A_harm, order_harm, strict=True):
             In[:, ii] += abs(A) * cos(
                 order * angle_elec + phase_dir * 2 * ii * pi / qs + angle(A)
             )

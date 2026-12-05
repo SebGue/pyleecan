@@ -181,7 +181,7 @@ class SMSlot(Ui_SMSlot, QWidget):
         """Widgets of the poles, with their name ("" if there is only one)."""
         tabs = [self.tab_slot.widget(ii) for ii in range(self.tab_slot.count())]
         names = ("North Pole: ", "South Pole: ") if len(tabs) == 2 else ("",)
-        return list(zip(names, tabs))
+        return list(zip(names, tabs, strict=True))
 
     def problem(self):
         """Message of what is wrong in the slots being edited (None if they are valid)."""

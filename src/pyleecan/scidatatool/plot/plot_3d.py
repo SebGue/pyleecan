@@ -199,9 +199,9 @@ def plot_3D(
         if not isinstance(ax, mplot3d.Axes3D):
             raise TypeError("3D plots need 3D axes (projection=3d)")
         cmap = plt.get_cmap(colormap)
-        for xi, yi, zi in zip(Xdata, Ydata, Zdata):
+        for xi, yi, zi in zip(Xdata, Ydata, Zdata, strict=True):
             line = mpl_art3d.Line3D(
-                *zip((xi, yi, 0), (xi, yi, zi)),
+                *zip((xi, yi, 0), (xi, yi, zi), strict=True),
                 linewidth=2.0,
                 marker="o",
                 markersize=3.0,

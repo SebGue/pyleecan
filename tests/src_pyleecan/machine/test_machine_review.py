@@ -143,7 +143,7 @@ def test_plot_anim_rotor(name):
     assert update(0) == patches
     moved = [
         not np.allclose(patch.get_path().vertices[0], old)
-        for patch, old in zip(patches, before)
+        for patch, old in zip(patches, before, strict=True)
         if hasattr(patch, "set_xy")
     ]
     assert any(moved)

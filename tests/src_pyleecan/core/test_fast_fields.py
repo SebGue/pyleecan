@@ -133,7 +133,7 @@ def test_new_object(cls, monkeypatch):
     monkeypatch.setitem(pyleecan_model._FAST, cls, fast)
     quick = [new(cls, **values) for values in given]
     monkeypatch.setitem(pyleecan_model._FAST, cls, NOTHING)
-    for obj, values in zip(quick, given):
+    for obj, values in zip(quick, given, strict=True):
         expected = new(cls, **values)
         assert list(obj.__dict__) == list(expected.__dict__)
         assert obj.__pydantic_fields_set__ == expected.__pydantic_fields_set__

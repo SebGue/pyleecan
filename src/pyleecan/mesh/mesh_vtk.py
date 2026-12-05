@@ -212,7 +212,7 @@ class MeshVTK(Mesh):
 
         # Get the connectivity of each element
         for cell_type, start_offset, end_offset in zip(
-            mesh.celltypes, mesh.cell_offsets[:-1], mesh.cell_offsets[1:]
+            mesh.celltypes, mesh.cell_offsets[:-1], mesh.cell_offsets[1:], strict=True
         ):
             nodes_indice = mesh.cell_connectivity[start_offset:end_offset]
             elements[pv_to_str[cell_type]].append(nodes_indice)

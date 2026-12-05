@@ -515,7 +515,8 @@ class LamSlotMultiWind(LamSlotMulti):
                                 self.PHASE_COLORS,
                                 hatches,
                                 edgecolor=Surface.PATCH_EDGE,
-                            )
+                            ),
+                            strict=True,
                         ):
                             if label not in label_leg:  # Not twice the same label
                                 patch_leg.append(patch)

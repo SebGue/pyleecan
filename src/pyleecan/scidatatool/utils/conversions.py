@@ -245,8 +245,8 @@ def convert(values: np.ndarray, unit1: str, unit2: str):
             prefix2_denom = 1.0
         dim2_num, prefix2_num = get_dim_prefix(unit2)
         # Check compatibility
-        dim1 = [i - j for i, j in zip(dim1_num, dim1_denom)]
-        dim2 = [i - j for i, j in zip(dim2_num, dim2_denom)]
+        dim1 = [i - j for i, j in zip(dim1_num, dim1_denom, strict=True)]
+        dim2 = [i - j for i, j in zip(dim2_num, dim2_denom, strict=True)]
         if dim1 != dim2:
             raise UnitError(
                 "Units " + unit1_save + " and " + unit2_save + " do not match"

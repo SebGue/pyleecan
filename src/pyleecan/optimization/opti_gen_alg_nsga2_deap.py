@@ -943,7 +943,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     child.fitness = deepcopy(indiv.fitness)
                     children.append(child)
 
-                for indiv1, indiv2 in zip(children[::2], children[::-2]):
+                for indiv1, indiv2 in zip(children[::2], children[::-2], strict=True):
                     # Crossover
                     is_cross = self.cross(indiv1, indiv2)
 

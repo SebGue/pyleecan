@@ -402,7 +402,7 @@ class OutMag(PyleecanModel):
                 # Rebuild values array in initial mesh format for each component
                 sol_val = np.zeros((Nt, Nval, Nz, 2), dtype=float)
                 for ii, (comp_S, comp_R) in enumerate(
-                    zip(vf_S.components.values(), vf_R.components.values())
+                    zip(vf_S.components.values(), vf_R.components.values(), strict=True)
                 ):
                     if comp_S.values.ndim == 2:  # No slices
                         sol_val[:, ind_S, :, ii] = comp_S.values.T[:, :, None]

@@ -26,21 +26,21 @@ class Test_get_lam_methods(object):
         actual = machine.get_lam_list()
 
         assert len(actual) == len(expected)
-        assert all([a == b for a, b in zip(actual, expected)])
+        assert all([a == b for a, b in zip(actual, expected, strict=True)])
 
         # test expected and actual sorted stator list
         expected = [stator_0, stator_1]
         actual = machine.get_lam_list(key="Stator")
 
         assert len(actual) == len(expected)
-        assert all([a == b for a, b in zip(actual, expected)])
+        assert all([a == b for a, b in zip(actual, expected, strict=True)])
 
         # test expected and actual sorted rotor list
         expected = [rotor_0, rotor_1]
         actual = machine.get_lam_list(key="Rotor")
 
         assert len(actual) == len(expected)
-        assert all([a == b for a, b in zip(actual, expected)])
+        assert all([a == b for a, b in zip(actual, expected, strict=True)])
 
     def test_get_lam_list_label(self):
         """Test Machine get_lam_list_label method."""
@@ -48,7 +48,7 @@ class Test_get_lam_methods(object):
         actual = machine.get_lam_list_label()
 
         assert len(actual) == len(expected)
-        assert all([a == b for a, b in zip(actual, expected)])
+        assert all([a == b for a, b in zip(actual, expected, strict=True)])
 
     def test_get_lam_by_label(self):
         """Test Machine get_lam_by_label method."""

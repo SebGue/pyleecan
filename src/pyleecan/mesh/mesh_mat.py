@@ -361,7 +361,9 @@ class MeshMat(Mesh):
                 # Extract index if the element index is present
                 dict_index[key] = [
                     index
-                    for index, connectivity in zip(element_indices, list_connectivity)
+                    for index, connectivity in zip(
+                        element_indices, list_connectivity, strict=True
+                    )
                     if connectivity.size
                 ]
 

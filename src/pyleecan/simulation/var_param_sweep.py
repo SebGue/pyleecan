@@ -112,7 +112,7 @@ class VarParamSweep(VarParam):
 
             # Edit it using setter
             for setter, value, symbol in zip(
-                setter_list, simu_param_values, params_symbol_list
+                setter_list, simu_param_values, params_symbol_list, strict=True
             ):
                 params_value_dict[symbol].append(value)
                 setter(new_simu, value)
