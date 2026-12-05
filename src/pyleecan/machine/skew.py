@@ -148,8 +148,8 @@ class Skew(PyleecanModel):
                         )
                     try:
                         angle_list = self.function(np.array(z_list))
-                    except Exception:
-                        raise Exception("Error in skew function definition")
+                    except Exception as error:
+                        raise Exception("Error in skew function definition") from error
 
                 else:
                     raise Exception("Unknown stepped-skew type: " + str(type_skew))

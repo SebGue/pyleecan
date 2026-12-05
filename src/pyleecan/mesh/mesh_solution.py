@@ -76,16 +76,16 @@ class MeshSolution(PyleecanModel):
         """
         try:
             return self.solution_dict[label]
-        except KeyError:
+        except KeyError as error:
             keys = list(self.keys())
             if keys:
                 raise KeyError(
                     f'Wrong solution label "{label}", please use one of the following values: {keys}.'
-                )
+                ) from error
             else:
                 raise KeyError(
                     f'Wrong solution label "{label}", the MeshSolution is empty.'
-                )
+                ) from error
 
     def __iter__(self) -> Iterator[str]:  # ty: ignore[invalid-method-override]
         """Mimic dict behaviour."""
@@ -1010,10 +1010,10 @@ class MeshSolution(PyleecanModel):
         # Search for the desired solution
         try:
             return self[label]
-        except KeyError:
+        except KeyError as error:
             raise KeyError(
                 f'Wrong solution label "{label}", please use one of the following values: {list(self.keys())}.'
-            )
+            ) from error
 
     def items(self) -> ItemsView:
         """Return the keys and values of the solution_dict.

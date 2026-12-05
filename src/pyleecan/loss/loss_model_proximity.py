@@ -131,8 +131,10 @@ class LossModelProximity(LossModel):
 
         try:
             solution_B = meshsol["B"]
-        except ValueError:
-            raise ValueError("Cannot calculate core losses if B is not in meshsolution")
+        except ValueError as error:
+            raise ValueError(
+                "Cannot calculate core losses if B is not in meshsolution"
+            ) from error
 
         # Get element indices associated to group
         Igrp = meshsol.group[self.group]

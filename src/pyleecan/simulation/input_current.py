@@ -174,14 +174,14 @@ class InputCurrent(InputVoltage):
                         axes=[Time, Phase_S],
                         values=Is_val,
                     )
-                except Exception:
+                except Exception as error:
                     raise InputError(
                         "InputCurrent.Is must be a matrix with the shape "
                         + str((Nt_per, qs))
                         + " (len(time), stator phase number), "
                         + str(Is_val.shape)
                         + " returned"
-                    )
+                    ) from error
                 # Compute corresponding Id/Iq reference
                 Idq = Is.n2dqh(
                     is_dqh_rms=True,
@@ -227,14 +227,14 @@ class InputCurrent(InputVoltage):
                     axes=[Time, Phase_R],
                     values=Ir_val,
                 )
-            except Exception:
+            except Exception as error:
                 raise InputError(
                     "InputCurrent.Ir must be a matrix with the shape "
                     + str((Nt_per, qr_per))
                     + " (len(time), rotor phase number), "
                     + str(Ir_val.shape)
                     + " returned"
-                )
+                ) from error
 
             outelec.Ir = Ir
 

@@ -234,7 +234,7 @@ class Convert(PyleecanModel):
             except Exception as e:
                 raise ConvertionError(
                     f"Error while running rule {rule.get_name()}:\n{e}"
-                )
+                ) from e
 
         get_logger(self).info("End of conversion, dict is create")
 

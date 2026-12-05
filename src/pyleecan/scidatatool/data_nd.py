@@ -1572,10 +1572,10 @@ class DataND(Data):
                 if is_norm:
                     try:
                         values = self.normalizations["ref"].normalize(values)
-                    except Exception:
+                    except Exception as error:
                         raise NormError(
                             "Reference value not specified for normalization"
-                        )
+                        ) from error
             elif unit == "dB":
                 ref_value = 1.0
                 if "ref" in self.normalizations:
@@ -1706,8 +1706,10 @@ class DataND(Data):
             if is_norm:
                 try:
                     values = self.normalizations["ref"].normalize(values)
-                except Exception:
-                    raise NormError("Reference value not specified for normalization")
+                except Exception as error:
+                    raise NormError(
+                        "Reference value not specified for normalization"
+                    ) from error
         elif unit == "°":
             values = convert(values, "rad", "°")
         elif unit in self.normalizations:
@@ -3891,8 +3893,10 @@ class DataND(Data):
             if is_norm:
                 try:
                     values = self.normalizations["ref"].normalize(values)
-                except Exception:
-                    raise NormError("Reference value not specified for normalization")
+                except Exception as error:
+                    raise NormError(
+                        "Reference value not specified for normalization"
+                    ) from error
         elif unit == "dB":
             ref_value = 1.0
             if "ref" in self.normalizations:

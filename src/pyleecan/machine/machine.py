@@ -784,8 +784,8 @@ class Machine(PyleecanModel):
         # get the requested lamination index
         try:
             index = self.get_lam_list_label().index(label)
-        except Exception:
-            raise LabelInputError(err_msg)
+        except Exception as error:
+            raise LabelInputError(err_msg) from error
 
         # return requested lamination
         return self.get_lam_list(is_int_to_ext=True, key=None)[index]
@@ -1312,4 +1312,4 @@ class Machine(PyleecanModel):
                     + lam.get_label(machine=self)
                     + ":\n"
                     + str(e)
-                )
+                ) from e

@@ -1388,7 +1388,7 @@ class femm_pyleecan:
             raise FEMMError(
                 "Unable to open FEMM, please check that FEMM is correctly installed\n"
                 + str(e)
-            )
+            ) from e
 
         # We need to create a new Magnetostatics document to work on.
         self.handler.newdocument(0)

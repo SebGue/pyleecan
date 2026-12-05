@@ -414,8 +414,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 try:
                     fitness.append(float(obj_func.keeper(indiv.output)))
                 # Raise KeyboardInterrupt to stop optimization
-                except KeyboardInterrupt:
-                    raise KeyboardInterrupt
+                except KeyboardInterrupt as error:
+                    raise KeyboardInterrupt from error
 
                 # Except error and try to compute the error_keeper
                 except Exception as err:
@@ -428,8 +428,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                         try:
                             fitness.append(float(obj_func.error_keeper(indiv.output)))
                         # Raise KeyboardInterrupt to stop optimization
-                        except KeyboardInterrupt:
-                            raise KeyboardInterrupt
+                        except KeyboardInterrupt as error:
+                            raise KeyboardInterrupt from error
                         # Set the fitness value as infinity
                         except Exception as err:
                             logger.warning(
@@ -451,8 +451,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                             f"The DataKeeper '{datakeeper.name}' has no keeper"
                         )
                     datakeeper.result.append(datakeeper.keeper(indiv.output))
-                except KeyboardInterrupt:
-                    raise KeyboardInterrupt("Stopped by the user.")
+                except KeyboardInterrupt as error:
+                    raise KeyboardInterrupt("Stopped by the user.") from error
                 except Exception as err:
                     logger.warning(
                         "DataKeeper"
@@ -465,8 +465,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                             datakeeper.result.append(
                                 datakeeper.error_keeper(indiv.output.simu)
                             )
-                        except KeyboardInterrupt:
-                            raise KeyboardInterrupt("Stopped by the user.")
+                        except KeyboardInterrupt as error:
+                            raise KeyboardInterrupt("Stopped by the user.") from error
                         except Exception as err:
                             logger.warning(
                                 "DataKeeper"
@@ -482,8 +482,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
             evaluation_failure = False  # Evaluation succeed
 
-        except KeyboardInterrupt:
-            raise KeyboardInterrupt("Stopped by the user.")
+        except KeyboardInterrupt as error:
+            raise KeyboardInterrupt("Stopped by the user.") from error
 
         except Exception:
             # Logging
@@ -511,8 +511,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                         datakeeper.result.append(
                             datakeeper.error_keeper(indiv.output.simu)
                         )
-                    except KeyboardInterrupt:
-                        raise KeyboardInterrupt("Stopped by the user.")
+                    except KeyboardInterrupt as error:
+                        raise KeyboardInterrupt("Stopped by the user.") from error
                     except Exception as err:
                         logger.warning(
                             "DataKeeper"

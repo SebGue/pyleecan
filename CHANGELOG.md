@@ -315,6 +315,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   - `B011`, `B015`, `B017`, `B018`, `B020`: no `assert False`, no comparison or expression without effect (7 checks
     of the GUI tests had lost their `assert`), the exception expected by `pytest.raises` named, no loop variable
     overriding its iterable.
+  - `B904`: an error raised while handling another one keeps it as its cause (`raise ... from error`: the traceback
+    shows the original error, not "During handling of the above exception, another exception occurred").
   - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.
   - `TID252`: absolute imports. `N999`: modules in lowercase.
   - `D400`, `D403`, `D415`: docstring summaries starting with a capital letter and ending with a period (PEP 257).

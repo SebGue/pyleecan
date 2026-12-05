@@ -65,10 +65,10 @@ class Rule(PyleecanModel):
             # selection correct value in other_dict
             for temp in other_path_list:
                 other_dict = other_dict[temp]
-        except AttributeError:
+        except AttributeError as error:
             raise ValueError(
                 f"Value equivalent at {other_path_list} isn't found in other_dict"
-            )
+            ) from error
 
         other_value = other_dict * unit
 
@@ -100,10 +100,10 @@ class Rule(PyleecanModel):
                 eval(path),
                 value_split[-1],
             )
-        except AttributeError:
+        except AttributeError as error:
             raise ValueError(
                 f"Value equivalent at {path_machine} isn't found in obj machine"
-            )
+            ) from error
 
         return P_value
 
