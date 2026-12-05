@@ -422,7 +422,8 @@ v2 is faster.
 - **One configuration file** (`pyproject.toml`): build (`uv`), dependencies locked (`uv.lock`),
   pytest, coverage, ruff, ty, tox.
 - **Minimum versions tested**: a CI job installs the direct dependencies at the lowest versions of
-  `pyproject.toml` (`uv sync --resolution lowest-direct`) and runs the fast tests.
+  `pyproject.toml` (`uv sync --resolution lowest-direct`) and runs the fast tests. Dependabot proposes the new
+  versions of the dependencies (`uv.lock`) and of the GitHub Actions every week, tested by the CI.
 - **Less code**: a new field is one line in one file (v1: CSV file, generated module, GUI
   limits and texts); a converted GUI page is about 15 lines (v1: 170 to 370, and its
   generated limits).

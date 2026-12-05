@@ -292,7 +292,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] Metadata of `pyproject.toml` (2026-12-05): `keywords`, URLs `Documentation` and `Changelog`, classifiers
       `Typing :: Typed` and `Operating System` (Windows, Linux; macOS once its CI ran); tested
       (`tests/packaging/test_packaging.py`).
-- [ ] Dependabot: GitHub Actions and `uv.lock` every week (the job `lowest` keeps the minimum versions tested).
+- [x] Dependabot (2026-12-05, `.github/dependabot.yml`): GitHub Actions and `uv.lock` every week (the job `lowest` keeps the minimum versions tested).
 - [ ] GitHub files with `CONTRIBUTING.md`: issue template for the bugs (versions, a reproducing script or file),
       template of pull request (test, CHANGELOG, CI), `SECURITY.md` (a file loaded can run a function given by its
       source).

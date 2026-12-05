@@ -260,8 +260,6 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
       (`docs/developer/release.md`): the trusted publisher of `pyleecan` on PyPI (workflow `release.yml`,
       environment `pypi`), the environment `pypi` on GitHub, the repository enabled on Zenodo; a first pre-release
       tag (`v2.0.0a1`) to try the workflow.
-- [ ] Dependabot (`.github/dependabot.yml`): GitHub Actions and `uv.lock` every week; the job `lowest` keeps the
-      minimum versions tested while the lock moves up.
 - [ ] GitHub files with `CONTRIBUTING.md`: issue template for the bugs (versions of pyleecan, Python, OS, FEMM; a
       script or file reproducing it), template of pull request (test, CHANGELOG entry, CI green), `SECURITY.md`
       (how to report a vulnerability; a file loaded can run a function given by its source).
