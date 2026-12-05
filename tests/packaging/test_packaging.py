@@ -207,6 +207,27 @@ def test_optional_module():
         missing.run()
 
 
+def test_metadata():
+    """What PyPI shows: the links, the typing (py.typed is shipped), the systems of the CI."""
+    project = PROJECT["project"]
+    assert set(project["urls"]) == {
+        "Repository",
+        "Issues",
+        "Documentation",
+        "Changelog",
+    }
+    assert (ROOT / "src" / "pyleecan" / "py.typed").exists()
+    assert "Typing :: Typed" in project["classifiers"]
+    versions = {
+        item.rsplit(" ", 1)[-1]
+        for item in project["classifiers"]
+        if item.startswith("Programming Language :: Python :: 3.")
+    }
+    assert versions == {"3.11", "3.12", "3.13", "3.14"}
+    assert project["requires-python"] == ">=3.11"
+    assert project["keywords"]
+
+
 def test_version():
     import pyleecan
 

@@ -9,15 +9,29 @@ authors = [
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
+keywords = [
+    "electrical machine",
+    "electric motor",
+    "design",
+    "simulation",
+    "finite element",
+    "FEMM",
+    "magnetics",
+    "optimization",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
 ]
 dependencies = [
     "ezdxf>=1.4.4",
@@ -89,6 +103,8 @@ pyleecan = "pyleecan:main"
 [project.urls]
 Repository = "https://github.com/Eomys/pyleecan"
 Issues = "https://github.com/Eomys/pyleecan/issues"
+Documentation = "https://eomys.github.io/pyleecan/"
+Changelog = "https://github.com/Eomys/pyleecan/blob/master/CHANGELOG.md"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]

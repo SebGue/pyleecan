@@ -113,7 +113,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   purpose. v1 had no such policy.
 - Release by a tag (`.github/workflows/release.yml`, `docs/developer/release.md`): version and CHANGELOG checked,
   tests, the wheel installed alone and checked without the extras, published on PyPI by Trusted Publishing, GitHub
-  release with the section of the CHANGELOG (archived by Zenodo).
+  release with the section of the CHANGELOG (archived by Zenodo). The page of PyPI links to the documentation and
+  the CHANGELOG, and says the package is typed (`py.typed`, `Typing :: Typed`).
 - Installation extras `gui` (PySide6, openpyxl, xlrd), `femm` (pyfemm), `mesh` (PyVista, meshio, pyuff),
   `excel` (openpyxl, xlrd), `gif` (imageio), `motorcad` (sympy), `gmsh`, `optimization`, `omp`, `all`. These
   libraries were required in v1: `pip install pyleecan` is now enough to compute and plot with matplotlib in
