@@ -99,6 +99,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - `gmsh_pyleecan.gen_3D_mesh(..., options={"Mesh.MeshSizeMax": 0.005})`: gmsh options set after the ones of
   the files of the user (`~/.gmsh-options`), which can change the mesh sizes.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
+- Dependency groups `notebook` (marimo, the notebooks of the tutorials) and `jupyter` (the old `.ipynb`
+  tutorials, until they are converted to marimo).
 
 ### Changed
 

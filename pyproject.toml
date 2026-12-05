@@ -96,11 +96,13 @@ docs = [
     "pydata-sphinx-theme>=0.24.0",
     "sphinx>=9.0.4",
 ]
-notebook = [
+# Notebooks of the tutorials (marimo): uv run --group notebook marimo edit tutorials/<name>.py
+notebook = ["marimo>=0.26.1"]
+# Old tutorials (.ipynb), until they are converted to marimo: uv run --group jupyter ...
+jupyter = [
     "ipykernel>=7.4.0",
     "ipympl>=0.10.0",
     "ipython>=9.17.1",
-    "marimo>=0.26.1",
     "nbconvert>=7.17.2",
     "pyvista[jupyter]>=0.49.1",
 ]
