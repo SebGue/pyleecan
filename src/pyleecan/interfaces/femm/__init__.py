@@ -1,3 +1,5 @@
+"""Interface to FEMM (extra ``femm``): handlers of FEMM 4.2 and 5.0, drawing and solving of the machines."""
+
 from typing import Any
 
 # regions IDs and names (must be unique)

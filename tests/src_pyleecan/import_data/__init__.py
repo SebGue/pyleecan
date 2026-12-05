@@ -1,3 +1,5 @@
+"""Tests of the imported data (matrices, PWM, meshes)."""
+
 from os.path import join
 
 from tests.data import TEST_DIR

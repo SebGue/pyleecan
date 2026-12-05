@@ -238,8 +238,8 @@ Suggested on 2026-12-05 after the review of the conventions (lint rules widened,
 
 Second review (2026-12-05), counts without `_vendor` and the `ui_*` modules:
 
-- [ ] Hygiene left: `D104` (103 `__init__.py` without docstring), `RUF059` (98 unpacked variables unused). Done
-      2026-12-05: `RUF100`, `E402`, `W`, the numpy sections (`D208` to `D414`).
+- [ ] Hygiene left: `RUF059` (98 unpacked variables unused). Done 2026-12-05: `RUF100`, `E402`, `W`, the numpy
+      sections (`D208` to `D414`), `D104` (a docstring for each package).
 - [ ] `ruff format` of `tests`, `tools`, `tutorials`, `docs` (198 of 474 test files not formatted; the CI checks
       `src/pyleecan` only): one commit in `.git-blame-ignore-revs`, then checked by the CI.
 - [ ] CI: `permissions: contents: read` in `tests.yml` (default token rights today), actions pinned by SHA (updated by

@@ -1,3 +1,5 @@
+"""Machine setup dialog (``DMachineSetup``): its steps, by machine type, and their pages."""
+
 from typing import Any
 
 from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar

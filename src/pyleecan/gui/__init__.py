@@ -1,3 +1,5 @@
+"""Graphical user interface (PySide6, extra ``gui``): machine setup, material library, simulation."""
+
 import sys
 
 from matplotlib import use

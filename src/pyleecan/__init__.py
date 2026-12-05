@@ -1,3 +1,10 @@
+"""Pyleecan, Python Library for Electrical Engineering Computational Analysis.
+
+Design and simulation of electrical machines. The classes are imported from their package
+(``from pyleecan.slot import SlotW11``); here: ``load``, ``load_machine``, ``load_material``, ``library_path``,
+the folder of the user (``USER_DIR``), the command line (``main``) and the version (``__version__``).
+"""
+
 import sys
 from typing import TYPE_CHECKING
 

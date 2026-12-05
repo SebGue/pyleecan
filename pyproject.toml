@@ -259,6 +259,7 @@ select = [
     "D400",  # Docstring summary ending with a period (PEP 257)
     "D403",  # Docstring summary starting with a capital letter
     "D415",  # Docstring summary ending with a punctuation mark
+    "D104",  # Docstring of each package (__init__.py): its role
     # numpy sections of the docstrings, read by napoleon (Sphinx): dashed underline of the section length, blank lines
     # around them, no empty section, indentation
     "D208",
