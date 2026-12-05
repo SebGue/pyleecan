@@ -287,6 +287,18 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   compiled from the `.ui` files).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
+- **Lint rules** (`ruff check`, `[tool.ruff.lint]` of `pyproject.toml`, checked by the CI without any warning; the
+  vendored code and the modules compiled from the `.ui` files apart; v1 had syntax errors and undefined names only):
+  - `E9`, `F63`, `F7`, `F82`: syntax errors, invalid comparisons and statements, undefined names.
+  - `F401`: unused imports (464 removed); `F841`: unused local variables (225 removed; `tests/validation` apart, its
+    expected values never compared are to compare first).
+  - `E722`: no bare `except:` (it caught `KeyboardInterrupt`: Ctrl+C swallowed during a long run).
+  - `B006`: no mutable default argument (`[]`, `{}`: shared by every call; `None` and the value made in the body).
+  - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.
+  - `TID252`: absolute imports. `N999`: modules in lowercase.
+  - `D400`, `D403`, `D415`: docstring summaries starting with a capital letter and ending with a period (PEP 257).
+  - `N802`, `N803`, `N806`: names of functions, arguments and variables in lowercase (PEP 8), in the modules new in
+    v2 (`use_case` and its tests); the modules of v1 keep their names in 2.0, not to differ too much from v1.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by
   their name when a method ran; names only known when the program runs (class of a
   file) are the only ones found by name.
