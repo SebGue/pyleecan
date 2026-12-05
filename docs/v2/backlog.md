@@ -229,9 +229,6 @@ Second review (2026-12-05), counts without `_vendor` and the `ui_*` modules:
       `Exception` still works).
 - [ ] `PLW1514` (preview rule, checked by a test): 27 `open()` without `encoding=` in `src` and `tools` (system encoding on
       Windows: a non-ASCII character in a CSV or `.mot` file).
-- [ ] `S307`: `eval` of the content of a file or a text (`WindingUD` CSV header, `solution_data.py` axis request,
-      `_core/check.py` type check): `ast.literal_eval` or direct code; the lambdas of `_core/functions.py` kept (on
-      purpose, `SECURITY.md`).
 - [ ] Hygiene: `RUF100` (62 `noqa` without effect), numpy sections of the docstrings (`D407`, `D409` to `D412`,
       `D414`: about 300, read by napoleon), `D104` (103 `__init__.py` without docstring), `RUF059` (98 unpacked
       variables unused), `W605` (2 escapes of a test regex).

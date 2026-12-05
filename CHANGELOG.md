@@ -419,6 +419,10 @@ v2 is faster.
   imports, containers, names and content of the wheel are tested. No window, no dependence
   on the files of the user, same random values in every run; the tests write in a temporary folder, so two
   runs at the same time are possible.
+- **No `eval` of data**: the header of a winding file (`WindingUD.import_from_csv`) and the indices of an axis
+  (`SolutionData.get_axes_list`) are read as values (`ast.literal_eval`): code in a file is refused, not run.
+  The functions given by their source (`lambda`, `.py` file) still run when a file is loaded, on purpose
+  (`SECURITY.md`).
 - The bugs of v1 fixed on the way are listed below.
 
 ### Maintainability
@@ -482,6 +486,8 @@ Files and configuration:
 
 Machine, slots and windings:
 
+- `check_var` with a type given by its module (`"numpy.ndarray"`): always a `NameError` (the module imported
+  was never named); the type is now imported and checked.
 - `VentilationPolar.get_center`: the same wrong point for every duct (the radius `H0` added to an offset, the index of
   the duct missing); now the middle of each duct, where `build_geometry` places it.
 - Plots of the machines, laminations, slots, holes (and the GUI): the equal aspect keeps the limits of the

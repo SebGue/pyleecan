@@ -203,9 +203,8 @@ def check_type(var_name, value, expect_type, type_value):
                         )
     elif "." in expect_type:
         # Imported type
-        import_module(expect_type[: expect_type.rfind(".")])
-        expect_type2 = "module_to_import" + expect_type[expect_type.rfind(".") :]
-        if not eval("isinstance(value," + expect_type2 + ")"):
+        module_name, _, class_name = expect_type.rpartition(".")
+        if not isinstance(value, getattr(import_module(module_name), class_name)):
             raise CheckTypeError(
                 "For "
                 + var_name

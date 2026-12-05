@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from ast import literal_eval
 from csv import reader
 from typing import TYPE_CHECKING
 
@@ -58,12 +59,13 @@ class WindingUD(Winding):
         if not os.path.isfile(file_path):
             raise FileNotFoundError(file_path + " is not a csv winding file")
 
-        with open(file_path) as csv_file:
+        with open(file_path, encoding="utf-8") as csv_file:
             line_list = list(reader(csv_file))
             # Get matrix size
             if "(" in line_list[0][0] and ")" in line_list[0][0]:
                 is_header, offset = True, 1
-                wind_shape = eval(line_list[0][0])
+                # (Nrad, Ntan, Zs, qs): a value, never code
+                wind_shape = literal_eval(line_list[0][0])
             else:  # No Header
                 is_header, offset = False, 0
                 Nrad, Ntan, Zs, qs = -1, -1, -1, 0

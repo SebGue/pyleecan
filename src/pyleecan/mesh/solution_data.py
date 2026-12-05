@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from ast import literal_eval
 from typing import TYPE_CHECKING
 
 from pyleecan._core.logger_context import get_logger
@@ -119,7 +120,8 @@ class SolutionData(Solution):
                     elif "anti" in arg_split[1]:
                         ax_size.append(axes[ind_ax].get_length(is_antiperiod=True))
                     else:
-                        ax_size.append(len(eval(arg.split(ax_name[-1])[-1])))
+                        # Indices: "angle[0, 1, 2]"
+                        ax_size.append(len(literal_eval(arg.split(ax_name[-1])[-1])))
                 elif "=" in arg:
                     # ignore axis
                     pass

@@ -3,6 +3,7 @@
 from importlib import import_module
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from pyleecan._core import class_lookup
@@ -107,6 +108,15 @@ def test_shared_errors():
 
     with pytest.raises(CheckTypeError):
         check.check_var("x", "a", "float")
+
+
+def test_check_imported_type():
+    """A type given with its module ("numpy.ndarray") is imported and checked."""
+    from pyleecan._core import check
+
+    check.check_var("x", np.zeros(2), "numpy.ndarray")
+    with pytest.raises(CheckTypeError):
+        check.check_var("x", [0.0, 0.0], "numpy.ndarray")
 
 
 def test_support_moved_out_of_the_classes():
