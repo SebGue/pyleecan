@@ -113,3 +113,5 @@ e2147daf1e967e1883adf34210e5c85265a10fa7
 e119e183de562d810ed9ef3dfbc95671c3f4ccfb
 # Imports sorted (ruff I001, automatic)
 ca39115523942b4fb1354578c063dc6ddd46f333
+# pyupgrade (ruff UP) for Python 3.11
+ff06d4dd90577a5bd781eaddb932c2af2e11261d

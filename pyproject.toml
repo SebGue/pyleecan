@@ -278,6 +278,7 @@ select = [
     "RUF012",  # Mutable class attribute: ClassVar if shared on purpose (a pydantic field: Field(default=...))
     "T201",  # print in the package: its logger (pyleecan.log, the console, the handlers of an application)
     "BLE001",  # except Exception: the error expected named, or the catch-all kept with its reason (noqa)
+    "UP",  # pyupgrade: the syntax of Python 3.11 (list[int], X | None, f-strings, no (object))
     "I",  # Imports sorted: standard library, third party, pyleecan (isort)
     "B904",  # raise ... from error in an except block (the cause kept in the traceback)
     "E711",  # Comparison to None with == (is None)
@@ -289,8 +290,8 @@ select = [
 ban-relative-imports = "all"
 
 [tool.ruff.lint.per-file-ignores]
-"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B", "PLW2901", "RUF012", "T201", "BLE001", "I"]  # Vendored code: self-contained, edited as little as possible
-"**/ui_*.py" = ["D", "F811", "F841", "E7", "I"]  # Compiled from the .ui files
+"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B", "PLW2901", "RUF012", "T201", "BLE001", "I", "UP"]  # Vendored code: self-contained, edited as little as possible
+"**/ui_*.py" = ["D", "F811", "F841", "E7", "I", "UP"]  # Compiled from the .ui files
 "src/pyleecan/gui/**" = ["BLE001"]  # The GUI shows the error of any computation (dialog, "?") instead of stopping
 "tutorials/**" = ["B018", "T201"]  # marimo: the expression ending a cell is shown; prints for the reader
 "{tests,tools}/**" = ["T201"]  # Prints of the tests and of the command line tools

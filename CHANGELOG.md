@@ -329,6 +329,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
     instead of stopping): the exception expected is named (`KeyError`, `UnitError`...), or the catch-all stays with
     its reason and the error goes to the debug log (summaries, plots, the functions given by the user). A Motor-CAD
     test caught its own assertion: its check could never fail.
+  - `UP` (pyupgrade): the syntax of Python 3.11 (`list[int]`, `X | None`, f-strings, `format`), without the
+    leftovers of Python 2 (`class A(object)`, `# -*- coding: utf-8 -*-`, `super(A, self)`); about 600 changes.
   - `I` (isort): imports sorted in groups (standard library, third party, pyleecan), fixed automatically.
   - `B904`: an error raised while handling another one keeps it as its cause (`raise ... from error`: the traceback
     shows the original error, not "During handling of the above exception, another exception occurred").
