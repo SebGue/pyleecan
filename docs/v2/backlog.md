@@ -134,7 +134,7 @@ classes shipped with the package, Step 15 before the release.
 
 - [ ] Sphinx pages to bring in line with the README (2026-12-05, left for later by the maintainer):
       `developer/setup.md` (clone URL "to be defined", setup per system, VS Code, ruff format exclusions now in
-      `pyproject.toml`, ty only), `developer/new_class.md` (outdated), the docstring convention (Attributes section
+      `pyproject.toml`, ty only), `developer/new_class.md` (outdated; order of the methods: special, public, then private), the docstring convention (Attributes section
       only, units last).
 - [ ] README: a short presentation and summary of the main use cases and features of pyleecan 2 (the section
       "Origin and Current Status of the Project" of v1 was removed by the maintainer, 2026-12-05), once the use

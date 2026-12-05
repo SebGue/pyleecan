@@ -106,3 +106,6 @@ a51ea01ef57d0e8e9adac7be5deaf89a21e2050b
 
 # Docstrings: capital letter and final period of the summaries (PEP 257, ruff D400/D403/D415)
 3697761d6c3561ad90d5490187a52f2650c0aee9
+
+# Methods of the classes reordered: special, public, then private (code moved only)
+e2147daf1e967e1883adf34210e5c85265a10fa7

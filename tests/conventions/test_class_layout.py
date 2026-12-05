@@ -1,6 +1,6 @@
-"""Layout of the class modules (slot_w11.py: SlotW11): the class first, its body then its methods in
-alphabetical order, then the internal functions and classes of the module (before the class only
-when its definition uses them)."""
+"""Layout of the class modules (slot_w11.py: SlotW11): the class first, its body then its methods (the special
+ones, the public ones, then the private ones, each group in alphabetical order), then the internal functions and
+classes of the module (before the class only when its definition uses them)."""
 
 import ast
 
@@ -61,6 +61,17 @@ def needed_helpers(tree, index):
         kept |= used
 
 
+def method_order(name):
+    """Sort key of a method: special (``__eq__``), public, then private (``_helper``), alphabetical in each group."""
+    if name.startswith("__") and name.endswith("__"):
+        group = 0
+    elif name.startswith("_"):
+        group = 2
+    else:
+        group = 1
+    return group, name.lower()
+
+
 def problems(tree, stem):
     """Departures from the layout of a class module (none if it is not one)."""
     main = next(
@@ -82,8 +93,10 @@ def problems(tree, stem):
             found.append(f"{node.name}: after {main.name} (not used before)")
     methods = [m for m in main.body if is_function(m)]
     names = [m.name for m in methods]
-    if names != sorted(names, key=str.lower):
-        found.append(f"{main.name}: methods not in alphabetical order")
+    if names != sorted(names, key=method_order):
+        found.append(
+            f"{main.name}: methods not in order (special, public, private; alphabetical in each)"
+        )
     if methods:
         first = main.body.index(methods[0])
         for node in main.body[first:]:
@@ -126,7 +139,16 @@ class MyClass(Base):
 """
     assert problems(ast.parse(code), "my_class") == [
         "helper: after MyClass (not used before)",
-        "MyClass: methods not in alphabetical order",
+        "MyClass: methods not in order (special, public, private; alphabetical in each)",
         "MyClass, line 17: body after the methods",
+    ]
+    names = ["_private", "public_b", "__init__", "Public_a", "_Other", "__eq__"]
+    assert sorted(names, key=method_order) == [
+        "__eq__",
+        "__init__",
+        "Public_a",
+        "public_b",
+        "_Other",
+        "_private",
     ]
     assert problems(ast.parse(code), "other_module") == []
