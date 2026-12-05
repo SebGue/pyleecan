@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     pass
@@ -44,6 +45,6 @@ def load_array(file: str, sep: str = ":", delimiter: str = ",") -> np.ndarray | 
             shape = tuple(int(x) for x in tup_str.split(",") if x != "")
             data = np.loadtxt(file, delimiter=delimiter).reshape(shape)
         except Exception as error:
-            print("Exception occured while runing load_array():" + str(error))
+            get_logger().warning(f"load_array: {file} not read: {error}")
 
     return data

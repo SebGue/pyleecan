@@ -276,6 +276,7 @@ select = [
     "B905",  # zip() with strict=: sequences of different lengths raise instead of being truncated silently
     "PLW2901",  # Loop variable overwritten in its loop (the value of the next turn is not the one assigned)
     "RUF012",  # Mutable class attribute: ClassVar if shared on purpose (a pydantic field: Field(default=...))
+    "T201",  # print in the package: its logger (pyleecan.log, the console, the handlers of an application)
     "B904",  # raise ... from error in an except block (the cause kept in the traceback)
     "E711",  # Comparison to None with == (is None)
     "E712",  # Comparison to True or False with ==
@@ -286,8 +287,9 @@ select = [
 ban-relative-imports = "all"
 
 [tool.ruff.lint.per-file-ignores]
-"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B", "PLW2901", "RUF012"]  # Vendored code: self-contained, edited as little as possible
+"src/pyleecan/_vendor/**" = ["TID252", "D", "F811", "F841", "E7", "B", "PLW2901", "RUF012", "T201"]  # Vendored code: self-contained, edited as little as possible
 "**/ui_*.py" = ["D", "F811", "F841", "E7"]  # Compiled from the .ui files
-"tutorials/**" = ["B018"]  # marimo: the expression ending a cell is shown
+"tutorials/**" = ["B018", "T201"]  # marimo: the expression ending a cell is shown; prints for the reader
+"{tests,tools}/**" = ["T201"]  # Prints of the tests and of the command line tools
 "tests/validation/**" = ["F841"]  # Expected values never compared: to compare (backlog), not deleted
 "!{src/pyleecan/use_case,tests/src_pyleecan/use_case}/**" = ["N802", "N803", "N806"]  # Lowercase names: new modules

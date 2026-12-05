@@ -656,7 +656,7 @@ class VarSimu(PyleecanModel):
             msg = "               "
         else:
             msg = ""
-        print(
+        print(  # noqa: T201 (progress bar of the console, redrawn)
             "\r"
             + msg
             + "["
@@ -857,7 +857,7 @@ class VarSimu(PyleecanModel):
                 result = simulation.run()
                 is_error = False
             except Exception as err:
-                print(err)
+                get_logger(simulation).error(f"Simulation failed: {err}")
                 is_error = True
                 result = None
 

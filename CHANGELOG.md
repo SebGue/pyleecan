@@ -322,6 +322,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
     converter incremented its `for` index, without effect).
   - `RUF012`: a mutable class attribute is a `ClassVar` (the settings of the GUI pages), or a field
     (`Field(default=[...])`, copied for each object); a GUI test shared its materials between tests.
+  - `T201`: the package writes through its logger, not `print` (40 calls: the optimizers, Elmer, the loaders, the
+    data warnings), so that an application gets them and they reach the log file; kept where printing is asked
+    (`is_print`, the `pyleecan workspace` command, the progress bar of the console).
   - `B904`: an error raised while handling another one keeps it as its cause (`raise ... from error`: the traceback
     shows the original error, not "During handling of the above exception, another exception occurred").
   - `E711`, `E712`, `E721`: comparisons to `None`, `True` and `False`, and of types, with `is` / `not`.

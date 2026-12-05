@@ -550,7 +550,7 @@ class XOutput(Output):
 
         mem_str = tab + "Total XOutput size: " + str(size_of(self)) + " o\n"
         if detail_level == 0:
-            print(mem_str)
+            print(mem_str)  # noqa: T201 (asked by is_print)
             return
 
         mem_str += tab + "Reference simulation:\n"
@@ -594,7 +594,7 @@ class XOutput(Output):
         mem_str += tab + "    nb_simu: " + str(size_of(self.nb_simu)) + " o\n"
 
         if is_print:
-            print(mem_str)
+            print(mem_str)  # noqa: T201 (asked by is_print)
         else:
             return mem_str
 

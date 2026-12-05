@@ -313,7 +313,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         self.check_optimization_input()
 
         # Display information
-        print(
+        get_logger(self).info(
             f"{datetime.now().strftime('%H:%M:%S')} Starting optimization...\n"
             f"\tLog file: {get_log_file(get_logger(self)) or 'none'}\n"
             f"\tNumber of iterations: {self.nb_iter}\n"
@@ -373,8 +373,8 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
             final_time = datetime.now() - time
 
-            print(
-                "{} End of optimization, solved in {}.\n".format(
+            get_logger(self).info(
+                "{} End of optimization, solved in {}.".format(
                     datetime.now().strftime("%H:%M:%S"), final_time
                 )
             )

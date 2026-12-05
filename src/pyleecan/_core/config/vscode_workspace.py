@@ -34,10 +34,10 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
     path = workspace_path(arguments.folder)
     if path.exists() and not arguments.force:
-        print(f"{path} exists, not replaced (--force to replace it)")
+        print(f"{path} exists, not replaced (--force to replace it)")  # noqa: T201 (output of the command / asked by is_print)
         return 1
     write_workspace(arguments.folder)
-    print(
+    print(  # noqa: T201 (output of the command)
         f"Written: {path}; open it with: code {path.name} (or File > Open Workspace from File)"
     )
     return 0

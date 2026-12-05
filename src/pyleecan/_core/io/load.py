@@ -10,6 +10,7 @@ from pyleecan._core.errors import LoadMissingFolderError, LoadWrongTypeError
 from pyleecan._core.io.loader import Loader
 from pyleecan.machine.machine import Machine
 from pyleecan.material.material import Material
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from pyleecan._core.pyleecan_model import PyleecanModel
@@ -197,8 +198,10 @@ def load_matlib_folder(matlib_path: str) -> list:
                     # Keep only the materials
                     if isinstance(mat, Material):
                         material_list.append(mat)
-                except Exception:
-                    print("When loading matlib, unable to load file: " + file_path)
+                except Exception as error:
+                    get_logger().warning(
+                        f"When loading matlib, unable to load file {file_path}: {error}"
+                    )
     return material_list
 
 

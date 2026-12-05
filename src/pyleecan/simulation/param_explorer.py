@@ -86,7 +86,7 @@ class ParamExplorer(PyleecanModel):
             desc += " [" + self.unit + "]"
 
         if is_print:
-            print(desc)
+            print(desc)  # noqa: T201 (output of the command / asked by is_print)
         return desc
 
     def _set_getter(self, value) -> None:

@@ -3,6 +3,7 @@
 import numpy as np
 
 from pyleecan.scidatatool.utils.set_routines import unique_tol
+from pyleecan._core.logger_context import get_logger
 
 
 def filter_spectral_leakage(
@@ -74,7 +75,7 @@ def filter_spectral_leakage(
         df_fft = np.min(np.abs(np.diff(freqs)))
         df_th = np.min(np.abs(np.diff(freqs_th)))
         if df_th < df_fft:
-            print(
+            get_logger().warning(
                 "FFT frequency resolution lower than theoretical frequency resolution, spectral leakage filtering maybe inaccurate"
             )
 

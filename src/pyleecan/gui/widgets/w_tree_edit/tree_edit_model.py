@@ -3,6 +3,9 @@ from typing import Any
 from pyleecan._core.class_info import ClassInfo
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items import ObjectItem, UnknownItem
+from logging import getLogger
+
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 
 from PySide6.QtCore import Qt, QAbstractItemModel, QModelIndex, Signal
 from PySide6.QtGui import QColor, QBrush, QFont
@@ -168,7 +171,7 @@ class TreeEditModel(QAbstractItemModel):
         if isinstance(item, ObjectItem):
             return item
         else:
-            print("TreeEditModel: Invalid index")
+            getLogger(GUI_LOG_NAME).debug("TreeEditModel: Invalid index")
 
     # TODO add check to 'index' and 'parent' method / test rowcount etc.
     def parent(self, index):  # ty: ignore[invalid-method-override]
@@ -200,7 +203,7 @@ class TreeEditModel(QAbstractItemModel):
         children = item.children()
         for ii in reversed(range(row, row + count)):
             child = children.pop(ii)
-            print(f"Cached removed child '{child.name()}'")
+            getLogger(GUI_LOG_NAME).debug(f"Cached removed child '{child.name()}'")
             # the object is cached for some time to avoid a crash when the views
             # try to get the object via the model index's internalPointer method
             self._cache.append(child)
@@ -295,7 +298,7 @@ class TreeEditModel(QAbstractItemModel):
 
     def updateItem(self, index):
         """Update the items of an object of the tree."""
-        print("TreeEditModel: Updating.")
+        getLogger(GUI_LOG_NAME).debug("TreeEditModel: Updating.")
         self.layoutAboutToBeChanged.emit()
         item = self.item(index)
         new_obj = self._get_object(item)

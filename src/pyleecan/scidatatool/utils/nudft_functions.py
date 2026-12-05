@@ -3,6 +3,7 @@
 from typing import Dict, List
 
 import numpy as np
+from pyleecan._core.logger_context import get_logger
 
 
 def matrice_D(t: np.ndarray, f: np.ndarray) -> np.ndarray:
@@ -43,7 +44,7 @@ def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
             space = s[1:] - s[:-1]
             if np.nanmax(f) > (1 / (2 * np.mean(space))):
                 # Display warning
-                print(
+                get_logger().warning(
                     f"The maximum frequency ({np.nanmax(f)}) is greater than the 1/(2*mean of each timestep) ({1 / (2 * np.mean(space))}), aliasing may occur."
                 )
 

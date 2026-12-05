@@ -778,8 +778,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     @staticmethod
     def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:
         """Print the progress of a generation and the design variables of a simulation."""
-        print(
-            "\r{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
+        get_logger().info(
+            "{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
                 time,
                 gen_id,
                 (simu_id + 1),
@@ -796,7 +796,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 + format(to_eval[simu_id][ii], ".2e")
                 + ", "
             )
-        print(msg[:-2])
+        get_logger().info(msg[:-2])
 
     @staticmethod
     def print_obj(obj_func, indiv) -> None:
@@ -809,7 +809,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 + format(indiv.fitness.values[ii], ".2e")
                 + ", "
             )
-        print(msg[:-2] + "\n")
+        get_logger().info(msg[:-2])
 
     def solve(self, xoutput=None):
         """Method to perform NSGA-II using DEAP tools.
@@ -833,7 +833,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         self.check_optimization_input()
 
         # Display information
-        print(
+        get_logger(self).info(
             f"{datetime.now().strftime('%H:%M:%S')} Starting optimization...\n"
             f"\tLog file: {get_log_file(get_logger(self)) or 'none'}\n"
             f"\tNumber of generations: {self.nb_gen}\n"
@@ -893,8 +893,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 time = datetime.now().strftime("%H:%M:%S")
                 for indiv in pop:
                     nb_infeasible += not self.check_cstr(indiv)
-            print(
-                "\r{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.\n".format(
+            get_logger(self).info(
+                "{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.".format(
                     time, 0, nb_error, nb_infeasible
                 )
             )
@@ -977,8 +977,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     time = datetime.now().strftime("%H:%M:%S")
                     for indiv in to_eval:
                         nb_infeasible += not self.check_cstr(indiv)
-                print(
-                    "\r{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.\n".format(
+                get_logger(self).info(
+                    "{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.".format(
                         time, ngen, nb_error, nb_infeasible
                     )
                 )

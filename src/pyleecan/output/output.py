@@ -851,7 +851,7 @@ class Output(PyleecanModel):
                 + " o\n"
             )
         if detail_level == 0:
-            print(mem_str)
+            print(mem_str)  # noqa: T201 (asked by is_print)
             return
         mem_str += tab + "path_result: " + str(size_of(self.path_result)) + " o\n"
         mem_str += tab + "logger_name: " + str(size_of(self.logger_name)) + " o\n"
@@ -883,6 +883,6 @@ class Output(PyleecanModel):
         mem_str += tab + "post: " + str(size_of(self.post)) + " o\n"
 
         if is_print:
-            print(mem_str)
+            print(mem_str)  # noqa: T201 (asked by is_print)
         else:
             return mem_str

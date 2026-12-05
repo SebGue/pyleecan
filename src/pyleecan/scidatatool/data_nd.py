@@ -75,6 +75,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries
 from pyleecan.scidatatool.utils.symmetries import (
     rebuild_symmetries as rebuild_symmetries_fct,
 )
+from pyleecan._core.logger_context import get_logger
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -2293,7 +2294,9 @@ class DataND(Data):
                 if d.ndim != 1:
                     axis_index = np.where(np.array(d.shape) == n_curves)[0]
                     if axis_index.size > 1:
-                        print("WARNING, several axes with same dimensions")
+                        get_logger().warning(
+                            "Several axes with the same dimension: the last one is used"
+                        )
                     Ydata += np.split(d, n_curves, axis=axis_index[-1])
                 else:
                     Ydata += [d]

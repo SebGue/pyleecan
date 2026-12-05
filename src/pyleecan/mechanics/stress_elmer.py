@@ -639,7 +639,9 @@ class StressElmer(Stress):
                     ],
                 )
                 if not names:
-                    print(f"Warning: Found magnet line without label - line {line[1]}")
+                    get_logger(self).warning(
+                        f"Magnet line without label: line {line[1]}"
+                    )
 
                 if is_get_magnet or (is_get_lam and line[1] in lam_lines):
                     for name in names:
@@ -756,14 +758,14 @@ class StressElmer(Stress):
             tags = [abs(dimtag[1]) for dimtag in values if dimtag[0] == 1]
             tags = list(set(tags))
             if tags:
-                print(f"Add physical group {key} with lines {tags}")
+                get_logger(self).debug(f"Add physical group {key} with lines {tags}")
                 pg = gmsh.model.addPhysicalGroup(1, tags, tag=-1)
                 gmsh.model.setPhysicalName(1, pg, key)
             # surfaces
             tags = [abs(dimtag[1]) for dimtag in values if dimtag[0] == 2]
             tags = list(set(tags))
             if tags:
-                print(f"Add physical group {key} with surface {tags}")
+                get_logger(self).debug(f"Add physical group {key} with surface {tags}")
                 pg = gmsh.model.addPhysicalGroup(2, tags, tag=-1)
                 gmsh.model.setPhysicalName(2, pg, key)
 
@@ -772,7 +774,7 @@ class StressElmer(Stress):
         gmsh.model.geo.synchronize()
         entities_all = gmsh.model.getEntities(dim=-1)
         surf_list = gmsh.model.getEntities(dim=2)
-        print(surf_list)
+        get_logger(self).debug(f"Surfaces: {surf_list}")
 
         # get lines of surfaces
         line_list = []
@@ -862,7 +864,7 @@ class StressElmer(Stress):
         logger = get_logger(self)
 
         for info in self._execute("ElmerSolver", cwd, logger):
-            print(info, end="")
+            logger.info(info.rstrip())
 
     @staticmethod
     def _execute(binary_name, cwd, logger, parameter=None):
@@ -920,7 +922,7 @@ class StressElmer(Stress):
 
         # execute ElmerGrid
         for info in execute("ElmerGrid", cwd, logger, parameter=parameter):
-            print(info, end="")
+            (logger or get_logger()).info(info.rstrip())
 
         return True
 

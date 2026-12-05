@@ -1366,7 +1366,7 @@ class MagElmer(Magnetics):
 
         # post process GMSH mesh with ElmerGrid
         if not self.gen_elmer_mesh(output):
-            print("Something went wrong!")
+            get_logger(self).error("ElmerGrid could not convert the mesh of GMSH")
 
         # elmermesh_folder = self.get_path_save_fea(output)
         # cmd_elmergrid = [
